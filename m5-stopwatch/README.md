@@ -4,8 +4,7 @@ Light-show patterns for the [M5Stack StopWatch](https://shop.m5stack.com/product
 worn as a totem pin at shows. Every new pattern here pulses to the kick drum.
 
 Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch)
-(MIT licence), which brings the desktop simulator, the one-command flasher and
-the first nine patterns.
+(MIT licence). Everything here stands on his work; see [Credits](#credits).
 
 ## What's where
 
@@ -43,6 +42,23 @@ they keep moving at a calmer pace.
 They share one beat detector, `firmware/lib/fx_core/src/fx/beat.h`, which
 also gives each pattern the bass, mid and high levels and the tempo.
 
+### For Molly
+
+Nature, the sacred feminine and energy work. These pulse to the music too,
+but more gently, and keep flowing in quiet music.
+
+| # | Pattern | What it does |
+|---|---|---|
+| 16 | [Rose Bloom](previews/for-molly/16-rose-bloom.gif) | A rosebud unfurls into a full rose, rests, lets its petals drift away, and a new bud in another colour begins. Each beat warms it and opens it a little further. |
+| 17 | [Triple Moon](previews/for-molly/17-triple-moon.gif) | The Triple Goddess: waxing, full and waning moons in a starry sky. Ripples of moonlight on the beat; the tint changes every 8 beats. |
+| 18 | [Kundalini](previews/for-molly/18-kundalini.gif) | The seven chakras up the spine, with the two serpent channels. Energy rises a chakra each beat and bursts from the crown. |
+| 19 | [Healing Aura](previews/for-molly/19-healing-aura.gif) | A breathing aura in teal, blue, violet and rose. **Touch it** and the light gathers under your finger. |
+| 20 | [Akashic Records](previews/for-molly/20-akashic-records.gif) | Rings of golden runes around a star; on each beat a rune flares and sends its light to the centre. |
+| 21 | [Golden Spiral](previews/for-molly/21-golden-spiral.gif) | Seeds in a sunflower's Fibonacci spiral, with a wave of light on each beat. Becomes lavender, wild rose and meadow every 16 beats. |
+
+The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
+frame rate. Healing Aura's touch can't show in a preview.
+
 ### Justin's originals
 
 | # | Pattern | Driven by |
@@ -75,6 +91,27 @@ doesn't help, hold the power button until the green light blinks.
 
 Before the first flash, consider backing up the factory firmware. See the
 first entry in [research/other-builds.md](research/other-builds.md).
+
+## Credits
+
+**Justin Belcher** ([jkbelcher](https://github.com/jkbelcher)) wrote the
+firmware this is built on, and the patterns here would not exist without it:
+
+- the app that runs the patterns, the buttons, brightness and name screens
+- the desktop simulator, its screenshots and its drum loop
+- `flash.sh`, which flashes a watch with nothing installed
+- the sound analysis (FFT, auto gain, level meters) that the beat detector
+  is built on, and the motion sensor handling
+- the physics and game engines, the unit tests and the build checks
+- the `/new-pattern` skill and the notes that let Claude write patterns
+- the first nine patterns
+
+His code is MIT licensed; [`firmware/LICENSE`](firmware/LICENSE) keeps his
+copyright notice, and `firmware/` keeps his commit history.
+
+Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 21,
+the frame-sequence options in the simulator, `tools/record-gif.sh` and the
+previews.
 
 ## Making more
 

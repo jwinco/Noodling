@@ -1,5 +1,9 @@
 # Stopwatch
 
+> This is a copy of [Justin Belcher's Stopwatch firmware](https://github.com/jkbelcher/Stopwatch),
+> kept in [Noodling](../README.md) with beat-reactive patterns added. This
+> README is his, unchanged below this note.
+
 Visual-pattern firmware for the [M5Stack StopWatch](https://docs.m5stack.com/en/core/StopWatch),
 with a desktop simulator so patterns can be built and checked without flashing.
 

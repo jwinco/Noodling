@@ -12,6 +12,9 @@ index.
 - They can't see a simulator window from a cloud session. Show visual work
   as an animated GIF (see `m5-stopwatch/tools/record-gif.sh`), not a still.
 - Push to GitHub only when asked.
+- Credit Justin Belcher wherever his work is used or described: READMEs,
+  commit messages, anything shared. `m5-stopwatch/README.md` has the full
+  credits; keep it up to date when adding things.
 
 ## m5-stopwatch
 
@@ -26,8 +29,15 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   that is where the skill and his notes load.
 - The beat detector is `firmware/lib/fx_core/src/fx/beat.h` (`fx::BeatTracker`).
   The beat patterns are 9 to 15 in `firmware/src/patterns/registry.cpp`.
-- `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8) and
-  `beat-reactive/` (9 on). Add a GIF there for each new pattern and a row to
+- Patterns 16 to 21 are for the owner's wife, Molly: nature, the sacred
+  feminine, witchcraft, tantra, chakras, reiki and healing touch, the
+  Akashic records. Design for her with organic, flowing shapes and soft,
+  glowing colour (roses, moons, lotuses, auras, golden spirals), tasteful
+  and symbolic. Gentler on the beat than the show patterns, but still
+  beat-reactive, and alive in quiet music. `src/patterns/shapes.h` has
+  petal and lotus helpers. Avoid dim yellows and greens: they go muddy.
+- `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
+  `beat-reactive/` (9 to 15) and `for-molly/` (16 on). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
 - `research/other-builds.md` lists other StopWatch projects. As of December
   2026 none of them is a music visualizer.
@@ -43,8 +53,9 @@ git subtree pull --prefix=m5-stopwatch/firmware https://github.com/jkbelcher/Sto
 ```
 
 Changes here that differ from his: the beat tracker and its test, the seven
-beat patterns and their registry entries, `STOPWATCH_SHOT_COUNT` in
-`src/platform/sim/sim_main.cpp`, and beat notes in his `CLAUDE.md` and the
+beat patterns, Molly's patterns and `shapes.h`, their registry entries,
+`STOPWATCH_SHOT_COUNT` and `STOPWATCH_SHOT_EVERY` in
+`src/platform/sim/sim_main.cpp`, a note at the top of his `README.md`, and beat notes in his `CLAUDE.md` and the
 new-pattern skill. Expect conflicts only in `registry.cpp` if he adds patterns.
 
 Justin also builds stage lighting (Chromatik / LX Studio, Pixelblaze, Pangolin

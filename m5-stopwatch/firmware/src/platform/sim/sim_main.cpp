@@ -12,6 +12,8 @@
 //   STOPWATCH_SHOT_COUNT=<n>   with SHOT: save n frames in a row from
 //                              SHOT_FRAME, for an animation. SHOT is then a
 //                              printf pattern such as frames/f%04d.bmp.
+//   STOPWATCH_SHOT_EVERY=<n>   with SHOT_COUNT: keep only every nth frame,
+//                              for a time-lapse (default 1).
 //   STOPWATCH_TURN=<degrees>   how far clockwise the watch is held turned, for
 //                              patterns that use motion. The picture stays
 //                              as it is on the watch's screen, so what falls
@@ -124,12 +126,16 @@ int runApp(bool* running) {
   // STOPWATCH_SHOT_COUNT=<n>: save n frames in a row; STOPWATCH_SHOT must
   // then hold a printf pattern such as frames/f%03d.bmp.
   const long shotCount = envLong("STOPWATCH_SHOT_COUNT", 0);
+  long shotEvery = envLong("STOPWATCH_SHOT_EVERY", 1);
+  if (shotEvery < 1) shotEvery = 1;
 
   while (*running) {
     loop();
     if (shotPath != nullptr && shotCount > 0 &&
         static_cast<long>(app().frameCount()) >= shotFrame) {
-      const long i = static_cast<long>(app().frameCount()) - shotFrame;
+      const long since = static_cast<long>(app().frameCount()) - shotFrame;
+      if (since % shotEvery != 0) continue;
+      const long i = since / shotEvery;
       char path[512];
       std::snprintf(path, sizeof(path), shotPath, static_cast<int>(i));
       if (!saveBmp(app().canvas(), path)) std::_Exit(1);

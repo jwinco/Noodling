@@ -9,13 +9,16 @@
 # Extra settings pass straight through, for example
 #   STOPWATCH_SHAKE=1-2 tools/record-gif.sh 7      Tumble, shaken
 #   STOPWATCH_TILT=0.1,0.1 tools/record-gif.sh 8   Marble Maze, tilted
+# For a long, slow pattern, keep fewer frames: STOPWATCH_SHOT_EVERY=6
+# tools/record-gif.sh 16 32 records 32 seconds at 8 frames a second.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 pattern="${1:?usage: tools/record-gif.sh <pattern-number> [seconds] [out.gif]}"
 seconds="${2:-8}"
 out="${3:-previews/pattern-${pattern}.gif}"
-frames=$(( seconds * 48 ))  # the simulator records about 48 frames a second
+every="${STOPWATCH_SHOT_EVERY:-1}"
+frames=$(( seconds * 48 / every ))  # the simulator records about 48 frames a second
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -27,13 +30,14 @@ STOPWATCH_SHOT_FRAME=30 STOPWATCH_SHOT_COUNT="$frames" \
   firmware/.pio/build/sim/program >/dev/null
 
 mkdir -p "$(dirname "$out")"
-python3 - "$work" "$out" <<'PY'
+python3 - "$work" "$out" "$every" <<'PY'
 import glob, sys
 from PIL import Image
-src, out = sys.argv[1], sys.argv[2]
-files = sorted(glob.glob(src + "/f*.bmp"))[::2]  # every other frame, about 24 a second
+src, out, every = sys.argv[1], sys.argv[2], int(sys.argv[3])
+step = 2 if every == 1 else 1  # at full speed, every other frame: about 24 a second
+files = sorted(glob.glob(src + "/f*.bmp"))[::step]
 frames = [Image.open(f).convert("RGB").resize((240, 240), Image.LANCZOS)
           .quantize(colors=48, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE) for f in files]
-frames[0].save(out, save_all=True, append_images=frames[1:], duration=42, loop=0, optimize=True)
+frames[0].save(out, save_all=True, append_images=frames[1:], duration=round(1000 / 48 * every * step), loop=0, optimize=True)
 print("wrote", out)
 PY

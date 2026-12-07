@@ -1,18 +1,24 @@
 #include "patterns/registry.h"
 
 #include "patterns/AcidRingsPattern.h"
+#include "patterns/AkashicRecordsPattern.h"
 #include "patterns/AnalogVuPattern.h"
 #include "patterns/DiscoBallPattern.h"
 #include "patterns/FireworksPattern.h"
+#include "patterns/GoldenSpiralPattern.h"
+#include "patterns/HealingAuraPattern.h"
+#include "patterns/KundaliniPattern.h"
 #include "patterns/LaserFanPattern.h"
 #include "patterns/MandalaPattern.h"
 #include "patterns/MarbleMazePattern.h"
 #include "patterns/NamePlinkoPattern.h"
 #include "patterns/OrbitsPattern.h"
 #include "patterns/PlasmaPattern.h"
+#include "patterns/RoseBloomPattern.h"
 #include "patterns/SacredGeometryPattern.h"
 #include "patterns/SpiralVortexPattern.h"
 #include "patterns/StarFieldPattern.h"
+#include "patterns/TripleMoonPattern.h"
 #include "patterns/TumblePattern.h"
 #include "patterns/VuMeterPattern.h"
 #include "patterns/WarpTunnelPattern.h"
@@ -34,6 +40,12 @@ const std::vector<Pattern*>& allPatterns() {
   static SpiralVortexPattern spiralVortex;
   static LaserFanPattern laserFan;
   static SacredGeometryPattern sacredGeometry;
+  static RoseBloomPattern roseBloom;
+  static TripleMoonPattern tripleMoon;
+  static KundaliniPattern kundalini;
+  static HealingAuraPattern healingAura;
+  static AkashicRecordsPattern akashicRecords;
+  static GoldenSpiralPattern goldenSpiral;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -52,6 +64,12 @@ const std::vector<Pattern*>& allPatterns() {
       &spiralVortex,
       &laserFan,
       &sacredGeometry,
+      &roseBloom,
+      &tripleMoon,
+      &kundalini,
+      &healingAura,
+      &akashicRecords,
+      &goldenSpiral,
   };
   return patterns;
 }
