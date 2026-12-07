@@ -12,6 +12,11 @@ index.
 - They can't see a simulator window from a cloud session. Show visual work
   as an animated GIF (see `m5-stopwatch/tools/record-gif.sh`), not a still.
 - Push to GitHub only when asked.
+- **Report storage after every firmware change** (Justin's request): run
+  `pio run -e stopwatch` in `m5-stopwatch/firmware/` and tell the owner the
+  RAM and Flash percentages it prints at the end, then add a line to the
+  storage log below. Flash is the 6.5 MB app partition of
+  `default_16MB.csv`; the watch also has 8 MB of PSRAM, not counted there.
 - Credit Justin Belcher wherever his work is used or described: READMEs,
   commit messages, anything shared. `m5-stopwatch/README.md` has the full
   credits; keep it up to date when adding things.
@@ -106,14 +111,37 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Molly start cues (number is `fx::Cue`) and show pattern 49 (Justin copies
   her pattern), and `STOPWATCH_SWAY=<degrees>` rocks the watch side to side.
   Ideas not built yet are in `m5-stopwatch/IDEAS.md`.
+- Apps 52 to 57 (December 2026) finish the Swarm group: Follow the Leader,
+  Fireflies, Heartbeat, Mood Ring, Constellation and Hot Potato. The crew
+  message is version 4: firefly phase, tempo, mood, a leading flag and lead
+  count, and the newest hot potato (`fx::Potato`). `Party::runSwarm` runs
+  every frame whatever shows: the firefly clock (`fx::FireflyClock`,
+  pulled only by members showing Fireflies), following the leader (asks
+  `Asks::follow`, which App selects without telling the crew; changing
+  pattern by hand stops following until the leader's lead count changes or
+  FOLLOW is tapped), and the potato's BOOM pop-up. `Crew::setShowing` tells
+  the crew what is on screen without counting as a pattern change. Heartbeat
+  sets `PartyInfo::bpm` each frame; Mood Ring sets `mood` and
+  `moodChanged`. Simulator: `lead@t`, `mood:<n>@t`, `potato@t` in
+  `STOPWATCH_CREW_EVENTS`; the pretend friends send tempos on Heartbeat,
+  blink in step on Fireflies and throw the potato back.
+- Menu (December 2026): Swarm holds every crew-together app; **Utilities**
+  (Flashlight, Timers, Stopwatch) holds the tools; Festival is Set Times and
+  Tally; Wellness is Breathe, Meditate, Ear Guard. Holding A on the Clock
+  opens the Flashlight (the "Flashlight shortcut" feature switch). Adding a
+  category shifts the "hideCats" bits, which is fine until watches are out.
+- Justin develops his firmware in parallel (MIT, both ways): features get
+  pulled back and forth between his repo and this one. Keep each feature
+  self-contained (its own `fx/` file, its own pattern, a small hook in
+  `Party`) so it can be lifted out on its own.
 - Settings (December 2026) has two pages of its own: **Features** (on/off
-  for crew sync, crew messages, swarm cues, help button, fall alert, lost
-  screen, ear warnings, water reminder, battery saver, Easter eggs; the new
+  for crew sync, crew messages, swarm cues, follow the leader, help button, fall alert, lost
+  screen, ear warnings, water reminder, battery saver, flashlight shortcut, Easter eggs; the new
   ones are `Party::setFeature` and `PartyInfo::swarmCues` and friends) and
   **Show in menu** (`hiddenCats_`, a bit per category, saved as "hideCats";
   `homeCats_` maps home rows to categories). The owner wants every feature
   switchable, in case people dislike one or it glitches: give new features
-  a switch there. Flashlight (51, Festival) forces 100% brightness through
+  a switch there. Flashlight (51, Utilities) forces 100% brightness through
   `Pattern::wantsFullBrightness()`.
 - The phone page saves itself for use with no signal: `web/phone/sw.js`
   (network first with a 3 s timeout, else the kept copy), plus
@@ -223,3 +251,10 @@ needs to sync to a DJ instead of listening.
   run here. It was confirmed working on the owner's PC in December 2026.
 - The simulator runs headless with `SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy`.
 - Pushing needs the Claude GitHub App installed on this repo.
+
+## Storage log (`pio run -e stopwatch`)
+
+| Date | Change | RAM | Flash |
+|---|---|---|---|
+| 2026-12-07 | Settings Features, Show in menu, Flashlight | 61.2% | 27.7% |
+| 2026-12-07 | Six Swarm apps, crew message v4, Utilities group, flashlight shortcut | 61.7% | 27.9% |

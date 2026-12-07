@@ -30,7 +30,9 @@ constexpr char kFallKey[] = "fallOn";
 constexpr char kCrewAlertsKey[] = "crewAlr";
 constexpr char kSaverKey[] = "saver";
 // The features that can be switched off, in Party::Feature order.
-constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs"};
+constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch"};
+constexpr int kFeatureCount = 7;
+constexpr char kMoodKey[] = "mood";
 constexpr char kLostKey[] = "lost";
 constexpr char kTimersKey[] = "timers";
 constexpr char kTallyKey[] = "tally";
@@ -61,6 +63,10 @@ void Party::begin(const char* name, uint16_t pattern) {
   platform::crewId(id);
   crew_.reset(id, crewCode_, pattern);
   crew_.setSync(platform::loadSetting(kSyncKey, 0) != 0);
+  std::memcpy(ownId_, id, 6);
+  firefly_.setPhase(static_cast<float>(fx::idHash(id) % 1000) / 1000.0f);  // each starts out of step
+  info_.mood = platform::loadSetting(kMoodKey, 0);
+  crew_.setMood(info_.mood);
 
   // Warnings only once the ear guard has been calibrated on the phone page:
   // an uncalibrated guess could nag all night.
@@ -77,7 +83,7 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.fallAlert = platform::loadSetting(kFallKey, 1) != 0;
   info_.crewAlerts = platform::loadSetting(kCrewAlertsKey, 1) != 0;
   info_.batterySaver = platform::loadSetting(kSaverKey, 1) != 0;
-  for (int f = 0; f < 5; ++f) {
+  for (int f = 0; f < kFeatureCount; ++f) {
     const bool on = platform::loadSetting(kFeatureKeys[f], 1) != 0;
     setFeatureField(static_cast<Feature>(f), on);
   }
@@ -182,6 +188,8 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::LostScreen: info_.lostScreen = on; break;
     case Feature::WaterReminder: info_.waterReminder = on; break;
     case Feature::EasterEggs: info_.easterEggs = on; break;
+    case Feature::FollowLeader: info_.followLeader = on; break;
+    case Feature::FlashlightKey: info_.flashlightKey = on; break;
   }
 }
 
@@ -291,9 +299,10 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   radioFor_ -= dt;
   runCrew(dt,
           crew_.sync() || showing.usesCrew() || info_.crewAlerts || info_.helpOn || info_.lostMode ||
-              radioFor_ > 0.0f,
+              crew_.leading() || crew_.potato().playing() || radioFor_ > 0.0f,
           name);
   hearCrew(dt);
+  runSwarm(dt, patternIndex);
   if (info_.cue != 0) {
     info_.cueAge += dt;
     info_.cueRank = crew_.rank();
@@ -403,6 +412,69 @@ void Party::playCue(int cue, int hue, float age, const char* from) {
 void Party::changedPattern(uint16_t pattern) {
   crew_.changedPattern(pattern);
   crewSendIn_ = 0.0f;  // tell the crew at once
+  // Changing pattern by hand while following leaves the leader, until they
+  // lead again.
+  const int leader = crew_.leader();
+  if (leader >= 0 && !crew_.leading() && crew_.member(leader).pattern != pattern) {
+    declinedLeader_ = fx::idHash(crew_.member(leader).id);
+    declinedLeads_ = crew_.member(leader).leads;
+  }
+}
+
+uint32_t Party::seed() {
+  uint32_t h = platform::millis() * 2654435761u;
+  return h ^ fx::idHash(ownId_) ^ (h >> 15);
+}
+
+// The swarm, which runs whatever is showing: the firefly clock, following the
+// leader, and the hot potato's end.
+void Party::runSwarm(float dt, uint16_t patternIndex) {
+  crew_.setShowing(patternIndex);
+  if (patternIndex != lastShowing_) {
+    if (crew_.leading()) crewSendIn_ = 0.0f;  // followers hear at once
+    lastShowing_ = patternIndex;
+  }
+
+  // Fireflies: pulled toward the friends showing Fireflies too.
+  float others[fx::Crew::kMaxMembers];
+  int n = 0;
+  for (int i = 0; i < crew_.count(); ++i) {
+    const fx::CrewMember& m = crew_.member(i);
+    if (m.pattern != kFirefliesApp || m.sinceHeard > 3.0f) continue;
+    const float p = m.phase + m.sinceHeard / fx::FireflyClock::kPeriod;  // where it will be by now
+    others[n++] = p - std::floor(p);
+  }
+  info_.fireflyBlink = firefly_.update(dt, others, n);
+  info_.fireflyPhase = firefly_.phase();
+  crew_.setPhase(firefly_.phase());
+
+  // Follow the leader.
+  info_.leader = crew_.leader();
+  info_.leading = crew_.leading();
+  info_.following = false;
+  if (info_.leader >= 0 && !info_.leading && info_.followLeader && info_.swarmCues && !info_.lostMode) {
+    const fx::CrewMember& lead = crew_.member(info_.leader);
+    const bool declined = fx::idHash(lead.id) == declinedLeader_ && lead.leads == declinedLeads_;
+    if (!declined) {
+      info_.following = true;
+      if (lead.pattern != patternIndex && lead.pattern < allPatterns().size()) asks_.follow = lead.pattern;
+    }
+  }
+
+  // Hot potato: the moment it burns someone.
+  const fx::Potato& potato = crew_.potato();
+  if (potato.game == potatoGame_ && potatoPlaying_ && !potato.playing() && info_.swarmCues) {
+    const char* who = crew_.potatoHolder();
+    char line[40];
+    if (std::strcmp(who, "You") == 0) {
+      std::snprintf(line, sizeof(line), "You got the hot potato!");
+    } else {
+      std::snprintf(line, sizeof(line), "%s got the hot potato!", who[0] != '\0' ? who : "Someone");
+    }
+    showAlert("BOOM!", line, fx::hsv565(0.05f, 0.95f, 1.0f));
+  }
+  potatoGame_ = potato.game;
+  potatoPlaying_ = potato.playing();
 }
 
 void Party::afterFrame() {
@@ -426,6 +498,28 @@ void Party::afterFrame() {
   }
   if (info_.funChanged) crew_.setFun(info_.funLevel);
   if (info_.sendCue > 0) startCue(info_.sendCue, info_.sendCueHue);
+  if (info_.toggleLead) {
+    crew_.setLeading(!crew_.leading());
+    info_.leading = crew_.leading();
+    crewSendIn_ = 0.0f;
+  }
+  if (info_.followAgain) declinedLeader_ = 0;
+  if (info_.startPotato) {
+    crew_.startPotato(seed());
+    crewSendIn_ = 0.0f;
+  }
+  if (info_.throwPotato && crew_.throwPotato(seed())) {
+    crewSendIn_ = 0.0f;
+    cueBurst_ = 2;  // a throw must not be missed
+  }
+  if (info_.moodChanged) {
+    crew_.setMood(info_.mood);
+    platform::saveSetting(kMoodKey, info_.mood);
+    crewSendIn_ = 0.0f;
+  }
+  crew_.setBpm(info_.bpm);
+  info_.bpm = 0;
+  info_.toggleLead = info_.followAgain = info_.startPotato = info_.throwPotato = info_.moodChanged = false;
   if (info_.tallyChanged) {
     if (info_.tally->water > 0) {
       sinceWater_ = 0.0f;

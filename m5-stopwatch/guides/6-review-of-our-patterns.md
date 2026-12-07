@@ -84,6 +84,12 @@ Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
 | 49 | Lighter | The flame grows and brightens and throws sparks on each beat; the sway follows the watch's motion, never the music. |
 | 50 | Bees | The swarm bursts outward and the comb glows from the middle on each beat; their circling speed stays steady. |
 | 51 | Flashlight | Not beat-reactive, at the owner's request: a steady white or red light to see by. |
+| 52 | Follow the Leader | Rings swell and names bob on each beat; the LEAD button glows with it. A tool, so the beat is an accent. |
+| 53 | Fireflies | The fireflies keep their own slow clock (that is the point: they sync to each other, not the music); the grass sways and little sparks flash on each beat. |
+| 54 | Heartbeat | The big heart beats at the crew's average tempo and jumps on every kick heard; friends' small hearts beat at theirs. |
+| 55 | Mood Ring | The wheel's dots, friends' dots and the blended middle swell on each beat; the colours change only when someone picks a mood. |
+| 56 | Constellation | Stars swell and the dust twinkles on each beat; the sky turns slowly and steadily. |
+| 57 | Hot Potato | The potato and the START button throb on each beat; its jitter and smoke follow how long it has been held, not the music. |
 
 Not beat-reactive, on purpose (the owner's exception, December 2026): the
 Totem OS **Clock** (36), and Molly's **Breathe** (37) and **Meditate** (38).

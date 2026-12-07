@@ -157,14 +157,20 @@ Easter eggs.
 | **Swarm**: you pulse, then Molly sends a wave, a countdown and a colour. | **Lighters up**: Molly's cue opens the Lighter, which sways as the watch rocks. |
 | ![Bees](previews/totem-os/bees.gif) | ![Flashlight](previews/totem-os/flashlight.gif) |
 | **Bees**: a swarm with a big bee for each friend, scattered by a shake. | **Flashlight**: white at full brightness, tap for red. |
-| ![Features](previews/totem-os/features.gif) | |
-| **Features and Show in menu**: turning off swarm cues, then hiding two groups from the menu. | |
+| ![Features](previews/totem-os/features.gif) | ![Follow the Leader](previews/totem-os/follow-the-leader.gif) |
+| **Features and Show in menu**: turning off swarm cues, then hiding two groups from the menu. | **Follow the Leader**: Molly leads, so this watch follows her. |
+| ![Fireflies](previews/totem-os/fireflies.gif) | ![Heartbeat](previews/totem-os/heartbeat.gif) |
+| **Fireflies**: three watches blinking out of step fall into blinking together. | **Heartbeat**: one heart at the crew's average tempo. |
+| ![Mood Ring](previews/totem-os/mood-ring.gif) | ![Constellation](previews/totem-os/constellation.gif) |
+| **Mood Ring**: Molly's and Justin's moods, blended in the middle. | **Constellation**: friends as stars, nearer when closer. |
+| ![Hot Potato](previews/totem-os/hot-potato.gif) | |
+| **Hot Potato**: Molly starts it, throws it here, and it burns this watch. | |
 
 ### How to use it
 
 | On | Tap the screen | Press B (top right) or A | Hold B | Hold A |
 |---|---|---|---|---|
-| The clock | Opens the menu | Opens the menu | Brightness | Opens the menu |
+| The clock | Opens the menu | Opens the menu | Brightness | **Flashlight** (can be switched off in Features) |
 | A menu | Opens that row (or drag to scroll) | Moves down or up | Opens the highlighted row | Back |
 | An app or light show | Goes to the app (some react to touch) | Next or previous in its group | Brightness | Back to its menu |
 | Anywhere | | | Hold **A and B together** for 2 seconds: **ask the crew for help** (again to cancel) | |
@@ -182,10 +188,11 @@ clock; Settings can make it start on the last app instead.
 | For Molly | Patterns 16 to 25 |
 | Justin's Originals | Patterns 0 to 8 |
 | Crew | Crew (radar and sync), Find, Messages, If Lost |
-| Swarm | Swarm (cues for the whole crew), Lighter, Bees |
+| Swarm | Everything the whole crew does together: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
 | Party Games | Fun Meter, Dance Score, Bounce Sesh |
-| Festival | Set Times, Timers, Stopwatch, Flashlight |
-| Wellness | Breathe, Meditate, Ear Guard, Tally |
+| Festival | Set Times, Tally |
+| Utilities | Flashlight, Timers, Stopwatch |
+| Wellness | Breathe, Meditate, Ear Guard |
 | Boise | Boise Arrivals, Gate B14 |
 | Settings | See below |
 
@@ -213,12 +220,14 @@ turn it off or on again. All are remembered when the watch turns off.
 | Crew sync | Your lights stop changing with the crew's (shows the crew code) |
 | Crew messages | The crew radio only runs in the crew apps: messages, help calls, meet-up spots and swarm cues only reach you there. Saves battery. |
 | Swarm cues | Friends' cues (pulse, wave, countdown, lighters, bees, colour) no longer play on your watch. You can still send them. |
+| Follow the leader | Your watch no longer copies a crew leader's pattern. You can still lead. |
 | Help button | Holding A and B does nothing (if help is on, it's cancelled) |
 | Fall alert | A drop no longer tells the crew or the phone page |
 | Lost screen | The If Lost screen no longer comes up by itself after a fall (the If Lost app still works) |
 | Ear warnings | No "earplugs?" warnings (set up on the phone page first) |
 | Water reminder | No hourly nudge from Tally to drink water |
 | Battery saver | The screen no longer dims below 20% battery |
+| Flashlight shortcut | Holding A on the clock opens the menu instead of the Flashlight |
 | Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
 
 The top row of the clock and menus shows Bluetooth, Wi-Fi, how many of the
@@ -239,10 +248,16 @@ music and keep the microphone off. Everything else reacts to the beat.
 | 44 | [Bounce Sesh](previews/totem-os/bounce-sesh.gif) | Counts thrusts or bounces from the motion sensor. Tap START, hold the screen (or press a button) to stop. Shows the count, time and pace live, then rates the session out of 10 (from "Just stretching" to "LEGENDARY") with its pace, top pace, power, rhythm and longest run. Tag it with an emoji (heart, fire, star, laugh, wow, sweat, crown, 100); add a comment on the phone page. History keeps the last 40, with the date and time. It only counts while it's on screen. |
 | 45 | [Stopwatch](previews/totem-os/stopwatch.gif) | Tap the middle to start and stop, the bottom for a lap or to reset. Keeps running in other apps. The ring pulses on the beat. |
 | 46 | [Tally](previews/totem-os/tally.gif) | Four counters for the night: water, drinks, gifts given, gifts got. Tap to add one, hold to take one off. If no water's been counted for an hour it reminds you to drink some. Resets 12 hours after the last change. |
-| 48 | [Swarm](previews/totem-os/swarm.gif) | Tap a cue and every crew watch in range does it at the same moment: **Pulse** (four flashes together), **Wave** (a flash that goes round the crew three times), **Countdown** (3, 2, 1, then a big flash, for the drop), **Lighters up** (everyone's watch opens the Lighter), **Bees** (everyone's opens the Bees) and **Colour** (every screen glows the colour the button shows when you tap it). It shows who started it. Friends' watches join in while their crew radio is on (Crew messages or Crew sync on in Settings, Features, plus Swarm cues on and Silent off). The radio can't tell where people stand, so the wave goes round in a fixed order rather than across the room. Also on the phone page. |
+| 48 | [Swarm Cues](previews/totem-os/swarm.gif) | Tap a cue and every crew watch in range does it at the same moment: **Pulse** (four flashes together), **Wave** (a flash that goes round the crew three times), **Countdown** (3, 2, 1, then a big flash, for the drop), **Lighters up** (everyone's watch opens the Lighter), **Bees** (everyone's opens the Bees) and **Colour** (every screen glows the colour the button shows when you tap it). It shows who started it. Friends' watches join in while their crew radio is on (Crew messages or Crew sync on in Settings, Features, plus Swarm cues on and Silent off). The radio can't tell where people stand, so the wave goes round in a fixed order rather than across the room. Also on the phone page. |
 | 49 | [Lighter](previews/totem-os/lighter.gif) | Hold it up. The flame always burns upward whichever way the watch is tilted, and trails behind and swings back when you wave it. It flares and throws sparks on the beat, gutters when shaken, and a tap snaps it off and on. Each crew member with their Lighter up makes yours burn taller ("+2 lighters"). |
 | 50 | [Bees](previews/totem-os/bees.gif) | A swarm over a honeycomb: a dozen bees of your own and five more for each crew member in range, with each friend as a big bee carrying their name. The swarm bursts out and the comb glows on every beat; a shake scatters them, a finger leads them, and tilting the watch sideways drifts them. |
-| 51 | [Flashlight](previews/totem-os/flashlight.gif) | The whole screen white at full brightness, whatever the brightness setting; tap for red (easier on eyes used to the dark) and back. Brightness goes back to normal when you leave. Steady on purpose, not beat-reactive: a light to see by. In Festival. Full white is the biggest battery drain there is. |
+| 51 | [Flashlight](previews/totem-os/flashlight.gif) | The whole screen white at full brightness, whatever the brightness setting; tap for red (easier on eyes used to the dark) and back. Brightness goes back to normal when you leave. Steady on purpose, not beat-reactive: a light to see by. In Utilities, and **holding A on the clock** opens it straight away. Full white is the biggest battery drain there is. |
+| 52 | [Follow the Leader](previews/totem-os/follow-the-leader.gif) | Tap **LEAD** and every crew watch in range switches to whatever you pick, as you pick it, until you tap **STOP**. Followers see "Following (name)". Someone who changes pattern by hand stops following until the leader leads again, or until they tap **FOLLOW** here. Rings pulse and names bob on the beat. Needs "Follow the leader" and "Swarm cues" on in Features. |
+| 53 | [Fireflies](previews/totem-os/fireflies.gif) | A meadow at night. Your firefly blinks in the middle on its own clock; each friend on Fireflies blinks around it on theirs. Every watch nudges its clock toward the blinks it hears, so within half a minute the whole crew blinks as one, the way real fireflies do. A bar shows how in sync you are; the grass sways and little fireflies spark on the beat. |
+| 54 | [Heartbeat](previews/totem-os/heartbeat.gif) | Finds the music's tempo (BPM) and shares it. The big heart beats at the average of everyone on Heartbeat, with each friend's tempo in a small heart below, and jumps on every kick. |
+| 55 | [Mood Ring](previews/totem-os/mood-ring.gif) | Tap a colour on the ring for your mood; the crew sees it. Friends' moods are dots with names, and the middle glows everyone's blended: a strong colour when the crew agrees, pale when it doesn't. Tap the middle to clear yours. Throbs on the beat. |
+| 56 | [Constellation](previews/totem-os/constellation.gif) | You are the bright star in the middle; each friend in range is a star, nearer the middle and brighter the closer their watch is, joined into a constellation. The radio can't tell direction, so each friend keeps their own spot in the sky. Twinkles on the beat. |
+| 57 | [Hot Potato](previews/totem-os/hot-potato.gif) | Tap **START** to hold a hot potato; tap or shake to throw it to a random friend in range, who must throw it on. Nobody knows when it goes off (15 to 40 seconds). When it does, every crew watch pops up who got burned. It throbs on the beat and smokes more the longer you hold it. Needs a friend in range. |
 
 ### Party tools
 

@@ -52,6 +52,12 @@
 #include "patterns/LighterPattern.h"
 #include "patterns/BeesPattern.h"
 #include "patterns/FlashlightPattern.h"
+#include "patterns/LeaderPattern.h"
+#include "patterns/FirefliesPattern.h"
+#include "patterns/HeartbeatPattern.h"
+#include "patterns/MoodRingPattern.h"
+#include "patterns/ConstellationPattern.h"
+#include "patterns/PotatoPattern.h"
 
 const std::vector<Pattern*>& allPatterns() {
   static OrbitsPattern orbits;
@@ -106,6 +112,12 @@ const std::vector<Pattern*>& allPatterns() {
   static LighterPattern lighter;
   static BeesPattern bees;
   static FlashlightPattern flashlight;
+  static LeaderPattern leader;
+  static FirefliesPattern fireflies;
+  static HeartbeatPattern heartbeat;
+  static MoodRingPattern moodRing;
+  static ConstellationPattern constellation;
+  static PotatoPattern potato;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -160,6 +172,12 @@ const std::vector<Pattern*>& allPatterns() {
       &lighter,
       &bees,
       &flashlight,
+      &leader,
+      &fireflies,
+      &heartbeat,
+      &moodRing,
+      &constellation,
+      &potato,
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
   static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
@@ -176,10 +194,11 @@ const std::vector<Category>& allCategories() {
       {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25}},
       {"Justin's Originals", "Where it all started", 0.55f, {0, 1, 2, 3, 4, 5, 6, 7, 8}},
       {"Crew", "Find, message, help", 0.45f, {31, 40, 41, 39}},
-      {"Swarm", "Pulse together, lighters, bees", 0.13f, {48, 49, 50}},
+      {"Swarm", "All the crew at once", 0.13f, {48, 52, 53, 54, 55, 56, 57, 49, 50}},
       {"Party Games", "Fun meter, dance, bounce", 0.30f, {43, 33, 44}},
-      {"Festival", "Set times, timers, flashlight", 0.75f, {34, 42, 45, 51}},
-      {"Wellness", "Breathe, meditate, water", 0.50f, {37, 38, 32, 46}},
+      {"Festival", "Set times, tally", 0.75f, {34, 46}},
+      {"Utilities", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
+      {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
       {"Boise", "Flights and gate B14", 0.08f, {35, 29}},
   };
   return categories;

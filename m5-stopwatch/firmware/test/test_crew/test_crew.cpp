@@ -265,6 +265,74 @@ static void test_rank_and_who_is_showing_what() {
   TEST_ASSERT_EQUAL(7, ranks);
 }
 
+// Sends what `from` says to `to`, through the radio's bytes.
+static void deliver(const fx::Crew& from, const uint8_t fromId[6], fx::Crew& to, const char* name) {
+  uint8_t packet[160];
+  fx::CrewMessage back;
+  const size_t n = fx::encodeCrew(from.message(name), packet, sizeof(packet));
+  TEST_ASSERT_TRUE(fx::decodeCrew(packet, n, &back));
+  to.hear(fromId, -60, back);
+}
+
+static void test_the_potato_goes_round_and_burns() {
+  fx::Crew me, amy;
+  me.reset(kMe, "B14", 0);
+  amy.reset(kAmy, "B14", 0);
+  deliver(amy, kAmy, me, "Amy");
+  deliver(me, kMe, amy, "Me");
+  me.startPotato(0);  // 15 seconds
+  TEST_ASSERT_TRUE(me.holding());
+  TEST_ASSERT_EQUAL_STRING("You", me.potatoHolder());
+  deliver(me, kMe, amy, "Me");
+  TEST_ASSERT_EQUAL_STRING("Me", amy.potatoHolder());
+  TEST_ASSERT_FALSE(amy.throwPotato(1));  // not hers to throw
+  TEST_ASSERT_TRUE(me.throwPotato(7));
+  deliver(me, kMe, amy, "Me");
+  TEST_ASSERT_TRUE(amy.holding());
+  for (int i = 0; i < 200; ++i) {
+    amy.update(0.1f);
+    me.update(0.1f);
+  }
+  TEST_ASSERT_FALSE(amy.potato().playing());
+  TEST_ASSERT_TRUE(amy.holding() == false && amy.potato().holder == fx::idHash(kAmy));
+}
+
+static void test_a_leader_is_seen() {
+  fx::Crew me, amy;
+  me.reset(kMe, "B14", 0);
+  amy.reset(kAmy, "B14", 0);
+  deliver(amy, kAmy, me, "Amy");
+  TEST_ASSERT_EQUAL(-1, me.leader());
+  amy.setLeading(true);
+  amy.setMood(120);
+  amy.setBpm(128);
+  amy.setPhase(0.5f);
+  deliver(amy, kAmy, me, "Amy");
+  TEST_ASSERT_EQUAL(0, me.leader());
+  TEST_ASSERT_EQUAL(1, me.member(0).leads);
+  TEST_ASSERT_EQUAL(120, me.member(0).mood);
+  TEST_ASSERT_EQUAL(128, me.member(0).bpm);
+  TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.5f, me.member(0).phase);
+  amy.setLeading(false);
+  deliver(amy, kAmy, me, "Amy");
+  TEST_ASSERT_EQUAL(-1, me.leader());
+}
+
+// Following the leader changes what a watch shows without counting as a
+// change of its own: the crew hears the pattern, and sync does not take it up.
+static void test_what_is_showing_is_told() {
+  fx::Crew me, amy;
+  me.reset(kMe, "B14", 3);
+  amy.reset(kAmy, "B14", 3);
+  amy.setSync(true);
+  me.setSync(true);
+  me.setShowing(9);
+  deliver(me, kMe, amy, "Me");
+  TEST_ASSERT_EQUAL(9, amy.member(0).pattern);
+  uint16_t follow = 0;
+  TEST_ASSERT_FALSE(amy.followPattern(&follow));
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_a_message_survives_the_radio);
@@ -281,5 +349,8 @@ int main(int, char**) {
   RUN_TEST(test_help_is_news_even_to_a_new_friend);
   RUN_TEST(test_a_cue_reaches_the_crew_with_its_age);
   RUN_TEST(test_rank_and_who_is_showing_what);
+  RUN_TEST(test_the_potato_goes_round_and_burns);
+  RUN_TEST(test_a_leader_is_seen);
+  RUN_TEST(test_what_is_showing_is_told);
   return UNITY_END();
 }

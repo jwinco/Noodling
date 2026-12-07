@@ -62,6 +62,7 @@ It starts on the **clock**. Tap it, or press a button, for the menu.
   right) and **A** move down and up; **hold B** opens; **hold A** goes back.
 - **In a light show or app:** **B** and **A** flip through the others in
   its group. **Hold A** goes back to the menu. **Hold B** is brightness.
+- **On the clock, hold A** for the **Flashlight**.
 - **Settings** (at the bottom of the menu): brightness, dark or light look,
   silent (no pop-ups), Bluetooth, Wi-Fi, 12 or 24 hour clock, whether to
   start on the clock or the last app, **Features** (an on/off switch for
@@ -72,9 +73,10 @@ It starts on the **clock**. Tap it, or press a button, for the menu.
 - The phone remote can switch patterns too, and pick one from a list.
 
 The menu groups everything: Beat Shows, Just for Fun, For Molly, Justin's
-Originals, Crew (radar, Find, Messages, If Lost), Party Games (Fun Meter,
-Dance Score, Bounce Sesh), Festival (Set Times, Timers, Stopwatch), Wellness
-(Breathe, Meditate, Ear Guard, Tally) and Boise.
+Originals, Crew (radar, Find, Messages, If Lost), Swarm (everything the
+crew does together, below), Party Games (Fun Meter, Dance Score, Bounce
+Sesh), Festival (Set Times, Tally), Utilities (Flashlight, Timers,
+Stopwatch), Wellness (Breathe, Meditate, Ear Guard) and Boise.
 Previews of each are in the [README](README.md#visualizers-only).
 
 With **just the visualizers**, B is the next pattern, A the previous, and
@@ -122,8 +124,9 @@ needed.
 
 ## Swarm: everyone at once
 
-The **Swarm** group in the menu makes every crew watch in range do the same
-thing at the same moment. Open **Swarm** and tap one:
+The **Swarm** group in the menu is everything the crew does together.
+**Swarm Cues** makes every crew watch in range do the same thing at the
+same moment. Tap one:
 
 - **Pulse:** four big flashes, on every watch together.
 - **Wave:** a flash that runs round the crew, one watch after another, three
@@ -140,18 +143,40 @@ thing at the same moment. Open **Swarm** and tap one:
 Your friends' watches join in as long as **Crew messages** or **Crew sync**
 and **Swarm cues** are on (Settings, Features) and **Silent** is off. The phone page has the same buttons.
 
+The rest of the Swarm group:
+
+- **Follow the Leader:** tap **LEAD** and every friend's watch switches to
+  whatever you pick, as you pick it. Tap **STOP** to hand it back. If you
+  change pattern yourself while following, you stop following; tap
+  **FOLLOW** to join back in.
+- **Fireflies:** a meadow at night. Everyone who opens it blinks out of
+  step at first, then the watches nudge each other until the whole crew
+  blinks as one, like real fireflies. The bar shows how in sync you are.
+- **Heartbeat:** the watch finds the music's tempo and shares it; one big
+  heart beats at the whole crew's average.
+- **Mood Ring:** tap a colour on the ring for your mood. Friends' moods
+  show inside it, and the middle glows the crew's blend (strong when you
+  agree, pale when you don't). Tap the middle to clear yours.
+- **Constellation:** you are the star in the middle and each friend is a
+  star, nearer and brighter the closer they are.
+- **Hot Potato:** tap **START** and you're holding it. Tap or shake to throw
+  it to a random friend, who has to throw it on. Nobody knows when it goes
+  off; when it does, everyone's watch says who got burned.
+- **Lighter** and **Bees**, as above.
+
 ## Turning things off
 
 Don't like something, or it's acting up? **Settings, Features** has an
-on/off switch for each feature: crew sync, crew messages, swarm cues, the
-help button, the fall alert, the lost screen, ear warnings, the water
-reminder, the battery saver and the Easter eggs. Tap one to switch it.
+on/off switch for each feature: crew sync, crew messages, swarm cues,
+follow the leader, the help button, the fall alert, the lost screen, ear
+warnings, the water reminder, the battery saver, the flashlight shortcut
+and the Easter eggs. Tap one to switch it.
 **Settings, Show in menu** hides whole groups you don't use (tap a group to
 hide it, again to show it). Everything is remembered.
 
 ## Flashlight
 
-**Festival, Flashlight**: the whole screen white at full brightness. Tap for
+**Utilities, Flashlight**, or **hold A on the clock**: the whole screen white at full brightness. Tap for
 red, which keeps your eyes used to the dark; tap again for white. The
 brightness goes back to normal when you leave. Full white uses a lot of
 battery, so don't leave it on.
@@ -168,7 +193,7 @@ can be fooled now and then; turn it off in Settings, Features if it bothers you.
 
 ## Timers, Bounce Sesh and the rest
 
-- **Timers** (Festival): up to ten at once, each with a name. Tap **+**, type
+- **Timers** (Utilities): up to ten at once, each with a name. Tap **+**, type
   a name (up to 10 letters), press B, then tap a time on the dial (5 minutes
   to 2 hours) or turn it with a finger for any time, and tap START. Tap a
   timer to pause it, hold it to delete it. They can be started from the
@@ -179,9 +204,9 @@ can be fooled now and then; turn it off in Settings, Features if it bothers you.
   screen.
 - **Fun Meter**: set your fun from 1 to 10. At 10, dance hard and it goes to
   11.
-- **Tally** (Wellness): water, drinks, gifts given and got. It nags you to
+- **Tally** (Festival): water, drinks, gifts given and got. It nags you to
   drink water if you haven't counted any for an hour.
-- **Stopwatch** (Festival), with laps.
+- **Stopwatch** (Utilities), with laps.
 - The clock also shows your camp, the next sunrise or sunset (tap **Use my
   location** on the phone page once you arrive) and the moon. There are
   Easter eggs: try the clock at 14:14 and 11:11, upside down, and shaken.

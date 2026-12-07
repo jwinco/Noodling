@@ -117,3 +117,52 @@ CueLook cueLook(Cue cue, float age, int rank, int size) {
 }
 
 }  // namespace fx
+
+namespace fx {
+
+namespace {
+constexpr float kTau = 6.2831853f;
+}
+
+bool FireflyClock::update(float dt, const float* others, int count) {
+  float pull = 0.0f;
+  for (int i = 0; i < count; ++i) pull += std::sin(kTau * (others[i] - phase_));
+  if (count > 0) pull = pull / count * kPull / kTau;
+  phase_ += dt * (1.0f / kPeriod + pull);
+  if (phase_ >= 1.0f) {
+    phase_ -= std::floor(phase_);
+    return true;
+  }
+  if (phase_ < 0.0f) phase_ -= std::floor(phase_);
+  return false;
+}
+
+float phaseTogether(const float* phases, int count) {
+  if (count <= 0) return 1.0f;
+  float c = 0.0f, s = 0.0f;
+  for (int i = 0; i < count; ++i) {
+    c += std::cos(kTau * phases[i]);
+    s += std::sin(kTau * phases[i]);
+  }
+  return std::sqrt(c * c + s * s) / count;
+}
+
+float meanHue(const float* hues, int count, float* agreement) {
+  float c = 0.0f, s = 0.0f;
+  for (int i = 0; i < count; ++i) {
+    c += std::cos(kTau * hues[i]);
+    s += std::sin(kTau * hues[i]);
+  }
+  if (agreement != nullptr) *agreement = count > 0 ? std::sqrt(c * c + s * s) / count : 0.0f;
+  if (count <= 0) return 0.0f;
+  float h = std::atan2(s, c) / kTau;
+  return h < 0.0f ? h + 1.0f : h;
+}
+
+bool Potato::olderThan(const Potato& o) const {
+  if (o.game != game) return o.game > game;
+  if (o.pass != pass) return o.pass > pass;
+  return o.leftDs < leftDs;  // the same throw, with less time left: time has passed
+}
+
+}  // namespace fx

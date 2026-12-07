@@ -84,6 +84,26 @@
     <input type="color" id="cueColour" value="#ff2fd0" style="height:44px;padding:2px">
     <button class="go" id="cueColourGo">Colour</button>
   </div>
+  <p class="note">Open a Swarm app on your watch:</p>
+  <div class="row">
+    <button class="go" data-open="52">Follow the Leader</button>
+    <button class="go" data-open="53">Fireflies</button>
+  </div>
+  <div class="row">
+    <button class="go" data-open="54">Heartbeat</button>
+    <button class="go" data-open="55">Mood Ring</button>
+  </div>
+  <div class="row">
+    <button class="go" data-open="56">Constellation</button>
+    <button class="go" data-open="57">Hot Potato</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Flashlight</h2>
+  <p class="note">The watch's whole screen white at full brightness; tap the watch for red. Also: hold A on the
+    watch's clock.</p>
+  <button class="go" data-open="51">Flashlight on</button>
 </div>
 
 <div class="card">
@@ -398,6 +418,7 @@ $('follow').onclick = () => {
   $('follow').textContent = 'Stop following';
 };
 $('shout').onclick = () => send('shout');
+document.querySelectorAll('[data-open]').forEach((b) => { b.onclick = () => send('pattern ' + b.dataset.open); });
 document.querySelectorAll('[data-cue]').forEach((b) => { b.onclick = () => send('swarm ' + b.dataset.cue); });
 // The colour picker's colour as a hue, 0 to 255, as the watch takes it.
 $('cueColourGo').onclick = () => {

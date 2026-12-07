@@ -34,9 +34,25 @@ const Friend kFriends[] = {
 // fall, ask this watch to strobe, set her fun level. With it, she doesn't
 // call. "cue:2@5" has her start a swarm cue (fx::Cue, 2 is the wave),
 // "cue:6:170@5" Colour with hue 170, and "show:49@3" has her (and Justin)
-// show that pattern from then on.
+// show that pattern from then on. "lead@3" has her lead (follow the leader),
+// "mood:40@2" pick a mood colour (Justin picks one a little round the wheel),
+// and "potato@3" start a hot potato game holding it; whoever of them holds it
+// throws it to this watch two seconds later. On Heartbeat they send a tempo,
+// and their firefly clocks fall into step with this watch's.
 const char* crewEvents() { return std::getenv("STOPWATCH_CREW_EVENTS"); }
 bool crewEventsAsked() { return crewEvents() != nullptr; }
+
+float potatoAskedAt = -1.0f;
+
+// What this watch last sent, and the swarm the pretend friends play along with.
+fx::CrewMessage mine;
+float mineAt = 0.0f;
+fx::Potato simPotato;
+float potatoHeldAt = 0.0f, potatoEndsAt = 0.0f;
+bool potatoStarted = false;
+fx::FireflyClock flies[2];
+float fliesAt = -1.0f;
+constexpr uint16_t kFireflies = 53, kHeartbeat = 54;
 
 void mollyEvents(float t, fx::CrewMessage* m) {
   const char* p = crewEvents();
@@ -82,6 +98,13 @@ void mollyEvents(float t, fx::CrewMessage* m) {
         m->cueAgeMs = static_cast<uint16_t>(age > 60.0f ? 60000.0f : age * 1000.0f);
       } else if (std::strcmp(kind, "show") == 0) {
         m->pattern = static_cast<uint16_t>(value);
+      } else if (std::strcmp(kind, "lead") == 0) {
+        m->leading = t < until;
+        m->leads = 1;
+      } else if (std::strcmp(kind, "mood") == 0) {
+        m->mood = static_cast<uint8_t>(value);
+      } else if (std::strcmp(kind, "potato") == 0) {
+        potatoAskedAt = at;
       }
     }
     p = std::strchr(p, ',');
@@ -148,7 +171,18 @@ void crewId(uint8_t id[6]) {
   std::memcpy(id, me, 6);
 }
 
-void crewSend(const uint8_t*, size_t) {}
+void crewSend(const uint8_t* data, size_t size) {
+  fx::CrewMessage m;
+  if (!fx::decodeCrew(data, size, &m)) return;
+  const float t = millis() * 0.001f;
+  mine = m;
+  mineAt = t;
+  if (m.potato.game != 0 && simPotato.olderThan(m.potato)) {
+    simPotato = m.potato;
+    potatoHeldAt = t;
+    potatoEndsAt = t + m.potato.leftDs * 0.1f;
+  }
+}
 
 size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
   if (!crewOn || !crewWanted()) return 0;
@@ -163,13 +197,59 @@ size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
   m.crew = fx::crewHash(fx::kDefaultCrewCode);
   std::strcpy(m.name, f.name);
   m.calls = (&f == &kFriends[0] && t > 6.0f && !crewEventsAsked()) ? 1 : 0;  // Molly calls once, after 6 seconds
-  if (&f == &kFriends[0]) {
+  const int who = &f == &kFriends[0] ? 0 : 1;
+  if (who == 0) {
     mollyEvents(t, &m);
   } else {
     // Justin shows what Molly shows.
     fx::CrewMessage molly;
     mollyEvents(t, &molly);
     m.pattern = molly.pattern;
+    if (molly.mood != 0) m.mood = static_cast<uint8_t>(1 + (molly.mood - 1 + 30) % 254);
+  }
+  if (m.pattern == kHeartbeat) m.bpm = who == 0 ? 126 : 122;
+
+  // Fireflies: each friend's clock pulled toward the other's and, while it
+  // shows Fireflies, this watch's.
+  if (fliesAt < 0.0f) {
+    flies[0].setPhase(0.3f);
+    flies[1].setPhase(0.75f);
+    fliesAt = t;
+  }
+  const float dt = t - fliesAt;
+  fliesAt = t;
+  for (int k = 0; k < 2; ++k) {
+    float others[2];
+    int n = 0;
+    others[n++] = flies[1 - k].phase();
+    if (mine.pattern == kFireflies) {
+      const float p = mine.phase / 255.0f + (t - mineAt) / fx::FireflyClock::kPeriod;
+      others[n++] = p - std::floor(p);
+    }
+    for (float s = 0.0f; s < dt; s += 0.02f) flies[k].update(0.02f < dt - s ? 0.02f : dt - s, others, n);
+  }
+  m.phase = static_cast<uint8_t>(flies[who].phase() * 255.0f);
+
+  // Hot potato: Molly starts one if asked; whoever holds it throws it here.
+  const uint32_t friendHash = fx::idHash(f.id);
+  if (potatoAskedAt >= 0.0f && t >= potatoAskedAt && !potatoStarted) {
+    potatoStarted = true;
+    simPotato.game = static_cast<uint16_t>(mine.potato.game + 1);
+    simPotato.pass = 0;
+    simPotato.holder = fx::idHash(kFriends[0].id);
+    potatoHeldAt = t;
+    potatoEndsAt = t + 11.0f;
+  }
+  if (simPotato.game != 0) {
+    const float left = potatoEndsAt - t;
+    simPotato.leftDs = static_cast<uint16_t>(left > 0.0f ? std::ceil(left * 10.0f) : 0.0f);
+    if (simPotato.holder == friendHash && simPotato.leftDs > 0 && t - potatoHeldAt > 2.0f) {
+      const uint8_t me[6] = {0x02, 0, 0, 0, 0, 0x99};
+      simPotato.holder = fx::idHash(me);
+      simPotato.pass = static_cast<uint16_t>(simPotato.pass + 1);
+      potatoHeldAt = t;
+    }
+    m.potato = simPotato;
   }
   std::memcpy(from, f.id, 6);
   *rssi = static_cast<int>(-72.0f + 22.0f * std::sin(6.2832f * (t / f.period) + f.phase));

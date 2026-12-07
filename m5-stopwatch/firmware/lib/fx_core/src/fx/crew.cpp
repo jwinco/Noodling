@@ -1,5 +1,6 @@
 #include "fx/crew.h"
 
+#include <cmath>
 #include <cstdio>
 #include <cstring>
 
@@ -9,7 +10,7 @@ namespace {
 
 constexpr uint8_t kMagic0 = 'S';
 constexpr uint8_t kMagic1 = 'W';
-constexpr uint8_t kVersion = 3;
+constexpr uint8_t kVersion = 4;
 
 constexpr const char* kNotes[kCrewNoteCount] = {
     "Where are you?", "I'm OK",       "You OK?",     "Meet at camp", "On my way",
@@ -93,7 +94,7 @@ size_t encodeCrew(const CrewMessage& m, uint8_t* out, size_t size) {
   put32(p, m.change);
   *p++ = m.sync ? 1 : 0;
   put32(p, m.calls);
-  *p++ = static_cast<uint8_t>((m.help ? 1 : 0) | (m.lost ? 2 : 0));
+  *p++ = static_cast<uint8_t>((m.help ? 1 : 0) | (m.lost ? 2 : 0) | (m.leading ? 4 : 0));
   *p++ = m.fun;
   put16(p, m.falls);
   put32(p, m.shoutTo);
@@ -107,6 +108,14 @@ size_t encodeCrew(const CrewMessage& m, uint8_t* out, size_t size) {
   *p++ = m.cueArg;
   put16(p, m.cues);
   put16(p, m.cueAgeMs);
+  *p++ = m.phase;
+  *p++ = m.bpm;
+  *p++ = m.mood;
+  put16(p, m.leads);
+  put16(p, m.potato.game);
+  put16(p, m.potato.pass);
+  put32(p, m.potato.holder);
+  put16(p, m.potato.leftDs);
   return static_cast<size_t>(p - out);
 }
 
@@ -122,6 +131,7 @@ bool decodeCrew(const uint8_t* data, size_t size, CrewMessage* m) {
   const uint8_t flags = *p++;
   m->help = (flags & 1) != 0;
   m->lost = (flags & 2) != 0;
+  m->leading = (flags & 4) != 0;
   m->fun = *p++;
   m->falls = get16(p);
   m->shoutTo = get32(p);
@@ -135,6 +145,14 @@ bool decodeCrew(const uint8_t* data, size_t size, CrewMessage* m) {
   m->cueArg = *p++;
   m->cues = get16(p);
   m->cueAgeMs = get16(p);
+  m->phase = *p++;
+  m->bpm = *p++;
+  m->mood = *p++;
+  m->leads = get16(p);
+  m->potato.game = get16(p);
+  m->potato.pass = get16(p);
+  m->potato.holder = get32(p);
+  m->potato.leftDs = get16(p);
   return true;
 }
 
@@ -161,6 +179,7 @@ void Crew::reset(const uint8_t ownId[6], const char* crewCode, uint16_t pattern)
   ownHash_ = idHash(ownId);
   eventCount_ = 0;
   pattern_ = pattern;
+  showing_ = pattern;
   change_ = 0;
   std::memcpy(changeBy_, ownId, 6);
   follow_ = false;
@@ -170,6 +189,11 @@ void Crew::reset(const uint8_t ownId[6], const char* crewCode, uint16_t pattern)
 
 void Crew::update(float dt) {
   if (cueAge_ < 60.0f) cueAge_ += dt;
+  if (potato_.playing()) {
+    potatoLeft_ -= dt;
+    if (potatoLeft_ < 0.0f) potatoLeft_ = 0.0f;
+    potato_.leftDs = static_cast<uint16_t>(std::ceil(potatoLeft_ * 10.0f));
+  }
   for (int i = 0; i < count_;) {
     members_[i].sinceHeard += dt;
     if (members_[i].sinceHeard > kForgetAfter) {
@@ -218,6 +242,15 @@ bool Crew::hear(const uint8_t id[6], int rssi, const CrewMessage& m) {
   }
   member.fun = m.fun;
   member.pattern = m.pattern;
+  member.phase = m.phase / 255.0f;
+  member.bpm = m.bpm;
+  member.mood = m.mood;
+  member.leading = m.leading;
+  member.leads = m.leads;
+  if (m.potato.game != 0 && potato_.olderThan(m.potato)) {
+    potato_ = m.potato;
+    potatoLeft_ = potato_.leftDs * 0.1f;
+  }
   member.lost = m.lost;
   if (m.falls != member.falls) {
     member.falls = m.falls;
@@ -265,6 +298,7 @@ bool Crew::hear(const uint8_t id[6], int rssi, const CrewMessage& m) {
 
 void Crew::changedPattern(uint16_t pattern) {
   pattern_ = pattern;
+  showing_ = pattern;
   ++change_;
   std::memcpy(changeBy_, ownId_, 6);
   follow_ = false;
@@ -346,12 +380,48 @@ int Crew::showing(uint16_t pattern) const {
   return n;
 }
 
+void Crew::setLeading(bool on) {
+  if (on && !leading_) ++leads_;
+  leading_ = on;
+}
+
+int Crew::leader() const {
+  for (int i = 0; i < count_; ++i) {
+    if (members_[i].leading) return i;
+  }
+  return -1;
+}
+
+void Crew::startPotato(uint32_t seed) {
+  potato_.game = static_cast<uint16_t>(potato_.game + 1);
+  potato_.pass = 0;
+  potato_.holder = ownHash_;
+  potatoLeft_ = 15.0f + static_cast<float>(seed % 250) * 0.1f;  // 15 to 40 seconds, unknown to all
+  potato_.leftDs = static_cast<uint16_t>(potatoLeft_ * 10.0f);
+}
+
+bool Crew::throwPotato(uint32_t seed) {
+  if (!holding() || count_ == 0) return false;
+  potato_.holder = idHash(members_[seed % static_cast<uint32_t>(count_)].id);
+  potato_.pass = static_cast<uint16_t>(potato_.pass + 1);
+  return true;
+}
+
+const char* Crew::potatoHolder() const {
+  if (potato_.game == 0) return "";
+  if (potato_.holder == ownHash_) return "You";
+  for (int i = 0; i < count_; ++i) {
+    if (idHash(members_[i].id) == potato_.holder) return members_[i].name;
+  }
+  return "";
+}
+
 CrewMessage Crew::message(const char* name) const {
   CrewMessage m;
   m.crew = crew_;
   std::strncpy(m.name, name, kCrewNameLength);
   m.name[kCrewNameLength] = '\0';
-  m.pattern = pattern_;
+  m.pattern = showing_;
   m.change = change_;
   m.sync = sync_;
   m.calls = calls_;
@@ -370,6 +440,12 @@ CrewMessage Crew::message(const char* name) const {
   m.cueArg = cueArg_;
   m.cues = cues_;
   m.cueAgeMs = static_cast<uint16_t>(cueAge_ > 60.0f ? 60000.0f : cueAge_ * 1000.0f);
+  m.phase = static_cast<uint8_t>(phase_ * 255.0f);
+  m.bpm = bpm_;
+  m.mood = mood_;
+  m.leading = leading_;
+  m.leads = leads_;
+  m.potato = potato_;
   return m;
 }
 

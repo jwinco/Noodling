@@ -108,6 +108,17 @@ struct PartyInfo {
   bool lostScreen = true;          // show "If lost" after a fall and a minute still
   bool waterReminder = true;       // Tally's hourly nudge to drink water
   bool easterEggs = true;          // the clock's surprises, the secret code, hot dog rain, ...
+  bool followLeader = true;        // copy the crew leader's pattern
+  bool flashlightKey = true;       // holding A on the Clock opens the Flashlight
+
+  // The swarm's shared state (the rest is in `crew`: members' phases, tempos,
+  // moods, the leader and the hot potato).
+  float fireflyPhase = 0.0f;       // this watch's firefly clock, 0 to 1
+  bool fireflyBlink = false;       // it blinked this frame
+  int leader = -1;                 // the crew member leading, or -1
+  bool leading = false;            // this watch leads
+  bool following = false;          // this watch is following the leader now
+  int mood = 0;                    // this watch's mood colour: 0 none, else 1 + hue * 254
 
   // A swarm cue playing now (fx/swarm.h), from this watch or the crew.
   int cue = 0;                     // fx::Cue; 0 for none
@@ -129,4 +140,10 @@ struct PartyInfo {
   bool funChanged = false;
   int sendCue = 0;                 // start this swarm cue (fx::Cue) for the whole crew
   int sendCueHue = 0;
+  bool toggleLead = false;         // start or stop leading
+  bool followAgain = false;        // follow the leader again after leaving by hand
+  bool startPotato = false;        // start a hot potato game, holding it
+  bool throwPotato = false;        // throw the potato on
+  bool moodChanged = false;        // `mood` was picked: send and save it
+  int bpm = 0;                     // the tempo to tell the crew; set each frame by Heartbeat
 };

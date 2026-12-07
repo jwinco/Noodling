@@ -14,7 +14,7 @@
 // not Silent.
 class SwarmPattern : public Pattern {
  public:
-  const char* name() const override { return "Swarm"; }
+  const char* name() const override { return "Swarm Cues"; }
   bool usesAudio() const override { return true; }
   bool usesCrew() const override { return true; }
   void begin(int width, int height) override;

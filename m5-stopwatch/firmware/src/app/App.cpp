@@ -49,8 +49,8 @@ enum SettingRow {
 // Settings, Features: everything that can be switched off, in case someone
 // doesn't like it or it misbehaves.
 enum FeatureRow {
-  kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
-  kFeatSaver, kFeatEggs, kFeatureRows
+  kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
+  kFeatSaver, kFeatTorch, kFeatEggs, kFeatureRows
 };
 }  // namespace
 
@@ -214,6 +214,7 @@ void App::fillSettings() {
     menu_.setItem(kFeatCrewAlerts, "Crew messages",
                   info.crewAlerts ? "On - radio stays on (uses battery)" : "Off - only in crew apps", 0.42f);
     menu_.setItem(kFeatSwarm, "Swarm cues", onOff(info.swarmCues, "On - join the crew's cues"), 0.13f);
+    menu_.setItem(kFeatFollow, "Follow the leader", onOff(info.followLeader, "On - copy the crew's leader"), 0.10f);
     menu_.setItem(kFeatHelp, "Help button", onOff(info.helpButton, "On - hold A + B for help"), 0.0f);
     menu_.setItem(kFeatFall, "Fall alert", onOff(info.fallAlert, "On - tells the crew if it falls"), 0.02f);
     menu_.setItem(kFeatLost, "Lost screen", onOff(info.lostScreen, "On - shows If Lost after a fall"), 0.08f);
@@ -221,6 +222,7 @@ void App::fillSettings() {
                   !party_.earCalibrated() ? "Set up on the phone page" : (info.earAlerts ? "On" : "Off"), 0.58f);
     menu_.setItem(kFeatWater, "Water reminder", onOff(info.waterReminder, "On - every hour"), 0.55f);
     menu_.setItem(kFeatSaver, "Battery saver", onOff(info.batterySaver, "On - dims below 20%"), 0.36f);
+    menu_.setItem(kFeatTorch, "Flashlight shortcut", onOff(info.flashlightKey, "On - hold A on the clock"), 0.16f);
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
   }
@@ -314,6 +316,7 @@ void App::menuPicked(int row) {
       case kFeatSync: party_.setSync(!party_.sync()); break;
       case kFeatCrewAlerts: party_.setCrewAlerts(!info.crewAlerts); break;
       case kFeatSwarm: party_.setFeature(Party::Feature::SwarmCues, !info.swarmCues); break;
+      case kFeatFollow: party_.setFeature(Party::Feature::FollowLeader, !info.followLeader); break;
       case kFeatHelp: party_.setFeature(Party::Feature::HelpButton, !info.helpButton); break;
       case kFeatFall: party_.setFallAlert(!info.fallAlert); break;
       case kFeatLost: party_.setFeature(Party::Feature::LostScreen, !info.lostScreen); break;
@@ -322,6 +325,7 @@ void App::menuPicked(int row) {
         break;
       case kFeatWater: party_.setFeature(Party::Feature::WaterReminder, !info.waterReminder); break;
       case kFeatSaver: party_.setBatterySaver(!info.batterySaver); break;
+      case kFeatTorch: party_.setFeature(Party::Feature::FlashlightKey, !info.flashlightKey); break;
       case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
       default: break;
     }
@@ -399,6 +403,10 @@ void App::runParty(float dt) {
     platform::saveSetting(kBrightnessKey, savedBrightness_);
   }
   if (asks.name != nullptr) setName(asks.name);
+  if (asks.follow >= 0 && static_cast<size_t>(asks.follow) < count && asks.pattern < 0) {
+    platform::logf("following the leader to pattern %d", asks.follow);
+    selectPattern(static_cast<size_t>(asks.follow));
+  }
 
   uint16_t follow = 0;
   if (party_.followPattern(&follow) && follow < count && follow != index_) {
@@ -712,6 +720,12 @@ void App::update() {
       }
       // On the Clock a tap or a press opens the home menu.
       const bool clockTapped = index_ == kClockApp && clockTap_.update(dt, touch.down);
+      // Holding A on the Clock: the Flashlight, in a hurry.
+      if (index_ == kClockApp && a == fx::ButtonEvent::Hold && party_.info().flashlightKey) {
+        category_ = -1;
+        selectPattern(kFlashlightApp, true);
+        break;
+      }
       if (index_ == kClockApp && b != fx::ButtonEvent::Hold &&
           (clockTapped || a != fx::ButtonEvent::None || b == fx::ButtonEvent::Click)) {
         showHome();

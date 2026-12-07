@@ -24,6 +24,12 @@ constexpr size_t kSwarmApp = 48;
 constexpr size_t kLighterApp = 49;
 constexpr size_t kBeesApp = 50;
 constexpr size_t kFlashlightApp = 51;
+constexpr size_t kLeaderApp = 52;
+constexpr size_t kFirefliesApp = 53;
+constexpr size_t kHeartbeatApp = 54;
+constexpr size_t kMoodRingApp = 55;
+constexpr size_t kConstellationApp = 56;
+constexpr size_t kPotatoApp = 57;
 
 // A group of apps in the Totem OS menu. Its apps are indices into
 // allPatterns(), in the order the buttons step through them.

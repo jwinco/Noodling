@@ -33,18 +33,13 @@ Ideas from the owner, December 2026, not started yet.
   phone link.
 
 ## More swarm ideas (December 2026)
-Built so far: Swarm cues (pulse, wave, countdown, lighters up, bees,
-colour), the Lighter and the Bees. Not built yet:
-- **Fireflies:** every watch blinks on its own, and each one nudges its
-  timing toward the blinks it hears, so the crew drifts into blinking in
-  unison over half a minute, as real fireflies do.
-- **Hot potato:** a glowing ball passes from watch to watch at random; whoever
-  holds it when the drop hits (or the timer runs out) gets the confetti.
-- **Mood ring:** each watch picks a colour, and every screen shows the blend
-  of the crew's colours.
-- **Crew heartbeat:** all watches pulse at the crew's average tempo from
-  their beat trackers, so the swarm keeps time even where the music is quiet.
-- **Constellation:** each friend is a star, brighter the closer they are,
-  joined by lines, a calmer way to see who is around than the radar.
-- **Follow the leader:** one watch is the leader; everyone else mirrors its
-  pattern, colour and brightness live.
+All built: Swarm cues (pulse, wave, countdown, lighters up, bees, colour),
+the Lighter, the Bees, Follow the Leader, Fireflies, Heartbeat, Mood Ring,
+Constellation and Hot Potato (apps 48 to 57, in the Swarm group).
+Still open, smaller follow-ons:
+- **Follow the leader, brightness and colour too:** today followers copy
+  the leader's pattern only.
+- **Hot potato on the drop:** go off when the beat tracker hears a drop,
+  rather than after a hidden time.
+- **Fireflies on any pattern:** blink the whole screen's edge in step with
+  the crew's fireflies whatever pattern is showing.

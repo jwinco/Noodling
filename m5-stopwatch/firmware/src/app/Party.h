@@ -32,6 +32,7 @@ class Pattern;
 //   saver    battery saver               lost     "if lost": name|phone|email|camp
 //   timers   the timers (fx::TimerList)  tally    water,drinks,given,got,when
 //   bdays    birthdays                   lat lon  where, in millionths of a degree
+//   mood     the mood colour, 0 for none
 //   bsn, bs0 to bs39  Bounce Sesh: how many sessions ever, and the last 40
 class Party {
  public:
@@ -41,6 +42,7 @@ class Party {
     int step = 0;            // +1 next, -1 previous
     int brightness = -1;     // percent
     const char* name = nullptr;
+    int follow = -1;         // the leader's pattern: select it without telling the crew
   };
 
   void begin(const char* name, uint16_t pattern);
@@ -87,7 +89,7 @@ class Party {
   void setCrewAlerts(bool on);
   void setBatterySaver(bool on);
   // Switches a feature on or off (Settings, Features), and saves it.
-  enum class Feature { SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs };
+  enum class Feature { SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }
   const char* crewCode() const { return crewCode_; }
@@ -160,6 +162,15 @@ class Party {
   void playCue(int cue, int hue, float age, const char* from);
   void setFeatureField(Feature feature, bool on);
   void startCue(int cue, int hue);
+  void runSwarm(float dt, uint16_t patternIndex);
+  uint32_t seed();
+  fx::FireflyClock firefly_;
+  uint16_t lastShowing_ = 0xFFFF;
+  uint32_t declinedLeader_ = 0;  // the leader whose lead was left by hand
+  uint16_t declinedLeads_ = 0;   // and their lead count then
+  uint16_t potatoGame_ = 0;
+  bool potatoPlaying_ = false;
+  uint8_t ownId_[6] = {};
   bool crowd11_ = false;
   char lost_[160] = "";
   char lostFields_[4][64] = {};

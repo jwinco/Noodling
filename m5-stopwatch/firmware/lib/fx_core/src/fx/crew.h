@@ -20,12 +20,17 @@
 //  - meets:  a meet-up spot, typed on the phone page
 //  - cues:   a swarm cue (fx/swarm.h) for every crew watch to do at once,
 //            with how long ago it started so late hearers join in step
+//  - leads:  it started leading (follow the leader)
+// and the swarm's state: its firefly phase, its tempo, its mood colour,
+// whether it is leading, and the newest hot potato it knows of.
 // and as plain state: `help` while its owner has asked for help, `lost`
 // while it lies still after a fall, and its fun level.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "fx/swarm.h"
 
 namespace fx {
 
@@ -69,11 +74,17 @@ struct CrewMessage {
   uint8_t cueArg = 0;                    // Colour: the hue, 0 to 255
   uint16_t cues = 0;
   uint16_t cueAgeMs = 0;                 // how long ago the cue started
+  uint8_t phase = 0;                     // its firefly clock, 0 to 255 for 0 to 1
+  uint8_t bpm = 0;                       // its tempo while it shows Heartbeat, else 0
+  uint8_t mood = 0;                      // its mood colour: 0 none, else 1 + hue * 254
+  bool leading = false;                  // others follow its pattern
+  uint16_t leads = 0;
+  Potato potato;
 };
 
 // The size of an encoded message, which fits easily in one radio packet.
 constexpr size_t kCrewMessageSize =
-    2 + 1 + 4 + kCrewNameLength + 2 + 4 + 1 + 4 + 1 + 1 + 2 + 4 + 2 + 4 + 1 + 2 + kMeetLength + 2 + 1 + 1 + 2 + 2;
+    2 + 1 + 4 + kCrewNameLength + 2 + 4 + 1 + 4 + 1 + 1 + 2 + 4 + 2 + 4 + 1 + 2 + kMeetLength + 2 + 1 + 1 + 2 + 2 + 1 + 1 + 1 + 2 + 2 + 2 + 4 + 2;
 
 // Writes `message` into `out`. Returns the bytes written, or 0 if `size` is too
 // small.
@@ -101,6 +112,11 @@ struct CrewMember {
   uint8_t fun = 0;
   uint16_t falls = 0, shouts = 0, notes = 0, meets = 0, cues = 0;  // as last heard
   uint16_t pattern = 0;                 // the pattern it is showing
+  float phase = 0.0f;                   // its firefly clock, as last heard
+  int bpm = 0;
+  int mood = 0;                         // 0 none, else 1 + hue * 254
+  bool leading = false;
+  uint16_t leads = 0;
   char meet[kMeetLength + 1] = "";
 };
 
@@ -132,6 +148,9 @@ class Crew {
 
   // This watch's pattern was changed by its own buttons (or the phone).
   void changedPattern(uint16_t pattern);
+  // The pattern this watch shows now, however it got there (following the
+  // leader, a cue): what the others are told it shows.
+  void setShowing(uint16_t pattern) { showing_ = pattern; }
 
   // The pattern a newer change in the crew asks for, once, if sync is on.
   // Returns false when there is nothing new to follow.
@@ -162,6 +181,23 @@ class Crew {
   int size() const { return count_ + 1; }
   // How many crew members are showing `pattern`.
   int showing(uint16_t pattern) const;
+
+  // The swarm's state this watch sends.
+  void setPhase(float phase) { phase_ = phase; }
+  void setBpm(int bpm) { bpm_ = static_cast<uint8_t>(bpm < 0 ? 0 : (bpm > 255 ? 255 : bpm)); }
+  void setMood(int mood) { mood_ = static_cast<uint8_t>(mood < 0 ? 0 : (mood > 255 ? 255 : mood)); }
+  void setLeading(bool on);
+  bool leading() const { return leading_; }
+  // The member leading, or -1.
+  int leader() const;
+
+  // Hot potato. `seed` picks the hidden time and whom it is thrown to.
+  const Potato& potato() const { return potato_; }
+  bool holding() const { return potato_.playing() && potato_.holder == ownHash_; }
+  void startPotato(uint32_t seed);
+  bool throwPotato(uint32_t seed);  // false if not holding it, or nobody to throw to
+  // Who holds it: "You", a member's name, or "" if no one known.
+  const char* potatoHolder() const;
   void setHelp(bool on) { help_ = on; }
   void setLost(bool on) { lost_ = on; }
   void setFun(int level) { fun_ = static_cast<uint8_t>(level < 0 ? 0 : (level > 11 ? 11 : level)); }
@@ -184,6 +220,7 @@ class Crew {
   uint32_t crew_ = 0;
   bool sync_ = false;
   uint16_t pattern_ = 0;
+  uint16_t showing_ = 0;
   uint32_t change_ = 0;
   uint8_t changeBy_[6] = {};  // whose change it was, to break ties
   bool follow_ = false;
@@ -204,6 +241,12 @@ class Crew {
   uint32_t shoutTo_ = 0, noteTo_ = 0;
   uint8_t note_ = 0;
   char meet_[kMeetLength + 1] = "";
+  float phase_ = 0.0f;
+  uint8_t bpm_ = 0, mood_ = 0;
+  bool leading_ = false;
+  uint16_t leads_ = 0;
+  Potato potato_;
+  float potatoLeft_ = 0.0f;  // seconds, while playing
   uint8_t cue_ = 0, cueArg_ = 0;
   uint16_t cues_ = 0;
   float cueAge_ = 0.0f;

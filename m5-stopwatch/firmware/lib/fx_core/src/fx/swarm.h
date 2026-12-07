@@ -48,3 +48,46 @@ float cueLength(Cue cue, int size);
 constexpr float kWaveStep = 0.25f;
 
 }  // namespace fx
+
+namespace fx {
+
+// Fireflies: each watch blinks on its own clock, and nudges it toward the
+// blinks it hears, so a crew falls into blinking together over half a
+// minute, as real fireflies do (a Kuramoto oscillator).
+class FireflyClock {
+ public:
+  static constexpr float kPeriod = 1.2f;   // seconds between blinks
+  static constexpr float kPull = 0.9f;     // how hard others pull, per second
+
+  // Moves on `dt` seconds, pulled toward `others` phases (0 to 1) heard now.
+  // Returns true when this watch blinks (its phase wraps).
+  bool update(float dt, const float* others, int count);
+  float phase() const { return phase_; }
+  void setPhase(float p) { phase_ = p - static_cast<float>(static_cast<int>(p)); }
+
+ private:
+  float phase_ = 0.0f;
+};
+
+// How in step a group of phases (0 to 1) is: 1 all together, 0 scattered.
+float phaseTogether(const float* phases, int count);
+
+// The average of hues (0 to 1) round the colour wheel, and how much they
+// agree (0 all over the wheel, 1 the same).
+float meanHue(const float* hues, int count, float* agreement);
+
+// Hot potato: one watch holds it; tapping or shaking throws it to another.
+// When the hidden time runs out, whoever holds it is burned. Every watch
+// passes on the newest state it has heard, so all agree on who holds it.
+struct Potato {
+  uint16_t game = 0;     // which game; 0 for none yet
+  uint16_t pass = 0;     // how many throws this game
+  uint32_t holder = 0;   // idHash() of the watch holding it
+  uint16_t leftDs = 0;   // tenths of a second left; 0 once burned
+
+  bool playing() const { return game != 0 && leftDs > 0; }
+  // Whether `other` is newer news than this.
+  bool olderThan(const Potato& other) const;
+};
+
+}  // namespace fx
