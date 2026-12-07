@@ -118,8 +118,21 @@ int runApp(bool* running) {
   const char* shotPath = std::getenv("STOPWATCH_SHOT");
   const long shotFrame = envLong("STOPWATCH_SHOT_FRAME", 90);
 
+  // STOPWATCH_SHOT_COUNT=<n>: save n frames in a row; STOPWATCH_SHOT must
+  // then hold a printf pattern such as frames/f%03d.bmp.
+  const long shotCount = envLong("STOPWATCH_SHOT_COUNT", 0);
+
   while (*running) {
     loop();
+    if (shotPath != nullptr && shotCount > 0 &&
+        static_cast<long>(app().frameCount()) >= shotFrame) {
+      const long i = static_cast<long>(app().frameCount()) - shotFrame;
+      char path[512];
+      std::snprintf(path, sizeof(path), shotPath, static_cast<int>(i));
+      if (!saveBmp(app().canvas(), path)) std::_Exit(1);
+      if (i + 1 >= shotCount) std::_Exit(0);
+      continue;
+    }
     if (shotPath != nullptr && static_cast<long>(app().frameCount()) >= shotFrame) {
       const bool ok = saveBmp(app().canvas(), shotPath);
       std::printf("%s %s\n", ok ? "saved" : "FAILED to save", shotPath);
