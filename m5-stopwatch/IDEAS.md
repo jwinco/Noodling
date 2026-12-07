@@ -10,14 +10,10 @@ Ideas from the owner, December 2026, not started yet.
   out of range.
 
 ## Lost mode lock
-- Today: after a fall and a minute lying still it shows the If Lost screen,
-  but any button press dismisses it, and a finder could then use the menus.
-- Idea: lock the watch on the If Lost screen (buttons and touch do nothing)
-  until the owner unlocks it, for example with a button combination or
-  from their own phone page.
-- Idea: also lock automatically after X minutes of no movement and no phone
-  connection, but only in a "party mode" that can be switched off, so it
-  doesn't lock while sitting on a desk at home.
+Built in update 15 (December 2026): the lost lock with an unlock code of A
+and B presses, Unlock on the phone page, and party mode auto-lock. Still
+open: a PIN for the phone link, so only the owner's phone can unlock (see
+below).
 
 ## Private crews and Bluetooth
 - Today the crew radio (ESP-NOW, not Bluetooth) joins anyone with the same

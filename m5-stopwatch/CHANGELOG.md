@@ -1,17 +1,71 @@
-# Totem OS: every update
+# Boise B14 Party Puck: every update
 
 Everything that has changed, newest first. Each update lists what is
 **new**, what **changed** and what was **fixed**, and links the guide (PDF)
 as it was at that update. The guide's second page always shows the latest
 update.
 
-Totem OS is built on Justin Belcher's
+The Boise B14 Party Puck (called Totem OS until update 15) is built on Justin Belcher's
 [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch) (MIT).
 
 Nothing here has been tried on a real watch yet (December 2026): everything
 is checked in the simulator and by the automatic tests.
 
 ---
+
+## Update 15 - 7 December 2026: the lost lock, and a new name
+
+Guide: [guide-history/Party-Puck-Guide-update-15.pdf](guide-history/Party-Puck-Guide-update-15.pdf) (21 pages)
+
+**New**
+- **A new name:** the **Boise B14 Party Puck** ("Party Puck" for short).
+  It's on the home menu, About, the guide, the phone page, the installer and
+  every document.
+- **Lost lock:** choose an unlock code of 4 to 8 presses of A and B on the
+  phone page. When lost mode starts, the watch locks on the If Lost screen
+  with a padlock: a finder can read who to return it to but can't use it.
+  Turning it off and on stays locked.
+- **Unlocking:** press the code on the watch (a dot lights for each press;
+  a wrong code does nothing), or tap **Unlock my watch** on the phone page.
+  "UNLOCKED, Welcome back", then the clock.
+- **Party mode auto-lock:** optionally lock after 15, 30, 60 or 120 minutes
+  lying still with no phone connected, even without a fall. The screen then
+  says "Lost?".
+- Two new switches in Settings, Features: **Lost lock** (on) and **Party
+  mode auto-lock** (off until you choose a time).
+- Phone page: a **Lost lock** section (save or clear the code, unlock, party
+  mode's time, and whether the watch is locked or has a code). The watch
+  alerts the phone "Your Puck locked itself".
+- Phone commands `lockcode ABBA`, `unlock` and `autolock 30`, for Bluetooth
+  terminal apps.
+- Guide: a step by step page, "If it falls off, or you lose it", with
+  pictures of setting it up, the crew's fall alert, the locked screen, the
+  code dots and unlocking.
+- Animation `previews/totem-os/lost-lock.gif`.
+- Automatic tests for the unlock code, the code entry and party mode's
+  timing, and for the three new phone commands.
+- Storage: flash 28.0% (1,833,191 bytes), memory 61.7% (202,084 bytes).
+  The visualizers-only build is unchanged: flash 14.6%, memory 47.2%.
+
+**Changed**
+- The watch shows up over Bluetooth as **Puck** and your name (it was
+  Totem).
+- Alerts say "Your Puck fell!", "Molly's Puck fell" and "Your Puck locked
+  itself".
+- If Lost: "Thank you!" sits beside the padlock while locked; the header
+  says "Lost?" instead of "I fell off!" when party mode locked it.
+- Find: "WATCH FELL" now reads "WATCH LOST".
+- While locked, the phone page can only unlock, set the time or ask how the
+  watch is set up, and swarm cues don't play. Holding A and B for help still
+  works.
+- The guide is now `Party-Puck-Guide.pdf` (older copies keep their Totem OS
+  names in guide-history).
+- Guide and README: new menu pictures and the menu animation retaken with
+  the new name; the Features, Settings and phone tables list the lock.
+
+**Fixed**
+- The guide didn't show where and how the If Lost screen comes up, or what
+  happens after a fall: the new step by step page does.
 
 ## Update 14 - 7 December 2026: the Swarm group finished
 

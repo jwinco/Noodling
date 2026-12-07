@@ -1,6 +1,6 @@
 {
-  "name": "Totem remote",
-  "short_name": "Totem",
+  "name": "Party Puck remote",
+  "short_name": "Party Puck",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

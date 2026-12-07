@@ -92,7 +92,7 @@ void FindPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   os::text(canvas, &fonts::FreeSans12pt7b, os::hsv(0.0f, 0.0f, 0.8f), how, cx, cy + R * 0.13f);
   if (m.help || m.lost) {
     os::pill(canvas, cx, cy + R * 0.30f, R * 0.7f, R * 0.14f, os::hsv(m.help ? 0.0f : 0.08f, 1.0f, 0.9f), TFT_WHITE,
-             m.help ? "NEEDS HELP" : "WATCH FELL", &fonts::FreeSansBold9pt7b);
+             m.help ? "NEEDS HELP" : "WATCH LOST", &fonts::FreeSansBold9pt7b);
   } else if (m.fun > 0) {
     std::snprintf(line, sizeof(line), "fun level %d", m.fun);
     os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.83f, 0.5f, 0.9f), line, cx, cy + R * 0.30f);

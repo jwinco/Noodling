@@ -92,7 +92,7 @@ Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
 | 57 | Hot Potato | The potato and the START button throb on each beat; its jitter and smoke follow how long it has been held, not the music. |
 
 Not beat-reactive, on purpose (the owner's exception, December 2026): the
-Totem OS **Clock** (36), and Molly's **Breathe** (37) and **Meditate** (38).
+Party Puck **Clock** (36), and Molly's **Breathe** (37) and **Meditate** (38).
 They are a watch face and calm tools, so they ignore the music and keep the
 microphone off. They follow the guides otherwise: slow, eased motion, soft
 glowing colour, no sudden changes. Breathe's lotus opens and closes with a

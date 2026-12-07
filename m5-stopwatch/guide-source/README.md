@@ -4,7 +4,7 @@
 the simulator machine's Playwright:
 
 ```bash
-node topdf.js "$PWD/guide.html" "$PWD/../Totem-OS-Guide.pdf" /tmp/full.png
+node topdf.js "$PWD/guide.html" "$PWD/../Party-Puck-Guide.pdf" /tmp/full.png
 ```
 
 `img/` holds the watch pictures (from the simulator) and `phone/` the

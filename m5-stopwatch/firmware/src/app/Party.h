@@ -10,6 +10,7 @@
 #include "fx/crew.h"
 #include "fx/fall.h"
 #include "fx/flight.h"
+#include "fx/lock.h"
 #include "fx/party.h"
 #include "fx/timers.h"
 #include "patterns/PartyInfo.h"
@@ -33,6 +34,8 @@ class Pattern;
 //   timers   the timers (fx::TimerList)  tally    water,drinks,given,got,when
 //   bdays    birthdays                   lat lon  where, in millionths of a degree
 //   mood     the mood colour, 0 for none
+//   lockCode the lost lock's code (A and B)  locked   1 while locked
+//   autoMin  party mode's minutes before it locks
 //   bsn, bs0 to bs39  Bounce Sesh: how many sessions ever, and the last 40
 class Party {
  public:
@@ -72,8 +75,10 @@ class Party {
 
   // Help, as holding both buttons asks for or calls off.
   void toggleHelp();
-  // Someone pressed a button: lost mode ends.
+  // Someone pressed a button: lost mode ends, unless it is locked.
   void found();
+  // A press of A or B on the locked screen, toward the unlock code.
+  void lockPress(char button);
   // Over a pattern, a pop-up for a few seconds (Easter eggs use it).
   void showAlert(const char* line1, const char* line2, uint16_t colour);
 
@@ -89,7 +94,9 @@ class Party {
   void setCrewAlerts(bool on);
   void setBatterySaver(bool on);
   // Switches a feature on or off (Settings, Features), and saves it.
-  enum class Feature { SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey };
+  enum class Feature {
+    SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock
+  };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }
   const char* crewCode() const { return crewCode_; }
@@ -163,6 +170,11 @@ class Party {
   void setFeatureField(Feature feature, bool on);
   void startCue(int cue, int hue);
   void runSwarm(float dt, uint16_t patternIndex);
+  void lock();
+  void unlock();
+  char lockCode_[12] = "";
+  fx::CodeEntry codeEntry_;
+  float sincePhone_ = 0.0f;   // seconds since a phone was last connected
   uint32_t seed();
   fx::FireflyClock firefly_;
   uint16_t lastShowing_ = 0xFFFF;

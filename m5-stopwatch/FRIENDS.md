@@ -1,9 +1,9 @@
-# The totem: a guide for friends
+# The Boise B14 Party Puck: a guide for friends
 
 Light patterns that dance to the music, worn as a pin at shows, for the
 **M5Stack StopWatch** (model C152). There are two versions:
 
-- **Totem OS** (the full build): a clock, menus, settings, all the light
+- **Party Puck** (the full build): a clock, menus, settings, all the light
   shows, breathing and meditation, and tools for a night out with your
   crew: find each other, sync your lights, track your dancing and your
   ears, check set times, and follow a friend's flight into Boise.
@@ -35,7 +35,7 @@ guide's second page shows the latest.
 
 1. On a computer, open the installer page in Chrome or Edge:
    **https://jwinco.github.io/Noodling/install/**
-2. Plug the watch in. Click **Install Totem OS** (or **Install the
+2. Plug the watch in. Click **Install Party Puck** (or **Install the
    visualizers**), pick the watch from the list, then **Install**.
 3. Wait about a minute. The watch restarts with the patterns.
 
@@ -45,7 +45,7 @@ settings (name, crew, set times) are kept.
 ## 2. Connect your phone
 
 1. Open **https://jwinco.github.io/Noodling/phone/** (on iPhone, in Bluefy).
-2. Tap **Connect to my watch** and pick **Totem** with your name from the
+2. Tap **Connect to my watch** and pick **Puck** with your name from the
    list. Keep the watch close.
 3. Type your **name** (friends see it on their watches) and tap **Save**.
 
@@ -57,7 +57,7 @@ signal (only flight look-ups and sunrise times need internet). On Android,
 Chrome's menu then **Add to Home screen** gives you an app icon. On iPhone,
 open it once in Bluefy, then try it in flight mode to be sure it opens.
 
-## Using the watch (Totem OS)
+## Using the watch (Party Puck)
 
 It starts on the **clock**. Tap it, or press a button, for the menu.
 
@@ -172,8 +172,8 @@ The rest of the Swarm group:
 Don't like something, or it's acting up? **Settings, Features** has an
 on/off switch for each feature: crew sync, crew messages, swarm cues,
 follow the leader, the help button, the fall alert, the lost screen, ear
-warnings, the water reminder, the battery saver, the flashlight shortcut
-and the Easter eggs. Tap one to switch it.
+warnings, the water reminder, the battery saver, the flashlight shortcut,
+the lost lock, party mode auto-lock and the Easter eggs. Tap one to switch it.
 **Settings, Show in menu** hides whole groups you don't use (tap a group to
 hide it, again to show it). Everything is remembered.
 
@@ -184,15 +184,56 @@ red, which keeps your eyes used to the dark; tap again for white. The
 brightness goes back to normal when you leave. Full white uses a lot of
 battery, so don't leave it on.
 
-## If it falls off
+## If it falls off, or you lose it
 
-On the phone page, fill in **If lost, return to** (name, phone, email,
-camp). It's in the **If Lost** app, and your camp shows on the clock. If the
-watch drops and then lies still, your crew's watches say so, and after a
-minute it shows those details by itself until someone presses a button. If
-you lose it, **Find my watch** on the phone page (when it's in Bluetooth
-range) or **SHOUT** on a friend's **Find** makes it strobe. The fall alert
-can be fooled now and then; turn it off in Settings, Features if it bothers you.
+**Set it up first,** on the phone page:
+
+1. Under **If lost, return to**, fill in your name, phone, email and camp
+   (or address), and tap **Save**. They're in the **If Lost** app (Crew
+   menu), and your camp shows on the clock.
+2. Under **Lost lock**, choose an **unlock code**: 4 to 8 presses of A and
+   B, like `ABBA` (B is the top right button, A the other). Tap **Save
+   code**. Write it down somewhere safe. Without a code, the watch never
+   locks.
+3. Optional: under **Party mode**, pick how long the watch may lie still
+   with no phone nearby before it locks by itself (15 minutes to 2 hours).
+   Leave it off at home, where the watch sits on a desk.
+
+**What happens when it falls:**
+
+1. **The moment it drops,** every crew watch in range pops up "(your name)'s
+   totem fell! Find shows how close", and your phone page says "Your totem
+   fell!". In **Find** your watch is marked **WATCH LOST**.
+2. **If you pick it up within a minute,** that's the end of it.
+3. **If it lies still for a minute,** it switches to the **If Lost** screen
+   by itself: "I fell off! Please return me to", then your name in big
+   letters, your phone, email and camp, and a slowly glowing ring so it's
+   easy to spot on the ground. It stays on, and keeps telling the crew.
+4. **With an unlock code set, it also locks.** A padlock shows at the
+   bottom. Whoever finds it can read your details, but the buttons and the
+   screen do nothing, and turning it off and on comes back locked.
+5. **To unlock it:** press your code on the buttons. After the first press,
+   "Owner: your code" and dots show how many presses it has. Wrong presses
+   don't matter: it unlocks as soon as the last presses match. Or open the
+   phone page and tap **Unlock my watch**.
+6. **Without a code,** any button press puts the If Lost screen away.
+
+**Party mode:** if the watch lies still with no phone connected for the time
+you chose, it locks the same way, with "Lost?" on top instead of "I fell
+off!".
+
+**Finding it:** **Find my watch** on the phone page (in Bluetooth range), or
+**SHOUT** on a friend's **Find**, makes it strobe. Holding A and B for 2
+seconds still asks the crew for help, even when locked.
+
+**Switches** (Settings, Features): **Fall alert** (the crew and phone
+alerts), **Lost screen** (the If Lost screen coming up by itself), **Lost
+lock**, and **Party mode auto-lock**. The fall alert can be fooled now and
+then; turn it off if it bothers you.
+
+**Good to know:** the phone page has no PIN yet, so someone who opens the
+phone page next to your locked watch could tap Unlock. The code on the
+buttons is the safer key.
 
 ## Timers, Bounce Sesh and the rest
 

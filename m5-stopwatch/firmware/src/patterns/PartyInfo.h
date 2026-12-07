@@ -110,6 +110,16 @@ struct PartyInfo {
   bool easterEggs = true;          // the clock's surprises, the secret code, hot dog rain, ...
   bool followLeader = true;        // copy the crew leader's pattern
   bool flashlightKey = true;       // holding A on the Clock opens the Flashlight
+  bool lostLock = true;            // lost mode locks the watch, once a code is set
+  bool autoLock = false;           // party mode: lock when left still with no phone
+
+  // The lost lock (fx/lock.h).
+  bool locked = false;             // only the owner's code or phone unlocks it
+  bool lockCodeSet = false;        // a code has been chosen on the phone page
+  int lockPresses = 0;             // presses so far, for dots on the screen
+  float lockHint = 0.0f;           // seconds to keep showing "enter your code"
+  bool lostByFall = true;          // lost mode came from a fall, not party mode
+  int autoLockMinutes = 30;
 
   // The swarm's shared state (the rest is in `crew`: members' phases, tempos,
   // moods, the leader and the hot potato).

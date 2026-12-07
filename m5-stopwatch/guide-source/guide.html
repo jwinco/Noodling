@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Totem OS</title>
+<html lang="en"><head><meta charset="utf-8"><title>Party Puck</title>
 <style>
 @page { size: Letter; margin: 0; }
 * { box-sizing: border-box; }
@@ -14,7 +14,7 @@ ul { margin: 4px 0 8px 18px; padding: 0; }
 li { margin: 2px 0; }
 .foot { position: absolute; bottom: 0.35in; left: 0.65in; right: 0.65in; font-size: 8.5pt; color: #888; display: flex; justify-content: space-between; }
 .cover { background: radial-gradient(circle at 50% 35%, #3a0d4a 0%, #0b0b16 70%); color: #fff; text-align: center; }
-.cover h1 { color: #fff; font-size: 44pt; margin-top: 0.25in; letter-spacing: 1px; }
+.cover h1 { color: #fff; font-size: 40pt; line-height: 1.1; margin-top: 0.15in; letter-spacing: 1px; }
 .cover .tag { font-size: 15pt; color: #ffb6f0; margin-bottom: 0.25in; }
 .cover .sub { color: #cfd3ff; font-size: 11pt; max-width: 6in; margin: 0 auto; }
 .collage { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0.3in auto; width: 6.6in; }
@@ -47,7 +47,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
 
 <!-- 1 cover -->
 <div class="page cover">
-  <h1>TOTEM OS</h1>
+  <h1>BOISE B14<br>PARTY PUCK</h1>
   <div class="tag">A beat-reactive light show you wear, with a crew radio, a clock and a pile of party tools</div>
   <div class="collage">
     <img class="watch" src="img/warp.png"><img class="watch" src="img/rose.png"><img class="watch" src="img/gate.png"><img class="watch" src="img/fun.png">
@@ -56,56 +56,51 @@ table.tight td, table.tight th { padding: 2px 6px; }
   </div>
   <p class="sub">For the M5Stack StopWatch. Built on Justin Belcher's open-source Stopwatch firmware
   (github.com/jkbelcher/Stopwatch). Free to install, free to change.</p>
-  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 14 · December 2026</p>
+  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 15 · December 2026</p>
 </div>
 
 <!-- what's new -->
 <div class="page">
-  <h2>What's new in update 14</h2>
+  <h2>What's new in update 15</h2>
   <p>Every update, with what's new, what changed and what was fixed, is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, in the m5-stopwatch folder), and every past copy of this guide is kept in its
   <b>guide-history</b> folder.</p>
   <h3>New</h3>
   <table class="tight">
-    <tr><td style="width:26%"><b>Follow the Leader</b></td><td>Tap LEAD and every friend's watch switches to whatever you pick</td></tr>
-    <tr><td><b>Fireflies</b></td><td>The crew's watches fall into blinking together</td></tr>
-    <tr><td><b>Heartbeat</b></td><td>One heart beating at the crew's average tempo</td></tr>
-    <tr><td><b>Mood Ring</b></td><td>Pick a mood colour; see the crew's blended</td></tr>
-    <tr><td><b>Constellation</b></td><td>Friends as stars, nearer and brighter the closer they are</td></tr>
-    <tr><td><b>Hot Potato</b></td><td>Throw it before it goes off; everyone sees who got burned</td></tr>
-    <tr><td><b>Utilities group</b></td><td>Flashlight, Timers and Stopwatch together in the menu</td></tr>
-    <tr><td><b>Flashlight shortcut</b></td><td>Hold A on the clock</td></tr>
-    <tr><td><b>New switches</b></td><td>Settings, Features: Follow the leader and Flashlight shortcut</td></tr>
-    <tr><td><b>Phone page</b></td><td>Buttons to open each Swarm app, and a Flashlight button</td></tr>
-    <tr><td><b>Guide</b></td><td>This page, a "More Swarm apps" page, a phone page for Swarm and Flashlight</td></tr>
+    <tr><td style="width:26%"><b>A new name</b></td><td>It's now the <b>Boise B14 Party Puck</b> ("Party Puck" for short), on the menu, About, this guide, the phone page and the installer</td></tr>
+    <tr><td><b>Lost lock</b></td><td>Choose an unlock code of A and B presses on the phone page. When the watch goes into lost mode it locks on the If Lost screen: whoever finds it can read who to return it to but can't use it</td></tr>
+    <tr><td><b>Unlocking</b></td><td>Press your code on the watch, or tap <b>Unlock my watch</b> on the phone page. Turning it off and on stays locked</td></tr>
+    <tr><td><b>Party mode</b></td><td>Optional: lock after 15, 30, 60 or 120 minutes lying still with no phone connected, even without a fall</td></tr>
+    <tr><td><b>New switches</b></td><td>Settings, Features: <b>Lost lock</b> (on) and <b>Party mode auto-lock</b> (off)</td></tr>
+    <tr><td><b>Phone page</b></td><td>A <b>Lost lock</b> section: save or clear the code, unlock, party mode, and whether the watch is locked</td></tr>
+    <tr><td><b>Phone commands</b></td><td><code>lockcode ABBA</code>, <code>unlock</code>, <code>autolock 30</code> for Bluetooth terminal apps</td></tr>
+    <tr><td><b>Guide</b></td><td>A step by step "If it falls off, or you lose it" page, and the lost-lock animation on GitHub</td></tr>
   </table>
   <h3>Changed</h3>
   <table class="tight">
-    <tr><td style="width:26%"><b>Menu</b></td><td>Swarm holds everything the crew does together. Festival is Set Times and Tally; Wellness is Breathe, Meditate and Ear Guard</td></tr>
-    <tr><td><b>Swarm Cues</b></td><td>The Swarm app's new name</td></tr>
-    <tr><td><b>Crew radio</b></td><td>A new version of the crew message: everyone needs this update to play the new Swarm apps together</td></tr>
-    <tr><td><b>Pictures</b></td><td>New Features and phone page pictures</td></tr>
+    <tr><td style="width:26%"><b>Bluetooth name</b></td><td>The watch now shows up as <b>Puck</b> and your name when you connect</td></tr>
+    <tr><td><b>Alerts</b></td><td>"Your Puck fell!", "Molly's Puck fell", "Your Puck locked itself"</td></tr>
+    <tr><td><b>If Lost screen</b></td><td>Says "Lost?" instead of "I fell off!" when party mode locked it; "Thank you!" sits beside a padlock when locked</td></tr>
+    <tr><td><b>Find</b></td><td>"WATCH FELL" now reads "WATCH LOST"</td></tr>
+    <tr><td><b>While locked</b></td><td>The phone page can only unlock, set the time or ask how the watch is set up; swarm cues don't play</td></tr>
   </table>
   <h3>Fixed</h3>
   <table class="tight">
-    <tr><td style="width:26%"><b>Guide</b></td><td>The buttons table said holding A on the clock opens the menu; the Settings table was missing the new switches; Add to Home screen on Android was missing</td></tr>
+    <tr><td style="width:26%"><b>Guide</b></td><td>It didn't show where and how the If Lost screen comes up: the new step by step page does</td></tr>
   </table>
-  <h3>Since the last update you may have</h3>
-  <p>Updates 12 and 13 added Swarm Cues, the Lighter and Bees, a phone page that works with no signal, an on/off switch
-  for every feature, hiding menu groups, and the Flashlight.</p>
-  <div class="foot"><span>Totem OS</span><span>2</span></div>
+  <div class="foot"><span>Party Puck</span><span>2</span></div>
 </div>
 
 <!-- 2 what it is -->
 <div class="page">
   <h2>What it is</h2>
   <p>The <b>M5Stack StopWatch</b> is a small round watch with a bright 466 x 466 pixel screen, a microphone, a motion
-  sensor, a touch screen, two buttons, Bluetooth, Wi-Fi and a battery. Totem OS turns it into a totem pin you wear at
+  sensor, a touch screen, two buttons, Bluetooth, Wi-Fi and a battery. Party Puck turns it into a totem pin you wear at
   shows: the lights listen to the music and hit on every kick drum, and the watch keeps your crew together.</p>
   <h3>Two ways to run it</h3>
   <table>
     <tr><th style="width:28%">Visualizers only</th><td>Just the 31 light shows. B is next, A is previous. Simple, nothing to set up.</td></tr>
-    <tr><th>Totem OS (full)</th><td>Everything: the light shows in menus, a clock, Settings, the crew radio, the phone remote,
+    <tr><th>Party Puck (full)</th><td>Everything: the light shows in menus, a clock, Settings, the crew radio, the phone remote,
       safety features, timers, games and Easter eggs.</td></tr>
   </table>
   <h3>Highlights</h3>
@@ -127,7 +122,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="box"><b>Honest status:</b> everything here runs in the simulator and passes over 300 automatic tests, but it has
   not yet been tried on a real watch. Expect some tuning once it is: the beat detector in a loud club, battery life,
   the radio range in a crowd, and the fall and bounce sensors.</div>
-  <div class="foot"><span>Totem OS</span><span>3</span></div>
+  <div class="foot"><span>Party Puck</span><span>3</span></div>
 </div>
 
 <!-- 3 using the watch -->
@@ -163,7 +158,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <p class="small">Brightness, dark or light theme, Silent (no pop-ups or cues), Bluetooth, Wi-Fi, 12 or 24 hour clock,
   start on the clock or the last app, <b>Features</b> (an on/off switch for each feature), <b>Show in menu</b> (hide groups),
   battery level, and About.</p>
-  <div class="foot"><span>Totem OS</span><span>4</span></div>
+  <div class="foot"><span>Party Puck</span><span>4</span></div>
 </div>
 
 <!-- 4 light shows -->
@@ -191,7 +186,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <li><b>Justin's Originals:</b> Orbits, Plasma, Disco Ball, VU Meter, Analog VU, Star Field, Name Plinko (your name
       bouncing down pegs), Tumble (a snow globe you shake) and Marble Maze (tilt the watch to roll the marble).</li>
   </ul>
-  <div class="foot"><span>Totem OS</span><span>5</span></div>
+  <div class="foot"><span>Party Puck</span><span>5</span></div>
 </div>
 
 <!-- 5 crew -->
@@ -213,7 +208,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="feat"><img class="watch" src="img/help.png"><div><h3>Help button</h3>
     Hold <b>A and B together</b> for 2 seconds. Every crew watch in range shows "(your name) NEEDS HELP" with how close you
     are, every 20 seconds and even on Silent, until you hold A and B again. Your own watch shows a red ring while it's on.</div></div>
-  <div class="foot"><span>Totem OS</span><span>6</span></div>
+  <div class="foot"><span>Party Puck</span><span>6</span></div>
 </div>
 
 <!-- swarm -->
@@ -245,7 +240,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="feat"><img class="watch" src="img/bees.png"><div><h3>Bees</h3>
     A swarm over a honeycomb: a dozen bees of your own, five more for each friend in range, and each friend as a big
     bee with their name. They burst outward on every beat. Shake to scatter them, touch to lead them, tilt to drift them.</div></div>
-  <div class="foot"><span>Totem OS</span><span>7</span></div>
+  <div class="foot"><span>Party Puck</span><span>7</span></div>
 </div>
 
 <!-- more swarm apps -->
@@ -273,7 +268,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td><b>Hot Potato</b></td><td>Tap <b>START</b> to hold it, tap or shake to throw it to a random friend. Nobody knows when
       it goes off; then every watch says who got burned</td></tr>
   </table>
-  <div class="foot"><span>Totem OS</span><span>8</span></div>
+  <div class="foot"><span>Party Puck</span><span>8</span></div>
 </div>
 
 <!-- features + flashlight -->
@@ -301,13 +296,15 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Water reminder</td><td>No hourly nudge to drink water</td></tr>
     <tr><td>Battery saver</td><td>The screen no longer dims below 20% battery</td></tr>
     <tr><td>Flashlight shortcut</td><td>Holding A on the clock opens the menu, not the Flashlight</td></tr>
+    <tr><td>Lost lock</td><td>Lost mode no longer locks the watch, even with a code set</td></tr>
+    <tr><td>Party mode auto-lock</td><td>(Off to start.) On, it locks after lying still with no phone; pick the time on the phone page</td></tr>
     <tr><td>Easter eggs</td><td>No secret code, fortunes, upside-down clock, 11:11, 14:14, burn night or hot dogs (birthdays stay)</td></tr>
   </table>
   <h3>Flashlight</h3>
   <p>In <b>Utilities</b>, or <b>hold A on the clock</b>. The whole screen white at full brightness, whatever your brightness setting. Tap for red, which
   keeps your eyes used to the dark; tap again for white. Brightness goes back to normal when you leave. Full white uses
   the most battery of anything, so don't leave it on.</p>
-  <div class="foot"><span>Totem OS</span><span>9</span></div>
+  <div class="foot"><span>Party Puck</span><span>9</span></div>
 </div>
 
 <!-- 6 safety -->
@@ -317,7 +314,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     Your name, phone, email and camp, typed on the phone page. It's an app you can show anyone, and your camp shows on the clock.</div></div>
   <div class="feat"><img class="watch" src="img/fell.png"><div><h3>Fall alert</h3>
     If the watch drops (a moment of falling, a knock, then lying still), your crew's watches and your phone page are told.
-    After a minute lying still, the If Lost screen comes up by itself. <b>Find my watch</b> on the phone page, or SHOUT on a
+    After a minute lying still, the If Lost screen comes up by itself, and locks if you chose a code (next page). <b>Find my watch</b> on the phone page, or SHOUT on a
     friend's Find, makes it strobe. You can switch the fall alert or the lost screen off in Settings, Features.</div></div>
   <div class="feat"><img class="watch" src="img/ears.png"><div><h3>Ear Guard</h3>
     How loud it is and how much of tonight's safe sound dose you've used. Calibrate it once against a sound-meter app on
@@ -327,7 +324,43 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="feat"><img class="watch" src="img/breathe.png"><div><h3>Breathe and Meditate</h3>
     A lotus that opens and closes as you breathe (Calm, Box or 4-7-8), and a meditation timer from 1 to 30 minutes. These
     stay calm on purpose and ignore the music.</div></div>
-  <div class="foot"><span>Totem OS</span><span>10</span></div>
+  <div class="foot"><span>Party Puck</span><span>10</span></div>
+</div>
+
+<!-- lost and found, step by step -->
+<div class="page">
+  <h2>If it falls off, or you lose it: step by step</h2>
+  <h3>1. Set it up once, on the phone page</h3>
+  <div class="grid2" style="grid-template-columns:1.5in 1.5in 1fr;gap:14px;align-items:start">
+    <img class="phone" src="phone/card05.png"><img class="phone" src="phone/card06.png">
+    <div class="small" style="font-size:10pt;color:#1d1d2b"><b>If lost, return to:</b> your name, phone, email and camp, then
+    <b>Save</b>.<br><br><b>Lost lock:</b> choose an unlock code of 4 to 8 presses of A and B (like <code>ABBA</code>; B is the
+    top right button) and tap <b>Save code</b>. Keep it somewhere safe.<br><br>Without a code, everything works as before,
+    just without the lock.</div>
+  </div>
+  <h3>2. What happens when it comes off</h3>
+  <div class="grid4" style="margin:6px auto 4px;width:88%;font-size:9pt">
+    <div><img class="watch" src="img/fell.png"><div class="cap"><b>Straight away:</b> every crew watch shows "Molly's Puck fell", and your phone page says "Your Puck fell!"</div></div>
+    <div><img class="watch" src="img/lock-locked.png"><div class="cap"><b>After a minute lying still:</b> the If Lost screen comes up by itself, with a padlock. It is locked</div></div>
+    <div><img class="watch" src="img/lock-dots.png"><div class="cap"><b>Owner:</b> press your code. A dot lights for each press; the wrong code does nothing</div></div>
+    <div><img class="watch" src="img/lock-unlocked.png"><div class="cap"><b>Right code:</b> UNLOCKED, welcome back, and it goes back to the clock</div></div>
+  </div>
+  <ul class="steps" style="font-size:9.5pt;margin-top:2px">
+    <li>Locked, whoever finds it can read who to return it to, but buttons, touch and the phone page can't change anything.
+      Turning it off and on stays locked.</li>
+    <li>Still near it? <b>Find my watch</b> on the phone page, or SHOUT on a friend's <b>Find</b>, makes it strobe.
+      Friends' Find says WATCH LOST.</li>
+    <li>Forgot the code? Connect the phone page and tap <b>Unlock my watch</b>. (The phone page has no password yet, so
+      anyone who connects could too: the lock stops a stranger using it, not a determined thief.)</li>
+    <li>Holding A and B to call for help still works while locked.</li>
+  </ul>
+  <h3>3. Party mode (optional)</h3>
+  <div class="feat" style="grid-template-columns:1.1in 1fr;margin-bottom:6px"><img class="watch" src="img/lock-features.png"><div style="font-size:9.5pt">
+    Also lock if it is left lying still for a while with no phone connected, even without a fall: on the phone page's
+    <b>Lost lock</b> section pick 15, 30, 60 or 120 minutes. The screen then says <b>Lost?</b>. Leave it off at home, where
+    the watch sits on a desk. Both switches are in <b>Settings, Features</b>: <b>Lost lock</b> (on unless you switch it off)
+    and <b>Party mode auto-lock</b> (off until you choose a time).</div></div>
+  <div class="foot"><span>Party Puck</span><span>11</span></div>
 </div>
 
 <!-- 7 party and festival -->
@@ -355,7 +388,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <div class="feat" style="grid-template-columns:1.2in 1fr"><img class="watch" src="img/clock.png"><div><h3>The clock</h3>
       Time, date, battery, your camp, a countdown to sunrise or sunset, and the moon's phase.</div></div>
   </div>
-  <div class="foot"><span>Totem OS</span><span>11</span></div>
+  <div class="foot"><span>Party Puck</span><span>12</span></div>
 </div>
 
 <!-- 8 easter eggs + phone -->
@@ -380,7 +413,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td><b>Crew of 11</b></td><td>Eleven watches in range: THIS ONE GOES TO 11.</td></tr>
   </table>
   <div class="box">The <b>phone remote</b> has its own three pages next: connecting, then what every part of it does.</div>
-  <div class="foot"><span>Totem OS</span><span>12</span></div>
+  <div class="foot"><span>Party Puck</span><span>13</span></div>
 </div>
 
 
@@ -397,8 +430,8 @@ table.tight td, table.tight th { padding: 2px 6px; }
       <li>Turn on Bluetooth on your phone, and keep the watch close.</li>
       <li>Open <span class="link">jwinco.github.io/Noodling/phone/</span> in Bluefy (or Chrome). Add it to your
         bookmarks or home screen so it's one tap next time.</li>
-      <li>Tap <b>Connect to my watch</b>. A list pops up: pick <b>Totem</b> followed by your name (a new watch shows
-        <b>Totem Name</b>).</li>
+      <li>Tap <b>Connect to my watch</b>. A list pops up: pick <b>Puck</b> followed by your name (a new watch shows
+        <b>Puck Name</b>).</li>
       <li>The line under the title changes to <b>Connected</b>. The watch's clock is set from your phone right away.</li>
     </ol>
     <h3>Good to know</h3>
@@ -411,24 +444,24 @@ table.tight td, table.tight th { padding: 2px 6px; }
         screen</b>, gives it an app icon. On iPhone, check it opens in Bluefy in flight mode before you rely on it.</li>
     </ul>
   </div></div>
-  <div class="grid2" style="width:80%;margin:0 auto">
-    <div><img class="phone" src="phone/card11.png"><div class="cap">Lights: switch shows and brightness</div></div>
+  <div class="grid2" style="width:66%;margin:0 auto">
+    <div><img class="phone" src="phone/card12.png"><div class="cap">Lights: switch shows and brightness</div></div>
     <div><img class="phone" src="phone/card01.png"><div class="cap">From your watch: alerts while connected</div></div>
   </div>
-  <div class="foot"><span>Totem OS</span><span>13</span></div>
+  <div class="foot"><span>Party Puck</span><span>14</span></div>
 </div>
 
 <!-- phone 2 -->
 <div class="page">
   <h2>The phone remote: set up your crew and watch</h2>
-  <div class="pfeat sm"><img class="phone" src="phone/card12.png"><div>
+  <div class="pfeat sm"><img class="phone" src="phone/card13.png"><div>
     <h3>Your name and crew</h3>
     Type your name (up to 12 letters; friends see it on their watches) and the <b>crew code</b> your friends use, then
     <b>Save</b>. Everyone with the same code is a crew. <b>Sync patterns ON</b> makes the whole crew's lights change
     together; <b>Call the crew</b> flashes your name on every crew watch.
     <h3>Lights and alerts</h3>
     <b>Previous</b> and <b>Next</b> switch shows, or pick one from the list; the slider sets brightness. While connected,
-    <b>From your watch</b> at the top lists what the watch tells you (a friend needs help, a totem fell, a timer finished)
+    <b>From your watch</b> at the top lists what the watch tells you (a friend needs help, a watch fell or locked itself, a timer finished)
     and the phone buzzes where it can.
   </div></div>
   <div class="pfeat sm"><img class="phone" src="phone/card02.png"><div>
@@ -439,14 +472,15 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="pfeat sm"><img class="phone" src="phone/card05.png"><div>
     <h3>If lost, return to</h3>
     Fill in your name, phone, email and camp or address, then <b>Save</b>. They show in the watch's <b>If Lost</b> app,
-    on their own if it falls off and lies still for a minute, and your camp shows on the clock.
+    on their own if it falls off and lies still for a minute, and your camp shows on the clock. Below it, <b>Lost lock</b>
+    sets an unlock code so a finder can't use it (see "If it falls off, or you lose it").
   </div></div>
-  <div class="pfeat sm"><img class="phone" src="phone/card07.png"><div>
+  <div class="pfeat sm"><img class="phone" src="phone/card08.png"><div>
     <h3>Meet-up spot</h3>
     Type a place (up to 24 letters, like <code>9:00 &amp; Esplanade</code>) and tap <b>Send to the crew</b>. It pops up on
     every crew watch in range and stays in their Messages.
   </div></div>
-  <div class="foot"><span>Totem OS</span><span>14</span></div>
+  <div class="foot"><span>Party Puck</span><span>15</span></div>
 </div>
 
 <!-- phone: swarm and flashlight -->
@@ -466,34 +500,34 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <b>Flashlight on</b> turns your watch's screen white at full brightness. Tap the watch for red, again for white. On the
     watch itself, <b>hold A on the clock</b> does the same.
   </div></div>
-  <div class="foot"><span>Totem OS</span><span>15</span></div>
+  <div class="foot"><span>Party Puck</span><span>16</span></div>
 </div>
 
 <!-- phone 3 -->
 <div class="page">
   <h2>The phone remote: timers, history and the rest</h2>
-  <div class="pfeat sm xs"><img class="phone" src="phone/card06.png"><div>
+  <div class="pfeat sm xs"><img class="phone" src="phone/card07.png"><div>
     <h3>Timers</h3>Type a name, pick 5 minutes to 2 hours (or <b>Other...</b> for any number of minutes up to 12 hours),
     tap <b>Start timer</b>. It appears in the watch's Timers app; up to ten at once.</div></div>
-  <div class="pfeat sm xs"><img class="phone" src="phone/card08.png"><div>
+  <div class="pfeat sm xs"><img class="phone" src="phone/card09.png"><div>
     <h3>Bounce Sesh history</h3>Tap <b>Load history</b> to see every session with its date, rating and stats, plus
     totals. Pick an emoji, type a comment and tap <b>Save</b> under any session.</div></div>
-  <div class="pfeat sm xs"><img class="phone" src="phone/card13.png"><div>
+  <div class="pfeat sm xs"><img class="phone" src="phone/card14.png"><div>
     <h3>Set times</h3>One set per line: day, 24-hour time, artist, then <code>@</code> and the stage. Tap <b>Send set
     times</b> and open <b>Set Times</b> on the watch.</div></div>
-  <div class="pfeat sm xs"><img class="phone" src="phone/card09.png"><div>
+  <div class="pfeat sm xs"><img class="phone" src="phone/card10.png"><div>
     <h3>Birthdays</h3>One per line, name then month-day: <code>Molly 03-14</code>. On the day the clock wishes them happy
     birthday.</div></div>
-  <div class="pfeat sm xs"><img class="phone" src="phone/card10.png"><div>
+  <div class="pfeat sm xs"><img class="phone" src="phone/card11.png"><div>
     <h3>Sunrise and sunset</h3>Tap <b>Use my location</b> once where you are (for example when you arrive at Burning
     Man) and allow it. The clock then counts down to the next sunrise or sunset there.</div></div>
-  <div class="foot"><span>Totem OS</span><span>16</span></div>
+  <div class="foot"><span>Party Puck</span><span>17</span></div>
 </div>
 
 <!-- phone 4 -->
 <div class="page">
   <h2>The phone remote: flights and ear guard</h2>
-  <div class="pfeat"><img class="phone" src="phone/card14.png"><div>
+  <div class="pfeat"><img class="phone" src="phone/card15.png"><div>
     <h3>Follow a flight into Boise</h3>
     <ol class="steps">
       <li>Type the flight number, like <code>WN 1234</code> or <code>Alaska 512</code>, and tap <b>Save</b>. Leave it
@@ -506,7 +540,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     it shows. Or, under <b>Or let the watch use Wi-Fi itself</b>, give the watch your phone's hotspot and it looks
     flights up on its own.</p>
   </div></div>
-  <div class="pfeat"><img class="phone" src="phone/card15.png"><div>
+  <div class="pfeat"><img class="phone" src="phone/card16.png"><div>
     <h3>Calibrate the ear guard (once)</h3>
     <ol class="steps">
       <li>Install a sound-meter app, such as the free <b>NIOSH SLM</b>.</li>
@@ -519,7 +553,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   </div></div>
   <div class="box">Everything you save on the phone page is kept on the watch, so it doesn't need the phone at the
   show. Only Find my watch, alerts and flight following need the page open.</div>
-  <div class="foot"><span>Totem OS</span><span>17</span></div>
+  <div class="foot"><span>Party Puck</span><span>18</span></div>
 </div>
 <!-- 9 getting it -->
 <!-- everything at a glance: the watch -->
@@ -551,12 +585,13 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Clock</td><td>12-hour or 24-hour</td></tr>
     <tr><td>Start with</td><td>Turn on to the Clock, or to the last app you used</td></tr>
     <tr><td>Features</td><td>On/off for crew sync, crew messages, swarm cues, follow the leader, help button, fall alert,
-      lost screen, ear warnings, water reminder, battery saver, flashlight shortcut, Easter eggs</td></tr>
+      lost screen, ear warnings, water reminder, battery saver, flashlight shortcut, lost lock, party mode auto-lock,
+      Easter eggs</td></tr>
     <tr><td>Show in menu</td><td>Hide or show each menu group</td></tr>
     <tr><td>Battery</td><td>Battery level, and whether it's charging</td></tr>
-    <tr><td>About</td><td>Totem OS, on Justin Belcher's Stopwatch</td></tr>
+    <tr><td>About</td><td>Party Puck, on Justin Belcher's Stopwatch</td></tr>
   </table>
-  <div class="foot"><span>Totem OS</span><span>18</span></div>
+  <div class="foot"><span>Party Puck</span><span>19</span></div>
 </div>
 
 <!-- everything at a glance: buttons, automatic things, phone -->
@@ -579,7 +614,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Swarm cues</td><td>A friend's cue plays over whatever is showing (unless Silent is on)</td></tr>
     <tr><td>Following</td><td>While a friend leads, your watch switches to what they pick</td></tr>
     <tr><td>Hot potato</td><td>When it goes off, every crew watch says who got burned</td></tr>
-    <tr><td>Lost mode</td><td>After a fall and a minute lying still, the If Lost screen comes up by itself. Any button puts it away</td></tr>
+    <tr><td>Lost mode</td><td>After a fall and a minute lying still, the If Lost screen comes up by itself. Any button puts it away, or, with a lost lock code, only your code or the phone page's Unlock</td></tr>
     <tr><td>Battery</td><td>Saver dims below 20%, a warning shows at 10%</td></tr>
     <tr><td>Strobe</td><td>Find my watch and SHOUT run at full brightness</td></tr>
     <tr><td>Dates and times</td><td>11:11 sparkles, 14:14 gate sign, birthdays, burn night, hot dog rain on July 4</td></tr>
@@ -592,6 +627,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Swarm</td><td>The same cues as the Swarm app, with any colour, and buttons to open each Swarm app</td></tr>
     <tr><td>Flashlight</td><td>Turns the watch's flashlight on</td></tr>
     <tr><td>If lost, return to</td><td>Name, phone, email and camp, shown in If Lost and lost mode</td></tr>
+    <tr><td>Lost lock</td><td>The unlock code, Unlock my watch, and party mode's lock time</td></tr>
     <tr><td>Timers</td><td>Start a named timer in minutes (up to 12 hours)</td></tr>
     <tr><td>Meet-up spot</td><td>Sends a place and time to the crew</td></tr>
     <tr><td>Bounce Sesh history</td><td>Loads past sessions; change the emoji or add a note</td></tr>
@@ -603,7 +639,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Boise flight</td><td>Flight number, start following, hotspot Wi-Fi details</td></tr>
     <tr><td>Ear guard</td><td>One-time setup for ear warnings</td></tr>
   </table>
-  <div class="foot"><span>Totem OS</span><span>19</span></div>
+  <div class="foot"><span>Party Puck</span><span>20</span></div>
 </div>
 
 <div class="page">
@@ -618,14 +654,14 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <ol>
     <li>Plug the watch into the computer.</li>
     <li>Open <span class="link">jwinco.github.io/Noodling/install/</span> in Chrome or Edge.</li>
-    <li>Pick <b>Totem OS</b> (everything) or <b>Visualizers only</b>, choose the watch from the list and click Install.</li>
+    <li>Pick <b>Party Puck</b> (everything) or <b>Visualizers only</b>, choose the watch from the list and click Install.</li>
     <li>Wait for it to finish. The watch restarts on the clock (or the first light show).</li>
     <li>Open the phone remote and connect. It sets the clock straight away. Type your name and crew code.</li>
   </ol>
   <p class="small">Installing again later keeps your settings (name, crew, timers, history).</p>
   <h3>Try it first, without a watch</h3>
   <p>On a Windows PC, download the ready-made simulator from the project's <b>windows-simulator</b> folder:
-  <b>Stopwatch-Simulator-Windows.zip</b> (Totem OS) or <b>Stopwatch-Visualizers-Windows.zip</b> (light shows only). Unzip
+  <b>Stopwatch-Simulator-Windows.zip</b> (Party Puck) or <b>Stopwatch-Visualizers-Windows.zip</b> (light shows only). Unzip
   it and double-click <b>Start with drum loop</b>. The Right and Left arrow keys are buttons B and A, a click is a tap,
   and a pretend crew (Molly and Justin) is always nearby.</p>
   <h3>Battery tips</h3>
@@ -639,9 +675,9 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Installer</td><td><span class="link">jwinco.github.io/Noodling/install/</span></td></tr>
     <tr><td>Justin's original</td><td><span class="link">github.com/jkbelcher/Stopwatch</span></td></tr>
   </table>
-  <div class="box"><b>Credits:</b> Totem OS is built on <b>Justin Belcher's</b> Stopwatch firmware, which did the hard
+  <div class="box"><b>Credits:</b> Party Puck is built on <b>Justin Belcher's</b> Stopwatch firmware, which did the hard
   parts: the app, the simulator, the original nine patterns, Tumble's physics and Marble Maze. Molly's patterns, Breathe
   and Meditate are for Molly. Flight positions come from adsb.lol, a free community feed. Open source under the MIT licence.</div>
-  <div class="foot"><span>Totem OS</span><span>20</span></div>
+  <div class="foot"><span>Party Puck</span><span>21</span></div>
 </div>
 </body></html>

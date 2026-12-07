@@ -102,10 +102,10 @@ jobs:
           # boot_app0.bin comes with the ESP32 Arduino core; it never changes.
           curl -fsSL -o boot_app0.bin \
             https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.0/tools/partitions/boot_app0.bin
-          # One install list for each build: full/ is Totem OS, visualizers/
+          # One install list for each build: full/ is the Party Puck, visualizers/
           # the light shows alone.
           for build in full visualizers; do
-            if [ "$build" = full ]; then title="Totem OS"; else title="Totem visualizers"; fi
+            if [ "$build" = full ]; then title="Party Puck"; else title="Party Puck visualizers"; fi
             cat > "manifest-$build.json" <<JSON
           {
             "name": "$title for M5Stack StopWatch",

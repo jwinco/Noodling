@@ -33,6 +33,11 @@
 //   swarm pulse             a swarm cue for the whole crew (fx/swarm.h): pulse,
 //                           wave, countdown, lighters, bees, or colour and a
 //                           hue from 0 to 255 ("swarm colour 170")
+//   lockcode ABBA           the lost lock's unlock code: 4 to 8 presses of A and
+//                           B (fx/lock.h); "lockcode" alone clears it
+//   unlock                  unlocks a locked watch
+//   autolock 30             party mode: lock after this many minutes still
+//                           with no phone; 0 for never
 //   status                  ask the watch how it is set up
 #pragma once
 
@@ -65,12 +70,16 @@ enum class CommandType {
   Shout,
   Status,
   Swarm,
+  LockCode,
+  Unlock,
+  AutoLock,
 };
 
 struct Command {
   CommandType type = CommandType::Unknown;
   long long number = 0;   // Pattern, Brightness, Sync (1 on, 0 off), Time (seconds), Ears, Timer
-                          // (minutes), Where (latitude in millionths of a degree), Swarm (the hue)
+                          // (minutes), Where (latitude in millionths of a degree), Swarm (the hue),
+                          // AutoLock (minutes)
   long long number2 = 0;  // Time: minutes ahead of UTC; Where: longitude in millionths
   const char* text = "";  // what follows the word, for those that take words
   const char* text2 = ""; // Wifi: the password

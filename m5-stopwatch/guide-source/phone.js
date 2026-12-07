@@ -11,7 +11,7 @@ const { chromium, devices } = require('playwright');
   await p.evaluate(() => {
     document.getElementById('controls').classList.remove('off');
     heard('patterns 0|Orbits|Plasma|Disco Ball|VU Meter|Analog VU|Star Field|Name Plinko|Tumble|Marble Maze|Warp Tunnel|Mandala');
-    heard('status name=Jeff|crew=B14|sync=0|pattern=10|bright=70|flight=WN 1234|wifi=0|sets=3');
+    heard('status name=Jeff|crew=B14|sync=0|pattern=10|bright=70|flight=WN 1234|wifi=0|sets=3|lockcode=1|locked=0|autolock=30');
     heard('alert Molly NEEDS HELP - close');
     heard('alert Timer John: time is up!');
     const t = 1788053400;
@@ -23,6 +23,7 @@ const { chromium, devices } = require('playwright');
     set('lostPhone', '208-555-0142');
     set('lostEmail', 'jeff@example.com');
     set('lostCamp', 'Camp Gate B14, 7:30 & D');
+    set('lockCode', 'ABBA');
     set('timerName', 'John');
     set('meet', '9:00 & Esplanade');
     set('bdays', 'Molly 03-14\nJustin 07-02');

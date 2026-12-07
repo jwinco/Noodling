@@ -109,6 +109,21 @@ static void test_swarm_cues() {
   TEST_ASSERT_TRUE(fx::parseCommand(d).type == fx::CommandType::Unknown);
 }
 
+static void test_lock_commands() {
+  char a[] = "lockcode abba";
+  fx::Command c = fx::parseCommand(a);
+  TEST_ASSERT_TRUE(c.type == fx::CommandType::LockCode);
+  TEST_ASSERT_EQUAL_STRING("abba", c.text);
+  char b[] = "unlock";
+  TEST_ASSERT_TRUE(fx::parseCommand(b).type == fx::CommandType::Unlock);
+  char d[] = "autolock 30";
+  c = fx::parseCommand(d);
+  TEST_ASSERT_TRUE(c.type == fx::CommandType::AutoLock);
+  TEST_ASSERT_EQUAL(30, c.number);
+  char e[] = "autolock soon";
+  TEST_ASSERT_TRUE(fx::parseCommand(e).type == fx::CommandType::Unknown);
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_simple_commands);
@@ -118,5 +133,6 @@ int main(int, char**) {
   RUN_TEST(test_too_long_a_line_is_dropped);
   RUN_TEST(test_night_out_commands);
   RUN_TEST(test_swarm_cues);
+  RUN_TEST(test_lock_commands);
   return UNITY_END();
 }

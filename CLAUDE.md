@@ -18,14 +18,14 @@ index.
   storage log below. Flash is the 6.5 MB app partition of
   `default_16MB.csv`; the watch also has 8 MB of PSRAM, not counted there.
 - **Record every update** (the owner's rule, December 2026). With each
-  change to Totem OS, before committing:
+  change to the Party Puck, before committing:
   - Add an entry at the top of `m5-stopwatch/CHANGELOG.md`: the next update
     number, the date, a short title, and everything in it under **New**,
     **Changed** and **Fixed**. Leave nothing out, fixes included.
   - Update the guide's "What's new in update N" page (page 2) to match, and
     the update number on its cover.
   - Save the new guide in `m5-stopwatch/guide-history/` as
-    `Totem-OS-Guide-update-N.pdf` as well as `Totem-OS-Guide.pdf`.
+    `Party-Puck-Guide-update-N.pdf` as well as `Party-Puck-Guide.pdf`.
   - When telling the owner what was done, list everything in the update.
   The guide's source is `m5-stopwatch/guide-source/` (`guide.html`, its
   pictures, and `topdf.js` to make the PDF; see its README).
@@ -71,7 +71,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   the hardware (December 2026). Vibration was left out: on this watch it goes
   through the PY32 IO expander that also switches power, too risky to drive
   untested. The README groups patterns by use, not by number.
-  `m5-stopwatch/Totem-OS-Guide.pdf` is the illustrated guide for friends
+  `m5-stopwatch/Party-Puck-Guide.pdf` is the illustrated guide for friends
   (features, screenshots, setup); refresh it when features change.
 - In the simulator, `STOPWATCH_PHONE="cmd;cmd"` feeds phone commands at
   start, for example `STOPWATCH_PHONE="wifi Phone|x;flight WN 1234"
@@ -80,7 +80,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Set Times. A
   pretend crew (Molly, Justin) is always near (`STOPWATCH_CREW=off` for
   none), and flight look-ups get a pretend flight that lands 16 s in.
-- **Totem OS** (December 2026) is the full build: the watch starts on the
+- **Totem OS**, now called the Party Puck (December 2026), is the full build: the watch starts on the
   Clock (36), a tap or button opens the home menu (Clock, the categories,
   Settings), B/A step through an app's category, hold A goes back, hold B
   is brightness. Categories are `allCategories()` in `registry.cpp`; every
@@ -137,6 +137,20 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `moodChanged`. Simulator: `lead@t`, `mood:<n>@t`, `potato@t` in
   `STOPWATCH_CREW_EVENTS`; the pretend friends send tempos on Heartbeat,
   blink in step on Fireflies and throw the potato back.
+- **Name:** the owner calls the whole thing the **Boise B14 Party Puck**
+  ("Party Puck" for short; December 2026). It replaced "Totem OS" in
+  everything people read: docs, guide, phone page, installer, the home
+  menu title, About, and the Bluetooth name ("Puck <name>"). Code still says
+  Totem in places (`TOTEM_VISUALIZERS_ONLY`, comments); leave those.
+- **Lost lock** (update 15): `fx/lock.h` (unlock code of 4 to 8 A/B presses,
+  `CodeEntry`, `autoLockDue`). When lost mode starts and the Lost lock
+  switch is on and a code is set (phone `lockcode ABBA`), `Party::lock`
+  sets `PartyInfo::locked` and saves "locked", so a restart stays locked.
+  Locked, App sends A/B clicks to `Party::lockPress`; holding A+B for help
+  still works; the phone may only `unlock`, `time` and `status`. Party mode
+  (`autolock <min>`, switch "Party mode auto-lock", off by default) locks
+  after that long still with no phone connected, showing "Lost?". The
+  simulator: `STOPWATCH_PHONE="lockcode ABBA" STOPWATCH_DROP=2` then presses.
 - Menu (December 2026): Swarm holds every crew-together app; **Utilities**
   (Flashlight, Timers, Stopwatch) holds the tools; Festival is Set Times and
   Tally; Wellness is Breathe, Meditate, Ear Guard. Holding A on the Clock
@@ -148,7 +162,8 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `Party`) so it can be lifted out on its own.
 - Settings (December 2026) has two pages of its own: **Features** (on/off
   for crew sync, crew messages, swarm cues, follow the leader, help button, fall alert, lost
-  screen, ear warnings, water reminder, battery saver, flashlight shortcut, Easter eggs; the new
+  screen, ear warnings, water reminder, battery saver, flashlight shortcut, lost
+  lock, party mode auto-lock, Easter eggs; the new
   ones are `Party::setFeature` and `PartyInfo::swarmCues` and friends) and
   **Show in menu** (`hiddenCats_`, a bit per category, saved as "hideCats";
   `homeCats_` maps home rows to categories). The owner wants every feature
@@ -270,3 +285,4 @@ needs to sync to a DJ instead of listening.
 |---|---|---|---|
 | 2026-12-07 | Settings Features, Show in menu, Flashlight | 61.2% | 27.7% |
 | 2026-12-07 | Six Swarm apps, crew message v4, Utilities group, flashlight shortcut | 61.7% | 27.9% |
+| 2026-12-07 | Lost lock, party mode auto-lock, Party Puck name (update 15) | 61.7% | 28.0% |

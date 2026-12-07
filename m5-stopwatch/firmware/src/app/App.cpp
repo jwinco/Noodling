@@ -50,7 +50,7 @@ enum SettingRow {
 // doesn't like it or it misbehaves.
 enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
-  kFeatSaver, kFeatTorch, kFeatEggs, kFeatureRows
+  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatEggs, kFeatureRows
 };
 }  // namespace
 
@@ -167,7 +167,7 @@ void App::openMenu(int kind, int highlight) {
       if (!hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
     }
     const int count = homeCount_ + 2;
-    menu_.open("Totem", count, highlight < count ? highlight : count - 1);
+    menu_.open("Party Puck", count, highlight < count ? highlight : count - 1);
     menu_.setItem(0, "Clock", "Time and date", 0.60f);
     for (int r = 0; r < homeCount_; ++r) {
       const Category& c = categories[homeCats_[r]];
@@ -223,6 +223,11 @@ void App::fillSettings() {
     menu_.setItem(kFeatWater, "Water reminder", onOff(info.waterReminder, "On - every hour"), 0.55f);
     menu_.setItem(kFeatSaver, "Battery saver", onOff(info.batterySaver, "On - dims below 20%"), 0.36f);
     menu_.setItem(kFeatTorch, "Flashlight shortcut", onOff(info.flashlightKey, "On - hold A on the clock"), 0.16f);
+    menu_.setItem(kFeatLock, "Lost lock",
+                  !info.lostLock ? "Off" : (info.lockCodeSet ? "On - locks until your code" : "On - set a code on the phone"),
+                  0.62f);
+    std::snprintf(text, sizeof(text), "On - locks after %d min still", info.autoLockMinutes);
+    menu_.setItem(kFeatAuto, "Party mode auto-lock", info.autoLock ? text : "Off", 0.70f);
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
   }
@@ -263,7 +268,7 @@ void App::fillSettings() {
     std::snprintf(text, sizeof(text), "%d%%%s", info.battery, info.charging ? " - charging" : "");
   }
   menu_.setItem(kRowBattery, "Battery", text, 0.33f);
-  menu_.setItem(kRowAbout, "About", "Totem OS, on Justin Belcher's Stopwatch", 0.83f);
+  menu_.setItem(kRowAbout, "About", "Boise B14 Party Puck, on Justin's Stopwatch", 0.83f);
 }
 
 void App::showHome() {
@@ -326,6 +331,8 @@ void App::menuPicked(int row) {
       case kFeatWater: party_.setFeature(Party::Feature::WaterReminder, !info.waterReminder); break;
       case kFeatSaver: party_.setBatterySaver(!info.batterySaver); break;
       case kFeatTorch: party_.setFeature(Party::Feature::FlashlightKey, !info.flashlightKey); break;
+      case kFeatLock: party_.setFeature(Party::Feature::LostLock, !info.lostLock); break;
+      case kFeatAuto: party_.setFeature(Party::Feature::AutoLock, !info.autoLock); break;
       case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
       default: break;
     }
@@ -661,8 +668,16 @@ void App::update() {
   }
 
   // Lost: the screen says who to return it to, and any button means found.
+  // Locked, the presses go toward the owner's unlock code instead.
   if (party_.info().lostMode) {
-    if (a != fx::ButtonEvent::None || b != fx::ButtonEvent::None) party_.found();
+    if (screen_ == Screen::Brightness) closeBrightness();
+    if (screen_ == Screen::NameEdit) closeNameEditor(false);
+    if (party_.info().locked) {
+      if (a == fx::ButtonEvent::Click) party_.lockPress('A');
+      if (b == fx::ButtonEvent::Click) party_.lockPress('B');
+    } else if (a != fx::ButtonEvent::None || b != fx::ButtonEvent::None) {
+      party_.found();
+    }
     a = b = fx::ButtonEvent::None;
   }
 #endif

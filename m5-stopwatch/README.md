@@ -1,13 +1,14 @@
-# M5Stack StopWatch: beat-reactive totem
+# Boise B14 Party Puck
 
-Light shows for the [M5Stack StopWatch](https://shop.m5stack.com/products/m5stack-stopwatch-dev-kit-esp32-s3)
-(model C152), worn as a totem pin at shows, plus **Totem OS**: a clock, menus,
-settings and party tools for friends who all have these watches.
+The **Boise B14 Party Puck** (Party Puck for short): beat-reactive light shows
+for the [M5Stack StopWatch](https://shop.m5stack.com/products/m5stack-stopwatch-dev-kit-esp32-s3)
+(model C152), worn as a totem pin at shows, plus a clock, menus, settings and
+party tools for friends who all have these watches.
 
 Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch)
 (MIT licence). Everything here stands on his work; see [Credits](#credits).
 
-**For friends:** the illustrated guide, [Totem-OS-Guide.pdf](Totem-OS-Guide.pdf),
+**For friends:** the illustrated guide, [Party-Puck-Guide.pdf](Party-Puck-Guide.pdf),
 covers every feature with screenshots and how to set it up.
 
 **What's new:** [CHANGELOG.md](CHANGELOG.md) lists every update (new, changed, fixed),
@@ -18,7 +19,7 @@ and [guide-history/](guide-history/) keeps the guide as it was at each one.
 | You want | Go to | Download for Windows | Put on the watch |
 |---|---|---|---|
 | **Just the visualizers**: beat-reactive light shows, nothing else | [Visualizers only](#visualizers-only) | [Stopwatch-Visualizers-Windows.zip](windows-simulator/Stopwatch-Visualizers-Windows.zip) | Installer, "Install the visualizers" |
-| **The full build**: clock, menus, settings, apps, light shows and party tools | [Totem OS](#totem-os-the-full-build) | [Stopwatch-Simulator-Windows.zip](windows-simulator/Stopwatch-Simulator-Windows.zip) | Installer, "Install Totem OS" |
+| **The full build**: clock, menus, settings, apps, light shows and party tools | [Party Puck](#party-puck-the-full-build) | [Stopwatch-Simulator-Windows.zip](windows-simulator/Stopwatch-Simulator-Windows.zip) | Installer, "Install Party Puck" |
 | **To build or change it** | [For builders](#for-builders) | | `pio run -e stopwatch -t upload` |
 
 The installer is the friends' website (see [the guide for friends](FRIENDS.md)):
@@ -133,7 +134,7 @@ the mic. To check the mic itself, go to VU Meter (press Right 3 times) and
 talk: its bars move with any sound. If they don't, turn on Settings >
 Privacy > Microphone > "Allow desktop apps to access your microphone".
 
-## Totem OS (the full build)
+## Party Puck (the full build)
 
 Everything above, organised into menus, plus a clock, settings, Molly's
 breathing and meditation apps, the party tools, crew messages and a help
@@ -154,6 +155,8 @@ Easter eggs.
 | **Messages**: pick who and what, send; Molly answers. | **Help**: Molly asks for help, then you do (hold A + B). |
 | ![Lost](previews/totem-os/lost.gif) | ![Easter eggs](previews/totem-os/easter-eggs.gif) |
 | **Lost**: it falls off, lies still a minute, then says whose it is. | **Easter eggs**, all nine. |
+| ![Lost lock](previews/totem-os/lost-lock.gif) | |
+| **Lost lock**: locked on the If Lost screen; a wrong code does nothing, ABBA unlocks it. | |
 | ![Stopwatch](previews/totem-os/stopwatch.gif) | ![Tally](previews/totem-os/tally.gif) |
 | **Stopwatch**, with laps. | **Tally**: water, drinks and gifts. |
 | ![Swarm](previews/totem-os/swarm.gif) | ![Lighter](previews/totem-os/lighter.gif) |
@@ -213,7 +216,7 @@ clock; Settings can make it start on the last app instead.
 | **Features** | A page of on/off switches, below, for anything someone doesn't like or that misbehaves |
 | **Show in menu** | Hide any group from the home menu (Beat Shows, Swarm, Boise, ...). Tap a group to switch between Shown and Hidden. |
 | Battery | How full, and whether it's charging (also always in the top row) |
-| About | Totem OS, on Justin Belcher's Stopwatch |
+| About | Party Puck, on Justin Belcher's Stopwatch |
 
 **Features** (Settings, then Features). Each is on to start with; tap one to
 turn it off or on again. All are remembered when the watch turns off.
@@ -231,6 +234,8 @@ turn it off or on again. All are remembered when the watch turns off.
 | Water reminder | No hourly nudge from Tally to drink water |
 | Battery saver | The screen no longer dims below 20% battery |
 | Flashlight shortcut | Holding A on the clock opens the menu instead of the Flashlight |
+| Lost lock | Lost mode no longer locks the watch, even with an unlock code set |
+| Party mode auto-lock | Off to start. On, the watch locks after lying still with no phone connected for the time chosen on the phone page (15 to 120 minutes) |
 | Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
 
 The top row of the clock and menus shows Bluetooth, Wi-Fi, how many of the
@@ -276,7 +281,7 @@ through bodies and pockets.
 |---|---|---|
 | 40 | [Find](previews/totem-os/find.gif) | **Hot and cold** for one crew member: the arc fills and turns from blue to red as you get closer (from their radio signal, so it's rough and can't tell which way). Tap the left or right to choose who. **SHOUT** makes their watch strobe and flash HERE! for 30 seconds. Anyone who has asked for help, or whose watch is lost, comes first. |
 | 41 | [Messages](previews/totem-os/messages.gif) | Ready-made messages to one friend or the whole crew: Where are you?, I'm OK, You OK?, Meet at camp, On my way, Need water, Leaving soon, Come dance!, Love you, Bathroom run. Tap the top to choose who, the arrows for the message, SEND. What comes in pops up on any app and is listed below. |
-| 39 | [If Lost](previews/totem-os/lost.gif) | "If found, please return to": your name, phone, email and camp, typed on the phone page. It also shows by itself if the watch falls off (see the fall alert and Lost screen in Settings, Features). Not beat-reactive: it should be easy to read. |
+| 39 | [If Lost](previews/totem-os/lost.gif) | "If found, please return to": your name, phone, email and camp, typed on the phone page. It also shows by itself if the watch falls off (see the fall alert and Lost screen in Settings, Features), and locks there if you set an unlock code (the lost lock). Not beat-reactive: it should be easy to read. |
 | 31 | [Crew](previews/party-tools/31-crew.gif) | **Find my crew**: a radar showing friends' names, closer to the middle the closer they are (it can tell how near, not which way). Tap **Call crew** at the top and every crew watch flashes "(your name) is looking for the crew!" Tap **Sync** at the bottom to turn **crew sync** on: then when anyone changes pattern, every crew watch with sync on changes too. The rings pulse on the beat. |
 
 **Help button**: hold A and B together for two seconds, anywhere. Every
@@ -293,6 +298,16 @@ still), the crew's watches say so, and the phone page if it's open. After a
 minute lying still it shows the If Lost screen until a button is pressed.
 It can be fooled, so it can be turned off in Settings, Features (and the
 Lost screen separately).
+
+**Lost lock** (update 15): choose an unlock code of 4 to 8 presses of A and
+B in the phone page's Lost lock section. Lost mode then locks the watch on
+the If Lost screen, with a padlock: a finder can read who to return it to
+but can't use it, and turning it off and on stays locked. Press the code on
+the watch (a dot lights for each press) or tap **Unlock my watch** on the
+phone page. Holding A and B for help still works. **Party mode** also locks
+it after 15 to 120 minutes lying still with no phone connected, showing
+"Lost?". The phone page has no password yet, so anyone who connects could
+unlock it: it stops a stranger using it, not a determined thief.
 
 #### Look after yourself
 
@@ -354,7 +369,7 @@ and sunrise and sunset still need internet). On Android, Chrome's menu then
 whether Bluefy on an iPhone keeps the copy has not been tried, so open the
 page once in Bluefy before you lose signal and check it opens in flight mode.
 
-### Try Totem OS on a Windows PC
+### Try Party Puck on a Windows PC
 
 The same steps as for the visualizers, with
 [`windows-simulator/Stopwatch-Simulator-Windows.zip`](windows-simulator/Stopwatch-Simulator-Windows.zip)
@@ -383,7 +398,7 @@ original code can always be recovered.
 
 ### The two builds
 
-| | Totem OS | Visualizers only |
+| | Party Puck | Visualizers only |
 |---|---|---|
 | Watch | `pio run -e stopwatch` | `pio run -e stopwatch-visualizers` |
 | Simulator | `pio run -e sim -t exec` | `pio run -e sim-visualizers -t exec` |
@@ -413,7 +428,7 @@ cd Noodling/m5-stopwatch/firmware
 ./flash.sh
 ```
 
-That puts Totem OS on. The first run downloads its own tools (about 700 MB),
+That puts Party Puck on. The first run downloads its own tools (about 700 MB),
 so it takes a few minutes. If the watch isn't found, press its power button
 once. If that doesn't help, hold the power button until the green light
 blinks. `firmware/README.md` covers the rest, including the desktop simulator.
@@ -473,7 +488,7 @@ firmware this is built on, and the patterns here would not exist without it:
 His code is MIT licensed; [`firmware/LICENSE`](firmware/LICENSE) keeps his
 copyright notice, and `firmware/` keeps his commit history.
 
-Added in this fork: Totem OS (the clock, menus, Settings, light and dark themes, in `src/os/` and `App.cpp`), Molly's Breathe and Meditate, the beat detector (`fx::BeatTracker`), patterns 9 to 35,
+Added in this fork: Party Puck (the clock, menus, Settings, light and dark themes, in `src/os/` and `App.cpp`), Molly's Breathe and Meditate, the beat detector (`fx::BeatTracker`), patterns 9 to 35,
 the crew radio, phone remote, ear guard, dance meter, set times and flight
 tracker (`src/app/Party.cpp` and `lib/fx_core/src/fx/crew`, `party`, `command`
 and `flight`), the friends' website in `web/` (with its follow-flights relay),

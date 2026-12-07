@@ -21,7 +21,8 @@ void LostPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   float y = cy - R * 0.60f;
   if (p.lostMode) {
-    os::text(canvas, &fonts::FreeSansBold18pt7b, os::hsv(0.08f, 0.9f, 0.7f + 0.3f * glow), "I fell off!", cx, y);
+    os::text(canvas, &fonts::FreeSansBold18pt7b, os::hsv(0.08f, 0.9f, 0.7f + 0.3f * glow),
+             p.lostByFall ? "I fell off!" : "Lost?", cx, y);
     y += R * 0.17f;
     os::text(canvas, &fonts::FreeSans12pt7b, TFT_WHITE, "Please return me to", cx, y);
   } else {
@@ -50,7 +51,33 @@ void LostPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (p.lostCamp[0] != '\0') {
     os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.12f, 0.7f, 1.0f), p.lostCamp, cx, y);
   }
-  if (p.lostMode) {
+  if (p.lostMode && !p.locked) {
     os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.0f, 0.6f), "Thank you!", cx, cy + R * 0.78f);
+  }
+  if (p.locked) drawLock(canvas, p, cx, cy, R);
+}
+
+// Locked: a padlock and "Thank you!", and after a press, dots for the
+// owner's code so far.
+void LostPattern::drawLock(M5Canvas& canvas, const PartyInfo& p, float cx, float cy, float R) {
+  const float y = cy + R * 0.72f;
+  const uint16_t ink = os::hsv(0.12f, 0.6f, 0.9f);
+  // The padlock and the words side by side, centred together.
+  const char* label = p.lockHint > 0.0f ? "Owner: your code" : "Thank you!";
+  canvas.setFont(&fonts::FreeSansBold9pt7b);
+  const float words = static_cast<float>(canvas.textWidth(label));
+  const float left = cx - (22.0f + 8.0f + words) * 0.5f;
+  const int lx = static_cast<int>(left + 11.0f), ly = static_cast<int>(y);
+  canvas.fillRoundRect(lx - 11, ly - 6, 22, 17, 3, ink);                  // the body
+  canvas.drawArc(lx, ly - 6, 9, 6, 180, 360, ink);                        // the shackle
+  canvas.fillCircle(lx, ly + 2, 2, os::hsv(0.6f, 0.6f, 0.06f));         // the keyhole
+  os::text(canvas, &fonts::FreeSansBold9pt7b, ink, label, left + 30.0f + words * 0.5f, y + 2);
+  if (p.lockHint > 0.0f) {
+    for (int i = 0; i < 8; ++i) {
+      const float dx = cx + (i - 3.5f) * 16.0f;
+      const bool lit = i < p.lockPresses;
+      canvas.fillCircle(static_cast<int>(dx), static_cast<int>(cy + R * 0.86f), lit ? 5 : 3,
+                        lit ? ink : os::hsv(0.0f, 0.0f, 0.35f));
+    }
   }
 }

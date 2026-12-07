@@ -30,8 +30,12 @@ constexpr char kFallKey[] = "fallOn";
 constexpr char kCrewAlertsKey[] = "crewAlr";
 constexpr char kSaverKey[] = "saver";
 // The features that can be switched off, in Party::Feature order.
-constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch"};
-constexpr int kFeatureCount = 7;
+constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto"};
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0};  // party mode starts off
+constexpr int kFeatureCount = 9;
+constexpr char kLockCodeKey[] = "lockCode";
+constexpr char kLockedKey[] = "locked";
+constexpr char kAutoMinKey[] = "autoMin";
 constexpr char kMoodKey[] = "mood";
 constexpr char kLostKey[] = "lost";
 constexpr char kTimersKey[] = "timers";
@@ -84,11 +88,20 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.crewAlerts = platform::loadSetting(kCrewAlertsKey, 1) != 0;
   info_.batterySaver = platform::loadSetting(kSaverKey, 1) != 0;
   for (int f = 0; f < kFeatureCount; ++f) {
-    const bool on = platform::loadSetting(kFeatureKeys[f], 1) != 0;
+    const bool on = platform::loadSetting(kFeatureKeys[f], kFeatureDefaults[f]) != 0;
     setFeatureField(static_cast<Feature>(f), on);
   }
   loadLost();
   loadBounces();
+  // The lost lock outlasts turning the watch off and on.
+  if (!platform::loadText(kLockCodeKey, lockCode_, sizeof(lockCode_))) lockCode_[0] = '\0';
+  info_.lockCodeSet = lockCode_[0] != '\0';
+  info_.autoLockMinutes = platform::loadSetting(kAutoMinKey, 30);
+  if (info_.lockCodeSet && platform::loadSetting(kLockedKey, 0) != 0) {
+    info_.lostMode = true;
+    info_.locked = true;
+    crew_.setLost(true);
+  }
   {
     char text[600];
     int64_t now = 0;
@@ -121,7 +134,7 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.meet = meet_;
 
   // The phone finds the watch by this name.
-  std::snprintf(deviceName_, sizeof(deviceName_), "Totem %s", name);
+  std::snprintf(deviceName_, sizeof(deviceName_), "Puck %s", name);
   if (info_.phoneOn) platform::phoneStart(deviceName_);
 }
 
@@ -190,6 +203,8 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::EasterEggs: info_.easterEggs = on; break;
     case Feature::FollowLeader: info_.followLeader = on; break;
     case Feature::FlashlightKey: info_.flashlightKey = on; break;
+    case Feature::LostLock: info_.lostLock = on; break;
+    case Feature::AutoLock: info_.autoLock = on; break;
   }
 }
 
@@ -274,10 +289,43 @@ void Party::toggleHelp() {
 }
 
 void Party::found() {
-  if (!info_.lostMode) return;
+  if (!info_.lostMode || info_.locked) return;
   info_.lostMode = false;
   crew_.setLost(false);
   sinceFall_ = -1.0f;
+}
+
+void Party::lock() {
+  if (info_.locked || !info_.lockCodeSet) return;
+  info_.locked = true;
+  codeEntry_.reset();
+  info_.lockPresses = 0;
+  platform::saveSetting(kLockedKey, 1);
+  platform::logf("locked");
+  phoneAlert("Your Puck locked itself");
+}
+
+void Party::unlock() {
+  if (!info_.locked) return;
+  info_.locked = false;
+  info_.lockPresses = 0;
+  info_.lockHint = 0.0f;
+  platform::saveSetting(kLockedKey, 0);
+  platform::logf("unlocked");
+  found();
+  still_.reset();
+  sincePhone_ = 0.0f;
+  showAlert("UNLOCKED", "Welcome back", fx::hsv565(0.33f, 0.8f, 1.0f));
+}
+
+void Party::lockPress(char button) {
+  if (!info_.locked) return;
+  info_.lockHint = 4.0f;
+  if (codeEntry_.press(button, lockCode_)) {
+    unlock();
+    return;
+  }
+  info_.lockPresses = static_cast<int>(codeEntry_.count());
 }
 
 const char* Party::wifiName(char* out, size_t size) const {
@@ -396,7 +444,7 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
 // A swarm cue, started here or by the crew: show it, and open the app it
 // asks for.
 void Party::playCue(int cue, int hue, float age, const char* from) {
-  if (cue <= 0 || cue > fx::kCueCount) return;
+  if (cue <= 0 || cue > fx::kCueCount || info_.locked) return;
   std::snprintf(cueFrom_, sizeof(cueFrom_), "%s", from);
   info_.cue = cue;
   info_.cueHue = hue;
@@ -556,6 +604,17 @@ void Party::startCue(int cue, int hue) {
 
 // The fall alert and lost mode.
 void Party::runSafety(float dt, const fx::Vec3& gravity) {
+  // Party mode: left still with no phone for the chosen minutes, it locks.
+  sincePhone_ = info_.phoneConnected ? 0.0f : sincePhone_ + dt;
+  if (info_.lockHint > 0.0f) info_.lockHint -= dt;
+  if (info_.autoLock && info_.lockCodeSet && !info_.lostMode &&
+      fx::autoLockDue(still_.seconds(), sincePhone_, info_.autoLockMinutes)) {
+    info_.lostMode = true;
+    info_.lostByFall = false;
+    crew_.setLost(true);
+    platform::logf("party mode: lost mode");
+    lock();
+  }
   if (info_.fallAlert && fall_.update(dt, gravity)) {
     platform::logf("fall");
     crew_.fell();
@@ -563,15 +622,17 @@ void Party::runSafety(float dt, const fx::Vec3& gravity) {
     crewSendIn_ = 0.0f;
     sinceFall_ = 0.0f;
     still_.reset();
-    phoneAlert("Your totem fell!");
+    phoneAlert("Your Puck fell!");
   }
   still_.update(dt, gravity);
   if (sinceFall_ >= 0.0f) {
     sinceFall_ += dt;
     if (info_.lostScreen && still_.seconds() > kLostAfter && !info_.lostMode) {
       info_.lostMode = true;
+      info_.lostByFall = true;
       crew_.setLost(true);
       platform::logf("lost mode");
+      if (info_.lostLock) lock();
     }
     // Picked up and worn again within the minute: it wasn't lost.
     if (!info_.lostMode && sinceFall_ > 5.0f && still_.seconds() < 0.5f && sinceFall_ > kLostAfter + 5.0f) {
@@ -596,9 +657,9 @@ void Party::hearCrew(float dt) {
   while (crew_.nextEvent(&e)) {
     switch (e.kind) {
       case fx::CrewEvent::Kind::Fell:
-        std::snprintf(line, sizeof(line), "%s's totem", e.name);
+        std::snprintf(line, sizeof(line), "%s's Puck", e.name);
         showAlert(line, "fell! Find shows how close", fx::hsv565(0.08f, 0.9f, 1.0f));
-        std::snprintf(line, sizeof(line), "%s's totem fell", e.name);
+        std::snprintf(line, sizeof(line), "%s's Puck fell", e.name);
         phoneAlert(line);
         break;
       case fx::CrewEvent::Kind::Shout:
@@ -797,7 +858,43 @@ void Party::listenToPhone(const char* name) {
 }
 
 void Party::obey(const fx::Command& c, const char* name) {
+  // Locked: the phone may only unlock it (or set the clock, or ask how it is).
+  if (info_.locked && c.type != fx::CommandType::Unlock && c.type != fx::CommandType::Time &&
+      c.type != fx::CommandType::Status) {
+    phoneAlert("Your Puck is locked: unlock it first");
+    return;
+  }
   switch (c.type) {
+    case fx::CommandType::LockCode: {
+      char code[12];
+      if (c.text[0] == '\0') {
+        lockCode_[0] = '\0';
+        platform::saveText(kLockCodeKey, lockCode_);
+        info_.lockCodeSet = false;
+        phoneAlert("Unlock code cleared: lost mode won't lock");
+      } else if (fx::parseLockCode(c.text, code, sizeof(code))) {
+        std::snprintf(lockCode_, sizeof(lockCode_), "%s", code);
+        platform::saveText(kLockCodeKey, lockCode_);
+        info_.lockCodeSet = true;
+        phoneAlert("Unlock code saved");
+      } else {
+        phoneAlert("The code must be 4 to 8 presses of A and B");
+      }
+      break;
+    }
+    case fx::CommandType::Unlock:
+      if (info_.locked) {
+        unlock();
+        phoneAlert("Unlocked");
+      }
+      break;
+    case fx::CommandType::AutoLock:
+      if (c.number > 0) {
+        info_.autoLockMinutes = static_cast<int>(c.number);
+        platform::saveSetting(kAutoMinKey, info_.autoLockMinutes);
+      }
+      setFeature(Feature::AutoLock, c.number > 0);
+      break;
     case fx::CommandType::Next: asks_.step = 1; break;
     case fx::CommandType::Previous: asks_.step = -1; break;
     case fx::CommandType::Pattern: asks_.pattern = static_cast<int>(c.number); break;
@@ -927,9 +1024,10 @@ void Party::obey(const fx::Command& c, const char* name) {
 // Tells the phone page how the watch is set up, a line for each part.
 void Party::sendStatus(const char* name) {
   char line[256];
-  std::snprintf(line, sizeof(line), "status name=%s|crew=%s|sync=%d|pattern=%u|bright=%d|flight=%s|wifi=%d|sets=%d",
+  std::snprintf(line, sizeof(line), "status name=%s|crew=%s|sync=%d|pattern=%u|bright=%d|flight=%s|wifi=%d|sets=%d|lockcode=%d|locked=%d|autolock=%d",
                 name, crewCode_, crew_.sync() ? 1 : 0, static_cast<unsigned>(statusPattern_), statusBrightness_,
-                flight_, wifi_[0] != '\0' ? 1 : 0, sets_.count());
+                flight_, wifi_[0] != '\0' ? 1 : 0, sets_.count(), info_.lockCodeSet ? 1 : 0, info_.locked ? 1 : 0,
+                info_.autoLock ? info_.autoLockMinutes : 0);
   platform::phoneWrite(line);
   // The pattern names, a few to a line so no line is long.
   const auto& patterns = allPatterns();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Totem remote</title>
+<title>Party Puck remote</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -34,14 +34,14 @@
 </head>
 <body>
 <header>
-  <h1>Totem remote</h1>
+  <h1>Party Puck remote</h1>
   <div id="status">Not connected</div>
 </header>
 
 <div class="card">
   <button class="big" id="connect">Connect to my watch</button>
   <p class="note" id="help">
-    Turn on Bluetooth and keep the watch close. Your watch shows up as <b>Totem</b> and your name.<br>
+    Turn on Bluetooth and keep the watch close. Your watch shows up as <b>Puck</b> and your name.<br>
     <b>iPhone:</b> Safari can't use Bluetooth. Open this page in the free <b>Bluefy</b> app instead.<br>
     <b>Android, Windows, Mac:</b> use Chrome or Edge.
   </p>
@@ -115,6 +115,28 @@
   <label>Email<input id="lostEmail" type="email" maxlength="40"></label>
   <label>Camp or address (like <code>Camp Gate B14, 7:30 &amp; D</code>)<input id="lostCamp" maxlength="40"></label>
   <button class="go" id="saveLost">Save</button>
+</div>
+
+<div class="card">
+  <h2>Lost lock</h2>
+  <p class="note">Once you choose a code, lost mode <b>locks</b> the watch on the If Lost screen: whoever finds it can
+    read who to return it to but can't use it. To unlock, press your code on the watch (B is the top right button, A
+    the other), or tap <b>Unlock</b> here. Turning the watch off and on stays locked. Keep the code somewhere safe.</p>
+  <p class="note" id="lockState"></p>
+  <label>Unlock code: 4 to 8 presses of A and B (like <code>ABBA</code>)<input id="lockCode" maxlength="8"
+    autocapitalize="characters" autocomplete="off"></label>
+  <div class="row">
+    <button class="go" id="saveLockCode">Save code</button>
+    <button id="clearLockCode">Clear code</button>
+  </div>
+  <button class="go" id="unlock">Unlock my watch</button>
+  <h3>Party mode</h3>
+  <p class="note">Also lock when the watch has lain still, with no phone connected, for this long. Leave it off at
+    home, where it sits on a desk.</p>
+  <label>Lock after<select id="autoLock">
+    <option value="0">Off</option><option value="15">15 minutes</option><option value="30">30 minutes</option>
+    <option value="60">1 hour</option><option value="120">2 hours</option>
+  </select></label>
 </div>
 
 <div class="card">
@@ -258,6 +280,11 @@ function heard(line) {
     if (s.flight !== undefined) $('flight').value = $('flight').value || s.flight;
     showing = s.pattern;
     $('pattern').value = showing;
+    if (s.lockcode !== undefined) {
+      $('lockState').textContent = s.locked === '1' ? 'Your watch is LOCKED.' :
+          (s.lockcode === '1' ? 'A code is set: lost mode will lock.' : 'No code yet: lost mode will not lock.');
+      $('autoLock').value = s.autolock || '0';
+    }
     say('Connected. Sync ' + (s.sync === '1' ? 'on' : 'off') + ', ' + s.sets + ' sets loaded' +
         (s.wifi === '1' ? ', Wi-Fi set' : ''));
   } else if (line.startsWith('patterns ')) {
@@ -430,6 +457,15 @@ $('cueColourGo').onclick = () => {
   send('swarm colour ' + Math.round(h / 6 * 255));
 };
 const clean = (t) => t.replace(/[|\n]/g, ' ').trim();
+$('saveLockCode').onclick = () => {
+  const code = $('lockCode').value.toUpperCase().replace(/\s/g, '');
+  if (!/^[AB]{4,8}$/.test(code)) { say('The code must be 4 to 8 letters, each A or B'); return; }
+  send('lockcode ' + code);
+  setTimeout(() => send('status'), 400);
+};
+$('clearLockCode').onclick = () => { send('lockcode'); setTimeout(() => send('status'), 400); };
+$('unlock').onclick = () => { send('unlock'); setTimeout(() => send('status'), 400); };
+$('autoLock').onchange = () => send('autolock ' + $('autoLock').value);
 $('saveLost').onclick = () => send('lost ' + ['lostName', 'lostPhone', 'lostEmail', 'lostCamp']
   .map((id) => clean($(id).value)).join('|'));
 $('timerMinutes').onchange = () => { $('timerCustom').hidden = $('timerMinutes').value !== 'custom'; };
