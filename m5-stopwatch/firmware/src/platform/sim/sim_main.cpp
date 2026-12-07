@@ -35,13 +35,20 @@
 //                              Default: real, or demo when saving a frame.
 #include <M5GFX.h>
 
+#include <cxxabi.h>
+
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <string>
+#include <typeinfo>
 #include <vector>
 
 #include "app/App.h"
+#include "patterns/registry.h"
+#include "platform/Platform.h"
+#include "platform/sim/sim_caption.h"
 #include "platform/sim/sim_keys.h"
 
 void setup();
@@ -105,6 +112,32 @@ bool saveBmp(M5Canvas& canvas, const char* path) {
   return std::fclose(f) == 0;
 }
 
+// The file a pattern is written in, from its class: OrchidPattern is in
+// OrchidPattern.cpp. The simulator is built with RTTI (the watch is not), so
+// this needs no list kept by hand.
+std::string patternFile(const Pattern& pattern) {
+  const char* mangled = typeid(pattern).name();
+  int status = 0;
+  char* plain = abi::__cxa_demangle(mangled, nullptr, nullptr, &status);
+  std::string name = (status == 0 && plain != nullptr) ? plain : mangled;
+  std::free(plain);
+  return name + ".cpp";
+}
+
+// After a new pattern is chosen, shows its number, name and file for a few
+// seconds.
+void captionNewPattern() {
+  static size_t shown = static_cast<size_t>(-1);
+  const size_t index = app().patternIndex();
+  if (index == shown) return;
+  shown = index;
+  const auto& patterns = allPatterns();
+  if (index >= patterns.size()) return;
+  char title[96];
+  std::snprintf(title, sizeof(title), "%u   %s", static_cast<unsigned>(index), patterns[index]->name());
+  sim::showCaption(title, patternFile(*patterns[index]).c_str(), platform::millis() + 3000);
+}
+
 int runApp(bool* running) {
   setup();
 
@@ -130,6 +163,7 @@ int runApp(bool* running) {
   if (shotEvery < 1) shotEvery = 1;
 
   while (*running) {
+    if (shotPath == nullptr) captionNewPattern();
     loop();
     if (shotPath != nullptr && shotCount > 0 &&
         static_cast<long>(app().frameCount()) >= shotFrame) {

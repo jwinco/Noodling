@@ -64,7 +64,9 @@ git subtree pull --prefix=m5-stopwatch/firmware https://github.com/jkbelcher/Sto
 Changes here that differ from his: the beat tracker and its test, the seven
 beat patterns, Molly's patterns and `shapes.h`, their registry entries,
 `STOPWATCH_SHOT_COUNT` and `STOPWATCH_SHOT_EVERY` in
-`src/platform/sim/sim_main.cpp`, a note at the top of his `README.md`, and beat notes in his `CLAUDE.md` and the
+`src/platform/sim/sim_main.cpp`, the pattern caption there and in
+`platform_sim.cpp` and `sim_caption.h` (number, name and file name for 3 s
+after each switch, simulator only), a note at the top of his `README.md`, and beat notes in his `CLAUDE.md` and the
 new-pattern skill. Expect conflicts only in `registry.cpp` if he adds patterns.
 
 Justin also builds stage lighting (Chromatik / LX Studio, Pixelblaze, Pangolin

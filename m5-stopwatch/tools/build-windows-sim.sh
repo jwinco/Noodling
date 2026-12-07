@@ -86,6 +86,8 @@ Double-click "Stopwatch Simulator" to have it listen to your microphone.
 
 Right arrow: next pattern.  Left arrow: previous pattern.
 Click or drag on the watch face: touch.
+After each switch, the pattern's number, name and file name show for a
+few seconds. Ask Claude for changes by that name.
 Close the window to quit.
 
 The beat patterns (9 on) react to the thump of a kick drum, not to voices

@@ -13,6 +13,7 @@
 
 #include "platform/Platform.h"
 #include "platform/sim/demo_beat.h"
+#include "platform/sim/sim_caption.h"
 #include "platform/sim/sim_keys.h"
 
 namespace {
@@ -163,9 +164,71 @@ bool openMicrophone(uint32_t sampleRate) {
 // The most sound kept waiting for the app: a quarter of a second.
 uint32_t backlogLimit() { return micRate / 4; }
 
+// The caption from sim::showCaption, and until when it shows.
+std::string captionTitle;
+std::string captionDetail;
+uint32_t captionUntilMs = 0;
+
+// The frame with the caption drawn over it. A copy, so that patterns which
+// build on the last frame (trails, fades) never see the caption.
+M5Canvas& captionCanvas() {
+  static M5Canvas canvas;
+  return canvas;
+}
+
+void presentWithCaption(M5Canvas& frame) {
+  M5Canvas& out = captionCanvas();
+  if (out.width() != frame.width() || out.height() != frame.height()) {
+    out.deleteSprite();
+    out.setColorDepth(frame.getColorDepth());
+    if (out.createSprite(frame.width(), frame.height()) == nullptr) {
+      frame.pushSprite(&simDisplay(), 0, 0);
+      return;
+    }
+  }
+  std::memcpy(out.getBuffer(), frame.getBuffer(), frame.bufferLength());
+
+  const int cx = out.width() / 2;
+  const int bottom = out.height() - 34;
+  out.setTextDatum(textdatum_t::bottom_center);
+  out.setFont(&fonts::FreeSansBold9pt7b);
+  const int titleWidth = out.textWidth(captionTitle.c_str());
+  out.setFont(&fonts::Font2);
+  const int detailWidth = out.textWidth(captionDetail.c_str());
+  const int boxWidth = (titleWidth > detailWidth ? titleWidth : detailWidth) + 24;
+  out.fillRoundRect(cx - boxWidth / 2, bottom - 44, boxWidth, 50, 10, TFT_BLACK);
+  out.drawRoundRect(cx - boxWidth / 2, bottom - 44, boxWidth, 50, 10, out.color565(90, 90, 90));
+  out.setTextColor(TFT_WHITE);
+  out.setFont(&fonts::FreeSansBold9pt7b);
+  out.drawString(captionTitle.c_str(), cx, bottom - 20);
+  out.setTextColor(out.color565(170, 170, 170));
+  out.setFont(&fonts::Font2);
+  out.drawString(captionDetail.c_str(), cx, bottom);
+  out.pushSprite(&simDisplay(), 0, 0);
+}
+
 }  // namespace
 
+namespace sim {
+
+void showCaption(const char* title, const char* detail, uint32_t untilMs) {
+  captionTitle = title;
+  captionDetail = detail;
+  captionUntilMs = untilMs;
+}
+
+}  // namespace sim
+
 namespace platform {
+
+void present(M5Canvas& canvas) {
+  maskToCircle(canvas);
+  if (millis() < captionUntilMs) {
+    presentWithCaption(canvas);
+  } else {
+    canvas.pushSprite(&simDisplay(), 0, 0);
+  }
+}
 
 void begin() {
   startMs = static_cast<uint32_t>(lgfx::millis());
@@ -189,10 +252,6 @@ Input pollInput() {
   return input;
 }
 
-void present(M5Canvas& canvas) {
-  maskToCircle(canvas);
-  canvas.pushSprite(&simDisplay(), 0, 0);
-}
 
 void setBrightness(uint8_t level) {
   static int shown = -1;

@@ -39,6 +39,11 @@ try every pattern without the watch. Nothing to install:
 | Left arrow | Previous pattern (button A) |
 | Click or drag on the face | Touch |
 
+Each time you switch, the bottom of the face shows the pattern's number,
+name and file for a few seconds, such as "23 Sacred Yoni" and
+`SacredYoniPattern.cpp`. To change a pattern, ask Claude for it by name or
+file. The watch itself never shows this.
+
 **Start with drum loop** plays a built-in drum beat. **Stopwatch Simulator**
 listens to the microphone instead. The beat patterns react to the thump of a
 kick drum, not to voices or claps, so play dance music with real bass near
@@ -153,12 +158,21 @@ His code is MIT licensed; [`firmware/LICENSE`](firmware/LICENSE) keeps his
 copyright notice, and `firmware/` keeps his commit history.
 
 Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 25,
-the petal and fold helpers in `shapes.h`, the frame-sequence options in the
-simulator, `tools/record-gif.sh`, the previews, and the Windows build of his
+the petal and fold helpers in `shapes.h`, the frame-sequence options and the pattern
+caption in the simulator, `tools/record-gif.sh`, the previews, and the Windows build of his
 simulator (`tools/build-windows-sim.sh`). SDL (libsdl.org, zlib licence)
 draws the Windows simulator's window.
 
 ## Making more
+
+Every pattern is a pair of files in
+[`firmware/src/patterns/`](firmware/src/patterns), such as
+`SacredYoniPattern.h` and `SacredYoniPattern.cpp`, and
+[`registry.cpp`](firmware/src/patterns/registry.cpp) in the same folder is
+the list of which ones are on the watch, in button order. Patterns are small
+programs, not pictures, so a new one has to be built in before it shows up.
+To add, change, reorder or remove one, ask Claude, then get the rebuilt
+Windows simulator.
 
 With Claude Code, open `firmware/` and use the `/new-pattern` skill with a
 description, such as "a pattern that strobes on the beat". Then record it:
