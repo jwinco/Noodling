@@ -6,8 +6,8 @@
 #include "patterns/Pattern.h"
 
 // Glowing beads on spiral arms whirl round the middle. A wave of light
-// runs out along the arms on every beat as the spin kicks forward; every
-// sixteen beats the spiral turns the other way.
+// runs out along the arms on every beat while the spin stays steady; every
+// sixteen beats it slows and eases round to turn the other way.
 class SpiralVortexPattern : public Pattern {
  public:
   const char* name() const override { return "Spiral Vortex"; }

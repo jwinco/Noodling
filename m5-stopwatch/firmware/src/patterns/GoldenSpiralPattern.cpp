@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "fx/color.h"
+#include "patterns/easing.h"
 
 namespace {
 
@@ -29,6 +30,9 @@ void GoldenSpiralPattern::begin(int width, int height) {
   (void)height;
   beat_.reset();
   spin_ = 0.0f;
+  heart_ = kFlowers[0].heart;
+  rim_ = kFlowers[0].rim;
+  saturation_ = kFlowers[0].saturation;
 }
 
 void GoldenSpiralPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
@@ -40,7 +44,12 @@ void GoldenSpiralPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cy = canvas.height() * 0.5f;
   const float radius = (cx < cy ? cx : cy) * 0.94f;
   const float spacing = radius * std::sqrt(3.14159f / kSeeds);
-  const Flower& f = kFlowers[(beat_.count() / 16) % kFlowerCount];
+  // A new flower every 16 beats, its colours easing in over a second or two.
+  const Flower& next = kFlowers[(beat_.count() / 16) % kFlowerCount];
+  easing::towardHue(heart_, next.heart, frame.dt, 0.8f);
+  easing::towardHue(rim_, next.rim, frame.dt, 0.8f);
+  easing::toward(saturation_, next.saturation, frame.dt, 0.8f);
+  const Flower f = {heart_, rim_, saturation_};
   const float wave = 1.0f - pulse;  // where the beat's ripple has got to, middle to rim
 
   canvas.fillScreen(TFT_BLACK);

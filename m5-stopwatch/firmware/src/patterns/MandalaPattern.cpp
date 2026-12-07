@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "fx/color.h"
+#include "patterns/easing.h"
 
 namespace {
 
@@ -49,12 +50,14 @@ void MandalaPattern::begin(int width, int height) {
   beat_.reset();
   spin_ = 0.0f;
   hue_ = 0.0f;
+  petals_ = oldPetals_ = kPetals[0];
+  since_ = 10.0f;
 }
 
 void MandalaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
-  if (beat_.beat()) hue_ += 0.09f;
+  if (beat_.beat()) hue_ += 0.01f;  // a small nudge each beat (guide 2)
   spin_ += frame.dt * 0.07f;  // a steady turn: the beat swells the petals instead
   spin_ -= std::floor(spin_);
   hue_ += frame.dt * 0.02f;
@@ -62,24 +65,38 @@ void MandalaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;
   const float radius = (cx < cy ? cx : cy) * 0.97f;
-  const int petals = kPetals[(beat_.count() / 8) % kShapes];
+  // Every eight beats the petal count changes: the old petals thin away as
+  // the new ones fill out, over about a second.
+  const int wanted = kPetals[(beat_.count() / 8) % kShapes];
+  if (wanted != petals_) {
+    oldPetals_ = petals_;
+    petals_ = wanted;
+    since_ = 0.0f;
+  }
+  since_ += frame.dt;
+  const float blend = easing::fade(since_, 1.0f);
   const float swell = 0.82f + 0.12f * beat_.bass() + 0.14f * pulse;
 
   canvas.fillScreen(TFT_BLACK);
 
   for (const Ring& ring : kRings) {
-    const float inner = ring.inner * radius * swell;
-    const float outer = ring.outer * radius * swell;
-    const float halfWidth = ring.width * (outer - inner) * kTwoPi / petals * 0.5f;
-    const float base = spin_ * ring.turn * kTwoPi;
-    for (int p = 0; p < petals; ++p) {
-      const float a = base + kTwoPi * p / petals;
-      const float h = hue_ + ring.hueStep + (p % 2) * 0.08f;
-      // A dark edge, then the petal, then a bright core: a little depth.
-      petal(canvas, cx, cy, a, inner, outer, halfWidth, fx::hsv565(h, 1.0f, 0.35f));
-      petal(canvas, cx, cy, a, inner, outer * 0.94f, halfWidth * 0.78f, fx::hsv565(h, 0.95f, 0.9f));
-      petal(canvas, cx, cy, a, inner, outer * 0.7f, halfWidth * 0.3f,
-            fx::hsv565(h + 0.1f, 0.5f - 0.4f * pulse, 1.0f));
+    for (int set = 0; set < 2; ++set) {
+      const int petals = set == 0 ? oldPetals_ : petals_;
+      const float share = set == 0 ? 1.0f - blend : blend;
+      if (share <= 0.02f) continue;
+      const float inner = ring.inner * radius * swell;
+      const float outer = ring.outer * radius * swell;
+      const float halfWidth = ring.width * (outer - inner) * kTwoPi / petals * 0.5f * share;
+      const float base = spin_ * ring.turn * kTwoPi;
+      for (int p = 0; p < petals; ++p) {
+        const float a = base + kTwoPi * p / petals;
+        const float h = hue_ + ring.hueStep + (p % 2) * 0.08f;
+        // A dark edge, then the petal, then a bright core: a little depth.
+        petal(canvas, cx, cy, a, inner, outer, halfWidth, fx::hsv565(h, 1.0f, 0.35f));
+        petal(canvas, cx, cy, a, inner, outer * 0.94f, halfWidth * 0.78f, fx::hsv565(h, 0.95f, 0.9f));
+        petal(canvas, cx, cy, a, inner, outer * 0.7f, halfWidth * 0.3f,
+              fx::hsv565(h + 0.1f, 0.5f - 0.4f * pulse, 1.0f));
+      }
     }
   }
 
@@ -88,7 +105,7 @@ void MandalaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   canvas.fillSmoothCircle(cx, cy, eye * 0.55f, fx::hsv565(hue_, 0.3f, 1.0f));
 
   // A ring of dots round the edge, flickering with the highs.
-  const int dots = petals * 3;
+  const int dots = 30;
   for (int d = 0; d < dots; ++d) {
     const float a = -spin_ * kTwoPi + kTwoPi * (d + 0.5f) / dots;
     const float r = radius * 0.93f;

@@ -49,8 +49,10 @@ the best-loved MilkDrop presets agree: they never tie rotation to the sound
    strongly; the rest stays calm. If everything flashes, nothing stands out.
 7. **Colour drifts on time, steps on phrases.** A slow hue drift (a full
    turn of the colour wheel in a minute or more) plus a step every 8 or 16
-   beats. Small per-beat nudges (up to 0.05 of the wheel) are fine; big
-   ones (0.1 or more) spin through the rainbow every few seconds.
+   beats, eased in. Per-beat nudges add up fast: at 120 BPM, 0.03 a beat is
+   a whole rainbow every 17 seconds. Keep them to about 0.01, or make the
+   beat's colour change temporary (`hue + 0.05f * pulse`) so it springs
+   back.
 8. **No more than 3 flashes a second.** Full-screen flashes and
    light/dark inversions stay under 3 a second (the WCAG photosensitivity
    limit). At 120 to 140 BPM that means a flash every beat at most, never
@@ -77,6 +79,6 @@ flow_ += frame.dt * 0.8f * (1.0f + 0.3f * beat_.energy() + 0.5f * pulse);
 // The beat changes how it looks.
 const float size = radius * (0.80f + 0.10f * pulse + 0.05f * beat_.bass());
 const float light = 0.6f + 0.4f * pulse;
-if (beat_.beat()) hue_ += 0.03f;                          // a small nudge
+if (beat_.beat()) hue_ += 0.01f;                          // a small nudge
 const float palette = (beat_.count() / 16) % kPalettes;   // a step per phrase
 ```

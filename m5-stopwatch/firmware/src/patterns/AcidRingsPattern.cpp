@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "fx/color.h"
+#include "patterns/easing.h"
 
 namespace {
 
@@ -18,14 +19,23 @@ void AcidRingsPattern::begin(int width, int height) {
   beat_.reset();
   flow_ = 0.0f;
   hue_ = 0.0f;
+  shift_ = 0.0f;
+  shiftTarget_ = 0.0f;
 }
 
 void AcidRingsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
-  if (beat_.beat()) hue_ += 0.17f;
-  // The ripples travel steadily, and leap outward on each beat.
-  flow_ += frame.dt * (0.8f + 1.5f * beat_.energy() + 9.0f * pulse);
+  // Colour: a small nudge each beat, and a new palette every 16 beats that
+  // eases in over a second or so (guides 2 and 5).
+  if (beat_.beat()) {
+    hue_ += 0.01f;
+    if (beat_.count() % 16 == 0) shiftTarget_ += 0.3f;
+  }
+  easing::toward(shift_, shiftTarget_, frame.dt, 0.6f);
+  // The ripples travel steadily, lifting a little with the music: at most
+  // half as fast again on a beat, never a lurch.
+  flow_ += frame.dt * 1.1f * (1.0f + 0.25f * beat_.energy() + 0.5f * pulse);
   if (flow_ > 1000.0f) flow_ -= 1000.0f;
   hue_ += frame.dt * 0.025f;
 
@@ -35,8 +45,10 @@ void AcidRingsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cx = w * 0.5f;
   const float cy = h * 0.5f;
   const float radius = cx < cy ? cx : cy;
-  const float k = 1.0f / (kRippleSpacing * (1.0f - 0.25f * pulse));  // ripples per radius
-  const bool invert = (beat_.count() % 2) == 1;
+  const float k = 1.0f / (kRippleSpacing * (1.0f - 0.06f * pulse));  // ripples per radius
+  // Light and dark swap every 4 beats: a full-screen change, so never more
+  // than about once a second (guide 2, rule 8).
+  const bool invert = (beat_.count() / 4) % 2 == 1;
 
   // The three centres wander, in units of the radius.
   const float ax = 0.45f * std::sin(t * 0.31f), ay = 0.40f * std::cos(t * 0.23f);
@@ -59,8 +71,9 @@ void AcidRingsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       int band = static_cast<int>((n + 3.0f) * (kBands / 6.0f));
       if (band >= kBands) band = kBands - 1;
       const bool lit = ((band % 2) == 0) != invert;
-      const float hue = hue_ + band * 0.11f;
-      const uint16_t colour = lit ? fx::hsv565(hue, 1.0f, 1.0f) : fx::hsv565(hue + 0.5f, 1.0f, 0.06f + 0.3f * pulse);
+      const float hue = hue_ + shift_ + band * 0.11f;
+      const uint16_t colour = lit ? fx::hsv565(hue, 1.0f, 0.72f + 0.28f * pulse)
+                                     : fx::hsv565(hue + 0.5f, 1.0f, 0.06f + 0.14f * pulse);
       canvas.fillRect(x, y, kCell, kCell, colour);
     }
   }

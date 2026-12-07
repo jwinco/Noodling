@@ -25,6 +25,7 @@ class TripleMoonPattern : public Pattern {
     float x, y, size, rate, phase;
   };
   Star stars_[kStars];
+  float tintHue_ = 0.0f, tintSaturation_ = 0.0f;  // as shown, easing toward the next tint
   float ripple_[kRipples];  // seconds since each ripple left the moon; < 0 unused
   int nextRipple_ = 0;
 };

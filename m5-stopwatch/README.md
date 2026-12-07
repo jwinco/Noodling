@@ -70,13 +70,13 @@ they keep moving at a calmer pace.
 
 | # | Pattern | On the beat |
 |---|---|---|
-| 9 | [Warp Tunnel](previews/beat-reactive/9-warp-tunnel.gif) | Neon rings rush outward; surges and flashes on each kick, changes ring shape every 8 beats |
-| 10 | [Mandala](previews/beat-reactive/10-mandala.gif) | Three rings of petals turn steadily and swell on each kick; the petal count changes every 8 beats |
-| 11 | [Acid Rings](previews/beat-reactive/11-acid-rings.gif) | Oil-wheel ripples punch outward and swap light and dark |
+| 9 | [Warp Tunnel](previews/beat-reactive/9-warp-tunnel.gif) | Neon rings rush outward; they flash and lift a little on each kick, and every 8 beats a new ring shape sweeps out from the far end |
+| 10 | [Mandala](previews/beat-reactive/10-mandala.gif) | Three rings of petals turn steadily and swell on each kick; every 8 beats they cross-fade to a new petal count |
+| 11 | [Acid Rings](previews/beat-reactive/11-acid-rings.gif) | Oil-wheel ripples brighten on each kick, swap light and dark every 4 beats, and wash into a new palette every 16 |
 | 12 | [Beat Fireworks](previews/beat-reactive/12-fireworks.gif) | A burst on every kick, a double ring every 4th; hi-hats twinkle |
 | 13 | [Spiral Vortex](previews/beat-reactive/13-spiral-vortex.gif) | A steady spin; a wave of light runs out the arms on each kick. Eases round to spin the other way every 16 beats |
-| 14 | [Laser Fan](previews/beat-reactive/14-laser-fan.gif) | Laser beams flash white; the rig changes every 4 beats |
-| 15 | [Sacred Geometry](previews/beat-reactive/15-sacred-geometry.gif) | Flower of Life and star breathe; colours flip and a dot chases round |
+| 14 | [Laser Fan](previews/beat-reactive/14-laser-fan.gif) | Laser beams flash white; the rig changes every 8 beats and the palette every 16 |
+| 15 | [Sacred Geometry](previews/beat-reactive/15-sacred-geometry.gif) | Flower of Life and star breathe; the star flips colour and a dot chases round, and every 8 beats the flower washes to its opposite colours |
 
 They share one beat detector, `firmware/lib/fx_core/src/fx/beat.h`, which
 also gives each pattern the bass, mid and high levels and the tempo.
@@ -89,14 +89,14 @@ but more gently, and keep flowing in quiet music.
 | # | Pattern | What it does |
 |---|---|---|
 | 16 | [Rose Bloom](previews/for-molly/16-rose-bloom.gif) | A rosebud unfurls into a full rose, rests, lets its petals drift away, and a new bud in another colour begins. Each beat warms it and opens it a little further. |
-| 17 | [Triple Moon](previews/for-molly/17-triple-moon.gif) | The Triple Goddess: waxing, full and waning moons in a starry sky. Ripples of moonlight on the beat; the tint changes every 8 beats. |
+| 17 | [Triple Moon](previews/for-molly/17-triple-moon.gif) | The Triple Goddess: waxing, full and waning moons in a starry sky. Ripples of moonlight on the beat; a new tint eases in every 8 beats. |
 | 18 | [Kundalini](previews/for-molly/18-kundalini.gif) | The seven chakras up the spine, with the two serpent channels. Energy rises a chakra each beat and bursts from the crown. |
 | 19 | [Healing Aura](previews/for-molly/19-healing-aura.gif) | A breathing aura in teal, blue, violet and rose. **Touch it** and the light gathers under your finger. |
 | 20 | [Akashic Records](previews/for-molly/20-akashic-records.gif) | Rings of golden runes around a star; on each beat a rune flares and sends its light to the centre. |
-| 21 | [Golden Spiral](previews/for-molly/21-golden-spiral.gif) | Seeds in a sunflower's Fibonacci spiral, with a wave of light on each beat. Becomes lavender, wild rose and meadow every 16 beats. |
-| 22 | [Orchid](previews/for-molly/22-orchid.gif) | An orchid seen face on, its frilled lip and soft inner folds opening on each beat, with a glowing heart. A new colour every 16 beats. |
+| 21 | [Golden Spiral](previews/for-molly/21-golden-spiral.gif) | Seeds in a sunflower's Fibonacci spiral, with a wave of light on each beat. Fades into lavender, wild rose and meadow every 16 beats. |
+| 22 | [Orchid](previews/for-molly/22-orchid.gif) | An orchid seen face on, its frilled lip and soft inner folds opening on each beat, with a glowing heart. Fades to a new colour every 16 beats. |
 | 23 | [Sacred Yoni](previews/for-molly/23-sacred-yoni.gif) | The vesica piscis: two golden circles, and in their overlap nested folds from deep crimson to glowing pink, resting in a lotus. Each beat sends a wave in through the folds and golden rays out. |
-| 24 | [Inner Portal](previews/for-molly/24-inner-portal.gif) | Endless soft folds flowing inward to a glowing centre, drifting between crimson, rose and violet. The flow surges on each beat. |
+| 24 | [Inner Portal](previews/for-molly/24-inner-portal.gif) | Endless soft folds flowing inward to a glowing centre, drifting between crimson, rose and violet. The folds glow brighter and the heart widens on each beat. |
 | 25 | [Sri Yantra](previews/for-molly/25-sri-yantra.gif) | The Sri Yantra, the tantric emblem of the Goddess: nine interlocking triangles in a ring of lotus petals. A triangle lights on each beat while the lotus turns slowly. |
 
 The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
@@ -162,7 +162,8 @@ His code is MIT licensed; [`firmware/LICENSE`](firmware/LICENSE) keeps his
 copyright notice, and `firmware/` keeps his commit history.
 
 Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 25,
-the petal and fold helpers in `shapes.h`, the frame-sequence options and the pattern
+the petal and fold helpers in `shapes.h`, the easing helpers in `easing.h`,
+the design guides, the frame-sequence options and the pattern
 caption in the simulator, `tools/record-gif.sh`, the previews, and the Windows build of his
 simulator (`tools/build-windows-sim.sh`). SDL (libsdl.org, zlib licence)
 draws the Windows simulator's window.

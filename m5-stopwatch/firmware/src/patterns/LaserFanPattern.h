@@ -6,9 +6,9 @@
 #include "patterns/Pattern.h"
 
 // A club laser show: fans of beams sweep across the face. Beats flash the
-// beams white-hot and throb the haze behind them, and every four beats the
+// beams white-hot and throb the haze behind them, and every eight beats the
 // lasers switch to another rig: from below, from above, crossing, or a
-// spinning star.
+// turning star. Every 16 beats a new palette washes in.
 class LaserFanPattern : public Pattern {
  public:
   const char* name() const override { return "Laser Fan"; }
@@ -20,4 +20,6 @@ class LaserFanPattern : public Pattern {
   fx::BeatTracker beat_;
   float sweep_ = 0.0f;  // radians
   float hue_ = 0.0f;
+  float shift_ = 0.0f;        // the palette's step, easing toward shiftTarget_
+  float shiftTarget_ = 0.0f;  // moves on every 16 beats
 };

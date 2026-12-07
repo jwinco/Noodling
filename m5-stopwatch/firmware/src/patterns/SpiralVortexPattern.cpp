@@ -25,7 +25,7 @@ void SpiralVortexPattern::begin(int width, int height) {
 void SpiralVortexPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
-  if (beat_.beat()) hue_ += 0.07f;
+  if (beat_.beat()) hue_ += 0.01f;  // a small nudge each beat (guide 2)
   // A steady spin that eases round to the other way every 16 beats, rather
   // than kicking with each beat: the beat sends light out along the arms.
   const float wanted = (beat_.count() / 16) % 2 == 0 ? 1.0f : -1.0f;

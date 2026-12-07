@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "fx/color.h"
+#include "patterns/easing.h"
 
 namespace {
 
@@ -34,16 +35,25 @@ void LaserFanPattern::begin(int width, int height) {
   beat_.reset();
   sweep_ = 0.0f;
   hue_ = 0.0f;
+  shift_ = 0.0f;
+  shiftTarget_ = 0.0f;
 }
 
 void LaserFanPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
-  if (beat_.beat()) hue_ += 0.21f;
+  // Colour: a small nudge each beat and a new palette every 16 beats, eased
+  // in, rather than a jump round the colour wheel on every beat.
+  if (beat_.beat()) {
+    hue_ += 0.01f;
+    if (beat_.count() % 16 == 0) shiftTarget_ += 0.3f;
+  }
+  easing::toward(shift_, shiftTarget_, frame.dt, 0.6f);
   sweep_ += frame.dt * 0.9f;  // a steady sweep: the beat flashes the beams instead
   if (sweep_ > kTwoPi) sweep_ -= kTwoPi;
   hue_ += frame.dt * 0.02f;
 
+  const float hue = hue_ + shift_;
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;
   const float radius = cx < cy ? cx : cy;
@@ -52,27 +62,28 @@ void LaserFanPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float swing = 0.45f * std::sin(sweep_);
 
   // The haze behind the beams throbs with the beat.
-  canvas.fillScreen(fx::hsv565(hue_ + 0.5f, 1.0f, 0.18f * pulse * pulse));
+  canvas.fillScreen(fx::hsv565(hue + 0.5f, 1.0f, 0.18f * pulse * pulse));
 
   const float bottom = cy + radius * 0.98f;
   const float top = cy - radius * 0.98f;
-  switch ((beat_.count() / 4) % 4) {
+  // A new rig every 8 beats, a two-bar phrase.
+  switch ((beat_.count() / 8) % 4) {
     case 0:  // from below
-      fan(canvas, cx, bottom, -kPi * 0.5f + swing, spread, length, hue_, pulse);
+      fan(canvas, cx, bottom, -kPi * 0.5f + swing, spread, length, hue, pulse);
       break;
     case 1:  // from above
-      fan(canvas, cx, top, kPi * 0.5f - swing, spread, length, hue_, pulse);
+      fan(canvas, cx, top, kPi * 0.5f - swing, spread, length, hue, pulse);
       break;
     case 2:  // from both sides at once, crossing
-      fan(canvas, cx - radius * 0.7f, bottom - radius * 0.3f, -kPi * 0.35f + swing, spread * 0.8f, length, hue_,
+      fan(canvas, cx - radius * 0.7f, bottom - radius * 0.3f, -kPi * 0.35f + swing, spread * 0.8f, length, hue,
           pulse);
       fan(canvas, cx + radius * 0.7f, bottom - radius * 0.3f, -kPi * 0.65f - swing, spread * 0.8f, length,
-          hue_ + 0.5f, pulse);
+          hue + 0.5f, pulse);
       break;
     default: {  // a star spinning from the middle
       const int rays = 12;
       for (int i = 0; i < rays; ++i) {
-        beam(canvas, cx, cy, sweep_ + kTwoPi * i / rays, length, hue_ + (i % 2) * 0.5f, pulse);
+        beam(canvas, cx, cy, sweep_ + kTwoPi * i / rays, length, hue + (i % 2) * 0.5f, pulse);
       }
       canvas.fillSmoothCircle(cx, cy, 5.0f + 10.0f * pulse, TFT_WHITE);
       break;

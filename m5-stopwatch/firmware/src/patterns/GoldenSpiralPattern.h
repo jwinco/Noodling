@@ -20,4 +20,6 @@ class GoldenSpiralPattern : public Pattern {
  private:
   fx::BeatTracker beat_;
   float spin_ = 0.0f;  // radians
+  // The flower's colours as shown, easing toward the next flower's.
+  float heart_ = 0.0f, rim_ = 0.0f, saturation_ = 0.0f;
 };

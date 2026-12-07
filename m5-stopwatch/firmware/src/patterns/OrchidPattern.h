@@ -21,4 +21,6 @@ class OrchidPattern : public Pattern {
   fx::BeatTracker beat_;
   float random01();
   uint32_t seed_ = 5;
+  // The bloom's colours as shown, easing toward the next bloom's.
+  float outer_ = 0.0f, lip_ = 0.0f, heart_ = 0.0f, saturation_ = 0.0f;
 };

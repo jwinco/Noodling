@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "fx/color.h"
+#include "patterns/easing.h"
 
 namespace {
 
@@ -15,6 +16,8 @@ constexpr int kTintCount = sizeof(kTints) / sizeof(kTints[0]);
 
 void TripleMoonPattern::begin(int width, int height) {
   beat_.reset();
+  tintHue_ = kTints[0][0];
+  tintSaturation_ = kTints[0][1];
   const float cx = width * 0.5f;
   const float cy = height * 0.5f;
   const float radius = cx < cy ? cx : cy;
@@ -52,7 +55,11 @@ void TripleMoonPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;
   const float radius = cx < cy ? cx : cy;
-  const float* tint = kTints[(beat_.count() / 8) % kTintCount];
+  // A new tint every 8 beats, easing in over a second or two.
+  const float* next = kTints[(beat_.count() / 8) % kTintCount];
+  easing::towardHue(tintHue_, next[0], frame.dt, 0.8f);
+  easing::toward(tintSaturation_, next[1], frame.dt, 0.8f);
+  const float tint[] = {tintHue_, tintSaturation_};
   const uint16_t sky = fx::hsv565(0.70f, 0.85f, 0.07f);
 
   canvas.fillScreen(sky);

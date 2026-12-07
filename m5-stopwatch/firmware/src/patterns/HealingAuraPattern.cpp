@@ -35,7 +35,7 @@ void HealingAuraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float pulse = beat_.pulse();
   const float t = frame.timeMs * 0.001f;
   const float dt = frame.dt < 0.1f ? frame.dt : 0.1f;
-  if (beat_.beat()) hue_ += 0.03f;
+  if (beat_.beat()) hue_ += 0.01f;
   hue_ += dt * 0.015f;
 
   const float midX = canvas.width() * 0.5f;
@@ -81,9 +81,10 @@ void HealingAuraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
   }
 
-  // Motes of light spiral in to the heart, faster with the music.
+  // Motes of light spiral in to the heart at their own steady pace, a little
+  // quicker with louder music, and glow brighter on the beat.
   for (Mote& m : motes_) {
-    m.distance -= dt * m.speed * (0.6f + 1.2f * beat_.energy() + 2.0f * pulse);
+    m.distance -= dt * m.speed * (1.0f + 0.3f * beat_.energy());
     m.angle += dt * 0.6f;
     if (m.distance <= 0.05f) {
       m.distance = 1.0f;
@@ -92,7 +93,7 @@ void HealingAuraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float d = m.distance * radius * 0.95f;
     const float x = cx_ + d * std::cos(m.angle);
     const float y = cy_ + d * std::sin(m.angle);
-    const float light = 0.4f + 0.6f * (1.0f - m.distance);
+    const float light = (0.4f + 0.6f * (1.0f - m.distance)) * (0.7f + 0.3f * pulse);
     canvas.fillSmoothCircle(x, y, 1.2f + 1.8f * (1.0f - m.distance), fx::hsv565(0.13f, 0.25f, light));
   }
   canvas.fillSmoothCircle(cx_, cy_, radius * (0.05f + 0.04f * pulse), TFT_WHITE);

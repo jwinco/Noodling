@@ -36,7 +36,7 @@ void KundaliniPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     stage_ = (stage_ + 1) % (kChakras + 1);
     quiet_ = 0.0f;
   }
-  flow_ += frame.dt * (0.15f + 0.3f * beat_.energy());
+  flow_ += frame.dt * 0.2f * (1.0f + 0.3f * beat_.energy());  // steady, a little quicker when loud
   flow_ -= std::floor(flow_);
   turn_ += frame.dt * 0.3f;  // a steady turn: the beat lifts the energy instead
 

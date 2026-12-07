@@ -66,7 +66,7 @@ git subtree pull --prefix=m5-stopwatch/firmware https://github.com/jkbelcher/Sto
 ```
 
 Changes here that differ from his: the beat tracker and its test, the seven
-beat patterns, Molly's patterns and `shapes.h`, their registry entries,
+beat patterns, Molly's patterns, `shapes.h` and `easing.h`, their registry entries,
 `STOPWATCH_SHOT_COUNT` and `STOPWATCH_SHOT_EVERY` in
 `src/platform/sim/sim_main.cpp`, the pattern caption there and in
 `platform_sim.cpp` and `sim_caption.h` (number, name and file name for 3 s
@@ -87,8 +87,9 @@ needs to sync to a DJ instead of listening.
 - Spin speed must not follow the beat or the volume: the owner found sudden
   spin surges jarring (December 2026). Rotation is steady; the beat drives
   colour, size, brightness and flashes. Patterns 9 to 25 were changed to
-  match. Inward and outward flows (Warp Tunnel, Acid Rings, Inner Portal)
-  still surge on the beat.
+  match, then brought in line with all of `guides/` (flows lift at most
+  1.5 to 2 times, small colour nudges, phrase changes eased with
+  `src/patterns/easing.h`).
 - On the watch, the microphone takes about a second to settle after a sound
   pattern is first selected. Switching between sound patterns keeps it on.
 - The app caps frames at about 60 a second. The watch is far slower than the

@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "fx/color.h"
+#include "patterns/easing.h"
 
 namespace {
 
@@ -34,6 +35,7 @@ void SacredGeometryPattern::begin(int width, int height) {
   beat_.reset();
   spin_ = 0.0f;
   hue_ = 0.0f;
+  flip_ = 0.0f;
 }
 
 void SacredGeometryPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
@@ -43,8 +45,11 @@ void SacredGeometryPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (spin_ > kTwoPi) spin_ -= kTwoPi;
   hue_ += frame.dt * 0.03f;
   if (hue_ > 1.0f) hue_ -= 1.0f;
-  // Every beat flips the colours to their opposites.
-  const float hue = hue_ + ((beat_.count() % 2) ? 0.5f : 0.0f);
+  // Every 8 beats the colours wash round to their opposites. The star alone
+  // flips on every beat, so one thing hits hard and the rest stays calm.
+  easing::toward(flip_, (beat_.count() / 8) % 2 ? 0.5f : 0.0f, frame.dt, 0.5f);
+  const float hue = hue_ + flip_;
+  const float starHue = hue + ((beat_.count() % 2) ? 0.0f : 0.5f);
 
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;
@@ -66,10 +71,10 @@ void SacredGeometryPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   // The star: two triangles turning against the flower.
   const float star = r * 1.9f;
-  triangle(canvas, cx, cy, star, -spin_ * 1.5f, 3.0f + 3.0f * pulse, fx::hsv565(hue + 0.5f, 0.9f, 1.0f));
+  triangle(canvas, cx, cy, star, -spin_ * 1.5f, 3.0f + 3.0f * pulse, fx::hsv565(starHue, 0.9f, 1.0f));
   triangle(canvas, cx, cy, star, -spin_ * 1.5f + kTwoPi / 6.0f, 3.0f + 3.0f * pulse,
-           fx::hsv565(hue + 0.6f, 0.9f, 1.0f));
-  canvas.fillSmoothCircle(cx, cy, 5.0f + 14.0f * pulse, fx::hsv565(hue + 0.5f, 0.2f, 1.0f));
+           fx::hsv565(starHue + 0.1f, 0.9f, 1.0f));
+  canvas.fillSmoothCircle(cx, cy, 5.0f + 14.0f * pulse, fx::hsv565(starHue, 0.2f, 1.0f));
 
   // A ring of dots that chase round, one step a beat, with a fading tail.
   const int head = static_cast<int>(beat_.count() % kChaseDots);

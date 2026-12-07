@@ -7,8 +7,8 @@
 
 // Made for Molly.
 // A tunnel of nested almond folds in deep reds, roses and violets, flowing
-// endlessly inward toward a glowing heart. Each beat surges the flow and
-// warms the colours.
+// endlessly inward toward a glowing heart. Each beat brightens the folds,
+// widens the heart and warms the colours, with only a gentle lift in the flow.
 class InnerPortalPattern : public Pattern {
  public:
   const char* name() const override { return "Inner Portal"; }

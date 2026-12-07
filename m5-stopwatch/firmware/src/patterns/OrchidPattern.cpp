@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "fx/color.h"
+#include "patterns/easing.h"
 #include "patterns/shapes.h"
 
 namespace {
@@ -36,13 +37,23 @@ void OrchidPattern::begin(int width, int height) {
   (void)width;
   (void)height;
   beat_.reset();
+  outer_ = kBlooms[0].outer;
+  lip_ = kBlooms[0].lip;
+  heart_ = kBlooms[0].heart;
+  saturation_ = kBlooms[0].saturation;
 }
 
 void OrchidPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
   const float t = frame.timeMs * 0.001f;
-  const Bloom& b = kBlooms[(beat_.count() / 16) % kBloomCount];
+  // A new bloom every 16 beats, its colours easing in over a second or two.
+  const Bloom& next = kBlooms[(beat_.count() / 16) % kBloomCount];
+  easing::towardHue(outer_, next.outer, frame.dt, 0.8f);
+  easing::towardHue(lip_, next.lip, frame.dt, 0.8f);
+  easing::towardHue(heart_, next.heart, frame.dt, 0.8f);
+  easing::toward(saturation_, next.saturation, frame.dt, 0.8f);
+  const Bloom b = {outer_, lip_, heart_, saturation_};
 
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;

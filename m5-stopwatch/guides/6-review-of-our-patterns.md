@@ -1,52 +1,54 @@
 # 6. Review of our patterns
 
-Patterns 9 to 25 checked against guides 2 to 5 in December 2026, after
-rotation was made steady. Justin's patterns 0 to 8 aren't beat patterns and
-aren't reviewed here.
+Patterns 9 to 25 checked against guides 2 to 5 in December 2026. Justin's
+patterns 0 to 8 aren't beat patterns and aren't reviewed here.
+
+**Status: every fix below was applied in December 2026.** The tables record
+what was found and what was done, as a worked example of the guides.
 
 Numbers come from the code: a "surge" of 5 times means that, with music at
-an average level, the speed on a beat reaches about 5 times the speed
+an average level, the speed on a beat reached about 5 times the speed
 between beats.
 
 ## Fix first: speed surges (the same jolt as the old spin)
 
-| # | Pattern | Now | Suggested |
+| # | Pattern | Found | Done |
 |---|---|---|---|
-| 11 | Acid Rings | Ripples rush outward at about 7 times their speed between beats. Light and dark swap on **every** beat across the whole screen. | Cap the surge at 1.5 times and let the beat brighten and thicken the rings instead. Swap light and dark every 4 or 8 beats: at 180 BPM every beat is 3 full-screen flashes a second, the photosensitivity limit. |
-| 24 | Inner Portal | The inward flow surges to about 5 times its speed between beats. | Cap at 1.5 times; let the beat brighten the folds and widen the heart instead. |
-| 9 | Warp Tunnel | The forward rush surges to about 4 times its speed between beats. | Cap at 1.5 to 2 times (a tunnel can take a bit more); the flash and the core glow already show the beat. |
-| 19 | Healing Aura | The floating motes speed up about 3 times on a beat. | Steady motes; let them brighten on the beat. |
+| 11 | Acid Rings | Ripples rush outward at about 7 times their speed between beats. Light and dark swap on **every** beat across the whole screen. | Surge capped at 1.5 times; the beat brightens the rings instead. Light and dark swap every 4 beats (at 180 BPM every beat would be 3 full-screen flashes a second, the photosensitivity limit). |
+| 24 | Inner Portal | The inward flow surges to about 5 times its speed between beats. | Capped at 1.5 times; the beat brightens the folds and widens the heart. |
+| 9 | Warp Tunnel | The forward rush surges to about 4 times its speed between beats. | Capped at about 2 times (a tunnel can take a bit more); the flash and the core glow show the beat. |
+| 19 | Healing Aura | The floating motes speed up about 3 times on a beat. | Steady motes that brighten on the beat. |
 
 ## Next: colour churn
 
 Big colour jumps on every beat spin through the rainbow every few seconds.
-Guide 2, rule 7: drift slowly, nudge at most 0.05 per beat, step on phrases.
+Guide 2, rule 7: drift slowly, nudge about 0.01 per beat, step on phrases.
+Healing Aura and Inner Portal also went from 0.03 and 0.04 to 0.01.
 
-| # | Pattern | Now | Suggested |
+| # | Pattern | Found | Done |
 |---|---|---|---|
-| 14 | Laser Fan | Hue jumps 0.21 per beat (the whole rainbow every 5 beats). The rig changes every 4 beats. | 0.03 per beat plus a palette step every 16. Change the rig every 8 or 16 beats. |
-| 15 | Sacred Geometry | All colours flip to their opposite on every beat. | Keep the flip for the star or the chase only, or flip the whole thing every 8 beats. |
-| 11 | Acid Rings | 0.17 per beat. | 0.03 per beat, a step every 16. |
-| 9 | Warp Tunnel | 0.13 per beat. | 0.04 per beat; the ring shape change every 8 beats can carry a colour step. |
-| 10 | Mandala | 0.09 per beat. | 0.04 per beat. |
-| 13 | Spiral Vortex | 0.07 per beat. | 0.04 per beat. |
+| 14 | Laser Fan | Hue jumps 0.21 per beat (the whole rainbow every 5 beats). The rig changes every 4 beats. | 0.01 per beat, a palette that eases in every 16, a new rig every 8. |
+| 15 | Sacred Geometry | All colours flip to their opposite on every beat. | Only the star flips each beat; the whole flower washes to its opposite colours every 8 beats. |
+| 11 | Acid Rings | 0.17 per beat. | 0.01 per beat, a palette that eases in every 16. |
+| 9 | Warp Tunnel | 0.13 per beat. | 0.01 per beat. |
+| 10 | Mandala | 0.09 per beat. | 0.01 per beat. |
+| 13 | Spiral Vortex | 0.07 per beat. | 0.01 per beat. |
 
 ## Polish: blend the phrase changes
 
-These change on a good schedule (every 8 or 16 beats) but cut instantly.
-Easing over about a second (guide 5) would make them feel smoother.
+These changed on a good schedule (every 8 or 16 beats) but cut instantly.
+All now ease over about a second (`src/patterns/easing.h`).
 
 | # | Pattern | What cuts |
 |---|---|---|
 | 22 | Orchid | Bloom colours every 16 beats |
 | 21 | Golden Spiral | Flower palette every 16 beats |
 | 17 | Triple Moon | Tint every 8 beats |
-| 10 | Mandala | Petal count every 8 beats (fade the old ring out as the new one grows) |
-| 9 | Warp Tunnel | Ring shape every 8 beats (new rings could start the new shape at the far end only) |
+| 10 | Mandala | Petal count every 8 beats: the old petals now thin away as the new ones fill out |
+| 9 | Warp Tunnel | Ring shape every 8 beats: the new shape now sweeps out from the far end |
 
-Also: Kundalini's flow runs up to 3 times faster in loud parts. It changes
-smoothly with `energy()`, so it's not a jolt, but guide 2 suggests at most
-30% more.
+Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
+30% faster (guide 2).
 
 ## Already good
 
