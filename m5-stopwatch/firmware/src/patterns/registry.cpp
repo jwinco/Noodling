@@ -51,6 +51,7 @@
 #include "patterns/SwarmPattern.h"
 #include "patterns/LighterPattern.h"
 #include "patterns/BeesPattern.h"
+#include "patterns/FlashlightPattern.h"
 
 const std::vector<Pattern*>& allPatterns() {
   static OrbitsPattern orbits;
@@ -104,6 +105,7 @@ const std::vector<Pattern*>& allPatterns() {
   static SwarmPattern swarm;
   static LighterPattern lighter;
   static BeesPattern bees;
+  static FlashlightPattern flashlight;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -157,6 +159,7 @@ const std::vector<Pattern*>& allPatterns() {
       &swarm,
       &lighter,
       &bees,
+      &flashlight,
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
   static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
@@ -175,7 +178,7 @@ const std::vector<Category>& allCategories() {
       {"Crew", "Find, message, help", 0.45f, {31, 40, 41, 39}},
       {"Swarm", "Pulse together, lighters, bees", 0.13f, {48, 49, 50}},
       {"Party Games", "Fun meter, dance, bounce", 0.30f, {43, 33, 44}},
-      {"Festival", "Set times, timers", 0.75f, {34, 42, 45}},
+      {"Festival", "Set times, timers, flashlight", 0.75f, {34, 42, 45, 51}},
       {"Wellness", "Breathe, meditate, water", 0.50f, {37, 38, 32, 46}},
       {"Boise", "Flights and gate B14", 0.08f, {35, 29}},
   };

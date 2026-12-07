@@ -86,6 +86,9 @@ class Party {
   void setFallAlert(bool on);
   void setCrewAlerts(bool on);
   void setBatterySaver(bool on);
+  // Switches a feature on or off (Settings, Features), and saves it.
+  enum class Feature { SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs };
+  void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }
   const char* crewCode() const { return crewCode_; }
   const char* wifiName(char* out, size_t size) const;
@@ -155,6 +158,7 @@ class Party {
   int cueBurst_ = 0;           // quick repeats of a new cue, in case one is missed
   int cueOpen_ = -1;           // an app a cue opens, asked for next frame
   void playCue(int cue, int hue, float age, const char* from);
+  void setFeatureField(Feature feature, bool on);
   void startCue(int cue, int hue);
   bool crowd11_ = false;
   char lost_[160] = "";

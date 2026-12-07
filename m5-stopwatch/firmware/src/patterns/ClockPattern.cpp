@@ -60,16 +60,19 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float R = cx < cy ? cx : cy;
   canvas.fillScreen(theme.background);
 
+  // The Easter eggs, unless switched off in Settings.
+  const bool eggs = info.easterEggs;
+
   // Shaken hard for a moment: a fortune.
   shake_.update(frame.dt, frame.gravity);
   shaking_ = shake_.shake() > 1.4f ? shaking_ + frame.dt : 0.0f;
-  if (shaking_ > 0.6f && fortuneFor_ <= 0.0f) {
+  if (eggs && shaking_ > 0.6f && fortuneFor_ <= 0.0f) {
     seed_ = seed_ * 1664525u + 1013904223u + frame.timeMs;
     fortune_ = static_cast<int>((seed_ >> 16) % kFortuneCount);
     fortuneFor_ = 6.0f;
   }
   if (fortuneFor_ > 0.0f) fortuneFor_ -= frame.dt;
-  const bool upsideDown = frame.gravity.y < -0.6f;
+  const bool upsideDown = eggs && frame.gravity.y < -0.6f;
 
   // Sixty ticks round the edge, and a dot sweeping smoothly for the seconds.
   const fx::LocalTime& t = info.local;
@@ -140,7 +143,7 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
                          static_cast<int>(h), static_cast<int>(h / 2), fx::hsv565(0.78f, 0.7f, 0.45f));
     os::text(canvas, &fonts::FreeSans9pt7b, fx::hsv565(0.14f, 0.5f, 1.0f), "Your fortune:", cx, y1 - R * 0.03f);
     os::text(canvas, &fonts::FreeSansBold9pt7b, TFT_WHITE, kFortunes[fortune_], cx, y1 + R * 0.13f);
-  } else if (t.hour == 14 && t.minute == 14) {
+  } else if (eggs && t.hour == 14 && t.minute == 14) {
     // The gate sign, its bulbs chasing.
     const float w = R * 0.9f, h = R * 0.26f;
     canvas.fillRoundRect(static_cast<int>(cx - w / 2), static_cast<int>(y1 + R * 0.05f - h / 2), static_cast<int>(w),
@@ -152,7 +155,7 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
     os::text(canvas, &fonts::FreeSansBold12pt7b, TFT_BLACK, "GATE B14", cx, y1 + R * 0.05f);
     os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "now boarding: the party", cx, y2 + R * 0.08f);
-  } else if (hour12 == 11 && t.minute == 11) {
+  } else if (eggs && hour12 == 11 && t.minute == 11) {
     for (int i = 0; i < 24; ++i) {
       seed_ = seed_ * 1664525u + 1013904223u;
       const float a = kTwoPi * static_cast<float>(seed_ >> 8) / 16777216.0f;

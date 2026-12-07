@@ -99,7 +99,7 @@ void DanceScorePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (frame.touch.down && !wasDown_) {
     taps_ = sinceTap_ < 0.6f ? taps_ + 1 : 1;
     sinceTap_ = 0.0f;
-    if (taps_ >= 11) {
+    if (taps_ >= 11 && (frame.party == nullptr || frame.party->easterEggs)) {
       banana_ = 6.0f;
       taps_ = 0;
     }

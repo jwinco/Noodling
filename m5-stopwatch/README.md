@@ -155,8 +155,10 @@ Easter eggs.
 | **Stopwatch**, with laps. | **Tally**: water, drinks and gifts. |
 | ![Swarm](previews/totem-os/swarm.gif) | ![Lighter](previews/totem-os/lighter.gif) |
 | **Swarm**: you pulse, then Molly sends a wave, a countdown and a colour. | **Lighters up**: Molly's cue opens the Lighter, which sways as the watch rocks. |
-| ![Bees](previews/totem-os/bees.gif) | |
-| **Bees**: a swarm with a big bee for each friend, scattered by a shake. | |
+| ![Bees](previews/totem-os/bees.gif) | ![Flashlight](previews/totem-os/flashlight.gif) |
+| **Bees**: a swarm with a big bee for each friend, scattered by a shake. | **Flashlight**: white at full brightness, tap for red. |
+| ![Features](previews/totem-os/features.gif) | |
+| **Features and Show in menu**: turning off swarm cues, then hiding two groups from the menu. | |
 
 ### How to use it
 
@@ -182,7 +184,7 @@ clock; Settings can make it start on the last app instead.
 | Crew | Crew (radar and sync), Find, Messages, If Lost |
 | Swarm | Swarm (cues for the whole crew), Lighter, Bees |
 | Party Games | Fun Meter, Dance Score, Bounce Sesh |
-| Festival | Set Times, Timers, Stopwatch |
+| Festival | Set Times, Timers, Stopwatch, Flashlight |
 | Wellness | Breathe, Meditate, Ear Guard, Tally |
 | Boise | Boise Arrivals, Gate B14 |
 | Settings | See below |
@@ -193,18 +195,31 @@ clock; Settings can make it start on the last app instead.
 |---|---|
 | Brightness | Opens the brightness screen |
 | Theme | Dark (the default, kind to the battery) or Light, for the clock and menus. The light shows stay as they are. |
-| Silent | No pop-ups over the patterns (crew calls, ear warnings) |
+| Silent | No pop-ups over the patterns (crew calls, ear warnings) and no swarm cues |
 | Bluetooth | On so the phone page can connect; off saves battery. Shows whether a phone is connected. |
 | Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
-| Crew sync | Copy pattern changes with the crew; shows the crew code |
-| Ear warnings | The "earplugs?" warnings, once calibrated on the phone page |
 | Clock | 12-hour or 24-hour |
 | Start with | The clock, or the last app |
-| Fall alert | On: if the watch drops and lies still, the crew and the phone page are told, and after a minute it shows who to return it to. Turn it off if it ever goes off by mistake. |
-| Crew messages | On: the crew radio stays on so messages, help calls and meet-up spots reach you in any app. Off saves battery; you then only hear the crew in the crew apps. |
-| Battery saver | On: dims to 30% below 20% battery. A warning shows at 10% either way. |
+| **Features** | A page of on/off switches, below, for anything someone doesn't like or that misbehaves |
+| **Show in menu** | Hide any group from the home menu (Beat Shows, Swarm, Boise, ...). Tap a group to switch between Shown and Hidden. |
 | Battery | How full, and whether it's charging (also always in the top row) |
 | About | Totem OS, on Justin Belcher's Stopwatch |
+
+**Features** (Settings, then Features). Each is on to start with; tap one to
+turn it off or on again. All are remembered when the watch turns off.
+
+| Feature | What turning it off does |
+|---|---|
+| Crew sync | Your lights stop changing with the crew's (shows the crew code) |
+| Crew messages | The crew radio only runs in the crew apps: messages, help calls, meet-up spots and swarm cues only reach you there. Saves battery. |
+| Swarm cues | Friends' cues (pulse, wave, countdown, lighters, bees, colour) no longer play on your watch. You can still send them. |
+| Help button | Holding A and B does nothing (if help is on, it's cancelled) |
+| Fall alert | A drop no longer tells the crew or the phone page |
+| Lost screen | The If Lost screen no longer comes up by itself after a fall (the If Lost app still works) |
+| Ear warnings | No "earplugs?" warnings (set up on the phone page first) |
+| Water reminder | No hourly nudge from Tally to drink water |
+| Battery saver | The screen no longer dims below 20% battery |
+| Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
 
 The top row of the clock and menus shows Bluetooth, Wi-Fi, how many of the
 crew are near, a crossed-out bell when silent, and the battery.
@@ -224,9 +239,10 @@ music and keep the microphone off. Everything else reacts to the beat.
 | 44 | [Bounce Sesh](previews/totem-os/bounce-sesh.gif) | Counts thrusts or bounces from the motion sensor. Tap START, hold the screen (or press a button) to stop. Shows the count, time and pace live, then rates the session out of 10 (from "Just stretching" to "LEGENDARY") with its pace, top pace, power, rhythm and longest run. Tag it with an emoji (heart, fire, star, laugh, wow, sweat, crown, 100); add a comment on the phone page. History keeps the last 40, with the date and time. It only counts while it's on screen. |
 | 45 | [Stopwatch](previews/totem-os/stopwatch.gif) | Tap the middle to start and stop, the bottom for a lap or to reset. Keeps running in other apps. The ring pulses on the beat. |
 | 46 | [Tally](previews/totem-os/tally.gif) | Four counters for the night: water, drinks, gifts given, gifts got. Tap to add one, hold to take one off. If no water's been counted for an hour it reminds you to drink some. Resets 12 hours after the last change. |
-| 48 | [Swarm](previews/totem-os/swarm.gif) | Tap a cue and every crew watch in range does it at the same moment: **Pulse** (four flashes together), **Wave** (a flash that goes round the crew three times), **Countdown** (3, 2, 1, then a big flash, for the drop), **Lighters up** (everyone's watch opens the Lighter), **Bees** (everyone's opens the Bees) and **Colour** (every screen glows the colour the button shows when you tap it). It shows who started it. Friends' watches join in while their crew radio is on (Crew messages or Crew sync on in Settings, and not Silent). The radio can't tell where people stand, so the wave goes round in a fixed order rather than across the room. Also on the phone page. |
+| 48 | [Swarm](previews/totem-os/swarm.gif) | Tap a cue and every crew watch in range does it at the same moment: **Pulse** (four flashes together), **Wave** (a flash that goes round the crew three times), **Countdown** (3, 2, 1, then a big flash, for the drop), **Lighters up** (everyone's watch opens the Lighter), **Bees** (everyone's opens the Bees) and **Colour** (every screen glows the colour the button shows when you tap it). It shows who started it. Friends' watches join in while their crew radio is on (Crew messages or Crew sync on in Settings, Features, plus Swarm cues on and Silent off). The radio can't tell where people stand, so the wave goes round in a fixed order rather than across the room. Also on the phone page. |
 | 49 | [Lighter](previews/totem-os/lighter.gif) | Hold it up. The flame always burns upward whichever way the watch is tilted, and trails behind and swings back when you wave it. It flares and throws sparks on the beat, gutters when shaken, and a tap snaps it off and on. Each crew member with their Lighter up makes yours burn taller ("+2 lighters"). |
 | 50 | [Bees](previews/totem-os/bees.gif) | A swarm over a honeycomb: a dozen bees of your own and five more for each crew member in range, with each friend as a big bee carrying their name. The swarm bursts out and the comb glows on every beat; a shake scatters them, a finger leads them, and tilting the watch sideways drifts them. |
+| 51 | [Flashlight](previews/totem-os/flashlight.gif) | The whole screen white at full brightness, whatever the brightness setting; tap for red (easier on eyes used to the dark) and back. Brightness goes back to normal when you leave. Steady on purpose, not beat-reactive: a light to see by. In Festival. Full white is the biggest battery drain there is. |
 
 ### Party tools
 
@@ -242,7 +258,7 @@ through bodies and pockets.
 |---|---|---|
 | 40 | [Find](previews/totem-os/find.gif) | **Hot and cold** for one crew member: the arc fills and turns from blue to red as you get closer (from their radio signal, so it's rough and can't tell which way). Tap the left or right to choose who. **SHOUT** makes their watch strobe and flash HERE! for 30 seconds. Anyone who has asked for help, or whose watch is lost, comes first. |
 | 41 | [Messages](previews/totem-os/messages.gif) | Ready-made messages to one friend or the whole crew: Where are you?, I'm OK, You OK?, Meet at camp, On my way, Need water, Leaving soon, Come dance!, Love you, Bathroom run. Tap the top to choose who, the arrows for the message, SEND. What comes in pops up on any app and is listed below. |
-| 39 | [If Lost](previews/totem-os/lost.gif) | "If found, please return to": your name, phone, email and camp, typed on the phone page. It also shows by itself if the watch falls off (see the fall alert in Settings). Not beat-reactive: it should be easy to read. |
+| 39 | [If Lost](previews/totem-os/lost.gif) | "If found, please return to": your name, phone, email and camp, typed on the phone page. It also shows by itself if the watch falls off (see the fall alert and Lost screen in Settings, Features). Not beat-reactive: it should be easy to read. |
 | 31 | [Crew](previews/party-tools/31-crew.gif) | **Find my crew**: a radar showing friends' names, closer to the middle the closer they are (it can tell how near, not which way). Tap **Call crew** at the top and every crew watch flashes "(your name) is looking for the crew!" Tap **Sync** at the bottom to turn **crew sync** on: then when anyone changes pattern, every crew watch with sync on changes too. The rings pulse on the beat. |
 
 **Help button**: hold A and B together for two seconds, anywhere. Every
@@ -257,7 +273,8 @@ watch.
 **Fall alert**: if the watch drops (a moment of falling, a knock, then lying
 still), the crew's watches say so, and the phone page if it's open. After a
 minute lying still it shows the If Lost screen until a button is pressed.
-It can be fooled, so it can be turned off in Settings.
+It can be fooled, so it can be turned off in Settings, Features (and the
+Lost screen separately).
 
 #### Look after yourself
 

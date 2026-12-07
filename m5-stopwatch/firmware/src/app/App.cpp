@@ -31,6 +31,7 @@ constexpr char kNameKey[] = "name";
 // Totem OS: start on the last app rather than the Clock, and which it was.
 constexpr char kStartLastKey[] = "startLast";
 constexpr char kLastAppKey[] = "lastApp";
+constexpr char kHiddenKey[] = "hideCats";  // the menu groups hidden from home, one bit each
 
 // Holding A and B together this long asks the crew for help, or cancels it.
 constexpr float kHelpHold = 2.0f;
@@ -40,10 +41,16 @@ constexpr int kSaverBrightness = 30;
 constexpr int kLowBattery = 20;
 
 // The menu's lists, and the rows of Settings.
-enum MenuKind { kHome, kCategoryMenu, kSettings };
+enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu };
 enum SettingRow {
-  kRowBrightness, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowSync, kRowEars,
-  kRowClock, kRowStart, kRowFall, kRowCrewAlerts, kRowSaver, kRowBattery, kRowAbout, kSettingRows
+  kRowBrightness, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
+  kRowFeatures, kRowShowMenu, kRowBattery, kRowAbout, kSettingRows
+};
+// Settings, Features: everything that can be switched off, in case someone
+// doesn't like it or it misbehaves.
+enum FeatureRow {
+  kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
+  kFeatSaver, kFeatEggs, kFeatureRows
 };
 }  // namespace
 
@@ -86,6 +93,7 @@ bool App::begin() {
 #else
   party_.begin(name_, 0);
   startLast_ = platform::loadSetting(kStartLastKey, 0) != 0;
+  hiddenCats_ = platform::loadSetting(kHiddenKey, 0);
   const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));
   selectPattern(startLast_ && last >= 0 && static_cast<size_t>(last) < allPatterns().size()
                     ? static_cast<size_t>(last) : kClockApp);
@@ -153,14 +161,19 @@ void App::openMenu(int kind, int highlight) {
   setListening(false);
   const auto& categories = allCategories();
   if (kind == kHome) {
-    // The Clock, the categories, then Settings.
-    const int count = static_cast<int>(categories.size()) + 2;
-    menu_.open("Totem", count, highlight);
-    menu_.setItem(0, "Clock", "Time and date", 0.60f);
+    // The Clock, the categories not hidden, then Settings.
+    homeCount_ = 0;
     for (size_t i = 0; i < categories.size(); ++i) {
-      menu_.setItem(static_cast<int>(i) + 1, categories[i].name, categories[i].blurb, categories[i].hue);
+      if (!hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
     }
-    menu_.setItem(count - 1, "Settings", "Light, sound, Bluetooth", 0.0f);
+    const int count = homeCount_ + 2;
+    menu_.open("Totem", count, highlight < count ? highlight : count - 1);
+    menu_.setItem(0, "Clock", "Time and date", 0.60f);
+    for (int r = 0; r < homeCount_; ++r) {
+      const Category& c = categories[homeCats_[r]];
+      menu_.setItem(r + 1, c.name, c.blurb, c.hue);
+    }
+    menu_.setItem(count - 1, "Settings", "Light, sound, features", 0.0f);
   } else if (kind == kCategoryMenu) {
     const Category& c = categories[category_];
     menu_.open(c.name, static_cast<int>(c.apps.size()), highlight);
@@ -168,20 +181,61 @@ void App::openMenu(int kind, int highlight) {
       const Pattern* p = allPatterns()[c.apps[i]];
       menu_.setItem(static_cast<int>(i), p->name(), "", c.hue + 0.03f * i);
     }
+  } else if (kind == kFeatures) {
+    menu_.open("Features", kFeatureRows, highlight);
+    fillSettings();
+  } else if (kind == kShowMenu) {
+    menu_.open("Show in menu", static_cast<int>(categories.size()), highlight);
+    fillSettings();
   } else {
     menu_.open("Settings", kSettingRows, highlight);
     fillSettings();
   }
 }
 
+bool App::hidden(int category) const { return (hiddenCats_ >> category) & 1; }
+
+// The home menu's row for a category: 1 + its place among those shown, or
+// the first row if it is hidden.
+int App::homeRowOf(int category) const {
+  for (int r = 0; r < homeCount_; ++r) {
+    if (homeCats_[r] == category) return r + 1;
+  }
+  return 1;
+}
+
 // Writes Settings' rows as things stand now.
 void App::fillSettings() {
   const PartyInfo& info = party_.info();
   char text[48];
+  if (menuKind_ == kFeatures) {
+    auto onOff = [](bool on, const char* what) { return on ? what : "Off"; };
+    menu_.setItem(kFeatSync, "Crew sync", party_.sync() ? "On - lights change with the crew" : "Off", 0.45f);
+    menu_.setItem(kFeatCrewAlerts, "Crew messages",
+                  info.crewAlerts ? "On - radio stays on (uses battery)" : "Off - only in crew apps", 0.42f);
+    menu_.setItem(kFeatSwarm, "Swarm cues", onOff(info.swarmCues, "On - join the crew's cues"), 0.13f);
+    menu_.setItem(kFeatHelp, "Help button", onOff(info.helpButton, "On - hold A + B for help"), 0.0f);
+    menu_.setItem(kFeatFall, "Fall alert", onOff(info.fallAlert, "On - tells the crew if it falls"), 0.02f);
+    menu_.setItem(kFeatLost, "Lost screen", onOff(info.lostScreen, "On - shows If Lost after a fall"), 0.08f);
+    menu_.setItem(kFeatEars, "Ear warnings",
+                  !party_.earCalibrated() ? "Set up on the phone page" : (info.earAlerts ? "On" : "Off"), 0.58f);
+    menu_.setItem(kFeatWater, "Water reminder", onOff(info.waterReminder, "On - every hour"), 0.55f);
+    menu_.setItem(kFeatSaver, "Battery saver", onOff(info.batterySaver, "On - dims below 20%"), 0.36f);
+    menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
+    return;
+  }
+  if (menuKind_ == kShowMenu) {
+    const auto& categories = allCategories();
+    for (size_t i = 0; i < categories.size(); ++i) {
+      menu_.setItem(static_cast<int>(i), categories[i].name, hidden(static_cast<int>(i)) ? "Hidden" : "Shown",
+                    categories[i].hue);
+    }
+    return;
+  }
   std::snprintf(text, sizeof(text), "%d%% - tap to change", savedBrightness_);
   menu_.setItem(kRowBrightness, "Brightness", text, 0.14f);
   menu_.setItem(kRowTheme, "Theme", info.lightTheme ? "Light" : "Dark", 0.70f);
-  menu_.setItem(kRowSilent, "Silent", info.silent ? "On - no pop-ups" : "Off - crew calls pop up", 0.95f);
+  menu_.setItem(kRowSilent, "Silent", info.silent ? "On - no pop-ups or cues" : "Off - crew calls pop up", 0.95f);
   menu_.setItem(kRowBluetooth, "Bluetooth",
                 !info.phoneOn ? "Off" : (info.phoneConnected ? "On - phone connected" : "On - waiting for phone"), 0.60f);
   char network[40];
@@ -194,16 +248,13 @@ void App::fillSettings() {
     std::snprintf(text, sizeof(text), "On - %s", network);
   }
   menu_.setItem(kRowWifi, "Wi-Fi", text, 0.50f);
-  std::snprintf(text, sizeof(text), party_.sync() ? "On - crew %s" : "Off - crew %s", party_.crewCode());
-  menu_.setItem(kRowSync, "Crew sync", text, 0.45f);
-  menu_.setItem(kRowEars, "Ear warnings",
-                !party_.earCalibrated() ? "Set up on the phone page" : (info.earAlerts ? "On" : "Off"), 0.08f);
   menu_.setItem(kRowClock, "Clock", info.clock24 ? "24-hour" : "12-hour", 0.55f);
   menu_.setItem(kRowStart, "Start with", startLast_ ? "The last app" : "The Clock", 0.30f);
-  menu_.setItem(kRowFall, "Fall alert", info.fallAlert ? "On - tells the crew if it falls" : "Off", 0.02f);
-  menu_.setItem(kRowCrewAlerts, "Crew messages",
-                info.crewAlerts ? "On - radio stays on (uses battery)" : "Off - only in crew apps", 0.42f);
-  menu_.setItem(kRowSaver, "Battery saver", info.batterySaver ? "On - dims below 20%" : "Off", 0.36f);
+  menu_.setItem(kRowFeatures, "Features", "Turn things on and off", 0.13f);
+  int shown = 0;
+  for (size_t i = 0; i < allCategories().size(); ++i) shown += hidden(static_cast<int>(i)) ? 0 : 1;
+  std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, static_cast<int>(allCategories().size()));
+  menu_.setItem(kRowShowMenu, "Show in menu", text, 0.75f);
   if (info.battery < 0) {
     std::snprintf(text, sizeof(text), "Unknown");
   } else {
@@ -216,7 +267,7 @@ void App::fillSettings() {
 void App::showHome() {
   if (!ready_) return;
   if (screen_ == Screen::Brightness) closeBrightness();
-  openMenu(kHome, category_ >= 0 && screen_ != Screen::Menu ? category_ + 1 : 1);
+  openMenu(kHome, category_ >= 0 && screen_ != Screen::Menu ? homeRowOf(category_) : 1);
 }
 
 void App::showSettings() {
@@ -228,7 +279,7 @@ void App::showSettings() {
 void App::showCategory() {
   if (!ready_) return;
   if (category_ < 0 || allCategories()[category_].apps.size() < 2) {
-    openMenu(kHome, category_ >= 0 ? category_ + 1 : 0);
+    openMenu(kHome, category_ >= 0 ? homeRowOf(category_) : 0);
     return;
   }
   const std::vector<size_t>& apps = allCategories()[category_].apps;
@@ -245,10 +296,10 @@ void App::menuPicked(int row) {
     if (row == 0) {
       category_ = -1;
       selectPattern(kClockApp, true);
-    } else if (row == static_cast<int>(categories.size()) + 1) {
+    } else if (row == homeCount_ + 1) {
       openMenu(kSettings, 0);
     } else {
-      category_ = row - 1;
+      category_ = homeCats_[row - 1];
       if (categories[category_].apps.size() == 1) {
         selectPattern(categories[category_].apps[0], true);
       } else {
@@ -257,6 +308,28 @@ void App::menuPicked(int row) {
     }
   } else if (menuKind_ == kCategoryMenu) {
     selectPattern(categories[category_].apps[row], true);
+  } else if (menuKind_ == kFeatures) {
+    PartyInfo& info = party_.info();
+    switch (row) {
+      case kFeatSync: party_.setSync(!party_.sync()); break;
+      case kFeatCrewAlerts: party_.setCrewAlerts(!info.crewAlerts); break;
+      case kFeatSwarm: party_.setFeature(Party::Feature::SwarmCues, !info.swarmCues); break;
+      case kFeatHelp: party_.setFeature(Party::Feature::HelpButton, !info.helpButton); break;
+      case kFeatFall: party_.setFallAlert(!info.fallAlert); break;
+      case kFeatLost: party_.setFeature(Party::Feature::LostScreen, !info.lostScreen); break;
+      case kFeatEars:
+        if (party_.earCalibrated()) party_.setEarAlerts(!info.earAlerts);
+        break;
+      case kFeatWater: party_.setFeature(Party::Feature::WaterReminder, !info.waterReminder); break;
+      case kFeatSaver: party_.setBatterySaver(!info.batterySaver); break;
+      case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
+      default: break;
+    }
+    fillSettings();
+  } else if (menuKind_ == kShowMenu) {
+    hiddenCats_ ^= 1 << row;
+    platform::saveSetting(kHiddenKey, hiddenCats_);
+    fillSettings();
   } else {
     PartyInfo& info = party_.info();
     switch (row) {
@@ -269,14 +342,9 @@ void App::menuPicked(int row) {
       case kRowSilent: party_.setSilent(!info.silent); break;
       case kRowBluetooth: party_.setPhoneOn(!info.phoneOn); break;
       case kRowWifi: party_.setWifiAllowed(!info.wifiAllowed); break;
-      case kRowSync: party_.setSync(!party_.sync()); break;
-      case kRowEars:
-        if (party_.earCalibrated()) party_.setEarAlerts(!info.earAlerts);
-        break;
       case kRowClock: party_.setClock24(!info.clock24); break;
-      case kRowFall: party_.setFallAlert(!info.fallAlert); break;
-      case kRowCrewAlerts: party_.setCrewAlerts(!info.crewAlerts); break;
-      case kRowSaver: party_.setBatterySaver(!info.batterySaver); break;
+      case kRowFeatures: openMenu(kFeatures, 0); return;
+      case kRowShowMenu: openMenu(kShowMenu, 0); return;
       case kRowStart:
         startLast_ = !startLast_;
         platform::saveSetting(kStartLastKey, startLast_ ? 1 : 0);
@@ -294,9 +362,13 @@ void App::menuBack() {
     category_ = -1;
     selectPattern(kClockApp, true);
   } else if (menuKind_ == kSettings) {
-    openMenu(kHome, static_cast<int>(allCategories().size()) + 1);
+    openMenu(kHome, homeCount_ + 1);
+  } else if (menuKind_ == kFeatures) {
+    openMenu(kSettings, kRowFeatures);
+  } else if (menuKind_ == kShowMenu) {
+    openMenu(kSettings, kRowShowMenu);
   } else {
-    openMenu(kHome, category_ + 1);
+    openMenu(kHome, homeRowOf(category_));
   }
 }
 #endif
@@ -452,6 +524,7 @@ void App::runPower() {
   const bool low = info.battery >= 0 && info.battery < kLowBattery && !info.charging;
   if (info.batterySaver && low && level > kSaverBrightness) level = kSaverBrightness;
   if (info.strobe > 0.0f) level = 100;
+  if (screen_ == Screen::Pattern && pattern_ != nullptr && pattern_->wantsFullBrightness()) level = 100;
   applyBrightness(level);
   if (info.battery >= 0 && info.battery <= 10 && !info.charging) {
     if (!lowWarned_) party_.showAlert("Battery 10%", "Charge me soon", os::hsv(0.0f, 0.9f, 0.8f));
@@ -554,7 +627,7 @@ void App::update() {
     buttonB_.reset();
     a = b = fx::ButtonEvent::None;
     bothFor_ += dt;
-    if (bothFor_ >= kHelpHold && !helpToggled_) {
+    if (bothFor_ >= kHelpHold && !helpToggled_ && party_.info().helpButton) {
       helpToggled_ = true;
       party_.toggleHelp();
     }
@@ -571,7 +644,7 @@ void App::update() {
     const size_t at = std::strlen(presses_);
     presses_[at] = a == fx::ButtonEvent::Click ? 'A' : 'B';
     presses_[at + 1] = '\0';
-    if (fx::secretCode(presses_)) {
+    if (party_.info().easterEggs && fx::secretCode(presses_)) {
       presses_[0] = '\0';
       category_ = -1;
       selectPattern(kMegaBanana, true);

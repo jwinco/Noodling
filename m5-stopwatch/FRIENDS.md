@@ -63,9 +63,10 @@ It starts on the **clock**. Tap it, or press a button, for the menu.
 - **In a light show or app:** **B** and **A** flip through the others in
   its group. **Hold A** goes back to the menu. **Hold B** is brightness.
 - **Settings** (at the bottom of the menu): brightness, dark or light look,
-  silent (no pop-ups), Bluetooth, Wi-Fi, crew sync, ear warnings, 12 or 24
-  hour clock, whether to start on the clock or the last app, the fall
-  alert, crew messages, the battery saver, and the battery.
+  silent (no pop-ups), Bluetooth, Wi-Fi, 12 or 24 hour clock, whether to
+  start on the clock or the last app, **Features** (an on/off switch for
+  each feature) and **Show in menu** (hide groups you don't use), and the
+  battery.
 - **Hold A and B together for 2 seconds, anywhere, to ask your crew for
   help.** Do it again to cancel.
 - The phone remote can switch patterns too, and pick one from a list.
@@ -137,7 +138,23 @@ thing at the same moment. Open **Swarm** and tap one:
   the button shows when you tap it, or pick any colour on the phone page).
 
 Your friends' watches join in as long as **Crew messages** or **Crew sync**
-is on in Settings and **Silent** is off. The phone page has the same buttons.
+and **Swarm cues** are on (Settings, Features) and **Silent** is off. The phone page has the same buttons.
+
+## Turning things off
+
+Don't like something, or it's acting up? **Settings, Features** has an
+on/off switch for each feature: crew sync, crew messages, swarm cues, the
+help button, the fall alert, the lost screen, ear warnings, the water
+reminder, the battery saver and the Easter eggs. Tap one to switch it.
+**Settings, Show in menu** hides whole groups you don't use (tap a group to
+hide it, again to show it). Everything is remembered.
+
+## Flashlight
+
+**Festival, Flashlight**: the whole screen white at full brightness. Tap for
+red, which keeps your eyes used to the dark; tap again for white. The
+brightness goes back to normal when you leave. Full white uses a lot of
+battery, so don't leave it on.
 
 ## If it falls off
 
@@ -147,7 +164,7 @@ watch drops and then lies still, your crew's watches say so, and after a
 minute it shows those details by itself until someone presses a button. If
 you lose it, **Find my watch** on the phone page (when it's in Bluetooth
 range) or **SHOUT** on a friend's **Find** makes it strobe. The fall alert
-can be fooled now and then; turn it off in Settings if it bothers you.
+can be fooled now and then; turn it off in Settings, Features if it bothers you.
 
 ## Timers, Bounce Sesh and the rest
 

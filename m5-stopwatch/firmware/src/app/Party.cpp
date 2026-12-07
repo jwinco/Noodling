@@ -29,6 +29,8 @@ constexpr char kClock24Key[] = "clock24";
 constexpr char kFallKey[] = "fallOn";
 constexpr char kCrewAlertsKey[] = "crewAlr";
 constexpr char kSaverKey[] = "saver";
+// The features that can be switched off, in Party::Feature order.
+constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs"};
 constexpr char kLostKey[] = "lost";
 constexpr char kTimersKey[] = "timers";
 constexpr char kTallyKey[] = "tally";
@@ -75,6 +77,10 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.fallAlert = platform::loadSetting(kFallKey, 1) != 0;
   info_.crewAlerts = platform::loadSetting(kCrewAlertsKey, 1) != 0;
   info_.batterySaver = platform::loadSetting(kSaverKey, 1) != 0;
+  for (int f = 0; f < 5; ++f) {
+    const bool on = platform::loadSetting(kFeatureKeys[f], 1) != 0;
+    setFeatureField(static_cast<Feature>(f), on);
+  }
   loadLost();
   loadBounces();
   {
@@ -167,6 +173,24 @@ void Party::setFallAlert(bool on) {
 void Party::setCrewAlerts(bool on) {
   info_.crewAlerts = on;
   platform::saveSetting(kCrewAlertsKey, on ? 1 : 0);
+}
+
+void Party::setFeatureField(Feature feature, bool on) {
+  switch (feature) {
+    case Feature::SwarmCues: info_.swarmCues = on; break;
+    case Feature::HelpButton: info_.helpButton = on; break;
+    case Feature::LostScreen: info_.lostScreen = on; break;
+    case Feature::WaterReminder: info_.waterReminder = on; break;
+    case Feature::EasterEggs: info_.easterEggs = on; break;
+  }
+}
+
+void Party::setFeature(Feature feature, bool on) {
+  setFeatureField(feature, on);
+  platform::saveSetting(kFeatureKeys[static_cast<int>(feature)], on ? 1 : 0);
+  if (feature == Feature::SwarmCues && !on) info_.cue = 0;
+  if (feature == Feature::HelpButton && !on && info_.helpOn) toggleHelp();
+  if (feature == Feature::LostScreen && !on && info_.lostMode) found();
 }
 
 void Party::setBatterySaver(bool on) {
@@ -335,7 +359,7 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
 
   // A reminder to drink water, once the tally is in use.
   sinceWater_ += dt;
-  if (tally_.water + tally_.drinks > 0 && sinceWater_ > waterNagIn_) {
+  if (info_.waterReminder && tally_.water + tally_.drinks > 0 && sinceWater_ > waterNagIn_) {
     waterNagIn_ = sinceWater_ + 3600.0f;
     showAlert("WATER?", "An hour since the last one", fx::hsv565(0.55f, 0.8f, 1.0f));
   }
@@ -450,7 +474,7 @@ void Party::runSafety(float dt, const fx::Vec3& gravity) {
   still_.update(dt, gravity);
   if (sinceFall_ >= 0.0f) {
     sinceFall_ += dt;
-    if (still_.seconds() > kLostAfter && !info_.lostMode) {
+    if (info_.lostScreen && still_.seconds() > kLostAfter && !info_.lostMode) {
       info_.lostMode = true;
       crew_.setLost(true);
       platform::logf("lost mode");
@@ -508,7 +532,7 @@ void Party::hearCrew(float dt) {
         showAlert(e.name, "is OK now", fx::hsv565(0.33f, 0.7f, 1.0f));
         break;
       case fx::CrewEvent::Kind::Cue:
-        if (!info_.silent) playCue(e.cue, e.cueArg, e.cueAge, e.name);
+        if (!info_.silent && info_.swarmCues) playCue(e.cue, e.cueArg, e.cueAge, e.name);
         break;
     }
   }
@@ -553,8 +577,8 @@ void Party::runSky() {
   if (birthday_[0] != '\0' && !wasBirthday) {
     showAlert("HAPPY BIRTHDAY", birthday_, fx::hsv565(0.90f, 0.7f, 1.0f));
   }
-  info_.burnNight = fx::isBurnNight(t.year, t.month, t.day);
-  info_.july4 = t.month == 7 && t.day == 4;
+  info_.burnNight = info_.easterEggs && fx::isBurnNight(t.year, t.month, t.day);
+  info_.july4 = info_.easterEggs && t.month == 7 && t.day == 4;
 }
 
 // ---------------------------------------------------------------- crew ---

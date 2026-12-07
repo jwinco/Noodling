@@ -72,7 +72,8 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `Party` (`setSilent`, `setPhoneOn`, `setLightTheme`, ...) and `PartyInfo`.
   Apps 37 and 38 are Molly's Breathe and Meditate. **The Clock, Breathe and
   Meditate are deliberately not beat-reactive**, the one exception to the
-  beat rule, at the owner's request. If Lost (39) is not either, so it stays
+  beat rule, at the owner's request (and the Flashlight, 51, which they
+  asked for as a plain white or red light). If Lost (39) is not either, so it stays
   easy to read; that one was not asked for, so check with the owner if it
   matters.
 - Apps 39 to 47 (December 2026): If Lost, Find (hot/cold and SHOUT),
@@ -105,6 +106,15 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Molly start cues (number is `fx::Cue`) and show pattern 49 (Justin copies
   her pattern), and `STOPWATCH_SWAY=<degrees>` rocks the watch side to side.
   Ideas not built yet are in `m5-stopwatch/IDEAS.md`.
+- Settings (December 2026) has two pages of its own: **Features** (on/off
+  for crew sync, crew messages, swarm cues, help button, fall alert, lost
+  screen, ear warnings, water reminder, battery saver, Easter eggs; the new
+  ones are `Party::setFeature` and `PartyInfo::swarmCues` and friends) and
+  **Show in menu** (`hiddenCats_`, a bit per category, saved as "hideCats";
+  `homeCats_` maps home rows to categories). The owner wants every feature
+  switchable, in case people dislike one or it glitches: give new features
+  a switch there. Flashlight (51, Festival) forces 100% brightness through
+  `Pattern::wantsFullBrightness()`.
 - The phone page saves itself for use with no signal: `web/phone/sw.js`
   (network first with a 3 s timeout, else the kept copy), plus
   `manifest.webmanifest` and two icons for Add to Home screen. Untested in
@@ -132,7 +142,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
 - `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
   `beat-reactive/` (9 to 15), `for-molly/` (16 to 25), `just-for-fun/` (26 to 30),
   `party-tools/` (31 to 35) and `totem-os/` (the clock, menus, Settings,
-  Breathe, Meditate, apps 39 to 50, help, lost and the Easter eggs). Add a GIF there for each new pattern and a row to
+  Breathe, Meditate, apps 39 to 51, Features, help, lost and the Easter eggs). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
 - The owner's computer is a Windows 10 PC. They run the simulator from
   `windows-simulator/Stopwatch-Simulator-Windows.zip`, a ready-made program

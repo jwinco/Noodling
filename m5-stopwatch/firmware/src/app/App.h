@@ -128,6 +128,11 @@ class App {
   MenuScreen menu_;
   int menuKind_ = 0;           // which list the menu shows (App.cpp)
   int category_ = -1;          // the category the app showing was opened from
+  int hiddenCats_ = 0;         // menu groups hidden from home (Settings, Show in menu), a bit each
+  int homeCats_[32] = {};      // the categories home lists, in order
+  int homeCount_ = 0;
+  bool hidden(int category) const;
+  int homeRowOf(int category) const;
   bool brightnessFromMenu_ = false;
   bool startLast_ = false;     // start on the last app instead of the Clock
   fx::TapDetector clockTap_;   // taps on the Clock

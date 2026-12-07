@@ -90,6 +90,10 @@ class Pattern {
   // example, typing or setting something. Holds still do what they always do.
   virtual bool capturesButtons() const { return false; }
 
+  // Whether the screen should be at full brightness while it is showing,
+  // whatever the brightness setting, as for a flashlight.
+  virtual bool wantsFullBrightness() const { return false; }
+
   // Whether this is a Name pattern. Derive from NamePattern rather than
   // overriding this.
   virtual bool usesName() const { return false; }

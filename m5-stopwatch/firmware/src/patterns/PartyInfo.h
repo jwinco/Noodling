@@ -102,6 +102,12 @@ struct PartyInfo {
   bool burnNight = false;
   bool july4 = false;
   bool batterySaver = true;        // dim when low (Settings)
+  // Features that can be switched off (Settings, Features).
+  bool swarmCues = true;           // play the crew's swarm cues
+  bool helpButton = true;          // holding A and B asks for help
+  bool lostScreen = true;          // show "If lost" after a fall and a minute still
+  bool waterReminder = true;       // Tally's hourly nudge to drink water
+  bool easterEggs = true;          // the clock's surprises, the secret code, hot dog rain, ...
 
   // A swarm cue playing now (fx/swarm.h), from this watch or the crew.
   int cue = 0;                     // fx::Cue; 0 for none

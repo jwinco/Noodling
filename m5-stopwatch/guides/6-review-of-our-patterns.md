@@ -83,6 +83,7 @@ Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
 | 48 | Swarm | The cue buttons glow on the beat. The cues themselves keep their own timing (so every watch flashes together), not the beat. |
 | 49 | Lighter | The flame grows and brightens and throws sparks on each beat; the sway follows the watch's motion, never the music. |
 | 50 | Bees | The swarm bursts outward and the comb glows from the middle on each beat; their circling speed stays steady. |
+| 51 | Flashlight | Not beat-reactive, at the owner's request: a steady white or red light to see by. |
 
 Not beat-reactive, on purpose (the owner's exception, December 2026): the
 Totem OS **Clock** (36), and Molly's **Breathe** (37) and **Meditate** (38).

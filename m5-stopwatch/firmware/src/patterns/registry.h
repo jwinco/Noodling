@@ -23,6 +23,7 @@ constexpr size_t kMegaBanana = 47;  // the secret: in no category
 constexpr size_t kSwarmApp = 48;
 constexpr size_t kLighterApp = 49;
 constexpr size_t kBeesApp = 50;
+constexpr size_t kFlashlightApp = 51;
 
 // A group of apps in the Totem OS menu. Its apps are indices into
 // allPatterns(), in the order the buttons step through them.
