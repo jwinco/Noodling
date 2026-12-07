@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Totem OS</title>
+<style>
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 11pt/1.45 "DejaVu Sans", Arial, sans-serif; color: #1d1d2b; }
+.page { width: 8.5in; height: 11in; padding: 0.6in 0.65in; position: relative; overflow: hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+h1 { font-size: 26pt; margin: 0 0 6px; color: #1d1d2b; }
+h2 { font-size: 18pt; margin: 0 0 10px; color: #b0168f; border-bottom: 3px solid #f2c4ea; padding-bottom: 4px; }
+h3 { font-size: 12.5pt; margin: 12px 0 4px; color: #0f6f86; }
+p { margin: 0 0 8px; }
+ul { margin: 4px 0 8px 18px; padding: 0; }
+li { margin: 2px 0; }
+.foot { position: absolute; bottom: 0.35in; left: 0.65in; right: 0.65in; font-size: 8.5pt; color: #888; display: flex; justify-content: space-between; }
+.cover { background: radial-gradient(circle at 50% 35%, #3a0d4a 0%, #0b0b16 70%); color: #fff; text-align: center; }
+.cover h1 { color: #fff; font-size: 44pt; margin-top: 0.25in; letter-spacing: 1px; }
+.cover .tag { font-size: 15pt; color: #ffb6f0; margin-bottom: 0.25in; }
+.cover .sub { color: #cfd3ff; font-size: 11pt; max-width: 6in; margin: 0 auto; }
+.collage { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0.3in auto; width: 6.6in; }
+.collage img { width: 100%; }
+.watch { width: 100%; border-radius: 50%; box-shadow: 0 0 0 5px #222, 0 3px 10px rgba(0,0,0,.35); background: #000; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 18px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 14px; }
+.feat { display: grid; grid-template-columns: 1.45in 1fr; gap: 14px; align-items: center; margin-bottom: 12px; }
+.feat h3 { margin-top: 0; }
+.cap { text-align: center; font-size: 9pt; color: #555; margin-top: 4px; }
+.box { background: #f6f1fb; border-left: 4px solid #b0168f; padding: 8px 12px; border-radius: 6px; margin: 8px 0; font-size: 10pt; }
+.hl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+.hl div { background: #f3f6fb; border-radius: 8px; padding: 8px 10px; font-size: 10pt; }
+.hl b { color: #b0168f; }
+table { width: 100%; border-collapse: collapse; font-size: 10pt; margin: 6px 0 10px; }
+th, td { text-align: left; padding: 5px 7px; border-bottom: 1px solid #e3e3ee; vertical-align: top; }
+th { background: #efe7f7; }
+code, .link { font-family: "DejaVu Sans Mono", monospace; font-size: 9.5pt; color: #0f6f86; }
+.small { font-size: 9.5pt; color: #555; }
+.phone { width: 100%; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.pfeat { display: grid; grid-template-columns: 2.5in 1fr; gap: 16px; align-items: start; margin-bottom: 12px; }
+.pfeat h3 { margin-top: 0; }
+.steps li { margin: 4px 0; }
+.pfeat.sm { grid-template-columns: 2.1in 1fr; margin-bottom: 9px; font-size: 10pt; }
+.pfeat.xs { grid-template-columns: 1.65in 1fr; margin-bottom: 7px; }
+table.tight { font-size: 8.3pt; margin: 2px 0 6px; }
+table.tight td, table.tight th { padding: 2px 6px; }
+</style></head><body>
+
+<!-- 1 cover -->
+<div class="page cover">
+  <h1>TOTEM OS</h1>
+  <div class="tag">A beat-reactive light show you wear, with a crew radio, a clock and a pile of party tools</div>
+  <div class="collage">
+    <img class="watch" src="img/warp.png"><img class="watch" src="img/rose.png"><img class="watch" src="img/gate.png"><img class="watch" src="img/fun.png">
+    <img class="watch" src="img/clock.png"><img class="watch" src="img/crew.png"><img class="watch" src="img/eye.png"><img class="watch" src="img/orchid.png">
+    <img class="watch" src="img/timers.png"><img class="watch" src="img/bounce.png"><img class="watch" src="img/mandala.png"><img class="watch" src="img/banana.png">
+  </div>
+  <p class="sub">For the M5Stack StopWatch. Built on Justin Belcher's open-source Stopwatch firmware
+  (github.com/jkbelcher/Stopwatch). Free to install, free to change.</p>
+  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 14 · December 2026</p>
+</div>
+
+<!-- what's new -->
+<div class="page">
+  <h2>What's new in update 14</h2>
+  <p>Every update, with what's new, what changed and what was fixed, is listed in <b>CHANGELOG.md</b> on GitHub
+  (github.com/jwinco/Noodling, in the m5-stopwatch folder), and every past copy of this guide is kept in its
+  <b>guide-history</b> folder.</p>
+  <h3>New</h3>
+  <table class="tight">
+    <tr><td style="width:26%"><b>Follow the Leader</b></td><td>Tap LEAD and every friend's watch switches to whatever you pick</td></tr>
+    <tr><td><b>Fireflies</b></td><td>The crew's watches fall into blinking together</td></tr>
+    <tr><td><b>Heartbeat</b></td><td>One heart beating at the crew's average tempo</td></tr>
+    <tr><td><b>Mood Ring</b></td><td>Pick a mood colour; see the crew's blended</td></tr>
+    <tr><td><b>Constellation</b></td><td>Friends as stars, nearer and brighter the closer they are</td></tr>
+    <tr><td><b>Hot Potato</b></td><td>Throw it before it goes off; everyone sees who got burned</td></tr>
+    <tr><td><b>Utilities group</b></td><td>Flashlight, Timers and Stopwatch together in the menu</td></tr>
+    <tr><td><b>Flashlight shortcut</b></td><td>Hold A on the clock</td></tr>
+    <tr><td><b>New switches</b></td><td>Settings, Features: Follow the leader and Flashlight shortcut</td></tr>
+    <tr><td><b>Phone page</b></td><td>Buttons to open each Swarm app, and a Flashlight button</td></tr>
+    <tr><td><b>Guide</b></td><td>This page, a "More Swarm apps" page, a phone page for Swarm and Flashlight</td></tr>
+  </table>
+  <h3>Changed</h3>
+  <table class="tight">
+    <tr><td style="width:26%"><b>Menu</b></td><td>Swarm holds everything the crew does together. Festival is Set Times and Tally; Wellness is Breathe, Meditate and Ear Guard</td></tr>
+    <tr><td><b>Swarm Cues</b></td><td>The Swarm app's new name</td></tr>
+    <tr><td><b>Crew radio</b></td><td>A new version of the crew message: everyone needs this update to play the new Swarm apps together</td></tr>
+    <tr><td><b>Pictures</b></td><td>New Features and phone page pictures</td></tr>
+  </table>
+  <h3>Fixed</h3>
+  <table class="tight">
+    <tr><td style="width:26%"><b>Guide</b></td><td>The buttons table said holding A on the clock opens the menu; the Settings table was missing the new switches; Add to Home screen on Android was missing</td></tr>
+  </table>
+  <h3>Since the last update you may have</h3>
+  <p>Updates 12 and 13 added Swarm Cues, the Lighter and Bees, a phone page that works with no signal, an on/off switch
+  for every feature, hiding menu groups, and the Flashlight.</p>
+  <div class="foot"><span>Totem OS</span><span>2</span></div>
+</div>
+
+<!-- 2 what it is -->
+<div class="page">
+  <h2>What it is</h2>
+  <p>The <b>M5Stack StopWatch</b> is a small round watch with a bright 466 x 466 pixel screen, a microphone, a motion
+  sensor, a touch screen, two buttons, Bluetooth, Wi-Fi and a battery. Totem OS turns it into a totem pin you wear at
+  shows: the lights listen to the music and hit on every kick drum, and the watch keeps your crew together.</p>
+  <h3>Two ways to run it</h3>
+  <table>
+    <tr><th style="width:28%">Visualizers only</th><td>Just the 31 light shows. B is next, A is previous. Simple, nothing to set up.</td></tr>
+    <tr><th>Totem OS (full)</th><td>Everything: the light shows in menus, a clock, Settings, the crew radio, the phone remote,
+      safety features, timers, games and Easter eggs.</td></tr>
+  </table>
+  <h3>Highlights</h3>
+  <div class="hl">
+    <div><b>Hits on the beat.</b> A beat detector finds the kick drum, so colours, size and flashes land on the music.</div>
+    <div><b>31 light shows</b> in four groups: Beat Shows, For Molly, Just for Fun and Justin's Originals.</div>
+    <div><b>Crew radio.</b> Watches talk directly to each other, no phone signal or Wi-Fi needed.</div>
+    <div><b>Find your friends.</b> A radar and a hotter / colder finder, plus SHOUT to make their watch strobe.</div>
+    <div><b>Messages.</b> Ten ready-made messages to one friend or the whole crew.</div>
+    <div><b>Help button.</b> Hold both buttons for 2 seconds: every crew watch shows you need help.</div>
+    <div><b>Lost and found.</b> Notices a fall, tells the crew, then shows who to return it to.</div>
+    <div><b>Swarm.</b> Make every crew watch pulse, wave, count down or glow one colour at once. Follow the leader, fireflies that sync, one crew heartbeat, a mood ring, a constellation of friends, hot potato, lighters up and bees.</div>
+    <div><b>Party games.</b> Fun Meter (it goes to 11), Dance Score and Bounce Sesh.</div>
+    <div><b>Festival and utilities.</b> Set times, water and drink tally, timers, stopwatch, a white and red flashlight.</div>
+    <div><b>Wellness.</b> Guided breathing, a meditation timer and an ear guard.</div>
+    <div><b>Phone remote.</b> A web page that connects over Bluetooth. Nothing to install on iPhone except the free Bluefy browser.</div>
+  </div>
+  <p class="small" style="margin:6px 0">Every feature can be switched off in Settings, Features, and any menu group hidden.</p>
+  <div class="box"><b>Honest status:</b> everything here runs in the simulator and passes over 300 automatic tests, but it has
+  not yet been tried on a real watch. Expect some tuning once it is: the beat detector in a loud club, battery life,
+  the radio range in a crowd, and the fall and bounce sensors.</div>
+  <div class="foot"><span>Totem OS</span><span>3</span></div>
+</div>
+
+<!-- 3 using the watch -->
+<div class="page">
+  <h2>Using the watch</h2>
+  <div class="grid3" style="margin-bottom:10px">
+    <div><img class="watch" src="img/clock.png"><div class="cap">The clock is home</div></div>
+    <div><img class="watch" src="img/home.png"><div class="cap">The menu</div></div>
+    <div><img class="watch" src="img/settings.png"><div class="cap">Settings</div></div>
+  </div>
+  <table>
+    <tr><th>On</th><th>Tap the screen</th><th>Press B (top right) or A</th><th>Hold B</th><th>Hold A</th></tr>
+    <tr><td>The clock</td><td>Opens the menu</td><td>Opens the menu</td><td>Brightness</td><td>Flashlight</td></tr>
+    <tr><td>A menu</td><td>Opens that row (drag to scroll)</td><td>Moves down or up</td><td>Opens the row</td><td>Back</td></tr>
+    <tr><td>An app or show</td><td>Goes to the app</td><td>Next or previous in its group</td><td>Brightness</td><td>Back to its menu</td></tr>
+    <tr><td>Anywhere</td><td colspan="4"><b>Hold A and B together for 2 seconds to ask your crew for help.</b> Again to cancel.</td></tr>
+  </table>
+  <h3>The menu</h3>
+  <table class="tight">
+    <tr><td style="width:24%"><b>Beat Shows</b></td><td>Seven light shows built around the kick drum</td></tr>
+    <tr><td><b>Just for Fun</b></td><td>The Burn, Banana, Hot Dog, Eye</td></tr>
+    <tr><td><b>For Molly</b></td><td>Ten softer shows: roses, moons, lotuses, auras</td></tr>
+    <tr><td><b>Justin's Originals</b></td><td>The nine patterns the project started with</td></tr>
+    <tr><td><b>Crew</b></td><td>Crew radar and sync, Find, Messages, If Lost</td></tr>
+    <tr><td><b>Swarm</b></td><td>Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees</td></tr>
+    <tr><td><b>Party Games</b></td><td>Fun Meter, Dance Score, Bounce Sesh</td></tr>
+    <tr><td><b>Festival</b></td><td>Set Times, Tally</td></tr>
+    <tr><td><b>Utilities</b></td><td>Flashlight, Timers, Stopwatch</td></tr>
+    <tr><td><b>Wellness</b></td><td>Breathe, Meditate, Ear Guard</td></tr>
+    <tr><td><b>Boise</b></td><td>Boise Arrivals (live flight tracker) and Gate B14</td></tr>
+  </table>
+  <h3>Settings</h3>
+  <p class="small">Brightness, dark or light theme, Silent (no pop-ups or cues), Bluetooth, Wi-Fi, 12 or 24 hour clock,
+  start on the clock or the last app, <b>Features</b> (an on/off switch for each feature), <b>Show in menu</b> (hide groups),
+  battery level, and About.</p>
+  <div class="foot"><span>Totem OS</span><span>4</span></div>
+</div>
+
+<!-- 4 light shows -->
+<div class="page">
+  <h2>The light shows</h2>
+  <p>Every show listens to the microphone. Rotation stays smooth and steady; the beat drives the colour, size,
+  brightness and flashes, so it pumps with the music without jolting.</p>
+  <div class="grid4">
+    <div><img class="watch" src="img/warp.png"><div class="cap">Warp Tunnel</div></div>
+    <div><img class="watch" src="img/mandala.png"><div class="cap">Mandala</div></div>
+    <div><img class="watch" src="img/rose.png"><div class="cap">Rose Bloom (For Molly)</div></div>
+    <div><img class="watch" src="img/orchid.png"><div class="cap">Orchid (For Molly)</div></div>
+    <div><img class="watch" src="img/burn.png"><div class="cap">The Burn</div></div>
+    <div><img class="watch" src="img/banana.png"><div class="cap">Banana</div></div>
+    <div><img class="watch" src="img/gate.png"><div class="cap">Gate B14</div></div>
+    <div><img class="watch" src="img/eye.png"><div class="cap">Eye</div></div>
+  </div>
+  <h3>The groups</h3>
+  <ul>
+    <li><b>Beat Shows:</b> Warp Tunnel, Mandala, Acid Rings, Fireworks, Spiral Vortex, Laser Fan, Sacred Geometry.</li>
+    <li><b>For Molly:</b> Rose Bloom, Triple Moon, Kundalini, Healing Aura, Akashic Records, Golden Spiral, Orchid, Sacred
+      Yoni, Inner Portal, Sri Yantra. Gentler on the beat, organic shapes, soft glowing colour.</li>
+    <li><b>Just for Fun:</b> The Burn (the fire builds on every beat until it blows), Banana (peels itself on the beat),
+      Hot Dog, Gate B14 (a plane lands in Boise, then the gate becomes the party) and Eye.</li>
+    <li><b>Justin's Originals:</b> Orbits, Plasma, Disco Ball, VU Meter, Analog VU, Star Field, Name Plinko (your name
+      bouncing down pegs), Tumble (a snow globe you shake) and Marble Maze (tilt the watch to roll the marble).</li>
+  </ul>
+  <div class="foot"><span>Totem OS</span><span>5</span></div>
+</div>
+
+<!-- 5 crew -->
+<div class="page">
+  <h2>Your crew</h2>
+  <p>Everyone in a crew types the same <b>crew code</b> on the phone page (it starts as B14, so if nobody changes it
+  you're already a crew). The watches talk straight to each other by radio: no Wi-Fi, no phone signal. Expect a range of
+  tens of metres, less through a crowd.</p>
+  <div class="feat"><img class="watch" src="img/crew.png"><div><h3>Crew radar and sync</h3>
+    Friends' names on a radar, nearer the middle the closer they are. <b>Call crew</b> flashes "(your name) is looking for
+    the crew!" on every crew watch. <b>Sync</b> makes everyone's lights change together.</div></div>
+  <div class="feat"><img class="watch" src="img/find.png"><div><h3>Find</h3>
+    Hotter and colder for one friend: the arc fills and turns red as you get close. Tap the sides to pick who. <b>SHOUT</b>
+    makes their watch strobe and flash HERE! for 30 seconds. Anyone asking for help comes first. Shows their Fun Meter level too.</div></div>
+  <div class="feat"><img class="watch" src="img/messages.png"><div><h3>Messages</h3>
+    Send to <b>one person or everyone</b>: Where are you?, I'm OK, You OK?, Meet at camp, On my way, Need water,
+    Leaving soon, Come dance!, Love you, Bathroom run. Tap the top for who, the arrows for what, then SEND. Incoming
+    messages pop up on any screen. Meet-up spots typed on the phone page go to the whole crew.</div></div>
+  <div class="feat"><img class="watch" src="img/help.png"><div><h3>Help button</h3>
+    Hold <b>A and B together</b> for 2 seconds. Every crew watch in range shows "(your name) NEEDS HELP" with how close you
+    are, every 20 seconds and even on Silent, until you hold A and B again. Your own watch shows a red ring while it's on.</div></div>
+  <div class="foot"><span>Totem OS</span><span>6</span></div>
+</div>
+
+<!-- swarm -->
+<div class="page">
+  <h2>Swarm: the whole crew at once</h2>
+  <p>Open <b>Swarm</b> (its own group in the menu) and tap a cue: every crew watch in range does it at the same moment.
+  The cue carries how long ago it started, so a watch that misses the first radio packet still joins in step a second
+  later. Friends' watches join in while <b>Crew messages</b> or <b>Crew sync</b> is on in Settings and Silent is off.</p>
+  <div class="grid4" style="margin:8px 0 12px">
+    <div><img class="watch" src="img/swarm.png"><div class="cap">The cue pad</div></div>
+    <div><img class="watch" src="img/countdown.png"><div class="cap">Molly's countdown</div></div>
+    <div><img class="watch" src="img/wave.png"><div class="cap">The wave reaches you</div></div>
+    <div><img class="watch" src="img/colour.png"><div class="cap">Everyone one colour</div></div>
+  </div>
+  <table>
+    <tr><td style="width:22%"><b>Pulse</b></td><td>Four big flashes, on every watch together</td></tr>
+    <tr><td><b>Wave</b></td><td>A flash that runs round the crew, one watch after another, three times. The radio can't tell
+      where people stand, so it goes round in a fixed order rather than across the room</td></tr>
+    <tr><td><b>Countdown</b></td><td>3, 2, 1, then everyone flashes. Time it for the drop</td></tr>
+    <tr><td><b>Lighters up</b></td><td>Every watch opens the Lighter</td></tr>
+    <tr><td><b>Bees</b></td><td>Every watch opens the Bees</td></tr>
+    <tr><td><b>Colour</b></td><td>Every screen glows the same colour for a few seconds (the one the button shows when you
+      tap it, or any colour from the phone page)</td></tr>
+  </table>
+  <div class="feat"><img class="watch" src="img/lighter.png"><div><h3>Lighter</h3>
+    Hold it up. The flame always burns upward whichever way you tilt the watch, trails behind and swings back when you
+    wave it, flares and throws sparks on the beat, and gutters if you shake it. Tap to snap it off and on. Every friend
+    with their Lighter up makes yours burn taller.</div></div>
+  <div class="feat"><img class="watch" src="img/bees.png"><div><h3>Bees</h3>
+    A swarm over a honeycomb: a dozen bees of your own, five more for each friend in range, and each friend as a big
+    bee with their name. They burst outward on every beat. Shake to scatter them, touch to lead them, tilt to drift them.</div></div>
+  <div class="foot"><span>Totem OS</span><span>7</span></div>
+</div>
+
+<!-- more swarm apps -->
+<div class="page">
+  <h2>More Swarm apps</h2>
+  <p>The rest of the <b>Swarm</b> group: things the whole crew plays together. Each one works with the friends in radio
+  range who have it open (Follow the Leader and Hot Potato reach everyone).</p>
+  <div class="grid3" style="margin:8px 0 12px">
+    <div><img class="watch" src="img/leader.png"><div class="cap">Follow the Leader</div></div>
+    <div><img class="watch" src="img/fireflies.png"><div class="cap">Fireflies, 91% in sync</div></div>
+    <div><img class="watch" src="img/heartbeat.png"><div class="cap">Heartbeat</div></div>
+    <div><img class="watch" src="img/mood.png"><div class="cap">Mood Ring</div></div>
+    <div><img class="watch" src="img/constellation.png"><div class="cap">Constellation</div></div>
+    <div><img class="watch" src="img/potato.png"><div class="cap">Hot Potato</div></div>
+  </div>
+  <table class="tight">
+    <tr><td style="width:22%"><b>Follow the Leader</b></td><td>Tap <b>LEAD</b> and every friend's watch switches to whatever you
+      pick, as you pick it. <b>STOP</b> hands it back. Change pattern yourself and you stop following; tap <b>FOLLOW</b> to rejoin</td></tr>
+    <tr><td><b>Fireflies</b></td><td>Everyone blinks out of step at first, then the watches nudge each other until the whole crew
+      blinks as one, like real fireflies. The bar shows how in sync you are</td></tr>
+    <tr><td><b>Heartbeat</b></td><td>Finds the music's tempo and shares it: one big heart beats at the crew's average</td></tr>
+    <tr><td><b>Mood Ring</b></td><td>Tap a colour on the ring for your mood. The middle glows the crew's blend, strong when you
+      agree, pale when you don't. Tap the middle to clear yours</td></tr>
+    <tr><td><b>Constellation</b></td><td>You are the star in the middle; each friend is a star, nearer and brighter the closer they are</td></tr>
+    <tr><td><b>Hot Potato</b></td><td>Tap <b>START</b> to hold it, tap or shake to throw it to a random friend. Nobody knows when
+      it goes off; then every watch says who got burned</td></tr>
+  </table>
+  <div class="foot"><span>Totem OS</span><span>8</span></div>
+</div>
+
+<!-- features + flashlight -->
+<div class="page">
+  <h2>Turn things off, and the Flashlight</h2>
+  <p>Don't like something, or it's acting up? Every feature has its own switch. Open <b>Settings</b> (at the bottom of the
+  menu), then <b>Features</b>, and tap a row to switch it off or on. <b>Show in menu</b> hides whole groups you don't use.
+  Everything is remembered when the watch turns off.</p>
+  <div class="grid4" style="margin:8px 0 12px">
+    <div><img class="watch" src="img/features.png"><div class="cap">Settings, Features</div></div>
+    <div><img class="watch" src="img/features2.png"><div class="cap">...further down</div></div>
+    <div><img class="watch" src="img/flashlight.png"><div class="cap">Flashlight</div></div>
+    <div><img class="watch" src="img/redlight.png"><div class="cap">Tap for red</div></div>
+  </div>
+  <table class="tight">
+    <tr><th style="width:24%">Feature</th><th>What switching it off does</th></tr>
+    <tr><td>Crew sync</td><td>Your lights stop changing with the crew's</td></tr>
+    <tr><td>Crew messages</td><td>The crew only reaches you inside the crew apps. Saves battery</td></tr>
+    <tr><td>Swarm cues</td><td>Friends' cues stop playing on your watch (you can still send them)</td></tr>
+    <tr><td>Follow the leader</td><td>Your watch no longer copies a crew leader (you can still lead)</td></tr>
+    <tr><td>Help button</td><td>Holding A and B does nothing</td></tr>
+    <tr><td>Fall alert</td><td>A drop no longer tells the crew or your phone</td></tr>
+    <tr><td>Lost screen</td><td>If Lost no longer comes up by itself after a fall (the app still works)</td></tr>
+    <tr><td>Ear warnings</td><td>No "earplugs?" warnings</td></tr>
+    <tr><td>Water reminder</td><td>No hourly nudge to drink water</td></tr>
+    <tr><td>Battery saver</td><td>The screen no longer dims below 20% battery</td></tr>
+    <tr><td>Flashlight shortcut</td><td>Holding A on the clock opens the menu, not the Flashlight</td></tr>
+    <tr><td>Easter eggs</td><td>No secret code, fortunes, upside-down clock, 11:11, 14:14, burn night or hot dogs (birthdays stay)</td></tr>
+  </table>
+  <h3>Flashlight</h3>
+  <p>In <b>Utilities</b>, or <b>hold A on the clock</b>. The whole screen white at full brightness, whatever your brightness setting. Tap for red, which
+  keeps your eyes used to the dark; tap again for white. Brightness goes back to normal when you leave. Full white uses
+  the most battery of anything, so don't leave it on.</p>
+  <div class="foot"><span>Totem OS</span><span>9</span></div>
+</div>
+
+<!-- 6 safety -->
+<div class="page">
+  <h2>Lost and found, and looking after yourself</h2>
+  <div class="feat"><img class="watch" src="img/lost.png"><div><h3>If Lost</h3>
+    Your name, phone, email and camp, typed on the phone page. It's an app you can show anyone, and your camp shows on the clock.</div></div>
+  <div class="feat"><img class="watch" src="img/fell.png"><div><h3>Fall alert</h3>
+    If the watch drops (a moment of falling, a knock, then lying still), your crew's watches and your phone page are told.
+    After a minute lying still, the If Lost screen comes up by itself. <b>Find my watch</b> on the phone page, or SHOUT on a
+    friend's Find, makes it strobe. You can switch the fall alert or the lost screen off in Settings, Features.</div></div>
+  <div class="feat"><img class="watch" src="img/ears.png"><div><h3>Ear Guard</h3>
+    How loud it is and how much of tonight's safe sound dose you've used. Calibrate it once against a sound-meter app on
+    your phone and it warns "earplugs?" over any show.</div></div>
+  <div class="feat"><img class="watch" src="img/tally.png"><div><h3>Tally</h3>
+    Water, drinks, gifts given and gifts got. Tap to add, hold to take one off. Haven't logged water in an hour? It reminds you.</div></div>
+  <div class="feat"><img class="watch" src="img/breathe.png"><div><h3>Breathe and Meditate</h3>
+    A lotus that opens and closes as you breathe (Calm, Box or 4-7-8), and a meditation timer from 1 to 30 minutes. These
+    stay calm on purpose and ignore the music.</div></div>
+  <div class="foot"><span>Totem OS</span><span>10</span></div>
+</div>
+
+<!-- 7 party and festival -->
+<div class="page">
+  <h2>Party games and festival tools</h2>
+  <div class="grid2">
+    <div class="feat" style="grid-template-columns:1.2in 1fr"><img class="watch" src="img/fun.png"><div><h3>Fun Meter</h3>
+      Set your fun from 1 (cool blue) to 10 (hot red). At 10, dance hard for 3 seconds and it cracks open to <b>11</b>.</div></div>
+    <div class="feat" style="grid-template-columns:1.2in 1fr"><img class="watch" src="img/dance.png"><div><h3>Dance Score</h3>
+      Counts how hard you've danced all night, from "chilling" to "LEGEND".</div></div>
+    <div class="feat" style="grid-template-columns:1.2in 1fr"><img class="watch" src="img/bouncelive.png"><div><h3>Bounce Sesh</h3>
+      Counts thrusts or bounces live: count, time and pace.</div></div>
+    <div class="feat" style="grid-template-columns:1.2in 1fr"><img class="watch" src="img/bounce.png"><div><h3>...and rates it</h3>
+      Out of 10, with power, rhythm and longest run. Tag it with an emoji, comment on the phone. Keeps 40 with dates.</div></div>
+    <div class="feat" style="grid-template-columns:1.2in 1fr"><img class="watch" src="img/timers.png"><div><h3>Timers</h3>
+      Up to ten at once, each named ("John 1:00, Molly 1:00, Justin 0:30"). Tap to pause, hold to delete.</div></div>
+    <div class="feat" style="grid-template-columns:1.2in 1fr"><img class="watch" src="img/timerdial.png"><div><h3>Setting a time</h3>
+      Type a name, then tap 5, 15, 30, 45 min or 1 to 2 hours, or turn the dial for any time up to 12 hours.</div></div>
+    <div class="feat" style="grid-template-columns:1.2in 1fr"><img class="watch" src="img/sets.png"><div><h3>Set Times</h3>
+      Who's on now and next on each stage, from a schedule pasted on the phone page.</div></div>
+    <div class="feat" style="grid-template-columns:1.2in 1fr"><img class="watch" src="img/stopwatch.png"><div><h3>Stopwatch</h3>
+      Start, stop, laps. Keeps running in other apps.</div></div>
+    <div class="feat" style="grid-template-columns:1.2in 1fr"><img class="watch" src="img/boise.png"><div><h3>Boise Arrivals</h3>
+      Follows a friend's flight into Boise live. When it lands, the Gate B14 party starts.</div></div>
+    <div class="feat" style="grid-template-columns:1.2in 1fr"><img class="watch" src="img/clock.png"><div><h3>The clock</h3>
+      Time, date, battery, your camp, a countdown to sunrise or sunset, and the moon's phase.</div></div>
+  </div>
+  <div class="foot"><span>Totem OS</span><span>11</span></div>
+</div>
+
+<!-- 8 easter eggs + phone -->
+<div class="page">
+  <h2>Easter eggs</h2>
+  <div class="grid4" style="margin-bottom:8px">
+    <div><img class="watch" src="img/egg1414.png"><div class="cap">14:14</div></div>
+    <div><img class="watch" src="img/fortune.png"><div class="cap">Shake for a fortune</div></div>
+    <div><img class="watch" src="img/mega.png"><div class="cap">Mega Banana</div></div>
+    <div><img class="watch" src="img/fun.png"><div class="cap">It goes to 11</div></div>
+  </div>
+  <table>
+    <tr><td style="width:30%"><b>14:14</b></td><td>The clock lights up the Gate B14 sign.</td></tr>
+    <tr><td><b>11:11</b></td><td>The clock sparkles. Make a wish.</td></tr>
+    <tr><td><b>Upside down</b></td><td>Flip the watch on the clock: G'day mate!</td></tr>
+    <tr><td><b>Shake it</b></td><td>Shake the watch on the clock for a fortune.</td></tr>
+    <tr><td><b>Birthdays</b></td><td>Add them on the phone page; the clock celebrates all day.</td></tr>
+    <tr><td><b>Burn night</b></td><td>The Saturday before Labor Day: BURN NIGHT, and The Burn burns three times as often.</td></tr>
+    <tr><td><b>Fourth of July</b></td><td>Hot dogs rain down for ten seconds at the top of every hour.</td></tr>
+    <tr><td><b>Secret code</b></td><td>On the clock press B B A A B A.</td></tr>
+    <tr><td><b>Banana for scale</b></td><td>Tap Dance Score 11 times quickly.</td></tr>
+    <tr><td><b>Crew of 11</b></td><td>Eleven watches in range: THIS ONE GOES TO 11.</td></tr>
+  </table>
+  <div class="box">The <b>phone remote</b> has its own three pages next: connecting, then what every part of it does.</div>
+  <div class="foot"><span>Totem OS</span><span>12</span></div>
+</div>
+
+
+<!-- phone 1 -->
+<div class="page">
+  <h2>The phone remote: getting connected</h2>
+  <div class="pfeat"><img class="phone" src="phone/connect.png"><div>
+    <p>The remote is a web page, not an app from the App Store. It talks to your watch over Bluetooth when you're
+    within a few metres of it.</p>
+    <h3>First time</h3>
+    <ol class="steps">
+      <li><b>iPhone:</b> install the free <b>Bluefy</b> browser from the App Store (Safari can't use Bluetooth).
+        <b>Android:</b> use Chrome. <b>Computer:</b> Chrome or Edge.</li>
+      <li>Turn on Bluetooth on your phone, and keep the watch close.</li>
+      <li>Open <span class="link">jwinco.github.io/Noodling/phone/</span> in Bluefy (or Chrome). Add it to your
+        bookmarks or home screen so it's one tap next time.</li>
+      <li>Tap <b>Connect to my watch</b>. A list pops up: pick <b>Totem</b> followed by your name (a new watch shows
+        <b>Totem Name</b>).</li>
+      <li>The line under the title changes to <b>Connected</b>. The watch's clock is set from your phone right away.</li>
+    </ol>
+    <h3>Good to know</h3>
+    <ul>
+      <li>Connect each time you open the page. If it drops, tap Connect again.</li>
+      <li>If your watch isn't in the list, check that <b>Bluetooth</b> is on in the watch's Settings.</li>
+      <li>Keep the page open and on screen while you want alerts from the watch or flight following.</li>
+      <li><b>No signal?</b> Open the page once with internet and it saves itself on the phone; then it opens with no
+        signal (only flight look-ups and sunrise times need internet). On Android, Chrome's menu, then <b>Add to Home
+        screen</b>, gives it an app icon. On iPhone, check it opens in Bluefy in flight mode before you rely on it.</li>
+    </ul>
+  </div></div>
+  <div class="grid2" style="width:80%;margin:0 auto">
+    <div><img class="phone" src="phone/card11.png"><div class="cap">Lights: switch shows and brightness</div></div>
+    <div><img class="phone" src="phone/card01.png"><div class="cap">From your watch: alerts while connected</div></div>
+  </div>
+  <div class="foot"><span>Totem OS</span><span>13</span></div>
+</div>
+
+<!-- phone 2 -->
+<div class="page">
+  <h2>The phone remote: set up your crew and watch</h2>
+  <div class="pfeat sm"><img class="phone" src="phone/card12.png"><div>
+    <h3>Your name and crew</h3>
+    Type your name (up to 12 letters; friends see it on their watches) and the <b>crew code</b> your friends use, then
+    <b>Save</b>. Everyone with the same code is a crew. <b>Sync patterns ON</b> makes the whole crew's lights change
+    together; <b>Call the crew</b> flashes your name on every crew watch.
+    <h3>Lights and alerts</h3>
+    <b>Previous</b> and <b>Next</b> switch shows, or pick one from the list; the slider sets brightness. While connected,
+    <b>From your watch</b> at the top lists what the watch tells you (a friend needs help, a totem fell, a timer finished)
+    and the phone buzzes where it can.
+  </div></div>
+  <div class="pfeat sm"><img class="phone" src="phone/card02.png"><div>
+    <h3>Find my watch</h3>
+    Tap <b>Flash my watch</b> and it strobes and says HERE! for 30 seconds, while it's in Bluetooth range. To find a
+    <b>friend's</b> watch, use <b>Find</b> on your own watch instead.
+  </div></div>
+  <div class="pfeat sm"><img class="phone" src="phone/card05.png"><div>
+    <h3>If lost, return to</h3>
+    Fill in your name, phone, email and camp or address, then <b>Save</b>. They show in the watch's <b>If Lost</b> app,
+    on their own if it falls off and lies still for a minute, and your camp shows on the clock.
+  </div></div>
+  <div class="pfeat sm"><img class="phone" src="phone/card07.png"><div>
+    <h3>Meet-up spot</h3>
+    Type a place (up to 24 letters, like <code>9:00 &amp; Esplanade</code>) and tap <b>Send to the crew</b>. It pops up on
+    every crew watch in range and stays in their Messages.
+  </div></div>
+  <div class="foot"><span>Totem OS</span><span>14</span></div>
+</div>
+
+<!-- phone: swarm and flashlight -->
+<div class="page">
+  <h2>The phone remote: swarm and flashlight</h2>
+  <div class="pfeat"><img class="phone" src="phone/card03.png"><div>
+    <h3>Swarm</h3>
+    The same cues as the watch's <b>Swarm Cues</b> app: <b>Pulse</b>, <b>Wave</b>, <b>Countdown</b>, <b>Lighters up</b> and
+    <b>Bees</b> play on every crew watch in range at once. For <b>Colour</b>, pick any colour in the box first, then tap
+    Colour and every screen glows it for a few seconds.
+    <p>Below the cues, one button for each Swarm app opens it on your watch: Follow the Leader, Fireflies, Heartbeat,
+    Mood Ring, Constellation and Hot Potato.</p>
+    <p>Friends need <b>Crew messages</b> or <b>Crew sync</b> on in Settings, Features, plus <b>Swarm cues</b>, and Silent off.</p>
+  </div></div>
+  <div class="pfeat"><img class="phone" src="phone/card04.png"><div>
+    <h3>Flashlight</h3>
+    <b>Flashlight on</b> turns your watch's screen white at full brightness. Tap the watch for red, again for white. On the
+    watch itself, <b>hold A on the clock</b> does the same.
+  </div></div>
+  <div class="foot"><span>Totem OS</span><span>15</span></div>
+</div>
+
+<!-- phone 3 -->
+<div class="page">
+  <h2>The phone remote: timers, history and the rest</h2>
+  <div class="pfeat sm xs"><img class="phone" src="phone/card06.png"><div>
+    <h3>Timers</h3>Type a name, pick 5 minutes to 2 hours (or <b>Other...</b> for any number of minutes up to 12 hours),
+    tap <b>Start timer</b>. It appears in the watch's Timers app; up to ten at once.</div></div>
+  <div class="pfeat sm xs"><img class="phone" src="phone/card08.png"><div>
+    <h3>Bounce Sesh history</h3>Tap <b>Load history</b> to see every session with its date, rating and stats, plus
+    totals. Pick an emoji, type a comment and tap <b>Save</b> under any session.</div></div>
+  <div class="pfeat sm xs"><img class="phone" src="phone/card13.png"><div>
+    <h3>Set times</h3>One set per line: day, 24-hour time, artist, then <code>@</code> and the stage. Tap <b>Send set
+    times</b> and open <b>Set Times</b> on the watch.</div></div>
+  <div class="pfeat sm xs"><img class="phone" src="phone/card09.png"><div>
+    <h3>Birthdays</h3>One per line, name then month-day: <code>Molly 03-14</code>. On the day the clock wishes them happy
+    birthday.</div></div>
+  <div class="pfeat sm xs"><img class="phone" src="phone/card10.png"><div>
+    <h3>Sunrise and sunset</h3>Tap <b>Use my location</b> once where you are (for example when you arrive at Burning
+    Man) and allow it. The clock then counts down to the next sunrise or sunset there.</div></div>
+  <div class="foot"><span>Totem OS</span><span>16</span></div>
+</div>
+
+<!-- phone 4 -->
+<div class="page">
+  <h2>The phone remote: flights and ear guard</h2>
+  <div class="pfeat"><img class="phone" src="phone/card14.png"><div>
+    <h3>Follow a flight into Boise</h3>
+    <ol class="steps">
+      <li>Type the flight number, like <code>WN 1234</code> or <code>Alaska 512</code>, and tap <b>Save</b>. Leave it
+        empty to follow whichever plane lands in Boise next.</li>
+      <li>Tap <b>Start following</b>. The phone looks the flight up every 10 seconds and passes it to the watch, so no
+        hotspot is needed. Keep the page open and the phone unlocked.</li>
+      <li>Open <b>Boise Arrivals</b> on the watch. When the plane lands, the Gate B14 party starts.</li>
+    </ol>
+    <p class="small">Smaller planes often fly under a partner's code: look the flight up on FlightAware and type the code
+    it shows. Or, under <b>Or let the watch use Wi-Fi itself</b>, give the watch your phone's hotspot and it looks
+    flights up on its own.</p>
+  </div></div>
+  <div class="pfeat"><img class="phone" src="phone/card15.png"><div>
+    <h3>Calibrate the ear guard (once)</h3>
+    <ol class="steps">
+      <li>Install a sound-meter app, such as the free <b>NIOSH SLM</b>.</li>
+      <li>Open <b>Ear Guard</b> on the watch, play music, and hold the phone next to the watch.</li>
+      <li>Compare the two numbers. If the watch shows 6 less than the app, add 6 to the number on this page (it starts
+        at 120); if it shows more, take the difference off.</li>
+      <li>Tap <b>Save and turn on warnings</b>. From then on the watch warns "earplugs?" over any show when you've had
+        half your safe dose, and when it stays above 105 dB.</li>
+    </ol>
+  </div></div>
+  <div class="box">Everything you save on the phone page is kept on the watch, so it doesn't need the phone at the
+  show. Only Find my watch, alerts and flight following need the page open.</div>
+  <div class="foot"><span>Totem OS</span><span>17</span></div>
+</div>
+<!-- 9 getting it -->
+<!-- everything at a glance: the watch -->
+<div class="page">
+  <h2>Everything at a glance: the apps</h2>
+  <table class="tight">
+    <tr><th style="width:19%">Menu group</th><th>What's in it</th></tr>
+    <tr><td><b>Clock</b> (home)</td><td>Time and date, fortunes when shaken, upside-down view, your camp, the sun and moon, birthdays and Easter eggs</td></tr>
+    <tr><td><b>Beat Shows</b></td><td>Warp Tunnel · Mandala · Acid Rings · Beat Fireworks · Spiral Vortex · Laser Fan · Sacred Geometry</td></tr>
+    <tr><td><b>Just for Fun</b></td><td>The Burn (the Man burns on the beat) · Banana · Hot Dog · Eye · and, hidden, Mega Banana (secret code only)</td></tr>
+    <tr><td><b>For Molly</b></td><td>Rose Bloom · Triple Moon · Kundalini · Healing Aura · Akashic Records · Golden Spiral · Orchid · Sacred Yoni · Inner Portal · Sri Yantra</td></tr>
+    <tr><td><b>Justin's Originals</b></td><td>Orbits · Plasma · Disco Ball · VU Meter · Analog VU · Star Field · Name Plinko · Tumble (shake it) · Marble Maze (tilt it)</td></tr>
+    <tr><td><b>Crew</b></td><td><b>Crew</b>: radar of who's near, pattern sync, call the crew<br><b>Find</b>: hot and cold finder for one friend, plus SHOUT to make their watch strobe<br><b>Messages</b>: ready-made messages to one friend or the whole crew<br><b>If Lost</b>: your return-to details, and lost mode</td></tr>
+    <tr><td><b>Swarm</b></td><td><b>Swarm Cues</b>: cues every crew watch does at once (pulse, wave, countdown, lighters up, bees, colour) · <b>Follow the Leader</b>: the crew copies your pattern · <b>Fireflies</b>: blink in sync · <b>Heartbeat</b>: the crew's average tempo · <b>Mood Ring</b>: the crew's colours blended · <b>Constellation</b>: friends as stars · <b>Hot Potato</b>: throw it before it goes off · <b>Lighter</b>: a flame that points up and sways · <b>Bees</b>: a bee swarm, one big bee per friend</td></tr>
+    <tr><td><b>Party Games</b></td><td><b>Fun Meter</b>: a dial your crew sets, and it goes to 11 if you dance hard<br><b>Dance Score</b>: scores your moves<br><b>Bounce Sesh</b>: counts bounces, keeps a history with an emoji and a note</td></tr>
+    <tr><td><b>Festival</b></td><td><b>Set Times</b>: your lineup with what's on now and next · <b>Tally</b>: water, drinks and gifts</td></tr>
+    <tr><td><b>Utilities</b></td><td><b>Flashlight</b>: full-brightness white, tap for red · <b>Timers</b>: named countdowns with a dial · <b>Stopwatch</b>: start, stop, laps</td></tr>
+    <tr><td><b>Wellness</b></td><td><b>Breathe</b> · <b>Meditate</b> · <b>Ear Guard</b> (warns when it's too loud)</td></tr>
+    <tr><td><b>Boise</b></td><td><b>Boise Arrivals</b>: an arrivals board that follows a friend's flight live · <b>Gate B14</b>: a plane lands, then the gate becomes the party</td></tr>
+  </table>
+  <h3>Settings, every row</h3>
+  <table class="tight">
+    <tr><th style="width:19%">Row</th><th>What it does</th></tr>
+    <tr><td>Brightness</td><td>Screen brightness (hold B anywhere for the same)</td></tr>
+    <tr><td>Theme</td><td>Dark or Light menus</td></tr>
+    <tr><td>Silent</td><td>On: crew calls, messages and swarm cues don't pop up</td></tr>
+    <tr><td>Bluetooth</td><td>Lets the phone remote connect</td></tr>
+    <tr><td>Wi-Fi</td><td>Allows Wi-Fi (only Boise Arrivals uses it)</td></tr>
+    <tr><td>Clock</td><td>12-hour or 24-hour</td></tr>
+    <tr><td>Start with</td><td>Turn on to the Clock, or to the last app you used</td></tr>
+    <tr><td>Features</td><td>On/off for crew sync, crew messages, swarm cues, follow the leader, help button, fall alert,
+      lost screen, ear warnings, water reminder, battery saver, flashlight shortcut, Easter eggs</td></tr>
+    <tr><td>Show in menu</td><td>Hide or show each menu group</td></tr>
+    <tr><td>Battery</td><td>Battery level, and whether it's charging</td></tr>
+    <tr><td>About</td><td>Totem OS, on Justin Belcher's Stopwatch</td></tr>
+  </table>
+  <div class="foot"><span>Totem OS</span><span>18</span></div>
+</div>
+
+<!-- everything at a glance: buttons, automatic things, phone -->
+<div class="page">
+  <h2>At a glance: buttons, alerts and the phone</h2>
+  <h3>Buttons and moves</h3>
+  <table class="tight">
+    <tr><td style="width:30%">Tap the screen</td><td>Open the menu from the clock, open a row, or use the app</td></tr>
+    <tr><td>Press B / press A</td><td>Down or up in a menu, next or previous show in a group</td></tr>
+    <tr><td>Hold B</td><td>Brightness (or opens a row in a menu)</td></tr>
+    <tr><td>Hold A</td><td>Back; on the clock, the Flashlight</td></tr>
+    <tr><td>Hold A and B for 2 seconds</td><td>Ask your crew for help. Do it again to cancel</td></tr>
+    <tr><td>Shake</td><td>A fortune on the clock, snow in Tumble, scatters the Bees, gutters the Lighter, throws the Hot Potato</td></tr>
+    <tr><td>Tilt</td><td>Rolls the marble in Marble Maze, bends the Lighter's flame, drifts the Bees</td></tr>
+    <tr><td>Turn it upside down</td><td>The clock flips so you can read it</td></tr>
+  </table>
+  <h3>Things that happen on their own</h3>
+  <table class="tight">
+    <tr><td style="width:30%">Crew pop-ups</td><td>Calls, messages, help requests, fall alerts and SHOUTs (unless Silent is on)</td></tr>
+    <tr><td>Swarm cues</td><td>A friend's cue plays over whatever is showing (unless Silent is on)</td></tr>
+    <tr><td>Following</td><td>While a friend leads, your watch switches to what they pick</td></tr>
+    <tr><td>Hot potato</td><td>When it goes off, every crew watch says who got burned</td></tr>
+    <tr><td>Lost mode</td><td>After a fall and a minute lying still, the If Lost screen comes up by itself. Any button puts it away</td></tr>
+    <tr><td>Battery</td><td>Saver dims below 20%, a warning shows at 10%</td></tr>
+    <tr><td>Strobe</td><td>Find my watch and SHOUT run at full brightness</td></tr>
+    <tr><td>Dates and times</td><td>11:11 sparkles, 14:14 gate sign, birthdays, burn night, hot dog rain on July 4</td></tr>
+  </table>
+  <h3>The phone remote, every section</h3>
+  <table class="tight">
+    <tr><td style="width:30%">Connect to my watch</td><td>Pairs over Bluetooth and sets the watch's clock</td></tr>
+    <tr><td>From your watch</td><td>Alerts from your watch and crew: help, falls, timers</td></tr>
+    <tr><td>Find my watch</td><td>Flashes your watch so you can spot it</td></tr>
+    <tr><td>Swarm</td><td>The same cues as the Swarm app, with any colour, and buttons to open each Swarm app</td></tr>
+    <tr><td>Flashlight</td><td>Turns the watch's flashlight on</td></tr>
+    <tr><td>If lost, return to</td><td>Name, phone, email and camp, shown in If Lost and lost mode</td></tr>
+    <tr><td>Timers</td><td>Start a named timer in minutes (up to 12 hours)</td></tr>
+    <tr><td>Meet-up spot</td><td>Sends a place and time to the crew</td></tr>
+    <tr><td>Bounce Sesh history</td><td>Loads past sessions; change the emoji or add a note</td></tr>
+    <tr><td>Birthdays</td><td>Name and date, one per line; the clock celebrates on the day</td></tr>
+    <tr><td>Sunrise and sunset</td><td>Uses your location for the clock's sun countdown</td></tr>
+    <tr><td>Lights</td><td>Previous and next show, brightness</td></tr>
+    <tr><td>Crew</td><td>Your name, crew code, sync on or off, call the crew</td></tr>
+    <tr><td>Set times</td><td>Your lineup, one set per line; set the watch's clock</td></tr>
+    <tr><td>Boise flight</td><td>Flight number, start following, hotspot Wi-Fi details</td></tr>
+    <tr><td>Ear guard</td><td>One-time setup for ear warnings</td></tr>
+  </table>
+  <div class="foot"><span>Totem OS</span><span>19</span></div>
+</div>
+
+<div class="page">
+  <h2>Getting it on your watch</h2>
+  <h3>What you need</h3>
+  <ul>
+    <li>An <b>M5Stack StopWatch</b> (model C152) and its USB-C cable.</li>
+    <li>A computer with <b>Chrome or Edge</b> (Windows, Mac or Linux).</li>
+    <li>Your phone, for the remote (Bluefy on iPhone).</li>
+  </ul>
+  <h3>Install in one click</h3>
+  <ol>
+    <li>Plug the watch into the computer.</li>
+    <li>Open <span class="link">jwinco.github.io/Noodling/install/</span> in Chrome or Edge.</li>
+    <li>Pick <b>Totem OS</b> (everything) or <b>Visualizers only</b>, choose the watch from the list and click Install.</li>
+    <li>Wait for it to finish. The watch restarts on the clock (or the first light show).</li>
+    <li>Open the phone remote and connect. It sets the clock straight away. Type your name and crew code.</li>
+  </ol>
+  <p class="small">Installing again later keeps your settings (name, crew, timers, history).</p>
+  <h3>Try it first, without a watch</h3>
+  <p>On a Windows PC, download the ready-made simulator from the project's <b>windows-simulator</b> folder:
+  <b>Stopwatch-Simulator-Windows.zip</b> (Totem OS) or <b>Stopwatch-Visualizers-Windows.zip</b> (light shows only). Unzip
+  it and double-click <b>Start with drum loop</b>. The Right and Left arrow keys are buttons B and A, a click is a tap,
+  and a pretend crew (Molly and Justin) is always nearby.</p>
+  <h3>Battery tips</h3>
+  <p class="small">The battery is small (450 mAh). The biggest drains are high brightness, crew sync or crew messages
+  (they keep the radio on), and Boise Arrivals using Wi-Fi. The battery saver dims the screen below 20%, and a warning
+  shows at 10%.</p>
+  <h3>Where everything is</h3>
+  <table>
+    <tr><td style="width:30%">The project</td><td><span class="link">github.com/jwinco/Noodling</span></td></tr>
+    <tr><td>Phone remote</td><td><span class="link">jwinco.github.io/Noodling/phone/</span></td></tr>
+    <tr><td>Installer</td><td><span class="link">jwinco.github.io/Noodling/install/</span></td></tr>
+    <tr><td>Justin's original</td><td><span class="link">github.com/jkbelcher/Stopwatch</span></td></tr>
+  </table>
+  <div class="box"><b>Credits:</b> Totem OS is built on <b>Justin Belcher's</b> Stopwatch firmware, which did the hard
+  parts: the app, the simulator, the original nine patterns, Tumble's physics and Marble Maze. Molly's patterns, Breathe
+  and Meditate are for Molly. Flight positions come from adsb.lol, a free community feed. Open source under the MIT licence.</div>
+  <div class="foot"><span>Totem OS</span><span>20</span></div>
+</div>
+</body></html>

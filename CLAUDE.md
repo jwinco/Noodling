@@ -27,8 +27,8 @@ index.
   - Save the new guide in `m5-stopwatch/guide-history/` as
     `Totem-OS-Guide-update-N.pdf` as well as `Totem-OS-Guide.pdf`.
   - When telling the owner what was done, list everything in the update.
-  The guide's source lives outside the repo (a scratch HTML file); if it is
-  gone, rebuild the page from the current PDF's layout.
+  The guide's source is `m5-stopwatch/guide-source/` (`guide.html`, its
+  pictures, and `topdf.js` to make the PDF; see its README).
 - Credit Justin Belcher wherever his work is used or described: READMEs,
   commit messages, anything shared. `m5-stopwatch/README.md` has the full
   credits; keep it up to date when adding things.
