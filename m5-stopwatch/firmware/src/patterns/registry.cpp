@@ -5,6 +5,7 @@
 #include "patterns/AnalogVuPattern.h"
 #include "patterns/BananaPattern.h"
 #include "patterns/DiscoBallPattern.h"
+#include "patterns/EyePattern.h"
 #include "patterns/FireworksPattern.h"
 #include "patterns/GoldenSpiralPattern.h"
 #include "patterns/HealingAuraPattern.h"
@@ -62,6 +63,7 @@ const std::vector<Pattern*>& allPatterns() {
   static BananaPattern banana;
   static HotDogPattern hotDog;
   static GateB14Pattern gateB14;
+  static EyePattern eye;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -94,6 +96,7 @@ const std::vector<Pattern*>& allPatterns() {
       &banana,
       &hotDog,
       &gateB14,
+      &eye,
   };
   return patterns;
 }

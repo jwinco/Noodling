@@ -110,6 +110,7 @@ frame rate. Healing Aura's touch can't show in a preview.
 | 27 | [Banana](previews/just-for-fun/27-banana.gif) | A banana bouncing on a turning pink sunburst. Each beat peels it a little more; once peeled, a fresh one pops in. |
 | 28 | [Hot Dog](previews/just-for-fun/28-hot-dog.gif) | A hot dog hopping inside a ring of picnic checks, with little ones orbiting. Each beat adds topping; every 16 beats a new one: mustard, ketchup, relish, everything. |
 | 29 | [Gate B14](previews/just-for-fun/29-gate-b14.gif) | Every time you pick it, a plane lands in Boise at dusk. Then the gate B14 sign becomes the party: bulbs chase and flash on the beat, B14 glows, lasers sweep, confetti falls. New colours every 16 beats. |
+| 30 | [Eye](previews/just-for-fun/30-eye.gif) | An eye whose iris is a spectrum analyser: fibres light out from the pupil as far as their band of the music is loud, bass to treble and back round the ring. The iris turns slowly and changes colour every 16 beats; the pupil opens wide on each kick, and the eye blinks every 32 beats. |
 
 ### Justin's originals
 
@@ -170,7 +171,7 @@ firmware this is built on, and the patterns here would not exist without it:
 His code is MIT licensed; [`firmware/LICENSE`](firmware/LICENSE) keeps his
 copyright notice, and `firmware/` keeps his commit history.
 
-Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 29,
+Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 30,
 the petal and fold helpers in `shapes.h`, the easing helpers in `easing.h`,
 the design guides, the frame-sequence options and the pattern
 caption in the simulator, `tools/record-gif.sh`, the previews, and the Windows build of his

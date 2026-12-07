@@ -66,6 +66,7 @@ Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
 | 27 | Banana | Steady sunburst; each beat squashes the banana and peels it further. |
 | 28 | Hot Dog | Steady ring and orbit; a hop, steam puff and more topping per beat; topping changes every 16. |
 | 29 | Gate B14 | A one-off intro, then bulbs chasing at a steady pace that all flash on the beat; colours eased every 16 beats. |
+| 30 | Eye | Steady turn; the spectrum drives fibre length, the beat the pupil and the ring round it; iris colour eased every 16 beats. |
 
 ## Still to check on the real watch
 

@@ -37,7 +37,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   folds, Sri Yantra): suggestive but abstract, like O'Keeffe's flowers. Gentler on the beat than the show patterns, but still
   beat-reactive, and alive in quiet music. `src/patterns/shapes.h` has
   petal, lotus and almond (vesica) helpers. Avoid dim yellows and greens: they go muddy.
-- Patterns 26 to 29 are just for fun: The Burn, Banana, Hot Dog and Gate B14
+- Patterns 26 to 30 are just for fun: The Burn, Banana, Hot Dog, Gate B14 and Eye
   (an inside joke about partying at gate B14 in Boise airport; it plays a
   plane-landing intro each time it is chosen, timed from `begin()`).
 - `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
