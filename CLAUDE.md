@@ -48,6 +48,10 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   which Windows can't run, so the script cross-compiles with MinGW-w64
   instead. Flashing from Windows would go through VS Code's PlatformIO
   extension (untried); `flash.sh` doesn't cover Windows.
+- `guides/` holds the design guides, from a study of MilkDrop, AVS, G-Force,
+  the iTunes visualizer, WLED, VJ apps and 9,795 MilkDrop presets. Read its
+  README checklist before designing or changing a pattern, and keep
+  `guides/6-review-of-our-patterns.md` up to date when patterns change.
 - `research/other-builds.md` lists other StopWatch projects. As of December
   2026 none of them is a music visualizer.
 - `firmware/.github/` and `firmware/.run/` came with Justin's project. GitHub

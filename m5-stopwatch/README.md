@@ -13,7 +13,8 @@ Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stop
 | [`firmware/`](firmware) | The code that goes on the watch: Justin's project with the beat patterns added. Builds and flashes as one piece. |
 | [`windows-simulator/`](windows-simulator) | The simulator as a ready-to-run Windows program. |
 | [`previews/`](previews) | Animations of every pattern, to see them without the watch. |
-| [`research/`](research) | Notes on other people's StopWatch builds. |
+| [`guides/`](guides) | **Design guides**: what makes visualizers good to watch, rules for new patterns, and a review of ours. |
+| [`research/`](research) | Notes on other people's StopWatch builds, and the script that measured 9,795 MilkDrop presets for the guides. |
 | [`tools/`](tools) | `record-gif.sh` records a pattern from the simulator as a GIF; `build-windows-sim.sh` rebuilds the Windows simulator. |
 
 `firmware/` keeps Justin's full commit history. His work ends at commit
@@ -167,6 +168,10 @@ simulator (`tools/build-windows-sim.sh`). SDL (libsdl.org, zlib licence)
 draws the Windows simulator's window.
 
 ## Making more
+
+Follow the [design guides](guides) and their checklist: they say what to tie
+to the beat and what to leave steady, how to use colour on this screen, and
+how to keep a pattern interesting for minutes at a time.
 
 Every pattern is a pair of files in
 [`firmware/src/patterns/`](firmware/src/patterns), such as

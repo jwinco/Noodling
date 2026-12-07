@@ -151,6 +151,8 @@ every 4, 8 or 16 beats), `interval()` and `phase()` (the tempo), and `bass()`,
 `mid()`, `high()` and `energy()` (0 to 1, whatever the room's volume). Make
 the kick visible: a flash, surge, burst or colour step. Keep the pattern
 moving on `energy()` and time as well, since a breakdown has no beats.
+Before designing, read the design guides in `../guides/` (start with the
+checklist in its README); they also apply when changing a pattern.
 Rotation stays steady: never tie spin speed to `pulse()` or `energy()`. The
 owner found sudden spin surges jarring. Let the beat change colour, size,
 brightness and flashes, and turn things at a constant speed (ease any change
