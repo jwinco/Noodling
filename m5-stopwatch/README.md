@@ -56,6 +56,9 @@ On a Mac, run the simulator from `firmware/` instead: see
 
 ## Patterns
 
+Rotation is always steady. The beat changes colour, size, brightness and
+flashes, never the spin speed, which was jarring.
+
 The buttons step through them in this order. The number is the one used by
 `record-gif.sh` and `STOPWATCH_PATTERN`.
 
@@ -67,10 +70,10 @@ they keep moving at a calmer pace.
 | # | Pattern | On the beat |
 |---|---|---|
 | 9 | [Warp Tunnel](previews/beat-reactive/9-warp-tunnel.gif) | Neon rings rush outward; surges and flashes on each kick, changes ring shape every 8 beats |
-| 10 | [Mandala](previews/beat-reactive/10-mandala.gif) | Three rings of petals swell and kick round; the petal count changes every 8 beats |
+| 10 | [Mandala](previews/beat-reactive/10-mandala.gif) | Three rings of petals turn steadily and swell on each kick; the petal count changes every 8 beats |
 | 11 | [Acid Rings](previews/beat-reactive/11-acid-rings.gif) | Oil-wheel ripples punch outward and swap light and dark |
 | 12 | [Beat Fireworks](previews/beat-reactive/12-fireworks.gif) | A burst on every kick, a double ring every 4th; hi-hats twinkle |
-| 13 | [Spiral Vortex](previews/beat-reactive/13-spiral-vortex.gif) | The spin kicks and a wave of light runs out the arms; reverses every 16 beats |
+| 13 | [Spiral Vortex](previews/beat-reactive/13-spiral-vortex.gif) | A steady spin; a wave of light runs out the arms on each kick. Eases round to spin the other way every 16 beats |
 | 14 | [Laser Fan](previews/beat-reactive/14-laser-fan.gif) | Laser beams flash white; the rig changes every 4 beats |
 | 15 | [Sacred Geometry](previews/beat-reactive/15-sacred-geometry.gif) | Flower of Life and star breathe; colours flip and a dot chases round |
 
@@ -93,7 +96,7 @@ but more gently, and keep flowing in quiet music.
 | 22 | [Orchid](previews/for-molly/22-orchid.gif) | An orchid seen face on, its frilled lip and soft inner folds opening on each beat, with a glowing heart. A new colour every 16 beats. |
 | 23 | [Sacred Yoni](previews/for-molly/23-sacred-yoni.gif) | The vesica piscis: two golden circles, and in their overlap nested folds from deep crimson to glowing pink, resting in a lotus. Each beat sends a wave in through the folds and golden rays out. |
 | 24 | [Inner Portal](previews/for-molly/24-inner-portal.gif) | Endless soft folds flowing inward to a glowing centre, drifting between crimson, rose and violet. The flow surges on each beat. |
-| 25 | [Sri Yantra](previews/for-molly/25-sri-yantra.gif) | The Sri Yantra, the tantric emblem of the Goddess: nine interlocking triangles in a ring of lotus petals. A triangle lights on each beat and the lotus turns with the music. |
+| 25 | [Sri Yantra](previews/for-molly/25-sri-yantra.gif) | The Sri Yantra, the tantric emblem of the Goddess: nine interlocking triangles in a ring of lotus petals. A triangle lights on each beat while the lotus turns slowly. |
 
 The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
 frame rate. Healing Aura's touch can't show in a preview.

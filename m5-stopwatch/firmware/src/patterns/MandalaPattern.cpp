@@ -55,7 +55,7 @@ void MandalaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
   if (beat_.beat()) hue_ += 0.09f;
-  spin_ += frame.dt * (0.04f + 0.08f * beat_.energy() + 0.5f * pulse);
+  spin_ += frame.dt * 0.07f;  // a steady turn: the beat swells the petals instead
   spin_ -= std::floor(spin_);
   hue_ += frame.dt * 0.02f;
 

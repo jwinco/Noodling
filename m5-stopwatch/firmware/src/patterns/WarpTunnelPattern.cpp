@@ -32,7 +32,7 @@ void WarpTunnelPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // on every beat.
   travel_ += frame.dt * (0.9f + 1.2f * beat_.energy() + 5.0f * pulse);
   travel_ -= std::floor(travel_);
-  twist_ += frame.dt * (0.05f + 0.25f * pulse);
+  twist_ += frame.dt * 0.08f;  // a steady twist: the beat drives the rush, not the spin
   twist_ -= std::floor(twist_);
   hue_ += frame.dt * 0.03f;
 

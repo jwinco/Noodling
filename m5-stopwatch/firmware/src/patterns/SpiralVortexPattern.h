@@ -18,5 +18,6 @@ class SpiralVortexPattern : public Pattern {
  private:
   fx::BeatTracker beat_;
   float spin_ = 0.0f;  // radians
+  float direction_ = 1.0f;  // 1 one way, -1 the other, easing between
   float hue_ = 0.0f;
 };

@@ -34,7 +34,7 @@ void GoldenSpiralPattern::begin(int width, int height) {
 void GoldenSpiralPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
-  spin_ += frame.dt * (0.05f + 0.1f * beat_.energy() + 0.3f * pulse);
+  spin_ += frame.dt * 0.08f;  // a steady turn: the beat sends light through the seeds
 
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;

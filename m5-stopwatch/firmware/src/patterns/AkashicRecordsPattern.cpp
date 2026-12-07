@@ -65,7 +65,7 @@ void AkashicRecordsPattern::begin(int width, int height) {
 void AkashicRecordsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
-  const float pace = 1.0f + 1.5f * beat_.energy() + 3.0f * pulse;
+  const float pace = 1.4f;  // the rings turn steadily; the beat lights the runes
   for (int r = 0; r < kRings; ++r) {
     turn_[r] += frame.dt * kRingTurn[r] * pace;
     glow_[r] *= std::exp(-frame.dt / 0.5f);

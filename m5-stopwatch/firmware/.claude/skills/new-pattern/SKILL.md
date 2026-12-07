@@ -151,6 +151,10 @@ every 4, 8 or 16 beats), `interval()` and `phase()` (the tempo), and `bass()`,
 `mid()`, `high()` and `energy()` (0 to 1, whatever the room's volume). Make
 the kick visible: a flash, surge, burst or colour step. Keep the pattern
 moving on `energy()` and time as well, since a breakdown has no beats.
+Rotation stays steady: never tie spin speed to `pulse()` or `energy()`. The
+owner found sudden spin surges jarring. Let the beat change colour, size,
+brightness and flashes, and turn things at a constant speed (ease any change
+of direction over a second or more).
 `WarpTunnelPattern` and `FireworksPattern` are examples. To show the user, record
 it as a GIF with `../tools/record-gif.sh <index>`; a still cannot show a beat.
 

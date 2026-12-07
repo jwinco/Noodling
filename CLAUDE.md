@@ -80,6 +80,11 @@ needs to sync to a DJ instead of listening.
   every kick and skips the bass line (120 Hz let a bass note through). It has
   not yet been tried in a real club. If it misses or doubles beats there,
   tune `BeatConfig` in `beat.h`.
+- Spin speed must not follow the beat or the volume: the owner found sudden
+  spin surges jarring (December 2026). Rotation is steady; the beat drives
+  colour, size, brightness and flashes. Patterns 9 to 25 were changed to
+  match. Inward and outward flows (Warp Tunnel, Acid Rings, Inner Portal)
+  still surge on the beat.
 - On the watch, the microphone takes about a second to settle after a sound
   pattern is first selected. Switching between sound patterns keeps it on.
 - The app caps frames at about 60 a second. The watch is far slower than the

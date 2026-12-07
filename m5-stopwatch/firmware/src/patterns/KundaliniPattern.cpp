@@ -38,7 +38,7 @@ void KundaliniPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
   flow_ += frame.dt * (0.15f + 0.3f * beat_.energy());
   flow_ -= std::floor(flow_);
-  turn_ += frame.dt * (0.2f + 0.8f * pulse);
+  turn_ += frame.dt * 0.3f;  // a steady turn: the beat lifts the energy instead
 
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;

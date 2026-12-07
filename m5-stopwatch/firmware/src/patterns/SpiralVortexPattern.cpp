@@ -18,6 +18,7 @@ void SpiralVortexPattern::begin(int width, int height) {
   (void)height;
   beat_.reset();
   spin_ = 0.0f;
+  direction_ = 1.0f;
   hue_ = 0.0f;
 }
 
@@ -25,8 +26,11 @@ void SpiralVortexPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
   if (beat_.beat()) hue_ += 0.07f;
-  const float direction = (beat_.count() / 16) % 2 == 0 ? 1.0f : -1.0f;
-  spin_ += direction * frame.dt * (0.7f + 1.5f * beat_.energy() + 7.0f * pulse);
+  // A steady spin that eases round to the other way every 16 beats, rather
+  // than kicking with each beat: the beat sends light out along the arms.
+  const float wanted = (beat_.count() / 16) % 2 == 0 ? 1.0f : -1.0f;
+  direction_ += (wanted - direction_) * (1.0f - std::exp(-frame.dt / 1.5f));
+  spin_ += direction_ * frame.dt * 1.0f;
   if (spin_ > kTwoPi) spin_ -= kTwoPi;
   if (spin_ < 0.0f) spin_ += kTwoPi;
   hue_ += frame.dt * 0.04f;
@@ -42,7 +46,7 @@ void SpiralVortexPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     for (int b = 0; b < kBeads; ++b) {
       const float s = (b + 1.0f) / kBeads;  // 0 middle, 1 edge
       const float r = radius * std::pow(s, 1.3f);
-      const float a = spin_ + kTwoPi * arm / kArms + direction * s * kTwist;
+      const float a = spin_ + kTwoPi * arm / kArms + direction_ * s * kTwist;
       const float near = s - wave;
       const float lit = std::exp(-near * near * 60.0f) * pulse;
       const float size = (1.5f + 13.0f * s) * (1.0f + 0.6f * lit);

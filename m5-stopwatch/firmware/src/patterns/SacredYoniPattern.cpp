@@ -25,7 +25,7 @@ void SacredYoniPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
   const float t = frame.timeMs * 0.001f;
-  turn_ += frame.dt * (0.06f + 0.2f * beat_.energy() + 0.5f * pulse);
+  turn_ += frame.dt * 0.1f;  // the lotus turns steadily
 
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;

@@ -39,7 +39,7 @@ void SacredGeometryPattern::begin(int width, int height) {
 void SacredGeometryPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
-  spin_ += frame.dt * (0.25f + 0.4f * beat_.energy() + 2.5f * pulse);
+  spin_ += frame.dt * 0.3f;  // a steady turn: the beat makes it breathe instead
   if (spin_ > kTwoPi) spin_ -= kTwoPi;
   hue_ += frame.dt * 0.03f;
   if (hue_ > 1.0f) hue_ -= 1.0f;

@@ -35,7 +35,7 @@ void SriYantraPattern::begin(int width, int height) {
 void SriYantraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
-  turn_ += frame.dt * (0.05f + 0.15f * beat_.energy() + 0.4f * pulse);
+  turn_ += frame.dt * 0.08f;  // the lotus turns steadily
 
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;

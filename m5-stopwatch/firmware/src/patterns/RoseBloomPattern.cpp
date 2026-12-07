@@ -57,7 +57,7 @@ void RoseBloomPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float pulse = beat_.pulse();
   const float dt = frame.dt < 0.1f ? frame.dt : 0.1f;
   stageTime_ += dt;
-  spin_ += dt * (0.03f + 0.1f * pulse);
+  spin_ += dt * 0.04f;  // a steady turn
 
   switch (stage_) {
     case Stage::Growing:

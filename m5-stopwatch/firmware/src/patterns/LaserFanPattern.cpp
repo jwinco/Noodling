@@ -40,7 +40,7 @@ void LaserFanPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float pulse = beat_.pulse();
   if (beat_.beat()) hue_ += 0.21f;
-  sweep_ += frame.dt * (0.8f + 1.2f * beat_.energy() + 2.0f * pulse);
+  sweep_ += frame.dt * 0.9f;  // a steady sweep: the beat flashes the beams instead
   if (sweep_ > kTwoPi) sweep_ -= kTwoPi;
   hue_ += frame.dt * 0.02f;
 
