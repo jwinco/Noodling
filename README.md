@@ -1,6 +1,6 @@
 # Noodling
 
-Projects and experiments.
+Random creations.
 
 | Project | What it is |
 |---|---|
