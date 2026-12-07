@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check the shell scripts
-        run: shellcheck --severity=warning flash.sh tools/shot.sh ../tools/record-gif.sh
+        run: shellcheck --severity=warning flash.sh tools/shot.sh ../tools/record-gif.sh ../tools/build-windows-sim.sh
       - uses: actions/cache@v4
         with:
           path: ~/.stopwatch-flash

@@ -11,13 +11,43 @@ Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stop
 | Folder | What it's for |
 |---|---|
 | [`firmware/`](firmware) | The code that goes on the watch: Justin's project with the beat patterns added. Builds and flashes as one piece. |
+| [`windows-simulator/`](windows-simulator) | The simulator as a ready-to-run Windows program. |
 | [`previews/`](previews) | Animations of every pattern, to see them without the watch. |
 | [`research/`](research) | Notes on other people's StopWatch builds. |
-| [`tools/`](tools) | `record-gif.sh`, which records a pattern from the simulator as a GIF. |
+| [`tools/`](tools) | `record-gif.sh` records a pattern from the simulator as a GIF; `build-windows-sim.sh` rebuilds the Windows simulator. |
 
 `firmware/` keeps Justin's full commit history. His work ends at commit
 "Add two marble maze levels". Everything after that is new here, so his
 original code can always be recovered.
+
+## Try it on a Windows PC
+
+The simulator shows the watch face in a window on your computer, so you can
+try every pattern without the watch. Nothing to install:
+
+1. Open [`windows-simulator/Stopwatch-Simulator-Windows.zip`](windows-simulator/Stopwatch-Simulator-Windows.zip)
+   and click the download button (the arrow pointing down, top right of the file).
+2. In your Downloads folder, right-click the zip, choose **Extract All**, then
+   **Extract**. It won't run from inside the zip.
+3. Open the **Stopwatch Simulator** folder and double-click **Start with drum
+   loop**. If Windows says it protected your PC, click **More info**, then
+   **Run anyway**.
+
+| Key | Does |
+|---|---|
+| Right arrow | Next pattern (button B on the watch) |
+| Left arrow | Previous pattern (button A) |
+| Click or drag on the face | Touch |
+
+**Start with drum loop** plays a built-in drum beat. **Stopwatch Simulator**
+listens to the microphone instead. The beat patterns react to the thump of a
+kick drum, not to voices or claps, so play dance music with real bass near
+the mic. To check the mic itself, go to VU Meter (press Right 3 times) and
+talk: its bars move with any sound. If they don't, turn on Settings >
+Privacy > Microphone > "Allow desktop apps to access your microphone".
+
+On a Mac, run the simulator from `firmware/` instead: see
+[`firmware/README.md`](firmware/README.md).
 
 ## Patterns
 
@@ -79,8 +109,17 @@ frame rate. Healing Aura's touch can't show in a preview.
 
 ## Getting it on the watch
 
-Plug the watch into a Mac or Linux computer with a USB-C cable that carries
-data, then:
+Use a USB-C cable that carries data (some only charge).
+
+**On Windows** (not yet tried): install [Visual Studio Code](https://code.visualstudio.com)
+and its **PlatformIO IDE** extension. In VS Code, click **File > Open Folder**
+and open `m5-stopwatch/firmware` from a copy of this repository (on the
+repository's GitHub page, **Code > Download ZIP**, then Extract All). Plug in
+the watch, click the PlatformIO ant icon on the left, then under
+**stopwatch** click **Upload**. The first build downloads the watch's tools
+and takes several minutes.
+
+**On a Mac or Linux**, in a terminal:
 
 ```bash
 git clone https://github.com/jwinco/Noodling.git
@@ -113,9 +152,11 @@ firmware this is built on, and the patterns here would not exist without it:
 His code is MIT licensed; [`firmware/LICENSE`](firmware/LICENSE) keeps his
 copyright notice, and `firmware/` keeps his commit history.
 
-Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 25, the petal and fold helpers in `shapes.h`,
-the frame-sequence options in the simulator, `tools/record-gif.sh` and the
-previews.
+Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 25,
+the petal and fold helpers in `shapes.h`, the frame-sequence options in the
+simulator, `tools/record-gif.sh`, the previews, and the Windows build of his
+simulator (`tools/build-windows-sim.sh`). SDL (libsdl.org, zlib licence)
+draws the Windows simulator's window.
 
 ## Making more
 
@@ -124,6 +165,13 @@ description, such as "a pattern that strobes on the beat". Then record it:
 
 ```bash
 tools/record-gif.sh 16
+```
+
+After adding or changing a pattern, rebuild the Windows simulator so the zip
+includes it (on Linux, with the MinGW-w64 compiler installed):
+
+```bash
+tools/build-windows-sim.sh
 ```
 
 The patterns have only been run in the simulator, not on a watch yet. Things

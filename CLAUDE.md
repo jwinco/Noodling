@@ -40,6 +40,14 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
 - `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
   `beat-reactive/` (9 to 15) and `for-molly/` (16 on). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
+- The owner's computer is a Windows 10 PC. They run the simulator from
+  `windows-simulator/Stopwatch-Simulator-Windows.zip`, a ready-made program
+  (unzip, then double-click "Start with drum loop"). After adding or changing
+  a pattern, run `tools/build-windows-sim.sh` from `m5-stopwatch/` and commit
+  the new zip, or they won't see it. Justin's sim build uses `sdl2-config`,
+  which Windows can't run, so the script cross-compiles with MinGW-w64
+  instead. Flashing from Windows would go through VS Code's PlatformIO
+  extension (untried); `flash.sh` doesn't cover Windows.
 - `research/other-builds.md` lists other StopWatch projects. As of December
   2026 none of them is a music visualizer.
 - `firmware/.github/` and `firmware/.run/` came with Justin's project. GitHub
@@ -87,5 +95,7 @@ needs to sync to a DJ instead of listening.
   container proxy's certificate. If `pio run -e stopwatch` fails with
   CERTIFICATE_VERIFY_FAILED, append `/root/.ccr/ca-bundle.crt` to
   `~/.platformio/penv/lib/python3.*/site-packages/certifi/cacert.pem`.
+- Wine crashes in the cloud container, so the Windows simulator can't be
+  run here. It was confirmed working on the owner's PC in December 2026.
 - The simulator runs headless with `SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy`.
 - Pushing needs the Claude GitHub App installed on this repo.
