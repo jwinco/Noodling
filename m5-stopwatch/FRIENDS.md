@@ -19,6 +19,9 @@ Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stop
 > things to need fixing once someone does. The light patterns are the safest
 > bet; the radio features (crew, phone remote, Wi-Fi) are the least tried.
 
+**What's new?** Every update is listed in [CHANGELOG.md](CHANGELOG.md), and the
+guide's second page shows the latest.
+
 ## What you need
 
 - An **M5Stack StopWatch** (C152). DigiKey, the M5Stack store and OpenELAB

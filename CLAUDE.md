@@ -17,6 +17,18 @@ index.
   RAM and Flash percentages it prints at the end, then add a line to the
   storage log below. Flash is the 6.5 MB app partition of
   `default_16MB.csv`; the watch also has 8 MB of PSRAM, not counted there.
+- **Record every update** (the owner's rule, December 2026). With each
+  change to Totem OS, before committing:
+  - Add an entry at the top of `m5-stopwatch/CHANGELOG.md`: the next update
+    number, the date, a short title, and everything in it under **New**,
+    **Changed** and **Fixed**. Leave nothing out, fixes included.
+  - Update the guide's "What's new in update N" page (page 2) to match, and
+    the update number on its cover.
+  - Save the new guide in `m5-stopwatch/guide-history/` as
+    `Totem-OS-Guide-update-N.pdf` as well as `Totem-OS-Guide.pdf`.
+  - When telling the owner what was done, list everything in the update.
+  The guide's source lives outside the repo (a scratch HTML file); if it is
+  gone, rebuild the page from the current PDF's layout.
 - Credit Justin Belcher wherever his work is used or described: READMEs,
   commit messages, anything shared. `m5-stopwatch/README.md` has the full
   credits; keep it up to date when adding things.

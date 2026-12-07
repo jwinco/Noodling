@@ -10,6 +10,9 @@ Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stop
 **For friends:** the illustrated guide, [Totem-OS-Guide.pdf](Totem-OS-Guide.pdf),
 covers every feature with screenshots and how to set it up.
 
+**What's new:** [CHANGELOG.md](CHANGELOG.md) lists every update (new, changed, fixed),
+and [guide-history/](guide-history/) keeps the guide as it was at each one.
+
 ## Pick what you need
 
 | You want | Go to | Download for Windows | Put on the watch |
