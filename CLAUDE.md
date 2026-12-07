@@ -29,13 +29,14 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   that is where the skill and his notes load.
 - The beat detector is `firmware/lib/fx_core/src/fx/beat.h` (`fx::BeatTracker`).
   The beat patterns are 9 to 15 in `firmware/src/patterns/registry.cpp`.
-- Patterns 16 to 21 are for the owner's wife, Molly: nature, the sacred
+- Patterns 16 to 25 are for the owner's wife, Molly: nature, the sacred
   feminine, witchcraft, tantra, chakras, reiki and healing touch, the
   Akashic records. Design for her with organic, flowing shapes and soft,
   glowing colour (roses, moons, lotuses, auras, golden spirals), tasteful
-  and symbolic. Gentler on the beat than the show patterns, but still
+  and symbolic. 22 to 25 are yoni symbols (orchid, vesica piscis, nested
+  folds, Sri Yantra): suggestive but abstract, like O'Keeffe's flowers. Gentler on the beat than the show patterns, but still
   beat-reactive, and alive in quiet music. `src/patterns/shapes.h` has
-  petal and lotus helpers. Avoid dim yellows and greens: they go muddy.
+  petal, lotus and almond (vesica) helpers. Avoid dim yellows and greens: they go muddy.
 - `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
   `beat-reactive/` (9 to 15) and `for-molly/` (16 on). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.

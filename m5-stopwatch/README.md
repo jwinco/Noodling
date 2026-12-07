@@ -55,6 +55,10 @@ but more gently, and keep flowing in quiet music.
 | 19 | [Healing Aura](previews/for-molly/19-healing-aura.gif) | A breathing aura in teal, blue, violet and rose. **Touch it** and the light gathers under your finger. |
 | 20 | [Akashic Records](previews/for-molly/20-akashic-records.gif) | Rings of golden runes around a star; on each beat a rune flares and sends its light to the centre. |
 | 21 | [Golden Spiral](previews/for-molly/21-golden-spiral.gif) | Seeds in a sunflower's Fibonacci spiral, with a wave of light on each beat. Becomes lavender, wild rose and meadow every 16 beats. |
+| 22 | [Orchid](previews/for-molly/22-orchid.gif) | An orchid seen face on, its frilled lip and soft inner folds opening on each beat, with a glowing heart. A new colour every 16 beats. |
+| 23 | [Sacred Yoni](previews/for-molly/23-sacred-yoni.gif) | The vesica piscis: two golden circles, and in their overlap nested folds from deep crimson to glowing pink, resting in a lotus. Each beat sends a wave in through the folds and golden rays out. |
+| 24 | [Inner Portal](previews/for-molly/24-inner-portal.gif) | Endless soft folds flowing inward to a glowing centre, drifting between crimson, rose and violet. The flow surges on each beat. |
+| 25 | [Sri Yantra](previews/for-molly/25-sri-yantra.gif) | The Sri Yantra, the tantric emblem of the Goddess: nine interlocking triangles in a ring of lotus petals. A triangle lights on each beat and the lotus turns with the music. |
 
 The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
 frame rate. Healing Aura's touch can't show in a preview.
@@ -109,7 +113,7 @@ firmware this is built on, and the patterns here would not exist without it:
 His code is MIT licensed; [`firmware/LICENSE`](firmware/LICENSE) keeps his
 copyright notice, and `firmware/` keeps his commit history.
 
-Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 21,
+Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 25, the petal and fold helpers in `shapes.h`,
 the frame-sequence options in the simulator, `tools/record-gif.sh` and the
 previews.
 

@@ -7,16 +7,20 @@
 #include "patterns/FireworksPattern.h"
 #include "patterns/GoldenSpiralPattern.h"
 #include "patterns/HealingAuraPattern.h"
+#include "patterns/InnerPortalPattern.h"
 #include "patterns/KundaliniPattern.h"
 #include "patterns/LaserFanPattern.h"
 #include "patterns/MandalaPattern.h"
 #include "patterns/MarbleMazePattern.h"
 #include "patterns/NamePlinkoPattern.h"
 #include "patterns/OrbitsPattern.h"
+#include "patterns/OrchidPattern.h"
 #include "patterns/PlasmaPattern.h"
 #include "patterns/RoseBloomPattern.h"
 #include "patterns/SacredGeometryPattern.h"
+#include "patterns/SacredYoniPattern.h"
 #include "patterns/SpiralVortexPattern.h"
+#include "patterns/SriYantraPattern.h"
 #include "patterns/StarFieldPattern.h"
 #include "patterns/TripleMoonPattern.h"
 #include "patterns/TumblePattern.h"
@@ -46,6 +50,10 @@ const std::vector<Pattern*>& allPatterns() {
   static HealingAuraPattern healingAura;
   static AkashicRecordsPattern akashicRecords;
   static GoldenSpiralPattern goldenSpiral;
+  static OrchidPattern orchid;
+  static SacredYoniPattern sacredYoni;
+  static InnerPortalPattern innerPortal;
+  static SriYantraPattern sriYantra;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -70,6 +78,10 @@ const std::vector<Pattern*>& allPatterns() {
       &healingAura,
       &akashicRecords,
       &goldenSpiral,
+      &orchid,
+      &sacredYoni,
+      &innerPortal,
+      &sriYantra,
   };
   return patterns;
 }
