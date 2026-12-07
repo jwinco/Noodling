@@ -10,6 +10,7 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "platform/Platform.h"
 #include "platform/sim/demo_beat.h"
@@ -237,6 +238,50 @@ void begin() {
 
 lgfx::LGFX_Device& display() { return simDisplay(); }
 
+// STOPWATCH_PRESS="<seconds>:<what>,...": presses at those times after start,
+// for recording the menus. <what> is B or A (a short press), HB or HA (a
+// hold), or T<x>/<y> (a tap there).
+struct ScriptedPress {
+  float at;
+  char what[16];
+};
+
+void scriptedInput(Input* input) {
+  static std::vector<ScriptedPress> presses;
+  static bool read = false;
+  static uint32_t start = 0;
+  if (!read) {
+    read = true;
+    start = millis();
+    const char* text = std::getenv("STOPWATCH_PRESS");
+    while (text != nullptr && *text != '\0') {
+      ScriptedPress p = {};
+      char what[16] = "";
+      if (std::sscanf(text, "%f:%15[^,]", &p.at, what) == 2) {
+        std::snprintf(p.what, sizeof(p.what), "%s", what);
+        presses.push_back(p);
+      }
+      text = std::strchr(text, ',');
+      if (text != nullptr) ++text;
+    }
+  }
+  const float now = (millis() - start) * 0.001f;
+  for (const ScriptedPress& p : presses) {
+    const bool hold = p.what[0] == 'H';
+    const float length = hold ? 0.9f : 0.12f;
+    if (now < p.at || now > p.at + length) continue;
+    const char key = hold ? p.what[1] : p.what[0];
+    if (key == 'B') input->buttonB = true;
+    if (key == 'A') input->buttonA = true;
+    int x = 0, y = 0;
+    if (key == 'T' && std::sscanf(p.what + 1, "%d/%d", &x, &y) == 2) {
+      input->touching = true;
+      input->touchX = x;
+      input->touchY = y;
+    }
+  }
+}
+
 Input pollInput() {
   lgfx::touch_point_t point;
   const bool touching = simDisplay().getTouch(&point, 1) > 0;
@@ -249,6 +294,7 @@ Input pollInput() {
     input.touchX = point.x;
     input.touchY = point.y;
   }
+  scriptedInput(&input);
   return input;
 }
 

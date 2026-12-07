@@ -119,7 +119,9 @@ void phoneStart(const char*) {
   }
 }
 
-bool phoneConnected() { return false; }
+void phoneStop() {}
+
+bool phoneConnected() { return phoneFed; }
 
 size_t phoneRead(char* data, size_t size) {
   const size_t n = phoneInput.size() < size ? phoneInput.size() : size;
@@ -159,5 +161,11 @@ bool clockNow(int64_t* utcSeconds) {
 }
 
 void clockSet(int64_t utcSeconds) { clockOffset = utcSeconds - static_cast<int64_t>(std::time(nullptr)); }
+
+int batteryPercent(bool* charging) {
+  *charging = false;
+  const int drained = static_cast<int>(millis() / 60000);  // a percent a minute
+  return drained < 75 ? 80 - drained : 5;
+}
 
 }  // namespace platform

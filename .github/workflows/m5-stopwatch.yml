@@ -34,6 +34,8 @@ jobs:
         run: pio test -e test
       - name: Build simulator
         run: pio run -e sim
+      - name: Build the visualizers-only simulator
+        run: pio run -e sim-visualizers
       - name: Render one frame headless
         env:
           SDL_VIDEODRIVER: dummy
@@ -55,14 +57,23 @@ jobs:
           key: flash-tools-${{ runner.os }}-${{ hashFiles('m5-stopwatch/firmware/flash.sh', 'm5-stopwatch/firmware/tools/requirements.txt', 'm5-stopwatch/firmware/platformio.ini') }}
       - name: Build firmware
         run: ./flash.sh --build-only
+      # The light shows alone, with the same tools flash.sh just set up.
+      - name: Build the visualizers-only firmware
+        run: |
+          tools="$HOME/.stopwatch-flash"
+          PATH="$tools/venv/bin:$tools/bin:$PATH" PLATFORMIO_CORE_DIR="$tools/platformio" \
+            UV_CACHE_DIR="$tools/uv-cache" UV_PYTHON_INSTALL_DIR="$tools/python" UV_NO_CONFIG=1 \
+            "$tools/venv/bin/pio" run -e stopwatch-visualizers
+      - name: Gather both firmwares
+        run: |
+          mkdir -p firmware-out/full firmware-out/visualizers
+          cp .pio/build/stopwatch/{firmware,bootloader,partitions}.bin firmware-out/full/
+          cp .pio/build/stopwatch-visualizers/{firmware,bootloader,partitions}.bin firmware-out/visualizers/
       - uses: actions/upload-artifact@v4
         with:
           name: firmware
           if-no-files-found: error
-          path: |
-            m5-stopwatch/firmware/.pio/build/stopwatch/firmware.bin
-            m5-stopwatch/firmware/.pio/build/stopwatch/bootloader.bin
-            m5-stopwatch/firmware/.pio/build/stopwatch/partitions.bin
+          path: m5-stopwatch/firmware/firmware-out/
 
   # Publishes the friends' website on GitHub Pages: the one-click installer
   # (with the firmware just built) and the phone remote. Only from main.
@@ -91,25 +102,30 @@ jobs:
           # boot_app0.bin comes with the ESP32 Arduino core; it never changes.
           curl -fsSL -o boot_app0.bin \
             https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.0/tools/partitions/boot_app0.bin
-          cat > manifest.json <<JSON
+          # One install list for each build: full/ is Totem OS, visualizers/
+          # the light shows alone.
+          for build in full visualizers; do
+            if [ "$build" = full ]; then title="Totem OS"; else title="Totem visualizers"; fi
+            cat > "manifest-$build.json" <<JSON
           {
-            "name": "Totem for M5Stack StopWatch",
+            "name": "$title for M5Stack StopWatch",
             "version": "${GITHUB_SHA::7}",
             "new_install_prompt_erase": false,
             "builds": [
               {
                 "chipFamily": "ESP32-S3",
                 "parts": [
-                  { "path": "bootloader.bin", "offset": 0 },
-                  { "path": "partitions.bin", "offset": 32768 },
+                  { "path": "$build/bootloader.bin", "offset": 0 },
+                  { "path": "$build/partitions.bin", "offset": 32768 },
                   { "path": "boot_app0.bin", "offset": 57344 },
-                  { "path": "firmware.bin", "offset": 65536 }
+                  { "path": "$build/firmware.bin", "offset": 65536 }
                 ]
               }
             ]
           }
           JSON
-          ls -la
+          done
+          ls -laR
       - uses: actions/upload-pages-artifact@v3
         with:
           path: m5-stopwatch/web

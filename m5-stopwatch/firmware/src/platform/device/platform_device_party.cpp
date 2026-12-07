@@ -214,6 +214,12 @@ void phoneStart(const char* deviceName) {
   adv->start();
 }
 
+void phoneStop() {
+  NimBLEDevice::deinit(true);
+  uartTx = nullptr;
+  phoneUp = false;
+}
+
 bool phoneConnected() { return phoneUp; }
 
 size_t phoneRead(char* data, size_t size) {
@@ -318,6 +324,12 @@ void clockSet(int64_t utcSeconds) {
     gmtime_r(&t, &utc);
     M5.Rtc.setDateTime(&utc);
   }
+}
+
+int batteryPercent(bool* charging) {
+  *charging = M5.Power.isCharging() == m5::Power_Class::is_charging_t::is_charging;
+  const int level = M5.Power.getBatteryLevel();
+  return level >= 0 && level <= 100 ? level : -1;
 }
 
 }  // namespace platform

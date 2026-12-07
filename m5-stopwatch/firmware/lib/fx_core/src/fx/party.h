@@ -113,6 +113,20 @@ class SetTimes {
 // since 1970, already shifted to local time.
 int minuteOfWeek(int64_t localSeconds);
 
+// A date and time of day.
+struct LocalTime {
+  int year = 1970, month = 1, day = 1;  // month 1 to 12
+  int weekday = 4;                      // 0 Sunday to 6 Saturday
+  int hour = 0, minute = 0, second = 0;
+};
+
+// The calendar date and time for seconds since 1970, already shifted to
+// local time.
+LocalTime localTimeOf(int64_t localSeconds);
+
+const char* weekdayName(int weekday);  // "Sunday"
+const char* monthName(int month);      // "Jan"
+
 // Minutes from `now` to `then`, both minutes into the week, going forward and
 // round the end of the week if need be.
 int minutesUntil(int now, int then);

@@ -109,6 +109,26 @@ int parseAircraft(const char* json, size_t length, Aircraft* out, int max) {
   return count;
 }
 
+bool parsePlane(const char* text, Aircraft* out) {
+  Aircraft a;
+  char callSign[16];
+  double alt = 0, gs = 0, rate = 0, track = 0;
+  int ground = 0;
+  if (std::sscanf(text, "%15s %lf %lf %lf %lf %lf %lf %d", callSign, &a.lat, &a.lon, &alt, &gs, &rate, &track,
+                  &ground) != 8) {
+    return false;
+  }
+  std::snprintf(a.callSign, sizeof(a.callSign), "%s", callSign);
+  a.hasPosition = true;
+  a.onGround = ground != 0;
+  a.altitudeFt = a.onGround ? kBoiseElevationFt : static_cast<float>(alt);
+  a.speedKt = static_cast<float>(gs);
+  a.climbFpm = static_cast<float>(rate);
+  a.trackDeg = static_cast<float>(track);
+  *out = a;
+  return true;
+}
+
 bool toCallSign(const char* typed, char* out, size_t size) {
   // Capitals, no spaces or dashes.
   char clean[32];

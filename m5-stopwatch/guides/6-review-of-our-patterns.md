@@ -73,6 +73,14 @@ Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
 | 34 | Set Times | Steady chase round the ring; lit ticks and the clock glow on the beat. |
 | 35 | Boise Arrivals | Header and board lights pulse on the beat; hands over to Gate B14 on landing. |
 
+Not beat-reactive, on purpose (the owner's exception, December 2026): the
+Totem OS **Clock** (36), and Molly's **Breathe** (37) and **Meditate** (38).
+They are a watch face and calm tools, so they ignore the music and keep the
+microphone off. They follow the guides otherwise: slow, eased motion, soft
+glowing colour, no sudden changes. Breathe's lotus opens and closes with a
+smoothstep; Meditate's ring empties steadily and its glow breathes about six
+times a minute.
+
 ## Still to check on the real watch
 
 - Frame rate of the heavy fills: Acid Rings, Healing Aura, Inner Portal,
@@ -80,3 +88,5 @@ Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
 - Whether beats are caught in a loud club (the detector was tuned on the
   simulator's drum loop).
 - How everything looks at the lowest brightness setting.
+- The light theme of the clock and menus outdoors, and whether the menus'
+  small detail text is readable on the watch.

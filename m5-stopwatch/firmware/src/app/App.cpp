@@ -1,7 +1,9 @@
 #include "app/App.h"
 
+#include <cstdio>
 #include <cstring>
 
+#include "os/Theme.h"
 #include "patterns/registry.h"
 #include "platform/Platform.h"
 
@@ -21,6 +23,17 @@ constexpr char kBrightnessKey[] = "brightness";
 
 // The name the user's name is saved under.
 constexpr char kNameKey[] = "name";
+
+// Totem OS: start on the last app rather than the Clock, and which it was.
+constexpr char kStartLastKey[] = "startLast";
+constexpr char kLastAppKey[] = "lastApp";
+
+// The menu's lists, and the rows of Settings.
+enum MenuKind { kHome, kCategoryMenu, kSettings };
+enum SettingRow {
+  kRowBrightness, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowSync, kRowEars,
+  kRowClock, kRowStart, kRowBattery, kRowAbout, kSettingRows
+};
 }  // namespace
 
 App& app() {
@@ -57,8 +70,15 @@ bool App::begin() {
   startMs_ = platform::millis();
   lastFrameMs_ = startMs_;
   ready_ = true;
-  party_.begin(name_, 0);
+#ifdef TOTEM_VISUALIZERS_ONLY
   selectPattern(0);
+#else
+  party_.begin(name_, 0);
+  startLast_ = platform::loadSetting(kStartLastKey, 0) != 0;
+  const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));
+  selectPattern(startLast_ && last >= 0 && static_cast<size_t>(last) < allPatterns().size()
+                    ? static_cast<size_t>(last) : kClockApp);
+#endif
   platform::logf("ready: %dx%d, %u patterns", w, h, static_cast<unsigned>(allPatterns().size()));
   return true;
 }
@@ -69,16 +89,208 @@ void App::selectPattern(size_t index, bool byHand) {
 
   index_ = index % patterns.size();
   pattern_ = patterns[index_];
+#ifndef TOTEM_VISUALIZERS_ONLY
+  // Opened from elsewhere (the phone, the crew): its own category.
+  bool inCategory = false;
+  if (category_ >= 0) {
+    for (size_t app : allCategories()[category_].apps) inCategory = inCategory || app == index_;
+  }
+  if (!inCategory) category_ = categoryOf(index_);
+  if (screen_ == Screen::Menu) screen_ = Screen::Pattern;
+  clockTap_.reset();
+  if (startLast_) platform::saveSetting(kLastAppKey, static_cast<int>(index_));
+#endif
   platform::logf("pattern %u: %s", static_cast<unsigned>(index_), pattern_->name());
   setListening(pattern_->usesAudio());
   nameTap_.reset();  // a finger that is down as the pattern changes is not a tap
   pattern_->begin(canvas_.width(), canvas_.height());
+#ifndef TOTEM_VISUALIZERS_ONLY
   if (byHand) party_.changedPattern(static_cast<uint16_t>(index_));
+#else
+  (void)byHand;
+#endif
 }
+
+#ifdef TOTEM_VISUALIZERS_ONLY
+void App::showHome() {}
+void App::showSettings() {}
+void App::showCategory() {}
+void App::stepApp(int step) {
+  const size_t count = allPatterns().size();
+  selectPattern(index_ + count + step, true);
+}
+#else
+// B and A step through the category the app was opened from; the Clock and
+// anything in no category step through everything.
+void App::stepApp(int step) {
+  if (category_ < 0) {
+    const size_t count = allPatterns().size();
+    selectPattern(index_ + count + step, true);
+    return;
+  }
+  const std::vector<size_t>& apps = allCategories()[category_].apps;
+  size_t at = 0;
+  for (size_t i = 0; i < apps.size(); ++i) {
+    if (apps[i] == index_) at = i;
+  }
+  selectPattern(apps[(at + apps.size() + step) % apps.size()], true);
+}
+
+void App::openMenu(int kind, int highlight) {
+  screen_ = Screen::Menu;
+  menuKind_ = kind;
+  setListening(false);
+  const auto& categories = allCategories();
+  if (kind == kHome) {
+    // The Clock, the categories, then Settings.
+    const int count = static_cast<int>(categories.size()) + 2;
+    menu_.open("Totem", count, highlight);
+    menu_.setItem(0, "Clock", "Time and date", 0.60f);
+    for (size_t i = 0; i < categories.size(); ++i) {
+      menu_.setItem(static_cast<int>(i) + 1, categories[i].name, categories[i].blurb, categories[i].hue);
+    }
+    menu_.setItem(count - 1, "Settings", "Light, sound, Bluetooth", 0.0f);
+  } else if (kind == kCategoryMenu) {
+    const Category& c = categories[category_];
+    menu_.open(c.name, static_cast<int>(c.apps.size()), highlight);
+    for (size_t i = 0; i < c.apps.size(); ++i) {
+      const Pattern* p = allPatterns()[c.apps[i]];
+      menu_.setItem(static_cast<int>(i), p->name(), "", c.hue + 0.03f * i);
+    }
+  } else {
+    menu_.open("Settings", kSettingRows, highlight);
+    fillSettings();
+  }
+}
+
+// Writes Settings' rows as things stand now.
+void App::fillSettings() {
+  const PartyInfo& info = party_.info();
+  char text[48];
+  std::snprintf(text, sizeof(text), "%d%% - tap to change", savedBrightness_);
+  menu_.setItem(kRowBrightness, "Brightness", text, 0.14f);
+  menu_.setItem(kRowTheme, "Theme", info.lightTheme ? "Light" : "Dark", 0.70f);
+  menu_.setItem(kRowSilent, "Silent", info.silent ? "On - no pop-ups" : "Off - crew calls pop up", 0.95f);
+  menu_.setItem(kRowBluetooth, "Bluetooth",
+                !info.phoneOn ? "Off" : (info.phoneConnected ? "On - phone connected" : "On - waiting for phone"), 0.60f);
+  char network[40];
+  party_.wifiName(network, sizeof(network));
+  if (!info.wifiAllowed) {
+    std::snprintf(text, sizeof(text), "Off");
+  } else if (network[0] == '\0') {
+    std::snprintf(text, sizeof(text), "On - none set up yet");
+  } else {
+    std::snprintf(text, sizeof(text), "On - %s", network);
+  }
+  menu_.setItem(kRowWifi, "Wi-Fi", text, 0.50f);
+  std::snprintf(text, sizeof(text), party_.sync() ? "On - crew %s" : "Off - crew %s", party_.crewCode());
+  menu_.setItem(kRowSync, "Crew sync", text, 0.45f);
+  menu_.setItem(kRowEars, "Ear warnings",
+                !party_.earCalibrated() ? "Set up on the phone page" : (info.earAlerts ? "On" : "Off"), 0.08f);
+  menu_.setItem(kRowClock, "Clock", info.clock24 ? "24-hour" : "12-hour", 0.55f);
+  menu_.setItem(kRowStart, "Start with", startLast_ ? "The last app" : "The Clock", 0.30f);
+  if (info.battery < 0) {
+    std::snprintf(text, sizeof(text), "Unknown");
+  } else {
+    std::snprintf(text, sizeof(text), "%d%%%s", info.battery, info.charging ? " - charging" : "");
+  }
+  menu_.setItem(kRowBattery, "Battery", text, 0.33f);
+  menu_.setItem(kRowAbout, "About", "Totem OS, on Justin Belcher's Stopwatch", 0.83f);
+}
+
+void App::showHome() {
+  if (!ready_) return;
+  if (screen_ == Screen::Brightness) closeBrightness();
+  openMenu(kHome, category_ >= 0 && screen_ != Screen::Menu ? category_ + 1 : 1);
+}
+
+void App::showSettings() {
+  if (!ready_) return;
+  openMenu(kSettings, 0);
+}
+
+// A category with only one app has no menu of its own: back to home.
+void App::showCategory() {
+  if (!ready_) return;
+  if (category_ < 0 || allCategories()[category_].apps.size() < 2) {
+    openMenu(kHome, category_ >= 0 ? category_ + 1 : 0);
+    return;
+  }
+  const std::vector<size_t>& apps = allCategories()[category_].apps;
+  int at = 0;
+  for (size_t i = 0; i < apps.size(); ++i) {
+    if (apps[i] == index_) at = static_cast<int>(i);
+  }
+  openMenu(kCategoryMenu, at);
+}
+
+void App::menuPicked(int row) {
+  const auto& categories = allCategories();
+  if (menuKind_ == kHome) {
+    if (row == 0) {
+      category_ = -1;
+      selectPattern(kClockApp, true);
+    } else if (row == static_cast<int>(categories.size()) + 1) {
+      openMenu(kSettings, 0);
+    } else {
+      category_ = row - 1;
+      if (categories[category_].apps.size() == 1) {
+        selectPattern(categories[category_].apps[0], true);
+      } else {
+        openMenu(kCategoryMenu, 0);
+      }
+    }
+  } else if (menuKind_ == kCategoryMenu) {
+    selectPattern(categories[category_].apps[row], true);
+  } else {
+    PartyInfo& info = party_.info();
+    switch (row) {
+      case kRowBrightness:
+        brightnessFromMenu_ = true;
+        screen_ = Screen::Pattern;  // showBrightness opens from a pattern
+        showBrightness();
+        return;
+      case kRowTheme: party_.setLightTheme(!info.lightTheme); break;
+      case kRowSilent: party_.setSilent(!info.silent); break;
+      case kRowBluetooth: party_.setPhoneOn(!info.phoneOn); break;
+      case kRowWifi: party_.setWifiAllowed(!info.wifiAllowed); break;
+      case kRowSync: party_.setSync(!party_.sync()); break;
+      case kRowEars:
+        if (party_.earCalibrated()) party_.setEarAlerts(!info.earAlerts);
+        break;
+      case kRowClock: party_.setClock24(!info.clock24); break;
+      case kRowStart:
+        startLast_ = !startLast_;
+        platform::saveSetting(kStartLastKey, startLast_ ? 1 : 0);
+        if (startLast_) platform::saveSetting(kLastAppKey, static_cast<int>(index_));
+        break;
+      default: break;
+    }
+    fillSettings();
+  }
+}
+
+// Hold A: Settings and a category go back to home, home to the Clock.
+void App::menuBack() {
+  if (menuKind_ == kHome) {
+    category_ = -1;
+    selectPattern(kClockApp, true);
+  } else if (menuKind_ == kSettings) {
+    openMenu(kHome, static_cast<int>(allCategories().size()) + 1);
+  } else {
+    openMenu(kHome, category_ + 1);
+  }
+}
+#endif
 
 // Runs the night-out features for a frame and does what the phone or the
 // crew asked.
 void App::runParty(float dt) {
+#ifdef TOTEM_VISUALIZERS_ONLY
+  (void)dt;
+  if (pattern_->usesMotion()) platform::readGravity(&gravity_);
+  return;
+#else
   platform::readGravity(&gravity_);
   const float rms = listening_ && screen_ == Screen::Pattern ? audio_.rms() : -1.0f;
   party_.setStatus(static_cast<uint16_t>(index_), savedBrightness_);
@@ -103,6 +315,7 @@ void App::runParty(float dt) {
     platform::logf("following the crew to pattern %u", static_cast<unsigned>(follow));
     selectPattern(follow);
   }
+#endif
 }
 
 // Runs the microphone only while the active pattern uses sound, since
@@ -161,6 +374,13 @@ void App::closeBrightness() {
     platform::saveSetting(kBrightnessKey, chosen);
     platform::logf("brightness saved at %d%%", chosen);
   }
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (brightnessFromMenu_) {
+    brightnessFromMenu_ = false;
+    openMenu(kSettings, kRowBrightness);
+    return;
+  }
+#endif
   if (pattern_ != nullptr) setListening(pattern_->usesAudio());
 }
 
@@ -239,17 +459,45 @@ void App::update() {
         closeNameEditor(true);
       }
       break;
+#ifndef TOTEM_VISUALIZERS_ONLY
+    case Screen::Menu: {
+      const int step = (b == fx::ButtonEvent::Click ? 1 : 0) - (a == fx::ButtonEvent::Click ? 1 : 0);
+      const int picked = menu_.update(dt, touch, step, b == fx::ButtonEvent::Hold);
+      if (a == fx::ButtonEvent::Hold) {
+        menuBack();
+      } else if (picked >= 0) {
+        menuPicked(picked);
+      }
+      break;
+    }
+#else
+    case Screen::Menu:
+      break;
+#endif
     case Screen::Pattern: {
       const bool nameTapped = pattern_->usesName() && nameTap_.update(dt, touch.down);
+#ifndef TOTEM_VISUALIZERS_ONLY
+      // On the Clock a tap or a press opens the home menu.
+      const bool clockTapped = index_ == kClockApp && clockTap_.update(dt, touch.down);
+      if (index_ == kClockApp && b != fx::ButtonEvent::Hold &&
+          (clockTapped || a != fx::ButtonEvent::None || b == fx::ButtonEvent::Click)) {
+        showHome();
+        break;
+      }
+      if (a == fx::ButtonEvent::Hold) {
+        showCategory();
+        break;
+      }
+#endif
       if (b == fx::ButtonEvent::Hold) {
         showBrightness();
       } else if (b == fx::ButtonEvent::Click) {
         // Only the buttons switch patterns. Touch always goes to the pattern
         // that is showing, so touching the screen to see whether a pattern
         // reacts never changes it.
-        selectPattern(index_ + 1, true);
+        stepApp(1);
       } else if (a == fx::ButtonEvent::Click) {
-        selectPattern(index_ + allPatterns().size() - 1, true);
+        stepApp(-1);
       } else if (nameTapped) {
         showNameEditor();
       }
@@ -267,15 +515,27 @@ void App::update() {
     case Screen::NameEdit:
       nameEdit_.render(canvas_);
       break;
+    case Screen::Menu:
+#ifndef TOTEM_VISUALIZERS_ONLY
+      menu_.render(canvas_, os::themeFor(party_.info().lightTheme), party_.info());
+      party_.drawAlerts(canvas_);
+#endif
+      break;
     case Screen::Pattern: {
       // Upright and still for a pattern that does not use motion.
       const fx::Vec3 gravity = pattern_->usesMotion() ? gravity_ : fx::Vec3{0.0f, 1.0f, 0.0f};
 
+#ifdef TOTEM_VISUALIZERS_ONLY
+      const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity, nullptr};
+      pattern_->render(canvas_, info);
+      if (micMissing_) drawNoMicrophone();
+#else
       const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity, &party_.info()};
       pattern_->render(canvas_, info);
       party_.afterFrame();
       if (micMissing_) drawNoMicrophone();
       party_.drawAlerts(canvas_);
+#endif
       break;
     }
   }

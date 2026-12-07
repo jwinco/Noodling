@@ -4,6 +4,9 @@
 #include "patterns/AkashicRecordsPattern.h"
 #include "patterns/AnalogVuPattern.h"
 #include "patterns/BoiseArrivalsPattern.h"
+#include "patterns/BreathePattern.h"
+#include "patterns/ClockPattern.h"
+#include "patterns/MeditatePattern.h"
 #include "patterns/CrewPattern.h"
 #include "patterns/DanceScorePattern.h"
 #include "patterns/EarGuardPattern.h"
@@ -74,6 +77,9 @@ const std::vector<Pattern*>& allPatterns() {
   static DanceScorePattern danceScore;
   static SetTimesPattern setTimes;
   static BoiseArrivalsPattern boiseArrivals;
+  static ClockPattern clock;
+  static BreathePattern breathe;
+  static MeditatePattern meditate;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -112,6 +118,38 @@ const std::vector<Pattern*>& allPatterns() {
       &danceScore,
       &setTimes,
       &boiseArrivals,
+      &clock,
+      &breathe,
+      &meditate,
   };
+#ifdef TOTEM_VISUALIZERS_ONLY
+  static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
+  return shows;
+#else
   return patterns;
+#endif
+}
+
+const std::vector<Category>& allCategories() {
+  static const std::vector<Category> categories = {
+      {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
+      {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
+      {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25}},
+      {"Justin's Originals", "Where it all started", 0.55f, {0, 1, 2, 3, 4, 5, 6, 7, 8}},
+      {"Crew", "Find friends, sync lights", 0.45f, {31}},
+      {"Festival", "Set times, dance score", 0.75f, {34, 33}},
+      {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
+      {"Boise", "Flights and gate B14", 0.08f, {35, 29}},
+  };
+  return categories;
+}
+
+int categoryOf(size_t app) {
+  const auto& categories = allCategories();
+  for (size_t c = 0; c < categories.size(); ++c) {
+    for (size_t a : categories[c].apps) {
+      if (a == app) return static_cast<int>(c);
+    }
+  }
+  return -1;
 }

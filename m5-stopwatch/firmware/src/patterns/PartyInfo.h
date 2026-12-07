@@ -8,6 +8,8 @@
 // (FrameInfo::party). The app keeps all of it going whatever is showing: the
 // crew list while the crew radio is on, the ear dose while the microphone is
 // on, the dance points always.
+// It is also where the system settings and status live (battery, Bluetooth,
+// Wi-Fi, silent, theme), which the clock, the menus and Settings show.
 struct PartyInfo {
   // The crew (fx/crew.h). The radio is on while sync is on or a pattern that
   // uses it is showing.
@@ -36,6 +38,19 @@ struct PartyInfo {
   fx::Arrival arrival;
   bool landed = false;
   bool justLanded = false;         // true for the one frame the landing is seen
+
+  bool viaPhone = false;           // positions are coming from the phone page, not Wi-Fi
+
+  // The watch itself, for the clock face, the menus and Settings.
+  int battery = -1;                // percent, -1 if unknown
+  bool charging = false;
+  bool phoneOn = true;             // Bluetooth on, so the phone page can connect
+  bool phoneConnected = false;
+  bool wifiAllowed = true;         // Boise Arrivals may use Wi-Fi
+  bool silent = false;             // no pop-up alerts over the patterns
+  bool lightTheme = false;         // menus and clock in light colours
+  bool clock24 = false;            // 24-hour clock
+  fx::LocalTime local;             // the date and time, when timeKnown
 
   // Asks from the pattern back to the app, acted on after the frame.
   bool toggleSync = false;

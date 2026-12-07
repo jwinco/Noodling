@@ -81,6 +81,11 @@ Command parseCommand(char* line) {
     }
   } else if (std::strcmp(word, "ears") == 0) {
     if (readInteger(rest, &c.number) && c.number >= 60 && c.number <= 180) c.type = CommandType::Ears;
+  } else if (std::strcmp(word, "plane") == 0) {
+    if (*rest != '\0') {
+      c.type = CommandType::Plane;
+      c.text = rest;
+    }
   } else if (std::strcmp(word, "status") == 0) {
     c.type = CommandType::Status;
   }

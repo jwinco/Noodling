@@ -18,6 +18,13 @@ constexpr char kWifiKey[] = "wifi";
 constexpr char kSetsKey[] = "sets";
 constexpr char kUtcKey[] = "utcOff";
 constexpr char kEarsKey[] = "ears";
+constexpr char kEarWarnKey[] = "earWarn";
+constexpr char kSilentKey[] = "silent";
+constexpr char kPhoneKey[] = "bt";
+constexpr char kWifiOnKey[] = "wifiOn";
+constexpr char kLightKey[] = "light";
+constexpr char kClock24Key[] = "clock24";
+constexpr float kPhonePlaneFresh = 30.0f;  // seconds a position from the phone counts
 
 constexpr float kCrewSendEvery = 1.0f;     // seconds between messages to the crew
 constexpr float kLookUpEvery = 10.0f;      // seconds between flight look-ups
@@ -40,9 +47,15 @@ void Party::begin(const char* name, uint16_t pattern) {
   // Warnings only once the ear guard has been calibrated on the phone page:
   // an uncalibrated guess could nag all night.
   const int calibration = platform::loadSetting(kEarsKey, -1);
-  earAlerts_ = calibration > 0;
-  if (earAlerts_) ears_.setCalibration(static_cast<float>(calibration));
+  earCalibrated_ = calibration > 0;
+  if (earCalibrated_) ears_.setCalibration(static_cast<float>(calibration));
+  earAlerts_ = platform::loadSetting(kEarWarnKey, earCalibrated_ ? 1 : 0) != 0;
   info_.earAlerts = earAlerts_;
+  info_.silent = platform::loadSetting(kSilentKey, 0) != 0;
+  info_.phoneOn = platform::loadSetting(kPhoneKey, 1) != 0;
+  info_.wifiAllowed = platform::loadSetting(kWifiOnKey, 1) != 0;
+  info_.lightTheme = platform::loadSetting(kLightKey, 0) != 0;
+  info_.clock24 = platform::loadSetting(kClock24Key, 0) != 0;
   utcOffset_ = platform::loadSetting(kUtcKey, -420);  // Boise in winter until the phone says otherwise
   if (platform::loadText(kSetsKey, setsText, sizeof(setsText))) sets_.parse(setsText);
   platform::loadText(kFlightKey, flight_, sizeof(flight_));
@@ -56,9 +69,60 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.flight = flight_;
 
   // The phone finds the watch by this name.
-  char device[32];
-  std::snprintf(device, sizeof(device), "Totem %s", name);
-  platform::phoneStart(device);
+  std::snprintf(deviceName_, sizeof(deviceName_), "Totem %s", name);
+  if (info_.phoneOn) platform::phoneStart(deviceName_);
+}
+
+// ------------------------------------------------------------ settings ---
+
+void Party::setSilent(bool on) {
+  info_.silent = on;
+  platform::saveSetting(kSilentKey, on ? 1 : 0);
+  if (on) alertFor_ = 0.0f;
+}
+
+void Party::setPhoneOn(bool on) {
+  if (on == info_.phoneOn) return;
+  info_.phoneOn = on;
+  platform::saveSetting(kPhoneKey, on ? 1 : 0);
+  if (on) {
+    platform::phoneStart(deviceName_);
+  } else {
+    platform::phoneStop();
+  }
+}
+
+void Party::setWifiAllowed(bool on) {
+  info_.wifiAllowed = on;
+  platform::saveSetting(kWifiOnKey, on ? 1 : 0);
+}
+
+void Party::setLightTheme(bool on) {
+  info_.lightTheme = on;
+  platform::saveSetting(kLightKey, on ? 1 : 0);
+}
+
+void Party::setClock24(bool on) {
+  info_.clock24 = on;
+  platform::saveSetting(kClock24Key, on ? 1 : 0);
+}
+
+void Party::setEarAlerts(bool on) {
+  earAlerts_ = info_.earAlerts = on;
+  platform::saveSetting(kEarWarnKey, on ? 1 : 0);
+}
+
+void Party::setSync(bool on) {
+  crew_.setSync(on);
+  platform::saveSetting(kSyncKey, on ? 1 : 0);
+  crewSendIn_ = 0.0f;
+}
+
+const char* Party::wifiName(char* out, size_t size) const {
+  const char* bar = std::strchr(wifi_, '|');
+  const size_t n = bar != nullptr ? static_cast<size_t>(bar - wifi_) : std::strlen(wifi_);
+  std::snprintf(out, size, "%.*s", static_cast<int>(n), wifi_);
+  return out;
 }
 
 void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, const char* name, float rms,
@@ -89,10 +153,14 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   }
   dance_.update(dt, gravity);
 
+  info_.battery = platform::batteryPercent(&info_.charging);
+  info_.phoneConnected = info_.phoneOn && platform::phoneConnected();
+
   int64_t utc = 0;
   info_.timeKnown = platform::clockNow(&utc);
   if (info_.timeKnown) {
     const int64_t local = utc + static_cast<int64_t>(utcOffset_) * 60;
+    info_.local = fx::localTimeOf(local);
     info_.minuteOfWeek = fx::minuteOfWeek(local);
     info_.hour = (info_.minuteOfWeek / 60) % 24;
     info_.minute = info_.minuteOfWeek % 60;
@@ -106,6 +174,7 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
     showAlert(line, "is looking for the crew!", fx::hsv565(0.83f, 0.8f, 1.0f));
   }
   if (alertFor_ > 0.0f) alertFor_ -= dt;
+  if (info_.silent) alertFor_ = 0.0f;
 }
 
 void Party::changedPattern(uint16_t pattern) {
@@ -115,9 +184,7 @@ void Party::changedPattern(uint16_t pattern) {
 
 void Party::afterFrame() {
   if (info_.toggleSync) {
-    crew_.setSync(!crew_.sync());
-    platform::saveSetting(kSyncKey, crew_.sync() ? 1 : 0);
-    crewSendIn_ = 0.0f;
+    setSync(!crew_.sync());
   }
   if (info_.callCrew) {
     crew_.call();
@@ -160,7 +227,10 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
 
 void Party::runFlight(float dt, bool wanted) {
   info_.wifiSetUp = wifi_[0] != '\0';
-  wanted = wanted && info_.wifiSetUp;
+  phonePlaneAge_ += dt;
+  info_.viaPhone = phonePlaneAge_ < kPhonePlaneFresh;
+  // The phone's positions save the watch its Wi-Fi, and the phone its hotspot.
+  wanted = wanted && info_.wifiSetUp && info_.wifiAllowed && !info_.viaPhone;
   if (wanted && !wifiOn_) {
     char ssid[64];
     const char* bar = std::strchr(wifi_, '|');
@@ -195,14 +265,7 @@ void Party::runFlight(float dt, bool wanted) {
       } else {
         pick = fx::nextToLand(planes, n);
       }
-      if (pick >= 0) {
-        info_.plane = planes[pick];
-        info_.justLanded = flightWatch_.update(planes[pick]);
-        info_.arrival = flightWatch_.arrival();
-        info_.landed = flightWatch_.landed();
-        info_.flightSeen = true;
-        info_.sinceFlightSeen = 0.0f;
-      }
+      if (pick >= 0) heardPlane(planes[pick]);
     }
   }
   lookUpIn_ -= dt;
@@ -218,6 +281,15 @@ void Party::runFlight(float dt, bool wanted) {
       answerRead_ = false;
     }
   }
+}
+
+void Party::heardPlane(const fx::Aircraft& plane) {
+  info_.plane = plane;
+  if (flightWatch_.update(plane)) info_.justLanded = true;
+  info_.arrival = flightWatch_.arrival();
+  info_.landed = flightWatch_.landed();
+  info_.flightSeen = true;
+  info_.sinceFlightSeen = 0.0f;
 }
 
 // --------------------------------------------------------------- phone ---
@@ -295,6 +367,14 @@ void Party::obey(const fx::Command& c, const char* name) {
       earAlerts_ = info_.earAlerts = true;
       platform::saveSetting(kEarsKey, static_cast<int>(c.number));
       break;
+    case fx::CommandType::Plane: {
+      fx::Aircraft plane;
+      if (fx::parsePlane(c.text, &plane) && (flight_[0] == '\0' || std::strcmp(plane.callSign, flight_) == 0)) {
+        phonePlaneAge_ = 0.0f;
+        heardPlane(plane);
+      }
+      return;  // positions come every few seconds: no status answer
+    }
     case fx::CommandType::Status: break;
     case fx::CommandType::Unknown:
       platform::phoneWrite("error unknown command");
@@ -333,7 +413,7 @@ void Party::showAlert(const char* line1, const char* line2, uint16_t colour) {
 }
 
 void Party::drawAlerts(M5Canvas& canvas) {
-  if (alertFor_ <= 0.0f) return;
+  if (alertFor_ <= 0.0f || info_.silent) return;
   const int w = canvas.width(), h = canvas.height();
   // Flashing for the first two seconds, to catch the eye, then steady.
   const bool bright = alertFor_ < kAlertSeconds - 2.0f || std::fmod(alertFor_, 0.4f) < 0.2f;

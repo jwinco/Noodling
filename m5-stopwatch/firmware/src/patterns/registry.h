@@ -6,4 +6,30 @@
 
 // Every pattern the app can show, in selection order. To add a pattern, create
 // its class under src/patterns/ and add one line in registry.cpp.
+//
+// In the visualizers-only build (TOTEM_VISUALIZERS_ONLY) it holds just the
+// light shows, 0 to kLightShowCount - 1, and the buttons step through them
+// all, as Justin's firmware does. The full build (Totem OS) adds the apps
+// after them and groups everything into the categories below.
 const std::vector<Pattern*>& allPatterns();
+
+// The light shows come first: patterns 0 to 30.
+constexpr size_t kLightShowCount = 31;
+
+// Where some of the apps are in allPatterns().
+constexpr size_t kClockApp = 36;
+
+// A group of apps in the Totem OS menu. Its apps are indices into
+// allPatterns(), in the order the buttons step through them.
+struct Category {
+  const char* name;
+  const char* blurb;  // a few words under the name
+  float hue;          // its colour in the menu
+  std::vector<size_t> apps;
+};
+
+// The menu's categories, top to bottom. Every app is in at least one.
+const std::vector<Category>& allCategories();
+
+// The first category holding `app`, or -1.
+int categoryOf(size_t app);

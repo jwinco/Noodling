@@ -84,6 +84,21 @@ static void test_week_maths() {
   TEST_ASSERT_EQUAL(10, fx::minutesUntil(fx::SetTimes::kMinutesPerWeek - 5, 5));
 }
 
+static void test_calendar() {
+  const fx::LocalTime t = fx::localTimeOf(1797056100LL - 7 * 3600);  // 2026-12-11 23:15 in Boise
+  TEST_ASSERT_EQUAL(2026, t.year);
+  TEST_ASSERT_EQUAL(12, t.month);
+  TEST_ASSERT_EQUAL(11, t.day);
+  TEST_ASSERT_EQUAL(5, t.weekday);  // Friday
+  TEST_ASSERT_EQUAL(23, t.hour);
+  TEST_ASSERT_EQUAL(15, t.minute);
+  const fx::LocalTime leap = fx::localTimeOf(951782400LL);  // 2000-02-29
+  TEST_ASSERT_EQUAL(2, leap.month);
+  TEST_ASSERT_EQUAL(29, leap.day);
+  TEST_ASSERT_EQUAL_STRING("Friday", fx::weekdayName(5));
+  TEST_ASSERT_EQUAL_STRING("Dec", fx::monthName(12));
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_ear_guard_reads_the_level);
@@ -95,5 +110,6 @@ int main(int, char**) {
   RUN_TEST(test_set_times_are_read_and_sorted);
   RUN_TEST(test_now_and_next);
   RUN_TEST(test_week_maths);
+  RUN_TEST(test_calendar);
   return UNITY_END();
 }

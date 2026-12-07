@@ -4,6 +4,11 @@
 //   STOPWATCH_PATTERN=<n>       start on pattern index n
 //   STOPWATCH_SCREEN=brightness start on the brightness screen
 //   STOPWATCH_SCREEN=name       start on the screen for typing a name
+//   STOPWATCH_SCREEN=home       start on the Totem OS home menu (or menu)
+//   STOPWATCH_SCREEN=settings   start on Settings
+//   STOPWATCH_SCREEN=category   start on the menu of the pattern's category
+//   STOPWATCH_PRESS=<list>      scripted presses, e.g. "1:B,2:HB,3:T233/300"
+//                               (seconds:B|A|HB|HA|T<x>/<y>)
 //   STOPWATCH_TYPE=<text>       with SCREEN=name: text already typed there
 //   STOPWATCH_NAME=<text>       the name the Name patterns show. It is saved
 //                               like one typed in, except with STOPWATCH_SHOT.
@@ -149,6 +154,11 @@ int runApp(bool* running) {
 
   const char* startScreen = std::getenv("STOPWATCH_SCREEN");
   if (startScreen != nullptr && std::strcmp(startScreen, "brightness") == 0) app().showBrightness();
+  if (startScreen != nullptr && (std::strcmp(startScreen, "home") == 0 || std::strcmp(startScreen, "menu") == 0)) {
+    app().showHome();
+  }
+  if (startScreen != nullptr && std::strcmp(startScreen, "settings") == 0) app().showSettings();
+  if (startScreen != nullptr && std::strcmp(startScreen, "category") == 0) app().showCategory();
   if (startScreen != nullptr && std::strcmp(startScreen, "name") == 0) {
     app().showNameEditor(std::getenv("STOPWATCH_TYPE"));
   }

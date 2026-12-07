@@ -178,6 +178,39 @@ int minuteOfWeek(int64_t localSeconds) {
   return weekday * 24 * 60 + static_cast<int>(rest / 60);
 }
 
+LocalTime localTimeOf(int64_t seconds) {
+  LocalTime t;
+  int64_t days = seconds / 86400;
+  int64_t rest = seconds % 86400;
+  if (rest < 0) rest += 86400, --days;
+  t.hour = static_cast<int>(rest / 3600);
+  t.minute = static_cast<int>(rest / 60 % 60);
+  t.second = static_cast<int>(rest % 60);
+  t.weekday = static_cast<int>(((days % 7) + 7 + 4) % 7);
+  // Days to a civil date (Howard Hinnant's algorithm).
+  const int64_t z = days + 719468;
+  const int64_t era = (z >= 0 ? z : z - 146096) / 146097;
+  const int64_t doe = z - era * 146097;
+  const int64_t yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+  const int64_t doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+  const int64_t mp = (5 * doy + 2) / 153;
+  t.day = static_cast<int>(doy - (153 * mp + 2) / 5 + 1);
+  t.month = static_cast<int>(mp < 10 ? mp + 3 : mp - 9);
+  t.year = static_cast<int>(yoe + era * 400 + (t.month <= 2 ? 1 : 0));
+  return t;
+}
+
+const char* weekdayName(int weekday) {
+  static const char* const kNames[] = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+  return kNames[((weekday % 7) + 7) % 7];
+}
+
+const char* monthName(int month) {
+  static const char* const kNames[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                                       "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+  return kNames[((month - 1) % 12 + 12) % 12];
+}
+
 int minutesUntil(int now, int then) {
   int d = (then - now) % SetTimes::kMinutesPerWeek;
   if (d < 0) d += SetTimes::kMinutesPerWeek;

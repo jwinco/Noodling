@@ -1,9 +1,15 @@
 # The totem: a guide for friends
 
 Light patterns that dance to the music, worn as a pin at shows, for the
-**M5Stack StopWatch** (model C152). Plus tools for a night out with your
-crew: find each other, sync your lights, track your dancing and your ears,
-check set times, and follow a friend's flight into Boise.
+**M5Stack StopWatch** (model C152). There are two versions:
+
+- **Totem OS** (the full build): a clock, menus, settings, all the light
+  shows, breathing and meditation, and tools for a night out with your
+  crew: find each other, sync your lights, track your dancing and your
+  ears, check set times, and follow a friend's flight into Boise.
+- **Just the visualizers**: only the light shows, flipped through with the
+  buttons. Simpler, and easiest on the battery. If that's all you want,
+  steps 2 onward here don't apply.
 
 Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch).
 
@@ -26,12 +32,12 @@ Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stop
 
 1. On a computer, open the installer page in Chrome or Edge:
    **https://jwinco.github.io/Noodling/install/**
-2. Plug the watch in. Click **Install on my watch**, pick the watch from the
-   list, then **Install**.
+2. Plug the watch in. Click **Install Totem OS** (or **Install the
+   visualizers**), pick the watch from the list, then **Install**.
 3. Wait about a minute. The watch restarts with the patterns.
 
-To get updates later, do the same again. Your settings (name, crew, set
-times) are kept.
+To get updates later, or to switch versions, do the same again. Your
+settings (name, crew, set times) are kept.
 
 ## 2. Connect your phone
 
@@ -42,14 +48,35 @@ times) are kept.
 
 The phone also sets the watch's clock each time it connects.
 
-## Using the watch
+## Using the watch (Totem OS)
 
-- **Button B** (top right): next pattern. **Button A**: previous.
-- **Hold button B**: brightness. Hold again to close.
-- The phone remote can do all of this too, and pick a pattern from a list.
+It starts on the **clock**. Tap it, or press a button, for the menu.
 
-The patterns, with previews of each, are listed by what they're for in the
-[README](README.md#patterns-by-what-theyre-for).
+- **In a menu:** tap a row to open it, or drag to scroll. Button **B** (top
+  right) and **A** move down and up; **hold B** opens; **hold A** goes back.
+- **In a light show or app:** **B** and **A** flip through the others in
+  its group. **Hold A** goes back to the menu. **Hold B** is brightness.
+- **Settings** (at the bottom of the menu): brightness, dark or light look,
+  silent (no pop-ups), Bluetooth, Wi-Fi, crew sync, ear warnings, 12 or 24
+  hour clock, whether to start on the clock or the last app, and the battery.
+- The phone remote can switch patterns too, and pick one from a list.
+
+The menu groups everything: Beat Shows, Just for Fun, For Molly, Justin's
+Originals, Crew, Festival, Wellness (Breathe, Meditate, Ear Guard) and Boise.
+Previews of each are in the [README](README.md#visualizers-only).
+
+With **just the visualizers**, B is the next pattern, A the previous, and
+holding B is brightness.
+
+## Breathe and Meditate
+
+Under **Wellness**. They're calm on purpose and ignore the music.
+
+- **Breathe:** a lotus opens as you breathe in and closes as you breathe
+  out. Tap to switch between Calm (in 4, out 6), Box (4-4-4-4) and 4-7-8.
+- **Meditate:** a timer. Tap the left or right of the screen to choose 1 to
+  30 minutes, then the middle to begin (and to pause). At the end a lotus
+  blooms and the screen gently brightens. The watch makes no sound.
 
 ## Your crew
 
@@ -99,8 +126,16 @@ on now, who's up next and how long until they start.
    `WN 1234` (Southwest) or `Alaska 512`. Smaller planes often fly under
    another code: look the flight up on FlightAware and type the code it
    shows, like `SKW3344`.
-2. Type your phone's **hotspot name and password**, and tap **Save**.
-3. Turn your hotspot on and pick **Boise Arrivals** on the watch.
+2. Tap **Save**, then **Start following**. Your phone looks the flight up
+   every 10 seconds and passes it to the watch over Bluetooth, so you don't
+   need a hotspot. Keep the page open and on screen; if the phone locks,
+   following may pause until you unlock it.
+3. Pick **Boise Arrivals** on the watch (under **Boise**). It says "via
+   phone" while the phone is feeding it.
+
+If following from the phone doesn't work on your phone, open **Or let the
+watch use Wi-Fi itself** on the page, type your phone's hotspot name and
+password, save, and turn the hotspot on.
 
 The board shows where the flight is and when it lands. When it touches down,
 the **Gate B14** party starts. Leave the flight empty to follow whichever
@@ -109,7 +144,9 @@ plane is landing in Boise next.
 ## Battery
 
 The battery is small (450 mAh). Things that use the most: high brightness,
-crew sync left on, and Boise Arrivals (Wi-Fi). Nobody has timed it yet.
+crew sync left on, and Boise Arrivals using Wi-Fi. Turning Bluetooth off in
+Settings saves a little when you don't need the phone. The battery level is
+in the top row of the clock and menus. Nobody has timed it yet.
 
 ## Questions or fixes
 

@@ -10,6 +10,8 @@
   header { padding: 18px 16px 8px; }
   h1 { margin: 0; font-size: 24px; }
   h2 { margin: 0 0 8px; font-size: 18px; color: var(--cyan); }
+  h3 { margin: 16px 0 6px; font-size: 15px; }
+  summary { margin-top: 14px; cursor: pointer; color: var(--cyan); }
   .card { background: var(--card); margin: 12px; padding: 14px; border-radius: 14px; }
   .note { color: #aab; font-size: 14px; }
   button { font: inherit; border: 0; border-radius: 10px; padding: 10px 14px; margin: 4px 4px 4px 0;
@@ -82,12 +84,20 @@
     <input id="flight" placeholder="WN 1234"></label>
   <p class="note">Smaller planes often fly under another code: look the flight up on FlightAware and type the code it
     shows, like <code>SKW3344</code>.</p>
-  <label>Wi-Fi to look flights up through: usually your phone's hotspot
-    <input id="ssid" placeholder="Hotspot name"></label>
-  <input id="pass" type="password" placeholder="Hotspot password">
   <button class="go" id="saveFlight">Save</button>
-  <p class="note">Turn your hotspot on, then pick <b>Boise Arrivals</b> on the watch. When the flight lands, the Gate B14
-    party starts.</p>
+  <h3>Follow from this phone (no hotspot)</h3>
+  <button class="go" id="follow">Start following</button>
+  <p class="note" id="followNote">This phone looks the flight up every 10 seconds and sends it to the watch over
+    Bluetooth, so you don't need a hotspot. Keep this page open and on screen: if the phone locks, following
+    may pause until you unlock it. Then pick <b>Boise Arrivals</b> on the watch. When the flight lands, the Gate B14 party starts.</p>
+  <details>
+    <summary>Or let the watch use Wi-Fi itself</summary>
+    <label>Wi-Fi to look flights up through: usually your phone's hotspot
+      <input id="ssid" placeholder="Hotspot name"></label>
+    <input id="pass" type="password" placeholder="Hotspot password">
+    <button class="go" id="saveWifi">Save Wi-Fi</button>
+    <p class="note">Only needed when this page isn't following. Turn your hotspot on first.</p>
+  </details>
 </div>
 
 <div class="card">
@@ -202,9 +212,79 @@ $('saveSets').onclick = () => {
   localStorage.setItem('sets', $('sets').value);
 };
 $('sendTime').onclick = sendTime;
-$('saveFlight').onclick = () => {
-  send('flight ' + $('flight').value.trim());
+$('saveFlight').onclick = () => send('flight ' + $('flight').value.trim());
+$('saveWifi').onclick = () => {
   if ($('ssid').value.trim()) send('wifi ' + $('ssid').value.trim() + '|' + $('pass').value);
+};
+
+// ---- Following a flight from the phone ----
+// The same airline codes the watch knows (fx/flight.cpp): "WN 512" is SWA512.
+const AIRLINES = [['WN', 'SWA', 'SOUTHWEST'], ['AS', 'ASA', 'ALASKA'], ['DL', 'DAL', 'DELTA'],
+  ['UA', 'UAL', 'UNITED'], ['AA', 'AAL', 'AMERICAN'], ['F9', 'FFT', 'FRONTIER'], ['G4', 'AAY', 'ALLEGIANT'],
+  ['NK', 'NKS', 'SPIRIT'], ['B6', 'JBU', 'JETBLUE'], ['MX', 'MXY', 'BREEZE'], ['SY', 'SCX', 'SUNCOUNTRY'],
+  ['HA', 'HAL', 'HAWAIIAN'], ['QX', 'QXE', 'HORIZON'], ['OO', 'SKW', 'SKYWEST'], ['AC', 'ACA', 'AIRCANADA'],
+  ['WS', 'WJA', 'WESTJET']];
+const BOI = [43.5644, -116.2228];
+
+function callSignOf(text) {
+  const clean = text.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const m = clean.match(/^(.*?)(\d+)$/);
+  if (!m) return clean;
+  const airline = AIRLINES.find((a) => a[0] === m[1] || a[2] === m[1]);
+  return airline ? airline[1] + String(parseInt(m[2], 10)) : clean;
+}
+
+function milesToBoise(p) {
+  const r = Math.PI / 180, dLat = (p.lat - BOI[0]) * r, dLon = (p.lon - BOI[1]) * r;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(p.lat * r) * Math.cos(BOI[0] * r) * Math.sin(dLon / 2) ** 2;
+  return 3958.8 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+let following = null;
+async function lookUp() {
+  const wanted = $('flight').value.trim();
+  const url = wanted
+    ? 'https://api.adsb.lol/v2/callsign/' + callSignOf(wanted)
+    : `https://api.adsb.lol/v2/point/${BOI[0]}/${BOI[1]}/40`;
+  try {
+    const answer = await (await fetch(url)).json();
+    let planes = (answer.ac || []).filter((p) => p.lat !== undefined);
+    if (!wanted) {
+      // Any plane: the nearest one coming down toward Boise.
+      planes = planes.filter((p) => p.alt_baro === 'ground' || (p.baro_rate || 0) < -200)
+        .sort((a, b) => milesToBoise(a) - milesToBoise(b));
+    }
+    const p = planes[0];
+    if (!p) {
+      $('followNote').textContent = wanted ? 'Not in the air yet, or out of range. Still looking...'
+        : 'No plane landing right now. Still looking...';
+      return;
+    }
+    const ground = p.alt_baro === 'ground';
+    const call = (p.flight || p.r || 'PLANE').trim().replace(/\s/g, '');
+    send(`plane ${call} ${p.lat.toFixed(4)} ${p.lon.toFixed(4)} ${ground ? 0 : Math.round(p.alt_baro || 0)} ` +
+         `${Math.round(p.gs || 0)} ${Math.round(p.baro_rate || 0)} ${Math.round(p.track || 0)} ${ground ? 1 : 0}`);
+    $('followNote').textContent = `${call}: ${Math.round(milesToBoise(p))} miles from Boise, ` +
+      (ground ? 'on the ground.' : `${Math.round(p.alt_baro || 0)} ft.`) + ' Sent to the watch.';
+  } catch (e) {
+    // Some phones block this look-up (the flight site has to allow it).
+    $('followNote').textContent = 'Could not look the flight up from this phone (' + e.message +
+      '). Use the Wi-Fi option below instead.';
+  }
+}
+
+$('follow').onclick = () => {
+  if (following) {
+    clearInterval(following);
+    following = null;
+    $('follow').textContent = 'Start following';
+    $('followNote').textContent = 'Stopped.';
+    return;
+  }
+  send('flight ' + $('flight').value.trim());
+  lookUp();
+  following = setInterval(lookUp, 10000);
+  $('follow').textContent = 'Stop following';
 };
 $('saveEars').onclick = () => send('ears ' + $('ears').value);
 $('sets').value = localStorage.getItem('sets') || '';

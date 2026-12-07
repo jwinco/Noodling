@@ -4,4 +4,13 @@ Random creations.
 
 | Project | What it is |
 |---|---|
-| [m5-stopwatch](m5-stopwatch) | Beat-reactive light patterns for the M5Stack StopWatch, worn as a totem pin at shows. Built on [Justin Belcher's Stopwatch firmware](https://github.com/jkbelcher/Stopwatch). |
+| [m5-stopwatch](m5-stopwatch) | Beat-reactive light shows for the M5Stack StopWatch, worn as a totem pin at shows, and **Totem OS**: a clock, menus, settings, breathing and meditation, and party tools (find your crew, set times, Boise flight tracker). Two versions, so friends can take just the visualizers or the full build. Built on [Justin Belcher's Stopwatch firmware](https://github.com/jkbelcher/Stopwatch). |
+
+### m5-stopwatch, in short
+
+| You want | Start here |
+|---|---|
+| Just the visualizers | [Visualizers only](m5-stopwatch/README.md#visualizers-only), with its Windows simulator |
+| The full build | [Totem OS](m5-stopwatch/README.md#totem-os-the-full-build), with its Windows simulator |
+| To set up a friend's watch | [The guide for friends](m5-stopwatch/FRIENDS.md) |
+| To build or change it | [For builders](m5-stopwatch/README.md#for-builders) |

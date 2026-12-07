@@ -10,9 +10,11 @@
 // board's lights pulse on the beat. The moment the flight touches down, the
 // Gate B14 party starts, landing intro and all.
 //
-// It looks flights up over Wi-Fi, usually the phone's hotspot, set on the
-// phone page along with the flight. With no flight set it follows whichever
-// plane is landing in Boise next.
+// The phone page can look the flight up and pass it on over Bluetooth
+// ("Follow flights" there), so no hotspot is needed; the board then says
+// "via phone". Otherwise the watch looks flights up itself over Wi-Fi,
+// usually the phone's hotspot, set on the phone page. With no flight set it
+// follows whichever plane is landing in Boise next.
 class BoiseArrivalsPattern : public Pattern {
  public:
   const char* name() const override { return "Boise Arrivals"; }

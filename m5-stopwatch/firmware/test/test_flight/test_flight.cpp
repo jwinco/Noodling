@@ -96,6 +96,18 @@ static void test_next_to_land() {
   TEST_ASSERT_EQUAL(1, fx::nextToLand(planes, 3));
 }
 
+static void test_a_position_from_the_phone() {
+  fx::Aircraft a;
+  TEST_ASSERT_TRUE(fx::parsePlane("SWA1234 43.7 -116.4 9000 250 -1500 225 0", &a));
+  TEST_ASSERT_EQUAL_STRING("SWA1234", a.callSign);
+  TEST_ASSERT_FLOAT_WITHIN(0.001, 43.7, a.lat);
+  TEST_ASSERT_EQUAL_FLOAT(9000.0f, a.altitudeFt);
+  TEST_ASSERT_FALSE(a.onGround);
+  TEST_ASSERT_TRUE(fx::parsePlane("ASA512 43.56 -116.22 0 10 0 90 1", &a));
+  TEST_ASSERT_TRUE(a.onGround);
+  TEST_ASSERT_FALSE(fx::parsePlane("SWA1234 43.7", &a));
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_reads_aircraft);
@@ -106,5 +118,6 @@ int main(int, char**) {
   RUN_TEST(test_landing_is_seen_once);
   RUN_TEST(test_already_landed_is_not_a_landing);
   RUN_TEST(test_next_to_land);
+  RUN_TEST(test_a_position_from_the_phone);
   return UNITY_END();
 }

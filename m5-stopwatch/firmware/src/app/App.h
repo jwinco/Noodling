@@ -13,6 +13,7 @@
 #include "fx/button.h"
 #include "fx/name.h"
 #include "fx/tap.h"
+#include "os/MenuScreen.h"
 #include "patterns/Pattern.h"
 
 // Owns the off-screen canvas, runs the active pattern and handles input.
@@ -42,6 +43,14 @@
 // the dance meter it reads the motion sensor every frame, though patterns
 // that don't use motion are still told the watch is upright and still.
 //
+// And Totem OS (the full build): it starts on the Clock, and a tap or a
+// button there opens the home menu: the Clock, the categories of apps
+// (registry.h) and Settings. In an app, B and A step through its category,
+// holding A goes back to the category's menu and holding B is brightness.
+// In the menus B and A move the highlight, holding B (or a tap) opens a row
+// and holding A goes back. Built with TOTEM_VISUALIZERS_ONLY there are no
+// menus and no night-out features: B and A step through the light shows.
+//
 // And the name the Name patterns show: it loads it at start, hands it to the
 // pattern each frame, and saves a new one when it is typed in.
 class App {
@@ -67,6 +76,12 @@ class App {
   // in does. A name with nothing in it is ignored.
   void setName(const char* name);
 
+  // Totem OS: opens the home menu, Settings, or the menu of the category
+  // holding the app showing. Does nothing in the visualizers-only build.
+  void showHome();
+  void showSettings();
+  void showCategory();
+
   size_t patternIndex() const { return index_; }
   uint32_t frameCount() const { return frame_; }
   M5Canvas& canvas() { return canvas_; }
@@ -79,9 +94,14 @@ class App {
   void applyBrightness(int percent);
   void closeNameEditor(bool save);
   void runParty(float dt);
+  void openMenu(int kind, int highlight);
+  void fillSettings();
+  void menuPicked(int row);
+  void menuBack();
+  void stepApp(int step);
 
   // What is on the screen: the active pattern, or a screen over it.
-  enum class Screen { Pattern, Brightness, NameEdit };
+  enum class Screen { Pattern, Brightness, NameEdit, Menu };
 
   M5Canvas canvas_;
   fx::Button buttonA_;
@@ -93,7 +113,15 @@ class App {
   NameEditScreen nameEdit_;
   fx::TapDetector nameTap_;    // taps on a Name pattern
   char name_[fx::kMaxNameLength + 1] = "";  // set in begin(); never empty after it
+#ifndef TOTEM_VISUALIZERS_ONLY
   Party party_;
+#endif
+  MenuScreen menu_;
+  int menuKind_ = 0;           // which list the menu shows (App.cpp)
+  int category_ = -1;          // the category the app showing was opened from
+  bool brightnessFromMenu_ = false;
+  bool startLast_ = false;     // start on the last app instead of the Clock
+  fx::TapDetector clockTap_;   // taps on the Clock
   fx::Vec3 gravity_ = {0.0f, 1.0f, 0.0f};  // the motion sensor's last reading
   fx::AudioAnalyzer audio_;
   bool listening_ = false;     // the microphone is running

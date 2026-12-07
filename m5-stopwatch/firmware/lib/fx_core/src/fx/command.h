@@ -16,6 +16,11 @@
 //   flight WN 1234          the flight to follow into Boise; "flight" alone for any
 //   wifi MyPhone|password   the network to look up flights through
 //   ears 120                the ear guard's calibration in dB
+//   plane SWA1234 43.7 -116.4 9000 250 -1500 225 0
+//                           a flight's position looked up by the phone, so the
+//                           watch needs no Wi-Fi: call sign, latitude,
+//                           longitude, feet, knots, feet a minute, heading,
+//                           and 1 if on the ground (see fx::parsePlane)
 //   status                  ask the watch how it is set up
 #pragma once
 
@@ -38,6 +43,7 @@ enum class CommandType {
   Flight,
   Wifi,
   Ears,
+  Plane,
   Status,
 };
 
@@ -45,7 +51,7 @@ struct Command {
   CommandType type = CommandType::Unknown;
   long long number = 0;   // Pattern, Brightness, Sync (1 on, 0 off), Time (seconds), Ears
   long long number2 = 0;  // Time: minutes ahead of UTC
-  const char* text = "";  // Name, Crew, Sets, Flight: what follows the word
+  const char* text = "";  // Name, Crew, Sets, Flight, Plane: what follows the word
   const char* text2 = ""; // Wifi: the password
 };
 

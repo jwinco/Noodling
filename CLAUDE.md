@@ -61,15 +61,42 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Set Times. A
   pretend crew (Molly, Justin) is always near (`STOPWATCH_CREW=off` for
   none), and flight look-ups get a pretend flight that lands 16 s in.
+- **Totem OS** (December 2026) is the full build: the watch starts on the
+  Clock (36), a tap or button opens the home menu (Clock, the categories,
+  Settings), B/A step through an app's category, hold A goes back, hold B
+  is brightness. Categories are `allCategories()` in `registry.cpp`; every
+  new pattern needs a place in one. Menus and Settings are `src/os/`
+  (`MenuScreen`, `Theme.h`) and `App.cpp`; the system settings live in
+  `Party` (`setSilent`, `setPhoneOn`, `setLightTheme`, ...) and `PartyInfo`.
+  Apps 37 and 38 are Molly's Breathe and Meditate. **The Clock, Breathe and
+  Meditate are deliberately not beat-reactive**, the one exception to the
+  beat rule, at the owner's request.
+- Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
+  `sim-visualizers`) is just patterns 0 to 30 with flat B/A cycling, no
+  menus and no `Party` (`FrameInfo::party` is null there, so light shows 0
+  to 30 must never read it). `tools/build-windows-sim.sh` writes both zips,
+  and CI builds both firmwares with an install manifest each
+  (`manifest-full.json`, `manifest-visualizers.json`). The README is
+  organised by the two builds plus a builders' section; keep it that way.
+- The phone page's "Follow flights" looks flights up on adsb.lol from the
+  phone and sends `plane ...` lines over Bluetooth, so no hotspot is needed
+  (whether adsb.lol allows that from a browser is unchecked). The watch
+  prefers those for 30 s over its own Wi-Fi look-ups.
+- In the simulator `STOPWATCH_SCREEN=home|settings|category` opens the
+  menus and `STOPWATCH_PRESS="1.5:T233/233,2.6:B,4:HB,9:HA"` scripts presses
+  (B, A, held HB/HA, taps T<x>/<y>, in seconds), for recording menu GIFs into
+  `previews/totem-os/`.
 - `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
-  `beat-reactive/` (9 to 15), `for-molly/` (16 to 25), `just-for-fun/` (26 to 30)
-  and `party-tools/` (31 on). Add a GIF there for each new pattern and a row to
+  `beat-reactive/` (9 to 15), `for-molly/` (16 to 25), `just-for-fun/` (26 to 30),
+  `party-tools/` (31 to 35) and `totem-os/` (the clock, menus, Settings,
+  Breathe, Meditate). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
 - The owner's computer is a Windows 10 PC. They run the simulator from
   `windows-simulator/Stopwatch-Simulator-Windows.zip`, a ready-made program
   (unzip, then double-click "Start with drum loop"). After adding or changing
   a pattern, run `tools/build-windows-sim.sh` from `m5-stopwatch/` and commit
-  the new zip, or they won't see it. Justin's sim build uses `sdl2-config`,
+  both new zips (`Stopwatch-Simulator-Windows.zip` is Totem OS,
+  `Stopwatch-Visualizers-Windows.zip` the light shows), or they won't see it. Justin's sim build uses `sdl2-config`,
   which Windows can't run, so the script cross-compiles with MinGW-w64
   instead. Flashing from Windows would go through VS Code's PlatformIO
   extension (untried); `flash.sh` doesn't cover Windows.
@@ -93,7 +120,10 @@ git subtree pull --prefix=m5-stopwatch/firmware https://github.com/jkbelcher/Sto
 Changes here that differ from his: the beat tracker and its test, the party
 features (`Party`, the `PartyInfo` field in `FrameInfo`, `usesCrew()` and
 `usesInternet()` on `Pattern`, the radio and clock functions in `Platform.h`,
-NimBLE in `platformio.ini`), the seven
+NimBLE in `platformio.ini`), Totem OS (`src/os/`, the menus and
+categories in `App` and `registry`, the Clock, Breathe and Meditate, the two
+build flavours in `platformio.ini`, `STOPWATCH_PRESS` and the menu screens
+in the simulator), the seven
 beat patterns, Molly's patterns, `shapes.h` and `easing.h`, their registry entries,
 `STOPWATCH_SHOT_COUNT` and `STOPWATCH_SHOT_EVERY` in
 `src/platform/sim/sim_main.cpp`, the pattern caption there and in

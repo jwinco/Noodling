@@ -72,13 +72,15 @@ void BoiseArrivalsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
 
   char line[48];
-  if (!party.wifiSetUp) {
-    text(canvas, &fonts::FreeSansBold12pt7b, TFT_WHITE, "No Wi-Fi set up", cx, cy - 20);
-    text(canvas, &fonts::FreeSans9pt7b, hsv(0.0f, 0.0f, 0.75f), "Add your phone's hotspot", cx, cy + 12);
-    text(canvas, &fonts::FreeSans9pt7b, hsv(0.0f, 0.0f, 0.75f), "on the phone page", cx, cy + 34);
+  // Positions come from the phone page over Bluetooth (no hotspot needed),
+  // or from the internet over Wi-Fi.
+  if (!party.viaPhone && (!party.wifiSetUp || !party.wifiAllowed)) {
+    text(canvas, &fonts::FreeSansBold12pt7b, TFT_WHITE, "Waiting for flights", cx, cy - 20);
+    text(canvas, &fonts::FreeSans9pt7b, hsv(0.0f, 0.0f, 0.75f), "Open the phone page and", cx, cy + 12);
+    text(canvas, &fonts::FreeSans9pt7b, hsv(0.0f, 0.0f, 0.75f), "turn on Follow flights", cx, cy + 34);
     return;
   }
-  if (!party.wifiConnected) {
+  if (!party.viaPhone && !party.wifiConnected) {
     text(canvas, &fonts::FreeSansBold12pt7b, TFT_WHITE, "Joining Wi-Fi...", cx, cy - 8);
     text(canvas, &fonts::FreeSans9pt7b, hsv(0.0f, 0.0f, 0.75f), "Is the hotspot on?", cx, cy + 22);
     return;
@@ -116,6 +118,10 @@ void BoiseArrivalsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     text(canvas, &fonts::FreeSansBold9pt7b, hsv(0.33f, 0.5f, 0.9f), "BOI", lx, ly + 18);
     const float u = a.miles > 60.0f ? 1.0f : a.miles / 60.0f;
     plane(canvas, lx + (rx - lx) * u, ly, R * 0.07f, TFT_WHITE);
+  }
+
+  if (party.viaPhone) {
+    text(canvas, &fonts::FreeSans9pt7b, hsv(0.60f, 0.4f, 0.8f), "via phone", cx, bottom + R * 0.22f);
   }
 
   // Its gate, glowing on the beat.

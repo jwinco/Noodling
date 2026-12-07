@@ -22,6 +22,9 @@ class Pattern;
 //   flight   the flight to follow       wifi     "network|password"
 //   sets     the set times              utcOff   minutes local time is ahead of UTC
 //   ears     the ear guard's calibration; warnings are off until it is set
+//   earWarn  ear warnings on or off      silent   no pop-up alerts
+//   bt       Bluetooth on or off         wifiOn   Wi-Fi allowed
+//   light    light theme                 clock24  24-hour clock
 class Party {
  public:
   // What the phone asked the app to do, read after update().
@@ -55,6 +58,19 @@ class Party {
   // Banners over the pattern: a crew member calling, an ear warning.
   void drawAlerts(M5Canvas& canvas);
 
+  // The system settings, which Settings changes. Each is saved.
+  void setSilent(bool on);
+  void setPhoneOn(bool on);
+  void setWifiAllowed(bool on);
+  void setLightTheme(bool on);
+  void setClock24(bool on);
+  void setEarAlerts(bool on);
+  void setSync(bool on);
+  bool sync() const { return crew_.sync(); }
+  const char* crewCode() const { return crewCode_; }
+  const char* wifiName(char* out, size_t size) const;
+  bool earCalibrated() const { return earCalibrated_; }
+
   // The app's own state, for the phone's status answer.
   void setStatus(uint16_t pattern, int brightness) {
     statusPattern_ = pattern;
@@ -68,6 +84,7 @@ class Party {
   void runCrew(float dt, bool wanted, const char* name);
   void runFlight(float dt, bool wanted);
   void showAlert(const char* line1, const char* line2, uint16_t colour);
+  void heardPlane(const fx::Aircraft& plane);
 
   fx::Crew crew_;
   bool crewRadio_ = false;
@@ -75,7 +92,8 @@ class Party {
   char crewCode_[fx::kCrewCodeLength + 1] = "";
 
   fx::EarGuard ears_;
-  bool earAlerts_ = false;     // calibrated, so warnings are on
+  bool earAlerts_ = false;     // warnings are on
+  bool earCalibrated_ = false;
   float earWarnedAt_ = 0.0f;   // the dose at the last warning
   float loudFor_ = 0.0f;       // seconds above 105 dB in a row
 
@@ -89,6 +107,8 @@ class Party {
   char flight_[fx::kCallSignLength + 1] = "";
   float lookUpIn_ = 0.0f;
   bool answerRead_ = true;      // the last answer has been read
+  float phonePlaneAge_ = 1e9f;  // seconds since the phone last sent a position
+  char deviceName_[32] = "";
   fx::FlightWatch flightWatch_;
 
   fx::LineReader phone_;

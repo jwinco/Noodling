@@ -34,6 +34,11 @@ struct Aircraft {
 // end of a truncated answer are skipped. Returns how many were read.
 int parseAircraft(const char* json, size_t length, Aircraft* out, int max);
 
+// Reads a position the phone sent: "SWA1234 43.7 -116.4 9000 250 -1500 225 0"
+// (call sign, latitude, longitude, feet, knots, feet a minute, heading, and 1
+// if on the ground). Returns false if any part is missing.
+bool parsePlane(const char* text, Aircraft* out);
+
 // Turns a flight number as people write it ("WN 1234", "Alaska 512") into the
 // call sign the plane sends ("SWA1234"), for the airlines that fly into
 // Boise. Anything else is kept as typed, without spaces, in capitals: type

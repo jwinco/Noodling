@@ -141,6 +141,8 @@ size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi);
 //   sim:    no Bluetooth. STOPWATCH_PHONE holds lines, separated by ';',
 //           that arrive as if sent from the phone at start.
 void phoneStart(const char* deviceName);
+// Turns Bluetooth off until the next phoneStart().
+void phoneStop();
 bool phoneConnected();
 // Text received since the last call: copies up to `size` bytes and returns
 // how many.
@@ -170,6 +172,13 @@ const char* fetchResult(size_t* length);
 //           once the phone page has set it, until the watch restarts.
 //   sim:    the computer's clock.
 bool clockNow(int64_t* utcSeconds);
+
+// The battery's charge, 0 to 100, or -1 if it can't be read; `charging` is
+// set while it is plugged in and charging.
+//   device: M5Unified's power readings. Not yet checked on this watch, whose
+//           power chip M5Unified 0.2.29 may not know.
+//   sim:    a pretend battery slowly running down from 80%.
+int batteryPercent(bool* charging);
 void clockSet(int64_t utcSeconds);
 
 }  // namespace platform
