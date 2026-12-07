@@ -51,6 +51,12 @@
 // and holding A goes back. Built with TOTEM_VISUALIZERS_ONLY there are no
 // menus and no night-out features: B and A step through the light shows.
 //
+// Totem OS also: holding A and B together for two seconds asks the crew for
+// help (and again cancels it); pressing B B A A B A on the Clock or in the
+// menus opens the secret; once the watch has fallen and lain still it shows
+// who to return it to until a button is pressed. Apps that take the buttons
+// themselves (Pattern::capturesButtons) get presses in FrameInfo::button.
+//
 // And the name the Name patterns show: it loads it at start, hands it to the
 // pattern each frame, and saves a new one when it is typed in.
 class App {
@@ -99,6 +105,8 @@ class App {
   void menuPicked(int row);
   void menuBack();
   void stepApp(int step);
+  void runPower();
+  void drawHotDogRain(uint32_t now);
 
   // What is on the screen: the active pattern, or a screen over it.
   enum class Screen { Pattern, Brightness, NameEdit, Menu };
@@ -122,6 +130,11 @@ class App {
   bool brightnessFromMenu_ = false;
   bool startLast_ = false;     // start on the last app instead of the Clock
   fx::TapDetector clockTap_;   // taps on the Clock
+  float bothFor_ = 0.0f;       // seconds A and B have both been held
+  bool helpToggled_ = false;   // this hold of both has already asked for help
+  char presses_[8] = "";       // the latest presses, for the secret code
+  bool wasLost_ = false;
+  bool lowWarned_ = false;     // the 10% battery warning has shown
   fx::Vec3 gravity_ = {0.0f, 1.0f, 0.0f};  // the motion sensor's last reading
   fx::AudioAnalyzer audio_;
   bool listening_ = false;     // the microphone is running

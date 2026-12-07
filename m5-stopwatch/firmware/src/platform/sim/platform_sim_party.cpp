@@ -28,6 +28,55 @@ const Friend kFriends[] = {
     {"Justin", {0x02, 0, 0, 0, 0, 2}, 31.0f, 2.0f},
 };
 
+// STOPWATCH_CREW_EVENTS="note:3@4,meet@6,help@8-14,fell@10,shout@12,fun:11@2"
+// has Molly do things at those times (seconds from the start): send a
+// ready-made message (by number), a meet-up spot, ask for help (from-to),
+// fall, ask this watch to strobe, set her fun level. With it, she doesn't
+// call.
+const char* crewEvents() { return std::getenv("STOPWATCH_CREW_EVENTS"); }
+bool crewEventsAsked() { return crewEvents() != nullptr; }
+
+void mollyEvents(float t, fx::CrewMessage* m) {
+  const char* p = crewEvents();
+  while (p != nullptr && *p != '\0') {
+    char kind[8] = "";
+    int value = 0;
+    float at = 0.0f, until = 1e9f;
+    const char* at_ = std::strchr(p, '@');
+    if (at_ == nullptr) break;
+    std::snprintf(kind, sizeof(kind), "%.*s", static_cast<int>(at_ - p), p);
+    char* colon = std::strchr(kind, ':');
+    if (colon != nullptr) {
+      value = std::atoi(colon + 1);
+      *colon = '\0';
+    }
+    char* end = nullptr;
+    at = std::strtof(at_ + 1, &end);
+    if (end != nullptr && *end == '-') until = std::strtof(end + 1, &end);
+    if (t >= at) {
+      if (std::strcmp(kind, "note") == 0) {
+        m->note = static_cast<uint8_t>(value);
+        m->notes += 1;
+      } else if (std::strcmp(kind, "meet") == 0) {
+        std::snprintf(m->meet, sizeof(m->meet), "%s", "9:00 & Esplanade");
+        m->meets += 1;
+      } else if (std::strcmp(kind, "help") == 0) {
+        m->help = m->help || t < until;
+      } else if (std::strcmp(kind, "fell") == 0) {
+        m->falls += 1;
+      } else if (std::strcmp(kind, "shout") == 0) {
+        const uint8_t me[6] = {0x02, 0, 0, 0, 0, 0x99};
+        m->shoutTo = fx::idHash(me);
+        m->shouts += 1;
+      } else if (std::strcmp(kind, "fun") == 0) {
+        m->fun = static_cast<uint8_t>(value);
+      }
+    }
+    p = std::strchr(p, ',');
+    if (p != nullptr) ++p;
+  }
+}
+
 bool crewWanted() {
   const char* v = std::getenv("STOPWATCH_CREW");
   return v == nullptr || std::strcmp(v, "off") != 0;
@@ -101,7 +150,8 @@ size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
   fx::CrewMessage m;
   m.crew = fx::crewHash(fx::kDefaultCrewCode);
   std::strcpy(m.name, f.name);
-  m.calls = (&f == &kFriends[0] && t > 6.0f) ? 1 : 0;  // Molly calls once, after 6 seconds
+  m.calls = (&f == &kFriends[0] && t > 6.0f && !crewEventsAsked()) ? 1 : 0;  // Molly calls once, after 6 seconds
+  if (&f == &kFriends[0]) mollyEvents(t, &m);
   std::memcpy(from, f.id, 6);
   *rssi = static_cast<int>(-72.0f + 22.0f * std::sin(6.2832f * (t / f.period) + f.phase));
   return fx::encodeCrew(m, data, size);

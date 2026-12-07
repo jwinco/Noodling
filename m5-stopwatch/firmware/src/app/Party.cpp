@@ -5,6 +5,7 @@
 #include <cstring>
 
 #include "fx/color.h"
+#include "fx/sky.h"
 #include "patterns/Pattern.h"
 #include "patterns/registry.h"
 #include "platform/Platform.h"
@@ -24,7 +25,21 @@ constexpr char kPhoneKey[] = "bt";
 constexpr char kWifiOnKey[] = "wifiOn";
 constexpr char kLightKey[] = "light";
 constexpr char kClock24Key[] = "clock24";
+constexpr char kFallKey[] = "fallOn";
+constexpr char kCrewAlertsKey[] = "crewAlr";
+constexpr char kSaverKey[] = "saver";
+constexpr char kLostKey[] = "lost";
+constexpr char kTimersKey[] = "timers";
+constexpr char kTallyKey[] = "tally";
+constexpr char kBirthdaysKey[] = "bdays";
+constexpr char kLatKey[] = "lat";
+constexpr char kLonKey[] = "lon";
+constexpr char kBounceCountKey[] = "bsn";
 constexpr float kPhonePlaneFresh = 30.0f;  // seconds a position from the phone counts
+constexpr float kLostAfter = 60.0f;        // seconds lying still after a fall
+constexpr float kRadioAfterNews = 20.0f;   // seconds the radio stays on to deliver news
+constexpr float kHelpEvery = 20.0f;        // seconds between help pop-ups
+constexpr float kStrobeSeconds = 30.0f;
 
 constexpr float kCrewSendEvery = 1.0f;     // seconds between messages to the crew
 constexpr float kLookUpEvery = 10.0f;      // seconds between flight look-ups
@@ -56,6 +71,26 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.wifiAllowed = platform::loadSetting(kWifiOnKey, 1) != 0;
   info_.lightTheme = platform::loadSetting(kLightKey, 0) != 0;
   info_.clock24 = platform::loadSetting(kClock24Key, 0) != 0;
+  info_.fallAlert = platform::loadSetting(kFallKey, 1) != 0;
+  info_.crewAlerts = platform::loadSetting(kCrewAlertsKey, 1) != 0;
+  info_.batterySaver = platform::loadSetting(kSaverKey, 1) != 0;
+  loadLost();
+  loadBounces();
+  {
+    char text[600];
+    int64_t now = 0;
+    if (!platform::clockNow(&now)) now = 0;
+    if (platform::loadText(kTimersKey, text, sizeof(text))) timers_.load(text, now);
+    if (platform::loadText(kTallyKey, text, sizeof(text))) {
+      long long when = 0;
+      std::sscanf(text, "%d,%d,%d,%d,%lld", &tally_.water, &tally_.drinks, &tally_.given, &tally_.got, &when);
+      // A new day (12 hours since the last tap) starts the counts again.
+      if (now > 0 && when > 0 && now - when > 12 * 3600) tally_ = Tally();
+    }
+  }
+  platform::loadText(kBirthdaysKey, birthdays_, sizeof(birthdays_));
+  lat_ = platform::loadSetting(kLatKey, static_cast<int>(fx::kHomeLat * 1e6)) / 1e6;
+  lon_ = platform::loadSetting(kLonKey, static_cast<int>(fx::kHomeLon * 1e6)) / 1e6;
   utcOffset_ = platform::loadSetting(kUtcKey, -420);  // Boise in winter until the phone says otherwise
   if (platform::loadText(kSetsKey, setsText, sizeof(setsText))) sets_.parse(setsText);
   platform::loadText(kFlightKey, flight_, sizeof(flight_));
@@ -67,6 +102,10 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.dance = &dance_;
   info_.sets = &sets_;
   info_.flight = flight_;
+  info_.timers = &timers_;
+  info_.bounces = &bounces_;
+  info_.tally = &tally_;
+  info_.meet = meet_;
 
   // The phone finds the watch by this name.
   std::snprintf(deviceName_, sizeof(deviceName_), "Totem %s", name);
@@ -118,6 +157,96 @@ void Party::setSync(bool on) {
   crewSendIn_ = 0.0f;
 }
 
+void Party::setFallAlert(bool on) {
+  info_.fallAlert = on;
+  platform::saveSetting(kFallKey, on ? 1 : 0);
+  fall_.reset();
+}
+
+void Party::setCrewAlerts(bool on) {
+  info_.crewAlerts = on;
+  platform::saveSetting(kCrewAlertsKey, on ? 1 : 0);
+}
+
+void Party::setBatterySaver(bool on) {
+  info_.batterySaver = on;
+  platform::saveSetting(kSaverKey, on ? 1 : 0);
+}
+
+// "Name|phone|email|camp" into its four parts.
+void Party::loadLost() {
+  if (!platform::loadText(kLostKey, lost_, sizeof(lost_))) lost_[0] = '\0';
+  splitLost();
+}
+
+// "name|phone|email|camp" into its four parts.
+void Party::splitLost() {
+  const char* p = lost_;
+  for (int i = 0; i < 4; ++i) {
+    const char* bar = std::strchr(p, '|');
+    const size_t n = bar != nullptr ? static_cast<size_t>(bar - p) : std::strlen(p);
+    std::snprintf(lostFields_[i], sizeof(lostFields_[i]), "%.*s", static_cast<int>(n), p);
+    p = bar != nullptr ? bar + 1 : p + n;
+  }
+  info_.lostName = lostFields_[0];
+  info_.lostPhone = lostFields_[1];
+  info_.lostEmail = lostFields_[2];
+  info_.lostCamp = lostFields_[3];
+}
+
+// The sessions are kept one to a setting, the newest in slot (total - 1) % 40.
+void Party::loadBounces() {
+  bounceTotal_ = platform::loadSetting(kBounceCountKey, 0);
+  bounces_.clear();
+  const int first = bounceTotal_ > fx::BounceLog::kMax ? bounceTotal_ - fx::BounceLog::kMax : 0;
+  for (int n = first; n < bounceTotal_; ++n) {
+    char key[8], text[96];
+    std::snprintf(key, sizeof(key), "bs%d", n % fx::BounceLog::kMax);
+    fx::BounceSession session;
+    if (platform::loadText(key, text, sizeof(text)) && fx::decodeSession(text, &session)) bounces_.add(session);
+  }
+}
+
+void Party::saveBounce(int newestFirst) {
+  if (newestFirst < 0 || newestFirst >= bounces_.count()) return;
+  char key[8], text[96];
+  std::snprintf(key, sizeof(key), "bs%d", (bounceTotal_ - 1 - newestFirst) % fx::BounceLog::kMax);
+  fx::encodeSession(bounces_.session(newestFirst), text, sizeof(text));
+  platform::saveText(key, text);
+}
+
+void Party::saveTally() {
+  int64_t now = 0;
+  if (!platform::clockNow(&now)) now = 0;
+  char text[64];
+  std::snprintf(text, sizeof(text), "%d,%d,%d,%d,%lld", tally_.water, tally_.drinks, tally_.given, tally_.got,
+                static_cast<long long>(now));
+  platform::saveText(kTallyKey, text);
+}
+
+void Party::phoneAlert(const char* text) {
+  if (!info_.phoneConnected) return;
+  char line[80];
+  std::snprintf(line, sizeof(line), "alert %s", text);
+  platform::phoneWrite(line);
+}
+
+void Party::toggleHelp() {
+  crew_.setHelp(!crew_.help());
+  info_.helpOn = crew_.help();
+  radioFor_ = kRadioAfterNews;
+  crewSendIn_ = 0.0f;
+  platform::logf(info_.helpOn ? "help asked for" : "help called off");
+  phoneAlert(info_.helpOn ? "You asked your crew for help" : "Help called off");
+}
+
+void Party::found() {
+  if (!info_.lostMode) return;
+  info_.lostMode = false;
+  crew_.setLost(false);
+  sinceFall_ = -1.0f;
+}
+
 const char* Party::wifiName(char* out, size_t size) const {
   const char* bar = std::strchr(wifi_, '|');
   const size_t n = bar != nullptr ? static_cast<size_t>(bar - wifi_) : std::strlen(wifi_);
@@ -133,7 +262,13 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   statusPattern_ = patternIndex;
 
   listenToPhone(name);
-  runCrew(dt, crew_.sync() || showing.usesCrew(), name);
+  runSafety(dt, gravity);
+  radioFor_ -= dt;
+  runCrew(dt,
+          crew_.sync() || showing.usesCrew() || info_.crewAlerts || info_.helpOn || info_.lostMode ||
+              radioFor_ > 0.0f,
+          name);
+  hearCrew(dt);
 
   if (rms >= 0.0f) {
     ears_.update(dt, rms);
@@ -161,12 +296,49 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   if (info_.timeKnown) {
     const int64_t local = utc + static_cast<int64_t>(utcOffset_) * 60;
     info_.local = fx::localTimeOf(local);
+    info_.localSeconds = local;
     info_.minuteOfWeek = fx::minuteOfWeek(local);
     info_.hour = (info_.minuteOfWeek / 60) % 24;
     info_.minute = info_.minuteOfWeek % 60;
   }
 
   runFlight(dt, showing.usesInternet());
+  runSky();
+
+  // Timers run whatever is showing.
+  if (timers_.update(dt) > 0) {
+    while (const char* who = timers_.nextDone()) {
+      char line[40];
+      std::snprintf(line, sizeof(line), "%s", who);
+      showAlert(line, "Time's up!", fx::hsv565(0.12f, 0.9f, 1.0f));
+      std::snprintf(line, sizeof(line), "Timer: %s, time's up", who);
+      phoneAlert(line);
+    }
+  }
+  if (timers_.changed()) {
+    char text[600];
+    timers_.save(text, sizeof(text), info_.timeKnown ? utc : 0);
+    platform::saveText(kTimersKey, text);
+    timers_.saved();
+  }
+
+  // A reminder to drink water, once the tally is in use.
+  sinceWater_ += dt;
+  if (tally_.water + tally_.drinks > 0 && sinceWater_ > waterNagIn_) {
+    waterNagIn_ = sinceWater_ + 3600.0f;
+    showAlert("WATER?", "An hour since the last one", fx::hsv565(0.55f, 0.8f, 1.0f));
+  }
+
+  // Easter egg: eleven watches together.
+  if (crew_.count() >= 10 && !crowd11_) {
+    crowd11_ = true;
+    showAlert("THIS ONE", "GOES TO 11", fx::hsv565(0.0f, 0.9f, 1.0f));
+  } else if (crew_.count() < 8) {
+    crowd11_ = false;
+  }
+
+  for (int i = 0; i < info_.inboxCount; ++i) info_.inbox[i].age += dt;
+  if (info_.strobe > 0.0f) info_.strobe -= dt;
 
   if (const char* caller = crew_.newCall()) {
     char line[40];
@@ -174,7 +346,7 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
     showAlert(line, "is looking for the crew!", fx::hsv565(0.83f, 0.8f, 1.0f));
   }
   if (alertFor_ > 0.0f) alertFor_ -= dt;
-  if (info_.silent) alertFor_ = 0.0f;
+  if (info_.silent && !urgent_) alertFor_ = 0.0f;
 }
 
 void Party::changedPattern(uint16_t pattern) {
@@ -190,7 +362,158 @@ void Party::afterFrame() {
     crew_.call();
     crewSendIn_ = 0.0f;
   }
-  info_.toggleSync = info_.callCrew = false;
+  if (info_.toggleHelp) toggleHelp();
+  if (info_.shoutMember >= 0) {
+    crew_.shout(info_.shoutMember);
+    radioFor_ = kRadioAfterNews;
+    crewSendIn_ = 0.0f;
+  }
+  if (info_.noteMember >= -1) {
+    crew_.sendNote(info_.noteMember, info_.noteIndex);
+    radioFor_ = kRadioAfterNews;
+    crewSendIn_ = 0.0f;
+  }
+  if (info_.funChanged) crew_.setFun(info_.funLevel);
+  if (info_.tallyChanged) {
+    if (info_.tally->water > 0) {
+      sinceWater_ = 0.0f;
+      waterNagIn_ = 3600.0f;
+    }
+    saveTally();
+  }
+  if (info_.bounceAdded && bounces_.count() > 0) {
+    // A new session: it takes the next slot.
+    ++bounceTotal_;
+    platform::saveSetting(kBounceCountKey, bounceTotal_);
+    saveBounce(0);
+  }
+  if (info_.bounceSaved >= 0) saveBounce(info_.bounceSaved);
+  info_.bounceAdded = false;
+  info_.toggleSync = info_.callCrew = info_.toggleHelp = false;
+  info_.timersChanged = info_.tallyChanged = info_.funChanged = false;
+  info_.shoutMember = -1;
+  info_.noteMember = -2;
+  info_.bounceSaved = -1;
+}
+
+// ------------------------------------------------------------ safety ---
+
+// The fall alert and lost mode.
+void Party::runSafety(float dt, const fx::Vec3& gravity) {
+  if (info_.fallAlert && fall_.update(dt, gravity)) {
+    platform::logf("fall");
+    crew_.fell();
+    radioFor_ = kRadioAfterNews;
+    crewSendIn_ = 0.0f;
+    sinceFall_ = 0.0f;
+    still_.reset();
+    phoneAlert("Your totem fell!");
+  }
+  still_.update(dt, gravity);
+  if (sinceFall_ >= 0.0f) {
+    sinceFall_ += dt;
+    if (still_.seconds() > kLostAfter && !info_.lostMode) {
+      info_.lostMode = true;
+      crew_.setLost(true);
+      platform::logf("lost mode");
+    }
+    // Picked up and worn again within the minute: it wasn't lost.
+    if (!info_.lostMode && sinceFall_ > 5.0f && still_.seconds() < 0.5f && sinceFall_ > kLostAfter + 5.0f) {
+      sinceFall_ = -1.0f;
+    }
+  }
+}
+
+void Party::addToInbox(const char* name, const char* text) {
+  for (int i = PartyInfo::kInbox - 1; i > 0; --i) info_.inbox[i] = info_.inbox[i - 1];
+  InboxNote& n = info_.inbox[0];
+  std::snprintf(n.name, sizeof(n.name), "%s", name);
+  std::snprintf(n.text, sizeof(n.text), "%s", text);
+  n.age = 0.0f;
+  if (info_.inboxCount < PartyInfo::kInbox) ++info_.inboxCount;
+}
+
+// What the crew said. Calls for help get through even when silent.
+void Party::hearCrew(float dt) {
+  fx::CrewEvent e;
+  char line[48];
+  while (crew_.nextEvent(&e)) {
+    switch (e.kind) {
+      case fx::CrewEvent::Kind::Fell:
+        std::snprintf(line, sizeof(line), "%s's totem", e.name);
+        showAlert(line, "fell! Find shows how close", fx::hsv565(0.08f, 0.9f, 1.0f));
+        std::snprintf(line, sizeof(line), "%s's totem fell", e.name);
+        phoneAlert(line);
+        break;
+      case fx::CrewEvent::Kind::Shout:
+        info_.strobe = kStrobeSeconds;
+        break;
+      case fx::CrewEvent::Kind::Note:
+        addToInbox(e.name, e.text);
+        showAlert(e.name, e.text, fx::hsv565(0.50f, 0.8f, 1.0f));
+        std::snprintf(line, sizeof(line), "%s: %s", e.name, e.text);
+        phoneAlert(line);
+        break;
+      case fx::CrewEvent::Kind::Meet:
+        std::snprintf(meet_, sizeof(meet_), "%s", e.text);
+        std::snprintf(line, sizeof(line), "Meet: %s", e.text);
+        addToInbox(e.name, line);
+        showAlert("MEET UP", e.text, fx::hsv565(0.75f, 0.7f, 1.0f));
+        phoneAlert(line);
+        break;
+      case fx::CrewEvent::Kind::Help:
+        helpAlertIn_ = 0.0f;
+        std::snprintf(line, sizeof(line), "%s needs help", e.name);
+        phoneAlert(line);
+        break;
+      case fx::CrewEvent::Kind::HelpOver:
+        showAlert(e.name, "is OK now", fx::hsv565(0.33f, 0.7f, 1.0f));
+        break;
+    }
+  }
+  // While anyone needs help, say so every few seconds, with how close.
+  helpAlertIn_ -= dt;
+  for (int i = 0; i < crew_.count(); ++i) {
+    const fx::CrewMember& m = crew_.member(i);
+    if (!m.help || helpAlertIn_ > 0.0f) continue;
+    helpAlertIn_ = kHelpEvery;
+    std::snprintf(line, sizeof(line), "%s NEEDS HELP", m.name);
+    char where[40];
+    std::snprintf(where, sizeof(where), "%s - open Find", fx::closenessName(fx::closenessOf(m.rssi)));
+    showAlert(line, where, fx::hsv565(0.0f, 1.0f, 1.0f));
+    urgent_ = true;
+  }
+}
+
+// --------------------------------------------------------------- sky ---
+
+// Sunrise, sunset, the moon and the special days, worked out once a minute.
+void Party::runSky() {
+  if (!info_.timeKnown || info_.minute == skyMinute_) return;
+  skyMinute_ = info_.minute;
+  const fx::LocalTime& t = info_.local;
+  const int now = t.hour * 60 + t.minute;
+  int rise = 0, set = 0;
+  info_.sunKnown = fx::sunTimes(t.year, t.month, t.day, lat_, lon_, utcOffset_, &rise, &set);
+  if (info_.sunKnown) {
+    if (now < rise) {
+      info_.sunRiseNext = true, info_.sunAt = rise, info_.sunMinutes = rise - now;
+    } else if (now < set) {
+      info_.sunRiseNext = false, info_.sunAt = set, info_.sunMinutes = set - now;
+    } else {
+      info_.sunRiseNext = true, info_.sunAt = rise, info_.sunMinutes = rise + 24 * 60 - now;
+    }
+  }
+  int64_t utc = 0;
+  if (platform::clockNow(&utc)) info_.moon = fx::moonPhase(utc);
+  const bool wasBirthday = birthday_[0] != '\0';
+  if (!fx::birthdayToday(birthdays_, t.month, t.day, birthday_, sizeof(birthday_))) birthday_[0] = '\0';
+  info_.birthday = birthday_;
+  if (birthday_[0] != '\0' && !wasBirthday) {
+    showAlert("HAPPY BIRTHDAY", birthday_, fx::hsv565(0.90f, 0.7f, 1.0f));
+  }
+  info_.burnNight = fx::isBurnNight(t.year, t.month, t.day);
+  info_.july4 = t.month == 7 && t.day == 4;
 }
 
 // ---------------------------------------------------------------- crew ---
@@ -207,7 +530,7 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
   crew_.update(dt);
   if (!crewRadio_) return;
 
-  uint8_t data[64], from[6];
+  uint8_t data[128], from[6];
   int rssi = 0;
   for (int i = 0; i < 16; ++i) {
     const size_t n = platform::crewReceive(data, sizeof(data), from, &rssi);
@@ -375,6 +698,56 @@ void Party::obey(const fx::Command& c, const char* name) {
       }
       return;  // positions come every few seconds: no status answer
     }
+    case fx::CommandType::Lost:
+      std::snprintf(lost_, sizeof(lost_), "%s", c.text);
+      platform::saveText(kLostKey, lost_);
+      splitLost();
+      break;
+    case fx::CommandType::Timer:
+      timers_.add(c.text, static_cast<int>(c.number) * 60);
+      break;
+    case fx::CommandType::Birthdays:
+      std::snprintf(birthdays_, sizeof(birthdays_), "%s", c.text);
+      platform::saveText(kBirthdaysKey, birthdays_);
+      skyMinute_ = -1;
+      break;
+    case fx::CommandType::Meet:
+      std::snprintf(meet_, sizeof(meet_), "%s", c.text);
+      crew_.setMeet(meet_);
+      radioFor_ = kRadioAfterNews;
+      crewSendIn_ = 0.0f;
+      break;
+    case fx::CommandType::Where:
+      lat_ = c.number / 1e6;
+      lon_ = c.number2 / 1e6;
+      platform::saveSetting(kLatKey, static_cast<int>(c.number));
+      platform::saveSetting(kLonKey, static_cast<int>(c.number2));
+      skyMinute_ = -1;
+      break;
+    case fx::CommandType::Shout:
+      info_.strobe = kStrobeSeconds;
+      break;
+    case fx::CommandType::Bounce: {
+      char line[160], text[96];
+      int index = 0, emoji = 0, used = 0;
+      if (std::strncmp(c.text, "list", 4) == 0) {
+        for (int i = 0; i < bounces_.count(); ++i) {
+          fx::encodeSession(bounces_.session(i), text, sizeof(text));
+          std::snprintf(line, sizeof(line), "bounce %d,%s", i, text);
+          platform::phoneWrite(line);
+        }
+        platform::phoneWrite("bounce end");
+        return;
+      }
+      if (std::sscanf(c.text, "note %d %d %n", &index, &emoji, &used) >= 2 && index >= 0 &&
+          index < bounces_.count()) {
+        fx::BounceSession& session = bounces_.session(index);
+        if (emoji >= -1 && emoji < fx::kBounceEmojiCount) session.emoji = emoji;
+        if (used > 0) std::snprintf(session.comment, sizeof(session.comment), "%s", c.text + used);
+        saveBounce(index);
+      }
+      return;
+    }
     case fx::CommandType::Status: break;
     case fx::CommandType::Unknown:
       platform::phoneWrite("error unknown command");
@@ -409,12 +782,38 @@ void Party::showAlert(const char* line1, const char* line2, uint16_t colour) {
   std::snprintf(alert2_, sizeof(alert2_), "%s", line2);
   alertColour_ = colour;
   alertFor_ = kAlertSeconds;
+  urgent_ = false;
   platform::logf("alert: %s %s", line1, line2);
 }
 
 void Party::drawAlerts(M5Canvas& canvas) {
-  if (alertFor_ <= 0.0f || info_.silent) return;
   const int w = canvas.width(), h = canvas.height();
+  // Strobing to be found: the whole screen flashes bright colours.
+  if (info_.strobe > 0.0f) {
+    const int step = static_cast<int>(time_ * 8.0f);
+    const uint16_t colours[] = {TFT_WHITE, fx::hsv565(0.83f, 1.0f, 1.0f), TFT_WHITE, fx::hsv565(0.5f, 1.0f, 1.0f)};
+    canvas.fillScreen(step % 2 == 0 ? colours[(step / 2) % 4] : TFT_BLACK);
+    canvas.setTextDatum(textdatum_t::middle_center);
+    canvas.setTextSize(1);
+    canvas.setFont(&fonts::FreeSansBold24pt7b);
+    canvas.setTextColor(step % 2 == 0 ? TFT_BLACK : TFT_WHITE);
+    canvas.drawString("HERE!", w / 2, h / 2);
+  }
+  // Asking for help: a red ring round everything, and how to call it off.
+  if (info_.helpOn) {
+    const bool on = std::fmod(time_, 1.0f) < 0.6f;
+    const uint16_t red = fx::hsv565(0.0f, 1.0f, on ? 1.0f : 0.5f);
+    canvas.fillArc(w / 2, h / 2, w / 2, w / 2 - 14, 0, 360, red);
+    canvas.fillRoundRect(w / 2 - 120, h - 92, 240, 56, 16, red);
+    canvas.setTextDatum(textdatum_t::middle_center);
+    canvas.setTextSize(1);
+    canvas.setFont(&fonts::FreeSansBold12pt7b);
+    canvas.setTextColor(TFT_WHITE);
+    canvas.drawString("HELP SENT", w / 2, h - 74);
+    canvas.setFont(&fonts::FreeSans9pt7b);
+    canvas.drawString("hold A + B to cancel", w / 2, h - 52);
+  }
+  if (alertFor_ <= 0.0f || (info_.silent && !urgent_)) return;
   // Flashing for the first two seconds, to catch the eye, then steady.
   const bool bright = alertFor_ < kAlertSeconds - 2.0f || std::fmod(alertFor_, 0.4f) < 0.2f;
   const int bw = w * 70 / 100, bh = h * 26 / 100;

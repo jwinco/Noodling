@@ -40,6 +40,9 @@ struct FrameInfo {
   // time and set times, and the flight tracker. A pattern may set its asks
   // (toggleSync, callCrew) for the app to act on.
   PartyInfo* party;
+  // A short press of a button, for a pattern whose capturesButtons() is true
+  // just now: 1 for B, -1 for A, 0 for neither.
+  int button = 0;
 };
 
 // One visual pattern. A pattern draws a complete frame into the canvas each
@@ -81,6 +84,11 @@ class Pattern {
   // Whether the pattern wants Wi-Fi on while it is showing, to look up
   // flights.
   virtual bool usesInternet() const { return false; }
+
+  // Whether short presses of the buttons should come to the pattern
+  // (FrameInfo::button) instead of switching patterns, while it is, for
+  // example, typing or setting something. Holds still do what they always do.
+  virtual bool capturesButtons() const { return false; }
 
   // Whether this is a Name pattern. Derive from NamePattern rather than
   // overriding this.

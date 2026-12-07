@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "fx/color.h"
+#include "patterns/PartyInfo.h"
 #include "patterns/easing.h"
 #include "patterns/shapes.h"
 
@@ -52,7 +53,10 @@ void TheBurnPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // The fire builds a little on every beat. At the top, fireworks burst and
   // it settles back to embers to build again.
   if (beat_.beat()) {
-    burnTarget_ += 1.0f / kBuildBeats;
+    // On burn night it burns every 16 beats instead. The visualizers-only
+    // build has no party info, so it is checked for.
+    const bool burnNight = frame.party != nullptr && frame.party->burnNight;
+    burnTarget_ += 1.0f / (burnNight ? 16.0f : kBuildBeats);
     if (burnTarget_ >= 1.0f) {
       burnTarget_ = 0.15f;
       sinceBurst_ = 0.0f;

@@ -6,9 +6,12 @@
 #include <cstdint>
 
 #include "fx/command.h"
+#include "fx/bounce.h"
 #include "fx/crew.h"
+#include "fx/fall.h"
 #include "fx/flight.h"
 #include "fx/party.h"
+#include "fx/timers.h"
 #include "patterns/PartyInfo.h"
 
 class Pattern;
@@ -25,6 +28,11 @@ class Pattern;
 //   earWarn  ear warnings on or off      silent   no pop-up alerts
 //   bt       Bluetooth on or off         wifiOn   Wi-Fi allowed
 //   light    light theme                 clock24  24-hour clock
+//   fallOn   the fall alert              crewAlr  crew radio always on for alerts
+//   saver    battery saver               lost     "if lost": name|phone|email|camp
+//   timers   the timers (fx::TimerList)  tally    water,drinks,given,got,when
+//   bdays    birthdays                   lat lon  where, in millionths of a degree
+//   bsn, bs0 to bs39  Bounce Sesh: how many sessions ever, and the last 40
 class Party {
  public:
   // What the phone asked the app to do, read after update().
@@ -55,8 +63,17 @@ class Party {
   // Acts on what the pattern asked for during the frame.
   void afterFrame();
 
-  // Banners over the pattern: a crew member calling, an ear warning.
+  // Banners over the pattern: a crew member calling, an ear warning, a
+  // fall, a message, a call for help. Then this watch's own state over that:
+  // strobing to be found, or asking for help.
   void drawAlerts(M5Canvas& canvas);
+
+  // Help, as holding both buttons asks for or calls off.
+  void toggleHelp();
+  // Someone pressed a button: lost mode ends.
+  void found();
+  // Over a pattern, a pop-up for a few seconds (Easter eggs use it).
+  void showAlert(const char* line1, const char* line2, uint16_t colour);
 
   // The system settings, which Settings changes. Each is saved.
   void setSilent(bool on);
@@ -66,6 +83,9 @@ class Party {
   void setClock24(bool on);
   void setEarAlerts(bool on);
   void setSync(bool on);
+  void setFallAlert(bool on);
+  void setCrewAlerts(bool on);
+  void setBatterySaver(bool on);
   bool sync() const { return crew_.sync(); }
   const char* crewCode() const { return crewCode_; }
   const char* wifiName(char* out, size_t size) const;
@@ -83,8 +103,17 @@ class Party {
   void sendStatus(const char* name);
   void runCrew(float dt, bool wanted, const char* name);
   void runFlight(float dt, bool wanted);
-  void showAlert(const char* line1, const char* line2, uint16_t colour);
   void heardPlane(const fx::Aircraft& plane);
+  void runSafety(float dt, const fx::Vec3& gravity);
+  void hearCrew(float dt);
+  void addToInbox(const char* name, const char* text);
+  void runSky();
+  void loadLost();
+  void splitLost();
+  void loadBounces();
+  void saveBounce(int newestFirst);
+  void saveTally();
+  void phoneAlert(const char* text);
 
   fx::Crew crew_;
   bool crewRadio_ = false;
@@ -117,9 +146,30 @@ class Party {
   uint16_t statusPattern_ = 0;
   int statusBrightness_ = 0;
 
+  fx::FallDetector fall_;
+  fx::StillMeter still_;
+  float sinceFall_ = -1.0f;    // seconds since this watch fell; -1 for not
+  float radioFor_ = 0.0f;      // seconds to keep the radio on, to deliver news
+  float helpAlertIn_ = 0.0f;
+  bool crowd11_ = false;
+  char lost_[160] = "";
+  char lostFields_[4][64] = {};
+  fx::TimerList timers_;
+  fx::BounceLog bounces_;
+  int bounceTotal_ = 0;        // sessions ever saved
+  Tally tally_;
+  float sinceWater_ = 0.0f;
+  float waterNagIn_ = 3600.0f;
+  char birthdays_[200] = "";
+  char birthday_[24] = "";
+  char meet_[fx::kMeetLength + 1] = "";
+  double lat_ = 0.0, lon_ = 0.0;
+  int skyMinute_ = -1;
+
   char alert1_[40] = "";
   char alert2_[40] = "";
   uint16_t alertColour_ = 0;
   float alertFor_ = 0.0f;
+  bool urgent_ = false;        // the alert shows even when silent
   float time_ = 0.0f;
 };

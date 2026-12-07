@@ -45,6 +45,74 @@
 
 <div id="controls" class="off">
 
+<div class="card" id="alertsCard" hidden>
+  <h2>From your watch</h2>
+  <div id="alerts"></div>
+</div>
+
+<div class="card">
+  <h2>Find my watch</h2>
+  <p class="note">Makes your watch strobe bright colours and say HERE! for 30 seconds, so you can spot it. To find a
+    friend's watch, use <b>Find</b> on your own watch: it shows hotter and colder as you walk, and its SHOUT
+    button makes theirs strobe.</p>
+  <button class="go" id="shout">Flash my watch</button>
+</div>
+
+<div class="card">
+  <h2>If lost, return to</h2>
+  <p class="note">Shown in the <b>If Lost</b> app, and on its own if the watch falls off and lies still for a minute.
+    Your camp also shows on the clock.</p>
+  <label>Name<input id="lostName" maxlength="30"></label>
+  <label>Phone<input id="lostPhone" type="tel" maxlength="24"></label>
+  <label>Email<input id="lostEmail" type="email" maxlength="40"></label>
+  <label>Camp or address (like <code>Camp Gate B14, 7:30 &amp; D</code>)<input id="lostCamp" maxlength="40"></label>
+  <button class="go" id="saveLost">Save</button>
+</div>
+
+<div class="card">
+  <h2>Timers</h2>
+  <p class="note">Add a countdown with a name, up to ten at once. You can also add them on the watch in
+    <b>Timers</b> (Festival).</p>
+  <div class="row">
+    <input id="timerName" maxlength="10" placeholder="Name, like John">
+    <select id="timerMinutes">
+      <option value="5">5 min</option><option value="15">15 min</option><option value="30">30 min</option>
+      <option value="45">45 min</option><option value="60" selected>1 hour</option><option value="75">1:15</option>
+      <option value="90">1:30</option><option value="105">1:45</option><option value="120">2 hours</option>
+      <option value="custom">Other...</option>
+    </select>
+  </div>
+  <input id="timerCustom" type="number" min="1" max="720" placeholder="Minutes (up to 720)" hidden>
+  <button class="go" id="addTimer">Start timer</button>
+</div>
+
+<div class="card">
+  <h2>Meet-up spot</h2>
+  <p class="note">Sends a meeting place to everyone in your crew. It pops up on their watches.</p>
+  <input id="meet" maxlength="24" placeholder="9:00 &amp; Esplanade">
+  <button class="go" id="sendMeet">Send to the crew</button>
+</div>
+
+<div class="card">
+  <h2>Bounce Sesh history</h2>
+  <button class="go" id="loadBounce">Load history</button>
+  <div id="bounces"></div>
+</div>
+
+<div class="card">
+  <h2>Birthdays</h2>
+  <p class="note">One a line: name, then month-day. The clock wishes them happy birthday on the day.</p>
+  <textarea id="bdays" style="min-height:80px" placeholder="Molly 03-14&#10;Justin 07-02"></textarea>
+  <button class="go" id="saveBdays">Save birthdays</button>
+</div>
+
+<div class="card">
+  <h2>Sunrise and sunset</h2>
+  <p class="note">The clock counts down to the next sunrise or sunset, worked out for Boise until you send where you
+    are (at Burning Man, do this once you arrive).</p>
+  <button class="go" id="where">Use my location</button>
+</div>
+
 <div class="card">
   <h2>Lights</h2>
   <div class="row">
@@ -150,6 +218,21 @@ function heard(line) {
     parts.slice(1).forEach((name, k) => { patterns[first + k] = name; });
     $('pattern').innerHTML = patterns.map((n, i) => `<option value="${i}">${i}  ${n}</option>`).join('');
     $('pattern').value = showing;
+  } else if (line.startsWith('alert ')) {
+    const div = document.createElement('div');
+    div.textContent = new Date().toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}) + '  ' + line.slice(6);
+    $('alerts').prepend(div);
+    $('alertsCard').hidden = false;
+    say(line.slice(6));
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  } else if (line === 'bounce end') {
+    showBounces();
+  } else if (line.startsWith('bounce ')) {
+    const text = line.slice(7);
+    const i = parseInt(text, 10);
+    const f = text.slice(text.indexOf(',') + 1).split(',');
+    bounces[i] = {start: +f[0], seconds: +f[1], count: +f[2], pace: +f[3], top: +f[4], power: +f[5],
+                  rhythm: +f[6], run: +f[7], rating: +f[8], emoji: +f[9], comment: f.slice(10).join(',')};
   } else if (line.startsWith('error')) {
     say('The watch said: ' + line);
   }
@@ -286,6 +369,67 @@ $('follow').onclick = () => {
   following = setInterval(lookUp, 10000);
   $('follow').textContent = 'Stop following';
 };
+$('shout').onclick = () => send('shout');
+const clean = (t) => t.replace(/[|\n]/g, ' ').trim();
+$('saveLost').onclick = () => send('lost ' + ['lostName', 'lostPhone', 'lostEmail', 'lostCamp']
+  .map((id) => clean($(id).value)).join('|'));
+$('timerMinutes').onchange = () => { $('timerCustom').hidden = $('timerMinutes').value !== 'custom'; };
+$('addTimer').onclick = () => {
+  const minutes = $('timerMinutes').value === 'custom' ? parseInt($('timerCustom').value, 10)
+                                                       : parseInt($('timerMinutes').value, 10);
+  if (!(minutes >= 1 && minutes <= 720)) { say('Pick a time from 1 to 720 minutes'); return; }
+  send(`timer ${clean($('timerName').value) || 'Timer'} ${minutes}`);
+  say('Timer started');
+};
+$('sendMeet').onclick = () => { if (clean($('meet').value)) send('meet ' + clean($('meet').value)); };
+$('saveBdays').onclick = () => send('bdays ' + $('bdays').value.split('\n').map(clean).filter((l) => l).join('|'));
+$('where').onclick = () => {
+  if (!navigator.geolocation) { say('This browser cannot share your location'); return; }
+  navigator.geolocation.getCurrentPosition(
+    (p) => { send(`where ${p.coords.latitude.toFixed(4)} ${p.coords.longitude.toFixed(4)}`); say('Location sent'); },
+    (e) => say('No location: ' + e.message));
+};
+
+// Bounce Sesh: the history from the watch, with emoji and comments to edit.
+const EMOJI = ['\u2764\ufe0f', '\ud83d\udd25', '\u2b50', '\ud83d\ude02', '\ud83d\ude2e', '\ud83d\udca6',
+               '\ud83d\udc51', '\ud83d\udcaf'];
+let bounces = [];
+$('loadBounce').onclick = () => { bounces = []; $('bounces').textContent = 'Loading...'; send('bounce list'); };
+function showBounces() {
+  const box = $('bounces');
+  box.innerHTML = '';
+  if (!bounces.length) { box.textContent = 'No sessions yet.'; return; }
+  const total = bounces.reduce((a, b) => a + b.count, 0);
+  const time = bounces.reduce((a, b) => a + b.seconds, 0);
+  const sum = document.createElement('p');
+  sum.className = 'note';
+  sum.textContent = `${bounces.length} sessions, ${total} bounces, ${Math.round(time / 60)} minutes in all. ` +
+                    `Best: ${Math.max(...bounces.map((b) => b.rating))}/10.`;
+  box.append(sum);
+  bounces.forEach((b, i) => {
+    const when = b.start > 0 ? new Date(b.start * 1000).toLocaleString([], {timeZone: 'UTC', weekday: 'short',
+      month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) : 'No date';
+    const card = document.createElement('div');
+    card.style.cssText = 'border-top:1px solid #334;padding-top:8px;margin-top:8px';
+    card.innerHTML = `<b>${when}</b> - <b>${b.rating}/10</b><br>
+      <span class="note">${b.count} bounces in ${Math.floor(b.seconds / 60)}:${String(b.seconds % 60).padStart(2, '0')},
+      pace ${b.pace}/min (top ${b.top}), power ${b.power}, rhythm ${b.rhythm}, longest run ${b.run}s</span>`;
+    const pick = document.createElement('select');
+    pick.innerHTML = '<option value="-1">No emoji</option>' + EMOJI.map((e, k) => `<option value="${k}">${e}</option>`).join('');
+    pick.value = b.emoji;
+    const note = document.createElement('input');
+    note.maxLength = 40;
+    note.placeholder = 'Comment';
+    note.value = b.comment;
+    const save = document.createElement('button');
+    save.className = 'go';
+    save.textContent = 'Save';
+    save.onclick = () => { send(`bounce note ${i} ${pick.value} ${clean(note.value).replace(/,/g, ';')}`); say('Saved'); };
+    card.append(pick, note, save);
+    box.append(card);
+  });
+}
+
 $('saveEars').onclick = () => send('ears ' + $('ears').value);
 $('sets').value = localStorage.getItem('sets') || '';
 </script>

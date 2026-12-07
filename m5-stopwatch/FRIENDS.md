@@ -58,11 +58,16 @@ It starts on the **clock**. Tap it, or press a button, for the menu.
   its group. **Hold A** goes back to the menu. **Hold B** is brightness.
 - **Settings** (at the bottom of the menu): brightness, dark or light look,
   silent (no pop-ups), Bluetooth, Wi-Fi, crew sync, ear warnings, 12 or 24
-  hour clock, whether to start on the clock or the last app, and the battery.
+  hour clock, whether to start on the clock or the last app, the fall
+  alert, crew messages, the battery saver, and the battery.
+- **Hold A and B together for 2 seconds, anywhere, to ask your crew for
+  help.** Do it again to cancel.
 - The phone remote can switch patterns too, and pick one from a list.
 
 The menu groups everything: Beat Shows, Just for Fun, For Molly, Justin's
-Originals, Crew, Festival, Wellness (Breathe, Meditate, Ear Guard) and Boise.
+Originals, Crew (radar, Find, Messages, If Lost), Party Games (Fun Meter,
+Dance Score, Bounce Sesh), Festival (Set Times, Timers, Stopwatch), Wellness
+(Breathe, Meditate, Ear Guard, Tally) and Boise.
 Previews of each are in the [README](README.md#visualizers-only).
 
 With **just the visualizers**, B is the next pattern, A the previous, and
@@ -94,6 +99,49 @@ needed.
 - **Sync your lights:** tap **SYNC** at the bottom of the Crew screen. With
   sync on, when anyone in the crew changes pattern, everyone with sync on
   changes too. Sync keeps the radio on, which uses more battery.
+- **Hot and cold:** **Find** shows how close one friend is, filling up and
+  turning red as you get nearer. Tap the sides to pick who. **SHOUT** makes
+  their watch strobe so you can spot it.
+- **Messages:** send a ready-made message (Where are you?, I'm OK, You OK?,
+  Meet at camp, On my way, Need water, Leaving soon, Come dance!, Love you,
+  Bathroom run) to one friend or everyone. Tap the top for who, the arrows
+  for what, then SEND.
+- **Help:** hold **A and B together** for 2 seconds. Every crew watch in
+  range shows "(your name) NEEDS HELP" and how close you are, even on Silent,
+  until you hold A and B again. Open **Find** to walk toward someone who
+  needs help.
+- **Meet-up spot:** type one on the phone page and it pops up on every crew
+  watch.
+
+## If it falls off
+
+On the phone page, fill in **If lost, return to** (name, phone, email,
+camp). It's in the **If Lost** app, and your camp shows on the clock. If the
+watch drops and then lies still, your crew's watches say so, and after a
+minute it shows those details by itself until someone presses a button. If
+you lose it, **Find my watch** on the phone page (when it's in Bluetooth
+range) or **SHOUT** on a friend's **Find** makes it strobe. The fall alert
+can be fooled now and then; turn it off in Settings if it bothers you.
+
+## Timers, Bounce Sesh and the rest
+
+- **Timers** (Festival): up to ten at once, each with a name. Tap **+**, type
+  a name (up to 10 letters), press B, then tap a time on the dial (5 minutes
+  to 2 hours) or turn it with a finger for any time, and tap START. Tap a
+  timer to pause it, hold it to delete it. They can be started from the
+  phone page too.
+- **Bounce Sesh** (Party Games): counts thrusts or bounces, rates the session
+  and keeps a history with dates. Tap an emoji to tag it; add comments on the
+  phone page under **Bounce Sesh history**. It only counts while it's on the
+  screen.
+- **Fun Meter**: set your fun from 1 to 10. At 10, dance hard and it goes to
+  11.
+- **Tally** (Wellness): water, drinks, gifts given and got. It nags you to
+  drink water if you haven't counted any for an hour.
+- **Stopwatch** (Festival), with laps.
+- The clock also shows your camp, the next sunrise or sunset (tap **Use my
+  location** on the phone page once you arrive) and the moon. There are
+  Easter eggs: try the clock at 14:14 and 11:11, upside down, and shaken.
 
 ## Look after yourself
 
@@ -144,7 +192,9 @@ plane is landing in Boise next.
 ## Battery
 
 The battery is small (450 mAh). Things that use the most: high brightness,
-crew sync left on, and Boise Arrivals using Wi-Fi. Turning Bluetooth off in
+crew sync or crew messages left on (they keep the radio on), and Boise
+Arrivals using Wi-Fi. The battery saver (on unless you turn it off) dims the
+screen below 20%. Turning Bluetooth off in
 Settings saves a little when you don't need the phone. The battery level is
 in the top row of the clock and menus. Nobody has timed it yet.
 

@@ -130,7 +130,9 @@ Privacy > Microphone > "Allow desktop apps to access your microphone".
 ## Totem OS (the full build)
 
 Everything above, organised into menus, plus a clock, settings, Molly's
-breathing and meditation apps, and the party tools.
+breathing and meditation apps, the party tools, crew messages and a help
+button, a lost-and-found mode, timers, Bounce Sesh, a fun meter and a pile of
+Easter eggs.
 
 | | |
 |---|---|
@@ -138,6 +140,16 @@ breathing and meditation apps, and the party tools.
 | **The clock** is home: time, date, battery and what's connected. Tap it for the menu. | **The menus**: the home menu, a category, an app, then back out. |
 | ![Settings](previews/totem-os/settings.gif) | ![Breathe](previews/totem-os/breathe.gif) |
 | **Settings**, switching to the light theme and turning on Silent. | **Breathe**, for Molly. |
+| ![Timers](previews/totem-os/timers.gif) | ![Bounce Sesh](previews/totem-os/bounce-sesh.gif) |
+| **Timers**: John, Molly and Justin's, then adding one with the dial. | **Bounce Sesh**: start, count, stop, rate, tag with an emoji. |
+| ![Fun Meter](previews/totem-os/fun-meter.gif) | ![Find](previews/totem-os/find.gif) |
+| **Fun Meter**: up to 10, then dancing hard cracks it to 11. | **Find**: hotter and colder, and SHOUT. |
+| ![Messages](previews/totem-os/messages.gif) | ![Help](previews/totem-os/help.gif) |
+| **Messages**: pick who and what, send; Molly answers. | **Help**: Molly asks for help, then you do (hold A + B). |
+| ![Lost](previews/totem-os/lost.gif) | ![Easter eggs](previews/totem-os/easter-eggs.gif) |
+| **Lost**: it falls off, lies still a minute, then says whose it is. | **Easter eggs**, all nine. |
+| ![Stopwatch](previews/totem-os/stopwatch.gif) | ![Tally](previews/totem-os/tally.gif) |
+| **Stopwatch**, with laps. | **Tally**: water, drinks and gifts. |
 
 ### How to use it
 
@@ -146,6 +158,7 @@ breathing and meditation apps, and the party tools.
 | The clock | Opens the menu | Opens the menu | Brightness | Opens the menu |
 | A menu | Opens that row (or drag to scroll) | Moves down or up | Opens the highlighted row | Back |
 | An app or light show | Goes to the app (some react to touch) | Next or previous in its group | Brightness | Back to its menu |
+| Anywhere | | | Hold **A and B together** for 2 seconds: **ask the crew for help** (again to cancel) | |
 
 Holding A from the home menu goes back to the clock. The watch starts on the
 clock; Settings can make it start on the last app instead.
@@ -159,9 +172,10 @@ clock; Settings can make it start on the last app instead.
 | Just for Fun | The Burn, Banana, Hot Dog, Eye |
 | For Molly | Patterns 16 to 25 |
 | Justin's Originals | Patterns 0 to 8 |
-| Crew | Find my crew and crew sync |
-| Festival | Set Times, Dance Score |
-| Wellness | Breathe, Meditate, Ear Guard |
+| Crew | Crew (radar and sync), Find, Messages, If Lost |
+| Party Games | Fun Meter, Dance Score, Bounce Sesh |
+| Festival | Set Times, Timers, Stopwatch |
+| Wellness | Breathe, Meditate, Ear Guard, Tally |
 | Boise | Boise Arrivals, Gate B14 |
 | Settings | See below |
 
@@ -178,6 +192,9 @@ clock; Settings can make it start on the last app instead.
 | Ear warnings | The "earplugs?" warnings, once calibrated on the phone page |
 | Clock | 12-hour or 24-hour |
 | Start with | The clock, or the last app |
+| Fall alert | On: if the watch drops and lies still, the crew and the phone page are told, and after a minute it shows who to return it to. Turn it off if it ever goes off by mistake. |
+| Crew messages | On: the crew radio stays on so messages, help calls and meet-up spots reach you in any app. Off saves battery; you then only hear the crew in the crew apps. |
+| Battery saver | On: dims to 30% below 20% battery. A warning shows at 10% either way. |
 | Battery | How full, and whether it's charging (also always in the top row) |
 | About | Totem OS, on Justin Belcher's Stopwatch |
 
@@ -191,9 +208,14 @@ music and keep the microphone off. Everything else reacts to the beat.
 
 | # | App | What it does |
 |---|---|---|
-| 36 | [Clock](previews/totem-os/clock.gif) | The time and date, with a dot sweeping round for the seconds. It gets the time from the phone page each time the phone connects. |
+| 36 | [Clock](previews/totem-os/clock.gif) | The time and date, with a dot sweeping round for the seconds. Under the date: your camp (from "If lost" on the phone page), how long to the next sunrise or sunset, and the moon's phase. It gets the time from the phone page each time the phone connects. |
 | 37 | [Breathe](previews/totem-os/breathe.gif) | For Molly: a lotus opens as you breathe in and closes as you breathe out, with the words and a countdown. Tap to change the rhythm: Calm (in 4, out 6), Box (4, hold 4, out 4, hold 4) or 4-7-8. |
 | 38 | [Meditate](previews/totem-os/meditate.gif) | For Molly: a meditation timer. Tap the left or right to choose 1 to 30 minutes, the middle to begin or pause. A ring of light empties round a softly breathing glow; at the end a lotus blooms and the screen gently brightens, a bell for the eyes. |
+| 42 | [Timers](previews/totem-os/timers.gif) | Up to ten named countdowns at once ("John 1:00", "Molly 1:00", "Justin 0:30"). Tap **+**, type a name of up to 10 letters, press B, then tap one of the times round the dial (5, 15, 30, 45 minutes, 1, 1:15, 1:30, 1:45, 2 hours) or turn the dial with a finger for any time up to 12 hours, and tap START. In the list, tap a timer to pause it, hold it to delete it. They keep running in any app (and while the watch is off, once the clock is set), and pop up "Time's up!" when done. Can also be started from the phone page. |
+| 43 | [Fun Meter](previews/totem-os/fun-meter.gif) | How much fun you're having, 1 to 10: tap the middle's left or right side, or put a finger on the dial. Cool blue at 1 to hot red at 10, pulsing on the beat. At 10, dance hard for three seconds and it cracks open to **11**, with sparks and THIS ONE GOES TO 11. The crew sees your level on Find. |
+| 44 | [Bounce Sesh](previews/totem-os/bounce-sesh.gif) | Counts thrusts or bounces from the motion sensor. Tap START, hold the screen (or press a button) to stop. Shows the count, time and pace live, then rates the session out of 10 (from "Just stretching" to "LEGENDARY") with its pace, top pace, power, rhythm and longest run. Tag it with an emoji (heart, fire, star, laugh, wow, sweat, crown, 100); add a comment on the phone page. History keeps the last 40, with the date and time. It only counts while it's on screen. |
+| 45 | [Stopwatch](previews/totem-os/stopwatch.gif) | Tap the middle to start and stop, the bottom for a lap or to reset. Keeps running in other apps. The ring pulses on the beat. |
+| 46 | [Tally](previews/totem-os/tally.gif) | Four counters for the night: water, drinks, gifts given, gifts got. Tap to add one, hold to take one off. If no water's been counted for an hour it reminds you to drink some. Resets 12 hours after the last change. |
 
 ### Party tools
 
@@ -207,7 +229,24 @@ through bodies and pockets.
 
 | # | Pattern | What it does |
 |---|---|---|
+| 40 | [Find](previews/totem-os/find.gif) | **Hot and cold** for one crew member: the arc fills and turns from blue to red as you get closer (from their radio signal, so it's rough and can't tell which way). Tap the left or right to choose who. **SHOUT** makes their watch strobe and flash HERE! for 30 seconds. Anyone who has asked for help, or whose watch is lost, comes first. |
+| 41 | [Messages](previews/totem-os/messages.gif) | Ready-made messages to one friend or the whole crew: Where are you?, I'm OK, You OK?, Meet at camp, On my way, Need water, Leaving soon, Come dance!, Love you, Bathroom run. Tap the top to choose who, the arrows for the message, SEND. What comes in pops up on any app and is listed below. |
+| 39 | [If Lost](previews/totem-os/lost.gif) | "If found, please return to": your name, phone, email and camp, typed on the phone page. It also shows by itself if the watch falls off (see the fall alert in Settings). Not beat-reactive: it should be easy to read. |
 | 31 | [Crew](previews/party-tools/31-crew.gif) | **Find my crew**: a radar showing friends' names, closer to the middle the closer they are (it can tell how near, not which way). Tap **Call crew** at the top and every crew watch flashes "(your name) is looking for the crew!" Tap **Sync** at the bottom to turn **crew sync** on: then when anyone changes pattern, every crew watch with sync on changes too. The rings pulse on the beat. |
+
+**Help button**: hold A and B together for two seconds, anywhere. Every
+crew watch in range shows "(your name) NEEDS HELP" with how close you are,
+again every 20 seconds and even on Silent, until you hold A and B again; a
+red ring shows on your own watch while it's on. Open **Find** to walk
+toward them.
+
+**Meet-up spot**: type one on the phone page and it pops up on every crew
+watch.
+
+**Fall alert**: if the watch drops (a moment of falling, a knock, then lying
+still), the crew's watches say so, and the phone page if it's open. After a
+minute lying still it shows the If Lost screen until a button is pressed.
+It can be fooled, so it can be turned off in Settings.
 
 #### Look after yourself
 
@@ -222,6 +261,21 @@ through bodies and pockets.
 |---|---|---|
 | 34 | [Set Times](previews/party-tools/34-set-times.gif) | The time, who's on now and who's up next on each stage, with a countdown ring that fills over the last hour before the next set and glows on the beat. Paste the schedule in on the phone page. |
 
+#### Easter eggs
+
+| Egg | How to find it |
+|---|---|
+| Gate B14 | The clock at 14:14 lights up the gate sign. |
+| 11:11 | The clock sparkles: make a wish. |
+| G'day mate | Turn the watch upside down on the clock. |
+| Fortune | Shake the watch on the clock. |
+| Birthdays | Add them on the phone page; the clock wishes them happy birthday all day. |
+| Burn night | On the Saturday before Labor Day the clock says BURN NIGHT and The Burn burns every 16 beats instead of 48. |
+| Fourth of July | For ten seconds at the top of each hour, hot dogs rain down over whatever is showing. |
+| Mega Banana | Press B B A A B A on the clock (the first B opens the menu; keep going). Any button goes back. |
+| Banana for scale | Tap Dance Score 11 times quickly. |
+| These go to 11 | When 11 of the crew are in range: THIS ONE GOES TO 11. And the Fun Meter, of course. |
+
 #### Boise
 
 | # | Pattern | What it does |
@@ -235,8 +289,12 @@ feed of the radio beacons planes send out. The preview uses a pretend flight.
 
 A web page that talks to the watch over Bluetooth: next and previous pattern,
 pick one from a list, brightness, your name, your crew code, crew sync, call
-the crew, set times, the clock, the Boise flight, and the ear guard's
-calibration. Its **Follow flights** switch looks the flight up on the phone
+the crew, set times, the clock, the Boise flight, the ear guard's
+calibration, **Find my watch** (makes it strobe), **If lost** details,
+timers, a meet-up spot for the crew, birthdays, your location (for sunrise
+and sunset), and the **Bounce Sesh** history with emoji and comments. What
+the watch has to tell you (a crew member needs help, a fall, time's up) shows
+at the top while it's connected. Its **Follow flights** switch looks the flight up on the phone
 and passes it to the watch, so no hotspot is needed; keep the page open
 while it follows. It's [`web/phone/index.html`](web/phone/index.html), online
 with the installer (see [the guide for friends](FRIENDS.md)). On an iPhone it
@@ -250,7 +308,8 @@ The same steps as for the visualizers, with
 and its **Stopwatch Simulator** folder. The arrow keys are the two buttons
 (Right is B, Left is A), held or pressed as in [How to use it](#how-to-use-it),
 and a click is a tap. In the simulator a pretend crew (Molly and Justin) is
-always near.
+always near. Press both arrow keys together for two seconds for the help
+button.
 
 ## For builders
 

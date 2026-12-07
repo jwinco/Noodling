@@ -26,7 +26,7 @@ void tearDown() {}
 static void test_a_message_survives_the_radio() {
   fx::CrewMessage m = from("Molly", 27, 5, true);
   m.calls = 3;
-  uint8_t packet[64];
+  uint8_t packet[128];
   const size_t n = fx::encodeCrew(m, packet, sizeof(packet));
   TEST_ASSERT_EQUAL(fx::kCrewMessageSize, n);
   fx::CrewMessage back;
@@ -125,6 +125,98 @@ static void test_a_call_is_reported_once() {
   TEST_ASSERT_NULL(crew.newCall());
 }
 
+static void test_new_fields_survive_the_radio() {
+  fx::CrewMessage m = from("Amy", 1, 1, false);
+  m.help = true;
+  m.fun = 11;
+  m.falls = 4;
+  m.shoutTo = 77;
+  m.notes = 9;
+  m.note = 3;
+  std::strcpy(m.meet, "Center Camp 2AM");
+  m.meets = 2;
+  uint8_t packet[128];
+  const size_t n = fx::encodeCrew(m, packet, sizeof(packet));
+  fx::CrewMessage back;
+  TEST_ASSERT_TRUE(fx::decodeCrew(packet, n, &back));
+  TEST_ASSERT_TRUE(back.help);
+  TEST_ASSERT_FALSE(back.lost);
+  TEST_ASSERT_EQUAL(11, back.fun);
+  TEST_ASSERT_EQUAL(4, back.falls);
+  TEST_ASSERT_EQUAL_UINT32(77, back.shoutTo);
+  TEST_ASSERT_EQUAL(3, back.note);
+  TEST_ASSERT_EQUAL_STRING("Center Camp 2AM", back.meet);
+  TEST_ASSERT_EQUAL(2, back.meets);
+}
+
+// Amy's watch says what mine sends, as if over the radio.
+static void relay(fx::Crew& sender, const char* name, fx::Crew& receiver, const uint8_t senderId[6]) {
+  uint8_t packet[128];
+  const size_t n = fx::encodeCrew(sender.message(name), packet, sizeof(packet));
+  fx::CrewMessage m;
+  TEST_ASSERT_TRUE(fx::decodeCrew(packet, n, &m));
+  receiver.hear(senderId, -60, m);
+}
+
+static void test_events_reach_the_right_watch() {
+  fx::Crew amy, ben, me;
+  amy.reset(kAmy, "B14", 0);
+  ben.reset(kBen, "B14", 0);
+  me.reset(kMe, "B14", 0);
+  relay(me, "Me", amy, kMe);  // they meet
+  relay(me, "Me", ben, kMe);
+  relay(amy, "Amy", me, kAmy);
+  relay(ben, "Ben", me, kBen);
+  fx::CrewEvent e;
+  TEST_ASSERT_FALSE(amy.nextEvent(&e));
+
+  me.fell();
+  me.shout(0);           // only Amy should strobe
+  me.sendNote(1, 2);     // "You OK?" to Ben only
+  me.setMeet("The Man");
+  me.setHelp(true);
+  relay(me, "Me", amy, kMe);
+  relay(me, "Me", ben, kMe);
+
+  TEST_ASSERT_TRUE(amy.nextEvent(&e));
+  TEST_ASSERT_EQUAL(fx::CrewEvent::Kind::Fell, e.kind);
+  TEST_ASSERT_EQUAL_STRING("Me", e.name);
+  TEST_ASSERT_TRUE(amy.nextEvent(&e));
+  TEST_ASSERT_EQUAL(fx::CrewEvent::Kind::Shout, e.kind);
+  TEST_ASSERT_TRUE(amy.nextEvent(&e));
+  TEST_ASSERT_EQUAL(fx::CrewEvent::Kind::Meet, e.kind);
+  TEST_ASSERT_EQUAL_STRING("The Man", e.text);
+  TEST_ASSERT_TRUE(amy.nextEvent(&e));
+  TEST_ASSERT_EQUAL(fx::CrewEvent::Kind::Help, e.kind);
+  TEST_ASSERT_FALSE(amy.nextEvent(&e));
+
+  TEST_ASSERT_TRUE(ben.nextEvent(&e));  // fell
+  TEST_ASSERT_TRUE(ben.nextEvent(&e));
+  TEST_ASSERT_EQUAL(fx::CrewEvent::Kind::Note, e.kind);
+  TEST_ASSERT_EQUAL_STRING("You OK?", e.text);
+
+  // Hearing the same message again says nothing new.
+  relay(me, "Me", amy, kMe);
+  TEST_ASSERT_FALSE(amy.nextEvent(&e));
+  me.setHelp(false);
+  relay(me, "Me", amy, kMe);
+  TEST_ASSERT_TRUE(amy.nextEvent(&e));
+  TEST_ASSERT_EQUAL(fx::CrewEvent::Kind::HelpOver, e.kind);
+}
+
+static void test_help_is_news_even_to_a_new_friend() {
+  fx::Crew me;
+  me.reset(kMe, "B14", 0);
+  fx::CrewMessage m = from("Amy", 0, 0, false);
+  m.help = true;
+  m.falls = 3;  // an old fall is not
+  me.hear(kAmy, -60, m);
+  fx::CrewEvent e;
+  TEST_ASSERT_TRUE(me.nextEvent(&e));
+  TEST_ASSERT_EQUAL(fx::CrewEvent::Kind::Help, e.kind);
+  TEST_ASSERT_FALSE(me.nextEvent(&e));
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_a_message_survives_the_radio);
@@ -136,5 +228,8 @@ int main(int, char**) {
   RUN_TEST(test_no_following_without_sync_on_both);
   RUN_TEST(test_ties_go_to_the_higher_id);
   RUN_TEST(test_a_call_is_reported_once);
+  RUN_TEST(test_new_fields_survive_the_radio);
+  RUN_TEST(test_events_reach_the_right_watch);
+  RUN_TEST(test_help_is_news_even_to_a_new_friend);
   return UNITY_END();
 }

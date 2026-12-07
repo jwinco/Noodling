@@ -1,8 +1,11 @@
 #include "app/App.h"
 
+#include <cmath>
 #include <cstdio>
 #include <cstring>
 
+#include "fx/sky.h"
+#include "os/AppKit.h"
 #include "os/Theme.h"
 #include "patterns/registry.h"
 #include "platform/Platform.h"
@@ -28,11 +31,18 @@ constexpr char kNameKey[] = "name";
 constexpr char kStartLastKey[] = "startLast";
 constexpr char kLastAppKey[] = "lastApp";
 
+// Holding A and B together this long asks the crew for help, or cancels it.
+constexpr float kHelpHold = 2.0f;
+
+// The battery saver dims to this below kLowBattery percent.
+constexpr int kSaverBrightness = 30;
+constexpr int kLowBattery = 20;
+
 // The menu's lists, and the rows of Settings.
 enum MenuKind { kHome, kCategoryMenu, kSettings };
 enum SettingRow {
   kRowBrightness, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowSync, kRowEars,
-  kRowClock, kRowStart, kRowBattery, kRowAbout, kSettingRows
+  kRowClock, kRowStart, kRowFall, kRowCrewAlerts, kRowSaver, kRowBattery, kRowAbout, kSettingRows
 };
 }  // namespace
 
@@ -189,6 +199,10 @@ void App::fillSettings() {
                 !party_.earCalibrated() ? "Set up on the phone page" : (info.earAlerts ? "On" : "Off"), 0.08f);
   menu_.setItem(kRowClock, "Clock", info.clock24 ? "24-hour" : "12-hour", 0.55f);
   menu_.setItem(kRowStart, "Start with", startLast_ ? "The last app" : "The Clock", 0.30f);
+  menu_.setItem(kRowFall, "Fall alert", info.fallAlert ? "On - tells the crew if it falls" : "Off", 0.02f);
+  menu_.setItem(kRowCrewAlerts, "Crew messages",
+                info.crewAlerts ? "On - radio stays on (uses battery)" : "Off - only in crew apps", 0.42f);
+  menu_.setItem(kRowSaver, "Battery saver", info.batterySaver ? "On - dims below 20%" : "Off", 0.36f);
   if (info.battery < 0) {
     std::snprintf(text, sizeof(text), "Unknown");
   } else {
@@ -259,6 +273,9 @@ void App::menuPicked(int row) {
         if (party_.earCalibrated()) party_.setEarAlerts(!info.earAlerts);
         break;
       case kRowClock: party_.setClock24(!info.clock24); break;
+      case kRowFall: party_.setFallAlert(!info.fallAlert); break;
+      case kRowCrewAlerts: party_.setCrewAlerts(!info.crewAlerts); break;
+      case kRowSaver: party_.setBatterySaver(!info.batterySaver); break;
       case kRowStart:
         startLast_ = !startLast_;
         platform::saveSetting(kStartLastKey, startLast_ ? 1 : 0);
@@ -424,6 +441,48 @@ void App::drawNoMicrophone() {
   canvas_.drawString("No microphone", canvas_.width() / 2, canvas_.height() / 2);
 }
 
+#ifndef TOTEM_VISUALIZERS_ONLY
+// The panel's brightness each frame: full while strobing to be found, dimmed
+// by the battery saver when low, otherwise as set. Warns once at 10%.
+void App::runPower() {
+  if (screen_ == Screen::Brightness) return;
+  const PartyInfo& info = party_.info();
+  int level = savedBrightness_;
+  const bool low = info.battery >= 0 && info.battery < kLowBattery && !info.charging;
+  if (info.batterySaver && low && level > kSaverBrightness) level = kSaverBrightness;
+  if (info.strobe > 0.0f) level = 100;
+  applyBrightness(level);
+  if (info.battery >= 0 && info.battery <= 10 && !info.charging) {
+    if (!lowWarned_) party_.showAlert("Battery 10%", "Charge me soon", os::hsv(0.0f, 0.9f, 0.8f));
+    lowWarned_ = true;
+  } else if (info.battery > 15 || info.charging) {
+    lowWarned_ = false;
+  }
+}
+
+// The Fourth of July: for ten seconds at the top of each hour, hot dogs rain
+// down over whatever is showing.
+void App::drawHotDogRain(uint32_t now) {
+  const PartyInfo& info = party_.info();
+  if (!info.july4 || !info.timeKnown || info.minute != 0 || info.local.second >= 10) return;
+  const float t = (now - startMs_) * 0.001f;
+  const float W = static_cast<float>(canvas_.width()), H = static_cast<float>(canvas_.height());
+  for (int i = 0; i < 14; ++i) {
+    const float speed = 0.25f + 0.05f * (i % 5);
+    const float x = W * std::fmod(0.07f + i * 0.381f, 1.0f);
+    const float y = std::fmod(t * speed * H + i * H * 0.27f, H * 1.2f) - H * 0.1f;
+    const float tilt = 0.4f * std::sin(t * 2.0f + i);
+    const float r = W * 0.05f;
+    const float dx = r * std::cos(tilt), dy = r * std::sin(tilt);
+    canvas_.drawWideLine(x - dx, y - dy, x + dx, y + dy, r * 0.7f, os::hsv(0.08f, 0.6f, 0.85f));   // the bun
+    canvas_.drawWideLine(x - dx * 1.25f, y - dy * 1.25f, x + dx * 1.25f, y + dy * 1.25f, r * 0.35f,
+                         os::hsv(0.01f, 0.85f, 0.75f));                                             // the dog
+    canvas_.drawWideLine(x - dx * 0.8f, y - dy * 0.8f, x + dx * 0.8f, y + dy * 0.8f, r * 0.08f,
+                         os::hsv(0.14f, 0.95f, 1.0f));                                              // mustard
+  }
+}
+#endif
+
 void App::update() {
   if (!ready_ || pattern_ == nullptr) {
     platform::delay(50);
@@ -435,9 +494,50 @@ void App::update() {
   lastFrameMs_ = now;
 
   const platform::Input input = platform::pollInput();
-  const fx::ButtonEvent a = buttonA_.update(dt, input.buttonA);
-  const fx::ButtonEvent b = buttonB_.update(dt, input.buttonB);
+  fx::ButtonEvent a = buttonA_.update(dt, input.buttonA);
+  fx::ButtonEvent b = buttonB_.update(dt, input.buttonB);
   const TouchInfo touch = {input.touching, input.touchX, input.touchY};
+  int captured = 0;  // a press handed to an app that takes them: 1 for B, -1 for A
+
+#ifndef TOTEM_VISUALIZERS_ONLY
+  // Both buttons held together: the help button. Neither counts on its own
+  // until both are let go.
+  if (input.buttonA && input.buttonB) {
+    buttonA_.reset();
+    buttonB_.reset();
+    a = b = fx::ButtonEvent::None;
+    bothFor_ += dt;
+    if (bothFor_ >= kHelpHold && !helpToggled_) {
+      helpToggled_ = true;
+      party_.toggleHelp();
+    }
+  } else {
+    bothFor_ = 0.0f;
+    helpToggled_ = false;
+  }
+
+  // The secret code, pressed on the Clock or in the menus.
+  if ((screen_ == Screen::Menu || index_ == kClockApp) && screen_ != Screen::Brightness &&
+      (a == fx::ButtonEvent::Click || b == fx::ButtonEvent::Click)) {
+    const size_t n = std::strlen(presses_);
+    if (n + 1 >= sizeof(presses_)) std::memmove(presses_, presses_ + 1, n);
+    const size_t at = std::strlen(presses_);
+    presses_[at] = a == fx::ButtonEvent::Click ? 'A' : 'B';
+    presses_[at + 1] = '\0';
+    if (fx::secretCode(presses_)) {
+      presses_[0] = '\0';
+      category_ = -1;
+      selectPattern(kMegaBanana, true);
+      a = b = fx::ButtonEvent::None;
+    }
+  }
+
+  // Lost: the screen says who to return it to, and any button means found.
+  if (party_.info().lostMode) {
+    if (a != fx::ButtonEvent::None || b != fx::ButtonEvent::None) party_.found();
+    a = b = fx::ButtonEvent::None;
+  }
+#endif
 
   switch (screen_) {
     case Screen::Brightness: {
@@ -461,6 +561,7 @@ void App::update() {
       break;
 #ifndef TOTEM_VISUALIZERS_ONLY
     case Screen::Menu: {
+      if (party_.info().lostMode) break;
       const int step = (b == fx::ButtonEvent::Click ? 1 : 0) - (a == fx::ButtonEvent::Click ? 1 : 0);
       const int picked = menu_.update(dt, touch, step, b == fx::ButtonEvent::Hold);
       if (a == fx::ButtonEvent::Hold) {
@@ -477,6 +578,18 @@ void App::update() {
     case Screen::Pattern: {
       const bool nameTapped = pattern_->usesName() && nameTap_.update(dt, touch.down);
 #ifndef TOTEM_VISUALIZERS_ONLY
+      // An app typing or counting takes the presses itself; holding B is
+      // still brightness.
+      if (pattern_->capturesButtons() && b != fx::ButtonEvent::Hold) {
+        captured = b == fx::ButtonEvent::Click ? 1 : (a != fx::ButtonEvent::None ? -1 : 0);
+        break;
+      }
+      // The secret: any press goes back to the Clock.
+      if (index_ == kMegaBanana && b != fx::ButtonEvent::Hold &&
+          (a != fx::ButtonEvent::None || b != fx::ButtonEvent::None)) {
+        selectPattern(kClockApp, true);
+        break;
+      }
       // On the Clock a tap or a press opens the home menu.
       const bool clockTapped = index_ == kClockApp && clockTap_.update(dt, touch.down);
       if (index_ == kClockApp && b != fx::ButtonEvent::Hold &&
@@ -507,6 +620,12 @@ void App::update() {
 
   if (listening_ && screen_ == Screen::Pattern) hear();
   runParty(dt);
+#ifndef TOTEM_VISUALIZERS_ONLY
+  runPower();
+  const bool lost = party_.info().lostMode;
+  if (lost && !wasLost_) allPatterns()[kLostApp]->begin(canvas_.width(), canvas_.height());
+  wasLost_ = lost;
+#endif
 
   switch (screen_) {
     case Screen::Brightness:
@@ -517,7 +636,12 @@ void App::update() {
       break;
     case Screen::Menu:
 #ifndef TOTEM_VISUALIZERS_ONLY
-      menu_.render(canvas_, os::themeFor(party_.info().lightTheme), party_.info());
+      if (lost) {
+        const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
+        allPatterns()[kLostApp]->render(canvas_, info);
+      } else {
+        menu_.render(canvas_, os::themeFor(party_.info().lightTheme), party_.info());
+      }
       party_.drawAlerts(canvas_);
 #endif
       break;
@@ -526,14 +650,21 @@ void App::update() {
       const fx::Vec3 gravity = pattern_->usesMotion() ? gravity_ : fx::Vec3{0.0f, 1.0f, 0.0f};
 
 #ifdef TOTEM_VISUALIZERS_ONLY
+      (void)captured;  // no app takes the buttons in this build
       const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity, nullptr};
       pattern_->render(canvas_, info);
       if (micMissing_) drawNoMicrophone();
 #else
-      const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity, &party_.info()};
-      pattern_->render(canvas_, info);
+      FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity, &party_.info()};
+      info.button = captured;
+      if (lost) {
+        allPatterns()[kLostApp]->render(canvas_, info);
+      } else {
+        pattern_->render(canvas_, info);
+        if (micMissing_) drawNoMicrophone();
+      }
       party_.afterFrame();
-      if (micMissing_) drawNoMicrophone();
+      drawHotDogRain(now);
       party_.drawAlerts(canvas_);
 #endif
       break;

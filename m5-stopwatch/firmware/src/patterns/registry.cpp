@@ -39,6 +39,15 @@
 #include "patterns/TumblePattern.h"
 #include "patterns/VuMeterPattern.h"
 #include "patterns/WarpTunnelPattern.h"
+#include "patterns/LostPattern.h"
+#include "patterns/FindPattern.h"
+#include "patterns/MessagesPattern.h"
+#include "patterns/TimersPattern.h"
+#include "patterns/FunMeterPattern.h"
+#include "patterns/BounceSeshPattern.h"
+#include "patterns/StopwatchPattern.h"
+#include "patterns/TallyPattern.h"
+#include "patterns/MegaBananaPattern.h"
 
 const std::vector<Pattern*>& allPatterns() {
   static OrbitsPattern orbits;
@@ -80,6 +89,15 @@ const std::vector<Pattern*>& allPatterns() {
   static ClockPattern clock;
   static BreathePattern breathe;
   static MeditatePattern meditate;
+  static LostPattern lost;
+  static FindPattern find;
+  static MessagesPattern messages;
+  static TimersPattern timers;
+  static FunMeterPattern funMeter;
+  static BounceSeshPattern bounceSesh;
+  static StopwatchPattern stopwatch;
+  static TallyPattern tally;
+  static MegaBananaPattern megaBanana;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -121,6 +139,15 @@ const std::vector<Pattern*>& allPatterns() {
       &clock,
       &breathe,
       &meditate,
+      &lost,
+      &find,
+      &messages,
+      &timers,
+      &funMeter,
+      &bounceSesh,
+      &stopwatch,
+      &tally,
+      &megaBanana,
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
   static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
@@ -136,9 +163,10 @@ const std::vector<Category>& allCategories() {
       {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
       {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25}},
       {"Justin's Originals", "Where it all started", 0.55f, {0, 1, 2, 3, 4, 5, 6, 7, 8}},
-      {"Crew", "Find friends, sync lights", 0.45f, {31}},
-      {"Festival", "Set times, dance score", 0.75f, {34, 33}},
-      {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
+      {"Crew", "Find, message, help", 0.45f, {31, 40, 41, 39}},
+      {"Party Games", "Fun meter, dance, bounce", 0.30f, {43, 33, 44}},
+      {"Festival", "Set times, timers", 0.75f, {34, 42, 45}},
+      {"Wellness", "Breathe, meditate, water", 0.50f, {37, 38, 32, 46}},
       {"Boise", "Flights and gate B14", 0.08f, {35, 29}},
   };
   return categories;

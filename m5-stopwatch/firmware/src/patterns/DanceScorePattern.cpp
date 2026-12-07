@@ -93,4 +93,39 @@ void DanceScorePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   canvas.setFont(&fonts::FreeSansBold18pt7b);
   canvas.setTextColor(hsv(turn_ * 0.05f + now * 0.5f, 0.7f, 1.0f));
   canvas.drawString(dance.mood(), static_cast<int>(cx), static_cast<int>(cy + R * 0.33f));
+
+  // Eleven quick taps: a banana, for scale.
+  sinceTap_ += frame.dt;
+  if (frame.touch.down && !wasDown_) {
+    taps_ = sinceTap_ < 0.6f ? taps_ + 1 : 1;
+    sinceTap_ = 0.0f;
+    if (taps_ >= 11) {
+      banana_ = 6.0f;
+      taps_ = 0;
+    }
+  }
+  wasDown_ = frame.touch.down;
+  if (banana_ > 0.0f) {
+    banana_ -= frame.dt;
+    // A big curved banana across the bottom, with a ruler under it.
+    const float bx = cx, by = cy + R * 0.25f, br = R * 0.55f;
+    const float bob = R * 0.03f * pulse;
+    for (int i = 0; i <= 16; ++i) {
+      const float a = 0.55f * kPi - 0.30f * kPi + 0.60f * kPi * i / 16.0f;
+      const float w = R * (0.03f + 0.07f * std::sin(kPi * i / 16.0f));
+      canvas.fillSmoothCircle(bx + br * std::cos(a), by - bob + br * 0.55f * std::sin(a), w,
+                              hsv(0.14f, 0.95f, 1.0f));
+    }
+    canvas.fillSmoothCircle(bx + br * std::cos(0.25f * kPi), by - bob + br * 0.55f * std::sin(0.25f * kPi), R * 0.03f,
+                            hsv(0.07f, 0.8f, 0.4f));
+    const float ry = cy + R * 0.66f;
+    canvas.fillRect(static_cast<int>(cx - R * 0.5f), static_cast<int>(ry), static_cast<int>(R), 4, TFT_WHITE);
+    for (int i = 0; i <= 10; ++i) {
+      const int x = static_cast<int>(cx - R * 0.5f + R * i / 10.0f);
+      canvas.fillRect(x - 1, static_cast<int>(ry) - (i % 5 == 0 ? 10 : 5), 2, i % 5 == 0 ? 10 : 5, TFT_WHITE);
+    }
+    canvas.setFont(&fonts::FreeSansBold9pt7b);
+    canvas.setTextColor(hsv(0.14f, 0.9f, 1.0f));
+    canvas.drawString("banana for scale", static_cast<int>(cx), static_cast<int>(ry + R * 0.12f));
+  }
 }

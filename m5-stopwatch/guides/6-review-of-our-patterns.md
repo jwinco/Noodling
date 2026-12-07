@@ -72,6 +72,14 @@ Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
 | 33 | Dance Score | Steady colour turn; the score hops and sparks fly on the beat, more the harder you dance. |
 | 34 | Set Times | Steady chase round the ring; lit ticks and the clock glow on the beat. |
 | 35 | Boise Arrivals | Header and board lights pulse on the beat; hands over to Gate B14 on landing. |
+| 40 | Find | The hot/cold arc and SHOUT pill pulse on the beat; colour follows closeness, not the music. |
+| 41 | Messages | The SEND pill and the recipient pill glow on the beat. A tool: the beat is a small accent. |
+| 42 | Timers | Each timer's bar and the + button brighten on the beat; the dial's lit arc pulses while setting. |
+| 43 | Fun Meter | The background throbs and the lit segments swell on the beat; the needle eases. At 11 the colours cycle steadily and sparks burst from the 11 on each beat. |
+| 44 | Bounce Sesh | The screen and ring pulse on the beat; the ring also flashes with each counted bounce. |
+| 45 | Stopwatch | The ring thickens and brightens on the beat; the sweep is steady (one turn a minute). |
+| 46 | Tally | The tiles swell slightly on the beat and bump when tapped. |
+| 47 | Mega Banana | Banana's show (peels on the beat) with bananas raining faster on each kick and the title growing on the beat. |
 
 Not beat-reactive, on purpose (the owner's exception, December 2026): the
 Totem OS **Clock** (36), and Molly's **Breathe** (37) and **Meditate** (38).
@@ -81,6 +89,11 @@ glowing colour, no sudden changes. Breathe's lotus opens and closes with a
 smoothstep; Meditate's ring empties steadily and its glow breathes about six
 times a minute.
 
+Also not beat-reactive: **If Lost** (39), so the return details stay still
+and easy to read for whoever finds the watch. The Clock's Easter eggs
+(14:14, 11:11, G'day mate, fortunes, birthdays, burn night) follow the
+Clock: calm, no music.
+
 ## Still to check on the real watch
 
 - Frame rate of the heavy fills: Acid Rings, Healing Aura, Inner Portal,
@@ -88,5 +101,7 @@ times a minute.
 - Whether beats are caught in a loud club (the detector was tuned on the
   simulator's drum loop).
 - How everything looks at the lowest brightness setting.
+- Whether the fall alert goes off from dancing, and whether Bounce Sesh
+  counts right when worn (both were only tried with simulated motion).
 - The light theme of the clock and menus outdoors, and whether the menus'
   small detail text is readable on the watch.

@@ -72,6 +72,29 @@ static void test_too_long_a_line_is_dropped() {
   TEST_ASSERT_EQUAL_STRING("next", reader.line());
 }
 
+static void test_night_out_commands() {
+  char a[] = "timer Big John 75";
+  fx::Command c = fx::parseCommand(a);
+  TEST_ASSERT_EQUAL(fx::CommandType::Timer, c.type);
+  TEST_ASSERT_EQUAL_STRING("Big John", c.text);
+  TEST_ASSERT_EQUAL(75, c.number);
+  char b[] = "timer John";
+  TEST_ASSERT_EQUAL(fx::CommandType::Unknown, fx::parseCommand(b).type);
+  char w[] = "where 40.786 -119.206";
+  c = fx::parseCommand(w);
+  TEST_ASSERT_EQUAL(fx::CommandType::Where, c.type);
+  TEST_ASSERT_EQUAL(40786000, c.number);
+  TEST_ASSERT_EQUAL(-119206000, c.number2);
+  char l[] = "lost Ann|555|a@b.c|Camp";
+  c = fx::parseCommand(l);
+  TEST_ASSERT_EQUAL(fx::CommandType::Lost, c.type);
+  TEST_ASSERT_EQUAL_STRING("Ann|555|a@b.c|Camp", c.text);
+  char m[] = "meet";
+  TEST_ASSERT_EQUAL(fx::CommandType::Unknown, fx::parseCommand(m).type);
+  char s[] = "shout";
+  TEST_ASSERT_EQUAL(fx::CommandType::Shout, fx::parseCommand(s).type);
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_simple_commands);
@@ -79,5 +102,6 @@ int main(int, char**) {
   RUN_TEST(test_text);
   RUN_TEST(test_lines_arrive_in_pieces);
   RUN_TEST(test_too_long_a_line_is_dropped);
+  RUN_TEST(test_night_out_commands);
   return UNITY_END();
 }

@@ -82,7 +82,7 @@ std::map<std::string, std::string> readSettings() {
   std::FILE* f = std::fopen(kSettingsPath, "r");
   if (f == nullptr) return settings;
 
-  char line[128];
+  char line[512];
   while (std::fgets(line, sizeof(line), f) != nullptr) {
     line[std::strcspn(line, "\r\n")] = '\0';
     char* equals = std::strchr(line, '=');
@@ -240,7 +240,8 @@ lgfx::LGFX_Device& display() { return simDisplay(); }
 
 // STOPWATCH_PRESS="<seconds>:<what>,...": presses at those times after start,
 // for recording the menus. <what> is B or A (a short press), HB or HA (a
-// hold), or T<x>/<y> (a tap there).
+// hold), AB (both held for the help button), T<x>/<y> (a tap there) or
+// L<x>/<y> (a finger held there).
 struct ScriptedPress {
   float at;
   char what[16];
@@ -268,13 +269,15 @@ void scriptedInput(Input* input) {
   const float now = (millis() - start) * 0.001f;
   for (const ScriptedPress& p : presses) {
     const bool hold = p.what[0] == 'H';
-    const float length = hold ? 0.9f : 0.12f;
+    const bool both = std::strcmp(p.what, "AB") == 0;
+    const bool longTouch = p.what[0] == 'L';
+    const float length = both ? 2.3f : (longTouch ? 1.3f : (hold ? 0.9f : 0.12f));
     if (now < p.at || now > p.at + length) continue;
     const char key = hold ? p.what[1] : p.what[0];
-    if (key == 'B') input->buttonB = true;
-    if (key == 'A') input->buttonA = true;
+    if (key == 'B' || both) input->buttonB = true;
+    if (key == 'A' || both) input->buttonA = true;
     int x = 0, y = 0;
-    if (key == 'T' && std::sscanf(p.what + 1, "%d/%d", &x, &y) == 2) {
+    if ((key == 'T' || key == 'L') && std::sscanf(p.what + 1, "%d/%d", &x, &y) == 2) {
       input->touching = true;
       input->touchX = x;
       input->touchY = y;
@@ -464,6 +467,41 @@ bool readGravity(fx::Vec3* gravity) {
     constexpr float kTwoPi = 2.0f * 3.14159265f;
     gravity->x += 2.2f * std::sin(kTwoPi * 4.5f * seconds);
     gravity->y += 1.3f * std::sin(kTwoPi * 3.2f * seconds + 1.0f);
+  }
+
+  // STOPWATCH_BOUNCE=<from>-<to> moves it back and forth, as Bounce Sesh
+  // counts, a little over twice a second.
+  static float bounceFrom = 0.0f, bounceTo = 0.0f;
+  static const bool bounceAsked = [] {
+    const char* text = std::getenv("STOPWATCH_BOUNCE");
+    if (text == nullptr) return false;
+    char* end = nullptr;
+    bounceFrom = std::strtof(text, &end);
+    if (end == text || *end != '-') return false;
+    bounceTo = std::strtof(end + 1, nullptr);
+    return bounceTo > bounceFrom;
+  }();
+  if (bounceAsked && seconds >= bounceFrom && seconds < bounceTo) {
+    constexpr float kTwoPi = 2.0f * 3.14159265f;
+    const float speedUp = 1.0f + 0.3f * (seconds - bounceFrom) / (bounceTo - bounceFrom);
+    gravity->z += 0.8f * std::sin(kTwoPi * 2.1f * speedUp * (seconds - bounceFrom));
+  }
+
+  // STOPWATCH_DROP=<seconds> drops it then: a moment falling (no pull), a
+  // knock on landing, then lying still on its back.
+  static const float dropAt = [] {
+    const char* text = std::getenv("STOPWATCH_DROP");
+    return text != nullptr ? std::strtof(text, nullptr) : -1.0f;
+  }();
+  if (dropAt >= 0.0f && seconds >= dropAt) {
+    const float since = seconds - dropAt;
+    if (since < 0.3f) {
+      *gravity = {0.02f, 0.05f, 0.03f};
+    } else if (since < 0.36f) {
+      *gravity = {0.5f, 3.2f, 1.5f};
+    } else {
+      *gravity = {0.02f, -0.03f, 1.0f};
+    }
   }
   return true;
 }

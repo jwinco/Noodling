@@ -86,6 +86,40 @@ Command parseCommand(char* line) {
       c.type = CommandType::Plane;
       c.text = rest;
     }
+  } else if (std::strcmp(word, "lost") == 0) {
+    c.type = CommandType::Lost;
+    c.text = rest;
+  } else if (std::strcmp(word, "timer") == 0) {
+    // The minutes are the last word; the name is everything before.
+    char* space = std::strrchr(rest, ' ');
+    if (space != nullptr && readInteger(space + 1, &c.number) && c.number > 0 && c.number <= 12 * 60) {
+      *space = '\0';
+      c.type = CommandType::Timer;
+      c.text = trim(rest);
+    }
+  } else if (std::strcmp(word, "bdays") == 0) {
+    c.type = CommandType::Birthdays;
+    c.text = rest;
+  } else if (std::strcmp(word, "meet") == 0) {
+    if (*rest != '\0') {
+      c.type = CommandType::Meet;
+      c.text = rest;
+    }
+  } else if (std::strcmp(word, "where") == 0) {
+    char* end = nullptr;
+    const double lat = std::strtod(rest, &end);
+    char* end2 = nullptr;
+    const double lon = std::strtod(end, &end2);
+    if (end != rest && end2 != end && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180) {
+      c.type = CommandType::Where;
+      c.number = static_cast<long long>(lat * 1e6);
+      c.number2 = static_cast<long long>(lon * 1e6);
+    }
+  } else if (std::strcmp(word, "bounce") == 0) {
+    c.type = CommandType::Bounce;
+    c.text = rest;
+  } else if (std::strcmp(word, "shout") == 0) {
+    c.type = CommandType::Shout;
   } else if (std::strcmp(word, "status") == 0) {
     c.type = CommandType::Status;
   }

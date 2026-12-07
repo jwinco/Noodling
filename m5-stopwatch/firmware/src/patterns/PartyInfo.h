@@ -1,8 +1,24 @@
 #pragma once
 
+#include <cstdint>
+
+#include "fx/bounce.h"
 #include "fx/crew.h"
 #include "fx/flight.h"
 #include "fx/party.h"
+#include "fx/timers.h"
+
+// Water, drinks and gifts, counted on the Tally app.
+struct Tally {
+  int water = 0, drinks = 0, given = 0, got = 0;
+};
+
+// A message from the crew, kept for the Messages app.
+struct InboxNote {
+  char name[fx::kCrewNameLength + 1] = "";
+  char text[fx::kMeetLength + 8] = "";
+  float age = 0.0f;  // seconds since it came
+};
 
 // What the app knows for a night out, handed to every pattern each frame
 // (FrameInfo::party). The app keeps all of it going whatever is showing: the
@@ -51,8 +67,52 @@ struct PartyInfo {
   bool lightTheme = false;         // menus and clock in light colours
   bool clock24 = false;            // 24-hour clock
   fx::LocalTime local;             // the date and time, when timeKnown
+  int64_t localSeconds = 0;        // the same, as seconds since 1970
+
+  // Lost and found.
+  bool fallAlert = true;           // the fall alert is on (Settings)
+  bool crewAlerts = true;          // the crew radio stays on for messages (Settings)
+  bool lostMode = false;           // it fell and has lain still: show who to return it to
+  float strobe = 0.0f;             // seconds left of strobing to be found
+  const char* lostName = "";       // "If lost, return to", from the phone page
+  const char* lostPhone = "";
+  const char* lostEmail = "";
+  const char* lostCamp = "";       // also shown on the clock
+
+  // Help and messages.
+  bool helpOn = false;             // this watch's owner has asked for help
+  static constexpr int kInbox = 6;
+  InboxNote inbox[kInbox];         // newest first
+  int inboxCount = 0;
+  const char* meet = "";           // the latest meet-up spot heard, or sent
+
+  // Apps' own state, kept by the app so it outlasts switching away.
+  fx::TimerList* timers = nullptr;
+  fx::BounceLog* bounces = nullptr;
+  Tally* tally = nullptr;
+  int funLevel = 0;                // 0 (not set) to 11
+
+  // The sky and the calendar, once the time is known.
+  bool sunKnown = false;
+  bool sunRiseNext = false;        // the next sun event is sunrise (else sunset)
+  int sunMinutes = 0;              // minutes until it
+  int sunAt = 0;                   // when, minutes after midnight
+  float moon = 0.0f;               // fx::moonPhase()
+  const char* birthday = "";       // whose birthday it is today, or ""
+  bool burnNight = false;
+  bool july4 = false;
+  bool batterySaver = true;        // dim when low (Settings)
 
   // Asks from the pattern back to the app, acted on after the frame.
   bool toggleSync = false;
   bool callCrew = false;
+  bool toggleHelp = false;
+  int shoutMember = -1;            // strobe this crew member's watch
+  int noteMember = -2;             // send noteIndex to this member, -1 for all
+  int noteIndex = 0;
+  bool timersChanged = false;
+  bool tallyChanged = false;
+  bool bounceAdded = false;        // a new session was added to the history
+  int bounceSaved = -1;            // a session's emoji changed: its index, newest 0
+  bool funChanged = false;
 };

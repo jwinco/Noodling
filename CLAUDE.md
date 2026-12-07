@@ -70,7 +70,25 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `Party` (`setSilent`, `setPhoneOn`, `setLightTheme`, ...) and `PartyInfo`.
   Apps 37 and 38 are Molly's Breathe and Meditate. **The Clock, Breathe and
   Meditate are deliberately not beat-reactive**, the one exception to the
-  beat rule, at the owner's request.
+  beat rule, at the owner's request. If Lost (39) is not either, so it stays
+  easy to read; that one was not asked for, so check with the owner if it
+  matters.
+- Apps 39 to 47 (December 2026): If Lost, Find (hot/cold and SHOUT),
+  Messages (ready-made notes, `fx::crewNote`), Timers, Fun Meter, Bounce
+  Sesh, Stopwatch, Tally, and Mega Banana (47, in no category: the secret
+  code B B A A B A on the clock or in the menus). The crew message is
+  version 2 (`fx/crew.h`): help, lost, fun level, and counters for falls,
+  shouts, notes and meet-ups; `Crew::nextEvent` reports them and
+  `Party::hearCrew` pops them up. Holding A and B together for 2 s is the
+  help button (`App::update`). The fall detector and Bounce counter are
+  `fx/fall.h` and `fx/bounce.h`; timers `fx/timers.h`; sun, moon, birthdays,
+  burn night and the secret code `fx/sky.h`. Apps that read B/A themselves
+  override `Pattern::capturesButtons()` and get `FrameInfo::button`. The
+  Clock's Easter eggs (14:14, 11:11, upside down, shake, birthdays, burn
+  night) are in `ClockPattern.cpp`; the July 4th hot dog rain is
+  `App::drawHotDogRain`. The owner's choices: timer names are typed (up to
+  10 letters), Bounce Sesh is a plain app, no 4:20 egg, the fall alert can
+  be turned off in Settings.
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
   `sim-visualizers`) is just patterns 0 to 30 with flat B/A cycling, no
   menus and no `Party` (`FrameInfo::party` is null there, so light shows 0
@@ -84,12 +102,17 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   prefers those for 30 s over its own Wi-Fi look-ups.
 - In the simulator `STOPWATCH_SCREEN=home|settings|category` opens the
   menus and `STOPWATCH_PRESS="1.5:T233/233,2.6:B,4:HB,9:HA"` scripts presses
-  (B, A, held HB/HA, taps T<x>/<y>, in seconds), for recording menu GIFs into
-  `previews/totem-os/`.
+  (B, A, held HB/HA, AB for both held 2.3 s, taps T<x>/<y>, a held finger
+  L<x>/<y>, in seconds), for recording menu GIFs into `previews/totem-os/`.
+  `STOPWATCH_DROP=<s>` drops the watch then (lost mode follows a minute
+  later), `STOPWATCH_BOUNCE=<from>-<to>` moves it for Bounce Sesh, and
+  `STOPWATCH_CREW_EVENTS="note:3@4,meet@6,help@8-14,fell@10,shout@12,fun:9@2"`
+  has the pretend Molly do things. Screenshot mode runs faster than real
+  time, so allow extra seconds for anything timed (lost mode, timers).
 - `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
   `beat-reactive/` (9 to 15), `for-molly/` (16 to 25), `just-for-fun/` (26 to 30),
   `party-tools/` (31 to 35) and `totem-os/` (the clock, menus, Settings,
-  Breathe, Meditate). Add a GIF there for each new pattern and a row to
+  Breathe, Meditate, apps 39 to 46, help, lost and the Easter eggs). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
 - The owner's computer is a Windows 10 PC. They run the simulator from
   `windows-simulator/Stopwatch-Simulator-Windows.zip`, a ready-made program

@@ -18,6 +18,8 @@ constexpr size_t kLightShowCount = 31;
 
 // Where some of the apps are in allPatterns().
 constexpr size_t kClockApp = 36;
+constexpr size_t kLostApp = 39;
+constexpr size_t kMegaBanana = 47;  // the secret: in no category
 
 // A group of apps in the Totem OS menu. Its apps are indices into
 // allPatterns(), in the order the buttons step through them.
@@ -28,7 +30,8 @@ struct Category {
   std::vector<size_t> apps;
 };
 
-// The menu's categories, top to bottom. Every app is in at least one.
+// The menu's categories, top to bottom. Every app is in at least one,
+// except Mega Banana, which only the secret code opens.
 const std::vector<Category>& allCategories();
 
 // The first category holding `app`, or -1.

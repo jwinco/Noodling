@@ -10,6 +10,16 @@
 //
 // A watch can also call the crew: the others show who is calling, so friends
 // who have lost each other can look for the flashing totem.
+//
+// Every message also carries what the watch has to say to the others, each
+// as a count that goes up once per new thing, so a message missed on the
+// radio is made up by the next one (they come about once a second):
+//  - falls:  its fall alert went off (it may have dropped off its owner)
+//  - shouts: it asks one watch (`shoutTo`) to strobe, to be found
+//  - notes:  a ready-made message (kCrewNotes) to one watch or to all
+//  - meets:  a meet-up spot, typed on the phone page
+// and as plain state: `help` while its owner has asked for help, `lost`
+// while it lies still after a fall, and its fun level.
 #pragma once
 
 #include <cstddef>
@@ -20,6 +30,15 @@ namespace fx {
 constexpr size_t kCrewNameLength = 12;  // as the name screen allows
 constexpr size_t kCrewCodeLength = 12;
 constexpr char kDefaultCrewCode[] = "B14";
+constexpr size_t kMeetLength = 24;
+
+// The ready-made messages, sent by number.
+constexpr int kCrewNoteCount = 10;
+const char* crewNote(int index);
+
+// A short, fixed number for a watch's radio address, used to send something
+// to just that watch.
+uint32_t idHash(const uint8_t id[6]);
 
 // The hash of a crew code, ignoring upper and lower case. Watches with the
 // same code are in the same crew.
@@ -33,10 +52,22 @@ struct CrewMessage {
   uint32_t change = 0;                   // the number of its last pattern change
   bool sync = false;                     // it copies, and offers, pattern changes
   uint32_t calls = 0;                    // how many times it has called the crew
+  bool help = false;                     // its owner has asked for help
+  bool lost = false;                     // it fell and has lain still since
+  uint8_t fun = 0;                       // its fun level, 0 (not set) to 11
+  uint16_t falls = 0;
+  uint32_t shoutTo = 0;                  // idHash() of the watch asked to strobe
+  uint16_t shouts = 0;
+  uint32_t noteTo = 0;                   // idHash() of the watch it is for, 0 for all
+  uint8_t note = 0;                      // crewNote() number
+  uint16_t notes = 0;
+  char meet[kMeetLength + 1] = "";
+  uint16_t meets = 0;
 };
 
 // The size of an encoded message, which fits easily in one radio packet.
-constexpr size_t kCrewMessageSize = 2 + 1 + 4 + kCrewNameLength + 2 + 4 + 1 + 4;
+constexpr size_t kCrewMessageSize =
+    2 + 1 + 4 + kCrewNameLength + 2 + 4 + 1 + 4 + 1 + 1 + 2 + 4 + 2 + 4 + 1 + 2 + kMeetLength + 2;
 
 // Writes `message` into `out`. Returns the bytes written, or 0 if `size` is too
 // small.
@@ -59,6 +90,19 @@ struct CrewMember {
   float rssi = -100.0f;                 // signal strength in dBm, smoothed
   float sinceHeard = 0.0f;              // seconds
   uint32_t calls = 0;                   // its call count when last heard
+  bool help = false;
+  bool lost = false;
+  uint8_t fun = 0;
+  uint16_t falls = 0, shouts = 0, notes = 0, meets = 0;  // as last heard
+  char meet[kMeetLength + 1] = "";
+};
+
+// Something a crew member's watch said, for this one to show.
+struct CrewEvent {
+  enum class Kind { Fell, Shout, Note, Meet, Help, HelpOver };
+  Kind kind = Kind::Fell;
+  char name[kCrewNameLength + 1] = "";   // who
+  char text[kMeetLength + 1] = "";       // Note: the message; Meet: the spot
 };
 
 class Crew {
@@ -91,6 +135,21 @@ class Crew {
   // or nullptr.
   const char* newCall();
 
+  // The next thing a crew member said, oldest first. Returns false when there
+  // is none. A shout counts only when aimed at this watch, and a note only
+  // when sent to it or to all.
+  bool nextEvent(CrewEvent* event);
+
+  // What this watch says.
+  void fell() { ++falls_; }
+  void shout(int member);                    // strobes that member's watch
+  void sendNote(int member, int note);       // member -1 for all
+  void setMeet(const char* spot);
+  void setHelp(bool on) { help_ = on; }
+  void setLost(bool on) { lost_ = on; }
+  void setFun(int level) { fun_ = static_cast<uint8_t>(level < 0 ? 0 : (level > 11 ? 11 : level)); }
+  bool help() const { return help_; }
+
   void setSync(bool on) { sync_ = on; }
   bool sync() const { return sync_; }
   uint32_t crew() const { return crew_; }
@@ -115,6 +174,19 @@ class Crew {
   CrewMember members_[kMaxMembers];
   int count_ = 0;
   int caller_ = -1;
+
+  void pushEvent(CrewEvent::Kind kind, const CrewMember& from, const char* text);
+  static constexpr int kMaxEvents = 8;
+  CrewEvent events_[kMaxEvents];
+  int eventCount_ = 0;
+
+  uint32_t ownHash_ = 0;
+  bool help_ = false, lost_ = false;
+  uint8_t fun_ = 0;
+  uint16_t falls_ = 0, shouts_ = 0, notes_ = 0, meets_ = 0;
+  uint32_t shoutTo_ = 0, noteTo_ = 0;
+  uint8_t note_ = 0;
+  char meet_[kMeetLength + 1] = "";
 };
 
 }  // namespace fx

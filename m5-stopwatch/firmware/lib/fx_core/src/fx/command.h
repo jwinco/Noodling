@@ -21,6 +21,15 @@
 //                           watch needs no Wi-Fi: call sign, latitude,
 //                           longitude, feet, knots, feet a minute, heading,
 //                           and 1 if on the ground (see fx::parsePlane)
+//   lost Ann|208-555-0100|ann@x.com|Sparkle Camp 7:30 & E
+//                           "if lost, return to": name, phone, email, camp
+//   timer John 60           a countdown timer: a name (up to 10 letters) and minutes
+//   bdays Molly 03-14|John 07-02   birthdays, month-day
+//   meet Center Camp 2AM    a meet-up spot, sent to the crew
+//   where 40.786 -119.206   where the watch is, for sunrise and sunset
+//   bounce list             Bounce Sesh's history, a line a session
+//   bounce note 0 1 so good the newest session (0) gets emoji 1 and a comment
+//   shout                   this watch strobes, to be found
 //   status                  ask the watch how it is set up
 #pragma once
 
@@ -44,14 +53,22 @@ enum class CommandType {
   Wifi,
   Ears,
   Plane,
+  Lost,
+  Timer,
+  Birthdays,
+  Meet,
+  Where,
+  Bounce,
+  Shout,
   Status,
 };
 
 struct Command {
   CommandType type = CommandType::Unknown;
-  long long number = 0;   // Pattern, Brightness, Sync (1 on, 0 off), Time (seconds), Ears
-  long long number2 = 0;  // Time: minutes ahead of UTC
-  const char* text = "";  // Name, Crew, Sets, Flight, Plane: what follows the word
+  long long number = 0;   // Pattern, Brightness, Sync (1 on, 0 off), Time (seconds), Ears, Timer
+                          // (minutes), Where (latitude in millionths of a degree)
+  long long number2 = 0;  // Time: minutes ahead of UTC; Where: longitude in millionths
+  const char* text = "";  // what follows the word, for those that take words
   const char* text2 = ""; // Wifi: the password
 };
 
