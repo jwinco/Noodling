@@ -63,3 +63,64 @@ jobs:
             m5-stopwatch/firmware/.pio/build/stopwatch/firmware.bin
             m5-stopwatch/firmware/.pio/build/stopwatch/bootloader.bin
             m5-stopwatch/firmware/.pio/build/stopwatch/partitions.bin
+
+  # Publishes the friends' website on GitHub Pages: the one-click installer
+  # (with the firmware just built) and the phone remote. Only from main.
+  # GitHub Pages has to be switched on once, in the repository's Settings,
+  # Pages, Source: "GitHub Actions". Until then this job skips publishing.
+  website:
+    name: Friends' website
+    needs: firmware
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: m5-stopwatch/web/install
+      - name: Add the startup file and the install list
+        working-directory: m5-stopwatch/web/install
+        run: |
+          # boot_app0.bin comes with the ESP32 Arduino core; it never changes.
+          curl -fsSL -o boot_app0.bin \
+            https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.0/tools/partitions/boot_app0.bin
+          cat > manifest.json <<JSON
+          {
+            "name": "Totem for M5Stack StopWatch",
+            "version": "${GITHUB_SHA::7}",
+            "new_install_prompt_erase": false,
+            "builds": [
+              {
+                "chipFamily": "ESP32-S3",
+                "parts": [
+                  { "path": "bootloader.bin", "offset": 0 },
+                  { "path": "partitions.bin", "offset": 32768 },
+                  { "path": "boot_app0.bin", "offset": 57344 },
+                  { "path": "firmware.bin", "offset": 65536 }
+                ]
+              }
+            ]
+          }
+          JSON
+          ls -la
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: m5-stopwatch/web
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Say where it is
+        run: |
+          if [ "${{ steps.deploy.outcome }}" = "success" ]; then
+            echo "Published at ${{ steps.deploy.outputs.page_url }}"
+          else
+            echo "::notice::Not published: switch GitHub Pages on in Settings, Pages, Source: GitHub Actions."
+          fi

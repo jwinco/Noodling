@@ -9,6 +9,7 @@
 namespace fx {
 class AudioAnalyzer;  // fx/audio.h
 }
+struct PartyInfo;  // patterns/PartyInfo.h
 
 // A finger on the screen, in canvas pixels.
 struct TouchInfo {
@@ -35,6 +36,10 @@ struct FrameInfo {
   // stays at upright and still unless the pattern's usesMotion() returns
   // true.
   fx::Vec3 gravity;
+  // The night-out features: the crew, the ear guard, the dance meter, the
+  // time and set times, and the flight tracker. A pattern may set its asks
+  // (toggleSync, callCrew) for the app to act on.
+  PartyInfo* party;
 };
 
 // One visual pattern. A pattern draws a complete frame into the canvas each
@@ -68,6 +73,14 @@ class Pattern {
 
   // Whether the pattern wants the motion sensor read while it is showing.
   virtual bool usesMotion() const { return false; }
+
+  // Whether the pattern wants the crew radio on while it is showing (it is
+  // also on whenever crew sync is).
+  virtual bool usesCrew() const { return false; }
+
+  // Whether the pattern wants Wi-Fi on while it is showing, to look up
+  // flights.
+  virtual bool usesInternet() const { return false; }
 
   // Whether this is a Name pattern. Derive from NamePattern rather than
   // overriding this.

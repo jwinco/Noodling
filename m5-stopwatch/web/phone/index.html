@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Totem remote</title>
+<style>
+  :root { color-scheme: dark; --pink: #ff4fd8; --cyan: #33e1ff; --amber: #ffb02e; --bg: #0b0b16; --card: #16162a; }
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: var(--bg); color: #eee; }
+  header { padding: 18px 16px 8px; }
+  h1 { margin: 0; font-size: 24px; }
+  h2 { margin: 0 0 8px; font-size: 18px; color: var(--cyan); }
+  .card { background: var(--card); margin: 12px; padding: 14px; border-radius: 14px; }
+  .note { color: #aab; font-size: 14px; }
+  button { font: inherit; border: 0; border-radius: 10px; padding: 10px 14px; margin: 4px 4px 4px 0;
+           background: #2b2b48; color: #fff; }
+  button.big { background: var(--pink); color: #000; font-weight: 700; width: 100%; padding: 14px; }
+  button.go { background: var(--cyan); color: #000; font-weight: 600; }
+  input, select, textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 9px; margin: 4px 0 8px;
+           border-radius: 8px; border: 1px solid #334; background: #0e0e1c; color: #fff; }
+  textarea { min-height: 140px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > * { flex: 1; }
+  #status { font-size: 14px; color: var(--amber); }
+  .off { opacity: 0.45; pointer-events: none; }
+  code { color: var(--amber); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Totem remote</h1>
+  <div id="status">Not connected</div>
+</header>
+
+<div class="card">
+  <button class="big" id="connect">Connect to my watch</button>
+  <p class="note" id="help">
+    Turn on Bluetooth and keep the watch close. Your watch shows up as <b>Totem</b> and your name.<br>
+    <b>iPhone:</b> Safari can't use Bluetooth. Open this page in the free <b>Bluefy</b> app instead.<br>
+    <b>Android, Windows, Mac:</b> use Chrome or Edge.
+  </p>
+</div>
+
+<div id="controls" class="off">
+
+<div class="card">
+  <h2>Lights</h2>
+  <div class="row">
+    <button id="prev">&#9664; Previous</button>
+    <button id="next">Next &#9654;</button>
+  </div>
+  <select id="pattern"><option>Connect to see the patterns</option></select>
+  <label>Brightness <input type="range" id="bright" min="5" max="100" step="5"></label>
+</div>
+
+<div class="card">
+  <h2>Crew</h2>
+  <label>Your name (friends see it on their watches)<input id="name" maxlength="12"></label>
+  <label>Crew code (everyone in your crew types the same one)<input id="crew" maxlength="12"></label>
+  <button class="go" id="saveCrew">Save</button>
+  <div class="row">
+    <button id="syncOn">Sync patterns: ON</button>
+    <button id="syncOff">Sync patterns: OFF</button>
+  </div>
+  <button id="call">Call the crew (their watches flash your name)</button>
+  <p class="note">With sync on, when anyone in the crew changes pattern, every crew watch with sync on changes too.
+    Sync uses more battery.</p>
+</div>
+
+<div class="card">
+  <h2>Set times</h2>
+  <p class="note">One set per line: day, time (24-hour), artist, then <code>@</code> and the stage if you like.</p>
+  <textarea id="sets" placeholder="Fri 21:30 Opener @ Main Stage&#10;Fri 23:00 Headliner @ Main Stage&#10;Sat 0:30 Late Night DJ @ Tent"></textarea>
+  <button class="go" id="saveSets">Send set times</button>
+  <button id="sendTime">Set the watch's clock</button>
+  <p class="note">The clock is set by itself each time you connect.</p>
+</div>
+
+<div class="card">
+  <h2>Boise flight</h2>
+  <label>Flight number, like <code>WN 1234</code> or <code>Alaska 512</code> (empty for any plane landing in Boise)
+    <input id="flight" placeholder="WN 1234"></label>
+  <p class="note">Smaller planes often fly under another code: look the flight up on FlightAware and type the code it
+    shows, like <code>SKW3344</code>.</p>
+  <label>Wi-Fi to look flights up through: usually your phone's hotspot
+    <input id="ssid" placeholder="Hotspot name"></label>
+  <input id="pass" type="password" placeholder="Hotspot password">
+  <button class="go" id="saveFlight">Save</button>
+  <p class="note">Turn your hotspot on, then pick <b>Boise Arrivals</b> on the watch. When the flight lands, the Gate B14
+    party starts.</p>
+</div>
+
+<div class="card">
+  <h2>Ear guard</h2>
+  <p class="note">The watch can only guess how loud it is until you check it once. Put a sound-meter app (like NIOSH SLM)
+    next to the watch on <b>Ear Guard</b>, play music, and compare. If the watch reads 6 lower than the app, add 6 to the
+    number below. Saving it turns on the "earplugs?" warnings.</p>
+  <input id="ears" type="number" value="120" min="60" max="180">
+  <button class="go" id="saveEars">Save and turn on warnings</button>
+</div>
+
+</div>
+
+<div class="card note">
+  Built on Justin Belcher's Stopwatch firmware (github.com/jkbelcher/Stopwatch).
+</div>
+
+<script>
+const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+const RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';   // the watch reads what we write here
+const TX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';   // the watch writes to us here
+let rx = null, incoming = '', patterns = [], showing = '0';
+const $ = (id) => document.getElementById(id);
+const say = (text) => { $('status').textContent = text; };
+
+// Sends one line, in small pieces any phone can carry.
+let queue = Promise.resolve();
+function send(line) {
+  if (!rx) return;
+  const bytes = new TextEncoder().encode(line + '\n');
+  queue = queue.then(async () => {
+    for (let i = 0; i < bytes.length; i += 20) await rx.writeValueWithResponse(bytes.slice(i, i + 20));
+  }).catch((e) => say('Send failed: ' + e.message));
+}
+
+function heard(line) {
+  if (line.startsWith('status ')) {
+    const s = Object.fromEntries(line.slice(7).split('|').map((kv) => kv.split('=')));
+    $('name').value = s.name || '';
+    $('crew').value = s.crew || '';
+    $('bright').value = s.bright || 70;
+    if (s.flight !== undefined) $('flight').value = $('flight').value || s.flight;
+    showing = s.pattern;
+    $('pattern').value = showing;
+    say('Connected. Sync ' + (s.sync === '1' ? 'on' : 'off') + ', ' + s.sets + ' sets loaded' +
+        (s.wifi === '1' ? ', Wi-Fi set' : ''));
+  } else if (line.startsWith('patterns ')) {
+    const parts = line.slice(9).split('|');
+    const first = parseInt(parts[0], 10);
+    parts.slice(1).forEach((name, k) => { patterns[first + k] = name; });
+    $('pattern').innerHTML = patterns.map((n, i) => `<option value="${i}">${i}  ${n}</option>`).join('');
+    $('pattern').value = showing;
+  } else if (line.startsWith('error')) {
+    say('The watch said: ' + line);
+  }
+}
+
+function sendTime() {
+  const now = new Date();
+  send(`time ${Math.floor(now.getTime() / 1000)} ${-now.getTimezoneOffset()}`);
+}
+
+$('connect').onclick = async () => {
+  if (!navigator.bluetooth) {
+    say('This browser cannot use Bluetooth. On iPhone use the Bluefy app; elsewhere use Chrome.');
+    return;
+  }
+  try {
+    say('Looking for your watch...');
+    const device = await navigator.bluetooth.requestDevice({ filters: [{ services: [UART] }] });
+    device.addEventListener('gattserverdisconnected', () => {
+      rx = null;
+      $('controls').classList.add('off');
+      say('Disconnected. Tap Connect to try again.');
+    });
+    const server = await device.gatt.connect();
+    const service = await server.getPrimaryService(UART);
+    rx = await service.getCharacteristic(RX);
+    const tx = await service.getCharacteristic(TX);
+    tx.addEventListener('characteristicvaluechanged', (e) => {
+      incoming += new TextDecoder().decode(e.target.value);
+      let at;
+      while ((at = incoming.indexOf('\n')) >= 0) {
+        heard(incoming.slice(0, at));
+        incoming = incoming.slice(at + 1);
+      }
+    });
+    await tx.startNotifications();
+    $('controls').classList.remove('off');
+    say('Connected to ' + device.name);
+    sendTime();
+    send('status');
+  } catch (e) {
+    say('Could not connect: ' + e.message);
+  }
+};
+
+$('prev').onclick = () => send('prev');
+$('next').onclick = () => send('next');
+$('pattern').onchange = () => send('pattern ' + $('pattern').value);
+$('bright').onchange = () => send('bright ' + $('bright').value);
+$('saveCrew').onclick = () => {
+  if ($('name').value.trim()) send('name ' + $('name').value.trim());
+  if ($('crew').value.trim()) send('crew ' + $('crew').value.trim());
+};
+$('syncOn').onclick = () => send('sync on');
+$('syncOff').onclick = () => send('sync off');
+$('call').onclick = () => send('call');
+$('saveSets').onclick = () => {
+  const lines = $('sets').value.split('\n').map((l) => l.trim()).filter((l) => l);
+  send('sets ' + lines.join('|'));
+  localStorage.setItem('sets', $('sets').value);
+};
+$('sendTime').onclick = sendTime;
+$('saveFlight').onclick = () => {
+  send('flight ' + $('flight').value.trim());
+  if ($('ssid').value.trim()) send('wifi ' + $('ssid').value.trim() + '|' + $('pass').value);
+};
+$('saveEars').onclick = () => send('ears ' + $('ears').value);
+$('sets').value = localStorage.getItem('sets') || '';
+</script>
+</body>
+</html>

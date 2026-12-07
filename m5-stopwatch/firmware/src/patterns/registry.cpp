@@ -3,6 +3,11 @@
 #include "patterns/AcidRingsPattern.h"
 #include "patterns/AkashicRecordsPattern.h"
 #include "patterns/AnalogVuPattern.h"
+#include "patterns/BoiseArrivalsPattern.h"
+#include "patterns/CrewPattern.h"
+#include "patterns/DanceScorePattern.h"
+#include "patterns/EarGuardPattern.h"
+#include "patterns/SetTimesPattern.h"
 #include "patterns/BananaPattern.h"
 #include "patterns/DiscoBallPattern.h"
 #include "patterns/EyePattern.h"
@@ -64,6 +69,11 @@ const std::vector<Pattern*>& allPatterns() {
   static HotDogPattern hotDog;
   static GateB14Pattern gateB14;
   static EyePattern eye;
+  static CrewPattern crew;
+  static EarGuardPattern earGuard;
+  static DanceScorePattern danceScore;
+  static SetTimesPattern setTimes;
+  static BoiseArrivalsPattern boiseArrivals;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -97,6 +107,11 @@ const std::vector<Pattern*>& allPatterns() {
       &hotDog,
       &gateB14,
       &eye,
+      &crew,
+      &earGuard,
+      &danceScore,
+      &setTimes,
+      &boiseArrivals,
   };
   return patterns;
 }

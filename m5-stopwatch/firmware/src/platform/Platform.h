@@ -115,4 +115,61 @@ void logf(const char* format, ...) __attribute__((format(printf, 1, 2)));
 void startJob(void (*job)(void*), void* context);
 void waitForJob();
 
+// ------------------------------------------------------------------ party ---
+// Radios and the clock, for the crew, the phone page and the flight tracker.
+// None of these has been tried on a real watch yet (December 2026).
+
+// The crew radio: short messages straight to other watches nearby, no network
+// needed. It costs power, so it only runs between crewStart() and crewStop().
+//   device: ESP-NOW broadcasts on Wi-Fi channel 1 (or the channel of the
+//           network joined for flights, while joined).
+//   sim:    two pretend crew members, Molly and Justin, wandering near and
+//           far. Set STOPWATCH_CREW=off for none.
+bool crewStart();
+void crewStop();
+// This watch's radio address, which tells it apart from the rest of the crew.
+void crewId(uint8_t id[6]);
+void crewSend(const uint8_t* data, size_t size);
+// One message heard since the last call, oldest first: copies up to `size`
+// bytes into `data` and returns how many, or 0 if none is waiting.
+size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi);
+
+// The phone page: a Bluetooth link that carries lines of text both ways (see
+// fx/command.h). It advertises as `deviceName` from phoneStart() on.
+//   device: Bluetooth LE, using the Nordic UART service that terminal apps
+//           and the page's Web Bluetooth both know.
+//   sim:    no Bluetooth. STOPWATCH_PHONE holds lines, separated by ';',
+//           that arrive as if sent from the phone at start.
+void phoneStart(const char* deviceName);
+bool phoneConnected();
+// Text received since the last call: copies up to `size` bytes and returns
+// how many.
+size_t phoneRead(char* data, size_t size);
+// Sends a line of text to the phone.
+void phoneWrite(const char* line);
+
+// Wi-Fi, for looking up flights: usually the phone's hotspot. It costs power,
+// so it is only on between wifiStart() and wifiStop().
+//   sim:    pretends to join any network at once.
+void wifiStart(const char* ssid, const char* password);
+void wifiStop();
+bool wifiConnected();
+
+// One web request at a time, run in the background so the frames keep
+// coming. fetchStart() returns false while one is still running or Wi-Fi is
+// not connected. The answer stays readable until the next fetchStart().
+//   sim:    answers flight look-ups with a pretend flight that lands in Boise
+//           about 16 seconds after the first look-up.
+enum class FetchState { Idle, Busy, Done, Failed };
+bool fetchStart(const char* url);
+FetchState fetchState();
+const char* fetchResult(size_t* length);
+
+// The time, in seconds since 1970, UTC. Returns false until it is known.
+//   device: the watch's clock chip if M5Unified finds it, otherwise only
+//           once the phone page has set it, until the watch restarts.
+//   sim:    the computer's clock.
+bool clockNow(int64_t* utcSeconds);
+void clockSet(int64_t utcSeconds);
+
 }  // namespace platform

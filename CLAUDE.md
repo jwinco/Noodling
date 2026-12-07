@@ -40,8 +40,30 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
 - Patterns 26 to 30 are just for fun: The Burn, Banana, Hot Dog, Gate B14 and Eye
   (an inside joke about partying at gate B14 in Boise airport; it plays a
   plane-landing intro each time it is chosen, timed from `begin()`).
+- Patterns 31 to 35 are the party tools (December 2026), for the owner and
+  friends who get these watches: Crew (find my crew, call, pattern sync over
+  ESP-NOW), Ear Guard, Dance Score, Set Times, Boise Arrivals (live flight
+  tracker via adsb.lol over the phone's hotspot; plays Gate B14 on landing).
+  `src/app/Party.cpp` runs them alongside every pattern; the tested logic is
+  in `lib/fx_core/src/fx/` (`crew`, `party`, `command`, `flight`). The phone
+  remote (`web/phone/`, Web Bluetooth, Nordic UART service, line commands in
+  `fx/command.h`) and the one-click installer (`web/install/`, ESP Web Tools)
+  are published to GitHub Pages by the workflow once Pages is switched on
+  (Settings, Pages, Source: GitHub Actions). `FRIENDS.md` is the guide for
+  friends. None of it has run on a real watch yet: the owner has not got
+  the hardware (December 2026). Vibration was left out: on this watch it goes
+  through the PY32 IO expander that also switches power, too risky to drive
+  untested. The README groups patterns by use, not by number.
+- In the simulator, `STOPWATCH_PHONE="cmd;cmd"` feeds phone commands at
+  start, for example `STOPWATCH_PHONE="wifi Phone|x;flight WN 1234"
+  STOPWATCH_SHOT_EVERY=4 tools/record-gif.sh 35 30` for the arrivals board
+  and its landing, or `"time <epoch> -420;sets Fri 21:30 A @ Main|..."` for
+  Set Times. A
+  pretend crew (Molly, Justin) is always near (`STOPWATCH_CREW=off` for
+  none), and flight look-ups get a pretend flight that lands 16 s in.
 - `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
-  `beat-reactive/` (9 to 15), `for-molly/` (16 to 25) and `just-for-fun/` (26 on). Add a GIF there for each new pattern and a row to
+  `beat-reactive/` (9 to 15), `for-molly/` (16 to 25), `just-for-fun/` (26 to 30)
+  and `party-tools/` (31 on). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
 - The owner's computer is a Windows 10 PC. They run the simulator from
   `windows-simulator/Stopwatch-Simulator-Windows.zip`, a ready-made program
@@ -68,13 +90,17 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
 git subtree pull --prefix=m5-stopwatch/firmware https://github.com/jkbelcher/Stopwatch.git main
 ```
 
-Changes here that differ from his: the beat tracker and its test, the seven
+Changes here that differ from his: the beat tracker and its test, the party
+features (`Party`, the `PartyInfo` field in `FrameInfo`, `usesCrew()` and
+`usesInternet()` on `Pattern`, the radio and clock functions in `Platform.h`,
+NimBLE in `platformio.ini`), the seven
 beat patterns, Molly's patterns, `shapes.h` and `easing.h`, their registry entries,
 `STOPWATCH_SHOT_COUNT` and `STOPWATCH_SHOT_EVERY` in
 `src/platform/sim/sim_main.cpp`, the pattern caption there and in
 `platform_sim.cpp` and `sim_caption.h` (number, name and file name for 3 s
 after each switch, simulator only), a note at the top of his `README.md`, and beat notes in his `CLAUDE.md` and the
-new-pattern skill. Expect conflicts only in `registry.cpp` if he adds patterns.
+new-pattern skill. Expect conflicts in `registry.cpp` if he adds patterns, and in
+`App.cpp`, `Pattern.h` or `Platform.h` if he changes those.
 
 Justin also builds stage lighting (Chromatik / LX Studio, Pixelblaze, Pangolin
 Beyond lasers) and keeps a fork of beat-link, which reads the beat from

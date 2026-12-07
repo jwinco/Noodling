@@ -67,6 +67,11 @@ Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
 | 28 | Hot Dog | Steady ring and orbit; a hop, steam puff and more topping per beat; topping changes every 16. |
 | 29 | Gate B14 | A one-off intro, then bulbs chasing at a steady pace that all flash on the beat; colours eased every 16 beats. |
 | 30 | Eye | Steady turn; the spectrum drives fibre length, the beat the pupil and the ring round it; iris colour eased every 16 beats. |
+| 31 | Crew | Steady sweep; rings, dots and the sync button pulse on the beat. A tool more than a show, so the beat is the accent, not the point. |
+| 32 | Ear Guard | The lit gauge flashes on the beat; the number hops slightly. |
+| 33 | Dance Score | Steady colour turn; the score hops and sparks fly on the beat, more the harder you dance. |
+| 34 | Set Times | Steady chase round the ring; lit ticks and the clock glow on the beat. |
+| 35 | Boise Arrivals | Header and board lights pulse on the beat; hands over to Gate B14 on landing. |
 
 ## Still to check on the real watch
 

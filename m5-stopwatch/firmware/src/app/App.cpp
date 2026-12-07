@@ -57,12 +57,13 @@ bool App::begin() {
   startMs_ = platform::millis();
   lastFrameMs_ = startMs_;
   ready_ = true;
+  party_.begin(name_, 0);
   selectPattern(0);
   platform::logf("ready: %dx%d, %u patterns", w, h, static_cast<unsigned>(allPatterns().size()));
   return true;
 }
 
-void App::selectPattern(size_t index) {
+void App::selectPattern(size_t index, bool byHand) {
   const auto& patterns = allPatterns();
   if (!ready_ || patterns.empty()) return;
 
@@ -72,6 +73,36 @@ void App::selectPattern(size_t index) {
   setListening(pattern_->usesAudio());
   nameTap_.reset();  // a finger that is down as the pattern changes is not a tap
   pattern_->begin(canvas_.width(), canvas_.height());
+  if (byHand) party_.changedPattern(static_cast<uint16_t>(index_));
+}
+
+// Runs the night-out features for a frame and does what the phone or the
+// crew asked.
+void App::runParty(float dt) {
+  platform::readGravity(&gravity_);
+  const float rms = listening_ && screen_ == Screen::Pattern ? audio_.rms() : -1.0f;
+  party_.setStatus(static_cast<uint16_t>(index_), savedBrightness_);
+  party_.update(dt, *pattern_, static_cast<uint16_t>(index_), name_, rms, gravity_);
+
+  const Party::Asks& asks = party_.asks();
+  const size_t count = allPatterns().size();
+  if (asks.pattern >= 0) {
+    selectPattern(static_cast<size_t>(asks.pattern) % count, true);
+  } else if (asks.step != 0) {
+    selectPattern(index_ + count + asks.step, true);
+  }
+  if (asks.brightness >= 0) {
+    savedBrightness_ = fx::clampBrightness(asks.brightness);
+    applyBrightness(savedBrightness_);
+    platform::saveSetting(kBrightnessKey, savedBrightness_);
+  }
+  if (asks.name != nullptr) setName(asks.name);
+
+  uint16_t follow = 0;
+  if (party_.followPattern(&follow) && follow < count && follow != index_) {
+    platform::logf("following the crew to pattern %u", static_cast<unsigned>(follow));
+    selectPattern(follow);
+  }
 }
 
 // Runs the microphone only while the active pattern uses sound, since
@@ -216,15 +247,18 @@ void App::update() {
         // Only the buttons switch patterns. Touch always goes to the pattern
         // that is showing, so touching the screen to see whether a pattern
         // reacts never changes it.
-        selectPattern(index_ + 1);
+        selectPattern(index_ + 1, true);
       } else if (a == fx::ButtonEvent::Click) {
-        selectPattern(index_ + allPatterns().size() - 1);
+        selectPattern(index_ + allPatterns().size() - 1, true);
       } else if (nameTapped) {
         showNameEditor();
       }
       break;
     }
   }
+
+  if (listening_ && screen_ == Screen::Pattern) hear();
+  runParty(dt);
 
   switch (screen_) {
     case Screen::Brightness:
@@ -234,16 +268,14 @@ void App::update() {
       nameEdit_.render(canvas_);
       break;
     case Screen::Pattern: {
-      if (listening_) hear();
+      // Upright and still for a pattern that does not use motion.
+      const fx::Vec3 gravity = pattern_->usesMotion() ? gravity_ : fx::Vec3{0.0f, 1.0f, 0.0f};
 
-      // Upright and still, for a pattern that does not ask and for a watch
-      // with no sensor to ask.
-      fx::Vec3 gravity = {0.0f, 1.0f, 0.0f};
-      if (pattern_->usesMotion()) platform::readGravity(&gravity);
-
-      const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity};
+      const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity, &party_.info()};
       pattern_->render(canvas_, info);
+      party_.afterFrame();
       if (micMissing_) drawNoMicrophone();
+      party_.drawAlerts(canvas_);
       break;
     }
   }

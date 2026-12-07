@@ -7,6 +7,7 @@
 
 #include "app/BrightnessScreen.h"
 #include "app/NameEditScreen.h"
+#include "app/Party.h"
 #include "fx/audio.h"
 #include "fx/brightness.h"
 #include "fx/button.h"
@@ -36,6 +37,11 @@
 // And it owns the panel's brightness: it puts back the saved level at start
 // and saves a new one when the brightness screen closes.
 //
+// And the night-out features (app/Party.h): the crew radio, the phone page,
+// the ear guard, the dance meter, the set times and the flight tracker. For
+// the dance meter it reads the motion sensor every frame, though patterns
+// that don't use motion are still told the watch is upright and still.
+//
 // And the name the Name patterns show: it loads it at start, hands it to the
 // pattern each frame, and saves a new one when it is typed in.
 class App {
@@ -46,7 +52,9 @@ class App {
   // Runs one frame: input, render, present, frame pacing.
   void update();
 
-  void selectPattern(size_t index);
+  // `byHand` is true when the buttons or the phone chose it, which the crew
+  // hears about; false when it was copied from the crew.
+  void selectPattern(size_t index, bool byHand = false);
 
   // Opens the brightness screen, as holding button B does.
   void showBrightness();
@@ -70,6 +78,7 @@ class App {
   void closeBrightness();
   void applyBrightness(int percent);
   void closeNameEditor(bool save);
+  void runParty(float dt);
 
   // What is on the screen: the active pattern, or a screen over it.
   enum class Screen { Pattern, Brightness, NameEdit };
@@ -84,6 +93,8 @@ class App {
   NameEditScreen nameEdit_;
   fx::TapDetector nameTap_;    // taps on a Name pattern
   char name_[fx::kMaxNameLength + 1] = "";  // set in begin(); never empty after it
+  Party party_;
+  fx::Vec3 gravity_ = {0.0f, 1.0f, 0.0f};  // the motion sensor's last reading
   fx::AudioAnalyzer audio_;
   bool listening_ = false;     // the microphone is running
   bool micMissing_ = false;    // the pattern wants it, but it would not start

@@ -11,6 +11,8 @@ Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stop
 | Folder | What it's for |
 |---|---|
 | [`firmware/`](firmware) | The code that goes on the watch: Justin's project with the beat patterns added. Builds and flashes as one piece. |
+| [`FRIENDS.md`](FRIENDS.md) | **The guide for friends**: getting it on their watch, and how to use the crew, set times, Boise and ear guard features. |
+| [`web/`](web) | The friends' website: the one-click installer and the phone remote. |
 | [`windows-simulator/`](windows-simulator) | The simulator as a ready-to-run Windows program. |
 | [`previews/`](previews) | Animations of every pattern, to see them without the watch. |
 | [`guides/`](guides) | **Design guides**: what makes visualizers good to watch, rules for new patterns, and a review of ours. |
@@ -55,18 +57,19 @@ Privacy > Microphone > "Allow desktop apps to access your microphone".
 On a Mac, run the simulator from `firmware/` instead: see
 [`firmware/README.md`](firmware/README.md).
 
-## Patterns
+## Patterns, by what they're for
 
-Rotation is always steady. The beat changes colour, size, brightness and
-flashes, never the spin speed, which was jarring.
+The buttons step through them by number. The number is also the one used by
+`record-gif.sh` and `STOPWATCH_PATTERN`. Rotation is always steady: the beat
+changes colour, size, brightness and flashes, never the spin speed, which was
+jarring.
 
-The buttons step through them in this order. The number is the one used by
-`record-gif.sh` and `STOPWATCH_PATTERN`.
+### At the show: light patterns for the totem
 
-### Beat-reactive (new)
-
-All seven listen to the microphone and find the kick drum. Between drops
-they keep moving at a calmer pace.
+All of these listen to the microphone and find the kick drum. Between drops
+they keep moving at a calmer pace. They share one beat detector,
+`firmware/lib/fx_core/src/fx/beat.h`, which also gives each pattern the bass,
+mid and high levels and the tempo.
 
 | # | Pattern | On the beat |
 |---|---|---|
@@ -78,8 +81,14 @@ they keep moving at a calmer pace.
 | 14 | [Laser Fan](previews/beat-reactive/14-laser-fan.gif) | Laser beams flash white; the rig changes every 8 beats and the palette every 16 |
 | 15 | [Sacred Geometry](previews/beat-reactive/15-sacred-geometry.gif) | Flower of Life and star breathe; the star flips colour and a dot chases round, and every 8 beats the flower washes to its opposite colours |
 
-They share one beat detector, `firmware/lib/fx_core/src/fx/beat.h`, which
-also gives each pattern the bass, mid and high levels and the tempo.
+Just for fun:
+
+| # | Pattern | What it does |
+|---|---|---|
+| 26 | [The Burn](previews/just-for-fun/26-the-burn.gif) | A neon stick figure on the playa under the stars. Each beat feeds the fire; after about 48 beats the flames take it, fireworks go off, and it starts again. Inspired by Burning Man, not a copy of its logo. |
+| 27 | [Banana](previews/just-for-fun/27-banana.gif) | A banana bouncing on a turning pink sunburst. Each beat peels it a little more; once peeled, a fresh one pops in. |
+| 28 | [Hot Dog](previews/just-for-fun/28-hot-dog.gif) | A hot dog hopping inside a ring of picnic checks, with little ones orbiting. Each beat adds topping; every 16 beats a new one: mustard, ketchup, relish, everything. |
+| 30 | [Eye](previews/just-for-fun/30-eye.gif) | An eye whose iris is a spectrum analyser: fibres light out from the pupil as far as their band of the music is loud, bass to treble and back round the ring. The iris turns slowly and changes colour every 16 beats; the pupil opens wide on each kick, and the eye blinks every 32 beats. |
 
 ### For Molly
 
@@ -102,15 +111,42 @@ but more gently, and keep flowing in quiet music.
 The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
 frame rate. Healing Aura's touch can't show in a preview.
 
-### Just for fun
+### Your crew
+
+For friends who all have these watches. Everyone in a crew types the same
+crew code on the phone page (it starts as B14). The watches talk to each other
+directly by radio, so this works with no Wi-Fi or phone signal. How far it
+reaches in a crowd hasn't been measured yet; expect tens of metres, less
+through bodies and pockets.
 
 | # | Pattern | What it does |
 |---|---|---|
-| 26 | [The Burn](previews/just-for-fun/26-the-burn.gif) | A neon stick figure on the playa under the stars. Each beat feeds the fire; after about 48 beats the flames take it, fireworks go off, and it starts again. Inspired by Burning Man, not a copy of its logo. |
-| 27 | [Banana](previews/just-for-fun/27-banana.gif) | A banana bouncing on a turning pink sunburst. Each beat peels it a little more; once peeled, a fresh one pops in. |
-| 28 | [Hot Dog](previews/just-for-fun/28-hot-dog.gif) | A hot dog hopping inside a ring of picnic checks, with little ones orbiting. Each beat adds topping; every 16 beats a new one: mustard, ketchup, relish, everything. |
+| 31 | [Crew](previews/party-tools/31-crew.gif) | **Find my crew**: a radar showing friends' names, closer to the middle the closer they are (it can tell how near, not which way). Tap **Call crew** at the top and every crew watch flashes "(your name) is looking for the crew!" Tap **Sync** at the bottom to turn **crew sync** on: then when anyone changes pattern, every crew watch with sync on changes too. The rings pulse on the beat. |
+
+### Look after yourself
+
+| # | Pattern | What it does |
+|---|---|---|
+| 32 | [Ear Guard](previews/party-tools/32-ear-guard.gif) | How loud it is, and how much of tonight's safe sound dose you've used (85 dB for 8 hours, half the time for every 3 dB louder). Blue is fine, amber loud, red damaging. Once calibrated on the phone page, any pattern shows an "earplugs?" warning at each half dose and when it stays above 105 dB. |
+| 33 | [Dance Score](previews/party-tools/33-dance-score.gif) | Counts how hard you've danced since the watch was turned on, from its motion sensor, whatever pattern is showing. The ring fills with how hard you're dancing right now, sparks fly on the beat, and it rates you from "chilling" to "LEGEND". |
+
+### Festival info
+
+| # | Pattern | What it does |
+|---|---|---|
+| 34 | [Set Times](previews/party-tools/34-set-times.gif) | The time, who's on now and who's up next on each stage, with a countdown ring that fills over the last hour before the next set and glows on the beat. Paste the schedule in on the phone page. |
+
+### Boise
+
+The inside joke: partying at gate B14 in Boise airport.
+
+| # | Pattern | What it does |
+|---|---|---|
 | 29 | [Gate B14](previews/just-for-fun/29-gate-b14.gif) | Every time you pick it, a plane lands in Boise at dusk. Then the gate B14 sign becomes the party: bulbs chase and flash on the beat, B14 glows, lasers sweep, confetti falls. New colours every 16 beats. |
-| 30 | [Eye](previews/just-for-fun/30-eye.gif) | An eye whose iris is a spectrum analyser: fibres light out from the pupil as far as their band of the music is loud, bass to treble and back round the ring. The iris turns slowly and changes colour every 16 beats; the pupil opens wide on each kick, and the eye blinks every 32 beats. |
+| 35 | [Boise Arrivals](previews/party-tools/35-boise-arrivals.gif) | An arrivals board following a friend's flight into Boise, live: how far, how high, how long, with a little plane creeping toward BOI. The gate is, of course, B14. When it touches down, the Gate B14 landing intro and party start. Needs Wi-Fi (your phone's hotspot) and the flight number, both set on the phone page. With no flight set, it follows whichever plane is landing in Boise next. |
+
+Flight positions come from [adsb.lol](https://adsb.lol), a free community
+feed of the radio beacons planes send out. The preview uses a pretend flight.
 
 ### Justin's originals
 
@@ -126,7 +162,20 @@ frame rate. Healing Aura's touch can't show in a preview.
 | 7 | [Tumble](previews/justin-original/7-tumble.gif) | Motion (tilt and shake) |
 | 8 | [Marble Maze](previews/justin-original/8-marble-maze.gif) | Motion (a tilt maze game) |
 
+## The phone remote
+
+A web page that talks to the watch over Bluetooth: next and previous pattern,
+pick one from a list, brightness, your name, your crew code, crew sync, call
+the crew, set times, the clock, the Boise flight and Wi-Fi, and the ear
+guard's calibration. It's [`web/phone/index.html`](web/phone/index.html), and
+it will be online with the installer (see [the guide for friends](FRIENDS.md)).
+On an iPhone it has to be opened in the free **Bluefy** app, because Safari
+doesn't let web pages use Bluetooth.
+
 ## Getting it on the watch
+
+**Easiest, once the website is on:** the one-click installer in Chrome or
+Edge on a computer. See [the guide for friends](FRIENDS.md).
 
 Use a USB-C cable that carries data (some only charge).
 
@@ -171,12 +220,17 @@ firmware this is built on, and the patterns here would not exist without it:
 His code is MIT licensed; [`firmware/LICENSE`](firmware/LICENSE) keeps his
 copyright notice, and `firmware/` keeps his commit history.
 
-Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 30,
+Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 35,
+the crew radio, phone remote, ear guard, dance meter, set times and flight
+tracker (`src/app/Party.cpp` and `lib/fx_core/src/fx/crew`, `party`, `command`
+and `flight`), the friends' website in `web/`,
 the petal and fold helpers in `shapes.h`, the easing helpers in `easing.h`,
 the design guides, the frame-sequence options and the pattern
 caption in the simulator, `tools/record-gif.sh`, the previews, and the Windows build of his
 simulator (`tools/build-windows-sim.sh`). SDL (libsdl.org, zlib licence)
-draws the Windows simulator's window.
+draws the Windows simulator's window. NimBLE-Arduino (h2zero, Apache 2.0
+licence) runs the watch's Bluetooth. ESP Web Tools (Nabu Casa, Apache 2.0)
+runs the installer page. Flight positions: adsb.lol (ODbL).
 
 ## Making more
 
