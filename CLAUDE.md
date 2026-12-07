@@ -48,12 +48,14 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   in `lib/fx_core/src/fx/` (`crew`, `party`, `command`, `flight`). The phone
   remote (`web/phone/`, Web Bluetooth, Nordic UART service, line commands in
   `fx/command.h`) and the one-click installer (`web/install/`, ESP Web Tools)
-  are published to GitHub Pages by the workflow once Pages is switched on
-  (Settings, Pages, Source: GitHub Actions). `FRIENDS.md` is the guide for
+  are published to GitHub Pages by the workflow (switched on December
+  2026: jwinco.github.io/Noodling/phone/ and /install/). `FRIENDS.md` is the guide for
   friends. None of it has run on a real watch yet: the owner has not got
   the hardware (December 2026). Vibration was left out: on this watch it goes
   through the PY32 IO expander that also switches power, too risky to drive
   untested. The README groups patterns by use, not by number.
+  `m5-stopwatch/Totem-OS-Guide.pdf` is the illustrated guide for friends
+  (features, screenshots, setup); refresh it when features change.
 - In the simulator, `STOPWATCH_PHONE="cmd;cmd"` feeds phone commands at
   start, for example `STOPWATCH_PHONE="wifi Phone|x;flight WN 1234"
   STOPWATCH_SHOT_EVERY=4 tools/record-gif.sh 35 30` for the arrivals board

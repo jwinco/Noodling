@@ -7,6 +7,9 @@ settings and party tools for friends who all have these watches.
 Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch)
 (MIT licence). Everything here stands on his work; see [Credits](#credits).
 
+**For friends:** the illustrated guide, [Totem-OS-Guide.pdf](Totem-OS-Guide.pdf),
+covers every feature with screenshots and how to set it up.
+
 ## Pick what you need
 
 | You want | Go to | Download for Windows | Put on the watch |
