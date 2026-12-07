@@ -9,7 +9,7 @@ namespace {
 
 constexpr uint8_t kMagic0 = 'S';
 constexpr uint8_t kMagic1 = 'W';
-constexpr uint8_t kVersion = 2;
+constexpr uint8_t kVersion = 3;
 
 constexpr const char* kNotes[kCrewNoteCount] = {
     "Where are you?", "I'm OK",       "You OK?",     "Meet at camp", "On my way",
@@ -103,6 +103,10 @@ size_t encodeCrew(const CrewMessage& m, uint8_t* out, size_t size) {
   put16(p, m.notes);
   putText(p, m.meet, kMeetLength);
   put16(p, m.meets);
+  *p++ = m.cue;
+  *p++ = m.cueArg;
+  put16(p, m.cues);
+  put16(p, m.cueAgeMs);
   return static_cast<size_t>(p - out);
 }
 
@@ -127,6 +131,10 @@ bool decodeCrew(const uint8_t* data, size_t size, CrewMessage* m) {
   m->notes = get16(p);
   getText(p, m->meet, kMeetLength);
   m->meets = get16(p);
+  m->cue = *p++;
+  m->cueArg = *p++;
+  m->cues = get16(p);
+  m->cueAgeMs = get16(p);
   return true;
 }
 
@@ -161,6 +169,7 @@ void Crew::reset(const uint8_t ownId[6], const char* crewCode, uint16_t pattern)
 }
 
 void Crew::update(float dt) {
+  if (cueAge_ < 60.0f) cueAge_ += dt;
   for (int i = 0; i < count_;) {
     members_[i].sinceHeard += dt;
     if (members_[i].sinceHeard > kForgetAfter) {
@@ -196,6 +205,7 @@ bool Crew::hear(const uint8_t id[6], int rssi, const CrewMessage& m) {
     members_[i].shouts = m.shouts;
     members_[i].notes = m.notes;
     members_[i].meets = m.meets;
+    members_[i].cues = m.cues;
     ++count_;
   }
   CrewMember& member = members_[i];
@@ -207,6 +217,7 @@ bool Crew::hear(const uint8_t id[6], int rssi, const CrewMessage& m) {
     caller_ = i;
   }
   member.fun = m.fun;
+  member.pattern = m.pattern;
   member.lost = m.lost;
   if (m.falls != member.falls) {
     member.falls = m.falls;
@@ -224,6 +235,17 @@ bool Crew::hear(const uint8_t id[6], int rssi, const CrewMessage& m) {
     member.meets = m.meets;
     std::memcpy(member.meet, m.meet, sizeof(member.meet));
     pushEvent(CrewEvent::Kind::Meet, member, m.meet);
+  }
+  if (m.cues != member.cues) {
+    member.cues = m.cues;
+    // A cue heard long after it started is over by now.
+    if (m.cueAgeMs < 10000) {
+      pushEvent(CrewEvent::Kind::Cue, member, "");
+      CrewEvent& e = events_[eventCount_ - 1];
+      e.cue = m.cue;
+      e.cueArg = m.cueArg;
+      e.cueAge = m.cueAgeMs * 0.001f;
+    }
   }
   if (m.help != member.help) {
     member.help = m.help;
@@ -271,6 +293,8 @@ void Crew::pushEvent(CrewEvent::Kind kind, const CrewMember& from, const char* t
   e.kind = kind;
   std::memcpy(e.name, from.name, sizeof(e.name));
   std::snprintf(e.text, sizeof(e.text), "%s", text);
+  e.cue = e.cueArg = 0;
+  e.cueAge = 0.0f;
 }
 
 bool Crew::nextEvent(CrewEvent* event) {
@@ -299,6 +323,29 @@ void Crew::setMeet(const char* spot) {
   ++meets_;
 }
 
+void Crew::startCue(uint8_t cue, uint8_t arg) {
+  cue_ = cue;
+  cueArg_ = arg;
+  cueAge_ = 0.0f;
+  ++cues_;
+}
+
+int Crew::rank() const {
+  int r = 0;
+  for (int i = 0; i < count_; ++i) {
+    if (idHash(members_[i].id) < ownHash_) ++r;
+  }
+  return r;
+}
+
+int Crew::showing(uint16_t pattern) const {
+  int n = 0;
+  for (int i = 0; i < count_; ++i) {
+    if (members_[i].pattern == pattern) ++n;
+  }
+  return n;
+}
+
 CrewMessage Crew::message(const char* name) const {
   CrewMessage m;
   m.crew = crew_;
@@ -319,6 +366,10 @@ CrewMessage Crew::message(const char* name) const {
   m.notes = notes_;
   std::memcpy(m.meet, meet_, sizeof(m.meet));
   m.meets = meets_;
+  m.cue = cue_;
+  m.cueArg = cueArg_;
+  m.cues = cues_;
+  m.cueAgeMs = static_cast<uint16_t>(cueAge_ > 60.0f ? 60000.0f : cueAge_ * 1000.0f);
   return m;
 }
 

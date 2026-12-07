@@ -31,3 +31,20 @@ Ideas from the owner, December 2026, not started yet.
 - Idea: let the owner set the watch's Bluetooth name (today it is "Totem"
   plus the name typed on the watch), and maybe a Bluetooth PIN for the
   phone link.
+
+## More swarm ideas (December 2026)
+Built so far: Swarm cues (pulse, wave, countdown, lighters up, bees,
+colour), the Lighter and the Bees. Not built yet:
+- **Fireflies:** every watch blinks on its own, and each one nudges its
+  timing toward the blinks it hears, so the crew drifts into blinking in
+  unison over half a minute, as real fireflies do.
+- **Hot potato:** a glowing ball passes from watch to watch at random; whoever
+  holds it when the drop hits (or the timer runs out) gets the confetti.
+- **Mood ring:** each watch picks a colour, and every screen shows the blend
+  of the crew's colours.
+- **Crew heartbeat:** all watches pulse at the crew's average tempo from
+  their beat trackers, so the swarm keeps time even where the music is quiet.
+- **Constellation:** each friend is a star, brighter the closer they are,
+  joined by lines, a calmer way to see who is around than the radar.
+- **Follow the leader:** one watch is the leader; everyone else mirrors its
+  pattern, colour and brightness live.

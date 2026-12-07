@@ -107,6 +107,7 @@ class App {
   void stepApp(int step);
   void runPower();
   void drawHotDogRain(uint32_t now);
+  void drawSwarmCue();
 
   // What is on the screen: the active pattern, or a screen over it.
   enum class Screen { Pattern, Brightness, NameEdit, Menu };

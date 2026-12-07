@@ -18,6 +18,8 @@
 //  - shouts: it asks one watch (`shoutTo`) to strobe, to be found
 //  - notes:  a ready-made message (kCrewNotes) to one watch or to all
 //  - meets:  a meet-up spot, typed on the phone page
+//  - cues:   a swarm cue (fx/swarm.h) for every crew watch to do at once,
+//            with how long ago it started so late hearers join in step
 // and as plain state: `help` while its owner has asked for help, `lost`
 // while it lies still after a fall, and its fun level.
 #pragma once
@@ -63,11 +65,15 @@ struct CrewMessage {
   uint16_t notes = 0;
   char meet[kMeetLength + 1] = "";
   uint16_t meets = 0;
+  uint8_t cue = 0;                       // fx::Cue
+  uint8_t cueArg = 0;                    // Colour: the hue, 0 to 255
+  uint16_t cues = 0;
+  uint16_t cueAgeMs = 0;                 // how long ago the cue started
 };
 
 // The size of an encoded message, which fits easily in one radio packet.
 constexpr size_t kCrewMessageSize =
-    2 + 1 + 4 + kCrewNameLength + 2 + 4 + 1 + 4 + 1 + 1 + 2 + 4 + 2 + 4 + 1 + 2 + kMeetLength + 2;
+    2 + 1 + 4 + kCrewNameLength + 2 + 4 + 1 + 4 + 1 + 1 + 2 + 4 + 2 + 4 + 1 + 2 + kMeetLength + 2 + 1 + 1 + 2 + 2;
 
 // Writes `message` into `out`. Returns the bytes written, or 0 if `size` is too
 // small.
@@ -93,16 +99,19 @@ struct CrewMember {
   bool help = false;
   bool lost = false;
   uint8_t fun = 0;
-  uint16_t falls = 0, shouts = 0, notes = 0, meets = 0;  // as last heard
+  uint16_t falls = 0, shouts = 0, notes = 0, meets = 0, cues = 0;  // as last heard
+  uint16_t pattern = 0;                 // the pattern it is showing
   char meet[kMeetLength + 1] = "";
 };
 
 // Something a crew member's watch said, for this one to show.
 struct CrewEvent {
-  enum class Kind { Fell, Shout, Note, Meet, Help, HelpOver };
+  enum class Kind { Fell, Shout, Note, Meet, Help, HelpOver, Cue };
   Kind kind = Kind::Fell;
   char name[kCrewNameLength + 1] = "";   // who
   char text[kMeetLength + 1] = "";       // Note: the message; Meet: the spot
+  uint8_t cue = 0, cueArg = 0;           // Cue: which (fx::Cue), and its hue
+  float cueAge = 0.0f;                   // Cue: seconds since it started
 };
 
 class Crew {
@@ -145,6 +154,14 @@ class Crew {
   void shout(int member);                    // strobes that member's watch
   void sendNote(int member, int note);       // member -1 for all
   void setMeet(const char* spot);
+  void startCue(uint8_t cue, uint8_t arg);   // a swarm cue for the whole crew
+
+  // This watch's place in the crew's fixed order (0 first), and how many
+  // watches that order has, this one included. A wave goes round in it.
+  int rank() const;
+  int size() const { return count_ + 1; }
+  // How many crew members are showing `pattern`.
+  int showing(uint16_t pattern) const;
   void setHelp(bool on) { help_ = on; }
   void setLost(bool on) { lost_ = on; }
   void setFun(int level) { fun_ = static_cast<uint8_t>(level < 0 ? 0 : (level > 11 ? 11 : level)); }
@@ -187,6 +204,9 @@ class Crew {
   uint32_t shoutTo_ = 0, noteTo_ = 0;
   uint8_t note_ = 0;
   char meet_[kMeetLength + 1] = "";
+  uint8_t cue_ = 0, cueArg_ = 0;
+  uint16_t cues_ = 0;
+  float cueAge_ = 0.0f;
 };
 
 }  // namespace fx

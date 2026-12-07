@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Totem remote</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b0b16">
 <style>
   :root { color-scheme: dark; --pink: #ff4fd8; --cyan: #33e1ff; --amber: #ffb02e; --bg: #0b0b16; --card: #16162a; }
   body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: var(--bg); color: #eee; }
@@ -41,6 +45,11 @@
     <b>iPhone:</b> Safari can't use Bluetooth. Open this page in the free <b>Bluefy</b> app instead.<br>
     <b>Android, Windows, Mac:</b> use Chrome or Edge.
   </p>
+  <p class="note" id="offline">
+    <b>Works without signal:</b> open this page once with internet and it saves itself on this phone. After that it
+    opens with no signal at all (flight look-ups and sunrise still need internet). On Android, Chrome's menu
+    &#8942; then <b>Add to Home screen</b> makes it an app icon.
+  </p>
 </div>
 
 <div id="controls" class="off">
@@ -56,6 +65,25 @@
     friend's watch, use <b>Find</b> on your own watch: it shows hotter and colder as you walk, and its SHOUT
     button makes theirs strobe.</p>
   <button class="go" id="shout">Flash my watch</button>
+</div>
+
+<div class="card">
+  <h2>Swarm</h2>
+  <p class="note">Every crew watch in range does it at the same moment. Friends need <b>Crew messages</b> or
+    <b>Crew sync</b> on in Settings, and Silent off.</p>
+  <div class="row">
+    <button class="go" data-cue="pulse">Pulse</button>
+    <button class="go" data-cue="wave">Wave</button>
+  </div>
+  <div class="row">
+    <button class="go" data-cue="countdown">Countdown</button>
+    <button class="go" data-cue="lighters">Lighters up</button>
+  </div>
+  <div class="row">
+    <button class="go" data-cue="bees">Bees</button>
+    <input type="color" id="cueColour" value="#ff2fd0" style="height:44px;padding:2px">
+    <button class="go" id="cueColourGo">Colour</button>
+  </div>
 </div>
 
 <div class="card">
@@ -370,6 +398,16 @@ $('follow').onclick = () => {
   $('follow').textContent = 'Stop following';
 };
 $('shout').onclick = () => send('shout');
+document.querySelectorAll('[data-cue]').forEach((b) => { b.onclick = () => send('swarm ' + b.dataset.cue); });
+// The colour picker's colour as a hue, 0 to 255, as the watch takes it.
+$('cueColourGo').onclick = () => {
+  const v = $('cueColour').value;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(v.substr(i, 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  let h = 0;
+  if (d > 0) h = max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  send('swarm colour ' + Math.round(h / 6 * 255));
+};
 const clean = (t) => t.replace(/[|\n]/g, ' ').trim();
 $('saveLost').onclick = () => send('lost ' + ['lostName', 'lostPhone', 'lostEmail', 'lostCamp']
   .map((id) => clean($(id).value)).join('|'));
@@ -432,6 +470,13 @@ function showBounces() {
 
 $('saveEars').onclick = () => send('ears ' + $('ears').value);
 $('sets').value = localStorage.getItem('sets') || '';
+
+// Keeps a copy of this page on the phone, so it opens with no signal.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+} else {
+  $('offline').hidden = true;
+}
 </script>
 </body>
 </html>

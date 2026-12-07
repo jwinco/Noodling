@@ -79,8 +79,8 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Messages (ready-made notes, `fx::crewNote`), Timers, Fun Meter, Bounce
   Sesh, Stopwatch, Tally, and Mega Banana (47, in no category: the secret
   code B B A A B A on the clock or in the menus). The crew message is
-  version 2 (`fx/crew.h`): help, lost, fun level, and counters for falls,
-  shouts, notes and meet-ups; `Crew::nextEvent` reports them and
+  version 3 (`fx/crew.h`): help, lost, fun level, and counters for falls,
+  shouts, notes, meet-ups and swarm cues; `Crew::nextEvent` reports them and
   `Party::hearCrew` pops them up. Holding A and B together for 2 s is the
   help button (`App::update`). The fall detector and Bounce counter are
   `fx/fall.h` and `fx/bounce.h`; timers `fx/timers.h`; sun, moon, birthdays,
@@ -91,6 +91,24 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `App::drawHotDogRain`. The owner's choices: timer names are typed (up to
   10 letters), Bounce Sesh is a plain app, no 4:20 egg, the fall alert can
   be turned off in Settings.
+- Apps 48 to 50 (December 2026) are the Swarm group: Swarm (cue pad), Lighter
+  (flame that points up via `FrameInfo::gravity`, taller per crew member
+  showing it, `Crew::showing`) and Bees (a bee per crew member). A cue
+  (`fx/swarm.h`: pulse, wave, countdown, lighters, bees, colour) goes out in
+  the crew message with its age in ms, so a watch that hears it late joins in
+  step; the sender repeats it three times 0.15 s apart. `Party::playCue` puts
+  it in `PartyInfo::cue*`, Lighters and Bees open their app, and
+  `App::drawSwarmCue` draws it over any screen. The wave goes round in
+  `Crew::rank()` order (by radio id), since the radio can't tell where people
+  stand. Silent blocks cues. Phone command: `swarm <word> [hue]`. In the
+  simulator, `STOPWATCH_CREW_EVENTS="cue:2@5,cue:6:170@9,show:49@3"` has
+  Molly start cues (number is `fx::Cue`) and show pattern 49 (Justin copies
+  her pattern), and `STOPWATCH_SWAY=<degrees>` rocks the watch side to side.
+  Ideas not built yet are in `m5-stopwatch/IDEAS.md`.
+- The phone page saves itself for use with no signal: `web/phone/sw.js`
+  (network first with a 3 s timeout, else the kept copy), plus
+  `manifest.webmanifest` and two icons for Add to Home screen. Untested in
+  Bluefy. Bump nothing on changes: it refetches whenever online.
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
   `sim-visualizers`) is just patterns 0 to 30 with flat B/A cycling, no
   menus and no `Party` (`FrameInfo::party` is null there, so light shows 0
@@ -114,7 +132,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
 - `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
   `beat-reactive/` (9 to 15), `for-molly/` (16 to 25), `just-for-fun/` (26 to 30),
   `party-tools/` (31 to 35) and `totem-os/` (the clock, menus, Settings,
-  Breathe, Meditate, apps 39 to 46, help, lost and the Easter eggs). Add a GIF there for each new pattern and a row to
+  Breathe, Meditate, apps 39 to 50, help, lost and the Easter eggs). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
 - The owner's computer is a Windows 10 PC. They run the simulator from
   `windows-simulator/Stopwatch-Simulator-Windows.zip`, a ready-made program
@@ -147,7 +165,7 @@ features (`Party`, the `PartyInfo` field in `FrameInfo`, `usesCrew()` and
 `usesInternet()` on `Pattern`, the radio and clock functions in `Platform.h`,
 NimBLE in `platformio.ini`), Totem OS (`src/os/`, the menus and
 categories in `App` and `registry`, the Clock, Breathe and Meditate, the two
-build flavours in `platformio.ini`, `STOPWATCH_PRESS` and the menu screens
+build flavours in `platformio.ini`, `STOPWATCH_PRESS`, `STOPWATCH_SWAY` and the menu screens
 in the simulator), the seven
 beat patterns, Molly's patterns, `shapes.h` and `easing.h`, their registry entries,
 `STOPWATCH_SHOT_COUNT` and `STOPWATCH_SHOT_EVERY` in

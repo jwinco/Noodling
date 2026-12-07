@@ -95,6 +95,20 @@ static void test_night_out_commands() {
   TEST_ASSERT_EQUAL(fx::CommandType::Shout, fx::parseCommand(s).type);
 }
 
+static void test_swarm_cues() {
+  char a[] = "swarm wave";
+  fx::Command c = fx::parseCommand(a);
+  TEST_ASSERT_TRUE(c.type == fx::CommandType::Swarm);
+  TEST_ASSERT_EQUAL_STRING("wave", c.text);
+  char b[] = "swarm colour 170";
+  c = fx::parseCommand(b);
+  TEST_ASSERT_TRUE(c.type == fx::CommandType::Swarm);
+  TEST_ASSERT_EQUAL_STRING("colour", c.text);
+  TEST_ASSERT_EQUAL(170, c.number);
+  char d[] = "swarm";
+  TEST_ASSERT_TRUE(fx::parseCommand(d).type == fx::CommandType::Unknown);
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_simple_commands);
@@ -103,5 +117,6 @@ int main(int, char**) {
   RUN_TEST(test_lines_arrive_in_pieces);
   RUN_TEST(test_too_long_a_line_is_dropped);
   RUN_TEST(test_night_out_commands);
+  RUN_TEST(test_swarm_cues);
   return UNITY_END();
 }

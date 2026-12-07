@@ -80,6 +80,9 @@ Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
 | 45 | Stopwatch | The ring thickens and brightens on the beat; the sweep is steady (one turn a minute). |
 | 46 | Tally | The tiles swell slightly on the beat and bump when tapped. |
 | 47 | Mega Banana | Banana's show (peels on the beat) with bananas raining faster on each kick and the title growing on the beat. |
+| 48 | Swarm | The cue buttons glow on the beat. The cues themselves keep their own timing (so every watch flashes together), not the beat. |
+| 49 | Lighter | The flame grows and brightens and throws sparks on each beat; the sway follows the watch's motion, never the music. |
+| 50 | Bees | The swarm bursts outward and the comb glows from the middle on each beat; their circling speed stays steady. |
 
 Not beat-reactive, on purpose (the owner's exception, December 2026): the
 Totem OS **Clock** (36), and Molly's **Breathe** (37) and **Meditate** (38).

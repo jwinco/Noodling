@@ -48,6 +48,9 @@
 #include "patterns/StopwatchPattern.h"
 #include "patterns/TallyPattern.h"
 #include "patterns/MegaBananaPattern.h"
+#include "patterns/SwarmPattern.h"
+#include "patterns/LighterPattern.h"
+#include "patterns/BeesPattern.h"
 
 const std::vector<Pattern*>& allPatterns() {
   static OrbitsPattern orbits;
@@ -98,6 +101,9 @@ const std::vector<Pattern*>& allPatterns() {
   static StopwatchPattern stopwatch;
   static TallyPattern tally;
   static MegaBananaPattern megaBanana;
+  static SwarmPattern swarm;
+  static LighterPattern lighter;
+  static BeesPattern bees;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -148,6 +154,9 @@ const std::vector<Pattern*>& allPatterns() {
       &stopwatch,
       &tally,
       &megaBanana,
+      &swarm,
+      &lighter,
+      &bees,
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
   static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
@@ -164,6 +173,7 @@ const std::vector<Category>& allCategories() {
       {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25}},
       {"Justin's Originals", "Where it all started", 0.55f, {0, 1, 2, 3, 4, 5, 6, 7, 8}},
       {"Crew", "Find, message, help", 0.45f, {31, 40, 41, 39}},
+      {"Swarm", "Pulse together, lighters, bees", 0.13f, {48, 49, 50}},
       {"Party Games", "Fun meter, dance, bounce", 0.30f, {43, 33, 44}},
       {"Festival", "Set times, timers", 0.75f, {34, 42, 45}},
       {"Wellness", "Breathe, meditate, water", 0.50f, {37, 38, 32, 46}},

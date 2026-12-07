@@ -103,6 +103,12 @@ struct PartyInfo {
   bool july4 = false;
   bool batterySaver = true;        // dim when low (Settings)
 
+  // A swarm cue playing now (fx/swarm.h), from this watch or the crew.
+  int cue = 0;                     // fx::Cue; 0 for none
+  int cueHue = 0;                  // Colour: 0 to 255
+  float cueAge = 0.0f;             // seconds since it started
+  int cueRank = 0, cueSize = 1;    // this watch's place in the crew's order, and how many
+  const char* cueFrom = "";        // who started it
   // Asks from the pattern back to the app, acted on after the frame.
   bool toggleSync = false;
   bool callCrew = false;
@@ -115,4 +121,6 @@ struct PartyInfo {
   bool bounceAdded = false;        // a new session was added to the history
   int bounceSaved = -1;            // a session's emoji changed: its index, newest 0
   bool funChanged = false;
+  int sendCue = 0;                 // start this swarm cue (fx::Cue) for the whole crew
+  int sendCueHue = 0;
 };

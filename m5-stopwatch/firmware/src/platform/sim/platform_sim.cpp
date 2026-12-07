@@ -399,7 +399,14 @@ bool readGravity(fx::Vec3* gravity) {
     const char* turn = std::getenv("STOPWATCH_TURN");
     return turn != nullptr ? std::strtof(turn, nullptr) : 0.0f;
   }();
-  const float turn = (static_cast<float>(simDisplay().turnDegrees()) + extra) * (3.14159265f / 180.0f);
+  // STOPWATCH_SWAY=<degrees> rocks it from side to side that far, every
+  // three seconds, as when waving a lighter.
+  static const float sway = [] {
+    const char* text = std::getenv("STOPWATCH_SWAY");
+    return text != nullptr ? std::strtof(text, nullptr) : 0.0f;
+  }();
+  const float rock = sway * std::sin((millis() - startMs) * 0.001f * 2.0944f);
+  const float turn = (static_cast<float>(simDisplay().turnDegrees()) + extra + rock) * (3.14159265f / 180.0f);
   *gravity = {std::sin(turn), std::cos(turn), 0.0f};
 
   static float baseTiltX = 0.0f;

@@ -153,6 +153,10 @@ Easter eggs.
 | **Lost**: it falls off, lies still a minute, then says whose it is. | **Easter eggs**, all nine. |
 | ![Stopwatch](previews/totem-os/stopwatch.gif) | ![Tally](previews/totem-os/tally.gif) |
 | **Stopwatch**, with laps. | **Tally**: water, drinks and gifts. |
+| ![Swarm](previews/totem-os/swarm.gif) | ![Lighter](previews/totem-os/lighter.gif) |
+| **Swarm**: you pulse, then Molly sends a wave, a countdown and a colour. | **Lighters up**: Molly's cue opens the Lighter, which sways as the watch rocks. |
+| ![Bees](previews/totem-os/bees.gif) | |
+| **Bees**: a swarm with a big bee for each friend, scattered by a shake. | |
 
 ### How to use it
 
@@ -176,6 +180,7 @@ clock; Settings can make it start on the last app instead.
 | For Molly | Patterns 16 to 25 |
 | Justin's Originals | Patterns 0 to 8 |
 | Crew | Crew (radar and sync), Find, Messages, If Lost |
+| Swarm | Swarm (cues for the whole crew), Lighter, Bees |
 | Party Games | Fun Meter, Dance Score, Bounce Sesh |
 | Festival | Set Times, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard, Tally |
@@ -219,6 +224,9 @@ music and keep the microphone off. Everything else reacts to the beat.
 | 44 | [Bounce Sesh](previews/totem-os/bounce-sesh.gif) | Counts thrusts or bounces from the motion sensor. Tap START, hold the screen (or press a button) to stop. Shows the count, time and pace live, then rates the session out of 10 (from "Just stretching" to "LEGENDARY") with its pace, top pace, power, rhythm and longest run. Tag it with an emoji (heart, fire, star, laugh, wow, sweat, crown, 100); add a comment on the phone page. History keeps the last 40, with the date and time. It only counts while it's on screen. |
 | 45 | [Stopwatch](previews/totem-os/stopwatch.gif) | Tap the middle to start and stop, the bottom for a lap or to reset. Keeps running in other apps. The ring pulses on the beat. |
 | 46 | [Tally](previews/totem-os/tally.gif) | Four counters for the night: water, drinks, gifts given, gifts got. Tap to add one, hold to take one off. If no water's been counted for an hour it reminds you to drink some. Resets 12 hours after the last change. |
+| 48 | [Swarm](previews/totem-os/swarm.gif) | Tap a cue and every crew watch in range does it at the same moment: **Pulse** (four flashes together), **Wave** (a flash that goes round the crew three times), **Countdown** (3, 2, 1, then a big flash, for the drop), **Lighters up** (everyone's watch opens the Lighter), **Bees** (everyone's opens the Bees) and **Colour** (every screen glows the colour the button shows when you tap it). It shows who started it. Friends' watches join in while their crew radio is on (Crew messages or Crew sync on in Settings, and not Silent). The radio can't tell where people stand, so the wave goes round in a fixed order rather than across the room. Also on the phone page. |
+| 49 | [Lighter](previews/totem-os/lighter.gif) | Hold it up. The flame always burns upward whichever way the watch is tilted, and trails behind and swings back when you wave it. It flares and throws sparks on the beat, gutters when shaken, and a tap snaps it off and on. Each crew member with their Lighter up makes yours burn taller ("+2 lighters"). |
+| 50 | [Bees](previews/totem-os/bees.gif) | A swarm over a honeycomb: a dozen bees of your own and five more for each crew member in range, with each friend as a big bee carrying their name. The swarm bursts out and the comb glows on every beat; a shake scatters them, a finger leads them, and tilting the watch sideways drifts them. |
 
 ### Party tools
 
@@ -295,7 +303,7 @@ pick one from a list, brightness, your name, your crew code, crew sync, call
 the crew, set times, the clock, the Boise flight, the ear guard's
 calibration, **Find my watch** (makes it strobe), **If lost** details,
 timers, a meet-up spot for the crew, birthdays, your location (for sunrise
-and sunset), and the **Bounce Sesh** history with emoji and comments. What
+and sunset), the **Bounce Sesh** history with emoji and comments, and the **Swarm** cues. What
 the watch has to tell you (a crew member needs help, a fall, time's up) shows
 at the top while it's connected. Its **Follow flights** switch looks the flight up on the phone
 and passes it to the watch, so no hotspot is needed; keep the page open
@@ -303,6 +311,13 @@ while it follows. It's [`web/phone/index.html`](web/phone/index.html), online
 with the installer (see [the guide for friends](FRIENDS.md)). On an iPhone it
 has to be opened in the free **Bluefy** app, because Safari doesn't let web
 pages use Bluetooth.
+
+**Without signal:** once the page has been opened with internet, it keeps a
+copy of itself on the phone and opens with no signal at all (flight look-ups
+and sunrise and sunset still need internet). On Android, Chrome's menu then
+**Add to Home screen** makes it an app icon. This works in Chrome and Edge;
+whether Bluefy on an iPhone keeps the copy has not been tried, so open the
+page once in Bluefy before you lose signal and check it opens in flight mode.
 
 ### Try Totem OS on a Windows PC
 

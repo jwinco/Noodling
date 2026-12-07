@@ -30,6 +30,9 @@
 //   bounce list             Bounce Sesh's history, a line a session
 //   bounce note 0 1 so good the newest session (0) gets emoji 1 and a comment
 //   shout                   this watch strobes, to be found
+//   swarm pulse             a swarm cue for the whole crew (fx/swarm.h): pulse,
+//                           wave, countdown, lighters, bees, or colour and a
+//                           hue from 0 to 255 ("swarm colour 170")
 //   status                  ask the watch how it is set up
 #pragma once
 
@@ -61,12 +64,13 @@ enum class CommandType {
   Bounce,
   Shout,
   Status,
+  Swarm,
 };
 
 struct Command {
   CommandType type = CommandType::Unknown;
   long long number = 0;   // Pattern, Brightness, Sync (1 on, 0 off), Time (seconds), Ears, Timer
-                          // (minutes), Where (latitude in millionths of a degree)
+                          // (minutes), Where (latitude in millionths of a degree), Swarm (the hue)
   long long number2 = 0;  // Time: minutes ahead of UTC; Where: longitude in millionths
   const char* text = "";  // what follows the word, for those that take words
   const char* text2 = ""; // Wifi: the password

@@ -5,6 +5,7 @@
 #include <cstring>
 
 #include "fx/sky.h"
+#include "fx/swarm.h"
 #include "os/AppKit.h"
 #include "os/Theme.h"
 #include "patterns/registry.h"
@@ -483,6 +484,52 @@ void App::drawHotDogRain(uint32_t now) {
 }
 #endif
 
+#ifndef TOTEM_VISUALIZERS_ONLY
+// A swarm cue from this watch or the crew, over whatever is showing: the
+// flashes, the countdown, or the whole screen in one colour.
+void App::drawSwarmCue() {
+  const PartyInfo& info = party_.info();
+  if (info.cue == 0) return;
+  const fx::Cue cue = static_cast<fx::Cue>(info.cue);
+  const fx::CueLook look = fx::cueLook(cue, info.cueAge, info.cueRank, info.cueSize);
+  const float cx = canvas_.width() * 0.5f, cy = canvas_.height() * 0.5f;
+  const float R = cx < cy ? cx : cy;
+  float hue = 0.83f, sat = 0.2f;
+  if (cue == fx::Cue::Colour) hue = info.cueHue / 255.0f, sat = 0.9f;
+  if (cue == fx::Cue::Wave) hue = 0.55f, sat = 0.45f;
+  if (cue == fx::Cue::Lighters) hue = 0.07f, sat = 0.8f;
+  if (cue == fx::Cue::Bees) hue = 0.13f, sat = 0.9f;
+  if (cue == fx::Cue::Colour) {
+    if (look.flash > 0.02f) {
+      const float breathe = 0.85f + 0.15f * std::sin(info.cueAge * 6.0f);
+      canvas_.fillScreen(os::hsv(hue, sat, 0.9f * look.flash * breathe));
+    }
+  } else if (look.flash > 0.02f) {
+    canvas_.fillCircle(static_cast<int>(cx), static_cast<int>(cy),
+                       static_cast<int>(R * (0.35f + 0.75f * std::sqrt(look.flash))),
+                       os::hsv(hue, sat, look.flash));
+  }
+  if (look.count > 0) {
+    canvas_.fillCircle(static_cast<int>(cx), static_cast<int>(cy), static_cast<int>(R * 0.42f), TFT_BLACK);
+    char digit[12];
+    std::snprintf(digit, sizeof(digit), "%d", look.count);
+    canvas_.setFont(&fonts::FreeSansBold24pt7b);
+    canvas_.setTextSize(2.6f);
+    canvas_.setTextDatum(textdatum_t::middle_center);
+    canvas_.setTextColor(TFT_WHITE);
+    canvas_.drawString(digit, static_cast<int>(cx), static_cast<int>(cy));
+    canvas_.setTextSize(1);
+  }
+  if (info.cueAge < 1.6f || look.count > 0) {
+    char line[40];
+    std::snprintf(line, sizeof(line), "%s: %s", info.cueFrom, fx::cueName(cue));
+    os::pill(canvas_, cx, cy - R * 0.74f, R * 1.0f, R * 0.17f, os::hsv(0.13f, 0.8f, 0.3f), TFT_WHITE, line,
+             &fonts::FreeSansBold9pt7b);
+  }
+}
+
+#endif
+
 void App::update() {
   if (!ready_ || pattern_ == nullptr) {
     platform::delay(50);
@@ -665,6 +712,7 @@ void App::update() {
       }
       party_.afterFrame();
       drawHotDogRain(now);
+      if (!lost) drawSwarmCue();
       party_.drawAlerts(canvas_);
 #endif
       break;

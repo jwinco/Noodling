@@ -48,6 +48,12 @@ settings (name, crew, set times) are kept.
 
 The phone also sets the watch's clock each time it connects.
 
+**No signal at the festival?** Open the page once while you still have
+internet and it saves itself on your phone; after that it opens with no
+signal (only flight look-ups and sunrise times need internet). On Android,
+Chrome's menu then **Add to Home screen** gives you an app icon. On iPhone,
+open it once in Bluefy, then try it in flight mode to be sure it opens.
+
 ## Using the watch (Totem OS)
 
 It starts on the **clock**. Tap it, or press a button, for the menu.
@@ -112,6 +118,26 @@ needed.
   needs help.
 - **Meet-up spot:** type one on the phone page and it pops up on every crew
   watch.
+
+## Swarm: everyone at once
+
+The **Swarm** group in the menu makes every crew watch in range do the same
+thing at the same moment. Open **Swarm** and tap one:
+
+- **Pulse:** four big flashes, on every watch together.
+- **Wave:** a flash that runs round the crew, one watch after another, three
+  times.
+- **Countdown:** 3, 2, 1, then everyone flashes. Time it for the drop.
+- **Lighters up:** every watch opens the **Lighter**. Hold them up: the flame
+  always points up, sways when you wave it, flares on the beat, and burns
+  taller for each friend with theirs up. Tap it to snap it off and on.
+- **Bees:** every watch opens the **Bees**, a swarm with a big bee for each
+  friend nearby. Shake to scatter them, touch to lead them.
+- **Colour:** every screen glows the same colour for a few seconds (the one
+  the button shows when you tap it, or pick any colour on the phone page).
+
+Your friends' watches join in as long as **Crew messages** or **Crew sync**
+is on in Settings and **Silent** is off. The phone page has the same buttons.
 
 ## If it falls off
 

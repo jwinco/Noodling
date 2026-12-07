@@ -7,6 +7,7 @@
 #include "fx/color.h"
 #include "fx/sky.h"
 #include "patterns/Pattern.h"
+#include "fx/swarm.h"
 #include "patterns/registry.h"
 #include "platform/Platform.h"
 
@@ -269,6 +270,16 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
               radioFor_ > 0.0f,
           name);
   hearCrew(dt);
+  if (info_.cue != 0) {
+    info_.cueAge += dt;
+    info_.cueRank = crew_.rank();
+    info_.cueSize = crew_.size();
+    if (info_.cueAge > fx::cueLength(static_cast<fx::Cue>(info_.cue), info_.cueSize)) info_.cue = 0;
+  }
+  if (cueOpen_ >= 0) {
+    asks_.pattern = cueOpen_;
+    cueOpen_ = -1;
+  }
 
   if (rms >= 0.0f) {
     ears_.update(dt, rms);
@@ -349,6 +360,22 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   if (info_.silent && !urgent_) alertFor_ = 0.0f;
 }
 
+// A swarm cue, started here or by the crew: show it, and open the app it
+// asks for.
+void Party::playCue(int cue, int hue, float age, const char* from) {
+  if (cue <= 0 || cue > fx::kCueCount) return;
+  std::snprintf(cueFrom_, sizeof(cueFrom_), "%s", from);
+  info_.cue = cue;
+  info_.cueHue = hue;
+  info_.cueAge = age;
+  info_.cueFrom = cueFrom_;
+  info_.cueRank = crew_.rank();
+  info_.cueSize = crew_.size();
+  if (info_.lostMode) return;
+  if (cue == static_cast<int>(fx::Cue::Lighters)) cueOpen_ = static_cast<int>(kLighterApp);
+  if (cue == static_cast<int>(fx::Cue::Bees)) cueOpen_ = static_cast<int>(kBeesApp);
+}
+
 void Party::changedPattern(uint16_t pattern) {
   crew_.changedPattern(pattern);
   crewSendIn_ = 0.0f;  // tell the crew at once
@@ -374,6 +401,7 @@ void Party::afterFrame() {
     crewSendIn_ = 0.0f;
   }
   if (info_.funChanged) crew_.setFun(info_.funLevel);
+  if (info_.sendCue > 0) startCue(info_.sendCue, info_.sendCueHue);
   if (info_.tallyChanged) {
     if (info_.tally->water > 0) {
       sinceWater_ = 0.0f;
@@ -394,6 +422,16 @@ void Party::afterFrame() {
   info_.shoutMember = -1;
   info_.noteMember = -2;
   info_.bounceSaved = -1;
+  info_.sendCue = 0;
+}
+
+// This watch starts a swarm cue: the crew is told at once, a few times over.
+void Party::startCue(int cue, int hue) {
+  crew_.startCue(static_cast<uint8_t>(cue), static_cast<uint8_t>(hue));
+  radioFor_ = kRadioAfterNews;
+  crewSendIn_ = 0.0f;
+  cueBurst_ = 3;
+  playCue(cue, hue, 0.0f, "You");
 }
 
 // ------------------------------------------------------------ safety ---
@@ -469,6 +507,9 @@ void Party::hearCrew(float dt) {
       case fx::CrewEvent::Kind::HelpOver:
         showAlert(e.name, "is OK now", fx::hsv565(0.33f, 0.7f, 1.0f));
         break;
+      case fx::CrewEvent::Kind::Cue:
+        if (!info_.silent) playCue(e.cue, e.cueArg, e.cueAge, e.name);
+        break;
     }
   }
   // While anyone needs help, say so every few seconds, with how close.
@@ -541,6 +582,10 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
   crewSendIn_ -= dt;
   if (crewSendIn_ <= 0.0f) {
     crewSendIn_ = kCrewSendEvery;
+    if (cueBurst_ > 0) {
+      --cueBurst_;
+      crewSendIn_ = 0.15f;
+    }
     const size_t n = fx::encodeCrew(crew_.message(name), data, sizeof(data));
     platform::crewSend(data, n);
   }
@@ -727,6 +772,11 @@ void Party::obey(const fx::Command& c, const char* name) {
     case fx::CommandType::Shout:
       info_.strobe = kStrobeSeconds;
       break;
+    case fx::CommandType::Swarm: {
+      fx::Cue cue = fx::Cue::None;
+      if (fx::parseCue(c.text, &cue)) startCue(static_cast<int>(cue), static_cast<int>(c.number) & 255);
+      break;
+    }
     case fx::CommandType::Bounce: {
       char line[160], text[96];
       int index = 0, emoji = 0, used = 0;

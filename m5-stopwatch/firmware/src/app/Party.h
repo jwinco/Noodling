@@ -151,6 +151,11 @@ class Party {
   float sinceFall_ = -1.0f;    // seconds since this watch fell; -1 for not
   float radioFor_ = 0.0f;      // seconds to keep the radio on, to deliver news
   float helpAlertIn_ = 0.0f;
+  char cueFrom_[fx::kCrewNameLength + 1] = "";
+  int cueBurst_ = 0;           // quick repeats of a new cue, in case one is missed
+  int cueOpen_ = -1;           // an app a cue opens, asked for next frame
+  void playCue(int cue, int hue, float age, const char* from);
+  void startCue(int cue, int hue);
   bool crowd11_ = false;
   char lost_[160] = "";
   char lostFields_[4][64] = {};

@@ -217,6 +217,54 @@ static void test_help_is_news_even_to_a_new_friend() {
   TEST_ASSERT_FALSE(me.nextEvent(&e));
 }
 
+static void test_a_cue_reaches_the_crew_with_its_age() {
+  fx::Crew me;
+  me.reset(kMe, "B14", 0);
+  fx::CrewMessage m = from("Amy", 3, 0, false);
+  me.hear(kAmy, -60, m);  // met: old cues are not news
+  fx::CrewEvent e;
+  while (me.nextEvent(&e)) {}
+  fx::Crew amy;
+  amy.reset(kAmy, "B14", 0);
+  amy.startCue(3, 0);
+  amy.update(1.2f);  // this packet went a second after the cue
+  m = amy.message("Amy");
+  TEST_ASSERT_EQUAL(1200, m.cueAgeMs);
+  uint8_t packet[128];
+  fx::CrewMessage back;
+  TEST_ASSERT_TRUE(fx::decodeCrew(packet, fx::encodeCrew(m, packet, sizeof(packet)), &back));
+  me.hear(kAmy, -60, back);
+  TEST_ASSERT_TRUE(me.nextEvent(&e));
+  TEST_ASSERT_TRUE(e.kind == fx::CrewEvent::Kind::Cue);
+  TEST_ASSERT_EQUAL(3, e.cue);
+  TEST_ASSERT_FLOAT_WITHIN(0.01f, 1.2f, e.cueAge);
+  // Heard again a second later: the same cue, not a new one.
+  me.hear(kAmy, -60, back);
+  TEST_ASSERT_FALSE(me.nextEvent(&e));
+}
+
+static void test_rank_and_who_is_showing_what() {
+  fx::Crew me;
+  me.reset(kMe, "B14", 0);
+  TEST_ASSERT_EQUAL(0, me.rank());
+  TEST_ASSERT_EQUAL(1, me.size());
+  me.hear(kAmy, -60, from("Amy", 49, 0, false));
+  me.hear(kBen, -60, from("Ben", 49, 0, false));
+  TEST_ASSERT_EQUAL(3, me.size());
+  TEST_ASSERT_EQUAL(2, me.showing(49));
+  TEST_ASSERT_EQUAL(0, me.showing(5));
+  // Every watch works out a different place in the same order.
+  fx::Crew amy, ben;
+  amy.reset(kAmy, "B14", 0);
+  ben.reset(kBen, "B14", 0);
+  amy.hear(kMe, -60, from("Me", 0, 0, false));
+  amy.hear(kBen, -60, from("Ben", 0, 0, false));
+  ben.hear(kMe, -60, from("Me", 0, 0, false));
+  ben.hear(kAmy, -60, from("Amy", 0, 0, false));
+  const int ranks = (1 << me.rank()) | (1 << amy.rank()) | (1 << ben.rank());
+  TEST_ASSERT_EQUAL(7, ranks);
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_a_message_survives_the_radio);
@@ -231,5 +279,7 @@ int main(int, char**) {
   RUN_TEST(test_new_fields_survive_the_radio);
   RUN_TEST(test_events_reach_the_right_watch);
   RUN_TEST(test_help_is_news_even_to_a_new_friend);
+  RUN_TEST(test_a_cue_reaches_the_crew_with_its_age);
+  RUN_TEST(test_rank_and_who_is_showing_what);
   return UNITY_END();
 }

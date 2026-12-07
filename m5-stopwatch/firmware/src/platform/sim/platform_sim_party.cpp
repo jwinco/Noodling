@@ -32,15 +32,17 @@ const Friend kFriends[] = {
 // has Molly do things at those times (seconds from the start): send a
 // ready-made message (by number), a meet-up spot, ask for help (from-to),
 // fall, ask this watch to strobe, set her fun level. With it, she doesn't
-// call.
+// call. "cue:2@5" has her start a swarm cue (fx::Cue, 2 is the wave),
+// "cue:6:170@5" Colour with hue 170, and "show:49@3" has her (and Justin)
+// show that pattern from then on.
 const char* crewEvents() { return std::getenv("STOPWATCH_CREW_EVENTS"); }
 bool crewEventsAsked() { return crewEvents() != nullptr; }
 
 void mollyEvents(float t, fx::CrewMessage* m) {
   const char* p = crewEvents();
   while (p != nullptr && *p != '\0') {
-    char kind[8] = "";
-    int value = 0;
+    char kind[16] = "";
+    int value = 0, value2 = 0;
     float at = 0.0f, until = 1e9f;
     const char* at_ = std::strchr(p, '@');
     if (at_ == nullptr) break;
@@ -48,6 +50,8 @@ void mollyEvents(float t, fx::CrewMessage* m) {
     char* colon = std::strchr(kind, ':');
     if (colon != nullptr) {
       value = std::atoi(colon + 1);
+      const char* second = std::strchr(colon + 1, ':');
+      if (second != nullptr) value2 = std::atoi(second + 1);
       *colon = '\0';
     }
     char* end = nullptr;
@@ -70,6 +74,14 @@ void mollyEvents(float t, fx::CrewMessage* m) {
         m->shouts += 1;
       } else if (std::strcmp(kind, "fun") == 0) {
         m->fun = static_cast<uint8_t>(value);
+      } else if (std::strcmp(kind, "cue") == 0) {
+        m->cue = static_cast<uint8_t>(value);
+        m->cueArg = static_cast<uint8_t>(value2);
+        m->cues += 1;
+        const float age = t - at;
+        m->cueAgeMs = static_cast<uint16_t>(age > 60.0f ? 60000.0f : age * 1000.0f);
+      } else if (std::strcmp(kind, "show") == 0) {
+        m->pattern = static_cast<uint16_t>(value);
       }
     }
     p = std::strchr(p, ',');
@@ -151,7 +163,14 @@ size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
   m.crew = fx::crewHash(fx::kDefaultCrewCode);
   std::strcpy(m.name, f.name);
   m.calls = (&f == &kFriends[0] && t > 6.0f && !crewEventsAsked()) ? 1 : 0;  // Molly calls once, after 6 seconds
-  if (&f == &kFriends[0]) mollyEvents(t, &m);
+  if (&f == &kFriends[0]) {
+    mollyEvents(t, &m);
+  } else {
+    // Justin shows what Molly shows.
+    fx::CrewMessage molly;
+    mollyEvents(t, &molly);
+    m.pattern = molly.pattern;
+  }
   std::memcpy(from, f.id, 6);
   *rssi = static_cast<int>(-72.0f + 22.0f * std::sin(6.2832f * (t / f.period) + f.phase));
   return fx::encodeCrew(m, data, size);

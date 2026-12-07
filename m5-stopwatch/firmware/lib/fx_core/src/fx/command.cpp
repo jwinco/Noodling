@@ -120,6 +120,16 @@ Command parseCommand(char* line) {
     c.text = rest;
   } else if (std::strcmp(word, "shout") == 0) {
     c.type = CommandType::Shout;
+  } else if (std::strcmp(word, "swarm") == 0) {
+    char* space = std::strchr(rest, ' ');
+    if (space != nullptr) {
+      *space = '\0';
+      readInteger(space + 1, &c.number);
+    }
+    if (*rest != '\0') {
+      c.type = CommandType::Swarm;
+      c.text = rest;
+    }
   } else if (std::strcmp(word, "status") == 0) {
     c.type = CommandType::Status;
   }

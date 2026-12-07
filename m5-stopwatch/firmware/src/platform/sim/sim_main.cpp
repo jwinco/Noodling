@@ -24,6 +24,8 @@
 //                              as it is on the watch's screen, so what falls
 //                              falls toward another edge. The R and L keys
 //                              turn the window itself a quarter turn.
+//   STOPWATCH_SWAY=<degrees>   rock the watch from side to side that far,
+//                              every three seconds, as when waving a lighter.
 //   STOPWATCH_SHAKE=<from>-<to> shake the watch from <from> to <to> seconds
 //                              after the start, for patterns that use motion,
 //                              as holding the S key does. At about 60 frames
