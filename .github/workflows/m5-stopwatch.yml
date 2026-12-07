@@ -1,0 +1,65 @@
+# Justin Belcher's checks from m5-stopwatch/firmware/.github/workflows/build.yml,
+# moved here because GitHub only runs workflows from the top of a repository.
+# They run when anything under m5-stopwatch/ changes.
+name: m5-stopwatch
+
+on:
+  push:
+    paths:
+      - "m5-stopwatch/**"
+      - ".github/workflows/m5-stopwatch.yml"
+  pull_request:
+    paths:
+      - "m5-stopwatch/**"
+      - ".github/workflows/m5-stopwatch.yml"
+
+defaults:
+  run:
+    working-directory: m5-stopwatch/firmware
+
+jobs:
+  host:
+    name: Unit tests and simulator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SDL2
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
+      - name: Install PlatformIO
+        run: pip install -r tools/requirements.txt
+      - name: Unit tests
+        run: pio test -e test
+      - name: Build simulator
+        run: pio run -e sim
+      - name: Render one frame headless
+        env:
+          SDL_VIDEODRIVER: dummy
+          STOPWATCH_SHOT: frame.bmp
+        run: .pio/build/sim/program
+
+  # Builds through flash.sh, the command for people with nothing installed, so
+  # that every push proves it still works from a clean machine.
+  firmware:
+    name: Device firmware
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the shell scripts
+        run: shellcheck --severity=warning flash.sh tools/shot.sh ../tools/record-gif.sh
+      - uses: actions/cache@v4
+        with:
+          path: ~/.stopwatch-flash
+          key: flash-tools-${{ runner.os }}-${{ hashFiles('m5-stopwatch/firmware/flash.sh', 'm5-stopwatch/firmware/tools/requirements.txt', 'm5-stopwatch/firmware/platformio.ini') }}
+      - name: Build firmware
+        run: ./flash.sh --build-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          if-no-files-found: error
+          path: |
+            m5-stopwatch/firmware/.pio/build/stopwatch/firmware.bin
+            m5-stopwatch/firmware/.pio/build/stopwatch/bootloader.bin
+            m5-stopwatch/firmware/.pio/build/stopwatch/partitions.bin

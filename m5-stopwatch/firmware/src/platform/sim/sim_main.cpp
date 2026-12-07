@@ -9,6 +9,9 @@
 //                               like one typed in, except with STOPWATCH_SHOT.
 //   STOPWATCH_SHOT=<file.bmp>  save one frame as a BMP, then exit
 //   STOPWATCH_SHOT_FRAME=<n>   which frame to save (default 90)
+//   STOPWATCH_SHOT_COUNT=<n>   with SHOT: save n frames in a row from
+//                              SHOT_FRAME, for an animation. SHOT is then a
+//                              printf pattern such as frames/f%04d.bmp.
 //   STOPWATCH_TURN=<degrees>   how far clockwise the watch is held turned, for
 //                              patterns that use motion. The picture stays
 //                              as it is on the watch's screen, so what falls

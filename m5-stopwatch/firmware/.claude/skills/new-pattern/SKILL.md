@@ -142,6 +142,18 @@ decibels (`fx::powerToDb`), let `fx::AutoGain` find the range, and use
 `fx::LevelMeter` for anything that should jump up and fall back. Their
 headers, `lib/fx_core/src/fx/audio.h` and `fx/meter.h`, say how each is used.
 
+**In this fork every new pattern is beat-reactive**, because the watch is worn
+as a totem pin at EDM shows. Give the pattern an `fx::BeatTracker` member
+(`fx/beat.h`), reset it in `begin()`, and call `beat_.update(frame.dt,
+frame.audio)` first thing in `render()`. It gives `beat()` (true on the frame
+a kick lands), `pulse()` (1 on a beat, dying away), `count()` (for changes
+every 4, 8 or 16 beats), `interval()` and `phase()` (the tempo), and `bass()`,
+`mid()`, `high()` and `energy()` (0 to 1, whatever the room's volume). Make
+the kick visible: a flash, surge, burst or colour step. Keep the pattern
+moving on `energy()` and time as well, since a breakdown has no beats.
+`WarpTunnelPattern` and `FireworksPattern` are examples. To show the user, record
+it as a GIF with `../tools/record-gif.sh <index>`; a still cannot show a beat.
+
 ### Motion
 
 Override `usesMotion()` to return true and read `frame.gravity`, an

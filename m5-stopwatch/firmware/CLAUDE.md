@@ -14,6 +14,7 @@ with PlatformIO. The same app also runs in a desktop simulator.
 | Save a simulator frame as an image | `tools/shot.sh <pattern-index> [frame]` |
 | Save the brightness screen as an image | `tools/shot.sh brightness` |
 | Save the name screen as an image | `tools/shot.sh name` |
+| Record a pattern as a GIF | `../tools/record-gif.sh <pattern-index> [seconds]` |
 | Build the firmware | `pio run -e stopwatch` |
 | Flash over USB | `pio run -e stopwatch -t upload` |
 | Serial log | `pio device monitor` |
@@ -142,6 +143,11 @@ screenshot shows them reacting and does not depend on the room. Set
   `usesAudio()` and reads `FrameInfo::audio`: loudness, spectrum, frequency
   bands. Each of those is worked out only when a pattern asks for it. Don't
   capture or measure sound anywhere else.
+- Beats: `fx::BeatTracker` (`fx/beat.h`) finds the kick drum in the 40 to
+  90 Hz band and follows the tempo. Each beat pattern owns one and updates it
+  from `FrameInfo::audio` once a frame. In this fork every new pattern reacts
+  to the beat (see the new-pattern skill). On the watch the microphone takes
+  about a second to settle after it starts, so the first beat comes late.
 - Motion works the same way. A pattern that reacts to the watch being tilted,
   turned or shaken overrides `usesMotion()` and reads `FrameInfo::gravity`:
   which way loose things inside the watch are pulled, in g, along the screen's
