@@ -37,8 +37,11 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   folds, Sri Yantra): suggestive but abstract, like O'Keeffe's flowers. Gentler on the beat than the show patterns, but still
   beat-reactive, and alive in quiet music. `src/patterns/shapes.h` has
   petal, lotus and almond (vesica) helpers. Avoid dim yellows and greens: they go muddy.
+- Patterns 26 to 29 are just for fun: The Burn, Banana, Hot Dog and Gate B14
+  (an inside joke about partying at gate B14 in Boise airport; it plays a
+  plane-landing intro each time it is chosen, timed from `begin()`).
 - `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
-  `beat-reactive/` (9 to 15) and `for-molly/` (16 on). Add a GIF there for each new pattern and a row to
+  `beat-reactive/` (9 to 15), `for-molly/` (16 to 25) and `just-for-fun/` (26 on). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
 - The owner's computer is a Windows 10 PC. They run the simulator from
   `windows-simulator/Stopwatch-Simulator-Windows.zip`, a ready-made program

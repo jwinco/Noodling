@@ -62,10 +62,15 @@ Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
 | 21 | Golden Spiral | A wave of light per beat across a steady spiral. |
 | 23 | Sacred Yoni | A wave in, rays out, steady lotus. |
 | 25 | Sri Yantra | One triangle lights per beat; layers turning opposite ways. |
+| 26 | The Burn | Built to the guides: a slow story clock (the fire grows over 48 beats), one beat action (flames lift), steady embers in quiet. |
+| 27 | Banana | Steady sunburst; each beat squashes the banana and peels it further. |
+| 28 | Hot Dog | Steady ring and orbit; a hop, steam puff and more topping per beat; topping changes every 16. |
+| 29 | Gate B14 | A one-off intro, then bulbs chasing at a steady pace that all flash on the beat; colours eased every 16 beats. |
 
 ## Still to check on the real watch
 
-- Frame rate of the heavy fills: Acid Rings, Healing Aura, Inner Portal.
+- Frame rate of the heavy fills: Acid Rings, Healing Aura, Inner Portal,
+  and Banana (drawn a row at a time).
 - Whether beats are caught in a loud club (the detector was tuned on the
   simulator's drum loop).
 - How everything looks at the lowest brightness setting.

@@ -96,11 +96,20 @@ but more gently, and keep flowing in quiet music.
 | 21 | [Golden Spiral](previews/for-molly/21-golden-spiral.gif) | Seeds in a sunflower's Fibonacci spiral, with a wave of light on each beat. Fades into lavender, wild rose and meadow every 16 beats. |
 | 22 | [Orchid](previews/for-molly/22-orchid.gif) | An orchid seen face on, its frilled lip and soft inner folds opening on each beat, with a glowing heart. Fades to a new colour every 16 beats. |
 | 23 | [Sacred Yoni](previews/for-molly/23-sacred-yoni.gif) | The vesica piscis: two golden circles, and in their overlap nested folds from deep crimson to glowing pink, resting in a lotus. Each beat sends a wave in through the folds and golden rays out. |
-| 24 | [Inner Portal](previews/for-molly/24-inner-portal.gif) | Endless soft folds flowing inward to a glowing centre, drifting between crimson, rose and violet. The folds glow brighter and the heart widens on each beat. |
+| 24 | [Inner Portal](previews/for-molly/24-inner-portal.gif) | Endless soft folds flowing inward to a glowing centre, drifting between crimson, rose and violet, framed by two rings of lotus petals turning opposite ways, with golden sparkles drifting in. The folds and petals glow brighter and the heart widens on each beat. |
 | 25 | [Sri Yantra](previews/for-molly/25-sri-yantra.gif) | The Sri Yantra, the tantric emblem of the Goddess: nine interlocking triangles in a ring of lotus petals. A triangle lights on each beat while the lotus turns slowly. |
 
 The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
 frame rate. Healing Aura's touch can't show in a preview.
+
+### Just for fun
+
+| # | Pattern | What it does |
+|---|---|---|
+| 26 | [The Burn](previews/just-for-fun/26-the-burn.gif) | A neon stick figure on the playa under the stars. Each beat feeds the fire; after about 48 beats the flames take it, fireworks go off, and it starts again. Inspired by Burning Man, not a copy of its logo. |
+| 27 | [Banana](previews/just-for-fun/27-banana.gif) | A banana bouncing on a turning pink sunburst. Each beat peels it a little more; once peeled, a fresh one pops in. |
+| 28 | [Hot Dog](previews/just-for-fun/28-hot-dog.gif) | A hot dog hopping inside a ring of picnic checks, with little ones orbiting. Each beat adds topping; every 16 beats a new one: mustard, ketchup, relish, everything. |
+| 29 | [Gate B14](previews/just-for-fun/29-gate-b14.gif) | Every time you pick it, a plane lands in Boise at dusk. Then the gate B14 sign becomes the party: bulbs chase and flash on the beat, B14 glows, lasers sweep, confetti falls. New colours every 16 beats. |
 
 ### Justin's originals
 
@@ -161,7 +170,7 @@ firmware this is built on, and the patterns here would not exist without it:
 His code is MIT licensed; [`firmware/LICENSE`](firmware/LICENSE) keeps his
 copyright notice, and `firmware/` keeps his commit history.
 
-Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 25,
+Added in this fork: the beat detector (`fx::BeatTracker`), patterns 9 to 29,
 the petal and fold helpers in `shapes.h`, the easing helpers in `easing.h`,
 the design guides, the frame-sequence options and the pattern
 caption in the simulator, `tools/record-gif.sh`, the previews, and the Windows build of his
