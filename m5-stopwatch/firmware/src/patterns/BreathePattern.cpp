@@ -72,7 +72,7 @@ void BreathePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cy = canvas.height() * 0.5f;
   const float R = cx < cy ? cx : cy;
   const float hue = 0.80f + 0.12f * glow_;  // violet closed, rose open
-  canvas.fillScreen(hsv(0.75f, 0.7f, 0.05f + 0.04f * glow_));
+  canvas.fillScreen(hsv(0.75f, 0.7f, 0.04f * glow_));
 
   // A soft aura, then two rings of petals that open and turn slowly.
   const float size = R * (0.30f + 0.45f * glow_);

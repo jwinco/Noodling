@@ -127,3 +127,29 @@ every 0.6 s when there is no beat, so they stay alive in a quiet room.
 Still to check on the real watch: Ugly Sweater draws about 700 rounded
 squares a frame and Disco Ornament about 200 facets, the heaviest of the
 twelve; the Snow Globe's snow on a real shake.
+
+## Ho Ho Ho's (76, update 20)
+
+Two cards that trade every four beats, which is the phrase clock: the words
+(each HO jumps on its own beat, all three on the fourth) and Santa dancing
+(arms swap on alternate beats, a knee on each beat, the hips sway with the
+beat's phase). A gold burst covers the flip. Pure black behind both.
+
+## Floating on black (update 20)
+
+After Justin's first rave test, every pattern was checked for whether its
+background lights the round edge. Measured in the simulator: the share of
+the outer ring that is lit, and the share of the screen in a dark tint.
+
+- Moved to pure black, so they float: Triple Moon, Akashic Records, Sacred
+  Yoni, Sri Yantra, The Burn, Laser Fan (shorter flash), and Rampage shows
+  58 to 62, 64, 65, 68 and 69; every app that had a tinted background (a
+  beat glow is kept where it throbbed before).
+- Kept filling the circle, because the circle is the picture: Plasma,
+  Analog VU, Marble Maze, Acid Rings, Healing Aura, Inner Portal, Banana,
+  Hot Dog, Gate B14, Eye, Mega Banana, Flashlight, Candy Cane Hypno, Ugly
+  Sweater, Santa's Belly; and the crew cues, which are flashes.
+- Justin's Orbits, Plasma, Disco Ball, Name Plinko and Tumble now react to
+  the beat (size, brightness, flares; never speed), so every light show
+  does. The deliberate exceptions stay: Clock, Breathe, Meditate,
+  Flashlight, If Lost.

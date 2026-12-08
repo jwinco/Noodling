@@ -75,7 +75,7 @@ void TheBurnPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float baseTop = cy + R * 0.24f;
 
   // Night sky and stars, twinkling with the highs.
-  canvas.fillScreen(fx::hsv565(0.68f, 0.85f, 0.10f));
+  canvas.fillScreen(TFT_BLACK);
   for (int i = 0; i < kStars; ++i) {
     const float x = scatter(i, 1.0f) * 2.0f * R + cx - R;
     const float y = scatter(i, 2.0f) * (ground - cy + R) + cy - R;

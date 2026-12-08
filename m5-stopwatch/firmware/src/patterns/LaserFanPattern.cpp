@@ -62,7 +62,7 @@ void LaserFanPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float swing = 0.45f * std::sin(sweep_);
 
   // The haze behind the beams throbs with the beat.
-  canvas.fillScreen(fx::hsv565(hue + 0.5f, 1.0f, 0.18f * pulse * pulse));
+  canvas.fillScreen(fx::hsv565(hue + 0.5f, 1.0f, 0.12f * pulse * pulse * pulse));
 
   const float bottom = cy + radius * 0.98f;
   const float top = cy - radius * 0.98f;

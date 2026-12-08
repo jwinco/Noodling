@@ -60,7 +60,7 @@ void TripleMoonPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   easing::towardHue(tintHue_, next[0], frame.dt, 0.8f);
   easing::toward(tintSaturation_, next[1], frame.dt, 0.8f);
   const float tint[] = {tintHue_, tintSaturation_};
-  const uint16_t sky = fx::hsv565(0.70f, 0.85f, 0.07f);
+  const uint16_t sky = TFT_BLACK;  // true black, so the moons float
 
   canvas.fillScreen(sky);
 

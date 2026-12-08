@@ -53,7 +53,7 @@ void SwarmPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
   }
 
-  canvas.fillScreen(os::hsv(0.13f, 0.6f, 0.05f + 0.03f * pulse));
+  canvas.fillScreen(os::hsv(0.13f, 0.6f, 0.03f * pulse));
   os::text(canvas, &fonts::FreeSansBold18pt7b, os::hsv(0.13f, 0.75f, 1.0f), "SWARM", cx, cy - R * 0.72f);
   char line[40];
   const int size = party.crew != nullptr ? party.crew->size() : 1;

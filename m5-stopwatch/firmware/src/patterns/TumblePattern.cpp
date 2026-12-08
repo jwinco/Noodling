@@ -32,6 +32,7 @@ void TumblePattern::begin(int width, int height) {
   config.drift *= scale;
   pile_.begin(config, ++round_);  // it breaks up differently every time
   shake_.reset();
+  beat_.reset();
   inset_ = kInset * scale;
 
   const int count = pile_.count();
@@ -52,6 +53,8 @@ void TumblePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // told anything new.
   platform::waitForJob();
   shown_ = pile_.count();
+  beat_.update(frame.dt, frame.audio);
+  inset_ = 2.6f - 2.2f * beat_.pulse();  // gaps close up on the beat, so the pile throbs
   for (int i = 0; i < shown_; ++i) pile_.corners(i, inset_, corners_[i]);
 
   // What lies along z presses the squares against the glass and moves nothing

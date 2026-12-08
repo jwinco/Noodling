@@ -138,7 +138,7 @@ void BounceSeshPattern::renderReady(M5Canvas& c, const FrameInfo& f, float pulse
       state_ = State::History;
     }
   }
-  c.fillScreen(os::hsv(kHue, 0.8f, 0.07f + 0.05f * pulse));
+  c.fillScreen(os::hsv(kHue, 0.8f, 0.05f * pulse));
   c.fillArc(static_cast<int>(cx), static_cast<int>(cy), static_cast<int>(R * 0.99f),
             static_cast<int>(R * (0.94f - 0.03f * pulse)), 0, 360, os::hsv(kHue, 0.9f, 0.45f + 0.4f * pulse));
   os::text(c, &fonts::FreeSansBold18pt7b, TFT_WHITE, "BOUNCE", cx, cy - R * 0.56f);
@@ -178,7 +178,7 @@ void BounceSeshPattern::renderLive(M5Canvas& c, const FrameInfo& f, float pulse)
   }
   const float live = counter_.liveIntensity() / 10.0f;
   const float hue = kHue - 0.1f + 0.15f * live;
-  c.fillScreen(os::hsv(hue, 0.9f, 0.05f + 0.10f * flash_ + 0.04f * pulse));
+  c.fillScreen(os::hsv(hue, 0.9f, 0.10f * flash_ + 0.04f * pulse));
   // The ring fills with the live intensity and flashes on each bounce.
   c.fillArc(static_cast<int>(cx), static_cast<int>(cy), static_cast<int>(R * 0.98f), static_cast<int>(R * 0.86f),
             0, 360, os::hsv(hue, 0.5f, 0.15f));
@@ -231,7 +231,7 @@ void BounceSeshPattern::renderSummary(M5Canvas& c, const FrameInfo& f, float pul
   if (f.button != 0) state_ = back_;
 
   const float hue = 0.62f + 0.03f * s.rating;
-  c.fillScreen(os::hsv(hue, 0.8f, 0.07f + 0.04f * pulse));
+  c.fillScreen(os::hsv(hue, 0.8f, 0.04f * pulse));
   char line[48];
   dateOf(s.start, line, sizeof(line));
   os::text(c, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.0f, 0.6f), line, cx, cy - R * 0.74f);
@@ -290,7 +290,7 @@ void BounceSeshPattern::renderHistory(M5Canvas& c, const FrameInfo& f, float pul
       return;
     }
   }
-  c.fillScreen(os::hsv(kHue, 0.8f, 0.06f + 0.03f * pulse));
+  c.fillScreen(os::hsv(kHue, 0.8f, 0.03f * pulse));
   char line[48];
   std::snprintf(line, sizeof(line), pages > 1 ? "History  %d/%d" : "History", page_ + 1, pages);
   os::text(c, &fonts::FreeSansBold12pt7b, TFT_WHITE, line, cx, cy - R * 0.62f);

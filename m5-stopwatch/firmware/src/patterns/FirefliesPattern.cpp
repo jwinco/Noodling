@@ -52,7 +52,7 @@ void FirefliesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const fx::Crew& crew = *party.crew;
 
   // The sky, then the grass, swaying harder on the beat.
-  canvas.fillScreen(os::hsv(0.65f, 0.8f, 0.07f));
+  canvas.fillScreen(TFT_BLACK);
   for (int i = 0; i < 40; ++i) {
     const float bx = cx - R + 2.0f * R * hash(i, 1);
     const float h = R * (0.18f + 0.22f * hash(i, 2));

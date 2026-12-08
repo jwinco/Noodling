@@ -79,7 +79,7 @@ void AkashicRecordsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cy = canvas.height() * 0.5f;
   const float radius = cx < cy ? cx : cy;
 
-  canvas.fillScreen(fx::hsv565(0.68f, 0.9f, 0.10f));
+  canvas.fillScreen(TFT_BLACK);
 
   // Faint rule lines between the rings.
   for (int r = 0; r < kRings; ++r) {

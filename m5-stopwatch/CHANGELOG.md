@@ -13,6 +13,53 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 20 - 8 December 2026: Floating on black
+
+Guide: [guide-history/Party-Puck-Guide-update-20.pdf](guide-history/Party-Puck-Guide-update-20.pdf)
+
+From Justin's first rave test: the screen's black is truly off, so a show
+on pure black loses the watch's round edge and seems to float on your
+clothes. Black also uses no battery.
+
+**New**
+- **Ho Ho Ho's** (76), a Santa Rampage light show, first in Naughty Lights:
+  "I DO IT FOR MY HO HO HO'S" with each HO jumping on its beat, flipping
+  every four beats to Santa in shades dancing (raise the roof, knee up,
+  hips swaying, "HO!" on the kick), and back.
+
+**Changed**
+- Every show and app was looked at for the floating look. These now sit on
+  pure black instead of a dark tint, so they float:
+  - Light shows: Triple Moon, Akashic Records, Sacred Yoni, Sri Yantra, The
+    Burn, Laser Fan (its beat flash is shorter), Dick in a Box, Disco
+    Ornament, Yule Log Inferno, Snow Globe Rave (just the globe now), Light
+    Strand, Krampus Eyes, Grinch Heart (the heart floats in a green furry
+    glow instead of a green screen), Reindeer Stampede (black sky, no
+    hills), Unwrap Me.
+  - Apps: Crew, Dance Score, Set Times, Boise Arrivals, Find, Messages,
+    Timers, Fun Meter, Bounce Sesh, Stopwatch, Swarm, Bees, Follow the
+    Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lump
+    of Coal, If Lost, Breathe, Meditate, and the Rampage, North Pole,
+    Mistletoe, Naughty-o-meter and Naughty Dares apps. Where the background
+    used to throb with the beat, it now glows briefly on the beat and goes
+    back to black.
+- These keep filling the round screen on purpose, because the circle is
+  part of the picture: Plasma, Analog VU, Marble Maze, Acid Rings, Healing
+  Aura, Inner Portal, Banana, Hot Dog, Gate B14, Eye, Mega Banana, the
+  Flashlight, Candy Cane Hypno (the screen is the peppermint), Ugly Sweater
+  (a knitted patch) and Santa's Belly (the screen is the belly). The swarm
+  cues stay full screen too: they are meant to flash across the crew.
+- Justin's five original shows that ignored the music now react to the
+  beat: Orbits (dots swell and brighten), Plasma (brightens; loud music
+  lifts the flow a little), Disco Ball (the spots on the walls flare),
+  Name Plinko (pins flash, letters hop) and Tumble (the squares swell to
+  touch). Spins stay steady, as always.
+
+**Fixed**
+- Nothing broken was found this time.
+
+---
+
 ## Update 19 - 8 December 2026: Santa Rampage
 
 Guide: [guide-history/Party-Puck-Guide-update-19.pdf](guide-history/Party-Puck-Guide-update-19.pdf)

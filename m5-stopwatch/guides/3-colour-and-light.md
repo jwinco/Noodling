@@ -5,9 +5,15 @@ truly black and anything lit glows against it. Use that.
 
 ## Rules
 
-1. **Black is the canvas.** Start from black or a very dark tint (5 to 12%
-   brightness). Lit shapes on black look like light; lit shapes on grey look
-   like a picture. Dark backgrounds also save battery.
+1. **Black is the canvas, and it should be pure black.** Lit shapes on
+   black look like light; lit shapes on grey look like a picture. Justin's
+   first rave test (December 2026) showed more: on pure black (0, 0, 0) the
+   watch's round edge disappears and the shapes seem to float on the
+   clothing. Even a 5% tint gives the circle away. So start from pure
+   black; let the background glow only briefly on a beat, then go back.
+   Fill the whole round screen only when the circle is part of the picture
+   (a peppermint, a belly, a gauge, a plate) or for a flash or crew cue.
+   Black pixels also use no battery.
 2. **A palette of 2 to 4 hues.** Pick them on purpose: neighbours on the
    colour wheel (pink, magenta, violet) for calm, or one colour and its
    opposite (violet and gold, teal and coral) for punch. Rainbows are for

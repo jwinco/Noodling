@@ -28,8 +28,10 @@ Before a pattern is done, it should pass all of these:
    per beat, bigger steps every 8 or 16 beats. No dim yellows or greens.
 4. **No more than 3 flashes a second.** Full-screen flashes or inversions
    at most once a beat.
-5. **Black space and a focal point.** Bright things on black, the centre as
-   the stage, bold lines (2 px or more), one clear idea.
+5. **Black space and a focal point.** Bright things on pure black, so the
+   round edge vanishes and they float; the centre as the stage, bold lines
+   (2 px or more), one clear idea. Fill the circle only when it is the
+   picture.
 6. **Three clocks.** Something on the beat, something every 8 to 32 beats,
    something drifting over a minute.
 7. **Blended changes.** Phrase changes ease over about a second unless a

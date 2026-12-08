@@ -29,7 +29,7 @@ void FindPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const fx::Crew& crew = *party.crew;
   shouted_ += frame.dt;
 
-  canvas.fillScreen(os::hsv(0.62f, 0.8f, 0.06f));
+  canvas.fillScreen(TFT_BLACK);
   if (crew.count() == 0) {
     os::text(canvas, &fonts::FreeSansBold18pt7b, TFT_WHITE, "Find", cx, cy - R * 0.25f);
     os::text(canvas, &fonts::FreeSans12pt7b, os::hsv(0.0f, 0.0f, 0.75f), "No crew nearby", cx, cy + R * 0.02f);

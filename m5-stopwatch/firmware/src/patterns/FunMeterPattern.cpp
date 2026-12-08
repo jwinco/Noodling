@@ -118,7 +118,7 @@ void FunMeterPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // The background warms with the level and throbs on the beat.
   const float hue = level == 11 ? std::fmod(t * 0.3f, 1.0f) : hueOf(shown_ > 10.0f ? 10.0f : shown_);
   const float heat = (shown_ - 1.0f) / 10.0f;
-  canvas.fillScreen(os::hsv(hue, 0.9f, 0.06f + 0.10f * heat + 0.10f * heat * pulse));
+  canvas.fillScreen(os::hsv(hue, 0.9f, 0.10f * heat + 0.10f * heat * pulse));
   // When it cracks to 11 the screen flashes white and shakes.
   float shakeX = 0.0f, shakeY = 0.0f;
   if (level == 11 && eleven_ < 1.2f) {

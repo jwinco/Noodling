@@ -55,7 +55,7 @@ void BoxPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   easing::toward(pop_, out ? 1.0f : 0.0f, frame.dt, out ? 0.06f : 0.15f);
   easing::toward(lid_, out ? R * 1.1f : R * 0.05f * p, frame.dt, 0.05f);
 
-  c.fillScreen(hsv(0.93f, 0.85f, 0.07f + 0.05f * p + 0.08f * pop_));
+  c.fillScreen(TFT_BLACK);
   // A ring of gold glints, turning steadily.
   for (int i = 0; i < 28; ++i) {
     const float a = time_ * 0.15f + kTwoPi * i / 28;
@@ -111,7 +111,7 @@ void OrnamentPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   turn_ += frame.dt * 0.6f;  // steady
   const float hues[] = {0.99f, 0.36f, 0.58f, 0.85f};
   const float hue = hues[(ticks_ / 16) % 4];
-  c.fillScreen(hsv(hue, 0.6f, 0.04f + 0.03f * p));
+  c.fillScreen(TFT_BLACK);
 
   // Flecks of light thrown off on each kick, flying out.
   const float fly = std::fmin(1.0f, sinceTick_ / 0.7f);
@@ -159,7 +159,7 @@ void YuleLogPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   const float p = pulse_;
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
   easing::toward(roar_, 1.0f + 0.7f * p + 0.3f * beat_.energy(), frame.dt, 0.08f);
-  c.fillScreen(hsv(0.03f, 0.9f, 0.06f + 0.08f * p));
+  c.fillScreen(TFT_BLACK);
   const float logY = cy + R * 0.42f;
 
   // A glow on the hearth.
@@ -247,7 +247,7 @@ void SnowGlobePattern::draw(M5Canvas& c, const FrameInfo& frame) {
     }
   }
 
-  c.fillScreen(hsv(0.62f, 0.8f, 0.05f));
+  c.fillScreen(TFT_BLACK);
   const float gx = cx, gy = cy - R * 0.08f, gr = R * 0.78f;
   c.fillCircle(px(gx), px(gy), px(gr), hsv(0.64f, 0.85f, 0.22f + 0.15f * p));
   c.fillCircle(px(gx), px(gy - gr * 0.15f), px(gr * 0.75f), hsv(0.66f, 0.8f, 0.3f + 0.15f * p));
@@ -295,7 +295,7 @@ void LightStrandPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   const float p = pulse_;
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
   turn_ += frame.dt * 0.1f;
-  c.fillScreen(hsv(0.65f, 0.7f, 0.04f + 0.03f * p));
+  c.fillScreen(TFT_BLACK);
   const float hues[] = {0.99f, 0.36f, 0.6f, 0.12f, 0.06f, 0.85f};
 
   auto strand = [&](int count, float r, float turn, float sag, float len, int step, bool inward) {

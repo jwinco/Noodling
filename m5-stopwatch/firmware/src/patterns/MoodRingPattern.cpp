@@ -56,7 +56,7 @@ void MoodRingPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   float agree = 0.0f;
   const float mean = fx::meanHue(hues, n, &agree);
 
-  canvas.fillScreen(n > 0 ? os::hsv(mean, 0.8f * agree, 0.05f + 0.04f * pulse) : TFT_BLACK);
+  canvas.fillScreen(n > 0 ? os::hsv(mean, 0.8f * agree, 0.05f * pulse) : TFT_BLACK);
 
   // The wheel, the chosen colour marked.
   const float rw = R * 0.86f;

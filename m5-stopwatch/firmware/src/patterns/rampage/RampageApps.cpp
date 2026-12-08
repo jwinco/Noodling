@@ -73,7 +73,7 @@ void RampagePattern::render(M5Canvas& c, const FrameInfo& frame) {
     }
   }
 
-  c.fillScreen(hsv(0.99f, 0.9f, 0.08f + 0.06f * p));
+  c.fillScreen(TFT_BLACK);
   dimSnow(c, time_, p);
   loudWord(c, "SANTA RAMPAGE", cx, cy - R * 0.74f, 1.0f, gold(0.85f + 0.15f * p), red(0.3f), &fonts::FreeSansBold12pt7b);
 
@@ -191,7 +191,7 @@ void NorthPolePattern::render(M5Canvas& c, const FrameInfo& frame) {
       }
     }
   }
-  c.fillScreen(hsv(0.36f, 0.85f, 0.06f + 0.04f * p));
+  c.fillScreen(TFT_BLACK);
   dimSnow(c, time_, p);
   loudWord(c, "NORTH POLE", cx, cy - R * 0.72f, 1.0f, white(), red(0.4f), &fonts::FreeSansBold18pt7b);
   char line[40];
@@ -277,7 +277,7 @@ void MistletoePattern::render(M5Canvas& c, const FrameInfo& frame) {
   }
   easing::toward(drop_, with != nullptr ? 1.0f : 0.0f, frame.dt, 0.12f);
 
-  c.fillScreen(hsv(0.95f, 0.7f, 0.06f + 0.05f * p + 0.15f * drop_));
+  c.fillScreen(drop_ > 0.01f ? hsv(0.95f, 0.7f, 0.15f * drop_) : TFT_BLACK);
   if (drop_ > 0.05f) {
     for (int i = 0; i < 14; ++i) {  // hearts floating up
       const float f = std::fmod(time_ * 0.25f + rnd(i), 1.0f);
@@ -352,8 +352,7 @@ void NaughtyMeterPattern::render(M5Canvas& c, const FrameInfo& frame) {
     if (judging_ > 4.5f) judging_ = -1.0f;
   }
 
-  const float hot = level_;
-  c.fillScreen(hsv(0.36f - 0.37f * hot, 0.85f, 0.07f + 0.06f * p));
+  c.fillScreen(TFT_BLACK);
   const float gy = cy + R * 0.12f, gr = R * 0.78f;
   // The dial: green (nice) round to red (naughty), across the top half.
   constexpr int kSteps = 24;
@@ -417,7 +416,7 @@ void DaresPattern::render(M5Canvas& c, const FrameInfo& frame) {
   }
   easing::toward(flip_, 1.0f, frame.dt, 0.08f);
 
-  c.fillScreen(hsv(0.97f, 0.85f, 0.08f + 0.07f * p));
+  c.fillScreen(TFT_BLACK);
   if (spin_ >= 0.0f) {
     spin_ += frame.dt;
     const int people = 1 + (party.roster != nullptr ? party.roster->count() : 0);

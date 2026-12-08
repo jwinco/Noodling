@@ -29,7 +29,7 @@ void KrampusPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   (void)frame;
   const float p = pulse_;
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
-  c.fillScreen(hsv(0.0f, 0.9f, 0.03f + 0.05f * p));
+  c.fillScreen(TFT_BLACK);
 
   // Eyes in the dark all round, each pair opening now and then on a beat.
   for (int i = 0; i < 9; ++i) {
@@ -93,12 +93,15 @@ void GrinchHeartPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   const float sizes[] = {1.0f, 1.4f, 1.85f, 2.4f};
   easing::toward(size_, sizes[stage], frame.dt, stage == 0 ? 0.03f : 0.08f);
 
-  c.fillScreen(hsv(0.3f, 0.85f, 0.28f + 0.1f * p));
-  // Fur.
-  for (int i = 0; i < 70; ++i) {
-    const float x = rnd(i * 2) * c.width(), y = rnd(i * 2 + 1) * c.height();
-    const float a = -kPi / 2 + 0.4f * std::sin(time_ * 1.5f + i);
-    c.drawWideLine(x, y, x + R * 0.08f * std::cos(a), y + R * 0.08f * std::sin(a), 2.0f, hsv(0.27f, 0.7f, 0.55f));
+  // On black, so the heart floats. The Grinch's green is a furry glow round
+  // it that swells on the beat.
+  c.fillScreen(TFT_BLACK);
+  const float g = R * 0.36f * size_ * (1.0f + 0.07f * p);
+  for (int i = 0; i < 48; ++i) {
+    const float a = kTwoPi * i / 48 + 0.15f * std::sin(time_ * 1.5f + i);
+    const float r0 = g * (1.05f + 0.1f * rnd(i)), r1 = r0 + g * (0.18f + 0.12f * p);
+    c.drawWideLine(cx + r0 * std::cos(a), cy + r0 * std::sin(a), cx + r1 * std::cos(a + 0.2f), cy + r1 * std::sin(a + 0.2f),
+                   2.0f, hsv(0.27f, 0.75f, 0.45f + 0.35f * p));
   }
   // The burst as it goes back to small.
   if (stage == 0 && ticks_ >= 4 && sinceTick_ < 0.8f) {
@@ -255,7 +258,7 @@ void StampedePattern::draw(M5Canvas& c, const FrameInfo& frame) {
   const float p = pulse_;
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
   run_ += frame.dt * R * 0.32f;  // steady across the sky
-  c.fillScreen(hsv(0.65f, 0.85f, 0.12f));
+  c.fillScreen(TFT_BLACK);  // a black sky, so the scene floats
   for (int i = 0; i < 50; ++i) {
     const float tw = 0.3f + 0.7f * std::fabs(std::sin(time_ * (0.7f + rnd(i)) + i));
     c.fillCircle(px(rnd(i * 2) * c.width()), px(rnd(i * 2 + 1) * c.height() * 0.7f), rnd(i * 9) > 0.8f ? 2 : 1,
@@ -263,9 +266,6 @@ void StampedePattern::draw(M5Canvas& c, const FrameInfo& frame) {
   }
   c.fillCircle(px(cx + R * 0.3f), px(cy - R * 0.42f), px(R * 0.26f), hsv(0.13f, 0.15f, 0.92f));
   c.fillCircle(px(cx + R * 0.38f), px(cy - R * 0.48f), px(R * 0.05f), hsv(0.13f, 0.15f, 0.8f));
-  // Snowy hills below.
-  c.fillEllipse(px(cx - R * 0.5f), px(cy + R * 1.05f), px(R * 0.9f), px(R * 0.4f), white(0.8f));
-  c.fillEllipse(px(cx + R * 0.6f), px(cy + R * 1.1f), px(R * 0.9f), px(R * 0.38f), white(0.7f));
 
   const float s = R * 0.22f;
   const float teamLen = s * 1.25f * 6 + s * 1.8f;
@@ -303,7 +303,7 @@ void UnwrapPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   const int stage = static_cast<int>(ticks_ % 16);
   easing::toward(undone_, stage / 15.0f, frame.dt, stage == 0 ? 0.02f : 0.1f);
   const bool burst = stage == 15 || (stage == 0 && ticks_ >= 16 && sinceTick_ < 0.3f);
-  c.fillScreen(hsv(0.9f, 0.8f, 0.08f + 0.06f * p + (burst ? 0.15f : 0.0f)));
+  c.fillScreen(burst ? hsv(0.9f, 0.8f, 0.15f) : TFT_BLACK);
 
   const float w = R * (0.92f + 0.04f * p), h = R * 0.78f, y = cy + R * 0.12f;
   if (!burst) {

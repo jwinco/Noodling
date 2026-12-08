@@ -43,7 +43,7 @@ void SriYantraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float yr = radius * 0.56f;  // the yantra's own radius
   const int lit = static_cast<int>(beat_.count() % kTriangleCount);
 
-  canvas.fillScreen(fx::hsv565(0.98f, 0.9f, 0.10f));
+  canvas.fillScreen(TFT_BLACK);
 
   // The lotus rings: sixteen petals outside, eight within.
   shapes::fillLotus(canvas, cx, cy, 16, radius * 0.97f, turn_, fx::hsv565(0.97f, 0.85f, 0.45f));

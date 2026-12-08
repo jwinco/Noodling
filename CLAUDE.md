@@ -167,7 +167,9 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   ticks softly in silence), `RampageApps.*` (Rampage 70, North Pole 71,
   Mistletoe 72, Naughty-o-meter 73, Naughty Dares 74), `RampageCues.cpp`
   (how cues 7 to 12 look; `App::drawSwarmCue` hands them over) and
-  `xmas.h` (drawing helpers). Lump of Coal (75) is `PotatoPattern(true)`.
+  `xmas.h` (drawing helpers). Lump of Coal (75) is `PotatoPattern(true)`. Ho Ho Ho's (76, update 20,
+  `RampageShows3.cpp`) is a light show added after the apps; it is first in
+  Naughty Lights.
   The tested logic is `lib/fx_core/src/fx/rampage.h`: the route and its
   times (change `kStops` and the date there for next year), the
   "sleigh leaves in 10" warning, the crew `Roster` (everyone heard tonight,
@@ -293,7 +295,13 @@ needs to sync to a DJ instead of listening.
   fill the whole screen makes the round edge vanish: the shapes look like
   they float on the clothing. Prefer black (0, 0, 0) backgrounds over dark
   tints, and keep full-screen fills for flashes and cues. Black pixels also
-  use no power.
+  use no power. Update 20 applied this everywhere: shows and apps went to
+  pure black, and these keep filling the circle on purpose because the
+  circle is the picture: Plasma, Analog VU, Marble Maze, Acid Rings,
+  Healing Aura, Inner Portal, Banana, Hot Dog, Gate B14, Eye, Mega Banana,
+  Flashlight, Candy Cane Hypno, Ugly Sweater, Santa's Belly, and the cues.
+  Since update 20 Justin's Orbits, Plasma, Disco Ball, Name Plinko and
+  Tumble react to the beat too, so every light show does.
 - Spin speed must not follow the beat or the volume: the owner found sudden
   spin surges jarring (December 2026). Rotation is steady; the beat drives
   colour, size, brightness and flashes. Patterns 9 to 25 were changed to
@@ -330,3 +338,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-07 | Six Swarm apps, crew message v4, Utilities group, flashlight shortcut | 61.7% | 27.9% |
 | 2026-12-07 | Lost lock, party mode auto-lock, Party Puck name (update 15) | 61.7% | 28.0% |
 | 2026-12-08 | Santa Rampage: 12 light shows, 6 apps, 6 cues (update 19) | 63.4% | 28.8% |
+| 2026-12-08 | Floating on black, beat in Justin's five, Ho Ho Ho's (update 20) | 63.7% | 28.3% |

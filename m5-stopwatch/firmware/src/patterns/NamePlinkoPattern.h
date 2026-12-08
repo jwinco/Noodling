@@ -2,6 +2,7 @@
 
 #include <cstdint>
 
+#include "fx/beat.h"
 #include "fx/plinko.h"
 #include "patterns/NamePattern.h"
 
@@ -15,6 +16,7 @@
 class NamePlinkoPattern : public NamePattern {
  public:
   const char* name() const override { return "Name Plinko"; }
+  bool usesAudio() const override { return true; }
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 
@@ -30,6 +32,7 @@ class NamePlinkoPattern : public NamePattern {
 
   fx::PlinkoConfig config_;
   fx::Plinko board_;
+  fx::BeatTracker beat_;  // the pins flash and the letters jump on the beat
   Phase phase_ = Phase::Start;
   float phaseTime_ = 0.0f;  // seconds into the phase
   uint32_t round_ = 0;      // rounds played since power on

@@ -114,7 +114,7 @@ out, Rudolph, Naughty or Nice), **Mistletoe** (drops when two crew Pucks
 showing it come close: your call, ask first; a tap waves it off),
 **Naughty-o-meter**, **Naughty Dares** (shake for a dare, hold for Secret
 Santa) and **Lump of Coal** (hot potato: the loser buys a round or takes a
-dare). **Naughty Lights**: twelve Christmas light shows, from Dick in a Box
+dare). **Naughty Lights**: thirteen Christmas light shows, from Ho Ho Ho's and Dick in a Box
 to Reindeer Stampede. The phone page's **North Pole Control** card sends the
 same cues, plus "3, 2, 1, Snowstorm" for the drop. Ten minutes before each
 move, every Puck says "Sleigh leaves in 10!". Don't want some of it?

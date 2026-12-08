@@ -37,6 +37,7 @@ constexpr float kPinValue = 0.38f;  // how bright an unlit pin is
 
 void NamePlinkoPattern::begin(int width, int height) {
   scale_ = (width < height ? width : height) / kWatchSize;
+  beat_.reset();
 
   config_ = fx::PlinkoConfig();
   config_.width = static_cast<float>(width);
@@ -110,6 +111,8 @@ void NamePlinkoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (!(dt > 0.0f)) dt = 0.0f;
   if (dt > kMaxStep) dt = kMaxStep;
 
+  beat_.update(frame.dt, frame.audio);
+  const float pulse = beat_.pulse();
   if (phase_ == Phase::Start) startRound(canvas, frame.name);
   phaseTime_ += dt;
   switch (phase_) {
@@ -146,7 +149,7 @@ void NamePlinkoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     // Grey when unlit; the colour of the letter that hit it while it glows.
     const bool lit = p.glow > 0.0f && p.hitBy >= 0;
     const uint16_t color = lit ? fx::hsv565(hueOf(p.hitBy), 0.8f * p.glow, kPinValue + (1.0f - kPinValue) * p.glow)
-                               : fx::hsv565(0.0f, 0.0f, kPinValue);
+                               : fx::hsv565(firstHue + 0.1f * i, 0.6f * pulse, kPinValue + (1.0f - kPinValue) * 0.7f * pulse);
     canvas.fillCircle(static_cast<int>(std::lround(p.x)), static_cast<int>(std::lround(p.y)),
                       pinRadius + (p.glow > 0.5f ? 1 : 0), color);
   }
@@ -159,6 +162,6 @@ void NamePlinkoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     if (b.gone) continue;
     const char text[2] = {letter_[i], '\0'};
     canvas.setTextColor(fx::hsv565(hueOf(i), 0.75f, shown));
-    canvas.drawString(text, static_cast<int>(std::lround(b.x)), static_cast<int>(std::lround(b.y)));
+    canvas.drawString(text, static_cast<int>(std::lround(b.x)), static_cast<int>(std::lround(b.y - 6.0f * scale_ * pulse)));
   }
 }

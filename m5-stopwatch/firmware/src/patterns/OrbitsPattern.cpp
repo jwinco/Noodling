@@ -9,8 +9,17 @@ constexpr float kTwoPi = 6.28318530718f;
 constexpr int kRings = 5;
 }  // namespace
 
+void OrbitsPattern::begin(int width, int height) {
+  Pattern::begin(width, height);
+  beat_.reset();
+  t_ = 0.0f;
+}
+
 void OrbitsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
-  const float t = frame.timeMs * 0.001f;
+  beat_.update(frame.dt, frame.audio);
+  const float pulse = beat_.pulse();
+  t_ += frame.dt;  // a steady turn: the beat drives size and brightness, never speed
+  const float t = t_;
   const int cx = canvas.width() / 2;
   const int cy = canvas.height() / 2;
   const float maxRadius = (cx < cy ? cx : cy) * 0.86f;
@@ -28,7 +37,8 @@ void OrbitsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       const int x = cx + static_cast<int>(std::lround(std::cos(angle) * radius));
       const int y = cy + static_cast<int>(std::lround(std::sin(angle) * radius));
       const float hue = t * 0.05f + ring * 0.12f + 0.2f * i / count;
-      canvas.fillCircle(x, y, 4 + ring, fx::hsv565(hue, 0.9f, 1.0f));
+      canvas.fillCircle(x, y, static_cast<int>(std::lround((4 + ring) * (1.0f + 0.6f * pulse))),
+                        fx::hsv565(hue, 0.9f - 0.3f * pulse, 0.7f + 0.3f * pulse));
     }
   }
 }

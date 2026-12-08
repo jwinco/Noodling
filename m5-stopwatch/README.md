@@ -102,14 +102,14 @@ frame rate. Healing Aura's touch can't show in a preview.
 
 | # | Pattern | Driven by |
 |---|---|---|
-| 0 | [Orbits](previews/justin-original/0-orbits.gif) | Time |
-| 1 | [Plasma](previews/justin-original/1-plasma.gif) | Time |
-| 2 | [Disco Ball](previews/justin-original/2-disco-ball.gif) | Touch (spin it) |
+| 0 | [Orbits](previews/justin-original/0-orbits.gif) | Time; the dots swell on the beat |
+| 1 | [Plasma](previews/justin-original/1-plasma.gif) | Time; brightens on the beat |
+| 2 | [Disco Ball](previews/justin-original/2-disco-ball.gif) | Touch (spin it); the spots flare on the beat |
 | 3 | [VU Meter](previews/justin-original/3-vu-meter.gif) | Sound |
 | 4 | [Analog VU](previews/justin-original/4-analog-vu.gif) | Sound |
 | 5 | [Star Field](previews/justin-original/5-star-field.gif) | Sound (some stars swell with the bass) |
-| 6 | [Name Plinko](previews/justin-original/6-name-plinko.gif) | Your name, typed on the watch |
-| 7 | [Tumble](previews/justin-original/7-tumble.gif) | Motion (tilt and shake) |
+| 6 | [Name Plinko](previews/justin-original/6-name-plinko.gif) | Your name, typed on the watch; pins flash on the beat |
+| 7 | [Tumble](previews/justin-original/7-tumble.gif) | Motion (tilt and shake); the squares swell on the beat |
 | 8 | [Marble Maze](previews/justin-original/8-marble-maze.gif) | Motion (a tilt maze game) |
 
 ### Try the visualizers on a Windows PC
@@ -187,7 +187,7 @@ costumed bar crawl (Pengilly's Saloon at 7:30, Neurolux at 9:00) that ends at
 the **Hot Santa Rave** in the Shrine Social Club basement (10:30 to 2:30: N2N,
 Leo Summers, LEGZ b2b SISO, DEEVEAUX b2b Chad Clubb; a fundraiser for the
 Idaho Burners Alliance). Two groups sit at the top of the home menu: **Santa
-Rampage** (the tools) and **Naughty Lights** (twelve light shows). Everything
+Rampage** (the tools) and **Naughty Lights** (thirteen light shows). Everything
 hits on the kick.
 
 | | |
@@ -212,14 +212,15 @@ hits on the kick.
 
 | # | Light show | On the beat |
 |---|---|---|
+| 76 | [Ho Ho Ho's](previews/santa-rampage/ho-ho-hos.gif) | "I DO IT FOR MY HO HO HO'S", each HO jumping on its beat, then every four beats it flips to Santa in shades dancing: raise the roof, knee up, hips swaying, "HO!" on the kick. And back. |
 | 58 | [Dick in a Box](previews/santa-rampage/dick-in-a-box.gif) | A red present with a gold bow bouncing on the kick, little presents going round. Every eighth beat the lid blows off and the gift pops out, censored, with "DICK IN A BOX" in lights. |
 | 59 | [Disco Ornament](previews/santa-rampage/disco-ornament.gif) | A mirror-ball Christmas bauble turning, its facets glinting on the kick and throwing flecks of light. A new colour every 16 beats. |
 | 60 | [Yule Log Inferno](previews/santa-rampage/yule-log-inferno.gif) | A log fire that roars up on each kick, sparks flying. |
-| 61 | [Snow Globe Rave](previews/santa-rampage/snow-globe-rave.gif) | A Boise snow globe: the kick blasts the snow up and it settles in the breakdowns. Shake the watch to stir it too. |
+| 61 | [Snow Globe Rave](previews/santa-rampage/snow-globe-rave.gif) | A Boise snow globe floating on black: the kick blasts the snow up and it settles in the breakdowns. Shake the watch to stir it too. |
 | 62 | [Light Strand](previews/santa-rampage/light-strand.gif) | Big old-fashioned bulbs on a sagging wire, chasing round on the beat, an inner strand turning the other way. |
 | 63 | [Candy Cane Hypno](previews/santa-rampage/candy-cane-hypno.gif) | A peppermint spiral turning steadily, its stripes swelling on the kick; mint green joins every 16 beats. |
 | 64 | [Krampus Eyes](previews/santa-rampage/krampus-eyes.gif) | Krampus's slit eyes and horns, a grin that bares its teeth on the kick, and eyes opening in the dark all round. "been naughty?" |
-| 65 | [Grinch Heart](previews/santa-rampage/grinch-heart.gif) | The Grinch's heart grows one size a beat, three sizes, then bursts into little hearts. |
+| 65 | [Grinch Heart](previews/santa-rampage/grinch-heart.gif) | The Grinch's heart, floating in a furry green glow, grows one size a beat, three sizes, then bursts into little hearts. |
 | 66 | [Ugly Sweater](previews/santa-rampage/ugly-sweater.gif) | Knitted bands of reindeer, snowflakes, trees and hearts scrolling by; red and green trade places every four beats. |
 | 67 | [Santa's Belly](previews/santa-rampage/santas-belly.gif) | Santa's belly, belt and buckle, jiggling on every bass hit. HO HO HO. |
 | 68 | [Reindeer Stampede](previews/santa-rampage/reindeer-stampede.gif) | Six reindeer and the sleigh across a moonlit sky, galloping in time with the music, Rudolph's nose glowing on the kick. |
@@ -248,7 +249,7 @@ clock; Settings can make it start on the last app instead.
 |---|---|
 | Clock | Time and date |
 | Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
-| Naughty Lights | The twelve Rampage light shows, 58 to 69 |
+| Naughty Lights | The Rampage light shows: Ho Ho Ho's (76), then 58 to 69 |
 | Beat Shows | Patterns 9 to 15 |
 | Just for Fun | The Burn, Banana, Hot Dog, Eye |
 | For Molly | Patterns 16 to 25 |

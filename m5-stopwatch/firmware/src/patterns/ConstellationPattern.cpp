@@ -44,7 +44,7 @@ void ConstellationPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float R = cx < cy ? cx : cy;
   const fx::Crew& crew = *frame.party->crew;
 
-  canvas.fillScreen(os::hsv(0.68f, 0.85f, 0.06f));
+  canvas.fillScreen(TFT_BLACK);
   // Star dust, turning slowly, twinkling on the beat.
   const float turn = time_ * 0.02f;
   for (int i = 0; i < kDust; ++i) {

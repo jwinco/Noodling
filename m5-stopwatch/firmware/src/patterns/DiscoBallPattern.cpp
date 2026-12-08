@@ -166,6 +166,7 @@ void DiscoBallPattern::begin(int width, int height) {
   screenRadius_ = 0.5f * size;
   radius_ = kBallSize * size;
   spin_.reset();
+  beat_.reset();
   glintCount_ = 0;
 }
 
@@ -173,6 +174,8 @@ void DiscoBallPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // Sliding a finger sideways by the ball's radius turns the ball's front by
   // a radian, so the mirrors under the finger keep up with it.
   spin_.update(frame.dt, frame.touch.down, frame.touch.x / radius_);
+  beat_.update(frame.dt, frame.audio);
+  spotGain_ = 0.55f + 0.9f * beat_.pulse();
 
   // From the ball's frame to the view: spin about the hanging axis, then tip
   // the front upward, since we look up at the ball from below.
@@ -212,8 +215,8 @@ void DiscoBallPattern::drawSpots(M5Canvas& canvas, const fx::Mat3& view) const {
       // small core is a square.)
       const int x = toPixel(cx_ + beam.x / sideways * distance);
       const int y = toPixel(cy_ - beam.y / sideways * distance);
-      const Vec3 colour = light.colour * ((0.55f + 0.45f * facing) * tile.shade);
-      const bool large = distance > 0.85f * screenRadius_;
+      const Vec3 colour = light.colour * ((0.55f + 0.45f * facing) * tile.shade * spotGain_);
+      const bool large = distance > (spotGain_ > 1.0f ? 0.6f : 0.85f) * screenRadius_;
       canvas.fillCircle(x, y, large ? 3 : 2, toRgb565(colour * 0.4f));
       if (large) {
         canvas.fillCircle(x, y, 2, toRgb565(colour));

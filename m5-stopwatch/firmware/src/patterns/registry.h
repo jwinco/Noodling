@@ -38,6 +38,7 @@ constexpr size_t kMistletoeApp = 72;
 constexpr size_t kNaughtyMeterApp = 73;
 constexpr size_t kDaresApp = 74;
 constexpr size_t kCoalApp = 75;
+constexpr size_t kHoHoShow = 76;  // update 20: a light show, after the apps
 
 // A group of apps in the Totem OS menu. Its apps are indices into
 // allPatterns(), in the order the buttons step through them.

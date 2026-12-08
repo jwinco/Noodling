@@ -12,7 +12,7 @@ void LostPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float t = frame.timeMs * 0.001f;
   const float glow = 0.5f + 0.5f * std::sin(t * 2.0f);
 
-  canvas.fillScreen(os::hsv(0.6f, 0.6f, 0.06f));
+  canvas.fillScreen(TFT_BLACK);
   // A slowly breathing ring, easy to spot on the ground.
   for (int k = 0; k < 6; ++k) {
     canvas.drawArc(static_cast<int>(cx), static_cast<int>(cy), static_cast<int>(R - 2 - k * 3),

@@ -37,7 +37,7 @@ void MessagesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
   }
 
-  canvas.fillScreen(os::hsv(0.55f, 0.7f, 0.07f));
+  canvas.fillScreen(TFT_BLACK);
   char line[48];
   std::snprintf(line, sizeof(line), "To: %s", to_ < 0 ? "Everyone" : crew.member(to_).name);
   os::pill(canvas, cx, cy - R * 0.62f, R * 0.9f, R * 0.17f, os::hsv(0.55f, 0.5f, 0.25f), TFT_WHITE, line);

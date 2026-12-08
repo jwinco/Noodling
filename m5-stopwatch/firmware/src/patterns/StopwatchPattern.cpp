@@ -53,7 +53,7 @@ void StopwatchPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   const uint32_t ms = elapsed(now);
   const float hue = running_ ? 0.33f : 0.08f;
-  canvas.fillScreen(os::hsv(hue, 0.6f, 0.05f + 0.03f * pulse));
+  canvas.fillScreen(os::hsv(hue, 0.6f, 0.03f * pulse));
   // The ring: ticks for the seconds, and a sweep once a minute.
   const float sweep = static_cast<float>(ms % 60000) / 60000.0f * 360.0f;
   canvas.fillArc(static_cast<int>(cx), static_cast<int>(cy), static_cast<int>(R * 0.97f),

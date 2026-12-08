@@ -106,7 +106,7 @@ void TimersPattern::renderList(M5Canvas& canvas, const FrameInfo& frame, float p
     }
   }
 
-  canvas.fillScreen(os::hsv(0.12f, 0.6f, 0.06f));
+  canvas.fillScreen(TFT_BLACK);
   char line[32];
   if (pages > 1) {
     std::snprintf(line, sizeof(line), "Timers  %d/%d", page_ + 1, pages);
@@ -209,7 +209,7 @@ void TimersPattern::renderTime(M5Canvas& canvas, const FrameInfo& frame, float p
     state_ = State::List;
   }
 
-  canvas.fillScreen(os::hsv(0.12f, 0.6f, 0.06f));
+  canvas.fillScreen(TFT_BLACK);
   // The dial: the time so far lit round the edge, laps stacked inward.
   const float full = minutes_ / kDialMinutes;
   const int laps = static_cast<int>(full);

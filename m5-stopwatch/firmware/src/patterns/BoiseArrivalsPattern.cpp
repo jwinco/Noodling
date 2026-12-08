@@ -57,7 +57,7 @@ void BoiseArrivalsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;
   const float R = cx < cy ? cx : cy;
-  canvas.fillScreen(hsv(0.62f, 0.8f, 0.09f));
+  canvas.fillScreen(TFT_BLACK);
   canvas.setTextDatum(textdatum_t::middle_center);
   canvas.setTextSize(1);
 

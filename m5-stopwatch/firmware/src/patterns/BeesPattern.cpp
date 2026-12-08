@@ -77,7 +77,7 @@ void BeesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float R = cx < cy ? cx : cy;
 
   // The comb, glowing out from the middle on the beat.
-  canvas.fillScreen(os::hsv(0.09f, 0.9f, 0.05f));
+  canvas.fillScreen(TFT_BLACK);
   const float cell = R * 0.16f;
   const float rowH = cell * 1.5f, colW = cell * 1.732f;
   for (int row = -8; row <= 8; ++row) {

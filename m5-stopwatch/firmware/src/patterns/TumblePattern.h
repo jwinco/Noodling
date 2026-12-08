@@ -2,6 +2,7 @@
 
 #include <cstdint>
 
+#include "fx/beat.h"
 #include "fx/shake.h"
 #include "fx/tumble.h"
 #include "patterns/Pattern.h"
@@ -19,6 +20,7 @@ class TumblePattern : public Pattern {
  public:
   const char* name() const override { return "Tumble"; }
   bool usesMotion() const override { return true; }
+  bool usesAudio() const override { return true; }
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 
@@ -30,6 +32,7 @@ class TumblePattern : public Pattern {
   float step_ = 0.0f;  // seconds the job steps the pile on
 
   fx::ShakeMeter shake_;
+  fx::BeatTracker beat_;  // the squares swell to touch on the beat
   // The squares' corners as the last step left them, to draw from.
   float corners_[fx::Tumble::kMaxSquares][8] = {};
   int shown_ = 0;

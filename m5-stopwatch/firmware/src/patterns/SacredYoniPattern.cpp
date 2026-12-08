@@ -36,7 +36,7 @@ void SacredYoniPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float halfHeight = r * 0.866f;
   const float halfWidth = r * 0.5f;
 
-  canvas.fillScreen(fx::hsv565(0.88f, 0.8f, 0.07f));
+  canvas.fillScreen(TFT_BLACK);
 
   // The lotus it rests in.
   shapes::fillLotus(canvas, cx, cy, 16, radius * 0.97f, turn_, fx::hsv565(0.93f, 0.75f, 0.28f + 0.1f * pulse));

@@ -57,7 +57,7 @@ void CrewPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
   wasDown_ = frame.touch.down;
 
-  canvas.fillScreen(hsv(0.62f, 0.9f, 0.07f));
+  canvas.fillScreen(TFT_BLACK);
 
   // The rings: right here, close, nearby, far. They pulse on the beat.
   const float rings[] = {0.22f, 0.44f, 0.66f, 0.88f};

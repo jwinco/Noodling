@@ -138,6 +138,7 @@ const std::vector<Pattern*>& allPatterns() {
   static NaughtyMeterPattern naughtyMeter;
   static DaresPattern dares;
   static PotatoPattern coal(true);
+  static HoHoPattern hoHo;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -216,6 +217,7 @@ const std::vector<Pattern*>& allPatterns() {
       &naughtyMeter,
       &dares,
       &coal,
+      &hoHo,
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
   static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
@@ -228,7 +230,7 @@ const std::vector<Pattern*>& allPatterns() {
 const std::vector<Category>& allCategories() {
   static const std::vector<Category> categories = {
       {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},
-      {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
+      {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {76, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
       {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
       {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
       {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25}},

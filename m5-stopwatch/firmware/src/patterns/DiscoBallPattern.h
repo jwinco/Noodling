@@ -1,5 +1,6 @@
 #pragma once
 
+#include "fx/beat.h"
 #include "patterns/Pattern.h"
 #include "fx/turntable.h"
 #include "fx/vec3.h"
@@ -14,6 +15,7 @@ class DiscoBallPattern : public Pattern {
   DiscoBallPattern();
 
   const char* name() const override { return "Disco Ball"; }
+  bool usesAudio() const override { return true; }
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 
@@ -54,6 +56,8 @@ class DiscoBallPattern : public Pattern {
   void drawGlints(M5Canvas& canvas) const;
 
   fx::Turntable spin_;
+  fx::BeatTracker beat_;
+  float spotGain_ = 1.0f;  // the spots on the walls flare on the beat
   Row rows_[kRows];
   Tile tiles_[kMaxTiles];
   int tileCount_ = 0;

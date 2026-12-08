@@ -161,3 +161,22 @@ class UnwrapPattern : public RampageShow {
   void draw(M5Canvas& canvas, const FrameInfo& frame) override;
   float undone_ = 0.0f;
 };
+
+// "I DO IT FOR MY HO HO HO'S", each HO jumping on its beat, then every four
+// beats it flips to Santa in shades dancing: raise the roof, knee up, hips
+// swaying. Back and forth all night, on black so it floats.
+class HoHoPattern : public RampageShow {
+ public:
+  const char* name() const override { return "Ho Ho Ho's"; }
+
+ protected:
+  void start() override;
+  void draw(M5Canvas& canvas, const FrameInfo& frame) override;
+  void drawWords(M5Canvas& canvas, float p);
+  void drawSanta(M5Canvas& canvas, float p, float dt);
+  float flip_ = 1.0f;   // 0 just after a flip, growing to 1
+  int card_ = 0;        // 0 the words, 1 Santa
+  float arms_ = 0.0f;   // 0 arms down and out, 1 raised
+  float sway_ = 0.0f;   // hips, -1 to 1
+  float flop_ = 0.0f;   // the hat's tip, lagging the sway
+};

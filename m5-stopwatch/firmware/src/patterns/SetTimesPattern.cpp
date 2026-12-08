@@ -53,7 +53,7 @@ void SetTimesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;
   const float R = cx < cy ? cx : cy;
-  canvas.fillScreen(hsv(0.72f, 0.7f, 0.07f));
+  canvas.fillScreen(TFT_BLACK);
   canvas.setTextDatum(textdatum_t::middle_center);
   canvas.setTextSize(1);
 
