@@ -13,6 +13,24 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 18 - 8 December 2026: the renderings, full size
+
+Guide: [guide-history/Party-Puck-Guide-update-18.pdf](guide-history/Party-Puck-Guide-update-18.pdf) (30 pages)
+
+**New**
+- Guide: an appendix (pages 24 to 30) with every rendering of the finished
+  Puck as large as the page allows: the front, from behind, side on, how it
+  goes together, worn on a jacket, the printed parts, a crew of five, and
+  eight steps of it turning round.
+- Guide: a last page listing M5Stack's own photos of the watch and its size
+  drawing, each address a link you can tap in the PDF (they are M5Stack's,
+  so they are linked rather than printed).
+- `hardware/renders/party-puck-turning.jpg`: the eight steps of the
+  spinning animation on one picture, for the PDF.
+
+**Changed**
+- The guide is 30 pages (was 23).
+
 ## Update 17 - 8 December 2026: Justin's 2 inch magnets
 
 Guide: [guide-history/Party-Puck-Guide-update-17.pdf](guide-history/Party-Puck-Guide-update-17.pdf) (23 pages)
