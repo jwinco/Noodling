@@ -13,6 +13,37 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 22 - 8 December 2026: Bardo and Faultline, for Molly
+
+Guide: [guide-history/Party-Puck-Guide-update-22.pdf](guide-history/Party-Puck-Guide-update-22.pdf)
+
+Two shows inspired by two of Molly's Wild Unknown Archetypes cards, The
+Bardo and The Faultline. They are original drawings in the spirit of the
+cards, not copies of the artwork.
+
+**New**
+- **Bardo** (79), in For Molly: a watercolour eye between worlds, blue
+  through green to gold with orange flares, dark fibres round a
+  mirror-black pupil with a red glint, in a slowly turning ring of 22
+  skulls. On each beat the iris breathes, the pupil swells, the dark
+  fibres reach further and a light runs round the skulls, lighting their
+  eyes. In quiet music the light keeps drifting round on its own. The
+  colours drift a little every sixteen beats.
+- **Faultline** (80), in For Molly: a field of pale stipple dots, like
+  stone, split top to bottom by a branching crack. Each beat sends light
+  pouring down the crack and into its branches, catching the dots around
+  it; in quiet music a slow wave still runs every few seconds. The light
+  eases through rose gold, violet, teal and rose, a step every eight
+  beats. Every time it opens, the crack is a new one.
+
+**Changed**
+- For Molly has twelve shows.
+
+**Fixed**
+- Nothing broken this time.
+
+---
+
 ## Update 21 - 8 December 2026: Leg Lamp and New Year's Eve
 
 Guide: [guide-history/Party-Puck-Guide-update-21.pdf](guide-history/Party-Puck-Guide-update-21.pdf)

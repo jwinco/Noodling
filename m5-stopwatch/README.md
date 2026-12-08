@@ -94,6 +94,8 @@ but more gently, and keep flowing in quiet music.
 | 23 | [Sacred Yoni](previews/for-molly/23-sacred-yoni.gif) | The vesica piscis: two golden circles, and in their overlap nested folds from deep crimson to glowing pink, resting in a lotus. Each beat sends a wave in through the folds and golden rays out. |
 | 24 | [Inner Portal](previews/for-molly/24-inner-portal.gif) | Endless soft folds flowing inward to a glowing centre, drifting between crimson, rose and violet, framed by two rings of lotus petals turning opposite ways, with golden sparkles drifting in. The folds and petals glow brighter and the heart widens on each beat. |
 | 25 | [Sri Yantra](previews/for-molly/25-sri-yantra.gif) | The Sri Yantra, the tantric emblem of the Goddess: nine interlocking triangles in a ring of lotus petals. A triangle lights on each beat while the lotus turns slowly. |
+| 79 | [Bardo](previews/for-molly/79-bardo.gif) | Inspired by The Bardo card from the Wild Unknown Archetypes deck (an original drawing, not the card's art): a watercolour eye in blue, green and gold round a mirror-black pupil, ringed by turning skulls. Each beat the iris breathes and a light runs round the skulls, lighting their eyes. Full Party Puck build only. |
+| 80 | [Faultline](previews/for-molly/80-faultline.gif) | Inspired by The Faultline card from the same deck: pale stipple stone split by a branching crack. Each beat pours light down the crack, in rose gold, violet, teal and rose. A new crack each time. Full Party Puck build only. |
 
 The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
 frame rate. Healing Aura's touch can't show in a preview.

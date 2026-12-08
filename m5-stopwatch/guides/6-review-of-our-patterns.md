@@ -62,6 +62,8 @@ Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
 | 21 | Golden Spiral | A wave of light per beat across a steady spiral. |
 | 23 | Sacred Yoni | A wave in, rays out, steady lotus. |
 | 25 | Sri Yantra | One triangle lights per beat; layers turning opposite ways. |
+| 79 | Bardo | Steady skull ring and slow turn; the beat breathes the iris and sends a light round the skulls, which drifts on its own in quiet; hue eased every 16 beats. |
+| 80 | Faultline | Steady stone; each beat a wave of light runs down the crack (one every 3.5 s in quiet); hue eased every 8 beats. |
 | 26 | The Burn | Built to the guides: a slow story clock (the fire grows over 48 beats), one beat action (flames lift), steady embers in quiet. |
 | 27 | Banana | Steady sunburst; each beat squashes the banana and peels it further. |
 | 28 | Hot Dog | Steady ring and orbit; a hop, steam puff and more topping per beat; topping changes every 16. |
