@@ -1,0 +1,62 @@
+#pragma once
+
+#include <vector>
+
+#include "patterns/Pattern.h"
+
+// Every pattern the app can show, in selection order. To add a pattern, create
+// its class under src/patterns/ and add one line in registry.cpp.
+//
+// In the visualizers-only build (TOTEM_VISUALIZERS_ONLY) it holds just the
+// light shows, 0 to kLightShowCount - 1, and the buttons step through them
+// all, as Justin's firmware does. The full build (Totem OS) adds the apps
+// after them and groups everything into the categories below.
+const std::vector<Pattern*>& allPatterns();
+
+// The light shows come first: patterns 0 to 30.
+constexpr size_t kLightShowCount = 31;
+
+// Where some of the apps are in allPatterns().
+constexpr size_t kClockApp = 36;
+constexpr size_t kLostApp = 39;
+constexpr size_t kMegaBanana = 47;  // the secret: in no category
+constexpr size_t kSwarmApp = 48;
+constexpr size_t kLighterApp = 49;
+constexpr size_t kBeesApp = 50;
+constexpr size_t kFlashlightApp = 51;
+constexpr size_t kLeaderApp = 52;
+constexpr size_t kFirefliesApp = 53;
+constexpr size_t kHeartbeatApp = 54;
+constexpr size_t kMoodRingApp = 55;
+constexpr size_t kConstellationApp = 56;
+constexpr size_t kPotatoApp = 57;
+// Santa Rampage (src/patterns/rampage/): twelve light shows, then the tools.
+constexpr size_t kFirstRampageShow = 58;  // 58 to 69
+constexpr size_t kRampageApp = 70;
+constexpr size_t kNorthPoleApp = 71;
+constexpr size_t kMistletoeApp = 72;
+constexpr size_t kNaughtyMeterApp = 73;
+constexpr size_t kDaresApp = 74;
+constexpr size_t kCoalApp = 75;
+constexpr size_t kHoHoShow = 76;  // update 20: a light show, after the apps
+constexpr size_t kLegLampShow = 77;  // update 21
+constexpr size_t kNewYearApp = 78;   // update 21
+constexpr size_t kBardoShow = 79;    // update 22, for Molly
+constexpr size_t kFaultlineShow = 80;
+constexpr size_t kLivingFaultlineShow = 81;
+
+// A group of apps in the Totem OS menu. Its apps are indices into
+// allPatterns(), in the order the buttons step through them.
+struct Category {
+  const char* name;
+  const char* blurb;  // a few words under the name
+  float hue;          // its colour in the menu
+  std::vector<size_t> apps;
+};
+
+// The menu's categories, top to bottom. Every app is in at least one,
+// except Mega Banana, which only the secret code opens.
+const std::vector<Category>& allCategories();
+
+// The first category holding `app`, or -1.
+int categoryOf(size_t app);

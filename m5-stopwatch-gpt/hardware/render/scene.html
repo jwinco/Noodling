@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<!-- Renders of the finished Party Puck: the watch (to M5Stack's drawing),
+     the printed magnet base (the real STL from ../make_base.py), magnets
+     and the backer. render.js opens this page once per view:
+     scene.html#view=hero&screen=warp&w=1600&h=1200 -->
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const q = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+const W = +(q.w || 1600), H = +(q.h || 1200);
+const view = q.view || 'hero';
+const IMG = '../../guide-source/img/';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.45;
+
+const camera = new THREE.PerspectiveCamera(30, W / H, 1, 3000);
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 1, far: 800 });
+key.shadow.bias = -0.0004;
+scene.add(key, new THREE.AmbientLight(0xffffff, 0.15));
+
+const tex = new THREE.TextureLoader();
+const loadTex = (src) => new Promise((ok) => tex.load(src, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; ok(t); }));
+
+// ---------- the watch, to M5Stack's drawing (mm) ----------
+const R = 51.95 / 2, T = 15.5;
+const caseMat = new THREE.MeshPhysicalMaterial({ color: 0x141418, roughness: 0.42, metalness: 0.0, clearcoat: 0.3, clearcoatRoughness: 0.5 });
+function roundedDisc(r, h, rTop, rBot) {
+  // A lathe profile: flat back, rounded edges (R2 at the back, R1 at the front).
+  const p = [];
+  p.push(new THREE.Vector2(0, 0));
+  for (let i = 0; i <= 8; i++) { const a = -Math.PI / 2 + (i / 8) * Math.PI / 2; p.push(new THREE.Vector2(r - rBot + rBot * Math.cos(a), rBot + rBot * Math.sin(a))); }
+  for (let i = 0; i <= 8; i++) { const a = (i / 8) * Math.PI / 2; p.push(new THREE.Vector2(r - rTop + rTop * Math.cos(a), h - rTop + rTop * Math.sin(a))); }
+  p.push(new THREE.Vector2(0, h));
+  const g = new THREE.LatheGeometry(p, 128);
+  g.rotateX(Math.PI / 2); // lathe axis y -> z
+  return g;
+}
+async function makeWatch(screenName) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(roundedDisc(R, T, 1, 2), caseMat);
+  body.castShadow = body.receiveShadow = true;
+  g.add(body);
+  // Glass and black bezel on the front.
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(R - 0.7, 128),
+    new THREE.MeshPhysicalMaterial({ color: 0x050507, roughness: 0.25, clearcoat: 0.6, clearcoatRoughness: 0.1, envMapIntensity: 0.25 }));
+  glass.position.z = T + 0.02; g.add(glass);
+  // The AMOLED (1.75 inch across, 22.2 mm radius), lit by its own light.
+  if (screenName) {
+    const t = await loadTex(IMG + screenName + '.png');
+    const scr = new THREE.Mesh(new THREE.CircleGeometry(22.2, 128),
+      new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+    scr.position.z = T + 0.05; g.add(scr);
+    const sheen = new THREE.Mesh(new THREE.CircleGeometry(R - 1.2, 128),
+      new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.04, roughness: 0.02, clearcoat: 1, transmission: 0 }));
+    sheen.position.z = T + 0.09; g.add(sheen);
+    const bezel = new THREE.Mesh(new THREE.RingGeometry(22.2, R - 0.7, 128),
+      new THREE.MeshBasicMaterial({ color: 0x050506 }));
+    bezel.position.z = T + 0.06; g.add(bezel);
+  }
+  // Buttons: A (yellow) top left, B (blue) top right, power (red) lower left.
+  const btn = (deg, color, w = 4.2) => {
+    const a = THREE.MathUtils.degToRad(deg);
+    const housing = new THREE.Mesh(new THREE.BoxGeometry(2.4, 8, 7), caseMat);
+    housing.position.set((R - 0.4) * Math.cos(a), (R - 0.4) * Math.sin(a), 7.6);
+    housing.rotation.z = a; housing.castShadow = true; g.add(housing);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(1.4, w, 3.4),
+      new THREE.MeshPhysicalMaterial({ color, roughness: 0.5 }));
+    b.position.set((R + 1.0) * Math.cos(a), (R + 1.0) * Math.sin(a), 7.6);
+    b.rotation.z = a; b.castShadow = true; g.add(b);
+  };
+  btn(135, 0xf2b330); btn(45, 0x2f6fd6); btn(225, 0xd8322a, 3.6);
+  // USB-C at the bottom, the Grove port to its right.
+  const usb = new THREE.Mesh(new THREE.BoxGeometry(9, 1, 3.2), new THREE.MeshStandardMaterial({ color: 0x8c8c94, metalness: 0.9, roughness: 0.3 }));
+  usb.position.set(0, -R + 0.3, 7.6); g.add(usb);
+  const usbHole = new THREE.Mesh(new THREE.BoxGeometry(7.6, 1.2, 1.6), new THREE.MeshBasicMaterial({ color: 0x050505 }));
+  usbHole.position.set(0, -R + 0.15, 7.6); g.add(usbHole);
+  const groveA = THREE.MathUtils.degToRad(-58);
+  const grove = new THREE.Mesh(new THREE.BoxGeometry(1.0, 5.5, 3.0), new THREE.MeshStandardMaterial({ color: 0xcfc9bc, roughness: 0.6 }));
+  grove.position.set((R - 0.2) * Math.cos(groveA), (R - 0.2) * Math.sin(groveA), 7.6); grove.rotation.z = groveA; g.add(grove);
+  // The back: the raised speaker grille near the top, two screws.
+  const sp = new THREE.Shape();
+  sp.moveTo(0, 11); sp.lineTo(8, 24); sp.quadraticCurveTo(0, 26.5, -8, 24); sp.lineTo(0, 11);
+  const spk = new THREE.Mesh(new THREE.ExtrudeGeometry(sp, { depth: 1, bevelEnabled: true, bevelSize: 0.6, bevelThickness: 0.4, bevelSegments: 3 }), caseMat);
+  spk.position.z = -1; g.add(spk);
+  for (const sx of [-20, 20]) {
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 0.6, 24), new THREE.MeshStandardMaterial({ color: 0xb8b8c0, metalness: 1, roughness: 0.25 }));
+    s.rotation.x = Math.PI / 2; s.position.set(sx, 0, -0.1); g.add(s);
+  }
+  return g;
+}
+
+// ---------- the printed base and backer (the real STL files) ----------
+const stl = new STLLoader();
+const loadStl = (p) => new Promise((ok) => stl.load(p, ok));
+const printMat = (color) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.55, sheen: 0.3, sheenRoughness: 0.8 });
+const magMat = new THREE.MeshStandardMaterial({ color: 0xd8d8de, metalness: 1, roughness: 0.18 });
+// One N45 disc, 2 inches across and 1/8 inch thick, in each part.
+const MAG_D = 50.8, MAG_T = 3.175;
+function magnets() {
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(MAG_D / 2, MAG_D / 2, MAG_T, 128), magMat);
+  m.rotation.x = Math.PI / 2; m.castShadow = true; g.add(m);
+  return g;
+}
+async function makeBase(color) {
+  const geo = await loadStl('../party-puck-base.stl');
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, printMat(color)); m.castShadow = m.receiveShadow = true;
+  const g = new THREE.Group(); g.add(m);
+  // The magnet sits up against the floor under the watch.
+  const mags = magnets(); mags.position.z = -2.4 - MAG_T / 2; g.add(mags);
+  return g;
+}
+async function makeBacker(color) {
+  const geo = await loadStl('../party-puck-backer.stl');
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, printMat(color)); m.castShadow = m.receiveShadow = true;
+  const g = new THREE.Group(); g.add(m);
+  const mags = magnets(); mags.position.z = 1.2 + MAG_T / 2; g.add(mags);
+  return g;
+}
+async function puck(screen, color = 0xd61f8c) {
+  const g = new THREE.Group();
+  g.add(await makeWatch(screen));
+  g.add(await makeBase(color));
+  return g;
+}
+
+// ---------- backgrounds ----------
+function gradientBg(top, bottom) {
+  const c = document.createElement('canvas'); c.width = 16; c.height = 512;
+  const x = c.getContext('2d'); const gr = x.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, top); gr.addColorStop(1, bottom); x.fillStyle = gr; x.fillRect(0, 0, 16, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function fabric(base, thread, size = 1024) {
+  // A woven cloth texture (twill, like denim or a jacket), drawn here.
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d'); x.fillStyle = base; x.fillRect(0, 0, size, size);
+  for (let i = -size; i < size * 2; i += 6) {
+    x.strokeStyle = thread; x.globalAlpha = 0.35 + 0.25 * Math.random(); x.lineWidth = 2.2;
+    x.beginPath(); x.moveTo(i, 0); x.lineTo(i + size, size); x.stroke();
+  }
+  x.globalAlpha = 0.12;
+  for (let k = 0; k < 9000; k++) { x.fillStyle = Math.random() < 0.5 ? '#fff' : '#000'; x.fillRect(Math.random() * size, Math.random() * size, 2, 1); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+function floor(color, z = 0, size = 800) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshStandardMaterial({ color, roughness: 0.9 }));
+  m.position.z = z; m.receiveShadow = true; scene.add(m); return m;
+}
+function look(px, py, pz, tx, ty, tz, up = [0, 0, 1]) {
+  camera.up.set(...up); camera.position.set(px, py, pz); camera.lookAt(tx, ty, tz);
+}
+function label(text, pos, color = '#ffffff', size = 46) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 128;
+  const x = c.getContext('2d'); x.font = `600 ${size}px DejaVu Sans, Arial`; x.fillStyle = color;
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 512, 64);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, toneMapped: false, depthTest: false }));
+  s.scale.set(64, 8, 1); s.position.set(...pos); scene.add(s); return s;
+}
+
+// ---------- the views ----------
+const views = {
+  async hero() {
+    scene.background = gradientBg('#2a0f3a', '#07070d');
+    floor(0x0d0b14, -5.69);
+    const p = await puck(q.screen || 'warp'); p.rotation.z = THREE.MathUtils.degToRad(q.angle !== undefined ? +q.angle : -12); scene.add(p);
+    key.position.set(-90, -120, 220);
+    const rim = new THREE.PointLight(0xff4fd8, 9000, 400); rim.position.set(80, 90, 40); scene.add(rim);
+    look(12, -105, 82, 0, 2, 4);
+  },
+  async back() {
+    scene.background = gradientBg('#1b1230', '#06060b');
+    const p = await puck('clock'); p.rotation.x = Math.PI; p.rotation.z = THREE.MathUtils.degToRad(160); p.position.z = 15.5;
+    scene.add(p); floor(0x0d0b14, -0.01);
+    key.position.set(-80, -140, 230);
+    const rim = new THREE.PointLight(0x5fd0ff, 7000, 400); rim.position.set(90, 80, 50); scene.add(rim);
+    look(10, -135, 120, 0, 0, 6);
+  },
+  async exploded() {
+    scene.background = gradientBg('#f4eefa', '#d9d2e6');
+    const watch = await makeWatch('rose'); watch.position.z = 34; scene.add(watch);
+    const base = await makeBase(0xd61f8c); base.position.z = 8; scene.add(base);
+    // The base's magnets drawn below their pockets, about to be glued in.
+    base.children[1].position.z = -2.4 - MAG_T / 2 - 9;
+    const cloth = new THREE.Mesh(new THREE.BoxGeometry(90, 90, 1.6), new THREE.MeshStandardMaterial({ map: fabric('#2c3f66', '#8fa6cf'), roughness: 0.95, transparent: true, opacity: 0.72, depthWrite: false }));
+    cloth.position.z = -26; cloth.receiveShadow = cloth.castShadow = true; scene.add(cloth);
+    const backer = await makeBacker(0x6a2bd4); backer.position.z = -50; scene.add(backer);
+    backer.children[1].position.z = 1.2 + MAG_T / 2 + 9;
+    for (const s of [watch, base, backer]) s.rotation.z = THREE.MathUtils.degToRad(-8);
+    key.position.set(-120, -160, 260);
+    label('StopWatch', [-66, 0, 42], '#2a2a3a');
+    label('printed base', [-68, 0, 9], '#b0168f');
+    label('2 inch magnet, glued in', [-72, 0, -9], '#555');
+    label('your shirt or jacket', [-74, 0, -24], '#2c3f66');
+    label('2 inch magnet + backer cup', [-74, 0, -44], '#6a2bd4');
+    look(-10, -300, 135, -28, 0, 8);
+  },
+  async worn() {
+    // On a denim jacket: the cloth fills the frame, the Puck sits on it.
+    scene.background = new THREE.Color(0x111111);
+    const t = fabric('#27406b', '#9db3d8'); t.repeat.set(3, 3);
+    const cloth = new THREE.Mesh(new THREE.PlaneGeometry(400, 400, 80, 80), new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 }));
+    const pos = cloth.geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i); pos.setZ(i, 2.2 * Math.sin(x * 0.045 + y * 0.02) + 1.2 * Math.sin(y * 0.07)); }
+    cloth.geometry.computeVertexNormals(); cloth.position.z = -6.3; cloth.receiveShadow = true; scene.add(cloth);
+    // A seam and a pocket edge, so it reads as a jacket.
+    const seam = new THREE.Mesh(new THREE.BoxGeometry(3, 400, 1.2), new THREE.MeshStandardMaterial({ color: 0xc98a2b, roughness: 0.8 }));
+    seam.position.set(-72, 0, -3.2); scene.add(seam);
+    const p = await puck(q.screen || 'gate'); p.rotation.z = THREE.MathUtils.degToRad(8); scene.add(p);
+    key.position.set(-100, 120, 220);
+    const fill = new THREE.PointLight(0xffd1f2, 4000, 400); fill.position.set(90, -90, 60); scene.add(fill);
+    look(25, -95, 150, 0, 4, 0);
+  },
+  async crew() {
+    scene.background = gradientBg('#1a0b29', '#050508');
+    floor(0x0c0a12, -5.69);
+    const screens = ['clock', 'rose', 'fun', 'orchid', 'crew'];
+    const colors = [0xd61f8c, 0x6a2bd4, 0xf2b330, 0x1fb8d6, 0x2fd67a];
+    for (let i = 0; i < 5; i++) {
+      const p = await puck(screens[i], colors[i]);
+      p.position.set((i - 2) * 64, (i % 2) * 22 - 6, 0); p.rotation.z = THREE.MathUtils.degToRad((i - 2) * -6); scene.add(p);
+    }
+    key.position.set(-120, -180, 260);
+    const rim = new THREE.PointLight(0xff4fd8, 12000, 600); rim.position.set(0, 160, 60); scene.add(rim);
+    look(0, -245, 185, 0, 2, 0);
+  },
+  async side() {
+    scene.background = gradientBg('#f7f4fb', '#e2dcec');
+    floor(0xeae5f2, -5.69);
+    const p = await puck('mandala'); p.rotation.z = Math.PI / 2 + 0.25; scene.add(p);
+    key.position.set(-60, -200, 140);
+    look(0, -118, 18, 0, 0, 5.5);
+  },
+  async parts() {
+    scene.background = gradientBg('#f7f4fb', '#e2dcec');
+    floor(0xeae5f2, -5.69);
+    const base = await makeBase(0xd61f8c); base.rotation.z = Math.PI / 2 - 0.3; base.position.set(-34, 0, 0); scene.add(base);
+    // Show the base from below (magnet side) by flipping it.
+    base.rotation.x = Math.PI; base.position.z = -2.69;
+    const backer = await makeBacker(0x6a2bd4); backer.position.set(34, 0, -5.69); scene.add(backer);
+    key.position.set(-80, -160, 240);
+    look(0, -95, 120, 0, 2, 0);
+  },
+};
+
+await views[view]();
+renderer.render(scene, camera);
+window.__done = true;
+</script></body></html>

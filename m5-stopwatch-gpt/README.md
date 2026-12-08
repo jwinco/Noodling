@@ -1,0 +1,593 @@
+# Boise B14 Party Puck
+
+The **Boise B14 Party Puck** (Party Puck for short): beat-reactive light shows
+for the [M5Stack StopWatch](https://shop.m5stack.com/products/m5stack-stopwatch-dev-kit-esp32-s3)
+(model C152), worn as a totem pin at shows, plus a clock, menus, settings and
+party tools for friends who all have these watches.
+
+Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch)
+(MIT licence). Everything here stands on his work; see [Credits](#credits).
+
+![The Party Puck: the watch in its printed magnet base](hardware/renders/party-puck-hero.png)
+
+**The device:** an M5Stack StopWatch (about US$45, 52 mm across, 15.5 mm
+thick, 39 g) in a 3D-printed base with a 2 inch neodymium magnet under it; a
+second magnet inside your shirt or jacket holds it on through the cloth. [hardware/](hardware/) has the links to buy
+the watch, M5Stack's photos and size drawing, renderings of the finished
+Puck, and the print files for the base.
+
+**For friends:** the illustrated guide, [Party-Puck-Guide.pdf](Party-Puck-Guide.pdf),
+covers every feature with screenshots and how to set it up.
+
+**What's new:** [CHANGELOG.md](CHANGELOG.md) lists every update (new, changed, fixed),
+and [guide-history/](guide-history/) keeps the guide as it was at each one.
+
+## Pick what you need
+
+| You want | Go to | Download for Windows | Put on the watch |
+|---|---|---|---|
+| **Just the visualizers**: beat-reactive light shows, nothing else | [Visualizers only](#visualizers-only) | [Stopwatch-Visualizers-Windows.zip](windows-simulator/Stopwatch-Visualizers-Windows.zip) | Installer, "Install the visualizers" |
+| **The full build**: clock, menus, settings, apps, light shows and party tools | [Party Puck](#party-puck-the-full-build) | [Stopwatch-Simulator-Windows.zip](windows-simulator/Stopwatch-Simulator-Windows.zip) | Installer, "Install Party Puck" |
+| **To build or change it** | [For builders](#for-builders) | | `pio run -e stopwatch -t upload` |
+
+The installer is the friends' website (see [the guide for friends](FRIENDS.md)):
+a computer with Chrome or Edge and a USB-C cable, one click. Both versions
+have every light show; the full build adds everything else.
+
+Nothing here has run on a real watch yet, only in the simulator (December 2026).
+
+## Visualizers only
+
+The light shows on their own, as in Justin's original firmware: the buttons
+flip through them (B, the top right, is next; A is back; hold B for
+brightness). No menus, Bluetooth or Wi-Fi, so it's simpler and easiest on
+the battery. Every pattern below is in both versions.
+
+Rotation is always steady: the beat changes colour, size, brightness and
+flashes, never the spin speed, which was jarring. The number is the
+pattern's place in the list, also used by `record-gif.sh` and
+`STOPWATCH_PATTERN`. Click a name to see it move.
+
+### Beat shows
+
+All of these listen to the microphone and find the kick drum. Between drops
+they keep moving at a calmer pace. They share one beat detector,
+`firmware/lib/fx_core/src/fx/beat.h`, which also gives each pattern the bass,
+mid and high levels and the tempo.
+
+| # | Pattern | On the beat |
+|---|---|---|
+| 9 | [Warp Tunnel](previews/beat-reactive/9-warp-tunnel.gif) | Neon rings rush outward; they flash and lift a little on each kick, and every 8 beats a new ring shape sweeps out from the far end |
+| 10 | [Mandala](previews/beat-reactive/10-mandala.gif) | Three rings of petals turn steadily and swell on each kick; every 8 beats they cross-fade to a new petal count |
+| 11 | [Acid Rings](previews/beat-reactive/11-acid-rings.gif) | Oil-wheel ripples brighten on each kick, swap light and dark every 4 beats, and wash into a new palette every 16 |
+| 12 | [Beat Fireworks](previews/beat-reactive/12-fireworks.gif) | A burst on every kick, a double ring every 4th; hi-hats twinkle |
+| 13 | [Spiral Vortex](previews/beat-reactive/13-spiral-vortex.gif) | A steady spin; a wave of light runs out the arms on each kick. Eases round to spin the other way every 16 beats |
+| 14 | [Laser Fan](previews/beat-reactive/14-laser-fan.gif) | Laser beams flash white; the rig changes every 8 beats and the palette every 16 |
+| 15 | [Sacred Geometry](previews/beat-reactive/15-sacred-geometry.gif) | Flower of Life and star breathe; the star flips colour and a dot chases round, and every 8 beats the flower washes to its opposite colours |
+
+### Just for fun
+
+Gate B14 is the inside joke: partying at gate B14 in Boise airport.
+
+| # | Pattern | What it does |
+|---|---|---|
+| 26 | [The Burn](previews/just-for-fun/26-the-burn.gif) | A neon stick figure on the playa under the stars. Each beat feeds the fire; after about 48 beats the flames take it, fireworks go off, and it starts again. Inspired by Burning Man, not a copy of its logo. |
+| 27 | [Banana](previews/just-for-fun/27-banana.gif) | A banana bouncing on a turning pink sunburst. Each beat peels it a little more; once peeled, a fresh one pops in. |
+| 28 | [Hot Dog](previews/just-for-fun/28-hot-dog.gif) | A hot dog hopping inside a ring of picnic checks, with little ones orbiting. Each beat adds topping; every 16 beats a new one: mustard, ketchup, relish, everything. |
+| 29 | [Gate B14](previews/just-for-fun/29-gate-b14.gif) | Every time you pick it, a plane lands in Boise at dusk. Then the gate B14 sign becomes the party: bulbs chase and flash on the beat, B14 glows, lasers sweep, confetti falls. New colours every 16 beats. |
+| 30 | [Eye](previews/just-for-fun/30-eye.gif) | An eye whose iris is a spectrum analyser: fibres light out from the pupil as far as their band of the music is loud, bass to treble and back round the ring. The iris turns slowly and changes colour every 16 beats; the pupil opens wide on each kick, and the eye blinks every 32 beats. |
+
+### For Molly
+
+Nature, the sacred feminine and energy work. These pulse to the music too,
+but more gently, and keep flowing in quiet music.
+
+| # | Pattern | What it does |
+|---|---|---|
+| 16 | [Rose Bloom](previews/for-molly/16-rose-bloom.gif) | A rosebud unfurls into a full rose, rests, lets its petals drift away, and a new bud in another colour begins. Each beat warms it and opens it a little further. |
+| 17 | [Triple Moon](previews/for-molly/17-triple-moon.gif) | The Triple Goddess: waxing, full and waning moons in a starry sky. Ripples of moonlight on the beat; a new tint eases in every 8 beats. |
+| 18 | [Kundalini](previews/for-molly/18-kundalini.gif) | The seven chakras up the spine, with the two serpent channels. Energy rises a chakra each beat and bursts from the crown. |
+| 19 | [Healing Aura](previews/for-molly/19-healing-aura.gif) | A breathing aura in teal, blue, violet and rose. **Touch it** and the light gathers under your finger. |
+| 20 | [Akashic Records](previews/for-molly/20-akashic-records.gif) | Rings of golden runes around a star; on each beat a rune flares and sends its light to the centre. |
+| 21 | [Golden Spiral](previews/for-molly/21-golden-spiral.gif) | Seeds in a sunflower's Fibonacci spiral, with a wave of light on each beat. Fades into lavender, wild rose and meadow every 16 beats. |
+| 22 | [Orchid](previews/for-molly/22-orchid.gif) | An orchid seen face on, its frilled lip and soft inner folds opening on each beat, with a glowing heart. Fades to a new colour every 16 beats. |
+| 23 | [Sacred Yoni](previews/for-molly/23-sacred-yoni.gif) | The vesica piscis: two golden circles, and in their overlap nested folds from deep crimson to glowing pink, resting in a lotus. Each beat sends a wave in through the folds and golden rays out. |
+| 24 | [Inner Portal](previews/for-molly/24-inner-portal.gif) | Endless soft folds flowing inward to a glowing centre, drifting between crimson, rose and violet, framed by two rings of lotus petals turning opposite ways, with golden sparkles drifting in. The folds and petals glow brighter and the heart widens on each beat. |
+| 25 | [Sri Yantra](previews/for-molly/25-sri-yantra.gif) | The Sri Yantra, the tantric emblem of the Goddess: nine interlocking triangles in a ring of lotus petals. A triangle lights on each beat while the lotus turns slowly. |
+| 79 | [Bardo](previews/for-molly/79-bardo.gif) | Inspired by The Bardo card from the Wild Unknown Archetypes deck (an original drawing, not the card's art): a watercolour eye in blue, green and gold round a mirror-black pupil, ringed by turning skulls. Each beat the iris breathes and a light runs round the skulls, lighting their eyes. Full Party Puck build only. |
+| 80 | [Faultline](previews/for-molly/80-faultline.gif) | Inspired by The Faultline card from the same deck: pale stipple stone split by a branching crack. Each beat pours light down the crack, in rose gold, violet, teal and rose. A new crack each time. Full Party Puck build only. |
+| 81 | [Living Faultline](previews/for-molly/81-living-faultline.gif) | The same stone with a crack that lives, spreading side cracks right across the stone: it glows all along, grows a step on each beat, swells wider on the beat and narrows between, rests at the edge, then heals back and a new crack begins. Full Party Puck build only. |
+
+The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
+frame rate. Healing Aura's touch can't show in a preview.
+
+### Justin's originals
+
+| # | Pattern | Driven by |
+|---|---|---|
+| 0 | [Orbits](previews/justin-original/0-orbits.gif) | Time; the dots swell on the beat |
+| 1 | [Plasma](previews/justin-original/1-plasma.gif) | Time; brightens on the beat |
+| 2 | [Disco Ball](previews/justin-original/2-disco-ball.gif) | Touch (spin it); the spots flare on the beat |
+| 3 | [VU Meter](previews/justin-original/3-vu-meter.gif) | Sound |
+| 4 | [Analog VU](previews/justin-original/4-analog-vu.gif) | Sound |
+| 5 | [Star Field](previews/justin-original/5-star-field.gif) | Sound (some stars swell with the bass) |
+| 6 | [Name Plinko](previews/justin-original/6-name-plinko.gif) | Your name, typed on the watch; pins flash on the beat |
+| 7 | [Tumble](previews/justin-original/7-tumble.gif) | Motion (tilt and shake); the squares swell on the beat |
+| 8 | [Marble Maze](previews/justin-original/8-marble-maze.gif) | Motion (a tilt maze game) |
+
+### Try the visualizers on a Windows PC
+
+The simulator shows the watch face in a window on your computer. Nothing to
+install:
+
+1. Open [`windows-simulator/Stopwatch-Visualizers-Windows.zip`](windows-simulator/Stopwatch-Visualizers-Windows.zip)
+   and click the download button (the arrow pointing down, top right of the file).
+2. In your Downloads folder, right-click the zip, choose **Extract All**, then
+   **Extract**. It won't run from inside the zip.
+3. Open the folder and double-click **Start with drum loop**. If Windows says
+   it protected your PC, click **More info**, then **Run anyway**.
+
+| Key | Does |
+|---|---|
+| Right arrow | Next pattern (button B on the watch) |
+| Left arrow | Previous pattern (button A) |
+| Click or drag on the face | Touch |
+
+Each time you switch, the bottom of the face shows the pattern's number,
+name and file for a few seconds, such as "23 Sacred Yoni" and
+`SacredYoniPattern.cpp`. To change a pattern, ask Claude for it by name or
+file. The watch itself never shows this.
+
+**Start with drum loop** plays a built-in drum beat. **Stopwatch Simulator**
+listens to the microphone instead. The beat patterns react to the thump of a
+kick drum, not to voices or claps, so play dance music with real bass near
+the mic. To check the mic itself, go to VU Meter (press Right 3 times) and
+talk: its bars move with any sound. If they don't, turn on Settings >
+Privacy > Microphone > "Allow desktop apps to access your microphone".
+
+## Party Puck (the full build)
+
+Everything above, organised into menus, plus a clock, settings, Molly's
+breathing and meditation apps, the party tools, crew messages and a help
+button, a lost-and-found mode, timers, Bounce Sesh, a fun meter and a pile of
+Easter eggs.
+
+| | |
+|---|---|
+| ![The clock](previews/totem-os/clock.gif) | ![The menus](previews/totem-os/menus.gif) |
+| **The clock** is home: time, date, battery and what's connected. Tap it for the menu. | **The menus**: the home menu, a category, an app, then back out. |
+| ![Settings](previews/totem-os/settings.gif) | ![Breathe](previews/totem-os/breathe.gif) |
+| **Settings**, switching to the light theme and turning on Silent. | **Breathe**, for Molly. |
+| ![Timers](previews/totem-os/timers.gif) | ![Bounce Sesh](previews/totem-os/bounce-sesh.gif) |
+| **Timers**: John, Molly and Justin's, then adding one with the dial. | **Bounce Sesh**: start, count, stop, rate, tag with an emoji. |
+| ![Fun Meter](previews/totem-os/fun-meter.gif) | ![Find](previews/totem-os/find.gif) |
+| **Fun Meter**: up to 10, then dancing hard cracks it to 11. | **Find**: hotter and colder, and SHOUT. |
+| ![Messages](previews/totem-os/messages.gif) | ![Help](previews/totem-os/help.gif) |
+| **Messages**: pick who and what, send; Molly answers. | **Help**: Molly asks for help, then you do (hold A + B). |
+| ![Lost](previews/totem-os/lost.gif) | ![Easter eggs](previews/totem-os/easter-eggs.gif) |
+| **Lost**: it falls off, lies still a minute, then says whose it is. | **Easter eggs**, all nine. |
+| ![Lost lock](previews/totem-os/lost-lock.gif) | |
+| **Lost lock**: locked on the If Lost screen; a wrong code does nothing, ABBA unlocks it. | |
+| ![Stopwatch](previews/totem-os/stopwatch.gif) | ![Tally](previews/totem-os/tally.gif) |
+| **Stopwatch**, with laps. | **Tally**: water, drinks and gifts. |
+| ![Swarm](previews/totem-os/swarm.gif) | ![Lighter](previews/totem-os/lighter.gif) |
+| **Swarm**: you pulse, then Molly sends a wave, a countdown and a colour. | **Lighters up**: Molly's cue opens the Lighter, which sways as the watch rocks. |
+| ![Bees](previews/totem-os/bees.gif) | ![Flashlight](previews/totem-os/flashlight.gif) |
+| **Bees**: a swarm with a big bee for each friend, scattered by a shake. | **Flashlight**: white at full brightness, tap for red. |
+| ![Features](previews/totem-os/features.gif) | ![Follow the Leader](previews/totem-os/follow-the-leader.gif) |
+| **Features and Show in menu**: turning off swarm cues, then hiding two groups from the menu. | **Follow the Leader**: Molly leads, so this watch follows her. |
+| ![Fireflies](previews/totem-os/fireflies.gif) | ![Heartbeat](previews/totem-os/heartbeat.gif) |
+| **Fireflies**: three watches blinking out of step fall into blinking together. | **Heartbeat**: one heart at the crew's average tempo. |
+| ![Mood Ring](previews/totem-os/mood-ring.gif) | ![Constellation](previews/totem-os/constellation.gif) |
+| **Mood Ring**: Molly's and Justin's moods, blended in the middle. | **Constellation**: friends as stars, nearer when closer. |
+| ![Hot Potato](previews/totem-os/hot-potato.gif) | |
+| **Hot Potato**: Molly starts it, throws it here, and it burns this watch. | |
+
+### Santa Rampage
+
+For **Boise Santa Rampage** on **Saturday, December 19th, 2026**: the
+costumed bar crawl (Pengilly's Saloon at 7:30, Neurolux at 9:00) that ends at
+the **Hot Santa Rave** in the Shrine Social Club basement (10:30 to 2:30: N2N,
+Leo Summers, LEGZ b2b SISO, DEEVEAUX b2b Chad Clubb; a fundraiser for the
+Idaho Burners Alliance). Two groups sit at the top of the home menu: **Santa
+Rampage** (the tools) and **Naughty Lights** (fourteen light shows). Everything
+hits on the kick.
+
+| | |
+|---|---|
+| ![Rampage](previews/santa-rampage/rampage.gif) | ![North Pole](previews/santa-rampage/north-pole.gif) |
+| **Rampage**: the countdown, then which bar, when the sleigh leaves, who's here and who's missing, the lineup. | **North Pole**: the Rampage cues for every crew Puck. |
+| ![Rampage cues](previews/santa-rampage/rampage-cues.gif) | ![Mistletoe](previews/santa-rampage/mistletoe.gif) |
+| **The cues**: Ho Ho Ho, Snowstorm, Sleigh's leaving, Spell it out, Rudolph, Naughty or Nice. | **Mistletoe**: Molly holds hers up too, comes close, and it drops. |
+| ![Naughty-o-meter](previews/santa-rampage/naughty-o-meter.gif) | ![Naughty Dares](previews/santa-rampage/naughty-dares.gif) |
+| **Naughty-o-meter**: dance harder, get naughtier; tap to be judged. | **Naughty Dares**: shake for a dare; hold for Secret Santa. |
+| ![Lump of Coal](previews/santa-rampage/lump-of-coal.gif) | |
+| **Lump of Coal**: Hot Potato with Krampus's coal. Whoever's left holding it buys a round or takes a dare. | |
+
+| # | App | What it does |
+|---|---|---|
+| 70 | [Rampage](previews/santa-rampage/rampage.gif) | Tap through three pages. **The route**: a countdown to the night, then "Stop 2 of 3: Neurolux, sleigh leaves in 12m", with the three bars and their times. **The crew**: "7 of 10 elves here", who's missing and for how long (it remembers everyone it heard tonight), and a big **SLEIGH'S LEAVING** button that rallies every crew Puck. **The rave**: the lineup and times. Ten minutes before each move, every Puck pops up "Sleigh leaves in 10!" by itself. |
+| 71 | [North Pole](previews/santa-rampage/north-pole.gif) | Six buttons, each a cue every crew Puck in range does at once: **Ho Ho Ho** (three big HOs), **Snowstorm** (a white strobe and a blizzard, for the drop), **Sleigh!** (red and green "SLEIGH'S LEAVING", with the next bar's name), **Spell** (line the crew up: each Puck shows one letter of HOHOHO, RAMPAGE, NAUGHTY, SANTA, XMAS, SLEIGH, BOISE or B14; the button shows the next word), **Rudolph** (a red nose races round the crew, slows and stops on one Puck: they lead) and **Naughty?** (every Puck gets a verdict: NAUGHTY with horns or NICE with a halo). |
+| 72 | [Mistletoe](previews/santa-rampage/mistletoe.gif) | A sprig of mistletoe swaying on the beat. When someone in the crew also has Mistletoe open and comes right up close, it drops on both screens with floating hearts: "You and Molly. Kiss, hug or high five: your call. Ask first." A tap waves it off with them for two minutes. |
+| 73 | [Naughty-o-meter](previews/santa-rampage/naughty-o-meter.gif) | A dial from NICE to NAUGHTY that climbs as you dance and the music hits, from Angelic to Krampus-level. Tap and Santa judges you. |
+| 74 | [Naughty Dares](previews/santa-rampage/naughty-dares.gif) | Shake or tap for a dare card: 16 bar-friendly ones, plus 16 spicy ones (marked SPICY) unless **Spicy dares** is off. Hold the screen for Secret Santa roulette: it spins through everyone in the crew tonight and picks who chooses the next dare. |
+| 75 | [Lump of Coal](previews/santa-rampage/lump-of-coal.gif) | The Hot Potato game with a glowing lump of coal. Whoever holds it when it goes off is NAUGHTY: buy a round or take a dare. |
+
+| # | Light show | On the beat |
+|---|---|---|
+| 76 | [Ho Ho Ho's](previews/santa-rampage/ho-ho-hos.gif) | "I DO IT FOR MY HO HO HO'S", each HO jumping on its beat, then every four beats it flips to Santa in shades dancing: raise the roof, knee up, hips swaying, "HO!" on the kick. And back. |
+| 77 | [Leg Lamp](previews/santa-rampage/leg-lamp.gif) | A fishnet leg lamp in a black heel under a fringed shade, glowing warm on every kick, its shade swaying in time and the fringe swinging. Every eight beats it becomes a kickline of four lamps doing the can-can, alternate legs on alternate beats. It's a major award. |
+| 58 | [Dick in a Box](previews/santa-rampage/dick-in-a-box.gif) | A red present with a gold bow bouncing on the kick, little presents going round. Every eighth beat the lid blows off and the gift pops out, censored, with "DICK IN A BOX" in lights. |
+| 59 | [Disco Ornament](previews/santa-rampage/disco-ornament.gif) | A mirror-ball Christmas bauble turning, its facets glinting on the kick and throwing flecks of light. A new colour every 16 beats. |
+| 60 | [Yule Log Inferno](previews/santa-rampage/yule-log-inferno.gif) | A log fire that roars up on each kick, sparks flying. |
+| 61 | [Snow Globe Rave](previews/santa-rampage/snow-globe-rave.gif) | A Boise snow globe floating on black: the kick blasts the snow up and it settles in the breakdowns. Shake the watch to stir it too. |
+| 62 | [Light Strand](previews/santa-rampage/light-strand.gif) | Big old-fashioned bulbs on a sagging wire, chasing round on the beat, an inner strand turning the other way. |
+| 63 | [Candy Cane Hypno](previews/santa-rampage/candy-cane-hypno.gif) | A peppermint spiral turning steadily, its stripes swelling on the kick; mint green joins every 16 beats. |
+| 64 | [Krampus Eyes](previews/santa-rampage/krampus-eyes.gif) | Krampus's slit eyes and horns, a grin that bares its teeth on the kick, and eyes opening in the dark all round. "been naughty?" |
+| 65 | [Grinch Heart](previews/santa-rampage/grinch-heart.gif) | The Grinch's heart, floating in a furry green glow, grows one size a beat, three sizes, then bursts into little hearts. |
+| 66 | [Ugly Sweater](previews/santa-rampage/ugly-sweater.gif) | Knitted bands of reindeer, snowflakes, trees and hearts scrolling by; red and green trade places every four beats. |
+| 67 | [Santa's Belly](previews/santa-rampage/santas-belly.gif) | Santa's belly, belt and buckle, jiggling on every bass hit. HO HO HO. |
+| 68 | [Reindeer Stampede](previews/santa-rampage/reindeer-stampede.gif) | Six reindeer and the sleigh across a moonlit sky, galloping in time with the music, Rudolph's nose glowing on the kick. |
+| 69 | [Unwrap Me](previews/santa-rampage/unwrap-me.gif) | A present that unwraps a little each beat, ribbon sliding off, bow coming undone, until it bursts: XOXO. |
+
+**North Pole Control** on the phone page has the same cues as big buttons,
+plus "3, 2, 1, Snowstorm" for the drop, so the DJ booth can fire them at
+every Puck in range of the phone's watch. The watch radio reaches tens of
+metres, less through a packed crowd; Pucks further off miss it.
+
+### New Year's Eve
+
+A countdown to midnight from whatever the time is now, then the new year
+on every Puck in the crew at once. It goes by the watch's clock, so open the
+phone page once that day to set the time (it sets itself when the phone
+connects).
+
+| | |
+|---|---|
+| ![New Year](previews/new-year/new-year.gif) | ![The evening](previews/new-year/countdown-evening.gif) |
+| **The last seconds and midnight**: 10 to 1 big, then fireworks, HAPPY NEW YEAR 2027, and a midnight kiss (ask first). | **Earlier in the evening**: hours, minutes and seconds to go, a ring of lights for the minute, sparkling on the beat. |
+
+| # | App | What it does |
+|---|---|---|
+| 78 | [New Year](previews/new-year/new-year.gif) | In the Festival group. Counts down to midnight on the 1st of January from the time now ("2:17:57", or "23d 04:05:06" earlier in the month), sparkling on the beat. The last minute is just the seconds, getting hotter; the last ten are huge, a ring of lights running out each second. At midnight: a white flash, fireworks, HAPPY NEW YEAR and 2027, and every few seconds big red lips for the midnight kiss ("MWAH!", "ask first") with hearts floating up. It keeps celebrating for the first hour of the year. Tap for a practice run. |
+
+**Every Puck at once:** for the last ten seconds and the first minute of the
+year, every Puck with its clock set shows the countdown and the fireworks
+over whatever it was showing, so the whole crew counts down together.
+Silent mode keeps it away, and Settings, Features, **New Year countdown**
+switches it off.
+
+### How to use it
+
+| On | Tap the screen | Press B (top right) or A | Hold B | Hold A |
+|---|---|---|---|---|
+| The clock | Opens the menu | Opens the menu | Brightness | **Flashlight** (can be switched off in Features) |
+| A menu | Opens that row (or drag to scroll) | Moves down or up | Opens the highlighted row | Back |
+| An app or light show | Goes to the app (some react to touch) | Next or previous in its group | Brightness | Back to its menu |
+| Anywhere | | | Hold **A and B together** for 2 seconds: **ask the crew for help** (again to cancel) | |
+
+Holding A from the home menu goes back to the clock. The watch starts on the
+clock; Settings can make it start on the last app instead.
+
+### The menu
+
+| Group | What's in it |
+|---|---|
+| Clock | Time and date |
+| Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
+| Naughty Lights | The Rampage light shows: Ho Ho Ho's (76), Leg Lamp (77), then 58 to 69 |
+| Beat Shows | Patterns 9 to 15 |
+| Just for Fun | The Burn, Banana, Hot Dog, Eye |
+| For Molly | Patterns 16 to 25 |
+| Justin's Originals | Patterns 0 to 8 |
+| Crew | Crew (radar and sync), Find, Messages, If Lost |
+| Swarm | Everything the whole crew does together: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
+| Party Games | Fun Meter, Dance Score, Bounce Sesh |
+| Festival | New Year, Set Times, Tally |
+| Utilities | Flashlight, Timers, Stopwatch |
+| Wellness | Breathe, Meditate, Ear Guard |
+| Boise | Boise Arrivals, Gate B14 |
+| Settings | See below |
+
+### Settings
+
+| Setting | What it does |
+|---|---|
+| Brightness | Opens the brightness screen |
+| Theme | Dark (the default, kind to the battery) or Light, for the clock and menus. The light shows stay as they are. |
+| Silent | No pop-ups over the patterns (crew calls, ear warnings) and no swarm cues |
+| Bluetooth | On so the phone page can connect; off saves battery. Shows whether a phone is connected. |
+| Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
+| Clock | 12-hour or 24-hour |
+| Start with | The clock, or the last app |
+| **Features** | A page of on/off switches, below, for anything someone doesn't like or that misbehaves |
+| **Show in menu** | Hide any group from the home menu (Beat Shows, Swarm, Boise, ...). Tap a group to switch between Shown and Hidden. |
+| Battery | How full, and whether it's charging (also always in the top row) |
+| About | Party Puck, on Justin Belcher's Stopwatch |
+
+**Features** (Settings, then Features). Each is on to start with; tap one to
+turn it off or on again. All are remembered when the watch turns off.
+
+| Feature | What turning it off does |
+|---|---|
+| Crew sync | Your lights stop changing with the crew's (shows the crew code) |
+| Crew messages | The crew radio only runs in the crew apps: messages, help calls, meet-up spots and swarm cues only reach you there. Saves battery. |
+| Swarm cues | Friends' cues (pulse, wave, countdown, lighters, bees, colour) no longer play on your watch. You can still send them. |
+| Follow the leader | Your watch no longer copies a crew leader's pattern. You can still lead. |
+| Help button | Holding A and B does nothing (if help is on, it's cancelled) |
+| Fall alert | A drop no longer tells the crew or the phone page |
+| Lost screen | The If Lost screen no longer comes up by itself after a fall (the If Lost app still works) |
+| Ear warnings | No "earplugs?" warnings (set up on the phone page first) |
+| Water reminder | No hourly nudge from Tally to drink water |
+| Battery saver | The screen no longer dims below 20% battery |
+| Flashlight shortcut | Holding A on the clock opens the menu instead of the Flashlight |
+| Lost lock | Lost mode no longer locks the watch, even with an unlock code set |
+| Party mode auto-lock | Off to start. On, the watch locks after lying still with no phone connected for the time chosen on the phone page (15 to 120 minutes) |
+| Rampage cues | Friends' Santa Rampage cues (Ho Ho Ho, Snowstorm, ...) and the "Sleigh leaves in 10" pop-ups no longer play on your watch |
+| Mistletoe | Mistletoe never drops on your watch, whoever comes close |
+| Spicy dares | Naughty Dares deals only the bar-friendly deck |
+| New Year countdown | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
+| Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
+
+The top row of the clock and menus shows Bluetooth, Wi-Fi, how many of the
+crew are near, a crossed-out bell when silent, and the battery.
+
+### The apps
+
+The **Clock, Breathe and Meditate** are calm on purpose: they ignore the
+music and keep the microphone off. Everything else reacts to the beat.
+
+| # | App | What it does |
+|---|---|---|
+| 36 | [Clock](previews/totem-os/clock.gif) | The time and date, with a dot sweeping round for the seconds. Under the date: your camp (from "If lost" on the phone page), how long to the next sunrise or sunset, and the moon's phase. It gets the time from the phone page each time the phone connects. |
+| 37 | [Breathe](previews/totem-os/breathe.gif) | For Molly: a lotus opens as you breathe in and closes as you breathe out, with the words and a countdown. Tap to change the rhythm: Calm (in 4, out 6), Box (4, hold 4, out 4, hold 4) or 4-7-8. |
+| 38 | [Meditate](previews/totem-os/meditate.gif) | For Molly: a meditation timer. Tap the left or right to choose 1 to 30 minutes, the middle to begin or pause. A ring of light empties round a softly breathing glow; at the end a lotus blooms and the screen gently brightens, a bell for the eyes. |
+| 42 | [Timers](previews/totem-os/timers.gif) | Up to ten named countdowns at once ("John 1:00", "Molly 1:00", "Justin 0:30"). Tap **+**, type a name of up to 10 letters, press B, then tap one of the times round the dial (5, 15, 30, 45 minutes, 1, 1:15, 1:30, 1:45, 2 hours) or turn the dial with a finger for any time up to 12 hours, and tap START. In the list, tap a timer to pause it, hold it to delete it. They keep running in any app (and while the watch is off, once the clock is set), and pop up "Time's up!" when done. Can also be started from the phone page. |
+| 43 | [Fun Meter](previews/totem-os/fun-meter.gif) | How much fun you're having, 1 to 10: tap the middle's left or right side, or put a finger on the dial. Cool blue at 1 to hot red at 10, pulsing on the beat. At 10, dance hard for three seconds and it cracks open to **11**, with sparks and THIS ONE GOES TO 11. The crew sees your level on Find. |
+| 44 | [Bounce Sesh](previews/totem-os/bounce-sesh.gif) | Counts thrusts or bounces from the motion sensor. Tap START, hold the screen (or press a button) to stop. Shows the count, time and pace live, then rates the session out of 10 (from "Just stretching" to "LEGENDARY") with its pace, top pace, power, rhythm and longest run. Tag it with an emoji (heart, fire, star, laugh, wow, sweat, crown, 100); add a comment on the phone page. History keeps the last 40, with the date and time. It only counts while it's on screen. |
+| 45 | [Stopwatch](previews/totem-os/stopwatch.gif) | Tap the middle to start and stop, the bottom for a lap or to reset. Keeps running in other apps. The ring pulses on the beat. |
+| 46 | [Tally](previews/totem-os/tally.gif) | Four counters for the night: water, drinks, gifts given, gifts got. Tap to add one, hold to take one off. If no water's been counted for an hour it reminds you to drink some. Resets 12 hours after the last change. |
+| 48 | [Swarm Cues](previews/totem-os/swarm.gif) | Tap a cue and every crew watch in range does it at the same moment: **Pulse** (four flashes together), **Wave** (a flash that goes round the crew three times), **Countdown** (3, 2, 1, then a big flash, for the drop), **Lighters up** (everyone's watch opens the Lighter), **Bees** (everyone's opens the Bees) and **Colour** (every screen glows the colour the button shows when you tap it). It shows who started it. Friends' watches join in while their crew radio is on (Crew messages or Crew sync on in Settings, Features, plus Swarm cues on and Silent off). The radio can't tell where people stand, so the wave goes round in a fixed order rather than across the room. Also on the phone page. |
+| 49 | [Lighter](previews/totem-os/lighter.gif) | Hold it up. The flame always burns upward whichever way the watch is tilted, and trails behind and swings back when you wave it. It flares and throws sparks on the beat, gutters when shaken, and a tap snaps it off and on. Each crew member with their Lighter up makes yours burn taller ("+2 lighters"). |
+| 50 | [Bees](previews/totem-os/bees.gif) | A swarm over a honeycomb: a dozen bees of your own and five more for each crew member in range, with each friend as a big bee carrying their name. The swarm bursts out and the comb glows on every beat; a shake scatters them, a finger leads them, and tilting the watch sideways drifts them. |
+| 51 | [Flashlight](previews/totem-os/flashlight.gif) | The whole screen white at full brightness, whatever the brightness setting; tap for red (easier on eyes used to the dark) and back. Brightness goes back to normal when you leave. Steady on purpose, not beat-reactive: a light to see by. In Utilities, and **holding A on the clock** opens it straight away. Full white is the biggest battery drain there is. |
+| 52 | [Follow the Leader](previews/totem-os/follow-the-leader.gif) | Tap **LEAD** and every crew watch in range switches to whatever you pick, as you pick it, until you tap **STOP**. Followers see "Following (name)". Someone who changes pattern by hand stops following until the leader leads again, or until they tap **FOLLOW** here. Rings pulse and names bob on the beat. Needs "Follow the leader" and "Swarm cues" on in Features. |
+| 53 | [Fireflies](previews/totem-os/fireflies.gif) | A meadow at night. Your firefly blinks in the middle on its own clock; each friend on Fireflies blinks around it on theirs. Every watch nudges its clock toward the blinks it hears, so within half a minute the whole crew blinks as one, the way real fireflies do. A bar shows how in sync you are; the grass sways and little fireflies spark on the beat. |
+| 54 | [Heartbeat](previews/totem-os/heartbeat.gif) | Finds the music's tempo (BPM) and shares it. The big heart beats at the average of everyone on Heartbeat, with each friend's tempo in a small heart below, and jumps on every kick. |
+| 55 | [Mood Ring](previews/totem-os/mood-ring.gif) | Tap a colour on the ring for your mood; the crew sees it. Friends' moods are dots with names, and the middle glows everyone's blended: a strong colour when the crew agrees, pale when it doesn't. Tap the middle to clear yours. Throbs on the beat. |
+| 56 | [Constellation](previews/totem-os/constellation.gif) | You are the bright star in the middle; each friend in range is a star, nearer the middle and brighter the closer their watch is, joined into a constellation. The radio can't tell direction, so each friend keeps their own spot in the sky. Twinkles on the beat. |
+| 57 | [Hot Potato](previews/totem-os/hot-potato.gif) | Tap **START** to hold a hot potato; tap or shake to throw it to a random friend in range, who must throw it on. Nobody knows when it goes off (15 to 40 seconds). When it does, every crew watch pops up who got burned. It throbs on the beat and smokes more the longer you hold it. Needs a friend in range. |
+
+### Party tools
+
+#### Your crew
+
+For friends who all have these watches. Everyone in a crew types the same
+crew code on the phone page (it starts as B14). The watches talk to each other
+directly by radio, so this works with no Wi-Fi or phone signal. How far it
+reaches in a crowd hasn't been measured yet; expect tens of metres, less
+through bodies and pockets.
+
+| # | Pattern | What it does |
+|---|---|---|
+| 40 | [Find](previews/totem-os/find.gif) | **Hot and cold** for one crew member: the arc fills and turns from blue to red as you get closer (from their radio signal, so it's rough and can't tell which way). Tap the left or right to choose who. **SHOUT** makes their watch strobe and flash HERE! for 30 seconds. Anyone who has asked for help, or whose watch is lost, comes first. |
+| 41 | [Messages](previews/totem-os/messages.gif) | Ready-made messages to one friend or the whole crew: Where are you?, I'm OK, You OK?, Meet at camp, On my way, Need water, Leaving soon, Come dance!, Love you, Bathroom run. Tap the top to choose who, the arrows for the message, SEND. What comes in pops up on any app and is listed below. |
+| 39 | [If Lost](previews/totem-os/lost.gif) | "If found, please return to": your name, phone, email and camp, typed on the phone page. It also shows by itself if the watch falls off (see the fall alert and Lost screen in Settings, Features), and locks there if you set an unlock code (the lost lock). Not beat-reactive: it should be easy to read. |
+| 31 | [Crew](previews/party-tools/31-crew.gif) | **Find my crew**: a radar showing friends' names, closer to the middle the closer they are (it can tell how near, not which way). Tap **Call crew** at the top and every crew watch flashes "(your name) is looking for the crew!" Tap **Sync** at the bottom to turn **crew sync** on: then when anyone changes pattern, every crew watch with sync on changes too. The rings pulse on the beat. |
+
+**Help button**: hold A and B together for two seconds, anywhere. Every
+crew watch in range shows "(your name) NEEDS HELP" with how close you are,
+again every 20 seconds and even on Silent, until you hold A and B again; a
+red ring shows on your own watch while it's on. Open **Find** to walk
+toward them.
+
+**Meet-up spot**: type one on the phone page and it pops up on every crew
+watch.
+
+**Fall alert**: if the watch drops (a moment of falling, a knock, then lying
+still), the crew's watches say so, and the phone page if it's open. After a
+minute lying still it shows the If Lost screen until a button is pressed.
+It can be fooled, so it can be turned off in Settings, Features (and the
+Lost screen separately).
+
+**Lost lock** (update 15): choose an unlock code of 4 to 8 presses of A and
+B in the phone page's Lost lock section. Lost mode then locks the watch on
+the If Lost screen, with a padlock: a finder can read who to return it to
+but can't use it, and turning it off and on stays locked. Press the code on
+the watch (a dot lights for each press) or tap **Unlock my watch** on the
+phone page. Holding A and B for help still works. **Party mode** also locks
+it after 15 to 120 minutes lying still with no phone connected, showing
+"Lost?". The phone page has no password yet, so anyone who connects could
+unlock it: it stops a stranger using it, not a determined thief.
+
+#### Look after yourself
+
+| # | Pattern | What it does |
+|---|---|---|
+| 32 | [Ear Guard](previews/party-tools/32-ear-guard.gif) | How loud it is, and how much of tonight's safe sound dose you've used (85 dB for 8 hours, half the time for every 3 dB louder). Blue is fine, amber loud, red damaging. Once calibrated on the phone page, any pattern shows an "earplugs?" warning at each half dose and when it stays above 105 dB. |
+| 33 | [Dance Score](previews/party-tools/33-dance-score.gif) | Counts how hard you've danced since the watch was turned on, from its motion sensor, whatever pattern is showing. The ring fills with how hard you're dancing right now, sparks fly on the beat, and it rates you from "chilling" to "LEGEND". |
+
+#### Festival info
+
+| # | Pattern | What it does |
+|---|---|---|
+| 34 | [Set Times](previews/party-tools/34-set-times.gif) | The time, who's on now and who's up next on each stage, with a countdown ring that fills over the last hour before the next set and glows on the beat. Paste the schedule in on the phone page. |
+
+#### Easter eggs
+
+| Egg | How to find it |
+|---|---|
+| Gate B14 | The clock at 14:14 lights up the gate sign. |
+| 11:11 | The clock sparkles: make a wish. |
+| G'day mate | Turn the watch upside down on the clock. |
+| Fortune | Shake the watch on the clock. |
+| Birthdays | Add them on the phone page; the clock wishes them happy birthday all day. |
+| Burn night | On the Saturday before Labor Day the clock says BURN NIGHT and The Burn burns every 16 beats instead of 48. |
+| Fourth of July | For ten seconds at the top of each hour, hot dogs rain down over whatever is showing. |
+| Mega Banana | Press B B A A B A on the clock (the first B opens the menu; keep going). Any button goes back. |
+| Banana for scale | Tap Dance Score 11 times quickly. |
+| These go to 11 | When 11 of the crew are in range: THIS ONE GOES TO 11. And the Fun Meter, of course. |
+
+#### Boise
+
+| # | Pattern | What it does |
+|---|---|---|
+| 35 | [Boise Arrivals](previews/party-tools/35-boise-arrivals.gif) | An arrivals board following a friend's flight into Boise, live: how far, how high, how long, with a little plane creeping toward BOI. The gate is, of course, B14. When it touches down, the Gate B14 landing intro and party start. Set the flight number on the phone page, then turn on **Follow flights** there: the phone looks the flight up and passes it to the watch over Bluetooth, no hotspot needed. (Or give the watch Wi-Fi, such as your phone's hotspot, and it looks flights up itself.) With no flight set, it follows whichever plane is landing in Boise next. |
+
+Flight positions come from [adsb.lol](https://adsb.lol), a free community
+feed of the radio beacons planes send out. The preview uses a pretend flight.
+
+### The phone remote
+
+A web page that talks to the watch over Bluetooth: next and previous pattern,
+pick one from a list, brightness, your name, your crew code, crew sync, call
+the crew, set times, the clock, the Boise flight, the ear guard's
+calibration, **Find my watch** (makes it strobe), **If lost** details,
+timers, a meet-up spot for the crew, birthdays, your location (for sunrise
+and sunset), the **Bounce Sesh** history with emoji and comments, and the **Swarm** cues. What
+the watch has to tell you (a crew member needs help, a fall, time's up) shows
+at the top while it's connected. Its **Follow flights** switch looks the flight up on the phone
+and passes it to the watch, so no hotspot is needed; keep the page open
+while it follows. It's [`web/phone/index.html`](web/phone/index.html), online
+with the installer (see [the guide for friends](FRIENDS.md)). On an iPhone it
+has to be opened in the free **Bluefy** app, because Safari doesn't let web
+pages use Bluetooth.
+
+**Without signal:** once the page has been opened with internet, it keeps a
+copy of itself on the phone and opens with no signal at all (flight look-ups
+and sunrise and sunset still need internet). On Android, Chrome's menu then
+**Add to Home screen** makes it an app icon. This works in Chrome and Edge;
+whether Bluefy on an iPhone keeps the copy has not been tried, so open the
+page once in Bluefy before you lose signal and check it opens in flight mode.
+
+### Try Party Puck on a Windows PC
+
+The same steps as for the visualizers, with
+[`windows-simulator/Stopwatch-Simulator-Windows.zip`](windows-simulator/Stopwatch-Simulator-Windows.zip)
+and its **Stopwatch Simulator** folder. The arrow keys are the two buttons
+(Right is B, Left is A), held or pressed as in [How to use it](#how-to-use-it),
+and a click is a tap. In the simulator a pretend crew (Molly and Justin) is
+always near. Press both arrow keys together for two seconds for the help
+button.
+
+## For builders
+
+| Folder | What it's for |
+|---|---|
+| [`firmware/`](firmware) | The code that goes on the watch: Justin's project with everything here added. Builds and flashes as one piece. |
+| [`FRIENDS.md`](FRIENDS.md) | **The guide for friends**: getting it on their watch, and how to use it. |
+| [`web/`](web) | The friends' website: the one-click installer and the phone remote. |
+| [`windows-simulator/`](windows-simulator) | Both simulators as ready-to-run Windows programs. |
+| [`previews/`](previews) | Animations of every pattern and screen. |
+| [`guides/`](guides) | **Design guides**: what makes visualizers good to watch, rules for new patterns, and a review of ours. |
+| [`research/`](research) | Notes on other people's StopWatch builds, and the script that measured 9,795 MilkDrop presets for the guides. |
+| [`tools/`](tools) | `record-gif.sh` records a pattern from the simulator as a GIF; `build-windows-sim.sh` rebuilds both Windows simulators. |
+
+`firmware/` keeps Justin's full commit history. His work ends at commit
+"Add two marble maze levels". Everything after that is new here, so his
+original code can always be recovered.
+
+### The two builds
+
+| | Party Puck | Visualizers only |
+|---|---|---|
+| Watch | `pio run -e stopwatch` | `pio run -e stopwatch-visualizers` |
+| Simulator | `pio run -e sim -t exec` | `pio run -e sim-visualizers -t exec` |
+
+The visualizers build is the same code with `TOTEM_VISUALIZERS_ONLY` set:
+just patterns 0 to 30, no menus, and none of the night-out features. The
+menu's groups are in [`registry.cpp`](firmware/src/patterns/registry.cpp);
+the menus themselves in [`src/os/`](firmware/src/os) and `App.cpp`.
+
+### Getting it on the watch by hand
+
+Use a USB-C cable that carries data (some only charge).
+
+**On Windows** (not yet tried): install [Visual Studio Code](https://code.visualstudio.com)
+and its **PlatformIO IDE** extension. In VS Code, click **File > Open Folder**
+and open `m5-stopwatch/firmware` from a copy of this repository (on the
+repository's GitHub page, **Code > Download ZIP**, then Extract All). Plug in
+the watch, click the PlatformIO ant icon on the left, then under
+**stopwatch** (or **stopwatch-visualizers**) click **Upload**. The first
+build downloads the watch's tools and takes several minutes.
+
+**On a Mac or Linux**, in a terminal:
+
+```bash
+git clone https://github.com/jwinco/Noodling.git
+cd Noodling/m5-stopwatch/firmware
+./flash.sh
+```
+
+That puts Party Puck on. The first run downloads its own tools (about 700 MB),
+so it takes a few minutes. If the watch isn't found, press its power button
+once. If that doesn't help, hold the power button until the green light
+blinks. `firmware/README.md` covers the rest, including the desktop simulator.
+
+Before the first flash, consider backing up the factory firmware. See the
+first entry in [research/other-builds.md](research/other-builds.md).
+
+### Making more
+
+Follow the [design guides](guides) and their checklist: they say what to tie
+to the beat and what to leave steady, how to use colour on this screen, and
+how to keep a pattern interesting for minutes at a time.
+
+Every pattern is a pair of files in
+[`firmware/src/patterns/`](firmware/src/patterns), such as
+`SacredYoniPattern.h` and `SacredYoniPattern.cpp`, and
+[`registry.cpp`](firmware/src/patterns/registry.cpp) in the same folder is
+the list of which ones are on the watch, in order, and of the menu's groups
+(a new one needs a place in a group too). Patterns are small
+programs, not pictures, so a new one has to be built in before it shows up.
+To add, change, reorder or remove one, ask Claude, then get the rebuilt
+Windows simulator.
+
+With Claude Code, open `firmware/` and use the `/new-pattern` skill with a
+description, such as "a pattern that strobes on the beat". Then record it:
+
+```bash
+tools/record-gif.sh 16
+```
+
+After adding or changing a pattern, rebuild the Windows simulators so the zips
+include it (on Linux, with the MinGW-w64 compiler installed):
+
+```bash
+tools/build-windows-sim.sh
+```
+
+
+The patterns have only been run in the simulator, not on a watch yet. Things
+to check on the real watch: that beats are caught in a loud room, and that
+every pattern runs smoothly (Acid Rings does the most work per frame).
+
+## Credits
+
+**Justin Belcher** ([jkbelcher](https://github.com/jkbelcher)) wrote the
+firmware this is built on, and the patterns here would not exist without it:
+
+- the app that runs the patterns, the buttons, brightness and name screens
+- the desktop simulator, its screenshots and its drum loop
+- `flash.sh`, which flashes a watch with nothing installed
+- the sound analysis (FFT, auto gain, level meters) that the beat detector
+  is built on, and the motion sensor handling
+- the physics and game engines, the unit tests and the build checks
+- the `/new-pattern` skill and the notes that let Claude write patterns
+- the first nine patterns
+
+His code is MIT licensed; [`firmware/LICENSE`](firmware/LICENSE) keeps his
+copyright notice, and `firmware/` keeps his commit history.
+
+Added in this fork: Party Puck (the clock, menus, Settings, light and dark themes, in `src/os/` and `App.cpp`), Molly's Breathe and Meditate, the beat detector (`fx::BeatTracker`), patterns 9 to 35,
+the crew radio, phone remote, ear guard, dance meter, set times and flight
+tracker (`src/app/Party.cpp` and `lib/fx_core/src/fx/crew`, `party`, `command`
+and `flight`), the friends' website in `web/` (with its follow-flights relay),
+the petal and fold helpers in `shapes.h`, the easing helpers in `easing.h`,
+the design guides, the frame-sequence options and the pattern
+caption in the simulator, `tools/record-gif.sh`, the previews, and the Windows build of his
+simulator (`tools/build-windows-sim.sh`). SDL (libsdl.org, zlib licence)
+draws the Windows simulator's window. NimBLE-Arduino (h2zero, Apache 2.0
+licence) runs the watch's Bluetooth. ESP Web Tools (Nabu Casa, Apache 2.0)
+runs the installer page. Flight positions: adsb.lol (ODbL).
+

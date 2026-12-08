@@ -1,0 +1,533 @@
+# Boise B14 Party Puck: every update
+
+Everything that has changed, newest first. Each update lists what is
+**new**, what **changed** and what was **fixed**, and links the guide (PDF)
+as it was at that update. The guide's second page always shows the latest
+update.
+
+The Boise B14 Party Puck (called Totem OS until update 15) is built on Justin Belcher's
+[Stopwatch firmware](https://github.com/jkbelcher/Stopwatch) (MIT).
+
+Nothing here has been tried on a real watch yet (December 2026): everything
+is checked in the simulator and by the automatic tests.
+
+---
+
+## Update 24 - 8 December 2026: Living Faultline spreads wider
+
+Guide: [guide-history/Party-Puck-Guide-update-24.pdf](guide-history/Party-Puck-Guide-update-24.pdf)
+
+**New**
+- Nothing new this time.
+
+**Changed**
+- **Living Faultline** (81) reaches right across the stone instead of
+  staying a narrow line down the middle: about half the steps of the main
+  crack send a long side crack out, alternating left and right, and those
+  split again, up to three levels deep, out to the rim. The main crack is
+  laid first, so it always reaches the bottom. The original Faultline (80)
+  is unchanged.
+
+**Fixed**
+- Nothing broken this time.
+
+---
+
+## Update 23 - 8 December 2026: Living Faultline
+
+Guide: [guide-history/Party-Puck-Guide-update-23.pdf](guide-history/Party-Puck-Guide-update-23.pdf)
+
+**New**
+- **Living Faultline** (81), in For Molly, right after Faultline: the same
+  stone with a crack that lives. The whole crack glows, its growing tips
+  brightest. It grows down from the top a step on every beat and creeps on
+  by itself in quiet music; on each beat it swells wider, then narrows
+  again. When it reaches the edge it rests for sixteen beats, heals back up
+  to the top, and a new crack begins. The light eases through rose gold,
+  violet, teal and rose, a step every eight beats. The first Faultline is
+  kept as it was.
+
+**Changed**
+- For Molly has thirteen shows.
+- The two Faultlines share one block of memory for their crack (only one
+  shows at a time), so the second costs almost no extra memory.
+
+**Fixed**
+- Nothing broken this time.
+
+---
+
+## Update 22 - 8 December 2026: Bardo and Faultline, for Molly
+
+Guide: [guide-history/Party-Puck-Guide-update-22.pdf](guide-history/Party-Puck-Guide-update-22.pdf)
+
+Two shows inspired by two of Molly's Wild Unknown Archetypes cards, The
+Bardo and The Faultline. They are original drawings in the spirit of the
+cards, not copies of the artwork.
+
+**New**
+- **Bardo** (79), in For Molly: a watercolour eye between worlds, blue
+  through green to gold with orange flares, dark fibres round a
+  mirror-black pupil with a red glint, in a slowly turning ring of 22
+  skulls. On each beat the iris breathes, the pupil swells, the dark
+  fibres reach further and a light runs round the skulls, lighting their
+  eyes. In quiet music the light keeps drifting round on its own. The
+  colours drift a little every sixteen beats.
+- **Faultline** (80), in For Molly: a field of pale stipple dots, like
+  stone, split top to bottom by a branching crack. Each beat sends light
+  pouring down the crack and into its branches, catching the dots around
+  it; in quiet music a slow wave still runs every few seconds. The light
+  eases through rose gold, violet, teal and rose, a step every eight
+  beats. Every time it opens, the crack is a new one.
+
+**Changed**
+- For Molly has twelve shows.
+
+**Fixed**
+- Nothing broken this time.
+
+---
+
+## Update 21 - 8 December 2026: Leg Lamp and New Year's Eve
+
+Guide: [guide-history/Party-Puck-Guide-update-21.pdf](guide-history/Party-Puck-Guide-update-21.pdf)
+
+**New**
+- **Leg Lamp** (77), a light show in Naughty Lights: a fishnet leg lamp in
+  a black heel under a fringed shade, glowing warm on every kick, the shade
+  swaying in time and its fringe swinging. Every eight beats it becomes a
+  kickline of four lamps doing the can-can, alternate legs on alternate
+  beats. Every sixteen it's a MAJOR AWARD.
+- **New Year** (78), an app first in the Festival group: a countdown to
+  midnight on the 1st of January from whatever the time is now, sparkling
+  on the beat, with the time now underneath. The last minute is just the
+  seconds; the last ten are huge, with a ring of lights running out each
+  second. At midnight: a white flash, fireworks, HAPPY NEW YEAR and 2027,
+  and every few seconds a midnight kiss (big red lips, "MWAH!", "ask
+  first", hearts floating up). It celebrates for the first hour of the
+  year, then counts down to the next one. Tap for a practice run.
+- **Every Puck at once**: for the last ten seconds and the first minute of
+  the year, every Puck whose clock is set shows the countdown and the
+  fireworks over whatever it was showing, so the crew counts down
+  together. Silent mode keeps it away.
+- **New Year countdown** switch in Settings, Features, to turn that
+  takeover off.
+
+**Changed**
+- Naughty Lights now has fourteen shows; Festival is New Year, Set Times,
+  Tally.
+
+**Fixed**
+- Nothing broken was found this time.
+
+---
+
+## Update 20 - 8 December 2026: Floating on black
+
+Guide: [guide-history/Party-Puck-Guide-update-20.pdf](guide-history/Party-Puck-Guide-update-20.pdf)
+
+From Justin's first rave test: the screen's black is truly off, so a show
+on pure black loses the watch's round edge and seems to float on your
+clothes. Black also uses no battery.
+
+**New**
+- **Ho Ho Ho's** (76), a Santa Rampage light show, first in Naughty Lights:
+  "I DO IT FOR MY HO HO HO'S" with each HO jumping on its beat, flipping
+  every four beats to Santa in shades dancing (raise the roof, knee up,
+  hips swaying, "HO!" on the kick), and back.
+
+**Changed**
+- Every show and app was looked at for the floating look. These now sit on
+  pure black instead of a dark tint, so they float:
+  - Light shows: Triple Moon, Akashic Records, Sacred Yoni, Sri Yantra, The
+    Burn, Laser Fan (its beat flash is shorter), Dick in a Box, Disco
+    Ornament, Yule Log Inferno, Snow Globe Rave (just the globe now), Light
+    Strand, Krampus Eyes, Grinch Heart (the heart floats in a green furry
+    glow instead of a green screen), Reindeer Stampede (black sky, no
+    hills), Unwrap Me.
+  - Apps: Crew, Dance Score, Set Times, Boise Arrivals, Find, Messages,
+    Timers, Fun Meter, Bounce Sesh, Stopwatch, Swarm, Bees, Follow the
+    Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lump
+    of Coal, If Lost, Breathe, Meditate, and the Rampage, North Pole,
+    Mistletoe, Naughty-o-meter and Naughty Dares apps. Where the background
+    used to throb with the beat, it now glows briefly on the beat and goes
+    back to black.
+- These keep filling the round screen on purpose, because the circle is
+  part of the picture: Plasma, Analog VU, Marble Maze, Acid Rings, Healing
+  Aura, Inner Portal, Banana, Hot Dog, Gate B14, Eye, Mega Banana, the
+  Flashlight, Candy Cane Hypno (the screen is the peppermint), Ugly Sweater
+  (a knitted patch) and Santa's Belly (the screen is the belly). The swarm
+  cues stay full screen too: they are meant to flash across the crew.
+- Justin's five original shows that ignored the music now react to the
+  beat: Orbits (dots swell and brighten), Plasma (brightens; loud music
+  lifts the flow a little), Disco Ball (the spots on the walls flare),
+  Name Plinko (pins flash, letters hop) and Tumble (the squares swell to
+  touch). Spins stay steady, as always.
+
+**Fixed**
+- Nothing broken was found this time.
+
+---
+
+## Update 19 - 8 December 2026: Santa Rampage
+
+Guide: [guide-history/Party-Puck-Guide-update-19.pdf](guide-history/Party-Puck-Guide-update-19.pdf)
+
+For Boise Santa Rampage and the Hot Santa Rave, Saturday 19 December.
+
+**New**
+- **Santa Rampage** group at the top of the home menu:
+  - **Rampage** (70): a countdown to the night, then the stop you're at
+    (Pengilly's Saloon 7:30, Neurolux 9:00, Shrine Social Club 10:30 for the
+    Hot Santa Rave) and when the sleigh leaves; who in the crew is here and
+    who's missing, remembered all night; a SLEIGH'S LEAVING button; the
+    rave's lineup.
+  - **North Pole** (71): six new crew cues: Ho Ho Ho, Snowstorm, Sleigh's
+    leaving, Spell it out (one letter per Puck: HOHOHO, RAMPAGE, NAUGHTY,
+    SANTA, XMAS, SLEIGH, BOISE, B14), Rudolph (a red nose goes round the crew
+    and stops on who leads) and Naughty or Nice (a verdict for each Puck).
+  - **Mistletoe** (72): drops on both screens when two crew Pucks showing
+    it come close. "Your call. Ask first." A tap waves it off.
+  - **Naughty-o-meter** (73): dance to climb from Angelic to Krampus-level;
+    tap to be judged.
+  - **Naughty Dares** (74): shake for a dare, 16 bar-friendly and 16 spicy;
+    hold for Secret Santa roulette, which picks someone in the crew.
+  - **Lump of Coal** (75): Hot Potato with Krampus's coal; whoever holds it
+    at the end buys a round or takes a dare.
+- **Naughty Lights** group, twelve beat-reactive light shows (58 to 69):
+  Dick in a Box, Disco Ornament, Yule Log Inferno, Snow Globe Rave, Light
+  Strand, Candy Cane Hypno, Krampus Eyes, Grinch Heart, Ugly Sweater, Santa's
+  Belly, Reindeer Stampede, Unwrap Me.
+- "Sleigh leaves in 10!" pops up on every Puck ten minutes before each move
+  on the night (once the phone page has set the time).
+- Phone page: a **North Pole Control** card with the six cues, "3, 2, 1,
+  Snowstorm" for the drop, a word picker for Spell it out, and buttons that
+  open each Rampage app. Phone command `swarm` takes the new words
+  (`hohoho`, `snowstorm`, `sleigh`, `spell N`, `rudolph`, `naughty`).
+- Settings, Features: three new switches, all on to start: **Rampage cues**,
+  **Mistletoe** and **Spicy dares**.
+- GIFs of every new screen in `previews/santa-rampage/`.
+- Tests for the route, the warnings, the crew roster, the dares, spelling,
+  Rudolph and the verdicts (`test/test_rampage`, 10 tests; 351 in all).
+
+**Changed**
+- The home menu has two more groups (13 in all). "Show in menu" choices made
+  before this update may point at different groups: check them once.
+- Hot Potato's code also draws the Lump of Coal; its "BOOM!" pop-up says
+  "NAUGHTY! ... got the coal" when you are on Lump of Coal.
+- The Swarm app keeps its six original cues; the new ones live on North Pole.
+- Storage: RAM 63.4% (was 61.7%), Flash 28.8% (was 28.0%).
+
+**Fixed**
+- Nothing broken this time.
+
+## Update 18 - 8 December 2026: the renderings, full size
+
+Guide: [guide-history/Party-Puck-Guide-update-18.pdf](guide-history/Party-Puck-Guide-update-18.pdf) (30 pages)
+
+**New**
+- Guide: an appendix (pages 24 to 30) with every rendering of the finished
+  Puck as large as the page allows: the front, from behind, side on, how it
+  goes together, worn on a jacket, the printed parts, a crew of five, and
+  eight steps of it turning round.
+- Guide: a last page listing M5Stack's own photos of the watch and its size
+  drawing, each address a link you can tap in the PDF (they are M5Stack's,
+  so they are linked rather than printed).
+- `hardware/renders/party-puck-turning.jpg`: the eight steps of the
+  spinning animation on one picture, for the PDF.
+
+**Changed**
+- The guide is 30 pages (was 23).
+
+## Update 17 - 8 December 2026: Justin's 2 inch magnets
+
+Guide: [guide-history/Party-Puck-Guide-update-17.pdf](guide-history/Party-Puck-Guide-update-17.pdf) (23 pages)
+
+**Changed**
+- **The magnets:** the base now takes **one N45 neodymium disc, 2 inches
+  across and 1/8 inch thick** (50.8 x 3.175 mm), right under the watch,
+  instead of four 10 x 3 mm ones. These are the magnets Zaven (who came up
+  with wearing it this way) recommended and Justin bought from
+  supermagnetstore.com: smaller Amazon magnets didn't hold, and two of these
+  hold through clothing.
+- **The inside part** is now a thin cup for the second 2 inch magnet: the
+  magnet's face is open to the cloth, and the cup covers its back and its
+  sharp edge.
+- **Sound:** the magnet covers the watch's speaker, so the base leaves room
+  under the speaker and lets the sound out through a slot in the top edge,
+  between the A and B buttons (the update 16 base had slots through the
+  floor).
+- **Screws:** the optional M2 screws now go in before the magnet, which
+  covers their heads; they need to be 1 mm longer than the watch's own.
+- The base is 8.7 mm tall (was 7), the cup 4.5 mm.
+- **Steps:** how to handle magnets this strong safely, and how to find
+  which faces pull before gluing.
+- All the renderings and the spinning GIF redrawn with the new magnets.
+- Guide pages "The Puck itself" and "Making the magnet base", the hardware
+  page, the README and the friends' guide updated to match.
+
+**New**
+- Weights: each magnet is about 48 g, so the Puck outside is about 95 g and
+  the inside cup about 52 g.
+
+**Fixed**
+- Update 16's steps lined the magnets up by a marker line down a stack,
+  which can get the faces wrong once they are split between two parts; the
+  new steps find the faces that pull first.
+
+## Update 16 - 8 December 2026: the Puck itself, and its magnet base
+
+Guide: [guide-history/Party-Puck-Guide-update-16.pdf](guide-history/Party-Puck-Guide-update-16.pdf) (23 pages)
+
+**New**
+- **The magnet base:** print files for a base that holds the watch, with
+  four 10 x 3 mm neodymium magnets glued into its underside, and a backer
+  disc with four more that goes inside your shirt or jacket. They hold each
+  other through the cloth. The base has room for the watch's raised
+  speaker, slots to let the sound out, holes for two M2 screws into the
+  watch's own screw holes, a thumb notch to lever the watch out, and a slot
+  for a safety cord. Drawn from M5Stack's size drawing; not printed yet.
+- `hardware/make_base.py` makes both print files; the fit, lip height,
+  magnet size and places are settings at the top.
+- **Renderings of the finished Puck:** from the front, from behind, taken
+  apart, on a denim jacket, side on, the two printed parts, a crew of five
+  in different colours, and a spinning GIF (`hardware/renders/`). They use
+  the real print files and the watch's real screens from the simulator.
+- **Where to buy it and what it is:** links to the M5Stack store (about
+  US$45), M5Stack's page with its photos and specs, its size drawing, and
+  Mouser; the watch's size, weight, buttons, ports and parts.
+- `hardware/README.md`: the shopping list, print settings, how to put it
+  together (with how to get the magnets facing the right way), and safety
+  notes on strong magnets.
+- Guide: two new pages, "The Puck itself" and "Making the magnet base".
+
+**Changed**
+- The README and the friends' guide open with a picture of the Puck and
+  where to get the watch and the base.
+- "What you need" (friends' guide and PDF) lists the magnet base and a
+  USB-C cable that carries data.
+
+**Fixed**
+- The guide never showed what the watch looks like as a whole or how it is
+  worn.
+
+## Update 15 - 7 December 2026: the lost lock, and a new name
+
+Guide: [guide-history/Party-Puck-Guide-update-15.pdf](guide-history/Party-Puck-Guide-update-15.pdf) (21 pages)
+
+**New**
+- **A new name:** the **Boise B14 Party Puck** ("Party Puck" for short).
+  It's on the home menu, About, the guide, the phone page, the installer and
+  every document.
+- **Lost lock:** choose an unlock code of 4 to 8 presses of A and B on the
+  phone page. When lost mode starts, the watch locks on the If Lost screen
+  with a padlock: a finder can read who to return it to but can't use it.
+  Turning it off and on stays locked.
+- **Unlocking:** press the code on the watch (a dot lights for each press;
+  a wrong code does nothing), or tap **Unlock my watch** on the phone page.
+  "UNLOCKED, Welcome back", then the clock.
+- **Party mode auto-lock:** optionally lock after 15, 30, 60 or 120 minutes
+  lying still with no phone connected, even without a fall. The screen then
+  says "Lost?".
+- Two new switches in Settings, Features: **Lost lock** (on) and **Party
+  mode auto-lock** (off until you choose a time).
+- Phone page: a **Lost lock** section (save or clear the code, unlock, party
+  mode's time, and whether the watch is locked or has a code). The watch
+  alerts the phone "Your Puck locked itself".
+- Phone commands `lockcode ABBA`, `unlock` and `autolock 30`, for Bluetooth
+  terminal apps.
+- Guide: a step by step page, "If it falls off, or you lose it", with
+  pictures of setting it up, the crew's fall alert, the locked screen, the
+  code dots and unlocking.
+- Animation `previews/totem-os/lost-lock.gif`.
+- Automatic tests for the unlock code, the code entry and party mode's
+  timing, and for the three new phone commands.
+- Storage: flash 28.0% (1,833,191 bytes), memory 61.7% (202,084 bytes).
+  The visualizers-only build is unchanged: flash 14.6%, memory 47.2%.
+
+**Changed**
+- The watch shows up over Bluetooth as **Puck** and your name (it was
+  Totem).
+- Alerts say "Your Puck fell!", "Molly's Puck fell" and "Your Puck locked
+  itself".
+- If Lost: "Thank you!" sits beside the padlock while locked; the header
+  says "Lost?" instead of "I fell off!" when party mode locked it.
+- Find: "WATCH FELL" now reads "WATCH LOST".
+- While locked, the phone page can only unlock, set the time or ask how the
+  watch is set up, and swarm cues don't play. Holding A and B for help still
+  works.
+- The guide is now `Party-Puck-Guide.pdf` (older copies keep their Totem OS
+  names in guide-history).
+- Guide and README: new menu pictures and the menu animation retaken with
+  the new name; the Features, Settings and phone tables list the lock.
+
+**Fixed**
+- The guide didn't show where and how the If Lost screen comes up, or what
+  happens after a fall: the new step by step page does.
+
+## Update 14 - 7 December 2026: the Swarm group finished
+
+Guide: [guide-history/Totem-OS-Guide-update-14.pdf](guide-history/Totem-OS-Guide-update-14.pdf) (20 pages)
+
+**New**
+- **Follow the Leader** (app 52): tap LEAD and every friend's watch switches
+  to whatever you pick, as you pick it. Changing pattern yourself stops
+  following; FOLLOW rejoins.
+- **Fireflies** (53): watches blink out of step, then nudge each other until
+  the crew blinks as one. A bar shows how in sync you are.
+- **Heartbeat** (54): each watch finds the music's tempo and shares it; one
+  heart beats at the crew's average.
+- **Mood Ring** (55): pick a mood colour; the middle glows the crew's blend.
+- **Constellation** (56): each friend is a star, nearer and brighter the
+  closer they are.
+- **Hot Potato** (57): throw it (tap or shake) before it goes off; every
+  crew watch says who got burned.
+- **Utilities** menu group: Flashlight, Timers, Stopwatch.
+- **Hold A on the clock** opens the Flashlight.
+- Two new switches in Settings, Features: **Follow the leader** and
+  **Flashlight shortcut**.
+- Phone page: a button to open each Swarm app, and a **Flashlight** button.
+- Guide: a "More Swarm apps" page and a phone page for Swarm and Flashlight.
+- This changelog, and a "What's new" page in the guide.
+- Storage report after every firmware change (Justin's idea). Now: flash
+  27.9%, memory 61.7%.
+
+**Changed**
+- Menu: **Swarm** holds everything the crew does together (Swarm Cues,
+  Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot
+  Potato, Lighter, Bees). **Festival** is Set Times and Tally. **Wellness**
+  is Breathe, Meditate and Ear Guard.
+- The Swarm app is renamed **Swarm Cues**.
+- The crew radio message is now version 4 (carries firefly timing, tempo,
+  mood, the leader and the hot potato). Watches must all run this update to
+  play the new Swarm apps together.
+- Guide: new pictures of the Features page and every phone page section.
+
+**Fixed**
+- Guide: the buttons table still said holding A on the clock opens the menu.
+- Guide: the Settings table was missing the two new switches.
+- Guide: added how to put the phone page on an Android home screen.
+
+## Update 13 - 7 December 2026: switch anything off, and a Flashlight
+
+Guide: [guide-history/Totem-OS-Guide-update-13.pdf](guide-history/Totem-OS-Guide-update-13.pdf)
+
+**New**
+- **Settings, Features**: an on/off switch for each feature (crew sync, crew
+  messages, swarm cues, help button, fall alert, lost screen, ear warnings,
+  water reminder, battery saver, Easter eggs).
+- **Settings, Show in menu**: hide whole menu groups.
+- **Flashlight** (51): the whole screen white at full brightness; tap for red.
+
+## Update 12 - 7 December 2026: Swarm, and a phone page that works offline
+
+Guide: [guide-history/Totem-OS-Guide-update-12.pdf](guide-history/Totem-OS-Guide-update-12.pdf)
+
+**New**
+- **Swarm** (48): tap Pulse, Wave, Countdown, Lighters up, Bees or Colour
+  and every crew watch in range does it at the same moment.
+- **Lighter** (49): a flame that points up, sways, flares on the beat and
+  burns taller for each friend holding theirs up.
+- **Bees** (50): a swarm with a big bee for each friend.
+- Phone page: Swarm buttons with any colour; the page saves itself and opens
+  with no signal.
+
+## Update 11 - 7 December 2026: the guide for friends
+
+Guide: [guide-history/Totem-OS-Guide-update-11.pdf](guide-history/Totem-OS-Guide-update-11.pdf)
+
+**New**
+- An illustrated PDF guide for friends, with four pages on the phone remote
+  and two "at a glance" pages listing every app, setting, button move and
+  phone section.
+- GitHub Pages switched on: the installer and phone page are online.
+- Ideas saved for later: contacts, a lost mode lock, private crews.
+
+## Update 10 - 7 December 2026: lost and found, help, messages and more
+
+**New**
+- **If Lost**: who to return the watch to, shown by itself after a fall and
+  a minute lying still.
+- **Find**: hot and cold to one friend; SHOUT makes their watch strobe.
+  **Find my watch** on the phone page.
+- **Messages**: ten ready-made notes; **help button** (hold A and B for 2
+  seconds); meet-up spots.
+- **Timers**, **Fun Meter** (goes to 11), **Bounce Sesh**, **Stopwatch**,
+  **Tally** with a water reminder.
+- Clock: camp, sunrise and sunset countdown, the moon.
+- Easter eggs: 14:14, 11:11, upside down, shaken, birthdays, burn night,
+  July 4th hot dogs, Mega Banana, banana for scale, crew of 11.
+- Battery saver and a 10% warning; a **Party Games** group.
+- Phone page: lost details, timers, meet-up, birthdays, location, Bounce
+  Sesh history, alerts from the watch.
+
+## Update 9 - 7 December 2026: Totem OS
+
+**New**
+- A clock face to start on, menus (Beat Shows, Just for Fun, For Molly,
+  Justin's Originals, Crew, Festival, Wellness, Boise) and Settings.
+- **Breathe** and **Meditate**, for Molly. Calm on purpose, like the Clock.
+- The phone can follow a flight itself, so Boise Arrivals needs no hotspot.
+- A **visualizers only** version with just the light shows.
+
+## Update 8 - 7 December 2026: party tools
+
+**New**
+- **Crew**: find your friends by name and signal, call the crew, sync
+  patterns between watches (no network needed).
+- **Ear Guard**, **Dance Score**, **Set Times**, **Boise Arrivals**.
+- The **phone remote** over Bluetooth and a **one-click installer** for
+  friends.
+
+## Update 7 - 7 December 2026: just for fun
+
+**New**
+- **The Burn**, **Banana**, **Hot Dog**, **Gate B14** (26 to 29) and
+  **Eye** (30).
+
+**Changed**
+- Inner Portal: lotus rings and sparkles fill its edges.
+
+## Update 6 - 7 December 2026: smoother patterns
+
+**New**
+- Design guides from a study of the classic music visualizers.
+
+**Changed**
+- Patterns 9 to 25 follow the guides: gentler surges on the beat, colour
+  changes every 16 beats that ease in, phrase changes that fade.
+
+**Fixed**
+- Spin no longer surges on each beat (it felt jarring): rotation is steady
+  and the beat shows through colour, size and flashes.
+
+## Update 5 - 7 December 2026: Windows simulator
+
+**New**
+- A ready-to-run Windows simulator: unzip and double-click.
+- The simulator shows each pattern's number and name for three seconds.
+
+## Update 4 - 7 December 2026: for Molly, part 2
+
+**New**
+- **Orchid**, **Sacred Yoni**, **Inner Portal**, **Sri Yantra** (22 to 25).
+
+## Update 3 - 7 December 2026: for Molly
+
+**New**
+- **Rose Bloom**, **Triple Moon**, **Kundalini**, **Healing Aura**,
+  **Akashic Records**, **Golden Spiral** (16 to 21).
+- Credits for Justin Belcher throughout.
+
+## Update 2 - 7 December 2026: notes and checks
+
+**New**
+- Notes for future work, and Justin's automatic checks running on GitHub.
+
+## Update 1 - 7 December 2026: beat-reactive patterns
+
+**New**
+- A beat detector that finds the kick drum and follows the tempo.
+- **Warp Tunnel**, **Mandala**, **Acid Rings**, **Beat Fireworks**,
+  **Spiral Vortex**, **Laser Fan**, **Sacred Geometry** (9 to 15).
+- Preview animations of every pattern, and a GIF recorder.
