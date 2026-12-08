@@ -114,11 +114,18 @@ out, Rudolph, Naughty or Nice), **Mistletoe** (drops when two crew Pucks
 showing it come close: your call, ask first; a tap waves it off),
 **Naughty-o-meter**, **Naughty Dares** (shake for a dare, hold for Secret
 Santa) and **Lump of Coal** (hot potato: the loser buys a round or takes a
-dare). **Naughty Lights**: thirteen Christmas light shows, from Ho Ho Ho's and Dick in a Box
+dare). **Naughty Lights**: fourteen Christmas light shows, from Ho Ho Ho's, Leg Lamp and Dick in a Box
 to Reindeer Stampede. The phone page's **North Pole Control** card sends the
 same cues, plus "3, 2, 1, Snowstorm" for the drop. Ten minutes before each
 move, every Puck says "Sleigh leaves in 10!". Don't want some of it?
 Settings, Features: **Rampage cues**, **Mistletoe**, **Spicy dares**.
+
+**New Year's Eve**: the **New Year** app (in Festival) counts down to
+midnight from the time now, then fireworks, 2027 and a midnight kiss (ask
+first). For the last ten seconds and the first minute of the year, every
+Puck with its clock set does it over whatever it's showing, so the crew
+counts down together. Open the phone page once that day so the clock is
+right. Settings, Features, **New Year countdown** turns the takeover off.
 
 ## Your crew
 

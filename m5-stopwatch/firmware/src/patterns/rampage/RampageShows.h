@@ -180,3 +180,15 @@ class HoHoPattern : public RampageShow {
   float sway_ = 0.0f;   // hips, -1 to 1
   float flop_ = 0.0f;   // the hat's tip, lagging the sway
 };
+
+// A leg lamp: fishnet leg, black heel, fringed shade, glowing warm on every
+// kick. Every eight beats it turns into a kickline of four lamps doing the
+// can-can, and every sixteen it wins a major award.
+class LegLampPattern : public RampageShow {
+ public:
+  const char* name() const override { return "Leg Lamp"; }
+
+ protected:
+  void draw(M5Canvas& canvas, const FrameInfo& frame) override;
+  float kick_[4] = {};  // each dancer's kick, 0 down to 1 up
+};

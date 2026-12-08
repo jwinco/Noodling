@@ -13,6 +13,40 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 21 - 8 December 2026: Leg Lamp and New Year's Eve
+
+Guide: [guide-history/Party-Puck-Guide-update-21.pdf](guide-history/Party-Puck-Guide-update-21.pdf)
+
+**New**
+- **Leg Lamp** (77), a light show in Naughty Lights: a fishnet leg lamp in
+  a black heel under a fringed shade, glowing warm on every kick, the shade
+  swaying in time and its fringe swinging. Every eight beats it becomes a
+  kickline of four lamps doing the can-can, alternate legs on alternate
+  beats. Every sixteen it's a MAJOR AWARD.
+- **New Year** (78), an app first in the Festival group: a countdown to
+  midnight on the 1st of January from whatever the time is now, sparkling
+  on the beat, with the time now underneath. The last minute is just the
+  seconds; the last ten are huge, with a ring of lights running out each
+  second. At midnight: a white flash, fireworks, HAPPY NEW YEAR and 2027,
+  and every few seconds a midnight kiss (big red lips, "MWAH!", "ask
+  first", hearts floating up). It celebrates for the first hour of the
+  year, then counts down to the next one. Tap for a practice run.
+- **Every Puck at once**: for the last ten seconds and the first minute of
+  the year, every Puck whose clock is set shows the countdown and the
+  fireworks over whatever it was showing, so the crew counts down
+  together. Silent mode keeps it away.
+- **New Year countdown** switch in Settings, Features, to turn that
+  takeover off.
+
+**Changed**
+- Naughty Lights now has fourteen shows; Festival is New Year, Set Times,
+  Tally.
+
+**Fixed**
+- Nothing broken was found this time.
+
+---
+
 ## Update 20 - 8 December 2026: Floating on black
 
 Guide: [guide-history/Party-Puck-Guide-update-20.pdf](guide-history/Party-Puck-Guide-update-20.pdf)

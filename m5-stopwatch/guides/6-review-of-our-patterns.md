@@ -153,3 +153,18 @@ the outer ring that is lit, and the share of the screen in a dark tint.
   the beat (size, brightness, flares; never speed), so every light show
   does. The deliberate exceptions stay: Clock, Breathe, Meditate,
   Flashlight, If Lost.
+
+## Leg Lamp (77) and New Year (78), update 21
+
+Leg Lamp: one idea at a time, on black. The solo lamp sways with the beat's
+phase and its glow throbs on the kick; the phrase clock is 8 beats (solo,
+then the kickline) and 16 (the award). The fishnet is two families of
+diagonal threads clipped to the leg's outline, about 500 short lines a leg:
+the kickline draws five netted legs, so check it for stutter on the watch.
+
+New Year: the countdown's ring of sixty lights is the second hand, the
+digits pulse a little on the beat, and the last ten seconds and midnight
+are drawn by `NewYearDraw` so the app and the all-Puck pop-up look the
+same. The pop-up has no beat tracker of its own (the pattern under it may
+not listen), so it throbs at a steady 124 a minute.
+

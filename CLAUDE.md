@@ -169,7 +169,18 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   (how cues 7 to 12 look; `App::drawSwarmCue` hands them over) and
   `xmas.h` (drawing helpers). Lump of Coal (75) is `PotatoPattern(true)`. Ho Ho Ho's (76, update 20,
   `RampageShows3.cpp`) is a light show added after the apps; it is first in
-  Naughty Lights.
+  Naughty Lights. Leg Lamp (77, update 21) is in `RampageShows3.cpp` too.
+- **New Year's Eve** (update 21): the New Year app (78, Festival,
+  `src/patterns/newyear/`) counts down to midnight on 1 January from the
+  watch's clock, then celebrates for the first hour (`fx/newyear.h`,
+  tested: `newYearStatus`, `newYearStruck`, `formatNewYear`).
+  `NewYearDraw` draws the last ten seconds and the cheer (fireworks, the
+  year, the midnight kiss), shared with `App::drawNewYear`, which puts them
+  over any screen on every Puck for the last ten seconds and the first
+  minute (`Party::runNewYear`, `PartyInfo::newYear*`; feature switch "New
+  Year countdown", key `fNewYr`; Silent blocks it). Simulator:
+  `STOPWATCH_PHONE="time 1798786785 -420"` is 23:59:45 on 31 December 2026
+  in Boise.
   The tested logic is `lib/fx_core/src/fx/rampage.h`: the route and its
   times (change `kStops` and the date there for next year), the
   "sleigh leaves in 10" warning, the crew `Roster` (everyone heard tonight,
@@ -339,3 +350,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-07 | Lost lock, party mode auto-lock, Party Puck name (update 15) | 61.7% | 28.0% |
 | 2026-12-08 | Santa Rampage: 12 light shows, 6 apps, 6 cues (update 19) | 63.4% | 28.8% |
 | 2026-12-08 | Floating on black, beat in Justin's five, Ho Ho Ho's (update 20) | 63.7% | 28.3% |
+| 2026-12-08 | Leg Lamp, New Year countdown and midnight pop-up (update 21) | 63.8% | 28.5% |

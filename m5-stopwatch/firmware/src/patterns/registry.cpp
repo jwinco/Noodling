@@ -60,6 +60,7 @@
 #include "patterns/PotatoPattern.h"
 #include "patterns/rampage/RampageApps.h"
 #include "patterns/rampage/RampageShows.h"
+#include "patterns/newyear/NewYearPattern.h"
 
 const std::vector<Pattern*>& allPatterns() {
   static OrbitsPattern orbits;
@@ -139,6 +140,8 @@ const std::vector<Pattern*>& allPatterns() {
   static DaresPattern dares;
   static PotatoPattern coal(true);
   static HoHoPattern hoHo;
+  static LegLampPattern legLamp;
+  static NewYearPattern newYear;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -218,6 +221,8 @@ const std::vector<Pattern*>& allPatterns() {
       &dares,
       &coal,
       &hoHo,
+      &legLamp,
+      &newYear,
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
   static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
@@ -230,7 +235,7 @@ const std::vector<Pattern*>& allPatterns() {
 const std::vector<Category>& allCategories() {
   static const std::vector<Category> categories = {
       {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},
-      {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {76, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
+      {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
       {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
       {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
       {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25}},
@@ -238,7 +243,7 @@ const std::vector<Category>& allCategories() {
       {"Crew", "Find, message, help", 0.45f, {31, 40, 41, 39}},
       {"Swarm", "All the crew at once", 0.13f, {48, 52, 53, 54, 55, 56, 57, 49, 50}},
       {"Party Games", "Fun meter, dance, bounce", 0.30f, {43, 33, 44}},
-      {"Festival", "Set times, tally", 0.75f, {34, 46}},
+      {"Festival", "New Year, set times, tally", 0.75f, {78, 34, 46}},
       {"Utilities", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
       {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
       {"Boise", "Flights and gate B14", 0.08f, {35, 29}},

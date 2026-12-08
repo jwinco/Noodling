@@ -187,7 +187,7 @@ costumed bar crawl (Pengilly's Saloon at 7:30, Neurolux at 9:00) that ends at
 the **Hot Santa Rave** in the Shrine Social Club basement (10:30 to 2:30: N2N,
 Leo Summers, LEGZ b2b SISO, DEEVEAUX b2b Chad Clubb; a fundraiser for the
 Idaho Burners Alliance). Two groups sit at the top of the home menu: **Santa
-Rampage** (the tools) and **Naughty Lights** (thirteen light shows). Everything
+Rampage** (the tools) and **Naughty Lights** (fourteen light shows). Everything
 hits on the kick.
 
 | | |
@@ -213,6 +213,7 @@ hits on the kick.
 | # | Light show | On the beat |
 |---|---|---|
 | 76 | [Ho Ho Ho's](previews/santa-rampage/ho-ho-hos.gif) | "I DO IT FOR MY HO HO HO'S", each HO jumping on its beat, then every four beats it flips to Santa in shades dancing: raise the roof, knee up, hips swaying, "HO!" on the kick. And back. |
+| 77 | [Leg Lamp](previews/santa-rampage/leg-lamp.gif) | A fishnet leg lamp in a black heel under a fringed shade, glowing warm on every kick, its shade swaying in time and the fringe swinging. Every eight beats it becomes a kickline of four lamps doing the can-can, alternate legs on alternate beats. It's a major award. |
 | 58 | [Dick in a Box](previews/santa-rampage/dick-in-a-box.gif) | A red present with a gold bow bouncing on the kick, little presents going round. Every eighth beat the lid blows off and the gift pops out, censored, with "DICK IN A BOX" in lights. |
 | 59 | [Disco Ornament](previews/santa-rampage/disco-ornament.gif) | A mirror-ball Christmas bauble turning, its facets glinting on the kick and throwing flecks of light. A new colour every 16 beats. |
 | 60 | [Yule Log Inferno](previews/santa-rampage/yule-log-inferno.gif) | A log fire that roars up on each kick, sparks flying. |
@@ -230,6 +231,28 @@ hits on the kick.
 plus "3, 2, 1, Snowstorm" for the drop, so the DJ booth can fire them at
 every Puck in range of the phone's watch. The watch radio reaches tens of
 metres, less through a packed crowd; Pucks further off miss it.
+
+### New Year's Eve
+
+A countdown to midnight from whatever the time is now, then the new year
+on every Puck in the crew at once. It goes by the watch's clock, so open the
+phone page once that day to set the time (it sets itself when the phone
+connects).
+
+| | |
+|---|---|
+| ![New Year](previews/new-year/new-year.gif) | ![The evening](previews/new-year/countdown-evening.gif) |
+| **The last seconds and midnight**: 10 to 1 big, then fireworks, HAPPY NEW YEAR 2027, and a midnight kiss (ask first). | **Earlier in the evening**: hours, minutes and seconds to go, a ring of lights for the minute, sparkling on the beat. |
+
+| # | App | What it does |
+|---|---|---|
+| 78 | [New Year](previews/new-year/new-year.gif) | In the Festival group. Counts down to midnight on the 1st of January from the time now ("2:17:57", or "23d 04:05:06" earlier in the month), sparkling on the beat. The last minute is just the seconds, getting hotter; the last ten are huge, a ring of lights running out each second. At midnight: a white flash, fireworks, HAPPY NEW YEAR and 2027, and every few seconds big red lips for the midnight kiss ("MWAH!", "ask first") with hearts floating up. It keeps celebrating for the first hour of the year. Tap for a practice run. |
+
+**Every Puck at once:** for the last ten seconds and the first minute of the
+year, every Puck with its clock set shows the countdown and the fireworks
+over whatever it was showing, so the whole crew counts down together.
+Silent mode keeps it away, and Settings, Features, **New Year countdown**
+switches it off.
 
 ### How to use it
 
@@ -249,7 +272,7 @@ clock; Settings can make it start on the last app instead.
 |---|---|
 | Clock | Time and date |
 | Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
-| Naughty Lights | The Rampage light shows: Ho Ho Ho's (76), then 58 to 69 |
+| Naughty Lights | The Rampage light shows: Ho Ho Ho's (76), Leg Lamp (77), then 58 to 69 |
 | Beat Shows | Patterns 9 to 15 |
 | Just for Fun | The Burn, Banana, Hot Dog, Eye |
 | For Molly | Patterns 16 to 25 |
@@ -257,7 +280,7 @@ clock; Settings can make it start on the last app instead.
 | Crew | Crew (radar and sync), Find, Messages, If Lost |
 | Swarm | Everything the whole crew does together: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
 | Party Games | Fun Meter, Dance Score, Bounce Sesh |
-| Festival | Set Times, Tally |
+| Festival | New Year, Set Times, Tally |
 | Utilities | Flashlight, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard |
 | Boise | Boise Arrivals, Gate B14 |
@@ -300,6 +323,7 @@ turn it off or on again. All are remembered when the watch turns off.
 | Rampage cues | Friends' Santa Rampage cues (Ho Ho Ho, Snowstorm, ...) and the "Sleigh leaves in 10" pop-ups no longer play on your watch |
 | Mistletoe | Mistletoe never drops on your watch, whoever comes close |
 | Spicy dares | Naughty Dares deals only the bar-friendly deck |
+| New Year countdown | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
 | Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
 
 The top row of the clock and menus shows Bluetooth, Wi-Fi, how many of the

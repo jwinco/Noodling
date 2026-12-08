@@ -10,6 +10,7 @@
 #include "os/Theme.h"
 #include "patterns/registry.h"
 #include "patterns/rampage/RampageCues.h"
+#include "patterns/newyear/NewYearDraw.h"
 #include "platform/Platform.h"
 
 namespace {
@@ -51,7 +52,7 @@ enum SettingRow {
 // doesn't like it or it misbehaves.
 enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
-  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatEggs, kFeatureRows
+  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatEggs, kFeatureRows
 };
 }  // namespace
 
@@ -232,6 +233,7 @@ void App::fillSettings() {
     menu_.setItem(kFeatRampage, "Rampage cues", onOff(info.rampageCues, "On - Ho Ho Ho, Snowstorm, ..."), 0.98f);
     menu_.setItem(kFeatMistletoe, "Mistletoe", onOff(info.mistletoe, "On - drops on two close Pucks"), 0.36f);
     menu_.setItem(kFeatSpicy, "Spicy dares", info.spicyDares ? "On - naughty deck in" : "Off - mild dares only", 0.94f);
+    menu_.setItem(kFeatNewYear, "New Year countdown", onOff(info.newYearPopUp, "On - every Puck at midnight"), 0.13f);
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
   }
@@ -340,6 +342,7 @@ void App::menuPicked(int row) {
       case kFeatRampage: party_.setFeature(Party::Feature::RampageCues, !info.rampageCues); break;
       case kFeatMistletoe: party_.setFeature(Party::Feature::Mistletoe, !info.mistletoe); break;
       case kFeatSpicy: party_.setFeature(Party::Feature::SpicyDares, !info.spicyDares); break;
+      case kFeatNewYear: party_.setFeature(Party::Feature::NewYear, !info.newYearPopUp); break;
       case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
       default: break;
     }
@@ -582,6 +585,22 @@ void App::drawHotDogRain(uint32_t now) {
 #ifndef TOTEM_VISUALIZERS_ONLY
 // A swarm cue from this watch or the crew, over whatever is showing: the
 // flashes, the countdown, or the whole screen in one colour.
+// New Year's Eve over whatever is showing: the last ten seconds, then a
+// minute of fireworks and kisses, on every Puck whose clock is set. The New
+// Year app draws its own; Silent keeps it away.
+void App::drawNewYear() {
+  const PartyInfo& info = party_.info();
+  if (info.silent || pattern_ == allPatterns()[kNewYearApp]) return;
+  // A beat of its own (124 a minute), since the pattern showing may not listen.
+  const float t = platform::millis() * 0.001f;
+  const float pulse = std::exp(-std::fmod(t, 60.0f / 124.0f) / 0.12f);
+  if (info.newYearCount > 0) {
+    newyear::drawFinalCount(canvas_, info.newYearCount, info.newYearFrac, info.newYearYear, pulse);
+  } else if (info.newYearCheer > 0.0f) {
+    newyear::drawCheer(canvas_, info.newYearSince, info.newYearYear, pulse);
+  }
+}
+
 void App::drawSwarmCue() {
   const PartyInfo& info = party_.info();
   if (info.cue == 0) return;
@@ -826,6 +845,7 @@ void App::update() {
       party_.afterFrame();
       drawHotDogRain(now);
       if (!lost) drawSwarmCue();
+      if (!lost) drawNewYear();
       party_.drawAlerts(canvas_);
 #endif
       break;

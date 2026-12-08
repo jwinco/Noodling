@@ -108,6 +108,7 @@ class App {
   void runPower();
   void drawHotDogRain(uint32_t now);
   void drawSwarmCue();
+  void drawNewYear();
 
   // What is on the screen: the active pattern, or a screen over it.
   enum class Screen { Pattern, Brightness, NameEdit, Menu };

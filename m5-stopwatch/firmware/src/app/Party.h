@@ -97,7 +97,7 @@ class Party {
   // Switches a feature on or off (Settings, Features), and saves it.
   enum class Feature {
     SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
-    RampageCues, Mistletoe, SpicyDares
+    RampageCues, Mistletoe, SpicyDares, NewYear
   };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }
@@ -123,6 +123,7 @@ class Party {
   void addToInbox(const char* name, const char* text);
   void runSky();
   void runRampage(float dt);
+  void runNewYear(float dt);
   void loadLost();
   void splitLost();
   void loadBounces();
@@ -182,6 +183,9 @@ class Party {
   fx::FireflyClock firefly_;
   fx::Roster roster_;
   int64_t lastLocal_ = 0;
+  int64_t nySecond_ = 0;  // the clock's second when newYearFrac started
+  int64_t nyLast_ = 0;    // the time last frame, to catch midnight
+  static constexpr float kNewYearCheer = 60.0f;  // seconds of the midnight pop-up
   uint16_t lastShowing_ = 0xFFFF;
   uint32_t declinedLeader_ = 0;  // the leader whose lead was left by hand
   uint16_t declinedLeads_ = 0;   // and their lead count then

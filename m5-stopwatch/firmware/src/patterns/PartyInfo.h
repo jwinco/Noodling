@@ -118,6 +118,14 @@ struct PartyInfo {
   bool rampageCues = true;         // play the Santa Rampage cues (Ho Ho Ho, Snowstorm, ...)
   bool mistletoe = true;           // the Mistletoe app may drop mistletoe on two close Pucks
   bool spicyDares = true;          // Naughty Dares deals the spicy deck too
+  bool newYearPopUp = true;        // the New Year countdown and cheer over every screen
+
+  // New Year's Eve (fx/newyear.h), once the time is known.
+  int newYearYear = 0;             // the year coming, or just come
+  int newYearCount = -1;           // 10 to 0 in the last ten seconds (with the pop-up on), else -1
+  float newYearFrac = 0.0f;        // seconds into the clock's current second
+  float newYearCheer = 0.0f;       // seconds left of the midnight pop-up
+  float newYearSince = 0.0f;       // seconds since it started
 
   // The lost lock (fx/lock.h).
   bool locked = false;             // only the owner's code or phone unlocks it

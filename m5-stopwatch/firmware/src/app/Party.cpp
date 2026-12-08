@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <cstring>
 
+#include "fx/newyear.h"
 #include "fx/color.h"
 #include "fx/sky.h"
 #include "patterns/Pattern.h"
@@ -32,9 +33,9 @@ constexpr char kCrewAlertsKey[] = "crewAlr";
 constexpr char kSaverKey[] = "saver";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
-                                        "fRamp", "fMistle", "fSpicy"};
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1};  // party mode starts off
-constexpr int kFeatureCount = 12;
+                                        "fRamp", "fMistle", "fSpicy", "fNewYr"};
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1};  // party mode starts off
+constexpr int kFeatureCount = 13;
 constexpr char kLockCodeKey[] = "lockCode";
 constexpr char kLockedKey[] = "locked";
 constexpr char kAutoMinKey[] = "autoMin";
@@ -211,6 +212,7 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::RampageCues: info_.rampageCues = on; break;
     case Feature::Mistletoe: info_.mistletoe = on; break;
     case Feature::SpicyDares: info_.spicyDares = on; break;
+    case Feature::NewYear: info_.newYearPopUp = on; break;
   }
 }
 
@@ -404,6 +406,7 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   runFlight(dt, showing.usesInternet());
   runSky();
   runRampage(dt);
+  runNewYear(dt);
 
   // Timers run whatever is showing.
   if (timers_.update(dt) > 0) {
@@ -732,6 +735,39 @@ void Party::runRampage(float dt) {
     }
     lastLocal_ = info_.localSeconds;
   }
+}
+
+// New Year's Eve: the last ten seconds and the first minute of the year
+// over every screen (App::drawNewYear), on every Puck whose clock is set.
+void Party::runNewYear(float dt) {
+  info_.newYearCount = -1;
+  if (info_.newYearCheer > 0.0f) {
+    info_.newYearCheer -= dt;
+    info_.newYearSince += dt;
+  }
+  if (!info_.timeKnown) return;
+  if (info_.localSeconds != nySecond_) {
+    nySecond_ = info_.localSeconds;
+    info_.newYearFrac = 0.0f;
+  } else {
+    info_.newYearFrac += dt;
+    if (info_.newYearFrac > 0.999f) info_.newYearFrac = 0.999f;
+  }
+  const fx::NewYearStatus s = fx::newYearStatus(info_.localSeconds);
+  info_.newYearYear = s.year;
+  if (!info_.newYearPopUp) {
+    info_.newYearCheer = 0.0f;
+    nyLast_ = info_.localSeconds;
+    return;
+  }
+  if (s.phase == fx::NewYearStatus::Phase::Counting && s.secondsLeft <= 10) {
+    info_.newYearCount = static_cast<int>(s.secondsLeft);
+  }
+  if (nyLast_ != 0 && fx::newYearStruck(nyLast_, info_.localSeconds)) {
+    info_.newYearCheer = kNewYearCheer;
+    info_.newYearSince = 0.0f;
+  }
+  nyLast_ = info_.localSeconds;
 }
 
 void Party::runSky() {
