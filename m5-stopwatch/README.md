@@ -257,6 +257,38 @@ over whatever it was showing, so the whole crew counts down together.
 Silent mode keeps it away, and Settings, Features, **New Year countdown**
 switches it off.
 
+### Living Art
+
+Nine paintings ChatGPT made for the Party Puck, brought to life on the
+watch: the bright parts swell with light on the beat, waves of light
+ripple through each painting in its own direction, gentle tints ease in
+every sixteen beats and sparks drift on top. The originals are in
+[`art/originals/`](art/originals/), the versions on the watch in
+[`art/updated/`](art/updated/).
+
+| | | |
+|---|---|---|
+| ![Painted Bardo](previews/living-art/83-painted-bardo.gif) | ![Painted Faultline](previews/living-art/84-painted-faultline.gif) | ![Painted Rose](previews/living-art/85-painted-rose.gif) |
+| **83 Painted Bardo**: light runs out through the eye and round the skulls; the pupil widens on the beat; gold sparks fly out. | **84 Painted Faultline**: light pours out from the heart of the stone through its cracks; the stone turns slowly. | **85 Painted Rose**: glows from the middle out, swelling a little on the beat, turning slowly. |
+| ![Jellyfish](previews/living-art/86-jellyfish.gif) | ![Mycelium](previews/living-art/87-mycelium.gif) | ![Painted Kundalini](previews/living-art/88-painted-kundalini.gif) |
+| **86 Jellyfish**: floats up and down, its bell squeezing on the beat, light running down its tentacles. | **87 Mycelium**: light runs down from the cap into the roots; spores rise. | **88 Painted Kundalini**: light rises up the serpents; gold sparks climb. |
+| ![Painted Burn](previews/living-art/89-painted-burn.gif) | ![Painted Disco Ball](previews/living-art/90-painted-disco-ball.gif) | ![Sacred Lotus](previews/living-art/91-sacred-lotus.gif) |
+| **89 Painted Burn**: the fire flickers and surges upward on the beat; embers rise. | **90 Painted Disco Ball**: light sweeps round the ball and star glints twinkle on the beat. | **91 Sacred Lotus**: glows from its heart out, swelling on the beat; motes of light rise. |
+
+### ChatGPT's Takes
+
+ChatGPT's own code, kept in a group of its own so it can be compared with
+Claude's.
+
+| # | Pattern | What it does |
+|---|---|---|
+| 82 | [Bardo Reimagined](previews/chatgpt/82-bardo-reimagined.gif) | ChatGPT's version of Bardo: 160 layered iris fibres in cyan, violet, magenta and gold, a deep black pupil with reflections, and 18 skulls whose eyes light as a wave runs round them. Added as written. |
+
+![The three Bardos](previews/comparisons/bardo-three-ways.gif)
+
+Left to right: Claude's Bardo (79), ChatGPT's Bardo Reimagined (82), and
+ChatGPT's painting brought to life by Claude (83).
+
 ### How to use it
 
 | On | Tap the screen | Press B (top right) or A | Hold B | Hold A |
@@ -589,5 +621,6 @@ caption in the simulator, `tools/record-gif.sh`, the previews, and the Windows b
 simulator (`tools/build-windows-sim.sh`). SDL (libsdl.org, zlib licence)
 draws the Windows simulator's window. NimBLE-Arduino (h2zero, Apache 2.0
 licence) runs the watch's Bluetooth. ESP Web Tools (Nabu Casa, Apache 2.0)
-runs the installer page. Flight positions: adsb.lol (ODbL).
+runs the installer page. Flight positions: adsb.lol (ODbL). The Living Art
+paintings and Bardo Reimagined were made by ChatGPT for this project.
 

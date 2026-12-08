@@ -33,6 +33,29 @@ index.
   commit messages, anything shared. `m5-stopwatch/README.md` has the full
   credits; keep it up to date when adding things.
 
+## Two versions: Claude's and ChatGPT's (December 2026)
+
+The owner is having two independent versions of the Party Puck developed
+side by side, to compare and pick the best of each. ChatGPT has its own
+branch, `gpt-party-puck`, with a copy of the update 24 project in
+`m5-stopwatch-gpt/`
+(github.com/jwinco/Noodling/tree/gpt-party-puck/m5-stopwatch-gpt).
+
+- Keep developing `m5-stopwatch/` on `main` as usual.
+- **Never modify the `gpt-party-puck` branch or the `m5-stopwatch-gpt/`
+  folder.** ChatGPT does not modify this project either.
+- Never merge changes between the two versions automatically; the owner
+  chooses what crosses over. When the owner hands over ChatGPT's work to
+  bring in here (as with Bardo Reimagined and the Living Art paintings),
+  keep it as its own set: its own menu group, its own preview folder, and
+  the originals as received in `m5-stopwatch/art/originals/`.
+- Preserve Justin Belcher's attribution, licence (MIT) and Git history.
+- Keep crew-radio compatibility between the versions where practical: don't
+  change the crew message (`fx/crew.h`, version 4) without a reason, and
+  note any change in the changelog.
+- Firmware builds, simulators, the web remotes, documentation and version
+  histories stay independent.
+
 ## m5-stopwatch
 
 Light patterns for the M5Stack StopWatch (ESP32-S3, 466 x 466 round AMOLED,
@@ -57,6 +80,21 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   folds, Sri Yantra): suggestive but abstract, like O'Keeffe's flowers. Gentler on the beat than the show patterns, but still
   beat-reactive, and alive in quiet music. `src/patterns/shapes.h` has
   petal, lotus and almond (vesica) helpers. Avoid dim yellows and greens: they go muddy.
+- **Living Art** (83 to 91, update 25): nine paintings ChatGPT made for the
+  Party Puck, brought to life by one engine, `src/patterns/art/ArtPattern`
+  (recipes in `ArtShows.cpp`). Each painting is a JPEG in flash
+  (`art/assets/*.h`, made by `tools/art_to_header.py` from
+  `m5-stopwatch/art/originals/`), opened into PSRAM when its show starts,
+  then redrawn every frame: each pixel lit by its brightness class and
+  position (flow out, round, up, down, or eye), tints eased every 16 beats,
+  steady turn/bob, swell or squash on the beat, additive sparks. The
+  painting, its pixel map, the sparks and the light table are shared by all
+  nine (one shows at a time; internal RAM is tight). Each painting costs
+  about 90 KB of flash. **ChatGPT's Takes** (82, Bardo Reimagined) is
+  ChatGPT's own procedural Bardo, added unchanged. Keep every version of the
+  artwork: `m5-stopwatch/art/originals/` (as received, never edited) and
+  `art/updated/` (as used on the watch); previews in `previews/living-art/`,
+  `previews/chatgpt/` and `previews/comparisons/`.
 - Patterns 26 to 30 are just for fun: The Burn, Banana, Hot Dog, Gate B14 and Eye
   (an inside joke about partying at gate B14 in Boise airport; it plays a
   plane-landing intro each time it is chosen, timed from `begin()`).
@@ -357,3 +395,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-08 | Bardo and Faultline for Molly (update 22) | 66.2% | 28.6% |
 | 2026-12-08 | Living Faultline, sharing Faultline's buffers (update 23) | 66.3% | 28.6% |
 | 2026-12-08 | Living Faultline spreads wider, 700 crack segments (update 24) | 67.7% | 28.6% |
+| 2026-12-08 | Living Art (nine paintings, ~835 KB of JPEGs), Bardo Reimagined (update 25) | 70.4% | 41.4% |

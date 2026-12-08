@@ -62,6 +62,8 @@
 #include "patterns/rampage/RampageShows.h"
 #include "patterns/newyear/NewYearPattern.h"
 #include "patterns/BardoPattern.h"
+#include "patterns/BardoReimaginedPattern.h"
+#include "patterns/art/ArtShows.h"
 #include "patterns/FaultlinePattern.h"
 
 const std::vector<Pattern*>& allPatterns() {
@@ -147,6 +149,7 @@ const std::vector<Pattern*>& allPatterns() {
   static BardoPattern bardo;
   static FaultlinePattern faultline;
   static FaultlinePattern livingFaultline(true);
+  static BardoReimaginedPattern bardoReimagined;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -231,6 +234,16 @@ const std::vector<Pattern*>& allPatterns() {
       &bardo,
       &faultline,
       &livingFaultline,
+      &bardoReimagined,
+      &paintedBardo,
+      &paintedFaultline,
+      &paintedRose,
+      &jellyfishArt,
+      &myceliumArt,
+      &paintedKundalini,
+      &paintedBurn,
+      &paintedDiscoBall,
+      &sacredLotusArt,
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
   static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
@@ -247,6 +260,8 @@ const std::vector<Category>& allCategories() {
       {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
       {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
       {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81}},
+      {"Living Art", "Paintings that dance", 0.8f, {83, 84, 85, 86, 87, 88, 89, 90, 91}},
+      {"ChatGPT's Takes", "Its own code, to compare", 0.62f, {82}},
       {"Justin's Originals", "Where it all started", 0.55f, {0, 1, 2, 3, 4, 5, 6, 7, 8}},
       {"Crew", "Find, message, help", 0.45f, {31, 40, 41, 39}},
       {"Swarm", "All the crew at once", 0.13f, {48, 52, 53, 54, 55, 56, 57, 49, 50}},

@@ -23,6 +23,8 @@ li { margin: 2px 0; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 18px; }
 .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 14px; }
+.grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px 10px; }
+.grid5 .cap { font-size: 8pt; }
 .feat { display: grid; grid-template-columns: 1.45in 1fr; gap: 14px; align-items: center; margin-bottom: 12px; }
 .feat h3 { margin-top: 0; }
 .cap { text-align: center; font-size: 9pt; color: #555; margin-top: 4px; }
@@ -56,32 +58,26 @@ table.tight td, table.tight th { padding: 2px 6px; }
   </div>
   <p class="sub">For the M5Stack StopWatch. Built on Justin Belcher's open-source Stopwatch firmware
   (github.com/jkbelcher/Stopwatch). Free to install, free to change.</p>
-  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 24 · December 2026</p>
+  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 25 · December 2026</p>
 </div>
 
 <!-- what's new -->
 <div class="page">
-  <h2>What's new in update 24</h2>
-  <p>Every update, with what's new, what changed and what was fixed, is listed in <b>CHANGELOG.md</b> on GitHub
-  (github.com/jwinco/Noodling, in the m5-stopwatch folder), and every past copy of this guide is kept in its
-  <b>guide-history</b> folder.</p>
-  <h3>Changed: Living Faultline spreads across the stone</h3>
-  <div class="pfeat xs"><img class="watch" src="img/molly/living-faultline.png"><div>
-    <p><b>Living Faultline</b> (For Molly, new in update 23) now reaches right across the stone: long side cracks
-    branch off both sides of the main crack and split again as they grow, out to the rim. The crack glows all along, its tips brightest, and grows down from the
-    top a step on every beat, creeping on by itself in quiet music. On each beat it swells wider, then narrows again.
-    When it reaches the edge it rests, then heals back up to the top, and a new crack begins. The light changes colour
-    every eight beats: rose gold, violet, teal, rose.</p>
-    <p class="small">The first Faultline, with the still crack that light pours down, is still there right before it.</p></div></div>
-  <h3>Also new: Bardo and Faultline (update 22)</h3>
-  <div class="grid4">
-    <div><img class="watch" src="img/molly/bardo.png"><div class="cap"><b>Bardo</b>: a watercolour eye in a ring of skulls; a light runs round them on the beat</div></div>
-    <div><img class="watch" src="img/molly/faultline.png"><div class="cap"><b>Faultline</b>: light pours down a crack in the stone on each beat</div></div>
-  </div>
-  <p class="small" style="margin-top:8px">All three are original drawings inspired by Molly's Wild Unknown Archetypes cards, The Bardo and The Faultline.</p>
+  <h2>What's new in update 25</h2>
+  <p class="small">Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder);
+  every past copy of this guide is in its <b>guide-history</b> folder.</p>
+  <h3>New: Living Art, paintings that dance</h3>
+  <p class="small">Nine paintings ChatGPT made for the Party Puck, brought to life on the watch. The bright parts of each
+  painting swell with light on the beat and waves of light ripple through them: out from the middle, round the ring, up
+  through the fire, down the jellyfish. Gentle tints ease in every sixteen beats, sparks drift over them, the jellyfish
+  floats and squeezes, and the rose and the stone turn slowly. A new group in the menu.</p>
+  <div class="grid5"><div><img class="watch" src="img/art/83-painted-bardo.png"><div class="cap">Painted Bardo</div></div><div><img class="watch" src="img/art/84-painted-faultline.png"><div class="cap">Painted Faultline</div></div><div><img class="watch" src="img/art/85-painted-rose.png"><div class="cap">Painted Rose</div></div><div><img class="watch" src="img/art/86-jellyfish.png"><div class="cap">Jellyfish</div></div><div><img class="watch" src="img/art/87-mycelium.png"><div class="cap">Mycelium</div></div><div><img class="watch" src="img/art/88-painted-kundalini.png"><div class="cap">Painted Kundalini</div></div><div><img class="watch" src="img/art/89-painted-burn.png"><div class="cap">Painted Burn</div></div><div><img class="watch" src="img/art/90-painted-disco-ball.png"><div class="cap">Painted Disco Ball</div></div><div><img class="watch" src="img/art/91-sacred-lotus.png"><div class="cap">Sacred Lotus</div></div><div><img class="watch" src="img/art/82-bardo-reimagined.png"><div class="cap">Bardo Reimagined (ChatGPT's Takes)</div></div></div>
+  <h3>New: ChatGPT's Takes</h3>
+  <p class="small"><b>Bardo Reimagined</b>: ChatGPT's own code for Bardo, added as it was written, in a group of its own so
+  the versions can be compared. Claude's Bardo is unchanged in For Molly.</p>
   <h3>Changed</h3>
   <table class="tight">
-    <tr><td style="width:26%"><b>Living Faultline</b></td><td>Long side cracks on both sides, splitting as they grow, out to the rim</td></tr>
+    <tr><td style="width:26%"><b>Menu</b></td><td>Two new groups: Living Art and ChatGPT's Takes</td></tr>
   </table>
   <h3>Fixed</h3>
   <p class="small">Nothing broken this time.</p>
@@ -315,7 +311,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td style="width:24%"><b>Santa Rampage</b></td><td>The Rampage's tools; <b>Naughty Lights</b>, its fourteen light shows</td></tr>
     <tr><td><b>Beat Shows</b></td><td>Seven light shows built around the kick drum</td></tr>
     <tr><td><b>Just for Fun</b></td><td>The Burn, Banana, Hot Dog, Eye</td></tr>
-    <tr><td><b>For Molly</b></td><td>Thirteen softer shows: roses, moons, lotuses, auras</td></tr>
+    <tr><td><b>For Molly</b></td><td>Thirteen softer shows; <b>Living Art</b>, nine paintings; <b>ChatGPT's Takes</b></td></tr>
     <tr><td><b>Justin's Originals</b></td><td>The nine patterns the project started with</td></tr>
     <tr><td><b>Crew</b></td><td>Crew radar and sync, Find, Messages, If Lost</td></tr>
     <tr><td><b>Swarm</b></td><td>Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees</td></tr>
@@ -741,10 +737,11 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td><b>Beat Shows</b></td><td>Warp Tunnel · Mandala · Acid Rings · Beat Fireworks · Spiral Vortex · Laser Fan · Sacred Geometry</td></tr>
     <tr><td><b>Just for Fun</b></td><td>The Burn (the Man burns on the beat) · Banana · Hot Dog · Eye · and, hidden, Mega Banana (secret code only)</td></tr>
     <tr><td><b>For Molly</b></td><td>Rose Bloom · Triple Moon · Kundalini · Healing Aura · Akashic Records · Golden Spiral · Orchid · Sacred Yoni · Inner Portal · Sri Yantra · Bardo · Faultline · Living Faultline</td></tr>
+    <tr><td><b>Living Art</b><br><b>ChatGPT's Takes</b></td><td>Painted Bardo · Faultline · Rose · Jellyfish · Mycelium · Kundalini · Burn · Disco Ball · Sacred Lotus; Bardo Reimagined</td></tr>
     <tr><td><b>Justin's Originals</b></td><td>Orbits · Plasma · Disco Ball · VU Meter · Analog VU · Star Field · Name Plinko · Tumble (shake it) · Marble Maze (tilt it)</td></tr>
     <tr><td><b>Crew</b></td><td><b>Crew</b>: radar of who's near, pattern sync, call the crew<br><b>Find</b>: hot and cold finder for one friend, plus SHOUT to make their watch strobe<br><b>Messages</b>: ready-made messages to one friend or the whole crew<br><b>If Lost</b>: your return-to details, and lost mode</td></tr>
-    <tr><td><b>Swarm</b></td><td><b>Swarm Cues</b>: cues every crew watch does at once (pulse, wave, countdown, lighters up, bees, colour) · <b>Follow the Leader</b>: the crew copies your pattern · <b>Fireflies</b>: blink in sync · <b>Heartbeat</b>: the crew's average tempo · <b>Mood Ring</b>: the crew's colours blended · <b>Constellation</b>: friends as stars · <b>Hot Potato</b>: throw it before it goes off · <b>Lighter</b>: a flame that points up and sways · <b>Bees</b>: a bee swarm, one big bee per friend</td></tr>
-    <tr><td><b>Party Games</b></td><td><b>Fun Meter</b>: a dial your crew sets, and it goes to 11 if you dance hard<br><b>Dance Score</b>: scores your moves<br><b>Bounce Sesh</b>: counts bounces, keeps a history with an emoji and a note</td></tr>
+    <tr><td><b>Swarm</b></td><td><b>Swarm Cues</b>: cues every crew watch does at once · <b>Follow the Leader</b>: the crew copies your pattern · <b>Fireflies</b>: blink in sync · <b>Heartbeat</b>: the crew's average tempo · <b>Mood Ring</b>: the crew's colours blended · <b>Constellation</b>: friends as stars · <b>Hot Potato</b>: throw it before it goes off · <b>Lighter</b>: a flame that points up and sways · <b>Bees</b>: a bee swarm, one big bee per friend</td></tr>
+    <tr><td><b>Party Games</b></td><td><b>Fun Meter</b>: a dial your crew sets, and it goes to 11 if you dance hard<br><b>Dance Score</b>: scores your moves<br><b>Bounce Sesh</b>: counts bounces, keeps a history</td></tr>
     <tr><td><b>Festival</b></td><td><b>New Year</b>: midnight countdown · <b>Set Times</b>: your lineup · <b>Tally</b>: water, drinks, gifts</td></tr>
     <tr><td><b>Utilities</b></td><td><b>Flashlight</b>: full-brightness white, tap for red · <b>Timers</b>: named countdowns with a dial · <b>Stopwatch</b>: start, stop, laps</td></tr>
     <tr><td><b>Wellness</b></td><td><b>Breathe</b> · <b>Meditate</b> · <b>Ear Guard</b> (warns when it's too loud)</td></tr>

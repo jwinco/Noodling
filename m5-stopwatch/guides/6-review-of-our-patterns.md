@@ -64,6 +64,8 @@ Also: Kundalini's flow ran up to 3 times faster in loud parts; now at most
 | 25 | Sri Yantra | One triangle lights per beat; layers turning opposite ways. |
 | 79 | Bardo | Steady skull ring and slow turn; the beat breathes the iris and sends a light round the skulls, which drifts on its own in quiet; hue eased every 16 beats. |
 | 80 | Faultline | Steady stone; each beat a wave of light runs down the crack (one every 3.5 s in quiet); hue eased every 8 beats. |
+| 82 | Bardo Reimagined | ChatGPT's code. Steady orbit; the beat brightens fibres, widens the iris and lights a wave of skull eyes; hue eased every 16 beats. |
+| 83 to 91 | Living Art | Painted base; the beat lifts the bright parts most (dark parts barely change), waves of light run through in one direction per painting, a slow wave in quiet; tints eased every 16 beats; steady turn or bob; size only swells. |
 | 81 | Living Faultline | Wide laterals fill the disc. A slow story clock: the crack grows a step per beat (creeps in quiet), rests 16 beats, heals, renews. Width swells on the beat; steady glow with bright tips; hue eased every 8 beats. |
 | 26 | The Burn | Built to the guides: a slow story clock (the fire grows over 48 beats), one beat action (flames lift), steady embers in quiet. |
 | 27 | Banana | Steady sunburst; each beat squashes the banana and peels it further. |

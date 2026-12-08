@@ -13,6 +13,39 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 25 - 8 December 2026: Living Art and ChatGPT's Bardo
+
+Guide: [guide-history/Party-Puck-Guide-update-25.pdf](guide-history/Party-Puck-Guide-update-25.pdf)
+
+**New**
+- **Living Art**, a new menu group: nine paintings ChatGPT made for the
+  Party Puck, brought to life on the watch (83 to 91): Painted Bardo,
+  Painted Faultline, Painted Rose, Jellyfish, Mycelium, Painted Kundalini,
+  Painted Burn, Painted Disco Ball and Sacred Lotus. Every pixel is
+  re-lit each frame: the bright parts swell with light on the beat, and
+  waves of light run through each painting in its own direction (out from
+  the middle, round the ring, up through the fire, down the jellyfish's
+  tentacles), with a slow wave in quiet music. Gentle tints ease in every
+  sixteen beats; sparks, embers, spores or star glints drift on top. The
+  jellyfish floats and its bell squeezes on the beat; the rose and the
+  stone turn slowly; Painted Bardo's pupil widens on the beat; the fire
+  flickers.
+- **ChatGPT's Takes**, a new menu group: **Bardo Reimagined** (82),
+  ChatGPT's own code for Bardo, added as it was written so the versions can
+  be compared. Claude's Bardo is unchanged.
+- `art/` keeps every version of the artwork: `originals/` exactly as
+  received, `updated/` as used on the watch.
+- A side-by-side preview of all three Bardos:
+  `previews/comparisons/bardo-three-ways.gif`.
+
+**Changed**
+- Flash use goes from 28.6% to 41.4% (the nine paintings are about 835 KB).
+
+**Fixed**
+- Nothing broken this time.
+
+---
+
 ## Update 24 - 8 December 2026: Living Faultline spreads wider
 
 Guide: [guide-history/Party-Puck-Guide-update-24.pdf](guide-history/Party-Puck-Guide-update-24.pdf)
