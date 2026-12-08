@@ -13,6 +13,42 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 17 - 8 December 2026: Justin's 2 inch magnets
+
+Guide: [guide-history/Party-Puck-Guide-update-17.pdf](guide-history/Party-Puck-Guide-update-17.pdf) (23 pages)
+
+**Changed**
+- **The magnets:** the base now takes **one N45 neodymium disc, 2 inches
+  across and 1/8 inch thick** (50.8 x 3.175 mm), right under the watch,
+  instead of four 10 x 3 mm ones. These are the magnets Zaven (who came up
+  with wearing it this way) recommended and Justin bought from
+  supermagnetstore.com: smaller Amazon magnets didn't hold, and two of these
+  hold through clothing.
+- **The inside part** is now a thin cup for the second 2 inch magnet: the
+  magnet's face is open to the cloth, and the cup covers its back and its
+  sharp edge.
+- **Sound:** the magnet covers the watch's speaker, so the base leaves room
+  under the speaker and lets the sound out through a slot in the top edge,
+  between the A and B buttons (the update 16 base had slots through the
+  floor).
+- **Screws:** the optional M2 screws now go in before the magnet, which
+  covers their heads; they need to be 1 mm longer than the watch's own.
+- The base is 8.7 mm tall (was 7), the cup 4.5 mm.
+- **Steps:** how to handle magnets this strong safely, and how to find
+  which faces pull before gluing.
+- All the renderings and the spinning GIF redrawn with the new magnets.
+- Guide pages "The Puck itself" and "Making the magnet base", the hardware
+  page, the README and the friends' guide updated to match.
+
+**New**
+- Weights: each magnet is about 48 g, so the Puck outside is about 95 g and
+  the inside cup about 52 g.
+
+**Fixed**
+- Update 16's steps lined the magnets up by a marker line down a stack,
+  which can get the faces wrong once they are split between two parts; the
+  new steps find the faces that pull first.
+
 ## Update 16 - 8 December 2026: the Puck itself, and its magnet base
 
 Guide: [guide-history/Party-Puck-Guide-update-16.pdf](guide-history/Party-Puck-Guide-update-16.pdf) (23 pages)

@@ -1,9 +1,14 @@
 # The Party Puck: the watch and its magnet base
 
 The Boise B14 Party Puck is an **M5Stack StopWatch** sitting in a
-**3D-printed base with neodymium magnets** glued into it. A second printed
-disc with its own magnets goes inside your shirt or jacket, and the two pull
+**3D-printed base with a big neodymium magnet** glued under it: a disc 2
+inches across, almost exactly the watch's size. A second magnet like it, in
+a thin printed cup, goes inside your shirt or jacket, and the two pull
 together through the cloth. No pin holes, and it comes off in a second.
+
+The magnets are the ones Zaven, who came up with this way of wearing it,
+recommended and Justin bought: Justin found smaller magnets from Amazon
+didn't hold, and two of these hold through clothing.
 
 ![The Party Puck](renders/party-puck-hero.png)
 
@@ -54,14 +59,14 @@ These belong to M5Stack, so they are linked here rather than copied:
 
 ![Exploded view](renders/party-puck-exploded.png)
 
-From the top: the watch; the printed base it sits in; four magnets glued
-into the base's underside; your shirt or jacket; and the backer, a printed
-disc with four more magnets, inside the clothing.
+From the top: the watch; the printed base it sits in; the 2 inch magnet
+glued into the base's underside; your shirt or jacket; and the second magnet
+in its printed cup, inside the clothing.
 
 | | |
 |---|---|
 | ![From behind](renders/party-puck-back.png) | ![The two printed parts](renders/party-puck-parts.png) |
-| From behind: the four magnets, the two screws and the slots that let the speaker out. | The base (left, upside down) and the backer, magnets in. |
+| From behind: the magnet fills the back of the base. | The base (left, upside down) and the cup, magnets in. |
 | ![Worn](renders/party-puck-worn.jpg) | ![Side on](renders/party-puck-side.png) |
 | On a denim jacket. | Side on: the base's lip stays below the buttons and USB-C. |
 
@@ -74,62 +79,81 @@ disc with four more magnets, inside the clothing.
 ### What to get
 
 - The two print files in this folder:
-  [party-puck-base.stl](party-puck-base.stl) and
-  [party-puck-backer.stl](party-puck-backer.stl). Any 3D printing shop or
-  a friend's printer can do them; they are small (about 9 and 6 cm3).
-- **8 neodymium disc magnets, 10 mm across and 3 mm thick** (N52 is the
-  strongest; N42 is fine for a light shirt).
-- Glue for the magnets: two-part epoxy, or superglue (CA) gel.
-- To screw the watch in (optional, see step 4): two **M2** screws, 2 mm
-  longer than the ones in the back of the watch.
+  [party-puck-base.stl](party-puck-base.stl) (the base, 8.7 mm tall) and
+  [party-puck-backer.stl](party-puck-backer.stl) (the cup for the inside
+  magnet, 4.5 mm). Any 3D printing shop or a friend's printer can do them;
+  they are small (about 8 and 4 cm3).
+- **2 neodymium disc magnets, N45, 2 inches across and 1/8 inch thick**
+  (50.8 x 3.2 mm): "Neodymium Magnets N45 2 in x 1/8 in Disc" from
+  [supermagnetstore.com](https://www.supermagnetstore.com/), the ones Justin
+  bought. One for the base, one for inside the clothing.
+- Glue for the magnets: two-part epoxy (best), or superglue (CA) gel.
+- Optional, to screw the watch in (step 4): two **M2** screws, 1 mm longer
+  than the ones in the back of the watch.
 
 ### Printing
 
 PETG or PLA, 0.2 mm layers, 3 walls, 30% infill. Print both parts flat side
-down, as the files are laid out: no supports needed. Pick a bright colour:
-it shows round the edge of the watch.
+down, as the files are laid out: the base's magnet hollow and the cup's open
+side then face up or down without needing supports. Pick a bright colour: it
+shows round the edge of the watch.
 
 ### Putting it together
 
-1. **Try the fit first.** Press the watch into the base. It should go in
-   firmly and not fall out when you turn it over. Too tight or too loose?
-   Change `FIT_CLEARANCE` in `make_base.py` (0.35 mm now; smaller is
-   tighter) and print another.
-2. **Mark the magnets' sides.** Stack all 8 magnets in one column, then draw
-   a line with a marker down one side of the stack, so you know which way
-   each one faces.
-3. **Glue the magnets in.** Put the base's four in with the marked side
-   down (towards the cloth) and the backer's four with the marked side up
-   (towards the cloth), so they pull together. Check by holding the backer
-   under the base before the glue sets: they should snap together, not push
-   apart. Let the glue set fully (epoxy: overnight).
-4. **Hold the watch in.** Either
-   - screws: take out the two screws on the back of the watch, put the watch
-     in the base and screw it in from underneath with the longer M2
-     screws; or
-   - tape: a disc of strong double-sided tape (3M VHB) between the watch
-     and the base, if you'd rather not touch the screws.
-5. **Wear it.** Base on the outside, backer on the inside of the cloth. The
-   USB-C stays free, so it charges without coming out of the base.
+**Careful with these magnets.** Two 2 inch magnets snap together hard
+enough to pinch skin badly and to chip each other. Keep them well apart
+(over a foot) while you work, and never let one jump onto the other: slide
+them apart sideways, never pull straight.
 
-The slot at the top right of the base's lip is for a thin safety cord, in
-case it gets knocked off in a crowd.
+1. **Try the fit.** Press the watch into the base. It should go in firmly
+   and not fall out when you turn it over. Try a magnet in each part too:
+   it should drop in with a little room for glue. Too tight or too loose?
+   Change `FIT_CLEARANCE` or `MAGNET_GAP` in `make_base.py` and print again.
+2. **Screws, if you want them, go in first:** take out the two screws on the
+   back of the watch, put the watch in the base and screw it in from
+   underneath with the longer M2 screws. Their heads sit in the hollows the
+   magnet will cover. (Or skip the screws and rely on the snug fit, or a
+   ring of strong double-sided tape, 3M VHB, between the watch and the
+   base.)
+3. **Find the faces that pull.** Each magnet has a side that attracts the
+   other and a side that pushes it away, and the two faces that end up
+   either side of the cloth must attract. Put a few layers of cardboard
+   between the magnets, let them pull together through it, and draw an X on
+   both faces touching the cardboard. Slide them apart sideways.
+4. **Glue the magnets in with the X showing:** one in the base's hollow
+   underneath, one in the cup. Let the glue set fully (epoxy: overnight)
+   before the two go near each other again. Wipe glue off the faces.
+5. **Wear it.** The base on the outside of your shirt or jacket, the cup
+   inside, its open side (the magnet's face) towards the cloth. Bring the cup
+   up from underneath and let them find each other.
+
+The speaker sits behind the magnet, so the base hollows out the space under
+the speaker and lets the sound out through a slot in the top edge, between
+the A and B buttons. The slot at the top right of the lip is for a thin
+safety cord, in case it gets knocked off in a crowd. USB-C stays free, so
+it charges in the base.
 
 ### Good to know
 
-- **Not tried yet:** the base is drawn from M5Stack's measurements but
-  hasn't been printed or fitted. Expect to adjust the fit once.
-- Strong magnets: keep them away from pacemakers, bank cards and small
-  children (swallowed magnets are dangerous). They pinch: slide them apart
-  rather than pulling.
-- A thick jacket weakens the pull. Four 10 x 3 mm N52 magnets hold the
-  39 g watch through a shirt or denim with plenty to spare; for a thick
-  coat, try 12 x 3 mm magnets (change `MAGNET_D` and print again).
+- **Not tried yet:** the base is drawn from M5Stack's measurements and the
+  magnets' listed size, but hasn't been printed or fitted. Expect to adjust
+  the fit once.
+- **Heavier:** each magnet weighs about 48 g, more than the watch (39 g), so
+  the Puck on the outside is about 95 g, and the inside magnet about 52 g.
+  The strong pull is what keeps that steady.
+- Strong magnets: keep them away from pacemakers and implants, bank cards,
+  phones' wireless chargers and small children (swallowed magnets are
+  dangerous). Don't sleep in it.
+- The watch has no compass, so the magnet doesn't upset its motion sensor.
+  Whether it affects the speaker or the touch screen at all is one more
+  thing to check on the real watch.
+- A thick coat weakens the pull a lot; a shirt or denim is what these are
+  for.
 
 ## Changing the design
 
 `make_base.py` writes both files. Everything you might want to change is
-near the top: the fit, the lip height, the floor, magnet size and places,
+near the top: the fit, the lip height, the floor, the magnet's size,
 the screw holes. To run it: `pip install manifold3d trimesh`, then
 `python3 make_base.py`.
 

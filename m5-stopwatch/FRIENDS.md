@@ -30,10 +30,11 @@ guide's second page shows the latest.
   [the M5Stack store](https://shop.m5stack.com/products/m5stack-stopwatch-dev-kit-esp32-s3)
   ([M5Stack's page and photos](https://docs.m5stack.com/en/core/StopWatch)).
   DigiKey, Mouser and OpenELAB sell it too.
-- To wear it: a **3D-printed magnet base** and 8 small magnets (10 x 3 mm).
-  The print files, shopping list and steps are in [hardware/](hardware/):
-  the base holds the watch, and a second printed disc inside your shirt or
-  jacket holds the base through the cloth.
+- To wear it: a **3D-printed base** and two big **neodymium magnets** (N45,
+  2 inches across, 1/8 inch thick). The print files, shopping list and steps
+  are in [hardware/](hardware/): one magnet goes under the watch in the base,
+  the other in a printed cup inside your shirt or jacket, and they hold each
+  other through the cloth.
 - A **USB-C cable that carries data**. Some cables only charge.
 - A **computer** with Chrome or Edge, just once, to put the patterns on.
 - Your **phone**, for the remote. On an iPhone, install the free **Bluefy**

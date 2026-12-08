@@ -142,9 +142,13 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   everything people read: docs, guide, phone page, installer, the home
   menu title, About, and the Bluetooth name ("Puck <name>"). Code still says
   Totem in places (`TOTEM_VISUALIZERS_ONLY`, comments); leave those.
-- **Hardware** (update 16): `m5-stopwatch/hardware/` holds the magnet base
-  the owner will wear it with (a 3D-printed base with neodymium magnets, and
-  a backer inside the clothing). `make_base.py` (manifold3d + trimesh) writes
+- **Hardware** (updates 16 and 17): `m5-stopwatch/hardware/` holds the
+  magnet base the owner will wear it with: since update 17 one N45 disc
+  magnet, 2 in x 1/8 in (50.8 x 3.175 mm, supermagnetstore.com), under the
+  watch, and another in a printed cup inside the clothing. Zaven (who came
+  up with wearing it this way) recommended them and Justin bought them;
+  Amazon magnets didn't hold. The magnet covers the speaker, so the base
+  vents it out through a slot in the top edge. `make_base.py` (manifold3d + trimesh) writes
   the two STL files from M5Stack's size drawing (51.95 x 15.5 mm, M2 screws
   40 mm apart on the back, raised speaker grille at the top of the back).
   `render/` renders the Puck with three.js in Playwright (`node render.js`,

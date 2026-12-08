@@ -56,38 +56,40 @@ table.tight td, table.tight th { padding: 2px 6px; }
   </div>
   <p class="sub">For the M5Stack StopWatch. Built on Justin Belcher's open-source Stopwatch firmware
   (github.com/jkbelcher/Stopwatch). Free to install, free to change.</p>
-  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 16 · December 2026</p>
+  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 17 · December 2026</p>
 </div>
 
 <!-- what's new -->
 <div class="page">
-  <h2>What's new in update 16</h2>
+  <h2>What's new in update 17</h2>
   <p>Every update, with what's new, what changed and what was fixed, is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, in the m5-stopwatch folder), and every past copy of this guide is kept in its
   <b>guide-history</b> folder.</p>
-  <h3>New</h3>
-  <table class="tight">
-    <tr><td style="width:26%"><b>The magnet base</b></td><td>Print files for a base that holds the watch, with four magnets glued in, and a backer disc
-      with four more that goes inside your shirt or jacket: they hold each other through the cloth</td></tr>
-    <tr><td><b>Renderings</b></td><td>Pictures of the finished Puck: from the front and back, taken apart, on a jacket, side on, a crew of five,
-      and a spinning animation on GitHub</td></tr>
-    <tr><td><b>Where to buy it</b></td><td>Links to the M5Stack store, M5Stack's page with its photos and specs, and its size drawing</td></tr>
-    <tr><td><b>Guide</b></td><td>Two new pages: "The Puck itself" and "Making the magnet base"</td></tr>
-    <tr><td><b>GitHub</b></td><td>A <b>hardware</b> folder: the print files, the program that makes them (change the fit or magnet size there),
-      the shopping list, steps, and the renderings</td></tr>
-  </table>
   <h3>Changed</h3>
   <table class="tight">
-    <tr><td style="width:26%"><b>README and friends' guide</b></td><td>Open with a picture of the Puck and where to get the watch and the base</td></tr>
-    <tr><td><b>What you need</b></td><td>Now lists the magnet base, and a USB-C cable that carries data</td></tr>
+    <tr><td style="width:26%"><b>The magnets</b></td><td>The base now takes <b>one 2 inch N45 neodymium disc</b> (1/8 inch thick) right under the
+      watch, the magnet Zaven recommended and Justin bought, instead of four small ones. Small Amazon magnets didn't hold;
+      two of these hold through clothing</td></tr>
+    <tr><td><b>The inside part</b></td><td>Now a thin cup for the second 2 inch magnet: its face is open to the cloth, and the cup covers
+      its back and sharp edge</td></tr>
+    <tr><td><b>Sound</b></td><td>The magnet covers the speaker, so the base leaves room under it and lets the sound out through a slot in the
+      top edge, between A and B</td></tr>
+    <tr><td><b>Screws</b></td><td>The optional screws now go in before the magnet, which covers their heads (1 mm longer than the watch's own)</td></tr>
+    <tr><td><b>Steps</b></td><td>How to handle magnets this strong safely, and how to find which faces pull before gluing</td></tr>
+    <tr><td><b>Pictures</b></td><td>All the renderings redrawn with the new magnets</td></tr>
+  </table>
+  <h3>New</h3>
+  <table class="tight">
+    <tr><td style="width:26%"><b>Weight</b></td><td>Each magnet is about 48 g: the Puck outside is about 95 g, the inside cup about 52 g</td></tr>
   </table>
   <h3>Fixed</h3>
   <table class="tight">
-    <tr><td style="width:26%"><b>Guide</b></td><td>Never showed what the watch looks like as a whole, or how it is worn</td></tr>
+    <tr><td style="width:26%"><b>Magnet steps</b></td><td>Update 16's steps glued the magnets by a marker line down a stack, which can get
+      the faces wrong; the new steps find the faces that pull first</td></tr>
   </table>
-  <h3>Update 15, just before</h3>
-  <p>The lost lock (an unlock code of A and B presses, Unlock on the phone page, party mode auto-lock), its two switches, and
-  the new name: the Boise B14 Party Puck.</p>
+  <h3>Update 16, just before</h3>
+  <p>The hardware folder with the base's print files, renderings of the finished Puck, links to buy the watch, and the
+  guide pages "The Puck itself" and "Making the magnet base".</p>
   <div class="foot"><span>Party Puck</span><span>2</span></div>
 </div>
 
@@ -129,9 +131,10 @@ table.tight td, table.tight th { padding: 2px 6px; }
 <div class="page">
   <h2>The Puck itself</h2>
   <img src="../hardware/renders/party-puck-hero.png" style="width:100%;height:3.1in;object-fit:contain;background:#1d1b22;border-radius:10px;margin-bottom:8px">
-  <p>The Party Puck is an <b>M5Stack StopWatch</b> sitting in a <b>3D-printed base</b> with small neodymium magnets glued
-  into it. A second printed disc with its own magnets goes inside your shirt or jacket, and the two hold each other
-  through the cloth: no pin holes, and it comes off in a second.</p>
+  <p>The Party Puck is an <b>M5Stack StopWatch</b> sitting in a <b>3D-printed base</b> with a big neodymium magnet glued
+  under it, 2 inches across, almost the watch's own size. A second magnet like it, in a thin printed cup, goes inside your
+  shirt or jacket, and the two hold each other through the cloth: no pin holes, and it comes off in a second. The magnets
+  are the ones Zaven, who came up with wearing it this way, recommended to Justin.</p>
   <table class="tight">
     <tr><td style="width:24%"><b>The watch</b></td><td>M5Stack StopWatch, model C152, about US$45</td></tr>
     <tr><td><b>Size</b></td><td>52 mm across, 15.5 mm thick (about a big poker chip), 39 g</td></tr>
@@ -144,7 +147,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   </table>
   <div class="grid2" style="margin-top:8px">
     <div><img src="../hardware/renders/party-puck-worn.jpg" style="width:100%;height:2.05in;object-fit:cover;border-radius:8px"><div class="cap">On a denim jacket</div></div>
-    <div><img src="../hardware/renders/party-puck-back.png" style="width:100%;height:2.05in;object-fit:cover;border-radius:8px"><div class="cap">From behind: magnets, screws, speaker slots</div></div>
+    <div><img src="../hardware/renders/party-puck-back.png" style="width:100%;height:2.05in;object-fit:cover;border-radius:8px"><div class="cap">From behind: the 2 inch magnet</div></div>
   </div>
   <p class="small" style="margin-top:6px">These are renderings: the watch drawn to M5Stack's measurements, the base from the real print
   files. Nobody has the watch in hand yet.</p>
@@ -159,11 +162,12 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <div>
       <h3 style="margin-top:0">What to get</h3>
       <ul>
-        <li>The two print files, <b>party-puck-base.stl</b> and <b>party-puck-backer.stl</b>, from the hardware folder. Any 3D
-          printing shop or a friend's printer can do them.</li>
-        <li><b>8 neodymium disc magnets</b>, 10 mm across and 3 mm thick (N52 is strongest).</li>
-        <li>Two-part epoxy or superglue gel.</li>
-        <li>Optional: two <b>M2 screws</b>, 2 mm longer than the two in the back of the watch.</li>
+        <li>The two print files, <b>party-puck-base.stl</b> and <b>party-puck-backer.stl</b> (the cup for the inside magnet),
+          from the hardware folder. Any 3D printing shop or a friend's printer can do them.</li>
+        <li><b>2 neodymium disc magnets</b>, N45, <b>2 inches across, 1/8 inch thick</b> (supermagnetstore.com: "Neodymium
+          Magnets N45 2 in x 1/8 in Disc").</li>
+        <li>Two-part epoxy.</li>
+        <li>Optional: two <b>M2 screws</b>, 1 mm longer than the two in the back of the watch.</li>
       </ul>
       <h3>Printing</h3>
       <p>PETG or PLA, 0.2 mm layers, 3 walls, 30% infill, flat side down, no supports. A bright colour shows round the
@@ -171,23 +175,26 @@ table.tight td, table.tight th { padding: 2px 6px; }
     </div>
   </div>
   <h3>Putting it together</h3>
-  <ol class="steps">
-    <li><b>Try the fit.</b> Press the watch into the base: it should go in firmly and stay in upside down.</li>
-    <li><b>Mark the magnets.</b> Stack all 8, and draw a line down one side of the stack.</li>
-    <li><b>Glue them in</b>: the base's four marked side down, the backer's four marked side up. Hold the two parts
-      together before the glue sets: they must snap together, not push apart.</li>
-    <li><b>Hold the watch in</b> with the longer screws through the base's two holes, or with a disc of strong double-sided
-      tape (3M VHB).</li>
-    <li><b>Wear it:</b> base outside, backer inside the cloth. USB-C stays free for charging. The slot at the top right
-      takes a thin safety cord.</li>
+  <ol class="steps" style="font-size:9.6pt;margin-top:2px">
+    <li><b>Careful:</b> two of these magnets snap together hard enough to pinch skin and chip each other. Keep them a
+      foot apart while you work; slide them apart sideways.</li>
+    <li><b>Try the fit</b> of the watch in the base, and of a magnet in each part.</li>
+    <li><b>Screws</b> (if you use them) go in first, from underneath, into the watch's own screw holes. Or use strong
+      double-sided tape (3M VHB).</li>
+    <li><b>Find the faces that pull:</b> let the magnets pull together through a few layers of cardboard and mark an X
+      on both touching faces.</li>
+    <li><b>Glue them in, X showing</b>: one under the base, one in the cup. Let the epoxy set overnight.</li>
+    <li><b>Wear it:</b> base outside, cup inside, its open side to the cloth. USB-C stays free for charging; the speaker
+      sounds out of a slot in the top edge.</li>
   </ol>
   <div class="grid3" style="margin-top:6px">
-    <div><img src="../hardware/renders/party-puck-parts.png" style="width:100%;border-radius:8px"><div class="cap">Base (upside down) and backer</div></div>
+    <div><img src="../hardware/renders/party-puck-parts.png" style="width:100%;border-radius:8px"><div class="cap">Base (upside down) and cup, magnets in</div></div>
     <div><img src="../hardware/renders/party-puck-side.png" style="width:100%;border-radius:8px"><div class="cap">The lip stays below the buttons</div></div>
     <div><img src="../hardware/renders/party-puck-crew.png" style="width:100%;border-radius:8px"><div class="cap">A crew, a colour each</div></div>
   </div>
   <div class="box" style="font-size:9.5pt"><b>Good to know:</b> the base hasn't been printed or fitted yet, so expect to adjust the fit
-  once (the hardware folder says how). Keep strong magnets away from pacemakers, bank cards and small children.</div>
+  once (the hardware folder says how). Each magnet weighs about 48 g, more than the watch. Keep them away from
+  pacemakers, bank cards and small children.</div>
   <div class="foot"><span>Party Puck</span><span>5</span></div>
 </div>
 
