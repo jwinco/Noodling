@@ -52,14 +52,35 @@ void FaultlinePattern::addPath(float x, float y, float angle, float length, int 
     angle += (random01() - 0.5f) * 0.7f;
     // The main crack keeps heading down and stays near the middle.
     if (depth == 0) angle += 0.25f * (kTwoPi / 4.0f - angle) - 0.4f * (x - cx_) / r_;
-    const float nx = x + step * std::cos(angle), ny = y + step * std::sin(angle);
+    float nx = x + step * std::cos(angle), ny = y + step * std::sin(angle);
+    // Living, a branch stops when it reaches the rim.
+    if (living_ && depth > 0) {
+      const float ex = nx - cx_, ey = ny - cy_;
+      if (ex * ex + ey * ey > r_ * r_ * 0.88f) break;
+    }
     const float w = width * (1.0f - 0.6f * i / steps);
     const float a = along + 0.5f * (static_cast<float>(i) / steps) * (length / r_);
     segs_[segCount_++] = {static_cast<int16_t>(px(x)), static_cast<int16_t>(px(y)), static_cast<int16_t>(px(nx)),
                           static_cast<int16_t>(px(ny)), static_cast<uint8_t>(w < 1.0f ? 1 : w),
                           static_cast<uint8_t>(a > 1.0f ? 255 : a * 255.0f)};
     // Branches: many off the main crack, fewer off the branches.
-    if (depth < 2 && random01() < (depth == 0 ? 0.42f : 0.22f)) {
+    if (living_) {
+      // Living: wide laterals that reach out across the stone, and branches off those.
+      if (depth < 3 && random01() < (depth == 0 ? 0.5f : depth == 1 ? 0.3f : 0.2f)) {
+        // Alternate sides off the main crack so it spreads both ways.
+        const float side = depth == 0 ? (++sideFlip_ % 2 ? 1.0f : -1.0f) : (random01() < 0.5f ? -1.0f : 1.0f);
+        const float branchAngle = angle + side * (0.8f + 0.6f * random01());
+        const float branchLen = r_ * (depth == 0 ? 0.45f + 0.45f * random01()
+                                                 : depth == 1 ? 0.18f + 0.25f * random01() : 0.08f + 0.12f * random01());
+        const Fork fork{nx, ny, branchAngle, branchLen, w * 0.6f, a};
+        if (depth == 0) {
+          // The main crack is laid first, so its laterals can't use up the room for it.
+          if (forkCount_ < kMaxForks) forks_[forkCount_++] = fork;
+        } else {
+          addPath(nx, ny, branchAngle, branchLen, depth == 1 ? 8 : 5, fork.width, a, depth + 1);
+        }
+      }
+    } else if (depth < 2 && random01() < (depth == 0 ? 0.42f : 0.22f)) {
       const float side = random01() < 0.5f ? -1.0f : 1.0f;
       const float branchAngle = angle + side * (0.9f + 0.6f * random01());
       const float branchLen = r_ * (depth == 0 ? 0.2f + 0.4f * random01() : 0.08f + 0.15f * random01());
@@ -87,8 +108,13 @@ void FaultlinePattern::buildCrack() {
 
   // The main crack, from the top of the disc to the bottom.
   segCount_ = 0;
+  forkCount_ = 0;
   addPath(cx_ + r_ * 0.08f * (random01() - 0.5f), cy_ - r_ * 0.86f, kTwoPi / 4.0f, r_ * 1.75f, 34, r_ * 0.07f, 0.0f,
           0);
+  for (int i = 0; i < forkCount_; ++i) {
+    const Fork& f = forks_[i];
+    addPath(f.x, f.y, f.angle, f.length, 14, f.width, f.along, 1);
+  }
 
   // How near each cell of a coarse grid is to the crack, and to which part.
   const float cell = 2.0f * r_ / kGrid;

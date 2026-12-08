@@ -13,6 +13,26 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 24 - 8 December 2026: Living Faultline spreads wider
+
+Guide: [guide-history/Party-Puck-Guide-update-24.pdf](guide-history/Party-Puck-Guide-update-24.pdf)
+
+**New**
+- Nothing new this time.
+
+**Changed**
+- **Living Faultline** (81) reaches right across the stone instead of
+  staying a narrow line down the middle: about half the steps of the main
+  crack send a long side crack out, alternating left and right, and those
+  split again, up to three levels deep, out to the rim. The main crack is
+  laid first, so it always reaches the bottom. The original Faultline (80)
+  is unchanged.
+
+**Fixed**
+- Nothing broken this time.
+
+---
+
 ## Update 23 - 8 December 2026: Living Faultline
 
 Guide: [guide-history/Party-Puck-Guide-update-23.pdf](guide-history/Party-Puck-Guide-update-23.pdf)

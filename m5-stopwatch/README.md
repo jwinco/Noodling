@@ -96,7 +96,7 @@ but more gently, and keep flowing in quiet music.
 | 25 | [Sri Yantra](previews/for-molly/25-sri-yantra.gif) | The Sri Yantra, the tantric emblem of the Goddess: nine interlocking triangles in a ring of lotus petals. A triangle lights on each beat while the lotus turns slowly. |
 | 79 | [Bardo](previews/for-molly/79-bardo.gif) | Inspired by The Bardo card from the Wild Unknown Archetypes deck (an original drawing, not the card's art): a watercolour eye in blue, green and gold round a mirror-black pupil, ringed by turning skulls. Each beat the iris breathes and a light runs round the skulls, lighting their eyes. Full Party Puck build only. |
 | 80 | [Faultline](previews/for-molly/80-faultline.gif) | Inspired by The Faultline card from the same deck: pale stipple stone split by a branching crack. Each beat pours light down the crack, in rose gold, violet, teal and rose. A new crack each time. Full Party Puck build only. |
-| 81 | [Living Faultline](previews/for-molly/81-living-faultline.gif) | The same stone with a crack that lives: it glows all along, grows a step on each beat, swells wider on the beat and narrows between, rests at the edge, then heals back and a new crack begins. Full Party Puck build only. |
+| 81 | [Living Faultline](previews/for-molly/81-living-faultline.gif) | The same stone with a crack that lives, spreading side cracks right across the stone: it glows all along, grows a step on each beat, swells wider on the beat and narrows between, rests at the edge, then heals back and a new crack begins. Full Party Puck build only. |
 
 The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
 frame rate. Healing Aura's touch can't show in a preview.

@@ -26,7 +26,7 @@ class FaultlinePattern : public Pattern {
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 
  private:
-  static constexpr int kMaxSegs = 420;
+  static constexpr int kMaxSegs = 700;
   static constexpr int kGrid = 40;   // cells across, for the dots' distance to the crack
   static constexpr int kWaves = 3;   // beats whose light is still running down the crack
 
@@ -37,6 +37,10 @@ class FaultlinePattern : public Pattern {
   };
 
   enum class Life { Growing, Resting, Healing };
+  struct Fork {
+    float x, y, angle, length, width, along;
+  };
+  static constexpr int kMaxForks = 34;
 
   float random01();
   void buildCrack();
@@ -49,6 +53,9 @@ class FaultlinePattern : public Pattern {
   static uint8_t near_[kGrid * kGrid];       // 255 on the crack, falling to 0 a fifth of the screen away
   static uint8_t nearAlong_[kGrid * kGrid];  // which part of the crack each cell is nearest
   int segCount_ = 0;
+  Fork forks_[kMaxForks];  // Living: the laterals off the main crack, laid after it
+  int forkCount_ = 0;
+  int sideFlip_ = 0;
   const bool living_;
   Life life_ = Life::Growing;
   float grow_ = 0.0f;        // how far down the crack has grown, in `along` units (0 to 1)

@@ -48,7 +48,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   The beat patterns are 9 to 15 in `firmware/src/patterns/registry.cpp`.
 - Patterns 16 to 25 are for the owner's wife, Molly: nature, the sacred
   feminine, witchcraft, tantra, chakras, reiki and healing touch, the
-  Akashic records. Bardo (79), Faultline (80, update 22) and Living Faultline (81, update 23, the same class with `living` set: the crack grows, swells and heals) are hers too,
+  Akashic records. Bardo (79), Faultline (80, update 22) and Living Faultline (81, update 23, the same class with `living` set: the crack grows, swells and heals; its laterals are laid after the main crack so they can't use up its segments) are hers too,
   inspired by her Wild Unknown Archetypes cards: original drawings, not
   copies of the card art (the repo is public). They are in For Molly in
   the full build only, not the visualizers build (0 to 30). Design for her with organic, flowing shapes and soft,
@@ -356,3 +356,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-08 | Leg Lamp, New Year countdown and midnight pop-up (update 21) | 63.8% | 28.5% |
 | 2026-12-08 | Bardo and Faultline for Molly (update 22) | 66.2% | 28.6% |
 | 2026-12-08 | Living Faultline, sharing Faultline's buffers (update 23) | 66.3% | 28.6% |
+| 2026-12-08 | Living Faultline spreads wider, 700 crack segments (update 24) | 67.7% | 28.6% |
