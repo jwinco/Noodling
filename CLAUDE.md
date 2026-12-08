@@ -288,6 +288,12 @@ needs to sync to a DJ instead of listening.
   every kick and skips the bass line (120 Hz let a bass note through). It has
   not yet been tried in a real club. If it misses or doubles beats there,
   tune `BeatConfig` in `beat.h`.
+- The screen is OLED, so black is truly off (Justin's first rave test,
+  December 2026). A pattern that keeps a pure black background and doesn't
+  fill the whole screen makes the round edge vanish: the shapes look like
+  they float on the clothing. Prefer black (0, 0, 0) backgrounds over dark
+  tints, and keep full-screen fills for flashes and cues. Black pixels also
+  use no power.
 - Spin speed must not follow the beat or the volume: the owner found sudden
   spin surges jarring (December 2026). Rotation is steady; the beat drives
   colour, size, brightness and flashes. Patterns 9 to 25 were changed to
