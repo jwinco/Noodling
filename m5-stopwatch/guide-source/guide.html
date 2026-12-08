@@ -56,38 +56,38 @@ table.tight td, table.tight th { padding: 2px 6px; }
   </div>
   <p class="sub">For the M5Stack StopWatch. Built on Justin Belcher's open-source Stopwatch firmware
   (github.com/jkbelcher/Stopwatch). Free to install, free to change.</p>
-  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 15 · December 2026</p>
+  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 16 · December 2026</p>
 </div>
 
 <!-- what's new -->
 <div class="page">
-  <h2>What's new in update 15</h2>
+  <h2>What's new in update 16</h2>
   <p>Every update, with what's new, what changed and what was fixed, is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, in the m5-stopwatch folder), and every past copy of this guide is kept in its
   <b>guide-history</b> folder.</p>
   <h3>New</h3>
   <table class="tight">
-    <tr><td style="width:26%"><b>A new name</b></td><td>It's now the <b>Boise B14 Party Puck</b> ("Party Puck" for short), on the menu, About, this guide, the phone page and the installer</td></tr>
-    <tr><td><b>Lost lock</b></td><td>Choose an unlock code of A and B presses on the phone page. When the watch goes into lost mode it locks on the If Lost screen: whoever finds it can read who to return it to but can't use it</td></tr>
-    <tr><td><b>Unlocking</b></td><td>Press your code on the watch, or tap <b>Unlock my watch</b> on the phone page. Turning it off and on stays locked</td></tr>
-    <tr><td><b>Party mode</b></td><td>Optional: lock after 15, 30, 60 or 120 minutes lying still with no phone connected, even without a fall</td></tr>
-    <tr><td><b>New switches</b></td><td>Settings, Features: <b>Lost lock</b> (on) and <b>Party mode auto-lock</b> (off)</td></tr>
-    <tr><td><b>Phone page</b></td><td>A <b>Lost lock</b> section: save or clear the code, unlock, party mode, and whether the watch is locked</td></tr>
-    <tr><td><b>Phone commands</b></td><td><code>lockcode ABBA</code>, <code>unlock</code>, <code>autolock 30</code> for Bluetooth terminal apps</td></tr>
-    <tr><td><b>Guide</b></td><td>A step by step "If it falls off, or you lose it" page, and the lost-lock animation on GitHub</td></tr>
+    <tr><td style="width:26%"><b>The magnet base</b></td><td>Print files for a base that holds the watch, with four magnets glued in, and a backer disc
+      with four more that goes inside your shirt or jacket: they hold each other through the cloth</td></tr>
+    <tr><td><b>Renderings</b></td><td>Pictures of the finished Puck: from the front and back, taken apart, on a jacket, side on, a crew of five,
+      and a spinning animation on GitHub</td></tr>
+    <tr><td><b>Where to buy it</b></td><td>Links to the M5Stack store, M5Stack's page with its photos and specs, and its size drawing</td></tr>
+    <tr><td><b>Guide</b></td><td>Two new pages: "The Puck itself" and "Making the magnet base"</td></tr>
+    <tr><td><b>GitHub</b></td><td>A <b>hardware</b> folder: the print files, the program that makes them (change the fit or magnet size there),
+      the shopping list, steps, and the renderings</td></tr>
   </table>
   <h3>Changed</h3>
   <table class="tight">
-    <tr><td style="width:26%"><b>Bluetooth name</b></td><td>The watch now shows up as <b>Puck</b> and your name when you connect</td></tr>
-    <tr><td><b>Alerts</b></td><td>"Your Puck fell!", "Molly's Puck fell", "Your Puck locked itself"</td></tr>
-    <tr><td><b>If Lost screen</b></td><td>Says "Lost?" instead of "I fell off!" when party mode locked it; "Thank you!" sits beside a padlock when locked</td></tr>
-    <tr><td><b>Find</b></td><td>"WATCH FELL" now reads "WATCH LOST"</td></tr>
-    <tr><td><b>While locked</b></td><td>The phone page can only unlock, set the time or ask how the watch is set up; swarm cues don't play</td></tr>
+    <tr><td style="width:26%"><b>README and friends' guide</b></td><td>Open with a picture of the Puck and where to get the watch and the base</td></tr>
+    <tr><td><b>What you need</b></td><td>Now lists the magnet base, and a USB-C cable that carries data</td></tr>
   </table>
   <h3>Fixed</h3>
   <table class="tight">
-    <tr><td style="width:26%"><b>Guide</b></td><td>It didn't show where and how the If Lost screen comes up: the new step by step page does</td></tr>
+    <tr><td style="width:26%"><b>Guide</b></td><td>Never showed what the watch looks like as a whole, or how it is worn</td></tr>
   </table>
+  <h3>Update 15, just before</h3>
+  <p>The lost lock (an unlock code of A and B presses, Unlock on the phone page, party mode auto-lock), its two switches, and
+  the new name: the Boise B14 Party Puck.</p>
   <div class="foot"><span>Party Puck</span><span>2</span></div>
 </div>
 
@@ -125,6 +125,72 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="foot"><span>Party Puck</span><span>3</span></div>
 </div>
 
+<!-- the device -->
+<div class="page">
+  <h2>The Puck itself</h2>
+  <img src="../hardware/renders/party-puck-hero.png" style="width:100%;height:3.1in;object-fit:contain;background:#1d1b22;border-radius:10px;margin-bottom:8px">
+  <p>The Party Puck is an <b>M5Stack StopWatch</b> sitting in a <b>3D-printed base</b> with small neodymium magnets glued
+  into it. A second printed disc with its own magnets goes inside your shirt or jacket, and the two hold each other
+  through the cloth: no pin holes, and it comes off in a second.</p>
+  <table class="tight">
+    <tr><td style="width:24%"><b>The watch</b></td><td>M5Stack StopWatch, model C152, about US$45</td></tr>
+    <tr><td><b>Size</b></td><td>52 mm across, 15.5 mm thick (about a big poker chip), 39 g</td></tr>
+    <tr><td><b>Screen</b></td><td>1.75 inch round AMOLED touch screen, 466 x 466</td></tr>
+    <tr><td><b>Buttons</b></td><td>A (yellow, top left), B (blue, top right), power (red, lower left)</td></tr>
+    <tr><td><b>Inside</b></td><td>Microphone, 1 W speaker, motion sensor, clock, Wi-Fi, Bluetooth, 450 mAh battery, USB-C</td></tr>
+    <tr><td><b>Buy it</b></td><td><span class="link">shop.m5stack.com</span> (search "Stopwatch"); also DigiKey, Mouser, OpenELAB</td></tr>
+    <tr><td><b>Photos and specs</b></td><td><span class="link">docs.m5stack.com/en/core/StopWatch</span></td></tr>
+    <tr><td><b>The base</b></td><td>Print files and steps: the <b>hardware</b> folder on GitHub (github.com/jwinco/Noodling, m5-stopwatch)</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:8px">
+    <div><img src="../hardware/renders/party-puck-worn.jpg" style="width:100%;height:2.05in;object-fit:cover;border-radius:8px"><div class="cap">On a denim jacket</div></div>
+    <div><img src="../hardware/renders/party-puck-back.png" style="width:100%;height:2.05in;object-fit:cover;border-radius:8px"><div class="cap">From behind: magnets, screws, speaker slots</div></div>
+  </div>
+  <p class="small" style="margin-top:6px">These are renderings: the watch drawn to M5Stack's measurements, the base from the real print
+  files. Nobody has the watch in hand yet.</p>
+  <div class="foot"><span>Party Puck</span><span>4</span></div>
+</div>
+
+<!-- the magnet base -->
+<div class="page">
+  <h2>Making the magnet base</h2>
+  <div style="display:grid;grid-template-columns:2.6in 1fr;gap:18px;align-items:start">
+    <img src="../hardware/renders/party-puck-exploded.png" style="width:100%;border-radius:8px">
+    <div>
+      <h3 style="margin-top:0">What to get</h3>
+      <ul>
+        <li>The two print files, <b>party-puck-base.stl</b> and <b>party-puck-backer.stl</b>, from the hardware folder. Any 3D
+          printing shop or a friend's printer can do them.</li>
+        <li><b>8 neodymium disc magnets</b>, 10 mm across and 3 mm thick (N52 is strongest).</li>
+        <li>Two-part epoxy or superglue gel.</li>
+        <li>Optional: two <b>M2 screws</b>, 2 mm longer than the two in the back of the watch.</li>
+      </ul>
+      <h3>Printing</h3>
+      <p>PETG or PLA, 0.2 mm layers, 3 walls, 30% infill, flat side down, no supports. A bright colour shows round the
+      edge of the watch.</p>
+    </div>
+  </div>
+  <h3>Putting it together</h3>
+  <ol class="steps">
+    <li><b>Try the fit.</b> Press the watch into the base: it should go in firmly and stay in upside down.</li>
+    <li><b>Mark the magnets.</b> Stack all 8, and draw a line down one side of the stack.</li>
+    <li><b>Glue them in</b>: the base's four marked side down, the backer's four marked side up. Hold the two parts
+      together before the glue sets: they must snap together, not push apart.</li>
+    <li><b>Hold the watch in</b> with the longer screws through the base's two holes, or with a disc of strong double-sided
+      tape (3M VHB).</li>
+    <li><b>Wear it:</b> base outside, backer inside the cloth. USB-C stays free for charging. The slot at the top right
+      takes a thin safety cord.</li>
+  </ol>
+  <div class="grid3" style="margin-top:6px">
+    <div><img src="../hardware/renders/party-puck-parts.png" style="width:100%;border-radius:8px"><div class="cap">Base (upside down) and backer</div></div>
+    <div><img src="../hardware/renders/party-puck-side.png" style="width:100%;border-radius:8px"><div class="cap">The lip stays below the buttons</div></div>
+    <div><img src="../hardware/renders/party-puck-crew.png" style="width:100%;border-radius:8px"><div class="cap">A crew, a colour each</div></div>
+  </div>
+  <div class="box" style="font-size:9.5pt"><b>Good to know:</b> the base hasn't been printed or fitted yet, so expect to adjust the fit
+  once (the hardware folder says how). Keep strong magnets away from pacemakers, bank cards and small children.</div>
+  <div class="foot"><span>Party Puck</span><span>5</span></div>
+</div>
+
 <!-- 3 using the watch -->
 <div class="page">
   <h2>Using the watch</h2>
@@ -158,7 +224,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <p class="small">Brightness, dark or light theme, Silent (no pop-ups or cues), Bluetooth, Wi-Fi, 12 or 24 hour clock,
   start on the clock or the last app, <b>Features</b> (an on/off switch for each feature), <b>Show in menu</b> (hide groups),
   battery level, and About.</p>
-  <div class="foot"><span>Party Puck</span><span>4</span></div>
+  <div class="foot"><span>Party Puck</span><span>6</span></div>
 </div>
 
 <!-- 4 light shows -->
@@ -186,7 +252,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <li><b>Justin's Originals:</b> Orbits, Plasma, Disco Ball, VU Meter, Analog VU, Star Field, Name Plinko (your name
       bouncing down pegs), Tumble (a snow globe you shake) and Marble Maze (tilt the watch to roll the marble).</li>
   </ul>
-  <div class="foot"><span>Party Puck</span><span>5</span></div>
+  <div class="foot"><span>Party Puck</span><span>7</span></div>
 </div>
 
 <!-- 5 crew -->
@@ -208,7 +274,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="feat"><img class="watch" src="img/help.png"><div><h3>Help button</h3>
     Hold <b>A and B together</b> for 2 seconds. Every crew watch in range shows "(your name) NEEDS HELP" with how close you
     are, every 20 seconds and even on Silent, until you hold A and B again. Your own watch shows a red ring while it's on.</div></div>
-  <div class="foot"><span>Party Puck</span><span>6</span></div>
+  <div class="foot"><span>Party Puck</span><span>8</span></div>
 </div>
 
 <!-- swarm -->
@@ -240,7 +306,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="feat"><img class="watch" src="img/bees.png"><div><h3>Bees</h3>
     A swarm over a honeycomb: a dozen bees of your own, five more for each friend in range, and each friend as a big
     bee with their name. They burst outward on every beat. Shake to scatter them, touch to lead them, tilt to drift them.</div></div>
-  <div class="foot"><span>Party Puck</span><span>7</span></div>
+  <div class="foot"><span>Party Puck</span><span>9</span></div>
 </div>
 
 <!-- more swarm apps -->
@@ -268,7 +334,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td><b>Hot Potato</b></td><td>Tap <b>START</b> to hold it, tap or shake to throw it to a random friend. Nobody knows when
       it goes off; then every watch says who got burned</td></tr>
   </table>
-  <div class="foot"><span>Party Puck</span><span>8</span></div>
+  <div class="foot"><span>Party Puck</span><span>10</span></div>
 </div>
 
 <!-- features + flashlight -->
@@ -304,7 +370,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <p>In <b>Utilities</b>, or <b>hold A on the clock</b>. The whole screen white at full brightness, whatever your brightness setting. Tap for red, which
   keeps your eyes used to the dark; tap again for white. Brightness goes back to normal when you leave. Full white uses
   the most battery of anything, so don't leave it on.</p>
-  <div class="foot"><span>Party Puck</span><span>9</span></div>
+  <div class="foot"><span>Party Puck</span><span>11</span></div>
 </div>
 
 <!-- 6 safety -->
@@ -324,7 +390,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="feat"><img class="watch" src="img/breathe.png"><div><h3>Breathe and Meditate</h3>
     A lotus that opens and closes as you breathe (Calm, Box or 4-7-8), and a meditation timer from 1 to 30 minutes. These
     stay calm on purpose and ignore the music.</div></div>
-  <div class="foot"><span>Party Puck</span><span>10</span></div>
+  <div class="foot"><span>Party Puck</span><span>12</span></div>
 </div>
 
 <!-- lost and found, step by step -->
@@ -360,7 +426,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <b>Lost lock</b> section pick 15, 30, 60 or 120 minutes. The screen then says <b>Lost?</b>. Leave it off at home, where
     the watch sits on a desk. Both switches are in <b>Settings, Features</b>: <b>Lost lock</b> (on unless you switch it off)
     and <b>Party mode auto-lock</b> (off until you choose a time).</div></div>
-  <div class="foot"><span>Party Puck</span><span>11</span></div>
+  <div class="foot"><span>Party Puck</span><span>13</span></div>
 </div>
 
 <!-- 7 party and festival -->
@@ -388,7 +454,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <div class="feat" style="grid-template-columns:1.2in 1fr"><img class="watch" src="img/clock.png"><div><h3>The clock</h3>
       Time, date, battery, your camp, a countdown to sunrise or sunset, and the moon's phase.</div></div>
   </div>
-  <div class="foot"><span>Party Puck</span><span>12</span></div>
+  <div class="foot"><span>Party Puck</span><span>14</span></div>
 </div>
 
 <!-- 8 easter eggs + phone -->
@@ -413,7 +479,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td><b>Crew of 11</b></td><td>Eleven watches in range: THIS ONE GOES TO 11.</td></tr>
   </table>
   <div class="box">The <b>phone remote</b> has its own three pages next: connecting, then what every part of it does.</div>
-  <div class="foot"><span>Party Puck</span><span>13</span></div>
+  <div class="foot"><span>Party Puck</span><span>15</span></div>
 </div>
 
 
@@ -448,7 +514,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <div><img class="phone" src="phone/card12.png"><div class="cap">Lights: switch shows and brightness</div></div>
     <div><img class="phone" src="phone/card01.png"><div class="cap">From your watch: alerts while connected</div></div>
   </div>
-  <div class="foot"><span>Party Puck</span><span>14</span></div>
+  <div class="foot"><span>Party Puck</span><span>16</span></div>
 </div>
 
 <!-- phone 2 -->
@@ -480,7 +546,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     Type a place (up to 24 letters, like <code>9:00 &amp; Esplanade</code>) and tap <b>Send to the crew</b>. It pops up on
     every crew watch in range and stays in their Messages.
   </div></div>
-  <div class="foot"><span>Party Puck</span><span>15</span></div>
+  <div class="foot"><span>Party Puck</span><span>17</span></div>
 </div>
 
 <!-- phone: swarm and flashlight -->
@@ -500,7 +566,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <b>Flashlight on</b> turns your watch's screen white at full brightness. Tap the watch for red, again for white. On the
     watch itself, <b>hold A on the clock</b> does the same.
   </div></div>
-  <div class="foot"><span>Party Puck</span><span>16</span></div>
+  <div class="foot"><span>Party Puck</span><span>18</span></div>
 </div>
 
 <!-- phone 3 -->
@@ -521,7 +587,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="pfeat sm xs"><img class="phone" src="phone/card11.png"><div>
     <h3>Sunrise and sunset</h3>Tap <b>Use my location</b> once where you are (for example when you arrive at Burning
     Man) and allow it. The clock then counts down to the next sunrise or sunset there.</div></div>
-  <div class="foot"><span>Party Puck</span><span>17</span></div>
+  <div class="foot"><span>Party Puck</span><span>19</span></div>
 </div>
 
 <!-- phone 4 -->
@@ -553,7 +619,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   </div></div>
   <div class="box">Everything you save on the phone page is kept on the watch, so it doesn't need the phone at the
   show. Only Find my watch, alerts and flight following need the page open.</div>
-  <div class="foot"><span>Party Puck</span><span>18</span></div>
+  <div class="foot"><span>Party Puck</span><span>20</span></div>
 </div>
 <!-- 9 getting it -->
 <!-- everything at a glance: the watch -->
@@ -591,7 +657,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Battery</td><td>Battery level, and whether it's charging</td></tr>
     <tr><td>About</td><td>Party Puck, on Justin Belcher's Stopwatch</td></tr>
   </table>
-  <div class="foot"><span>Party Puck</span><span>19</span></div>
+  <div class="foot"><span>Party Puck</span><span>21</span></div>
 </div>
 
 <!-- everything at a glance: buttons, automatic things, phone -->
@@ -639,14 +705,15 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Boise flight</td><td>Flight number, start following, hotspot Wi-Fi details</td></tr>
     <tr><td>Ear guard</td><td>One-time setup for ear warnings</td></tr>
   </table>
-  <div class="foot"><span>Party Puck</span><span>20</span></div>
+  <div class="foot"><span>Party Puck</span><span>22</span></div>
 </div>
 
 <div class="page">
   <h2>Getting it on your watch</h2>
   <h3>What you need</h3>
   <ul>
-    <li>An <b>M5Stack StopWatch</b> (model C152) and its USB-C cable.</li>
+    <li>An <b>M5Stack StopWatch</b> (model C152) and a USB-C cable that carries data.</li>
+    <li>To wear it: the printed magnet base (see "Making the magnet base").</li>
     <li>A computer with <b>Chrome or Edge</b> (Windows, Mac or Linux).</li>
     <li>Your phone, for the remote (Bluefy on iPhone).</li>
   </ul>
@@ -678,6 +745,6 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="box"><b>Credits:</b> Party Puck is built on <b>Justin Belcher's</b> Stopwatch firmware, which did the hard
   parts: the app, the simulator, the original nine patterns, Tumble's physics and Marble Maze. Molly's patterns, Breathe
   and Meditate are for Molly. Flight positions come from adsb.lol, a free community feed. Open source under the MIT licence.</div>
-  <div class="foot"><span>Party Puck</span><span>21</span></div>
+  <div class="foot"><span>Party Puck</span><span>23</span></div>
 </div>
 </body></html>

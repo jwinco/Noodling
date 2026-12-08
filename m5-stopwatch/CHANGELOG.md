@@ -13,6 +13,42 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 16 - 8 December 2026: the Puck itself, and its magnet base
+
+Guide: [guide-history/Party-Puck-Guide-update-16.pdf](guide-history/Party-Puck-Guide-update-16.pdf) (23 pages)
+
+**New**
+- **The magnet base:** print files for a base that holds the watch, with
+  four 10 x 3 mm neodymium magnets glued into its underside, and a backer
+  disc with four more that goes inside your shirt or jacket. They hold each
+  other through the cloth. The base has room for the watch's raised
+  speaker, slots to let the sound out, holes for two M2 screws into the
+  watch's own screw holes, a thumb notch to lever the watch out, and a slot
+  for a safety cord. Drawn from M5Stack's size drawing; not printed yet.
+- `hardware/make_base.py` makes both print files; the fit, lip height,
+  magnet size and places are settings at the top.
+- **Renderings of the finished Puck:** from the front, from behind, taken
+  apart, on a denim jacket, side on, the two printed parts, a crew of five
+  in different colours, and a spinning GIF (`hardware/renders/`). They use
+  the real print files and the watch's real screens from the simulator.
+- **Where to buy it and what it is:** links to the M5Stack store (about
+  US$45), M5Stack's page with its photos and specs, its size drawing, and
+  Mouser; the watch's size, weight, buttons, ports and parts.
+- `hardware/README.md`: the shopping list, print settings, how to put it
+  together (with how to get the magnets facing the right way), and safety
+  notes on strong magnets.
+- Guide: two new pages, "The Puck itself" and "Making the magnet base".
+
+**Changed**
+- The README and the friends' guide open with a picture of the Puck and
+  where to get the watch and the base.
+- "What you need" (friends' guide and PDF) lists the magnet base and a
+  USB-C cable that carries data.
+
+**Fixed**
+- The guide never showed what the watch looks like as a whole or how it is
+  worn.
+
 ## Update 15 - 7 December 2026: the lost lock, and a new name
 
 Guide: [guide-history/Party-Puck-Guide-update-15.pdf](guide-history/Party-Puck-Guide-update-15.pdf) (21 pages)

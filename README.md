@@ -13,4 +13,5 @@ Random creations.
 | Just the visualizers | [Visualizers only](m5-stopwatch/README.md#visualizers-only), with its Windows simulator |
 | The full build | [Party Puck](m5-stopwatch/README.md#party-puck-the-full-build), with its Windows simulator |
 | To set up a friend's watch | [The guide for friends](m5-stopwatch/FRIENDS.md) |
+| The device and its magnet base | [hardware/](m5-stopwatch/hardware/): where to buy the watch, renderings of the finished Puck, and the base's print files |
 | To build or change it | [For builders](m5-stopwatch/README.md#for-builders) |

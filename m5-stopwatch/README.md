@@ -8,6 +8,14 @@ party tools for friends who all have these watches.
 Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch)
 (MIT licence). Everything here stands on his work; see [Credits](#credits).
 
+![The Party Puck: the watch in its printed magnet base](hardware/renders/party-puck-hero.png)
+
+**The device:** an M5Stack StopWatch (about US$45, 52 mm across, 15.5 mm
+thick, 39 g) in a 3D-printed base with neodymium magnets, which holds it to
+your clothes through the cloth. [hardware/](hardware/) has the links to buy
+the watch, M5Stack's photos and size drawing, renderings of the finished
+Puck, and the print files for the base.
+
 **For friends:** the illustrated guide, [Party-Puck-Guide.pdf](Party-Puck-Guide.pdf),
 covers every feature with screenshots and how to set it up.
 

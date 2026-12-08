@@ -142,6 +142,16 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   everything people read: docs, guide, phone page, installer, the home
   menu title, About, and the Bluetooth name ("Puck <name>"). Code still says
   Totem in places (`TOTEM_VISUALIZERS_ONLY`, comments); leave those.
+- **Hardware** (update 16): `m5-stopwatch/hardware/` holds the magnet base
+  the owner will wear it with (a 3D-printed base with neodymium magnets, and
+  a backer inside the clothing). `make_base.py` (manifold3d + trimesh) writes
+  the two STL files from M5Stack's size drawing (51.95 x 15.5 mm, M2 screws
+  40 mm apart on the back, raised speaker grille at the top of the back).
+  `render/` renders the Puck with three.js in Playwright (`node render.js`,
+  `python3 make_gif.py`; it serves `m5-stopwatch/` over a local web server).
+  M5Stack's own product photos are linked, not copied. M5Stack's docs need
+  `docs.m5stack.com` and `m5stack-doc.oss-cn-shenzhen.aliyuncs.com`, allowed
+  on the "Noodling (M5Stack docs)" cloud environment.
 - **Lost lock** (update 15): `fx/lock.h` (unlock code of 4 to 8 A/B presses,
   `CodeEntry`, `autoLockDue`). When lost mode starts and the Lost lock
   switch is on and a code is set (phone `lockcode ABBA`), `Party::lock`
