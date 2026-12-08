@@ -115,3 +115,15 @@ Clock: calm, no music.
   counts right when worn (both were only tried with simulated motion).
 - The light theme of the clock and menus outdoors, and whether the menus'
   small detail text is readable on the watch.
+
+## Santa Rampage shows (58 to 69, update 19)
+
+Built to the same rules: steady spins (the ornament, the strands, the candy
+cane and the sweater scroll never speed up with the music), the kick drives
+size, brightness and flashes, and phrase changes come every 4, 8 or 16 beats
+(the box pops every 8, the ornament changes colour every 16, the sweater
+swaps red and green every 4). They share `RampageShow`, which ticks softly
+every 0.6 s when there is no beat, so they stay alive in a quiet room.
+Still to check on the real watch: Ugly Sweater draws about 700 rounded
+squares a frame and Disco Ornament about 200 facets, the heaviest of the
+twelve; the Snow Globe's snow on a real shake.

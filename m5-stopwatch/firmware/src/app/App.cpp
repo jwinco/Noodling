@@ -9,6 +9,7 @@
 #include "os/AppKit.h"
 #include "os/Theme.h"
 #include "patterns/registry.h"
+#include "patterns/rampage/RampageCues.h"
 #include "platform/Platform.h"
 
 namespace {
@@ -50,7 +51,7 @@ enum SettingRow {
 // doesn't like it or it misbehaves.
 enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
-  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatEggs, kFeatureRows
+  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatEggs, kFeatureRows
 };
 }  // namespace
 
@@ -228,6 +229,9 @@ void App::fillSettings() {
                   0.62f);
     std::snprintf(text, sizeof(text), "On - locks after %d min still", info.autoLockMinutes);
     menu_.setItem(kFeatAuto, "Party mode auto-lock", info.autoLock ? text : "Off", 0.70f);
+    menu_.setItem(kFeatRampage, "Rampage cues", onOff(info.rampageCues, "On - Ho Ho Ho, Snowstorm, ..."), 0.98f);
+    menu_.setItem(kFeatMistletoe, "Mistletoe", onOff(info.mistletoe, "On - drops on two close Pucks"), 0.36f);
+    menu_.setItem(kFeatSpicy, "Spicy dares", info.spicyDares ? "On - naughty deck in" : "Off - mild dares only", 0.94f);
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
   }
@@ -333,6 +337,9 @@ void App::menuPicked(int row) {
       case kFeatTorch: party_.setFeature(Party::Feature::FlashlightKey, !info.flashlightKey); break;
       case kFeatLock: party_.setFeature(Party::Feature::LostLock, !info.lostLock); break;
       case kFeatAuto: party_.setFeature(Party::Feature::AutoLock, !info.autoLock); break;
+      case kFeatRampage: party_.setFeature(Party::Feature::RampageCues, !info.rampageCues); break;
+      case kFeatMistletoe: party_.setFeature(Party::Feature::Mistletoe, !info.mistletoe); break;
+      case kFeatSpicy: party_.setFeature(Party::Feature::SpicyDares, !info.spicyDares); break;
       case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
       default: break;
     }
@@ -579,6 +586,10 @@ void App::drawSwarmCue() {
   const PartyInfo& info = party_.info();
   if (info.cue == 0) return;
   const fx::Cue cue = static_cast<fx::Cue>(info.cue);
+  if (info.cue > fx::kBasicCueCount) {  // the Santa Rampage's cues draw themselves
+    rampage::drawCue(canvas_, info);
+    return;
+  }
   const fx::CueLook look = fx::cueLook(cue, info.cueAge, info.cueRank, info.cueSize);
   const float cx = canvas_.width() * 0.5f, cy = canvas_.height() * 0.5f;
   const float R = cx < cy ? cx : cy;

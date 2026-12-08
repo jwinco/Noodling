@@ -104,6 +104,22 @@ Under **Wellness**. They're calm on purpose and ignore the music.
   30 minutes, then the middle to begin (and to pause). At the end a lotus
   blooms and the screen gently brightens. The watch makes no sound.
 
+## Santa Rampage (Saturday, December 19th)
+
+Two groups at the top of the home menu. **Santa Rampage**: **Rampage**
+(countdown, which bar and when the sleigh leaves, who's here and who's
+missing, the Hot Santa Rave lineup; tap to change page), **North Pole**
+(cues for every crew Puck: Ho Ho Ho, Snowstorm, Sleigh's leaving, Spell it
+out, Rudolph, Naughty or Nice), **Mistletoe** (drops when two crew Pucks
+showing it come close: your call, ask first; a tap waves it off),
+**Naughty-o-meter**, **Naughty Dares** (shake for a dare, hold for Secret
+Santa) and **Lump of Coal** (hot potato: the loser buys a round or takes a
+dare). **Naughty Lights**: twelve Christmas light shows, from Dick in a Box
+to Reindeer Stampede. The phone page's **North Pole Control** card sends the
+same cues, plus "3, 2, 1, Snowstorm" for the drop. Ten minutes before each
+move, every Puck says "Sleigh leaves in 10!". Don't want some of it?
+Settings, Features: **Rampage cues**, **Mistletoe**, **Spicy dares**.
+
 ## Your crew
 
 Everyone in your crew types the **same crew code** on the phone page (it

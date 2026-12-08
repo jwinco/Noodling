@@ -9,7 +9,7 @@
 namespace {
 
 // Each button's colour; Colour's turns.
-constexpr float kHues[fx::kCueCount] = {0.92f, 0.55f, 0.0f, 0.07f, 0.13f, 0.0f};
+constexpr float kHues[fx::kBasicCueCount] = {0.92f, 0.55f, 0.0f, 0.07f, 0.13f, 0.0f};
 
 float colourHue(float time) { return time * 0.08f - std::floor(time * 0.08f); }
 
@@ -40,7 +40,7 @@ void SwarmPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   };
 
   if (touches_.tap()) {
-    for (int i = 0; i < fx::kCueCount; ++i) {
+    for (int i = 0; i < fx::kBasicCueCount; ++i) {
       float x, y;
       spot(i, &x, &y);
       const float dx = touches_.x() - x, dy = touches_.y() - y;
@@ -64,7 +64,7 @@ void SwarmPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
   os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.0f, 0.7f), line, cx, cy - R * 0.53f);
 
-  for (int i = 0; i < fx::kCueCount; ++i) {
+  for (int i = 0; i < fx::kBasicCueCount; ++i) {
     float x, y;
     spot(i, &x, &y);
     const fx::Cue cue = static_cast<fx::Cue>(i + 1);

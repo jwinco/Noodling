@@ -39,3 +39,21 @@ Still open, smaller follow-ons:
   rather than after a hidden time.
 - **Fireflies on any pattern:** blink the whole screen's edge in step with
   the crew's fireflies whatever pattern is showing.
+
+## Santa Rampage, still to build (December 2026)
+
+Built in update 19: the route, North Pole cues, Mistletoe, Naughty-o-meter,
+Naughty Dares, Lump of Coal and twelve light shows. Not yet:
+
+- **Pick Your Character**: Santa, Mrs Claus, Elf, Abominable Snowman,
+  Reindeer, Krampus, Gingerbread, Grinch. Your Puck takes its colours and
+  icon, and friends' radar shows your character (needs a crew message field).
+- **Holiday magnet bases**: candy-cane stripes, an ornament cap with a loop,
+  a little Santa hat or antlers that clip on top.
+- **December mode**: snow falling on the clock all month and a countdown to
+  the Rampage under the date.
+- **Present Swap**: tap two Pucks together to trade a costume sticker;
+  collect one of each.
+- **Elf on the Shelf**: one Puck is secretly the elf; everyone hunts it with
+  hot and cold.
+- **Rave schedule** pushed from the organisers' phone to every Puck.

@@ -32,7 +32,10 @@
 //   shout                   this watch strobes, to be found
 //   swarm pulse             a swarm cue for the whole crew (fx/swarm.h): pulse,
 //                           wave, countdown, lighters, bees, or colour and a
-//                           hue from 0 to 255 ("swarm colour 170")
+//                           hue from 0 to 255 ("swarm colour 170"); the
+//                           Santa Rampage's hohoho, snowstorm, sleigh,
+//                           spell and a word number ("swarm spell 1" for
+//                           RAMPAGE), rudolph and naughty with any number
 //   lockcode ABBA           the lost lock's unlock code: 4 to 8 presses of A and
 //                           B (fx/lock.h); "lockcode" alone clears it
 //   unlock                  unlocks a locked watch

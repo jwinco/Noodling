@@ -7,6 +7,7 @@
 #include "fx/color.h"
 #include "fx/sky.h"
 #include "patterns/Pattern.h"
+#include "fx/rampage.h"
 #include "fx/swarm.h"
 #include "patterns/registry.h"
 #include "platform/Platform.h"
@@ -30,9 +31,10 @@ constexpr char kFallKey[] = "fallOn";
 constexpr char kCrewAlertsKey[] = "crewAlr";
 constexpr char kSaverKey[] = "saver";
 // The features that can be switched off, in Party::Feature order.
-constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto"};
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0};  // party mode starts off
-constexpr int kFeatureCount = 9;
+constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
+                                        "fRamp", "fMistle", "fSpicy"};
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1};  // party mode starts off
+constexpr int kFeatureCount = 12;
 constexpr char kLockCodeKey[] = "lockCode";
 constexpr char kLockedKey[] = "locked";
 constexpr char kAutoMinKey[] = "autoMin";
@@ -124,6 +126,7 @@ void Party::begin(const char* name, uint16_t pattern) {
   flightWatch_.reset();
 
   info_.crew = &crew_;
+  info_.roster = &roster_;
   info_.ears = &ears_;
   info_.dance = &dance_;
   info_.sets = &sets_;
@@ -205,6 +208,9 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::FlashlightKey: info_.flashlightKey = on; break;
     case Feature::LostLock: info_.lostLock = on; break;
     case Feature::AutoLock: info_.autoLock = on; break;
+    case Feature::RampageCues: info_.rampageCues = on; break;
+    case Feature::Mistletoe: info_.mistletoe = on; break;
+    case Feature::SpicyDares: info_.spicyDares = on; break;
   }
 }
 
@@ -212,6 +218,7 @@ void Party::setFeature(Feature feature, bool on) {
   setFeatureField(feature, on);
   platform::saveSetting(kFeatureKeys[static_cast<int>(feature)], on ? 1 : 0);
   if (feature == Feature::SwarmCues && !on) info_.cue = 0;
+  if (feature == Feature::RampageCues && !on && info_.cue > fx::kBasicCueCount) info_.cue = 0;
   if (feature == Feature::HelpButton && !on && info_.helpOn) toggleHelp();
   if (feature == Feature::LostScreen && !on && info_.lostMode) found();
 }
@@ -396,6 +403,7 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
 
   runFlight(dt, showing.usesInternet());
   runSky();
+  runRampage(dt);
 
   // Timers run whatever is showing.
   if (timers_.update(dt) > 0) {
@@ -445,6 +453,7 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
 // asks for.
 void Party::playCue(int cue, int hue, float age, const char* from) {
   if (cue <= 0 || cue > fx::kCueCount || info_.locked) return;
+  if (cue > fx::kBasicCueCount && !info_.rampageCues) return;
   std::snprintf(cueFrom_, sizeof(cueFrom_), "%s", from);
   info_.cue = cue;
   info_.cueHue = hue;
@@ -514,12 +523,14 @@ void Party::runSwarm(float dt, uint16_t patternIndex) {
   if (potato.game == potatoGame_ && potatoPlaying_ && !potato.playing() && info_.swarmCues) {
     const char* who = crew_.potatoHolder();
     char line[40];
+    const bool coal = patternIndex == kCoalApp;  // the same game, dressed as a lump of coal
+    const char* thing = coal ? "the coal" : "the hot potato";
     if (std::strcmp(who, "You") == 0) {
-      std::snprintf(line, sizeof(line), "You got the hot potato!");
+      std::snprintf(line, sizeof(line), "You got %s!", thing);
     } else {
-      std::snprintf(line, sizeof(line), "%s got the hot potato!", who[0] != '\0' ? who : "Someone");
+      std::snprintf(line, sizeof(line), "%s got %s!", who[0] != '\0' ? who : "Someone", thing);
     }
-    showAlert("BOOM!", line, fx::hsv565(0.05f, 0.95f, 1.0f));
+    showAlert(coal ? "NAUGHTY!" : "BOOM!", line, fx::hsv565(0.05f, 0.95f, 1.0f));
   }
   potatoGame_ = potato.game;
   potatoPlaying_ = potato.playing();
@@ -708,6 +719,21 @@ void Party::hearCrew(float dt) {
 // --------------------------------------------------------------- sky ---
 
 // Sunrise, sunset, the moon and the special days, worked out once a minute.
+// Santa Rampage: who in the crew has been seen tonight, and a warning ten
+// minutes before the sleigh leaves each bar.
+void Party::runRampage(float dt) {
+  roster_.update(dt, crew_);
+  if (info_.timeKnown) {
+    int stop = 0;
+    if (lastLocal_ != 0 && info_.rampageCues && fx::sleighWarning(lastLocal_, info_.localSeconds, 10, &stop)) {
+      char line[40];
+      std::snprintf(line, sizeof(line), "Next: %s", fx::routeStop(stop + 1).name);
+      showAlert("Sleigh leaves in 10!", line, fx::hsv565(0.98f, 0.9f, 1.0f));
+    }
+    lastLocal_ = info_.localSeconds;
+  }
+}
+
 void Party::runSky() {
   if (!info_.timeKnown || info_.minute == skyMinute_) return;
   skyMinute_ = info_.minute;

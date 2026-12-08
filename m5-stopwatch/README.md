@@ -180,6 +180,56 @@ Easter eggs.
 | ![Hot Potato](previews/totem-os/hot-potato.gif) | |
 | **Hot Potato**: Molly starts it, throws it here, and it burns this watch. | |
 
+### Santa Rampage
+
+For **Boise Santa Rampage** on **Saturday, December 19th, 2026**: the
+costumed bar crawl (Pengilly's Saloon at 7:30, Neurolux at 9:00) that ends at
+the **Hot Santa Rave** in the Shrine Social Club basement (10:30 to 2:30: N2N,
+Leo Summers, LEGZ b2b SISO, DEEVEAUX b2b Chad Clubb; a fundraiser for the
+Idaho Burners Alliance). Two groups sit at the top of the home menu: **Santa
+Rampage** (the tools) and **Naughty Lights** (twelve light shows). Everything
+hits on the kick.
+
+| | |
+|---|---|
+| ![Rampage](previews/santa-rampage/rampage.gif) | ![North Pole](previews/santa-rampage/north-pole.gif) |
+| **Rampage**: the countdown, then which bar, when the sleigh leaves, who's here and who's missing, the lineup. | **North Pole**: the Rampage cues for every crew Puck. |
+| ![Rampage cues](previews/santa-rampage/rampage-cues.gif) | ![Mistletoe](previews/santa-rampage/mistletoe.gif) |
+| **The cues**: Ho Ho Ho, Snowstorm, Sleigh's leaving, Spell it out, Rudolph, Naughty or Nice. | **Mistletoe**: Molly holds hers up too, comes close, and it drops. |
+| ![Naughty-o-meter](previews/santa-rampage/naughty-o-meter.gif) | ![Naughty Dares](previews/santa-rampage/naughty-dares.gif) |
+| **Naughty-o-meter**: dance harder, get naughtier; tap to be judged. | **Naughty Dares**: shake for a dare; hold for Secret Santa. |
+| ![Lump of Coal](previews/santa-rampage/lump-of-coal.gif) | |
+| **Lump of Coal**: Hot Potato with Krampus's coal. Whoever's left holding it buys a round or takes a dare. | |
+
+| # | App | What it does |
+|---|---|---|
+| 70 | [Rampage](previews/santa-rampage/rampage.gif) | Tap through three pages. **The route**: a countdown to the night, then "Stop 2 of 3: Neurolux, sleigh leaves in 12m", with the three bars and their times. **The crew**: "7 of 10 elves here", who's missing and for how long (it remembers everyone it heard tonight), and a big **SLEIGH'S LEAVING** button that rallies every crew Puck. **The rave**: the lineup and times. Ten minutes before each move, every Puck pops up "Sleigh leaves in 10!" by itself. |
+| 71 | [North Pole](previews/santa-rampage/north-pole.gif) | Six buttons, each a cue every crew Puck in range does at once: **Ho Ho Ho** (three big HOs), **Snowstorm** (a white strobe and a blizzard, for the drop), **Sleigh!** (red and green "SLEIGH'S LEAVING", with the next bar's name), **Spell** (line the crew up: each Puck shows one letter of HOHOHO, RAMPAGE, NAUGHTY, SANTA, XMAS, SLEIGH, BOISE or B14; the button shows the next word), **Rudolph** (a red nose races round the crew, slows and stops on one Puck: they lead) and **Naughty?** (every Puck gets a verdict: NAUGHTY with horns or NICE with a halo). |
+| 72 | [Mistletoe](previews/santa-rampage/mistletoe.gif) | A sprig of mistletoe swaying on the beat. When someone in the crew also has Mistletoe open and comes right up close, it drops on both screens with floating hearts: "You and Molly. Kiss, hug or high five: your call. Ask first." A tap waves it off with them for two minutes. |
+| 73 | [Naughty-o-meter](previews/santa-rampage/naughty-o-meter.gif) | A dial from NICE to NAUGHTY that climbs as you dance and the music hits, from Angelic to Krampus-level. Tap and Santa judges you. |
+| 74 | [Naughty Dares](previews/santa-rampage/naughty-dares.gif) | Shake or tap for a dare card: 16 bar-friendly ones, plus 16 spicy ones (marked SPICY) unless **Spicy dares** is off. Hold the screen for Secret Santa roulette: it spins through everyone in the crew tonight and picks who chooses the next dare. |
+| 75 | [Lump of Coal](previews/santa-rampage/lump-of-coal.gif) | The Hot Potato game with a glowing lump of coal. Whoever holds it when it goes off is NAUGHTY: buy a round or take a dare. |
+
+| # | Light show | On the beat |
+|---|---|---|
+| 58 | [Dick in a Box](previews/santa-rampage/dick-in-a-box.gif) | A red present with a gold bow bouncing on the kick, little presents going round. Every eighth beat the lid blows off and the gift pops out, censored, with "DICK IN A BOX" in lights. |
+| 59 | [Disco Ornament](previews/santa-rampage/disco-ornament.gif) | A mirror-ball Christmas bauble turning, its facets glinting on the kick and throwing flecks of light. A new colour every 16 beats. |
+| 60 | [Yule Log Inferno](previews/santa-rampage/yule-log-inferno.gif) | A log fire that roars up on each kick, sparks flying. |
+| 61 | [Snow Globe Rave](previews/santa-rampage/snow-globe-rave.gif) | A Boise snow globe: the kick blasts the snow up and it settles in the breakdowns. Shake the watch to stir it too. |
+| 62 | [Light Strand](previews/santa-rampage/light-strand.gif) | Big old-fashioned bulbs on a sagging wire, chasing round on the beat, an inner strand turning the other way. |
+| 63 | [Candy Cane Hypno](previews/santa-rampage/candy-cane-hypno.gif) | A peppermint spiral turning steadily, its stripes swelling on the kick; mint green joins every 16 beats. |
+| 64 | [Krampus Eyes](previews/santa-rampage/krampus-eyes.gif) | Krampus's slit eyes and horns, a grin that bares its teeth on the kick, and eyes opening in the dark all round. "been naughty?" |
+| 65 | [Grinch Heart](previews/santa-rampage/grinch-heart.gif) | The Grinch's heart grows one size a beat, three sizes, then bursts into little hearts. |
+| 66 | [Ugly Sweater](previews/santa-rampage/ugly-sweater.gif) | Knitted bands of reindeer, snowflakes, trees and hearts scrolling by; red and green trade places every four beats. |
+| 67 | [Santa's Belly](previews/santa-rampage/santas-belly.gif) | Santa's belly, belt and buckle, jiggling on every bass hit. HO HO HO. |
+| 68 | [Reindeer Stampede](previews/santa-rampage/reindeer-stampede.gif) | Six reindeer and the sleigh across a moonlit sky, galloping in time with the music, Rudolph's nose glowing on the kick. |
+| 69 | [Unwrap Me](previews/santa-rampage/unwrap-me.gif) | A present that unwraps a little each beat, ribbon sliding off, bow coming undone, until it bursts: XOXO. |
+
+**North Pole Control** on the phone page has the same cues as big buttons,
+plus "3, 2, 1, Snowstorm" for the drop, so the DJ booth can fire them at
+every Puck in range of the phone's watch. The watch radio reaches tens of
+metres, less through a packed crowd; Pucks further off miss it.
+
 ### How to use it
 
 | On | Tap the screen | Press B (top right) or A | Hold B | Hold A |
@@ -197,6 +247,8 @@ clock; Settings can make it start on the last app instead.
 | Group | What's in it |
 |---|---|
 | Clock | Time and date |
+| Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
+| Naughty Lights | The twelve Rampage light shows, 58 to 69 |
 | Beat Shows | Patterns 9 to 15 |
 | Just for Fun | The Burn, Banana, Hot Dog, Eye |
 | For Molly | Patterns 16 to 25 |
@@ -244,6 +296,9 @@ turn it off or on again. All are remembered when the watch turns off.
 | Flashlight shortcut | Holding A on the clock opens the menu instead of the Flashlight |
 | Lost lock | Lost mode no longer locks the watch, even with an unlock code set |
 | Party mode auto-lock | Off to start. On, the watch locks after lying still with no phone connected for the time chosen on the phone page (15 to 120 minutes) |
+| Rampage cues | Friends' Santa Rampage cues (Ho Ho Ho, Snowstorm, ...) and the "Sleigh leaves in 10" pop-ups no longer play on your watch |
+| Mistletoe | Mistletoe never drops on your watch, whoever comes close |
+| Spicy dares | Naughty Dares deals only the bar-friendly deck |
 | Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
 
 The top row of the clock and menus shows Bluetooth, Wi-Fi, how many of the

@@ -21,8 +21,16 @@ enum class Cue : uint8_t {
   Lighters,   // everyone opens the Lighter
   Bees,       // everyone opens the Bees
   Colour,     // everyone glows the same colour for a few seconds
+  // Santa Rampage (fx/rampage.h; drawn by patterns/rampage/RampageCues.cpp):
+  HoHoHo,     // HO HO HO in big letters, three flashes together
+  Snowstorm,  // a white strobe and a blizzard: for the drop
+  Sleigh,     // "the sleigh is leaving": rally the crew to the next bar
+  Spell,      // each watch shows one letter of a word, in the crew's order
+  Rudolph,    // a red nose goes round the crew and stops on one: they lead
+  Naughty,    // every watch gets a verdict: NAUGHTY or NICE
 };
-constexpr int kCueCount = 6;  // not counting None
+constexpr int kCueCount = 12;      // not counting None
+constexpr int kBasicCueCount = 6;  // the Swarm app's six; the rest are the Rampage's
 
 // The cue's name on buttons and in pop-ups ("Pulse"), and the word the phone
 // page sends for it ("pulse").
@@ -30,7 +38,8 @@ const char* cueName(Cue cue);
 const char* cueWord(Cue cue);
 
 // Reads a phone word ("pulse", "wave", "countdown", "lighters", "bees",
-// "colour" or "color"). Returns false for anything else.
+// "colour" or "color", "hohoho", "snowstorm", "sleigh", "spell", "rudolph",
+// "naughty"). Returns false for anything else.
 bool parseCue(const char* word, Cue* cue);
 
 // How a cue looks `age` seconds after it started, on the watch at `rank` in a

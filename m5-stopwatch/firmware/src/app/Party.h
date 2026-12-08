@@ -12,6 +12,7 @@
 #include "fx/flight.h"
 #include "fx/lock.h"
 #include "fx/party.h"
+#include "fx/rampage.h"
 #include "fx/timers.h"
 #include "patterns/PartyInfo.h"
 
@@ -95,7 +96,8 @@ class Party {
   void setBatterySaver(bool on);
   // Switches a feature on or off (Settings, Features), and saves it.
   enum class Feature {
-    SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock
+    SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
+    RampageCues, Mistletoe, SpicyDares
   };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }
@@ -120,6 +122,7 @@ class Party {
   void hearCrew(float dt);
   void addToInbox(const char* name, const char* text);
   void runSky();
+  void runRampage(float dt);
   void loadLost();
   void splitLost();
   void loadBounces();
@@ -177,6 +180,8 @@ class Party {
   float sincePhone_ = 0.0f;   // seconds since a phone was last connected
   uint32_t seed();
   fx::FireflyClock firefly_;
+  fx::Roster roster_;
+  int64_t lastLocal_ = 0;
   uint16_t lastShowing_ = 0xFFFF;
   uint32_t declinedLeader_ = 0;  // the leader whose lead was left by hand
   uint16_t declinedLeads_ = 0;   // and their lead count then

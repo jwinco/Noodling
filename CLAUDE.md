@@ -156,6 +156,29 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   M5Stack's own product photos are linked, not copied. M5Stack's docs need
   `docs.m5stack.com` and `m5stack-doc.oss-cn-shenzhen.aliyuncs.com`, allowed
   on the "Noodling (M5Stack docs)" cloud environment.
+- **Santa Rampage** (update 19, December 2026): Boise's costumed bar crawl
+  the owner's crew puts on each December, ending at the Hot Santa Rave they
+  host (Shrine Social Club basement; a fundraiser for the Idaho Burners
+  Alliance). The owner wants it sexy, edgy, goofy and fun, "as sexy and
+  edgy as you want", and the venue's rule is respect and zero tolerance
+  for creeps: so Mistletoe and the dares say "ask first". Everything is in
+  `firmware/src/patterns/rampage/` (a folder of its own, as asked):
+  `RampageShows.*` (light shows 58 to 69 on a shared `RampageShow` base that
+  ticks softly in silence), `RampageApps.*` (Rampage 70, North Pole 71,
+  Mistletoe 72, Naughty-o-meter 73, Naughty Dares 74), `RampageCues.cpp`
+  (how cues 7 to 12 look; `App::drawSwarmCue` hands them over) and
+  `xmas.h` (drawing helpers). Lump of Coal (75) is `PotatoPattern(true)`.
+  The tested logic is `lib/fx_core/src/fx/rampage.h`: the route and its
+  times (change `kStops` and the date there for next year), the
+  "sleigh leaves in 10" warning, the crew `Roster` (everyone heard tonight,
+  kept in `Party` and `PartyInfo::roster`), the dares decks, Spell words,
+  Rudolph and the verdicts. The new cues are `fx::Cue` 7 to 12
+  (`kBasicCueCount` is the Swarm app's six); the cue's hue byte carries the
+  Spell word or the Rudolph/verdict number. Feature switches: Rampage cues,
+  Mistletoe, Spicy dares (`fRamp`, `fMistle`, `fSpicy`). The owner asked
+  for "Dick in a Box" (58) by name: the gift pops out censored as an
+  eggplant; no song lyrics. Ideas not built yet: Pick Your Character,
+  holiday magnet bases, December snow on the clock.
 - **Lost lock** (update 15): `fx/lock.h` (unlock code of 4 to 8 A/B presses,
   `CodeEntry`, `autoLockDue`). When lost mode starts and the Lost lock
   switch is on and a code is set (phone `lockcode ABBA`), `Party::lock`
@@ -300,3 +323,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-07 | Settings Features, Show in menu, Flashlight | 61.2% | 27.7% |
 | 2026-12-07 | Six Swarm apps, crew message v4, Utilities group, flashlight shortcut | 61.7% | 27.9% |
 | 2026-12-07 | Lost lock, party mode auto-lock, Party Puck name (update 15) | 61.7% | 28.0% |
+| 2026-12-08 | Santa Rampage: 12 light shows, 6 apps, 6 cues (update 19) | 63.4% | 28.8% |

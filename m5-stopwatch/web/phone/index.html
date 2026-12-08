@@ -60,6 +60,46 @@
 </div>
 
 <div class="card">
+  <h2>North Pole Control</h2>
+  <p class="note">The Santa Rampage cues, for the crew or the DJ booth: every crew Puck in range of your watch does it
+    at once. Friends need <b>Rampage cues</b> on (Settings, Features) and Silent off.</p>
+  <div class="row">
+    <button class="go" data-cue="hohoho">Ho Ho Ho</button>
+    <button class="go" data-cue="snowstorm">Snowstorm</button>
+  </div>
+  <div class="row">
+    <button class="go" id="dropGo">3, 2, 1, Snowstorm</button>
+    <button class="go" data-cue="sleigh">Sleigh's leaving</button>
+  </div>
+  <div class="row">
+    <button class="go" data-rcue="rudolph">Rudolph</button>
+    <button class="go" data-rcue="naughty">Naughty or Nice</button>
+  </div>
+  <div class="row">
+    <select id="spellWord" style="height:44px">
+      <option value="0">HOHOHO</option><option value="1">RAMPAGE</option><option value="2">NAUGHTY</option>
+      <option value="3">SANTA</option><option value="4">XMAS</option><option value="5">SLEIGH</option>
+      <option value="6">BOISE</option><option value="7">B14</option>
+    </select>
+    <button class="go" id="spellGo">Spell it out</button>
+  </div>
+  <p class="note">For Spell it out, line the crew up: each Puck shows one letter, in the same order every time.</p>
+  <p class="note">Open a Santa Rampage app on your watch:</p>
+  <div class="row">
+    <button class="go" data-open="70">Rampage</button>
+    <button class="go" data-open="71">North Pole</button>
+  </div>
+  <div class="row">
+    <button class="go" data-open="72">Mistletoe</button>
+    <button class="go" data-open="73">Naughty-o-meter</button>
+  </div>
+  <div class="row">
+    <button class="go" data-open="74">Naughty Dares</button>
+    <button class="go" data-open="75">Lump of Coal</button>
+  </div>
+</div>
+
+<div class="card">
   <h2>Find my watch</h2>
   <p class="note">Makes your watch strobe bright colours and say HERE! for 30 seconds, so you can spot it. To find a
     friend's watch, use <b>Find</b> on your own watch: it shows hotter and colder as you walk, and its SHOUT
@@ -447,6 +487,16 @@ $('follow').onclick = () => {
 $('shout').onclick = () => send('shout');
 document.querySelectorAll('[data-open]').forEach((b) => { b.onclick = () => send('pattern ' + b.dataset.open); });
 document.querySelectorAll('[data-cue]').forEach((b) => { b.onclick = () => send('swarm ' + b.dataset.cue); });
+// Rudolph and Naughty or Nice pick whom from a number: a new one each time.
+document.querySelectorAll('[data-rcue]').forEach((b) => {
+  b.onclick = () => send('swarm ' + b.dataset.rcue + ' ' + Math.floor(Math.random() * 256));
+});
+$('spellGo').onclick = () => send('swarm spell ' + $('spellWord').value);
+// For the drop: the countdown, then the snowstorm as it lands.
+$('dropGo').onclick = () => {
+  send('swarm countdown');
+  setTimeout(() => send('swarm snowstorm'), 3000);
+};
 // The colour picker's colour as a hue, 0 to 255, as the watch takes it.
 $('cueColourGo').onclick = () => {
   const v = $('cueColour').value;

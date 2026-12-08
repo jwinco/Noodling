@@ -58,6 +58,8 @@
 #include "patterns/MoodRingPattern.h"
 #include "patterns/ConstellationPattern.h"
 #include "patterns/PotatoPattern.h"
+#include "patterns/rampage/RampageApps.h"
+#include "patterns/rampage/RampageShows.h"
 
 const std::vector<Pattern*>& allPatterns() {
   static OrbitsPattern orbits;
@@ -118,6 +120,24 @@ const std::vector<Pattern*>& allPatterns() {
   static MoodRingPattern moodRing;
   static ConstellationPattern constellation;
   static PotatoPattern potato;
+  static BoxPattern box;
+  static OrnamentPattern ornament;
+  static YuleLogPattern yuleLog;
+  static SnowGlobePattern snowGlobe;
+  static LightStrandPattern lightStrand;
+  static CandyCanePattern candyCane;
+  static KrampusPattern krampus;
+  static GrinchHeartPattern grinchHeart;
+  static SweaterPattern sweater;
+  static BellyPattern belly;
+  static StampedePattern stampede;
+  static UnwrapPattern unwrap;
+  static RampagePattern rampage;
+  static NorthPolePattern northPole;
+  static MistletoePattern mistletoe;
+  static NaughtyMeterPattern naughtyMeter;
+  static DaresPattern dares;
+  static PotatoPattern coal(true);
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -178,6 +198,24 @@ const std::vector<Pattern*>& allPatterns() {
       &moodRing,
       &constellation,
       &potato,
+      &box,
+      &ornament,
+      &yuleLog,
+      &snowGlobe,
+      &lightStrand,
+      &candyCane,
+      &krampus,
+      &grinchHeart,
+      &sweater,
+      &belly,
+      &stampede,
+      &unwrap,
+      &rampage,
+      &northPole,
+      &mistletoe,
+      &naughtyMeter,
+      &dares,
+      &coal,
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
   static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
@@ -189,6 +227,8 @@ const std::vector<Pattern*>& allPatterns() {
 
 const std::vector<Category>& allCategories() {
   static const std::vector<Category> categories = {
+      {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},
+      {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
       {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
       {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
       {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25}},

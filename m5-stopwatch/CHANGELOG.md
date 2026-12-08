@@ -13,6 +13,58 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 19 - 8 December 2026: Santa Rampage
+
+Guide: [guide-history/Party-Puck-Guide-update-19.pdf](guide-history/Party-Puck-Guide-update-19.pdf)
+
+For Boise Santa Rampage and the Hot Santa Rave, Saturday 19 December.
+
+**New**
+- **Santa Rampage** group at the top of the home menu:
+  - **Rampage** (70): a countdown to the night, then the stop you're at
+    (Pengilly's Saloon 7:30, Neurolux 9:00, Shrine Social Club 10:30 for the
+    Hot Santa Rave) and when the sleigh leaves; who in the crew is here and
+    who's missing, remembered all night; a SLEIGH'S LEAVING button; the
+    rave's lineup.
+  - **North Pole** (71): six new crew cues: Ho Ho Ho, Snowstorm, Sleigh's
+    leaving, Spell it out (one letter per Puck: HOHOHO, RAMPAGE, NAUGHTY,
+    SANTA, XMAS, SLEIGH, BOISE, B14), Rudolph (a red nose goes round the crew
+    and stops on who leads) and Naughty or Nice (a verdict for each Puck).
+  - **Mistletoe** (72): drops on both screens when two crew Pucks showing
+    it come close. "Your call. Ask first." A tap waves it off.
+  - **Naughty-o-meter** (73): dance to climb from Angelic to Krampus-level;
+    tap to be judged.
+  - **Naughty Dares** (74): shake for a dare, 16 bar-friendly and 16 spicy;
+    hold for Secret Santa roulette, which picks someone in the crew.
+  - **Lump of Coal** (75): Hot Potato with Krampus's coal; whoever holds it
+    at the end buys a round or takes a dare.
+- **Naughty Lights** group, twelve beat-reactive light shows (58 to 69):
+  Dick in a Box, Disco Ornament, Yule Log Inferno, Snow Globe Rave, Light
+  Strand, Candy Cane Hypno, Krampus Eyes, Grinch Heart, Ugly Sweater, Santa's
+  Belly, Reindeer Stampede, Unwrap Me.
+- "Sleigh leaves in 10!" pops up on every Puck ten minutes before each move
+  on the night (once the phone page has set the time).
+- Phone page: a **North Pole Control** card with the six cues, "3, 2, 1,
+  Snowstorm" for the drop, a word picker for Spell it out, and buttons that
+  open each Rampage app. Phone command `swarm` takes the new words
+  (`hohoho`, `snowstorm`, `sleigh`, `spell N`, `rudolph`, `naughty`).
+- Settings, Features: three new switches, all on to start: **Rampage cues**,
+  **Mistletoe** and **Spicy dares**.
+- GIFs of every new screen in `previews/santa-rampage/`.
+- Tests for the route, the warnings, the crew roster, the dares, spelling,
+  Rudolph and the verdicts (`test/test_rampage`, 10 tests; 351 in all).
+
+**Changed**
+- The home menu has two more groups (13 in all). "Show in menu" choices made
+  before this update may point at different groups: check them once.
+- Hot Potato's code also draws the Lump of Coal; its "BOOM!" pop-up says
+  "NAUGHTY! ... got the coal" when you are on Lump of Coal.
+- The Swarm app keeps its six original cues; the new ones live on North Pole.
+- Storage: RAM 63.4% (was 61.7%), Flash 28.8% (was 28.0%).
+
+**Fixed**
+- Nothing broken this time.
+
 ## Update 18 - 8 December 2026: the renderings, full size
 
 Guide: [guide-history/Party-Puck-Guide-update-18.pdf](guide-history/Party-Puck-Guide-update-18.pdf) (30 pages)

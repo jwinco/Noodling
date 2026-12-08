@@ -3,6 +3,8 @@
 #include <cmath>
 #include <cstring>
 
+#include "fx/rampage.h"
+
 namespace fx {
 
 namespace {
@@ -31,6 +33,12 @@ const char* cueName(Cue cue) {
     case Cue::Lighters: return "Lighters up";
     case Cue::Bees: return "Bees";
     case Cue::Colour: return "Colour";
+    case Cue::HoHoHo: return "Ho Ho Ho";
+    case Cue::Snowstorm: return "Snowstorm";
+    case Cue::Sleigh: return "Sleigh's leaving";
+    case Cue::Spell: return "Spell it out";
+    case Cue::Rudolph: return "Rudolph";
+    case Cue::Naughty: return "Naughty or Nice";
     case Cue::None: break;
   }
   return "";
@@ -44,6 +52,12 @@ const char* cueWord(Cue cue) {
     case Cue::Lighters: return "lighters";
     case Cue::Bees: return "bees";
     case Cue::Colour: return "colour";
+    case Cue::HoHoHo: return "hohoho";
+    case Cue::Snowstorm: return "snowstorm";
+    case Cue::Sleigh: return "sleigh";
+    case Cue::Spell: return "spell";
+    case Cue::Rudolph: return "rudolph";
+    case Cue::Naughty: return "naughty";
     case Cue::None: break;
   }
   return "";
@@ -72,6 +86,12 @@ float cueLength(Cue cue, int size) {
     case Cue::Lighters:
     case Cue::Bees: return 0.6f;
     case Cue::Colour: return kColourFor;
+    case Cue::HoHoHo: return 3.6f;
+    case Cue::Snowstorm: return 5.0f;
+    case Cue::Sleigh: return 6.0f;
+    case Cue::Spell: return 8.0f;
+    case Cue::Rudolph: return kRudolphSpin + 3.0f;
+    case Cue::Naughty: return 5.0f;
     case Cue::None: break;
   }
   return 0.0f;
@@ -111,6 +131,30 @@ CueLook cueLook(Cue cue, float age, int rank, int size) {
       look.flash = std::fmax(0.0f, std::fmin(fadeIn, fadeOut));
       break;
     }
+    case Cue::HoHoHo:
+      for (int i = 0; i < 3; ++i) look.flash = std::fmax(look.flash, flashAt(age, i * 0.6f, 0.5f));
+      if (age >= 1.8f) look.flash = std::fmax(look.flash, 0.35f);
+      break;
+    case Cue::Snowstorm:
+      // A strobe for four seconds, eight flashes a second, then it settles.
+      look.flash = age < 4.0f ? (std::fmod(age, 0.125f) < 0.05f ? 1.0f : 0.0f) : flashAt(age, 4.0f, 1.0f);
+      break;
+    case Cue::Sleigh:
+      look.flash = 0.6f * (std::fmod(age, 0.5f) < 0.25f ? 1.0f : 0.0f);
+      break;
+    case Cue::Spell: {
+      const float fadeIn = std::fmin(1.0f, age / 0.4f);
+      const float fadeOut = std::fmin(1.0f, (8.0f - age) / 0.8f);
+      look.flash = std::fmax(0.0f, std::fmin(fadeIn, fadeOut));
+      break;
+    }
+    case Cue::Rudolph:
+      // Which watch has the nose is rudolphAt(); here, the flash once it stops.
+      look.flash = flashAt(age, kRudolphSpin, 3.0f);
+      break;
+    case Cue::Naughty:
+      look.flash = flashAt(age, 1.5f, 1.2f);
+      break;
     case Cue::None: break;
   }
   return look;

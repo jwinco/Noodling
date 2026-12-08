@@ -6,6 +6,7 @@
 #include "fx/crew.h"
 #include "fx/flight.h"
 #include "fx/party.h"
+#include "fx/rampage.h"
 #include "fx/timers.h"
 
 // Water, drinks and gifts, counted on the Tally app.
@@ -30,6 +31,8 @@ struct PartyInfo {
   // The crew (fx/crew.h). The radio is on while sync is on or a pattern that
   // uses it is showing.
   const fx::Crew* crew = nullptr;
+  // Everyone in the crew seen tonight, kept when they wander off (fx/rampage.h).
+  const fx::Roster* roster = nullptr;
 
   // The ears and the dancing.
   const fx::EarGuard* ears = nullptr;
@@ -112,6 +115,9 @@ struct PartyInfo {
   bool flashlightKey = true;       // holding A on the Clock opens the Flashlight
   bool lostLock = true;            // lost mode locks the watch, once a code is set
   bool autoLock = false;           // party mode: lock when left still with no phone
+  bool rampageCues = true;         // play the Santa Rampage cues (Ho Ho Ho, Snowstorm, ...)
+  bool mistletoe = true;           // the Mistletoe app may drop mistletoe on two close Pucks
+  bool spicyDares = true;          // Naughty Dares deals the spicy deck too
 
   // The lost lock (fx/lock.h).
   bool locked = false;             // only the owner's code or phone unlocks it

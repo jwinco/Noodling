@@ -12,7 +12,11 @@
 // harder the longer it is held.
 class PotatoPattern : public Pattern {
  public:
-  const char* name() const override { return "Hot Potato"; }
+  // `coal`: the Santa Rampage's Lump of Coal, the same game with Krampus's
+  // coal instead of a potato. Whoever holds it when it goes off is naughty:
+  // they buy a round or take a dare.
+  explicit PotatoPattern(bool coal = false) : coal_(coal) {}
+  const char* name() const override { return coal_ ? "Lump of Coal" : "Hot Potato"; }
   bool usesAudio() const override { return true; }
   bool usesMotion() const override { return true; }
   bool usesCrew() const override { return true; }
@@ -22,6 +26,7 @@ class PotatoPattern : public Pattern {
  private:
   void drawPotato(M5Canvas& canvas, float x, float y, float size, float heat);
 
+  bool coal_;
   fx::BeatTracker beat_;
   fx::ShakeMeter shake_;
   os::Touches touches_;

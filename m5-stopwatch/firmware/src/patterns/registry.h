@@ -30,6 +30,14 @@ constexpr size_t kHeartbeatApp = 54;
 constexpr size_t kMoodRingApp = 55;
 constexpr size_t kConstellationApp = 56;
 constexpr size_t kPotatoApp = 57;
+// Santa Rampage (src/patterns/rampage/): twelve light shows, then the tools.
+constexpr size_t kFirstRampageShow = 58;  // 58 to 69
+constexpr size_t kRampageApp = 70;
+constexpr size_t kNorthPoleApp = 71;
+constexpr size_t kMistletoeApp = 72;
+constexpr size_t kNaughtyMeterApp = 73;
+constexpr size_t kDaresApp = 74;
+constexpr size_t kCoalApp = 75;
 
 // A group of apps in the Totem OS menu. Its apps are indices into
 // allPatterns(), in the order the buttons step through them.

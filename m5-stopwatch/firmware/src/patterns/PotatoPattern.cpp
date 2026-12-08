@@ -21,6 +21,24 @@ void PotatoPattern::begin(int width, int height) {
 }
 
 void PotatoPattern::drawPotato(M5Canvas& canvas, float x, float y, float size, float heat) {
+  if (coal_) {
+    // A lumpy black coal, glowing red in its cracks as it heats up.
+    for (int i = 0; i < 7; ++i) {
+      const float a = i * 0.9f + 0.3f;
+      canvas.fillCircle(static_cast<int>(x + size * 0.45f * std::cos(a)), static_cast<int>(y + size * 0.32f * std::sin(a)),
+                        static_cast<int>(size * (0.42f + 0.08f * std::sin(i * 2.7f))), os::hsv(0.0f, 0.0f, 0.10f));
+    }
+    canvas.fillEllipse(static_cast<int>(x), static_cast<int>(y), static_cast<int>(size * 0.8f),
+                       static_cast<int>(size * 0.6f), os::hsv(0.0f, 0.0f, 0.13f));
+    for (int i = 0; i < 5; ++i) {
+      const float a = i * 1.3f;
+      canvas.drawWideLine(x + size * 0.1f * std::cos(a), y + size * 0.1f * std::sin(a), x + size * 0.6f * std::cos(a + 0.4f),
+                          y + size * 0.45f * std::sin(a + 0.4f), 2.0f + 3.0f * heat, os::hsv(0.02f, 1.0f, 0.4f + 0.6f * heat));
+    }
+    canvas.fillCircle(static_cast<int>(x - size * 0.3f), static_cast<int>(y - size * 0.3f), static_cast<int>(size * 0.08f) + 1,
+                      os::hsv(0.0f, 0.0f, 0.45f));
+    return;
+  }
   canvas.fillEllipse(static_cast<int>(x), static_cast<int>(y), static_cast<int>(size),
                      static_cast<int>(size * 0.72f), os::hsv(0.07f - 0.05f * heat, 0.75f, 0.55f + 0.4f * heat));
   canvas.fillEllipse(static_cast<int>(x - size * 0.25f), static_cast<int>(y - size * 0.25f),
@@ -71,14 +89,14 @@ void PotatoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       const float jitter = R * 0.02f * (1.0f + 2.0f * heat);
       drawPotato(canvas, cx + jitter * std::sin(time_ * 47.0f), cy + R * 0.12f + jitter * std::cos(time_ * 39.0f),
                  R * (0.36f + 0.06f * pulse), heat);
-      os::text(canvas, &fonts::FreeSansBold18pt7b, TFT_WHITE, "HOT!", cx, cy - R * 0.7f);
+      os::text(canvas, &fonts::FreeSansBold18pt7b, TFT_WHITE, coal_ ? "COAL!" : "HOT!", cx, cy - R * 0.7f);
       os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.13f, 0.8f, 1.0f), "TAP OR SHAKE", cx, cy + R * 0.6f);
       os::text(canvas, &fonts::FreeSans9pt7b, TFT_WHITE, "to throw it!", cx, cy + R * 0.76f);
     } else {
       canvas.fillScreen(os::hsv(0.08f, 0.6f, 0.05f + 0.05f * pulse));
       const char* who = crew.potatoHolder();
       drawPotato(canvas, cx + R * 0.3f * std::sin(time_ * 1.7f), cy + R * 0.05f, R * (0.16f + 0.03f * pulse), 0.3f);
-      os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.08f, 0.6f, 1.0f), "HOT POTATO", cx, cy - R * 0.7f);
+      os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.08f, 0.6f, 1.0f), coal_ ? "LUMP OF COAL" : "HOT POTATO", cx, cy - R * 0.7f);
       std::snprintf(line, sizeof(line), "%s has it", who[0] != '\0' ? who : "Someone");
       os::text(canvas, &fonts::FreeSansBold12pt7b, TFT_WHITE, line, cx, cy + R * 0.45f);
       os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.0f, 0.7f), "Be ready to throw it on", cx, cy + R * 0.62f);
@@ -88,11 +106,16 @@ void PotatoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   // Not playing: the last game's end, and START.
   canvas.fillScreen(os::hsv(0.08f, 0.6f, 0.04f + 0.04f * pulse));
-  os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.08f, 0.6f, 1.0f), "HOT POTATO", cx, cy - R * 0.72f);
+  os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.08f, 0.6f, 1.0f), coal_ ? "LUMP OF COAL" : "HOT POTATO", cx, cy - R * 0.72f);
   if (potato.game != 0) {
     const char* who = crew.potatoHolder();
     const bool me = std::strcmp(who, "You") == 0;
-    std::snprintf(line, sizeof(line), me ? "BOOM! You got it" : "BOOM! %s got it", who[0] != '\0' ? who : "Someone");
+    if (coal_) {
+      std::snprintf(line, sizeof(line), me ? "NAUGHTY! You got coal" : "NAUGHTY! %s got coal", who[0] != '\0' ? who : "Someone");
+      os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.0f, 0.75f), "Buy a round or take a dare", cx, cy + R * 0.05f);
+    } else {
+      std::snprintf(line, sizeof(line), me ? "BOOM! You got it" : "BOOM! %s got it", who[0] != '\0' ? who : "Someone");
+    }
     for (int i = 0; i < 10; ++i) {
       const float a = i * 2 * kPi / 10 + time_ * 0.2f;
       canvas.drawWideLine(cx + R * 0.12f * std::cos(a), cy - R * 0.38f + R * 0.12f * std::sin(a),
@@ -101,7 +124,7 @@ void PotatoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
     os::text(canvas, &fonts::FreeSansBold9pt7b, TFT_WHITE, line, cx, cy - R * 0.1f);
   } else {
-    os::text(canvas, &fonts::FreeSans9pt7b, TFT_WHITE, "Throw it before it goes off", cx, cy - R * 0.3f);
+    os::text(canvas, &fonts::FreeSans9pt7b, TFT_WHITE, coal_ ? "Pass Krampus's coal on" : "Throw it before it goes off", cx, cy - R * 0.3f);
     os::text(canvas, &fonts::FreeSans9pt7b, TFT_WHITE, "Nobody knows when!", cx, cy - R * 0.15f);
   }
   const bool canStart = crew.count() > 0;
