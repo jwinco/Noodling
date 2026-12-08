@@ -12,9 +12,15 @@
 // from the top and out along the branches, catching the dots beside it.
 // Every eight beats the light turns another colour: rose gold, violet,
 // teal. The crack is new every time the pattern is chosen.
+//
+// Living Faultline is the same stone with a crack that lives: it glows all
+// along, grows down from the top a little on every beat, swells wider on
+// the beat and narrows between, rests when it reaches the edge, then heals
+// back up to the top and a new one starts.
 class FaultlinePattern : public Pattern {
  public:
-  const char* name() const override { return "Faultline"; }
+  explicit FaultlinePattern(bool living = false) : living_(living) {}
+  const char* name() const override { return living_ ? "Living Faultline" : "Faultline"; }
   bool usesAudio() const override { return true; }
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
@@ -30,14 +36,26 @@ class FaultlinePattern : public Pattern {
     uint8_t along;  // how far down the crack's paths, 0 at the top to 255
   };
 
+  enum class Life { Growing, Resting, Healing };
+
   float random01();
+  void buildCrack();
   void addPath(float x, float y, float angle, float length, int steps, float width, float along, int depth);
 
   fx::BeatTracker beat_;
-  Seg segs_[kMaxSegs];
+  // The crack and its map live in shared buffers (only one pattern shows at
+  // a time, and begin() rebuilds them): see FaultlinePattern.cpp.
+  static Seg segs_[kMaxSegs];
+  static uint8_t near_[kGrid * kGrid];       // 255 on the crack, falling to 0 a fifth of the screen away
+  static uint8_t nearAlong_[kGrid * kGrid];  // which part of the crack each cell is nearest
   int segCount_ = 0;
-  uint8_t near_[kGrid * kGrid] = {};   // 255 on the crack, falling to 0 a fifth of the screen away
-  uint8_t nearAlong_[kGrid * kGrid] = {};
+  const bool living_;
+  Life life_ = Life::Growing;
+  float grow_ = 0.0f;        // how far down the crack has grown, in `along` units (0 to 1)
+  float growTarget_ = 0.0f;  // where the beats have pushed it; grow_ eases after
+  float maxAlong_ = 1.0f;    // the far ends of this crack
+  int restBeats_ = 0;
+  float restTime_ = 0.0f;
   float waves_[kWaves] = {9.0f, 9.0f, 9.0f};  // seconds since each recent beat
   float time_ = 0.0f;
   float hue_ = 0.0f;

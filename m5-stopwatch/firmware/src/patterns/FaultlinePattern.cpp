@@ -35,6 +35,10 @@ float segDistance(float px0, float py0, float x0, float y0, float x1, float y1) 
 
 }  // namespace
 
+FaultlinePattern::Seg FaultlinePattern::segs_[FaultlinePattern::kMaxSegs];
+uint8_t FaultlinePattern::near_[FaultlinePattern::kGrid * FaultlinePattern::kGrid];
+uint8_t FaultlinePattern::nearAlong_[FaultlinePattern::kGrid * FaultlinePattern::kGrid];
+
 float FaultlinePattern::random01() {
   seed_ = seed_ * 1664525u + 1013904223u;
   return static_cast<float>(seed_ >> 8) * (1.0f / 16777216.0f);
@@ -73,7 +77,13 @@ void FaultlinePattern::begin(int width, int height) {
   time_ = 0.0f;
   hue_ = kHues[0];
   for (float& w : waves_) w = 9.0f;
-  seed_ = 977u + 7919u * ++round_;  // a new crack each time
+  life_ = Life::Growing;
+  grow_ = growTarget_ = 0.0f;
+  buildCrack();
+}
+
+void FaultlinePattern::buildCrack() {
+  seed_ = 977u + 7919u * ++round_ + (living_ ? 104729u : 0u);  // a new crack each time
 
   // The main crack, from the top of the disc to the bottom.
   segCount_ = 0;
@@ -98,6 +108,9 @@ void FaultlinePattern::begin(int width, int height) {
       nearAlong_[gy * kGrid + gx] = along;
     }
   }
+  maxAlong_ = 0.0f;
+  for (int i = 0; i < segCount_; ++i) maxAlong_ = std::fmax(maxAlong_, segs_[i].along / 255.0f);
+  if (maxAlong_ < 0.1f) maxAlong_ = 0.1f;
 }
 
 void FaultlinePattern::render(M5Canvas& c, const FrameInfo& frame) {
@@ -114,9 +127,47 @@ void FaultlinePattern::render(M5Canvas& c, const FrameInfo& frame) {
   const float pulse = beat_.pulse();
   easing::towardHue(hue_, kHues[(beat_.count() / 8) % 4], dt, 0.8f);
 
+  // Living: the crack grows a step on each beat (and creeps on in quiet),
+  // rests a while at full length, heals back to the top, and starts anew.
+  if (living_) {
+    const float step = maxAlong_ / 14.0f;
+    const float creep = maxAlong_ * 0.025f * dt;
+    switch (life_) {
+      case Life::Growing:
+        growTarget_ += creep + (beat_.beat() ? step : 0.0f);
+        if (growTarget_ >= maxAlong_ + 0.02f) {
+          growTarget_ = maxAlong_ + 0.02f;
+          if (grow_ >= maxAlong_) life_ = Life::Resting, restBeats_ = 0, restTime_ = 0.0f;
+        }
+        break;
+      case Life::Resting:
+        restTime_ += dt;
+        if (beat_.beat()) ++restBeats_;
+        if (restBeats_ >= 16 || restTime_ > 12.0f) life_ = Life::Healing;
+        break;
+      case Life::Healing:
+        growTarget_ -= creep * 1.5f + (beat_.beat() ? step * 1.5f : 0.0f);
+        if (growTarget_ <= 0.0f) growTarget_ = 0.0f;
+        if (grow_ <= 0.01f) {
+          // Nothing left on screen: a good moment for the slow job of drawing a new crack.
+          grow_ = growTarget_ = 0.0f;
+          buildCrack();
+          life_ = Life::Growing;
+        }
+        break;
+    }
+    easing::toward(grow_, growTarget_, dt, 0.25f);
+  }
+  const float grown = living_ ? grow_ : 2.0f;  // `along` beyond this hasn't cracked yet
+
   // How lit a part of the crack is, `along` 0 at the top to 1 at the ends.
   const auto light = [&](float along) {
-    float v = 0.04f * beat_.energy();
+    float v = living_ ? 0.3f + 0.25f * beat_.energy() + 0.3f * pulse : 0.04f * beat_.energy();
+    // The growing tips burn brightest.
+    if (living_) {
+      const float t = (grown - along) / 0.06f;
+      if (t >= 0.0f && t < 1.0f) v += 0.6f * (1.0f - t);
+    }
     for (float w : waves_) {
       if (w > kWaveTime * 1.6f) continue;
       const float front = w / kWaveTime;
@@ -137,10 +188,12 @@ void FaultlinePattern::render(M5Canvas& c, const FrameInfo& frame) {
     int gx = static_cast<int>((x - cx_ + r_) / cell), gy = static_cast<int>((y - cy_ + r_) / cell);
     gx = gx < 0 ? 0 : (gx >= kGrid ? kGrid - 1 : gx);
     gy = gy < 0 ? 0 : (gy >= kGrid ? kGrid - 1 : gy);
-    const float n = near_[gy * kGrid + gx] / 255.0f;
+    float n = near_[gy * kGrid + gx] / 255.0f;
+    const float nearPart = nearAlong_[gy * kGrid + gx] / 255.0f;
+    if (nearPart > grown) n *= 0.35f;  // stone the crack hasn't reached yet
     if (hash01(i * 3 + 3) > 0.4f + 0.6f * n) continue;  // sparser away from the crack
     const float rim = d > r_ * 0.75f ? 1.0f - (d - r_ * 0.75f) / (r_ * 0.2f) : 1.0f;
-    const float lit = n * n * light(nearAlong_[gy * kGrid + gx] / 255.0f);
+    const float lit = nearPart > grown ? 0.0f : n * n * light(nearPart);
     const float v = (0.4f + 0.35f * hash01(i)) * rim + 0.5f * lit;
     // Pale moonstone, or the light's colour where the crack's light catches it.
     const uint16_t col = lit > 0.2f ? fx::hsv565(hue_, 0.25f + 0.5f * lit, v > 1.0f ? 1.0f : v)
@@ -153,16 +206,20 @@ void FaultlinePattern::render(M5Canvas& c, const FrameInfo& frame) {
   }
 
   // The crack itself: dark, then the light running in it.
-  const float breath = 1.0f + 0.08f * std::sin(time_ * 0.8f) + 0.15f * pulse;
+  // Living, it opens wider on the beat and narrows again between.
+  const float breath = living_ ? 0.75f + 0.08f * std::sin(time_ * 0.8f) + 0.7f * pulse
+                               : 1.0f + 0.08f * std::sin(time_ * 0.8f) + 0.15f * pulse;
   for (int i = 0; i < segCount_; ++i) {
     const Seg& s = segs_[i];
+    if (s.along / 255.0f > grown) continue;
     c.drawWideLine(s.x0, s.y0, s.x1, s.y1, s.width * breath + 1.0f, TFT_BLACK);
   }
   for (int i = 0; i < segCount_; ++i) {
     const Seg& s = segs_[i];
+    if (s.along / 255.0f > grown) continue;
     const float l = light(s.along / 255.0f);
     if (l < 0.05f) continue;
-    const float w = (s.width * 0.3f + 0.5f) * (0.6f + 0.4f * l);
+    const float w = (s.width * 0.3f + 0.5f) * (0.6f + 0.4f * l) * (living_ ? breath : 1.0f);
     c.drawWideLine(s.x0, s.y0, s.x1, s.y1, w, fx::hsv565(hue_, 0.75f - 0.35f * l * l, 0.25f + 0.75f * l));
   }
 }

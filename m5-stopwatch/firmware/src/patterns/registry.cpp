@@ -146,6 +146,7 @@ const std::vector<Pattern*>& allPatterns() {
   static NewYearPattern newYear;
   static BardoPattern bardo;
   static FaultlinePattern faultline;
+  static FaultlinePattern livingFaultline(true);
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -229,6 +230,7 @@ const std::vector<Pattern*>& allPatterns() {
       &newYear,
       &bardo,
       &faultline,
+      &livingFaultline,
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
   static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
@@ -244,7 +246,7 @@ const std::vector<Category>& allCategories() {
       {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
       {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
       {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
-      {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80}},
+      {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81}},
       {"Justin's Originals", "Where it all started", 0.55f, {0, 1, 2, 3, 4, 5, 6, 7, 8}},
       {"Crew", "Find, message, help", 0.45f, {31, 40, 41, 39}},
       {"Swarm", "All the crew at once", 0.13f, {48, 52, 53, 54, 55, 56, 57, 49, 50}},

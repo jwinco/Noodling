@@ -43,6 +43,7 @@ constexpr size_t kLegLampShow = 77;  // update 21
 constexpr size_t kNewYearApp = 78;   // update 21
 constexpr size_t kBardoShow = 79;    // update 22, for Molly
 constexpr size_t kFaultlineShow = 80;
+constexpr size_t kLivingFaultlineShow = 81;
 
 // A group of apps in the Totem OS menu. Its apps are indices into
 // allPatterns(), in the order the buttons step through them.

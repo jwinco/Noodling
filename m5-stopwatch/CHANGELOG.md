@@ -13,6 +13,30 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 23 - 8 December 2026: Living Faultline
+
+Guide: [guide-history/Party-Puck-Guide-update-23.pdf](guide-history/Party-Puck-Guide-update-23.pdf)
+
+**New**
+- **Living Faultline** (81), in For Molly, right after Faultline: the same
+  stone with a crack that lives. The whole crack glows, its growing tips
+  brightest. It grows down from the top a step on every beat and creeps on
+  by itself in quiet music; on each beat it swells wider, then narrows
+  again. When it reaches the edge it rests for sixteen beats, heals back up
+  to the top, and a new crack begins. The light eases through rose gold,
+  violet, teal and rose, a step every eight beats. The first Faultline is
+  kept as it was.
+
+**Changed**
+- For Molly has thirteen shows.
+- The two Faultlines share one block of memory for their crack (only one
+  shows at a time), so the second costs almost no extra memory.
+
+**Fixed**
+- Nothing broken this time.
+
+---
+
 ## Update 22 - 8 December 2026: Bardo and Faultline, for Molly
 
 Guide: [guide-history/Party-Puck-Guide-update-22.pdf](guide-history/Party-Puck-Guide-update-22.pdf)

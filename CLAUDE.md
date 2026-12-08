@@ -48,7 +48,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   The beat patterns are 9 to 15 in `firmware/src/patterns/registry.cpp`.
 - Patterns 16 to 25 are for the owner's wife, Molly: nature, the sacred
   feminine, witchcraft, tantra, chakras, reiki and healing touch, the
-  Akashic records. Bardo (79) and Faultline (80, update 22) are hers too,
+  Akashic records. Bardo (79), Faultline (80, update 22) and Living Faultline (81, update 23, the same class with `living` set: the crack grows, swells and heals) are hers too,
   inspired by her Wild Unknown Archetypes cards: original drawings, not
   copies of the card art (the repo is public). They are in For Molly in
   the full build only, not the visualizers build (0 to 30). Design for her with organic, flowing shapes and soft,
@@ -248,7 +248,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   has the pretend Molly do things. Screenshot mode runs faster than real
   time, so allow extra seconds for anything timed (lost mode, timers).
 - `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
-  `beat-reactive/` (9 to 15), `for-molly/` (16 to 25, 79, 80), `just-for-fun/` (26 to 30),
+  `beat-reactive/` (9 to 15), `for-molly/` (16 to 25, 79 to 81), `just-for-fun/` (26 to 30),
   `party-tools/` (31 to 35) and `totem-os/` (the clock, menus, Settings,
   Breathe, Meditate, apps 39 to 51, Features, help, lost and the Easter eggs). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
@@ -355,3 +355,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-08 | Floating on black, beat in Justin's five, Ho Ho Ho's (update 20) | 63.7% | 28.3% |
 | 2026-12-08 | Leg Lamp, New Year countdown and midnight pop-up (update 21) | 63.8% | 28.5% |
 | 2026-12-08 | Bardo and Faultline for Molly (update 22) | 66.2% | 28.6% |
+| 2026-12-08 | Living Faultline, sharing Faultline's buffers (update 23) | 66.3% | 28.6% |
