@@ -40,7 +40,8 @@ void SacredGeometryPattern::begin(int width, int height) {
 
 void SacredGeometryPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   spin_ += frame.dt * 0.3f;  // a steady turn: the beat makes it breathe instead
   if (spin_ > kTwoPi) spin_ -= kTwoPi;
   hue_ += frame.dt * 0.03f;
@@ -49,7 +50,7 @@ void SacredGeometryPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // flips on every beat, so one thing hits hard and the rest stays calm.
   easing::toward(flip_, (beat_.count() / 8) % 2 ? 0.5f : 0.0f, frame.dt, 0.5f);
   const float hue = hue_ + flip_;
-  const float starHue = hue + ((beat_.count() % 2) ? 0.0f : 0.5f);
+  const float starHue = hue + (enhanced ? .12f : ((beat_.count() % 2) ? 0.f : .5f));
 
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;
@@ -67,7 +68,19 @@ void SacredGeometryPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float a = spin_ + kTwoPi * i / 6.0f;
     ring(canvas, cx + r * std::cos(a), cy + r * std::sin(a), r, 3, fx::hsv565(hue + i * 0.04f, 0.8f, 0.55f + 0.45f * pulse));
   }
-  ring(canvas, cx, cy, r * 2.0f + 3.0f, 4, fx::hsv565(hue + 0.25f, 0.9f, 0.8f));
+  if (enhanced) {
+    for (int i = 0; i < 12; ++i) {
+      const float a = kTwoPi * i / 12.f - spin_ * .65f;
+      const float next = a + kTwoPi / 12.f;
+      const float red = r * (1.72f + .056f * std::sin(a * 6.f + spin_));
+      const float x = cx + red * std::cos(a), y = cy + red * std::sin(a);
+      const float nx = cx + red * std::cos(next), ny = cy + red * std::sin(next);
+      canvas.drawWideLine(x, y, nx, ny, 1.4f, fx::hsv565(hue + .25f, .55f, .53f + .22f * pulse));
+      canvas.fillSmoothCircle(x, y, 2.6f + 1.5f * pulse, fx::hsv565(hue + .20f, .34f, .70f));
+    }
+  } else {
+    ring(canvas, cx, cy, r * 2.f + 3.f, 4, fx::hsv565(hue + .25f, .9f, .8f));
+  }
 
   // The star: two triangles turning against the flower.
   const float star = r * 1.9f;
@@ -78,7 +91,7 @@ void SacredGeometryPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   // A ring of dots that chase round, one step a beat, with a fading tail.
   const int head = static_cast<int>(beat_.count() % kChaseDots);
-  const float outer = radius * 0.9f;
+  const float outer = radius * (enhanced ? .72f : .9f);
   for (int d = 0; d < kChaseDots; ++d) {
     const int behind = (head - d + kChaseDots) % kChaseDots;
     const float glow = behind < 6 ? 1.0f - behind / 6.0f : 0.0f;

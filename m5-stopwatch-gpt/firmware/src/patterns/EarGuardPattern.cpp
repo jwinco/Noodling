@@ -68,7 +68,7 @@ void EarGuardPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   canvas.setTextSize(1);
   canvas.setFont(&fonts::FreeSans12pt7b);
   canvas.setTextColor(hsv(0.0f, 0.0f, 0.75f));
-  canvas.drawString(frame.party->earAlerts ? "dB" : "dB (rough)", static_cast<int>(cx), static_cast<int>(cy + R * 0.02f));
+  canvas.drawString("Estimated dB", static_cast<int>(cx), static_cast<int>(cy + R * 0.02f));
 
   // Tonight's dose, as a bar.
   const float dose = ears.dose();
@@ -89,9 +89,9 @@ void EarGuardPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (dose >= 1.0f) {
     std::snprintf(text, sizeof(text), "Earplugs in, or take a break");
   } else if (left < 600.0f) {
-    std::snprintf(text, sizeof(text), "Safe for about %d more min here", static_cast<int>(left));
+    std::snprintf(text, sizeof(text), "About %d min until dose limit", static_cast<int>(left));
   } else {
-    std::snprintf(text, sizeof(text), "Your ears are fine");
+    std::snprintf(text, sizeof(text), "Below the estimated dose limit");
   }
   canvas.drawString(text, static_cast<int>(cx), static_cast<int>(by + bh + 42));
 }

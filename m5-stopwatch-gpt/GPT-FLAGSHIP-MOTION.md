@@ -1,6 +1,6 @@
 # Flagship art and motion specification
 
-2026-12-08. Applies to all GPT renditions. Built on Justin Belcher's MIT Stopwatch firmware and Party Puck contributions. Owner requires premium living AMOLED art, not static pictures with tint changes or crude fixed-loop animation. See guides/1 through 6, GPT-LIVING-ART.md and GPT-ROADMAP.md. No firmware implementation in this commit.
+2026-12-08. Applies to all GPT renditions. Built on Justin Belcher's MIT Stopwatch firmware and Party Puck contributions. Owner requires premium living AMOLED art, not static pictures with tint changes or crude fixed-loop animation. See guides/1 through 6, GPT-LIVING-ART.md and GPT-ROADMAP.md. This document records the target behavior. See GPT-HANDOFF for the implementation and current verification status.
 
 ## Evidence and rules
 Claude's guide reports analysis of 9,795 curated MilkDrop presets: 70% use slow decay, ~80% do not tie rotation to sound, 55% use bass_att. These statistics are inherited, not independently reproduced. Primary sources checked independently: Ryan Geiss authoring guide https://milkdrop.org/resources/preset-authoring (decay 0.98 recommended, damped audio); SoundSpectrum https://www.soundspectrum.com/g-force/Documentation/background.html (WaveShape, FlowField, ColorMap separation); Robert Hodgin https://roberthodgin.com/project/magnetosphere and https://roberthodgin.com/project/magnetosphere-2-0 (charged particles, forces, ribbons and selective beat response). Borrow principles, not copyrighted artwork or code.

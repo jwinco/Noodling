@@ -107,7 +107,8 @@ void StarFieldPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (dt > kMaxStep) dt = kMaxStep;
 
   fly(dt);
-  const float pulse = followBass(frame.audio, dt);
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = followBass(frame.audio, dt) * (enhanced && frame.gentleEffects ? .34f : 1.f);
 
   canvas.fillScreen(TFT_BLACK);
   // Two passes, each from the farthest star to the nearest: all the rims, then
@@ -122,11 +123,16 @@ void StarFieldPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       // Nearer is bigger, in proportion, up to a point...
       float size = kFarSize / star.z;
       if (size > kNearSize) size = kNearSize;
-      if (star.pulses) size += (size * kPulseGrowth + kPulseSize) * pulse;
+      if (star.pulses) size += (enhanced ? .15f * size : size * kPulseGrowth + kPulseSize) * pulse;
       // ...and brighter, fading in from black at the far end so no star pops in.
       const float light = (1.0f - star.z) / kFadeIn;
 
       if (pass == 0) {
+        if (enhanced && star.z < .36f && light > 0.f) {
+          const float length = .026f + .08f * (.36f - star.z);
+          canvas.drawWideLine(x, y, x + (cx - x) * length, y + (cy - y) * length, 1.f,
+                              fx::hsv565(.56f + .15f * (star.pulses ? 1.f : 0.f), .60f, .31f));
+        }
         drawRim(canvas, x, y, size, light);
       } else {
         drawCore(canvas, x, y, size, light);

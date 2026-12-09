@@ -94,19 +94,16 @@ void MenuScreen::render(M5Canvas& canvas, const os::Theme& theme, const PartyInf
     // The highlighted row is lighter, with an edge in its colour (a deep shade
     // of the colour itself goes muddy for yellows).
     const float hue = items_[i].hue - std::floor(items_[i].hue);
-    const uint16_t card = !lit ? theme.card : (theme.light ? fx::hsv565(0.6f, 0.02f, 1.0f) : fx::hsv565(0.65f, 0.25f, 0.27f));
+    const uint16_t card = !lit ? theme.card : (theme.light ? TFT_WHITE : fx::hsv565(.65f, .29f, .20f));
     canvas.fillRoundRect(static_cast<int>(cx - w), static_cast<int>(y - h * 0.5f), static_cast<int>(2 * w),
-                         static_cast<int>(h), static_cast<int>(h * 0.5f), card);
+                         static_cast<int>(h), static_cast<int>(h * .29f), card);
     if (lit) {
       canvas.drawRoundRect(static_cast<int>(cx - w), static_cast<int>(y - h * 0.5f), static_cast<int>(2 * w),
-                           static_cast<int>(h), static_cast<int>(h * 0.5f), os::accent(theme, hue));
-      canvas.drawRoundRect(static_cast<int>(cx - w) + 1, static_cast<int>(y - h * 0.5f) + 1,
-                           static_cast<int>(2 * w) - 2, static_cast<int>(h) - 2, static_cast<int>(h * 0.5f) - 1,
-                           os::accent(theme, hue));
+                           static_cast<int>(h), static_cast<int>(h * .29f), os::accent(theme, hue));
     }
-    // A coloured dot, the name, and the detail under it.
-    canvas.fillSmoothCircle(cx - w + h * 0.5f, y, h * 0.24f, os::accent(theme, items_[i].hue));
-    const int textX = static_cast<int>(cx - w + h * 0.95f);
+    canvas.fillRoundRect(static_cast<int>(cx - w + h * .34f), static_cast<int>(y - h * .24f),
+                         lit ? 4 : 3, static_cast<int>(h * .48f), 2, os::accent(theme, hue));
+    const int textX = static_cast<int>(cx - w + h * .62f);
     const uint16_t ink = lit && !theme.light ? TFT_WHITE : theme.text;
     canvas.setTextDatum(textdatum_t::middle_left);
     canvas.setFont(&fonts::FreeSansBold12pt7b);

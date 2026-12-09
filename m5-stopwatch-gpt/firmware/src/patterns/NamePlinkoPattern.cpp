@@ -112,7 +112,8 @@ void NamePlinkoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (dt > kMaxStep) dt = kMaxStep;
 
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   if (phase_ == Phase::Start) startRound(canvas, frame.name);
   phaseTime_ += dt;
   switch (phase_) {
@@ -150,6 +151,10 @@ void NamePlinkoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const bool lit = p.glow > 0.0f && p.hitBy >= 0;
     const uint16_t color = lit ? fx::hsv565(hueOf(p.hitBy), 0.8f * p.glow, kPinValue + (1.0f - kPinValue) * p.glow)
                                : fx::hsv565(firstHue + 0.1f * i, 0.6f * pulse, kPinValue + (1.0f - kPinValue) * 0.7f * pulse);
+    if (enhanced && (lit || pulse > .08f)) {
+      canvas.fillSmoothCircle(p.x, p.y, 1.9f * pinRadius,
+                              fx::hsv565(lit ? hueOf(p.hitBy) : .57f, .82f, .20f * (lit ? p.glow : pulse)));
+    }
     canvas.fillCircle(static_cast<int>(std::lround(p.x)), static_cast<int>(std::lround(p.y)),
                       pinRadius + (p.glow > 0.5f ? 1 : 0), color);
   }
@@ -161,7 +166,7 @@ void NamePlinkoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const fx::Plinko::Ball& b = board_.ball(i);
     if (b.gone) continue;
     const char text[2] = {letter_[i], '\0'};
-    canvas.setTextColor(fx::hsv565(hueOf(i), 0.75f, shown));
+    canvas.setTextColor(fx::hsv565(hueOf(i), enhanced ? .39f : .75f, shown));
     canvas.drawString(text, static_cast<int>(std::lround(b.x)), static_cast<int>(std::lround(b.y - 6.0f * scale_ * pulse)));
   }
 }

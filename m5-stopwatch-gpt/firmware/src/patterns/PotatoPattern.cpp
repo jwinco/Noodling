@@ -78,7 +78,7 @@ void PotatoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
         throwWait_ = 0.8f;
       }
       const float heat = std::fmin(1.0f, held_ / 6.0f);
-      canvas.fillScreen(os::hsv(0.02f, 0.9f, 0.18f * pulse + 0.1f * heat));
+      canvas.fillScreen(TFT_BLACK);
       // Smoke, thicker the longer it is held.
       for (int i = 0; i < 3 + static_cast<int>(heat * 6); ++i) {
         const float t = time_ * 0.8f + i * 0.37f, f = t - std::floor(t);
@@ -93,7 +93,7 @@ void PotatoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.13f, 0.8f, 1.0f), "TAP OR SHAKE", cx, cy + R * 0.6f);
       os::text(canvas, &fonts::FreeSans9pt7b, TFT_WHITE, "to throw it!", cx, cy + R * 0.76f);
     } else {
-      canvas.fillScreen(os::hsv(0.08f, 0.6f, 0.05f * pulse));
+      canvas.fillScreen(TFT_BLACK);
       const char* who = crew.potatoHolder();
       drawPotato(canvas, cx + R * 0.3f * std::sin(time_ * 1.7f), cy + R * 0.05f, R * (0.16f + 0.03f * pulse), 0.3f);
       os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.08f, 0.6f, 1.0f), coal_ ? "LUMP OF COAL" : "HOT POTATO", cx, cy - R * 0.7f);
@@ -105,7 +105,7 @@ void PotatoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
 
   // Not playing: the last game's end, and START.
-  canvas.fillScreen(os::hsv(0.08f, 0.6f, 0.04f * pulse));
+  canvas.fillScreen(TFT_BLACK);
   os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.08f, 0.6f, 1.0f), coal_ ? "LUMP OF COAL" : "HOT POTATO", cx, cy - R * 0.72f);
   if (potato.game != 0) {
     const char* who = crew.potatoHolder();

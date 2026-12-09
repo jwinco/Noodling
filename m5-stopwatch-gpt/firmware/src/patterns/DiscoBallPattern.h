@@ -49,9 +49,9 @@ class DiscoBallPattern : public Pattern {
     fx::Vec3 colour;
   };
 
-  void drawSpots(M5Canvas& canvas, const fx::Mat3& view) const;
+  void drawSpots(M5Canvas& canvas, const fx::Mat3& view, bool gallery) const;
   void drawChain(M5Canvas& canvas) const;
-  void drawBall(M5Canvas& canvas, const fx::Mat3& view);
+  void drawBall(M5Canvas& canvas, const fx::Mat3& view, bool gallery);
   void addGlint(const Glint& glint);
   void drawGlints(M5Canvas& canvas) const;
 

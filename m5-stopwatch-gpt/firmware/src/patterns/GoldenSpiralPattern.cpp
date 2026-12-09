@@ -37,7 +37,8 @@ void GoldenSpiralPattern::begin(int width, int height) {
 
 void GoldenSpiralPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   spin_ += frame.dt * 0.08f;  // a steady turn: the beat sends light through the seeds
 
   const float cx = canvas.width() * 0.5f;
@@ -50,19 +51,27 @@ void GoldenSpiralPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   easing::towardHue(rim_, next.rim, frame.dt, 0.8f);
   easing::toward(saturation_, next.saturation, frame.dt, 0.8f);
   const Flower f = {heart_, rim_, saturation_};
-  const float wave = 1.0f - pulse;  // where the beat's ripple has got to, middle to rim
+  const float wave = 1.f - beat_.pulse();  // where the beat's ripple has got to, middle to rim
 
   canvas.fillScreen(TFT_BLACK);
   for (int i = 0; i < kSeeds; ++i) {
     const float s = std::sqrt((i + 0.5f) / kSeeds);  // 0 heart, 1 rim
-    const float r = radius * s;
+    const float r = radius * s * (enhanced ? .84f + .035f * std::sin(spin_ * .75f + i * .17f) : 1.f);
     const float a = spin_ + i * kGoldenAngle;
     const float near = s - wave;
     const float lit = std::exp(-near * near * 40.0f) * pulse;
     const float size = spacing * (0.32f + 0.14f * s) * (1.0f + 0.35f * lit + 0.08f * beat_.bass());
     const float hue = f.heart + (f.rim - f.heart) * s + 0.015f * (i % 3);
     const float light = 0.45f + 0.35f * s + 0.5f * lit;
-    canvas.fillSmoothCircle(cx + r * std::cos(a), cy + r * std::sin(a), size,
+    const float x = cx + r * std::cos(a), y = cy + r * std::sin(a);
+    if (enhanced) {
+      canvas.fillEllipse(x, y, size * .80f, size * 1.13f,
+                         fx::hsv565(hue + .03f, f.saturation, .54f * light));
+      canvas.fillEllipse(x - size * .22f, y - size * .34f, size * .46f, size * .57f,
+                         fx::hsv565(hue + .07f, .54f, .42f + .46f * light));
+      continue;
+    }
+    canvas.fillSmoothCircle(x, y, size,
                             fx::hsv565(hue, f.saturation * (1.0f - 0.6f * lit), light > 1.0f ? 1.0f : light));
   }
 }

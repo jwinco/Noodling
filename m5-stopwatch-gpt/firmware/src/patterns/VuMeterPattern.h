@@ -23,8 +23,8 @@ class VuMeterPattern : public Pattern {
 
   void listen(const FrameInfo& frame);
   void drawLegends(M5Canvas& canvas) const;
-  void drawSpectrum(M5Canvas& canvas) const;
-  void drawLevel(M5Canvas& canvas) const;
+  void drawSpectrum(M5Canvas& canvas, bool enhanced) const;
+  void drawLevel(M5Canvas& canvas, bool enhanced) const;
   void drawOverload(M5Canvas& canvas) const;
   int px(int design) const;
 

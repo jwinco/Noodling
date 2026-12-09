@@ -30,6 +30,10 @@ inline void pill(M5Canvas& c, float x, float y, float w, float h, uint16_t fill,
                  const lgfx::IFont* font = &fonts::FreeSansBold12pt7b) {
   c.fillRoundRect(static_cast<int>(x - w / 2), static_cast<int>(y - h / 2), static_cast<int>(w),
                   static_cast<int>(h), static_cast<int>(h / 2), fill);
+  const lgfx::rgb565_t tone{fill};
+  const auto edge = fx::rgb565(fx::mix({tone.R8(), tone.G8(), tone.B8()}, {255, 255, 255}, .18f));
+  c.drawRoundRect(static_cast<int>(x - w / 2), static_cast<int>(y - h / 2), static_cast<int>(w),
+                  static_cast<int>(h), static_cast<int>(h / 2), edge);
   text(c, font, ink, label, x, y);
 }
 

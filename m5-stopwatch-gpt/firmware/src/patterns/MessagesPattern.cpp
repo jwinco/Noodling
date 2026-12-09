@@ -38,6 +38,8 @@ void MessagesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
 
   canvas.fillScreen(TFT_BLACK);
+  canvas.drawFastHLine(static_cast<int>(cx - R * .53f), static_cast<int>(cy + R * .35f),
+                       static_cast<int>(R * 1.06f), os::hsv(.55f, .33f, .24f));
   char line[48];
   std::snprintf(line, sizeof(line), "To: %s", to_ < 0 ? "Everyone" : crew.member(to_).name);
   os::pill(canvas, cx, cy - R * 0.62f, R * 0.9f, R * 0.17f, os::hsv(0.55f, 0.5f, 0.25f), TFT_WHITE, line);
@@ -51,7 +53,10 @@ void MessagesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // The inbox.
   float y = cy + R * 0.43f;
   if (party.inboxCount == 0) {
-    os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.0f, 0.55f), "Hold A + B for help", cx, y + R * 0.1f);
+    os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.0f, 0.55f), "No crew messages", cx, y + R * 0.03f);
+  }
+  if (party.inboxCount == 0) {
+    os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(.55f, .26f, .73f), "Hold A + B for help", cx, y + R * .17f);
   }
   for (int i = 0; i < party.inboxCount && i < 2; ++i) {
     const InboxNote& n = party.inbox[i];

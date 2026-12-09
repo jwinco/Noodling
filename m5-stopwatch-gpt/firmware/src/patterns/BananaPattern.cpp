@@ -41,7 +41,8 @@ void BananaPattern::begin(int width, int height) {
 
 void BananaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   const float t = frame.timeMs * 0.001f;
 
   // Each beat peels it a little more; once peeled and admired, a new one.
@@ -63,17 +64,21 @@ void BananaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float R = cx < cy ? cx : cy;
 
   // The sunburst: hot pink and violet rays, flashing brighter on the beat.
-  canvas.fillScreen(fx::hsv565(0.80f, 0.8f, 0.18f));
-  for (int i = 0; i < kRays; ++i) {
-    const float a0 = turn_ + kTwoPi * i / kRays;
-    const float a1 = a0 + kTwoPi / kRays;
-    const bool pink = (i % 2) == 0;
-    const uint16_t c = pink ? fx::hsv565(0.92f, 0.85f, 0.50f + 0.25f * pulse) : fx::hsv565(0.78f, 0.8f, 0.32f + 0.12f * pulse);
-    canvas.fillTriangle(static_cast<int>(cx), static_cast<int>(cy), static_cast<int>(cx + 1.5f * R * std::cos(a0)),
-                        static_cast<int>(cy + 1.5f * R * std::sin(a0)), static_cast<int>(cx + 1.5f * R * std::cos(a1)),
-                        static_cast<int>(cy + 1.5f * R * std::sin(a1)), c);
+  canvas.fillScreen(TFT_BLACK);
+  if (!enhanced) {
+    canvas.fillScreen(fx::hsv565(0.80f, 0.8f, 0.18f));
+    for (int i = 0; i < kRays; ++i) {
+      const float a0 = turn_ + kTwoPi * i / kRays;
+      const float a1 = a0 + kTwoPi / kRays;
+      const bool pink = (i % 2) == 0;
+      const uint16_t c = pink ? fx::hsv565(0.92f, 0.85f, 0.50f + 0.25f * pulse) : fx::hsv565(0.78f, 0.8f, 0.32f + 0.12f * pulse);
+      canvas.fillTriangle(static_cast<int>(cx), static_cast<int>(cy), static_cast<int>(cx + 1.5f * R * std::cos(a0)),
+                          static_cast<int>(cy + 1.5f * R * std::sin(a0)), static_cast<int>(cx + 1.5f * R * std::cos(a1)),
+                          static_cast<int>(cy + 1.5f * R * std::sin(a1)), c);
+    }
+    canvas.fillSmoothCircle(cx, cy, R * 0.55f, fx::hsv565(0.85f, 0.6f, 0.30f + 0.1f * pulse));
+
   }
-  canvas.fillSmoothCircle(cx, cy, R * 0.55f, fx::hsv565(0.85f, 0.6f, 0.30f + 0.1f * pulse));
 
   // The banana: it sways on its own, and squashes and bounces on the beat.
   // A fresh one pops in from small.
@@ -107,6 +112,17 @@ void BananaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const uint16_t body = v > 0.9f ? fx::hsv565(0.08f, 0.85f, 0.45f) : colour(kPeel, 0.0f);
     canvas.drawFastHLine(static_cast<int>(x - half - 2.0f), row, static_cast<int>(2.0f * half) + 4, colour(kPeelEdge));
     canvas.drawFastHLine(static_cast<int>(x - half), row, static_cast<int>(2.0f * half) + 1, body);
+    if (enhanced) {
+      for (int panel = 0; panel < 12; ++panel) {
+        const float p = panel / 12.f;
+        const float brightness = .62f + .36f * std::sin(shapes::kPi * p);
+        const float shine = (.65f + .35f * std::sin(v * 8.f + 1.f)) * .045f;
+        canvas.drawFastHLine(static_cast<int>(x - half + 2.f * half * p), row,
+                             static_cast<int>(half / 6.f) + 1,
+                             fx::hsv565(.10f + .046f * brightness, .95f - .15f * shine,
+                                        (brightness + shine) * (v > .91f ? .49f : 1.f)));
+      }
+    }
     // A soft highlight down its left side.
     canvas.drawFastHLine(static_cast<int>(x - half * 0.65f), row, static_cast<int>(half * 0.3f) + 1,
                          fx::hsv565(0.15f, 0.45f, 1.0f));
@@ -136,6 +152,21 @@ void BananaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       shapes::fillPetal(canvas, peelX, peelY, front, len * 0.85f, wide * 0.9f, colour(kPeelEdge), 1.2f, 0.6f);
       shapes::fillPetal(canvas, peelX, peelY, front, len * 0.8f, wide * 0.7f, colour(kPeel), 1.2f, 0.6f);
     }
+  }
+
+  if (enhanced) {
+    const float faceX = cx + sway - .35f * bend;
+    const float faceY = midY + .18f * halfH;
+    const bool blink = std::fmod(t, 4.37f) < .15f;
+    for (int side : {-1, 1}) {
+      const float x = faceX + side * halfW * .36f;
+      canvas.fillEllipse(x, faceY, 4.f * pop, blink ? 1.f : 6.f * pop, fx::hsv565(.10f, .80f, .20f));
+      if (!blink) canvas.fillSmoothCircle(x - 1.f, faceY - 2.f, 1.35f * pop, TFT_WHITE);
+    }
+    canvas.drawWideLine(faceX - 5.f, faceY + 12.f, faceX, faceY + 14.f + 2.f * pulse, 1.7f,
+                        fx::hsv565(.11f, .82f, .21f));
+    canvas.drawWideLine(faceX, faceY + 14.f + 2.f * pulse, faceX + 5.f, faceY + 12.f, 1.7f,
+                        fx::hsv565(.11f, .82f, .21f));
   }
 
   // Sparkles round it with the highs.

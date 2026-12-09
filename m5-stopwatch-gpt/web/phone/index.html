@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Party Puck remote</title>
+<title>Party Puck GPT remote</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#0b0b16">
+<meta name="theme-color" content="#000000">
 <style>
-  :root { color-scheme: dark; --pink: #ff4fd8; --cyan: #33e1ff; --amber: #ffb02e; --bg: #0b0b16; --card: #16162a; }
-  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: var(--bg); color: #eee; }
-  header { padding: 18px 16px 8px; }
+  :root { color-scheme: dark; --pink: #c7b1ff; --cyan: #57e8ee; --amber: #ffb02e; --bg: #000000; --card: #111419; }
+  body { max-width: 720px; margin: 0 auto; font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: #eee; }
+  header { padding: 24px 24px 10px; }
   h1 { margin: 0; font-size: 24px; }
   h2 { margin: 0 0 8px; font-size: 18px; color: var(--cyan); }
   h3 { margin: 16px 0 6px; font-size: 15px; }
   summary { margin-top: 14px; cursor: pointer; color: var(--cyan); }
-  .card { background: var(--card); margin: 12px; padding: 14px; border-radius: 14px; }
+  .card { background: var(--card); margin: 12px 16px; padding: 16px; border: 1px solid #252935; border-radius: 16px; }
   .note { color: #aab; font-size: 14px; }
   button { font: inherit; border: 0; border-radius: 10px; padding: 10px 14px; margin: 4px 4px 4px 0;
            background: #2b2b48; color: #fff; }
@@ -25,8 +25,9 @@
   input, select, textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 9px; margin: 4px 0 8px;
            border-radius: 8px; border: 1px solid #334; background: #0e0e1c; color: #fff; }
   textarea { min-height: 140px; }
-  .row { display: flex; gap: 8px; align-items: center; }
-  .row > * { flex: 1; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row > * { flex: 1 1 118px; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
   #status { font-size: 14px; color: var(--amber); }
   .off { opacity: 0.45; pointer-events: none; }
   code { color: var(--amber); }
@@ -34,7 +35,7 @@
 </head>
 <body>
 <header>
-  <h1>Party Puck remote</h1>
+  <h1>Party Puck GPT remote</h1>
   <div id="status">Not connected</div>
 </header>
 

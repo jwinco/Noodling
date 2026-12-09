@@ -188,7 +188,7 @@ void AnalogVuPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   canvas.fillScreen(TFT_BLACK);
   drawFace(canvas, colors);
   drawScales(canvas, colors);
-  drawNeedle(canvas, colors);
+  drawNeedle(canvas, colors, frame.galleryVariant);
   drawPanel(canvas, colors);
 }
 
@@ -319,12 +319,17 @@ void AnalogVuPattern::drawScales(M5Canvas& canvas, const Colors& colors) const {
   canvas.drawString("DECIBELS", cx, top_ + px(kDecibelsTitleY));
 }
 
-void AnalogVuPattern::drawNeedle(M5Canvas& canvas, const Colors& colors) const {
+void AnalogVuPattern::drawNeedle(M5Canvas& canvas, const Colors& colors, bool enhanced) const {
   const float size = static_cast<float>(size_) / kDesignSize;
   const float db = needle_.position();
+  if (enhanced) {
+    canvas.drawWedgeLine(scaleX(0.f, db) + 2.2f, scaleY(0.f, db) + 2.7f,
+                         scaleX(kNeedleTip, db) + 2.2f, scaleY(kNeedleTip, db) + 2.7f,
+                         3.1f * size, .8f * size, fx::hsv565(.66f, .36f, .25f));
+  }
   // From the pivot, which the panel will cover, tapering to the tip.
   canvas.drawWedgeLine(scaleX(0.0f, db), scaleY(0.0f, db), scaleX(kNeedleTip, db),
-                       scaleY(kNeedleTip, db), 2.6f * size, 0.7f * size, colors.ink);
+                       scaleY(kNeedleTip, db), 2.6f * size, .7f * size, enhanced ? fx::hsv565(.02f, .78f, .88f) : colors.ink);
 }
 
 // The black panel across the bottom of the face, hiding the needle's pivot.

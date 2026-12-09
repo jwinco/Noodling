@@ -5,6 +5,10 @@
 #include "patterns/rampage/RampageShows.h"
 #include "patterns/rampage/xmas.h"
 
+#ifndef TOTEM_VISUALIZERS_ONLY
+#include "patterns/gpt/Artwork.h"
+#endif
+
 using namespace xmas;
 
 namespace {
@@ -36,7 +40,7 @@ void HoHoPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   if (card_ == 0) {
     drawWords(c, p);
   } else {
-    drawSanta(c, p, frame.dt);
+    drawSanta(c, p, frame.dt, frame.galleryVariant);
   }
 
   // The flip: a burst of gold stars out from the middle.
@@ -90,7 +94,7 @@ void HoHoPattern::drawWords(M5Canvas& c, float p) {
 
 // Santa in shades, dancing. The arms swap between raise-the-roof and down on
 // alternate beats, a knee comes up on each beat, and the hips sway in time.
-void HoHoPattern::drawSanta(M5Canvas& c, float p, float dt) {
+void HoHoPattern::drawSanta(M5Canvas& c, float p, float dt, bool enhanced) {
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
   const float in = flip_ * flip_ * (3.0f - 2.0f * flip_);
   const float k = R * (0.6f + 0.4f * in);  // his size, popping in after a flip
@@ -146,24 +150,35 @@ void HoHoPattern::drawSanta(M5Canvas& c, float p, float dt) {
   c.drawRect(px(hipX - k * 0.07f), px(bodyY + k * 0.01f), px(k * 0.14f), px(k * 0.11f), gold(0.6f + 0.4f * p));
   c.drawRect(px(hipX - k * 0.06f), px(bodyY + k * 0.02f), px(k * 0.12f), px(k * 0.09f), gold(0.6f + 0.4f * p));
 
-  // Head: face, beard, moustache, and shades that catch the light on the beat.
-  c.fillCircle(px(headX), px(headY), px(k * 0.15f), hsv(0.06f, 0.4f, 0.95f));
-  c.fillEllipse(px(headX), px(headY + k * 0.13f), px(k * 0.19f), px(k * 0.15f), white(0.95f));
-  c.fillCircle(px(headX - k * 0.12f), px(headY + k * 0.04f), px(k * 0.08f), white(0.95f));
-  c.fillCircle(px(headX + k * 0.12f), px(headY + k * 0.04f), px(k * 0.08f), white(0.95f));
-  c.fillEllipse(px(headX), px(headY + k * 0.055f), px(k * 0.1f), px(k * 0.035f), white(1.0f));
-  c.fillCircle(px(headX), px(headY + k * 0.02f), px(k * 0.03f), hsv(0.99f, 0.7f, 0.9f));  // nose
-  const uint16_t lens = p > 0.4f ? hsv(hue + 0.5f, 0.7f, 0.9f * p) : white(0.05f);
-  c.fillRoundRect(px(headX - k * 0.14f), px(headY - k * 0.05f), px(k * 0.12f), px(k * 0.07f), px(k * 0.02f), lens);
-  c.fillRoundRect(px(headX + k * 0.02f), px(headY - k * 0.05f), px(k * 0.12f), px(k * 0.07f), px(k * 0.02f), lens);
-  c.drawFastHLine(px(headX - k * 0.03f), px(headY - k * 0.035f), px(k * 0.06f), white(0.2f));
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (enhanced) {
+    gpt::art::draw(c, gpt::art::santaHead, {headX, headY - k * .036f}, {k * .63f, k * .68f},
+                   .13f * flop_, hsv(hue, .47f, .74f), .05f + .08f * p);
+  } else
+#else
+  (void)enhanced;
+#endif
+  {
+    // Head: face, beard, moustache, and shades that catch the light on the beat.
+    c.fillCircle(px(headX), px(headY), px(k * 0.15f), hsv(0.06f, 0.4f, 0.95f));
+    c.fillEllipse(px(headX), px(headY + k * 0.13f), px(k * 0.19f), px(k * 0.15f), white(0.95f));
+    c.fillCircle(px(headX - k * 0.12f), px(headY + k * 0.04f), px(k * 0.08f), white(0.95f));
+    c.fillCircle(px(headX + k * 0.12f), px(headY + k * 0.04f), px(k * 0.08f), white(0.95f));
+    c.fillEllipse(px(headX), px(headY + k * 0.055f), px(k * 0.1f), px(k * 0.035f), white(1.0f));
+    c.fillCircle(px(headX), px(headY + k * 0.02f), px(k * 0.03f), hsv(0.99f, 0.7f, 0.9f));  // nose
+    const uint16_t lens = p > 0.4f ? hsv(hue + 0.5f, 0.7f, 0.9f * p) : white(0.05f);
+    c.fillRoundRect(px(headX - k * 0.14f), px(headY - k * 0.05f), px(k * 0.12f), px(k * 0.07f), px(k * 0.02f), lens);
+    c.fillRoundRect(px(headX + k * 0.02f), px(headY - k * 0.05f), px(k * 0.12f), px(k * 0.07f), px(k * 0.02f), lens);
+    c.drawFastHLine(px(headX - k * 0.03f), px(headY - k * 0.035f), px(k * 0.06f), white(0.2f));
 
-  // Hat: a red cone whose tip flops after the sway, white band, bobble.
-  const float brimY = headY - k * 0.1f;
-  const float tipX = headX + k * (0.2f + 0.18f * flop_), tipY = brimY - k * (0.3f - 0.05f * flop_ * flop_);
-  c.fillTriangle(px(headX - k * 0.16f), px(brimY), px(headX + k * 0.16f), px(brimY), px(tipX), px(tipY), red(1.0f));
-  c.fillRoundRect(px(headX - k * 0.19f), px(brimY - k * 0.05f), px(k * 0.38f), px(k * 0.09f), px(k * 0.04f), white(0.95f));
-  c.fillCircle(px(tipX), px(tipY), px(k * (0.06f + 0.02f * p)), white(1.0f));
+    // Hat: a red cone whose tip flops after the sway, white band, bobble.
+    const float brimY = headY - k * 0.1f;
+    const float tipX = headX + k * (0.2f + 0.18f * flop_), tipY = brimY - k * (0.3f - 0.05f * flop_ * flop_);
+    c.fillTriangle(px(headX - k * 0.16f), px(brimY), px(headX + k * 0.16f), px(brimY), px(tipX), px(tipY), red(1.0f));
+    c.fillRoundRect(px(headX - k * 0.19f), px(brimY - k * 0.05f), px(k * 0.38f), px(k * 0.09f), px(k * 0.04f), white(0.95f));
+    c.fillCircle(px(tipX), px(tipY), px(k * (0.06f + 0.02f * p)), white(1.0f));
+
+  }
 
   // "HO!" popping out beside him on each beat.
   if (p > 0.3f) {
@@ -287,6 +302,13 @@ void LegLampPattern::draw(M5Canvas& c, const FrameInfo& frame) {
     // Light on the floor, warm, bigger on the kick.
     c.fillEllipse(px(baseX), px(baseY + R * 0.04f), px(R * (0.3f + 0.12f * p)), px(R * 0.05f), hsv(0.1f, 0.8f, 0.15f + 0.25f * p));
     c.fillEllipse(px(baseX), px(baseY + R * 0.02f), px(R * 0.16f), px(R * 0.035f), gold(0.6f));
+    if (frame.galleryVariant) {
+      for (int i = 0; i < 3; ++i) {
+        const float y = baseY + R * (.039f + .018f * i);
+        c.drawWideLine(baseX - R * (.22f - .04f * i), y, baseX + R * (.22f - .04f * i), y,
+                       1.2f, gold(.23f + .19f * p));
+      }
+    }
     drawLeg(c, LegFrame(shadeX, hipY, len, angle), p, true);
     drawShade(c, shadeX, shadeY, R * 1.1f, p, -sway);
     if (ticks_ % 16 >= 4) {

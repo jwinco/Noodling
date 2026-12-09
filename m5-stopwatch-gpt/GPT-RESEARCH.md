@@ -12,3 +12,7 @@
 These URLs are recorded reference leads; external claims in flagship spec should be rechecked before treating as independently confirmed. No third-party artwork or code imported.
 ## Decisions and rationale
 Separate autonomous movement, musical accents and phrase/slow evolution; use smoothed bands and BeatTracker once/frame; no audio-driven spin/travel speed. Use cropped textured layers and bounded procedural deformation rather than storing animation banks. Use original creature design and non-punitive pet state. Keep artistic visualizers distinct from legible utility/safety screens. Memory evidence motivates shared scratch allocation and stripped build guards. Validate with actual CI logs and real hardware rather than assumptions.
+
+## Component art and rendering
+
+Generated two original multi-component atlases for this branch. The originals and conversion assumptions are recorded in [artwork/README.md](artwork/README.md). An 8-bit index with a 256-entry RGB565 palette keeps the visual art in flash. The affine compositor uses fixed-point source coordinates across a 256-pixel scanline and skips transparent pixels via M5GFX. Eye and bell textures retain their surface detail while smaller effects respond through independent geometry. Compare graphics and footprint with the earlier procedural prototypes before selecting a release.

@@ -1,5 +1,9 @@
 #include "patterns/BeesPattern.h"
 
+#ifndef TOTEM_VISUALIZERS_ONLY
+#include "patterns/gpt/Artwork.h"
+#endif
+
 #include <cmath>
 #include <cstdio>
 
@@ -45,15 +49,25 @@ void BeesPattern::begin(int width, int height) {
 }
 
 void BeesPattern::drawBee(M5Canvas& canvas, float x, float y, float hx, float hy, float size, float flap,
-                          float glow) {
+                          float glow, bool gallery) {
   const float px = -hy, py = hx;  // across the body
   // Wings first, so the body sits on them.
-  const float wing = size * (0.18f + 0.14f * flap);
+  const float wing = size * (.18f + .14f * flap);
   const uint16_t wingColour = os::hsv(0.55f, 0.12f, 0.6f + 0.4f * glow);
   canvas.fillCircle(static_cast<int>(x + px * size * 0.32f), static_cast<int>(y + py * size * 0.32f),
                     static_cast<int>(wing), wingColour);
   canvas.fillCircle(static_cast<int>(x - px * size * 0.32f), static_cast<int>(y - py * size * 0.32f),
                     static_cast<int>(wing), wingColour);
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (gallery) {
+    gpt::art::draw(canvas, gpt::art::honeybee, {x, y},
+                   {.89f * size, 1.42f * size}, std::atan2(hx, -hy),
+                   os::hsv(.12f, .44f, .87f), .08f * glow);
+    return;
+  }
+#else
+  (void)gallery;
+#endif
   // The body, tail to head.
   canvas.drawWideLine(x - hx * size * 0.55f, y - hy * size * 0.55f, x + hx * size * 0.4f, y + hy * size * 0.4f,
                       size * 0.38f, os::hsv(0.12f, 0.95f, 0.9f + 0.1f * glow));
@@ -72,7 +86,8 @@ void BeesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(dt, frame.audio);
   const float shake = shake_.update(dt, frame.gravity);
   time_ += dt;
-  const float pulse = beat_.pulse();
+  const bool gallery = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (gallery && frame.gentleEffects ? .34f : 1.f);
   const float cx = canvas.width() * 0.5f, cy = canvas.height() * 0.5f;
   const float R = cx < cy ? cx : cy;
 
@@ -84,9 +99,9 @@ void BeesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     for (int col = -7; col <= 7; ++col) {
       const float hxc = cx + col * colW + (row & 1) * colW * 0.5f, hyc = cy + row * rowH;
       const float d = std::sqrt((hxc - cx) * (hxc - cx) + (hyc - cy) * (hyc - cy)) / R;
-      if (d > 1.08f) continue;
+      if (d > (gallery ? .57f : 1.08f)) continue;
       const float glow = pulse * std::fmax(0.0f, 1.0f - d * 0.8f);
-      const uint16_t edge = os::hsv(0.1f, 0.9f, 0.22f + 0.45f * glow);
+      const uint16_t edge = os::hsv(.10f, .90f, (gallery ? .11f : .22f) + .45f * glow);
       if (glow > 0.25f) {
         canvas.fillCircle(static_cast<int>(hxc), static_cast<int>(hyc), static_cast<int>(cell * 0.7f),
                           os::hsv(0.1f, 0.95f, 0.1f + 0.3f * glow));
@@ -113,7 +128,7 @@ void BeesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   sy_ += (ty - sy_) * follow;
   if (beat_.beat()) burst_ = 1.0f;
   burst_ *= std::exp(-dt / 0.25f);
-  const float spread = 1.0f + 0.45f * burst_ + 1.3f * std::fmin(1.0f, shake);
+  const float spread = 1.0f + (gallery ? 0.f : .45f) * burst_ + 1.3f * std::fmin(1.0f, shake);
 
   const fx::Crew* crew = frame.party != nullptr ? frame.party->crew : nullptr;
   const int friends = crew != nullptr ? crew->count() : 0;
@@ -121,7 +136,7 @@ void BeesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   int count = kOwnBees + kBeesPerFriend * friends;
   if (count + queens > kMaxBees) count = kMaxBees - queens;
 
-  const float flap = 0.5f + 0.5f * std::sin(time_ * 70.0f);
+  const float flap = .5f + .5f * std::sin(time_ * (gallery ? 46.f : 70.f));
   for (int i = 0; i < count + queens; ++i) {
     Bee& b = bees_[i];
     const bool queen = i >= count;
@@ -148,7 +163,7 @@ void BeesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     b.x = x;
     b.y = y;
     const float size = R * (queen ? 0.13f : 0.075f) * (1.0f + 0.15f * pulse);
-    drawBee(canvas, x, y, b.hx, b.hy, size, (i & 1) ? flap : 1.0f - flap, pulse);
+    drawBee(canvas, x, y, b.hx, b.hy, size, (i & 1) ? flap : 1.0f - flap, pulse, gallery);
     if (queen) {
       os::text(canvas, &fonts::FreeSansBold9pt7b, TFT_WHITE, crew->member(i - count).name, x, y - size * 0.95f);
     }

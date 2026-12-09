@@ -1,5 +1,9 @@
+#ifndef TOTEM_VISUALIZERS_ONLY
+
 #include "patterns/gpt/PelagicPattern.h"
 #include "fx/color.h"
+#include "patterns/gpt/LocalExperiences.h"
+#include "patterns/gpt/Artwork.h"
 #include <cmath>
 #include <algorithm>
 namespace {
@@ -13,10 +17,10 @@ void PelagicPattern::begin(int w,int h){
 }
 void PelagicPattern::render(M5Canvas& c,const FrameInfo& f){
  float dt=std::clamp(f.dt,0.f,.05f);if(!initialized_)swim_.reset(f.timeMs^0x79bdda1u);
- beat_.update(f.dt,f.audio);float pulse=beat_.pulse();
+ beat_.update(f.dt,f.audio);float pulse=(beat_.pulse() * (f.gentleEffects ? .34f : 1.f));
  t_+=dt;hit_=beat_.beat()?0:std::min(10.f,hit_+dt);
  const float pal[]={0,.035f,.07f,.025f};
- hue_+=(pal[(beat_.count()/16)%4]-hue_)*ease(dt,1.5f);
+ hue_+=(pal[(beat_.count()/16)%4]+eventHueOffset()-hue_)*ease(dt,1.5f);
  const float cx=c.width()*.5f,cy=c.height()*.5f,R=std::min(cx,cy),s=R/233.f;
  swim_.step(dt,85.f,{(f.touch.x-cx)/s,(f.touch.y-cy)/s},f.touch.down);
  heading_+=(std::clamp(swim_.v.x*.019f,-.35f,.35f)-heading_)*ease(dt,.9f);
@@ -50,7 +54,7 @@ void PelagicPattern::render(M5Canvas& c,const FrameInfo& f){
    if(len>.001f)p=tail_[i][j-1]+d*(seg/len);
    tail_[i][j]=p;
    float fade=1.f-j/float(nodes+1),wave=std::max(0.f,1.f-std::abs(j*.075f-hit_)*4.f);
-   float hv=.53f+hue_+.10f*(i%3)/2.f,lum=.18f+.48f*fade+.25f*wave;
+   float hv=.53f+hue_+.10f*(i%3)/2.f,lum=.18f+.48f*fade+.25f*wave*(f.gentleEffects ? .34f : 1.f);
    V2 a=tail_[i][j-1],b=tail_[i][j];
    line(a+V2{-1,0},b+V2{-1,0},col(hv,.75f,lum*.32f));
    line(a+V2{1,0},b+V2{1,0},col(hv,.75f,lum*.32f));
@@ -59,39 +63,27 @@ void PelagicPattern::render(M5Canvas& c,const FrameInfo& f){
   }
  }
  initialized_=true;
- // Layered translucent-looking bell: nested smooth dome strips, rib structure,
- // asymmetric internal highlights and folded oral arms. No full-frame texture.
- for(int k=0;k<32;k++){
-  float z=k/31.f, yy=-h+z*(h+9.f);
-  float q=(yy+2.f)/h,rx=w*std::sqrt(std::max(0.f,1.f-q*q));
-  float v=.20f+.24f*std::sin(z*pi)+.13f*pulse+.10f*beat_.bass();
-  V2 a=world({-rx,yy}),b=world({rx,yy});
-  for(int off=-1;off<=1;off++)line(a+V2{0,float(off)},b+V2{0,float(off)},col(.63f+hue_-.07f*z,.80f,v));
- }
- for(int rib=-6;rib<=6;rib++){
-  float u=rib/6.f;V2 prev=world({u*7.f,-h*.97f});
-  for(int j=1;j<=18;j++){
-   float z=j/18.f,yy=-h+z*(h+5),rx=w*std::sqrt(std::max(0.f,1.f-std::pow((yy+2)/h,2.f)));
-   V2 p=world({u*rx,yy});
-   line(prev,p,col(.54f+hue_+.06f*std::abs(u),.38f,.40f+.19f*pulse+.10f*std::sin(z*pi)));prev=p;
-  }
- }
+ // The original membrane texture contracts and banks independently of
+ // the world-space trailing tissue and the moving organs above it.
+ V2 bellCenter = world({0, -h * .41f});
+ art::draw(c, art::bell, {cx + bellCenter.x*s, cy + bellCenter.y*s},
+           {2.2f*w*s, 1.43f*h*s}, heading_, col(.57f+hue_, .72f, .68f),
+           .04f + .085f*pulse + .065f*beat_.bass());
  for(int i=0;i<4;i++){
   float a=t_*.42f+i*pi*.5f;V2 p=world({std::cos(a)*24.f,-10.f+std::sin(a)*9.f});
-  ellipse(p,12,7,col(.82f,.72f,.25f+.13f*pulse));
-  ellipse(p+V2{-2,-1},7,4,col(.86f,.44f,.58f+.17f*pulse));
-  ellipse(p+V2{-3,-2},3,2,col(.91f,.20f,.80f));
+  ellipse(p,3.4f,1.5f,col(.70f+hue_,.39f,.40f+.16f*pulse));
+  ellipse(p+V2{-2,-1},1.2f,1.2f,col(.56f+hue_,.22f,.52f+.18f*pulse));
  }
- V2 prev=world({-w,0});
- for(int j=1;j<=40;j++){
-  float a=pi-j*pi/40.f;V2 p=world({w*std::cos(a),-h*std::sin(a)});
-  line(prev,p,col(.54f+hue_,.42f,.67f+.21f*pulse));
-  line(prev+V2{0,1},p+V2{0,1},col(.61f+hue_,.65f,.34f+.16f*pulse));prev=p;
- }
- prev=world({-w,0});
- for(int j=1;j<=36;j++){
-  float u=-1.f+2.f*j/36.f;V2 p=world({u*w,7.f*(1-u*u)+2.f*std::sin(u*pi*5+t_*2)});
-  line(prev,p,col(.79f+hue_,.54f,.59f+.25f*pulse));prev=p;
+ // A kick travels through the lower rim and down the tentacles.
+ for (int j = 0; j < 21; ++j) {
+  float u = -1.f + 2.f*j/20.f;
+  float wave = std::max(0.f, 1.f-std::abs(std::abs(u)*.28f-hit_)*8.f) * pulse;
+  if (wave > .06f) {
+   ellipse(world({u*w*.93f, h*(.25f-.22f*u*u)}), 2.4f, 1.2f,
+           col(.54f+hue_, .36f, .49f+.44f*wave));
+  }
  }
 }
 }
+
+#endif

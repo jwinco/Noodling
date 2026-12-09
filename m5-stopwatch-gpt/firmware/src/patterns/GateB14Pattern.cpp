@@ -65,13 +65,13 @@ void GateB14Pattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   if (since_ < kApproach + kFadeOut) {
     const float fade = since_ < kApproach ? 1.0f : 1.0f - easing::fade(since_ - kApproach, kFadeOut);
-    drawLanding(canvas, since_, fade);
+    drawLanding(canvas, since_, fade, frame.galleryVariant);
     return;
   }
   drawParty(canvas, frame, easing::fade(since_ - kApproach - kFadeOut, kFadeIn));
 }
 
-void GateB14Pattern::drawLanding(M5Canvas& canvas, float t, float fade) {
+void GateB14Pattern::drawLanding(M5Canvas& canvas, float t, float fade, bool enhanced) {
   const int w = canvas.width();
   const int h = canvas.height();
   const float cx = w * 0.5f;
@@ -81,13 +81,15 @@ void GateB14Pattern::drawLanding(M5Canvas& canvas, float t, float fade) {
 
   // Dusk: deep blue overhead, through violet and rose to orange at the
   // horizon.
+  canvas.fillScreen(TFT_BLACK);
   constexpr int kBands = 16;
   for (int b = 0; b < kBands; ++b) {
     const float u = static_cast<float>(b) / (kBands - 1);  // 0 top, 1 horizon
     const float hue = u < 0.6f ? 0.66f + (0.86f - 0.66f) * (u / 0.6f) : 0.86f + (1.06f - 0.86f) * ((u - 0.6f) / 0.4f);
     const float y0 = horizon * b / kBands;
     const float y1 = horizon * (b + 1) / kBands;
-    canvas.fillRect(0, static_cast<int>(y0), w, static_cast<int>(y1 - y0) + 1,
+    const int inset = enhanced ? static_cast<int>(R * (.14f + .55f * (1.f - u) * (1.f - u))) : 0;
+    canvas.fillRect(inset, static_cast<int>(y0), w - 2 * inset, static_cast<int>(y1 - y0) + 1,
                     hsv(hue, 0.75f, (0.30f + 0.55f * u) * fade));
   }
   canvas.fillSmoothCircle(cx + R * 0.30f, horizon - R * 0.02f, R * 0.13f, hsv(0.09f, 0.65f, fade));
@@ -98,7 +100,9 @@ void GateB14Pattern::drawLanding(M5Canvas& canvas, float t, float fade) {
                                      0.035f * std::sin(x * 0.029f + 2.0f) + 0.015f * std::sin(x * 0.07f));
     canvas.fillRect(x, static_cast<int>(top), 2, static_cast<int>(horizon - top) + 1, hsv(0.74f, 0.55f, 0.22f * fade));
   }
-  canvas.fillRect(0, static_cast<int>(horizon), w, h - static_cast<int>(horizon), hsv(0.70f, 0.5f, 0.11f * fade));
+  if (!enhanced) {
+    canvas.fillRect(0, static_cast<int>(horizon), w, h - static_cast<int>(horizon), hsv(.70f, .5f, .11f * fade));
+  }
 
   // City lights twinkling in the valley.
   for (int i = 0; i < kCityLights; ++i) {
@@ -177,7 +181,8 @@ void GateB14Pattern::drawLanding(M5Canvas& canvas, float t, float fade) {
 }
 
 void GateB14Pattern::drawParty(M5Canvas& canvas, const FrameInfo& frame, float fade) {
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   const float t = frame.timeMs * 0.001f;
   const float* party = kParties[(beat_.count() / 16) % kPartyCount];
   easing::towardHue(hue_, party[0], frame.dt, 0.8f);
@@ -191,7 +196,7 @@ void GateB14Pattern::drawParty(M5Canvas& canvas, const FrameInfo& frame, float f
   const float cy = h * 0.5f;
   const float R = cx < cy ? cx : cy;
 
-  canvas.fillScreen(hsv(0.70f, 0.8f, 0.10f * fade));
+  canvas.fillScreen(enhanced ? TFT_BLACK : hsv(.70f, .8f, .10f * fade));
 
   // Lasers sweeping up from the floor on both sides.
   for (int j = 0; j < 6; ++j) {
@@ -235,6 +240,7 @@ void GateB14Pattern::drawParty(M5Canvas& canvas, const FrameInfo& frame, float f
     behind -= std::floor(behind / bulbs) * bulbs;  // 0 at the head of the chase
     const float lit = behind < 4.0f ? 1.0f - behind / 4.0f : 0.0f;
     const float glow = lit > pulse ? lit : pulse;
+    if (enhanced) canvas.fillSmoothCircle(bx, by, 6.f, hsv(.11f, .81f, (.10f + .12f * glow) * fade));
     canvas.fillSmoothCircle(bx, by, 3.5f, hsv(0.12f, 0.45f, (0.30f + 0.70f * glow) * fade));
   }
 

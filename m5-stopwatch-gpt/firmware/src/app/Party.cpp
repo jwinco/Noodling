@@ -68,7 +68,8 @@ void Party::begin(const char* name, uint16_t pattern) {
   }
   uint8_t id[6];
   platform::crewId(id);
-  crew_.reset(id, crewCode_, pattern);
+  statusPattern_ = pattern;
+  crew_.reset(id, crewCode_, static_cast<uint16_t>(crewPatternId(pattern)));
   crew_.setSync(platform::loadSetting(kSyncKey, 0) != 0);
   std::memcpy(ownId_, id, 6);
   firefly_.setPhase(static_cast<float>(fx::idHash(id) % 1000) / 1000.0f);  // each starts out of step
@@ -351,6 +352,8 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   info_.justLanded = false;
   statusPattern_ = patternIndex;
 
+  const auto crewPattern = static_cast<uint16_t>(crewPatternId(patternIndex));
+  crew_.setShowing(crewPattern);
   listenToPhone(name);
   runSafety(dt, gravity);
   radioFor_ -= dt;
@@ -359,7 +362,7 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
               crew_.leading() || crew_.potato().playing() || radioFor_ > 0.0f,
           name);
   hearCrew(dt);
-  runSwarm(dt, patternIndex);
+  runSwarm(dt, crewPattern);
   if (info_.cue != 0) {
     info_.cueAge += dt;
     info_.cueRank = crew_.rank();
@@ -470,6 +473,7 @@ void Party::playCue(int cue, int hue, float age, const char* from) {
 }
 
 void Party::changedPattern(uint16_t pattern) {
+  pattern = static_cast<uint16_t>(crewPatternId(pattern));
   crew_.changedPattern(pattern);
   crewSendIn_ = 0.0f;  // tell the crew at once
   // Changing pattern by hand while following leaves the leader, until they
@@ -489,7 +493,6 @@ uint32_t Party::seed() {
 // The swarm, which runs whatever is showing: the firefly clock, following the
 // leader, and the hot potato's end.
 void Party::runSwarm(float dt, uint16_t patternIndex) {
-  crew_.setShowing(patternIndex);
   if (patternIndex != lastShowing_) {
     if (crew_.leading()) crewSendIn_ = 0.0f;  // followers hear at once
     lastShowing_ = patternIndex;

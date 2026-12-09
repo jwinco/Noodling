@@ -34,7 +34,8 @@ void SriYantraPattern::begin(int width, int height) {
 
 void SriYantraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   turn_ += frame.dt * 0.08f;  // the lotus turns steadily
 
   const float cx = canvas.width() * 0.5f;
@@ -69,6 +70,12 @@ void SriYantraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const uint16_t colour = tri.shakti ? fx::hsv565(0.96f, 0.6f - 0.5f * glow, 0.75f + 0.25f * glow)
                                        : fx::hsv565(0.12f, 0.7f - 0.5f * glow, 0.75f + 0.25f * glow);
     const float thick = 1.6f + 2.5f * glow;
+    if (enhanced) {
+      const auto halo = fx::hsv565(.10f + .015f * i, .88f, .17f + .11f * glow);
+      canvas.drawWideLine(ax, ay, lx, by, thick + 3.0f, halo);
+      canvas.drawWideLine(lx, by, rx, by, thick + 3.0f, halo);
+      canvas.drawWideLine(rx, by, ax, ay, thick + 3.0f, halo);
+    }
     canvas.drawWideLine(ax, ay, lx, by, thick, colour);
     canvas.drawWideLine(lx, by, rx, by, thick, colour);
     canvas.drawWideLine(rx, by, ax, ay, thick, colour);

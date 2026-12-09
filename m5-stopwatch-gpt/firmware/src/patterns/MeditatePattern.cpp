@@ -71,7 +71,7 @@ void MeditatePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float done = state_ == State::Choosing ? 0.0f : 1.0f - left_ / total;
   // At the end the screen brightens slowly and fades again: the bell.
   const float bell = state_ == State::Done ? std::exp(-since_ / 6.0f) * std::sin(std::fmin(since_, 1.5f) / 1.5f * kPi * 0.5f) : 0.0f;
-  canvas.fillScreen(hsv(0.72f, 0.6f, 0.30f * bell));
+  canvas.fillScreen(TFT_BLACK);
 
   // The ring: what's left of the time, lit; what's gone, faint.
   constexpr int kTicks = 90;
@@ -88,7 +88,7 @@ void MeditatePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float breath = 0.5f + 0.5f * std::sin(t * kTwoPi / 10.0f);
   const float size = R * (0.36f + 0.06f * breath);
   for (int k = 5; k >= 1; --k) {
-    canvas.fillSmoothCircle(cx, cy, size * (1.0f + 0.14f * k), hsv(0.80f, 0.5f, 0.05f + 0.05f * (6 - k) * (0.6f + 0.4f * breath)));
+    canvas.fillSmoothCircle(cx, cy, size * (1.0f + 0.14f * k), hsv(0.80f, 0.5f, .05f + .05f * (6 - k) * (.6f + .4f * breath) + .18f * bell));
   }
   if (state_ == State::Done) {
     const float bloom = std::fmin(since_ / 3.0f, 1.0f);

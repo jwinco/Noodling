@@ -54,7 +54,9 @@ void TumblePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   platform::waitForJob();
   shown_ = pile_.count();
   beat_.update(frame.dt, frame.audio);
-  inset_ = 2.6f - 2.2f * beat_.pulse();  // gaps close up on the beat, so the pile throbs
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
+  inset_ = 2.6f - (enhanced ? 1.3f : 2.2f) * pulse;  // gaps close up on the beat, so the pile throbs
   for (int i = 0; i < shown_; ++i) pile_.corners(i, inset_, corners_[i]);
 
   // What lies along z presses the squares against the glass and moves nothing
@@ -76,5 +78,13 @@ void TumblePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
     canvas.fillTriangle(x[0], y[0], x[1], y[1], x[2], y[2], color_[i]);
     canvas.fillTriangle(x[0], y[0], x[2], y[2], x[3], y[3], color_[i]);
+    if (enhanced) {
+      const float shine = .34f + .23f * pulse;
+      const auto rim = fx::hsv565(.51f + .06f * (i % 5), .38f, shine + .18f);
+      canvas.drawLine(x[0], y[0], x[1], y[1], rim);
+      canvas.drawLine(x[3], y[3], x[0], y[0], rim);
+      canvas.fillSmoothCircle((x[0] + x[1] + x[2] + x[3]) * .25f, (y[0] + y[1] + y[2] + y[3]) * .25f,
+                              2.f + 1.5f * pulse, fx::hsv565(.55f, .15f, shine + .40f));
+    }
   }
 }

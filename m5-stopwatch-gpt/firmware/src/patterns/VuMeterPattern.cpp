@@ -168,8 +168,8 @@ void VuMeterPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   canvas.fillScreen(TFT_BLACK);
   drawLegends(canvas);
-  drawSpectrum(canvas);
-  drawLevel(canvas);
+  drawSpectrum(canvas, frame.galleryVariant);
+  drawLevel(canvas, frame.galleryVariant);
   drawOverload(canvas);
 }
 
@@ -241,7 +241,7 @@ void VuMeterPattern::drawLegends(M5Canvas& canvas) const {
   }
 }
 
-void VuMeterPattern::drawSpectrum(M5Canvas& canvas) const {
+void VuMeterPattern::drawSpectrum(M5Canvas& canvas, bool enhanced) const {
   const int width = px(kColumnWidth);
   const int height = px(kRowHeight);
 
@@ -258,12 +258,15 @@ void VuMeterPattern::drawSpectrum(M5Canvas& canvas) const {
       const bool lit = db <= value || row == peakRow;
       const Lamp& lamp = spectrumLamp(db);
       const int y = top_ + px(kGridTop + (kRows - 1 - row) * kRowPitch);
-      canvas.fillRoundRect(x, y, width, height, 2, lit ? lamp.lit : lamp.dark);
+      const auto ink = enhanced && lit && db < -6.f ? fx::hsv565(.49f + .013f * b, .71f, .86f) :
+                                                       lit ? lamp.lit : lamp.dark;
+      canvas.fillRoundRect(x, y, width, height, 2, ink);
+      if (enhanced && row == peakRow) canvas.drawFastHLine(x + 2, y, width - 4, TFT_WHITE);
     }
   }
 }
 
-void VuMeterPattern::drawLevel(M5Canvas& canvas) const {
+void VuMeterPattern::drawLevel(M5Canvas& canvas, bool enhanced) const {
   const int width = px(kLevelWidth);
   const int height = px(kLevelHeight);
   const int y = top_ + px(kLevelTop);
@@ -278,7 +281,10 @@ void VuMeterPattern::drawLevel(M5Canvas& canvas) const {
     const bool lit = kLevelDb[i] <= value || i == peakSegment;
     const Lamp& lamp = levelLamp(kLevelDb[i]);
     const int x = left_ + px(kGridLeft + i * kLevelPitch);
-    canvas.fillRoundRect(x, y, width, height, 2, lit ? lamp.lit : lamp.dark);
+    const auto ink = enhanced && lit && kLevelDb[i] < -3.f ? fx::hsv565(.53f, .72f, .89f) :
+                                                            lit ? lamp.lit : lamp.dark;
+    canvas.fillRoundRect(x, y, width, height, 2, ink);
+    if (enhanced && i == peakSegment) canvas.drawFastVLine(x, y + 2, height - 4, TFT_WHITE);
   }
 }
 

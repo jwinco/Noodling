@@ -64,7 +64,8 @@ void AkashicRecordsPattern::begin(int width, int height) {
 
 void AkashicRecordsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   const float pace = 1.4f;  // the rings turn steadily; the beat lights the runes
   for (int r = 0; r < kRings; ++r) {
     turn_[r] += frame.dt * kRingTurn[r] * pace;
@@ -84,22 +85,27 @@ void AkashicRecordsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // Faint rule lines between the rings.
   for (int r = 0; r < kRings; ++r) {
     canvas.drawCircle(static_cast<int>(cx), static_cast<int>(cy),
-                      static_cast<int>(radius * (kRingAt[r] + 0.09f)), fx::hsv565(0.12f, 0.6f, 0.25f));
+                      static_cast<int>(radius * (kRingAt[r] + .09f) * (enhanced ? .92f : 1.f)), fx::hsv565(0.12f, 0.6f, 0.25f));
   }
 
   for (int r = 0; r < kRings; ++r) {
-    const float ring = radius * kRingAt[r];
+    const float ring = radius * kRingAt[r] * (enhanced ? .92f : 1.f);
     const float size = ring * kTwoPi / kGlyphs[r] * 0.42f;
     for (int g = 0; g < kGlyphs[r]; ++g) {
       const float a = turn_[r] + kTwoPi * g / kGlyphs[r];
       const float x = cx + ring * std::cos(a);
       const float y = cy + ring * std::sin(a);
       const bool lit = g == lit_[r] && glow_[r] > 0.02f;
-      const float glow = lit ? glow_[r] : 0.0f;
+      const float glow = lit ? glow_[r] * (enhanced && frame.gentleEffects ? .34f : 1.f) : 0.f;
       if (lit) {
         // The record being read sends its light to the centre.
         canvas.drawWideLine(x, y, cx, cy, 1.0f + 2.0f * glow, fx::hsv565(0.12f, 0.5f, 0.6f * glow));
         canvas.fillSmoothCircle(x, y, size * 0.8f, fx::hsv565(0.12f, 0.7f, 0.35f * glow));
+      }
+      if (enhanced) {
+        const float gleam = .23f + .15f * std::sin(a * 4.f + turn_[r]) + .33f * glow;
+        drawGlyph(canvas, x, y, size, a, static_cast<uint32_t>(r * 101 + g), 4.2f,
+                  fx::hsv565(.089f + .026f * r, .87f, gleam * .44f));
       }
       drawGlyph(canvas, x, y, size, a, static_cast<uint32_t>(r * 101 + g), 1.6f + 1.5f * glow,
                 fx::hsv565(0.12f, 0.65f - 0.5f * glow, 0.55f + 0.2f * beat_.mid() + 0.45f * glow));

@@ -25,7 +25,7 @@ struct Theme {
 inline Theme themeFor(bool light) {
   if (light) return {fx::hsv565(0.6f, 0.04f, 0.96f), fx::hsv565(0.6f, 0.06f, 0.86f), fx::hsv565(0.6f, 0.3f, 0.12f),
                      fx::hsv565(0.6f, 0.15f, 0.42f), 0.80f, true};
-  return {TFT_BLACK, fx::hsv565(0.65f, 0.35f, 0.14f), TFT_WHITE, fx::hsv565(0.6f, 0.1f, 0.62f), 1.0f, false};
+  return {TFT_BLACK, fx::hsv565(.64f, .27f, .102f), TFT_WHITE, fx::hsv565(.61f, .10f, .71f), 1.0f, false};
 }
 
 inline uint16_t accent(const Theme& theme, float hue, float sat = 0.75f) {

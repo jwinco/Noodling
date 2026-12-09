@@ -1,6 +1,6 @@
 # GPT Edition roadmap
 
-Baseline: Update 24, a21707e4ea04d079b95a9cb4c4cfbb6d7c5ef59d. Built on Justin Belcher's MIT Stopwatch firmware and the existing Party Puck contributions. This is a design plan, not implemented firmware.
+Baseline: Update 24, a21707e4ea04d079b95a9cb4c4cfbb6d7c5ef59d. Built on Justin Belcher's MIT Stopwatch firmware and the existing Party Puck contributions. This is the design plan. See the implementation record below and GPT-HANDOFF for verification results.
 
 ## References reviewed
 Root README and CLAUDE.md; project README, FRIENDS, IDEAS and CHANGELOG (latest entries); firmware README, CLAUDE.md, new-pattern skill, platformio.ini, registry.cpp/h; all six guides; research/other-builds.md; guide-source/README.md; hardware README; GIF and Windows simulator scripts. Preserve the original source and attribution.
@@ -72,4 +72,16 @@ OS menus/settings/brightness/name edit, notifications, help, lost, cues, Easter 
 Mycelium, Entanglement, digital gifting/passport, jellyfish, Ember, dance battles, social badges, event packs. First explore existing IDEAS.md (contacts, private crews, phone authentication, follow-leader color/brightness, firefly overlay, character selection, present swap, elf hunt). Obtain opt-in for social games and new data sharing. Separate protocol experiments from stable visual work.
 
 ## Acceptance gates for each batch
-Record New/Changed/Fixed in GPT changelog. Build baseline first. Run pio test -e test, pio run -e sim, pio run -e sim-visualizers, pio run -e stopwatch and pio run -e stopwatch-visualizers; report actual RAM/flash after firmware changes. Render baseline and variant with identical demo audio and timing, silence, low brightness approximation, touch and motion where applicable. Use tools/record-gif.sh; verify pattern name and ID. Preserve full-resolution stills too; GIF palette can hide artwork quality. Measure frame times and PSRAM, then physical performance and battery when hardware available. Rebuild separate Windows zips and guide (cover, update page, archive) only after validated changes. Never flash without request. No claims of hardware success based on simulator. No completed redesigns in this roadmap commit.
+Record New/Changed/Fixed in GPT changelog. Build baseline first. Run pio test -e test, pio run -e sim, pio run -e sim-visualizers, pio run -e stopwatch and pio run -e stopwatch-visualizers; report actual RAM/flash after firmware changes. Render baseline and variant with identical demo audio and timing, silence, low brightness approximation, touch and motion where applicable. Use tools/record-gif.sh; verify pattern name and ID. Preserve full-resolution stills too; GIF palette can hide artwork quality. Measure frame times and PSRAM, then physical performance and battery when hardware available. Rebuild separate Windows zips and guide (cover, update page, archive) only after validated changes. Never flash without request. No claims of hardware success based on simulator.
+
+
+## Implementation record
+
+| Plan area | Shipped into the experimental source | Open |
+|---|---|---|
+| Flagship | Original component textures for Bardo, Pelagic and Puckling, articulated motion, preserved RGB565 black | Device performance, radio coexistence, physical validation |
+| Batch 1 | All ten signature variants in GPT Gallery, with source texture or layered render changes | Visual and hardware acceptance gates |
+| Batch 2 | Selectable GPT renditions for the remaining visualizer IDs and Mega Banana in the full build | Native-resolution A/B review and hardware acceptance gates |
+| Batch 3 | GPT renderers for the seasonal shows, including a softened shared New Year overlay | Visual and hardware acceptance gates |
+| Batch 4 | GPT menu treatment, app control styling, true-black utilities, proximity and dose wording, calm lotus rendering, phone branding and cache | Individual visual review of every tool, physical control and radio testing |
+| Batch 5 | Pelagic, Puckling, Mycelium, Entanglement, Ember, two-person local Dance Battle, local Passport and Event Packs | Transferable gifts, shared badges and other protocol-dependent trials |

@@ -33,6 +33,8 @@ constexpr char kNameKey[] = "name";
 // Totem OS: start on the last app rather than the Clock, and which it was.
 constexpr char kStartLastKey[] = "startLast";
 constexpr char kLastAppKey[] = "lastApp";
+constexpr char kEnhancedArtKey[] = "gptArt";
+constexpr char kGentleEffectsKey[] = "gptGentleFx";
 constexpr char kHiddenKey[] = "hideCats";  // the menu groups hidden from home, one bit each
 
 // Holding A and B together this long asks the crew for help, or cancels it.
@@ -46,7 +48,7 @@ constexpr int kLowBattery = 20;
 enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu };
 enum SettingRow {
   kRowBrightness, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
-  kRowFeatures, kRowShowMenu, kRowBattery, kRowAbout, kSettingRows
+  kRowFeatures, kRowShowMenu, kRowBattery, kRowAbout, kRowGentleEffects, kRowEnhancedArt, kSettingRows
 };
 // Settings, Features: everything that can be switched off, in case someone
 // doesn't like it or it misbehaves.
@@ -54,6 +56,8 @@ enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
   kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatEggs, kFeatureRows
 };
+static_assert(kSettingRows <= MenuScreen::kMaxItems);
+static_assert(kFeatureRows <= MenuScreen::kMaxItems);
 }  // namespace
 
 App& app() {
@@ -95,6 +99,8 @@ bool App::begin() {
 #else
   party_.begin(name_, 0);
   startLast_ = platform::loadSetting(kStartLastKey, 0) != 0;
+  gentleEffects_ = platform::loadSetting(kGentleEffectsKey, 0) != 0;
+  enhancedArt_ = platform::loadSetting(kEnhancedArtKey, 1) != 0;
   hiddenCats_ = platform::loadSetting(kHiddenKey, 0);
   const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));
   selectPattern(startLast_ && last >= 0 && static_cast<size_t>(last) < allPatterns().size()
@@ -126,7 +132,7 @@ void App::selectPattern(size_t index, bool byHand) {
   nameTap_.reset();  // a finger that is down as the pattern changes is not a tap
   pattern_->begin(canvas_.width(), canvas_.height());
 #ifndef TOTEM_VISUALIZERS_ONLY
-  if (byHand) party_.changedPattern(static_cast<uint16_t>(crewPatternId(index_)));
+  if (byHand) party_.changedPattern(static_cast<uint16_t>(index_));
 #else
   (void)byHand;
 #endif
@@ -169,7 +175,7 @@ void App::openMenu(int kind, int highlight) {
       if (!hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
     }
     const int count = homeCount_ + 2;
-    menu_.open("Party Puck", count, highlight < count ? highlight : count - 1);
+    menu_.open("Party Puck GPT", count, highlight < count ? highlight : count - 1);
     menu_.setItem(0, "Clock", "Time and date", 0.60f);
     for (int r = 0; r < homeCount_; ++r) {
       const Category& c = categories[homeCats_[r]];
@@ -274,7 +280,9 @@ void App::fillSettings() {
     std::snprintf(text, sizeof(text), "%d%%%s", info.battery, info.charging ? " - charging" : "");
   }
   menu_.setItem(kRowBattery, "Battery", text, 0.33f);
-  menu_.setItem(kRowAbout, "About", "Boise B14 Party Puck, on Justin's Stopwatch", 0.83f);
+  menu_.setItem(kRowAbout, "About", "Party Puck GPT, on Justin's Stopwatch", 0.83f);
+  menu_.setItem(kRowGentleEffects, "Gentle effects", gentleEffects_ ? "On - softer GPT art accents" : "Off", 0.55f);
+  menu_.setItem(kRowEnhancedArt, "Show art", enhancedArt_ ? "GPT" : "Original", 0.79f);
 }
 
 void App::showHome() {
@@ -366,6 +374,14 @@ void App::menuPicked(int row) {
       case kRowClock: party_.setClock24(!info.clock24); break;
       case kRowFeatures: openMenu(kFeatures, 0); return;
       case kRowShowMenu: openMenu(kShowMenu, 0); return;
+      case kRowEnhancedArt:
+        enhancedArt_ = !enhancedArt_;
+        platform::saveSetting(kEnhancedArtKey, enhancedArt_ ? 1 : 0);
+        break;
+      case kRowGentleEffects:
+        gentleEffects_ = !gentleEffects_;
+        platform::saveSetting(kGentleEffectsKey, gentleEffects_ ? 1 : 0);
+        break;
       case kRowStart:
         startLast_ = !startLast_;
         platform::saveSetting(kStartLastKey, startLast_ ? 1 : 0);
@@ -404,8 +420,8 @@ void App::runParty(float dt) {
 #else
   platform::readGravity(&gravity_);
   const float rms = listening_ && screen_ == Screen::Pattern ? audio_.rms() : -1.0f;
-  party_.setStatus(static_cast<uint16_t>(index_), savedBrightness_);
-  party_.update(dt, *pattern_, static_cast<uint16_t>(crewPatternId(index_)), name_, rms, gravity_);
+  party_.setStatusBrightness(savedBrightness_);
+  party_.update(dt, *pattern_, static_cast<uint16_t>(index_), name_, rms, gravity_);
 
   const Party::Asks& asks = party_.asks();
   const size_t count = allPatterns().size();
@@ -593,11 +609,11 @@ void App::drawNewYear() {
   if (info.silent || pattern_ == allPatterns()[kNewYearApp]) return;
   // A beat of its own (124 a minute), since the pattern showing may not listen.
   const float t = platform::millis() * 0.001f;
-  const float pulse = std::exp(-std::fmod(t, 60.0f / 124.0f) / 0.12f);
+  const float pulse = std::exp(-std::fmod(t, 60.0f / 124.0f) / 0.12f) * (gentleEffects_ ? .34f : 1.f);
   if (info.newYearCount > 0) {
-    newyear::drawFinalCount(canvas_, info.newYearCount, info.newYearFrac, info.newYearYear, pulse);
+    newyear::drawFinalCount(canvas_, info.newYearCount, info.newYearFrac, info.newYearYear, pulse, enhancedArt_ || gentleEffects_);
   } else if (info.newYearCheer > 0.0f) {
-    newyear::drawCheer(canvas_, info.newYearSince, info.newYearYear, pulse);
+    newyear::drawCheer(canvas_, info.newYearSince, info.newYearYear, pulse, enhancedArt_ || gentleEffects_);
   }
 }
 
@@ -836,6 +852,13 @@ void App::update() {
 #else
       FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity, &party_.info()};
       info.button = captured;
+      info.gentleEffects = gentleEffects_;
+
+      const bool originalInGallery = index_ == 2 || index_ == 16 || index_ == 18 || index_ == 26;
+      const bool winterShow = (index_ >= kFirstRampageShow && index_ < kRampageApp) ||
+                              index_ == kHoHoShow || index_ == kLegLampShow || index_ == kNewYearApp;
+      info.galleryVariant = enhancedArt_ && ((index_ < kLightShowCount && !originalInGallery) ||
+                                            index_ == kMegaBanana || winterShow);
       if (lost) {
         allPatterns()[kLostApp]->render(canvas_, info);
       } else {

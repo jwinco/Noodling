@@ -43,6 +43,9 @@ struct FrameInfo {
   // A short press of a button, for a pattern whose capturesButtons() is true
   // just now: 1 for B, -1 for A, 0 for neither.
   int button = 0;
+  // Reduces transient visual intensity in GPT Gallery scenes.
+  bool gentleEffects = false;
+  bool galleryVariant = false;  // an alternate renderer for a baseline show
 };
 
 // One visual pattern. A pattern draws a complete frame into the canvas each

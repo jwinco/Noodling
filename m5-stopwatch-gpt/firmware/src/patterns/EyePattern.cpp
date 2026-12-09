@@ -1,5 +1,9 @@
 #include "patterns/EyePattern.h"
 
+#ifndef TOTEM_VISUALIZERS_ONLY
+#include "patterns/gpt/Artwork.h"
+#endif
+
 #include <cmath>
 
 #include "fx/audio.h"
@@ -65,7 +69,7 @@ void EyePattern::listen(const FrameInfo& frame) {
   // Up quickly, down slowly.
   easing::toward(reference_, loudest, frame.dt, loudest > reference_ ? 0.3f : 4.0f);
   for (int b = 0; b < kBands; ++b) {
-    const float want = clamp01((db[b] - reference_ + kRangeDb) / kRangeDb);
+    const float want = frame.galleryVariant && db[b] <= -115.f ? 0.f : clamp01((db[b] - reference_ + kRangeDb) / kRangeDb);
     easing::toward(levels_[b], want, frame.dt, want > levels_[b] ? 0.03f : 0.25f);
   }
 }
@@ -73,7 +77,8 @@ void EyePattern::listen(const FrameInfo& frame) {
 void EyePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   listen(frame);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   const float t = frame.timeMs * 0.001f;
 
   turn_ += frame.dt * 0.12f;  // steady
@@ -87,16 +92,26 @@ void EyePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;
   const float R = cx < cy ? cx : cy;
-  const float irisR = R * 0.86f;
+  const float irisR = R * (enhanced ? .69f : .86f);
   // The pupil: a resting size that opens a little in loud parts, and opens
   // wide on each kick.
-  const float pupilR = R * (0.22f + 0.06f * open_ + 0.12f * pulse);
+  const float pupilR = R * (.22f + .06f * open_ + (enhanced ? .035f : .12f) * pulse);
 
   // The white of the eye round the edge, then the dark rim of the iris.
-  canvas.fillScreen(hsv(0.60f, 0.10f, 0.42f));
-  canvas.fillSmoothCircle(cx, cy, R * 0.97f, hsv(0.60f, 0.08f, 0.55f));
-  canvas.fillSmoothCircle(cx, cy, irisR + R * 0.05f, hsv(hue_ + spread, 0.8f, 0.10f));
-  canvas.fillSmoothCircle(cx, cy, irisR, hsv(hue_ + spread * 0.5f + drift, 0.85f, 0.18f));
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (enhanced) {
+    canvas.fillScreen(TFT_BLACK);
+    gpt::art::draw(canvas, gpt::art::iris, {cx, cy}, {2.f * irisR, 2.f * irisR}, turn_,
+                   hsv(hue_ + drift, .64f, .66f), .08f + .10f * pulse);
+  } else
+#endif
+  {
+    canvas.fillScreen(hsv(0.60f, 0.10f, 0.42f));
+    canvas.fillSmoothCircle(cx, cy, R * 0.97f, hsv(0.60f, 0.08f, 0.55f));
+    canvas.fillSmoothCircle(cx, cy, irisR + R * 0.05f, hsv(hue_ + spread, 0.8f, 0.10f));
+    canvas.fillSmoothCircle(cx, cy, irisR, hsv(hue_ + spread * 0.5f + drift, 0.85f, 0.18f));
+
+  }
 
   // The fibres: each one the colour of its place between pupil and rim,
   // lit out from the pupil as far as its band is loud.
@@ -115,13 +130,16 @@ void EyePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float rm = r0 + (irisR - r0) * 0.5f;
     const float lit = r0 + (irisR - r0) * (0.25f + 0.75f * level);
     // A dim fibre the full width of the iris.
-    const uint16_t dim = hsv(hue_ + spread * 0.7f + drift, 0.85f, 0.30f);
+    if (enhanced && level < .05f) continue;
+    const uint16_t dim = hsv(hue_ + spread * .7f + drift, .85f, .30f);
+    if (!enhanced) {
     canvas.drawWideLine(cx + r0 * ca, cy + r0 * sa, cx + rm * cb, cy + rm * sb, 1.2f, dim);
     canvas.drawWideLine(cx + rm * cb, cy + rm * sb, cx + irisR * ca, cy + irisR * sa, 1.2f, dim);
+    }
     // Its lit part, from the pupil out.
     const float mid = lit < rm ? lit : rm;
     const float hueIn = hue_ + drift, hueOut = hue_ + spread * (lit - r0) / (irisR - r0) + drift;
-    const float v = 0.55f + 0.35f * level + 0.10f * pulse;
+    const float v = (enhanced ? .32f : .55f) + .35f * level + .10f * pulse;
     canvas.drawWideLine(cx + r0 * ca, cy + r0 * sa, cx + mid * cb, cy + mid * sb, 1.8f, hsv(hueIn, 0.75f, v));
     if (lit > rm) {
       canvas.drawWideLine(cx + rm * cb, cy + rm * sb, cx + lit * ca, cy + lit * sa, 1.8f, hsv(hueOut, 0.85f, v));
@@ -148,10 +166,12 @@ void EyePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float shut = std::sin(3.14159265f * sinceBlink_ / kBlinkSeconds);  // 0, closed at 1, 0
     const int h = canvas.height();
     const int lid = static_cast<int>(shut * h * 0.52f);
-    const uint16_t skin = hsv(0.80f, 0.55f, 0.16f);
+    const uint16_t skin = enhanced ? TFT_BLACK : hsv(.80f, .55f, .16f);
     canvas.fillRect(0, 0, canvas.width(), lid, skin);
     canvas.fillRect(0, h - lid, canvas.width(), lid, skin);
-    canvas.fillRect(0, lid - 3, canvas.width(), 3, hsv(0.80f, 0.4f, 0.35f));  // the lashes' edge
-    canvas.fillRect(0, h - lid, canvas.width(), 3, hsv(0.80f, 0.4f, 0.35f));
+    if (!enhanced) {
+      canvas.fillRect(0, lid - 3, canvas.width(), 3, hsv(0.80f, 0.4f, 0.35f));  // the lashes' edge
+      canvas.fillRect(0, h - lid, canvas.width(), 3, hsv(0.80f, 0.4f, 0.35f));
+    }
   }
 }

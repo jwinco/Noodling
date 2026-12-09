@@ -26,7 +26,7 @@ class AnalogVuPattern : public Pattern {
   void listen(const FrameInfo& frame);
   void drawFace(M5Canvas& canvas, const Colors& colors) const;
   void drawScales(M5Canvas& canvas, const Colors& colors) const;
-  void drawNeedle(M5Canvas& canvas, const Colors& colors) const;
+  void drawNeedle(M5Canvas& canvas, const Colors& colors, bool enhanced) const;
   void drawPanel(M5Canvas& canvas, const Colors& colors) const;
   void drawArc(M5Canvas& canvas, float radius, float fromDb, float toDb, float halfWidth,
                uint16_t color) const;

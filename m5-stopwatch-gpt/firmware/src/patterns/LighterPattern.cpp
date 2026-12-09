@@ -1,5 +1,9 @@
 #include "patterns/LighterPattern.h"
 
+#ifndef TOTEM_VISUALIZERS_ONLY
+#include "patterns/gpt/Artwork.h"
+#endif
+
 #include <cmath>
 #include <cstdio>
 
@@ -58,7 +62,8 @@ void LighterPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   touches_.update(dt, frame.touch);
   const float shake = shake_.update(dt, frame.gravity);
   time_ += dt;
-  const float pulse = beat_.pulse();
+  const bool gallery = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (gallery && frame.gentleEffects ? .34f : 1.f);
   const float cx = canvas.width() * 0.5f, cy = canvas.height() * 0.5f;
   const float R = cx < cy ? cx : cy;
 
@@ -94,7 +99,7 @@ void LighterPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   for (int i = 8; i >= 1; --i) {
     const float f = static_cast<float>(i) / 8.0f;
     canvas.fillCircle(static_cast<int>(wickX + std::sin(base_) * length * 0.4f),
-                      static_cast<int>(wickY - std::cos(base_) * length * 0.4f), static_cast<int>(R * 0.95f * f),
+                      static_cast<int>(wickY - std::cos(base_) * length * 0.4f), static_cast<int>(R * (gallery ? .34f : .95f) * f),
                       os::hsv(0.06f, 0.95f, (0.05f + 0.07f * pulse) * (1.2f - f) * lit_ * 1.6f));
   }
 
@@ -131,6 +136,16 @@ void LighterPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
                           os::hsv(layer.hue, layer.sat, v));
       }
     }
+    if (gallery) {
+      for (int j = 1; j < kSteps - 3; ++j) {
+        const float u = j / float(kSteps);
+        const float wrinkle = std::sin(time_ * 16.f + u * 10.f);
+        const float x = px[j] + width * .34f * wrinkle * flameWidth(u);
+        const float length = 2.f + 4.f * (1.f - u);
+        canvas.drawWideLine(x, py[j], x + wrinkle * length, py[j] - length, 1.1f,
+                            os::hsv(.07f + .08f * (1.f - u), .26f, .58f + .23f * pulse));
+      }
+    }
     // The blue at the root.
     canvas.fillCircle(static_cast<int>(px[1]), static_cast<int>(py[1]), static_cast<int>(width * 0.22f),
                       os::hsv(0.62f, 0.75f, 0.7f * lit_));
@@ -152,17 +167,25 @@ void LighterPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     canvas.fillCircle(static_cast<int>(s.x), static_cast<int>(s.y), 3, os::hsv(0.08f - 0.06f * (1.0f - v), 0.9f, v));
   }
 
-  // The lighter itself, fixed to the watch.
-  const int bw = static_cast<int>(R * 0.42f);
-  const int top = static_cast<int>(cy + R * 0.18f);
-  canvas.fillRoundRect(static_cast<int>(cx - bw * 0.5f), static_cast<int>(cy + R * 0.34f), bw,
-                       static_cast<int>(R * 0.8f), static_cast<int>(R * 0.08f), os::hsv(0.9f, 0.85f, 0.55f));
-  canvas.fillRect(static_cast<int>(cx - bw * 0.5f + R * 0.05f), static_cast<int>(cy + R * 0.38f),
-                  static_cast<int>(R * 0.06f), static_cast<int>(R * 0.6f), os::hsv(0.9f, 0.4f, 0.8f));  // the shine
-  canvas.fillRect(static_cast<int>(cx - bw * 0.5f), top, bw, static_cast<int>(R * 0.17f),
-                  os::hsv(0.6f, 0.08f, 0.7f));  // the metal top
-  canvas.fillCircle(static_cast<int>(cx + bw * 0.22f), static_cast<int>(top + R * 0.02f),
-                    static_cast<int>(R * 0.07f), os::hsv(0.6f, 0.1f, 0.45f));  // the wheel
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (gallery) {
+    gpt::art::draw(canvas, gpt::art::lighter, {cx, wickY + R * .30f},
+                  {R * .47f, R * .60f}, 0.f, os::hsv(.064f, .67f, .70f), .07f * lit_ + .04f * pulse);
+  } else
+#endif
+  {
+    // The lighter itself, fixed to the watch.
+    const int bw = static_cast<int>(R * 0.42f);
+    const int top = static_cast<int>(cy + R * 0.18f);
+    canvas.fillRoundRect(static_cast<int>(cx - bw * 0.5f), static_cast<int>(cy + R * 0.34f), bw,
+                         static_cast<int>(R * 0.8f), static_cast<int>(R * 0.08f), os::hsv(0.9f, 0.85f, 0.55f));
+    canvas.fillRect(static_cast<int>(cx - bw * 0.5f + R * 0.05f), static_cast<int>(cy + R * 0.38f),
+                    static_cast<int>(R * 0.06f), static_cast<int>(R * 0.6f), os::hsv(0.9f, 0.4f, 0.8f));  // the shine
+    canvas.fillRect(static_cast<int>(cx - bw * 0.5f), top, bw, static_cast<int>(R * 0.17f),
+                    os::hsv(0.6f, 0.08f, 0.7f));  // the metal top
+    canvas.fillCircle(static_cast<int>(cx + bw * 0.22f), static_cast<int>(top + R * 0.02f),
+                      static_cast<int>(R * 0.07f), os::hsv(0.6f, 0.1f, 0.45f));  // the wheel
+  }
   if (crewUp > 0) {
     char line[24];
     std::snprintf(line, sizeof(line), "+%d", crewUp);

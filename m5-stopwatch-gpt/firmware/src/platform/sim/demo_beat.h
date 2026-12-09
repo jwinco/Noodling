@@ -10,7 +10,7 @@
 // and on machines without a microphone. It is the same every time.
 class DemoBeat {
  public:
-  explicit DemoBeat(uint32_t sampleRate);
+  explicit DemoBeat(uint32_t sampleRate, int bpm = 120);
 
   // The next sample of the loop.
   int16_t next();

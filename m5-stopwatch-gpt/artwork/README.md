@@ -1,0 +1,7 @@
+# Party Puck GPT artwork
+
+The PNGs are original generated component masters created for this project on 2026-12-09. The generation prompts specified isolated subjects, black negative space and photographic surface detail. No source images or card artwork were supplied. The atlas for Bardo, Pelagic and the egg is `flagship-atlas.png`. The alien body, rose petal, obsidian and serpent head are in `signature-atlas.png`. The effigy, lighter and honeybee use `festival-atlas.png`. The moon, orchid petal, hot dog and slate use `visualizer-atlas.png`. The illustrated disco ball in the festival master is unused. The Disco Ball renderer derives moving facets from Justin’s existing 3D model. The winter textures are in `winter-atlas.png` and supply foil, bauble, firewood, globe, peppermint, knit, Santa and reindeer components.
+
+Run `python3 tools/pack-gpt-art.py` from the project directory with Pillow 12.2 or later to regenerate the checked-in `ArtworkData.inc`. The packer crops each component, downsamples with Lanczos, quantizes to 255 visible RGB565 colors and reserves index zero for transparency. Any source pixel with all channels at or below 12 maps to zero. The masters remain outside the firmware build. Canvas pixels outside the rendered components and their bounded effects stay RGB565 zero.
+
+The firmware transforms each texture independently. Bardo's moving pupil, reflections and skull sockets, the jellyfish chains, Puckling expressions and limbs, the rose lifecycle, fracture growth and serpent bodies are drawn at runtime.

@@ -28,7 +28,7 @@ void NewYearPattern::render(M5Canvas& c, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   touches_.update(frame.dt, frame.touch);
   time_ += frame.dt;
-  const float pulse = beat_.pulse();
+  const float pulse = beat_.pulse() * (frame.gentleEffects ? .34f : 1.f);
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
   const PartyInfo* party = frame.party;
   const bool known = party != nullptr && party->timeKnown;
@@ -42,13 +42,13 @@ void NewYearPattern::render(M5Canvas& c, const FrameInfo& frame) {
       const float left = kPracticeLead - practice_;
       const int whole = static_cast<int>(std::ceil(left));
       if (whole <= 10) {
-        newyear::drawFinalCount(c, whole, 1.0f - (left - (whole - 1)), year, pulse);
+        newyear::drawFinalCount(c, whole, 1.0f - (left - (whole - 1)), year, pulse, frame.galleryVariant);
       } else {
         drawCountdown(c, frame, whole, year, pulse);
       }
       word(c, "PRACTICE", cx, cy - R * 0.62f, 1.0f, white(0.5f), &fonts::FreeSansBold9pt7b);
     } else if (practice_ < kPracticeLead + kPracticeCheer) {
-      newyear::drawCheer(c, practice_ - kPracticeLead, year, pulse);
+      newyear::drawCheer(c, practice_ - kPracticeLead, year, pulse, frame.galleryVariant);
     } else {
       practice_ = -1.0f;
     }
@@ -66,9 +66,9 @@ void NewYearPattern::render(M5Canvas& c, const FrameInfo& frame) {
 
   const fx::NewYearStatus s = fx::newYearStatus(party->localSeconds);
   if (s.phase == fx::NewYearStatus::Phase::Celebrating) {
-    newyear::drawCheer(c, static_cast<float>(s.sinceMidnight) + party->newYearFrac, s.year, pulse);
+    newyear::drawCheer(c, static_cast<float>(s.sinceMidnight) + party->newYearFrac, s.year, pulse, frame.galleryVariant);
   } else if (s.secondsLeft <= 10) {
-    newyear::drawFinalCount(c, static_cast<int>(s.secondsLeft), party->newYearFrac, s.year, pulse);
+    newyear::drawFinalCount(c, static_cast<int>(s.secondsLeft), party->newYearFrac, s.year, pulse, frame.galleryVariant);
   } else {
     drawCountdown(c, frame, s.secondsLeft, s.year, pulse);
   }

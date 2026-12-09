@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/easing.h"
+#include "patterns/shapes.h"
 
 namespace {
 
@@ -56,7 +57,8 @@ void MandalaPattern::begin(int width, int height) {
 
 void MandalaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   if (beat_.beat()) hue_ += 0.01f;  // a small nudge each beat (guide 2)
   spin_ += frame.dt * 0.07f;  // a steady turn: the beat swells the petals instead
   spin_ -= std::floor(spin_);
@@ -91,6 +93,19 @@ void MandalaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       for (int p = 0; p < petals; ++p) {
         const float a = base + kTwoPi * p / petals;
         const float h = hue_ + ring.hueStep + (p % 2) * 0.08f;
+        if (enhanced) {
+          const float breath = .90f + .10f * std::sin(frame.timeMs * .0011f + p * .61f + ring.turn);
+          const float length = (outer - inner) * breath * .89f;
+          const float x = cx + inner * std::cos(a), y = cy + inner * std::sin(a);
+          const float tinted = .72f + .18f * ring.hueStep + .027f * std::sin(hue_ * kTwoPi);
+          shapes::fillPetal(canvas, x, y, a, length, halfWidth * 1.5f,
+                            fx::hsv565(tinted, .89f, .28f + .30f * share), 1.05f, .76f);
+          shapes::fillPetal(canvas, x, y, a + .056f * breath, length * .85f, halfWidth * .85f,
+                            fx::hsv565(tinted - .08f, .55f, .40f + .36f * pulse + .12f * share), .95f, .67f);
+          shapes::fillPetal(canvas, x, y, a - .07f * breath, length * .61f, halfWidth * .31f,
+                            fx::hsv565(tinted + .11f, .36f, .55f + .32f * pulse), 1.1f, .8f);
+          continue;
+        }
         // A dark edge, then the petal, then a bright core: a little depth.
         petal(canvas, cx, cy, a, inner, outer, halfWidth, fx::hsv565(h, 1.0f, 0.35f));
         petal(canvas, cx, cy, a, inner, outer * 0.94f, halfWidth * 0.78f, fx::hsv565(h, 0.95f, 0.9f));
@@ -108,7 +123,7 @@ void MandalaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const int dots = 30;
   for (int d = 0; d < dots; ++d) {
     const float a = -spin_ * kTwoPi + kTwoPi * (d + 0.5f) / dots;
-    const float r = radius * 0.93f;
+    const float r = radius * (enhanced ? .81f : .93f);
     const float size = 1.5f + 4.0f * beat_.high() * (d % 3 == 0 ? 1.0f : 0.5f);
     canvas.fillSmoothCircle(cx + r * std::cos(a), cy + r * std::sin(a), size,
                             fx::hsv565(hue_ + 0.5f + d * 0.01f, 0.6f, 1.0f));

@@ -1,5 +1,9 @@
 #include "patterns/MarbleMazePattern.h"
 
+#ifndef TOTEM_VISUALIZERS_ONLY
+#include "patterns/gpt/Artwork.h"
+#endif
+
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -228,7 +232,7 @@ void MarbleMazePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const bool over = game_.phase() == Phase::GameOver;
   const Palette p(game_.waiting() || over ? kDimmed : 1.0f);
   canvas.fillScreen(TFT_BLACK);
-  drawBoard(canvas, p, frame.timeMs);
+  drawBoard(canvas, p, frame.timeMs, frame.galleryVariant);
   drawPlayMarble(canvas, p);
   drawFrame(canvas);
 
@@ -246,11 +250,19 @@ void MarbleMazePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
 // ------------------------------------------------------------------ board ---
 
-void MarbleMazePattern::drawBoard(M5Canvas& canvas, const Palette& p, uint32_t timeMs) const {
+void MarbleMazePattern::drawBoard(M5Canvas& canvas, const Palette& p, uint32_t timeMs, bool enhanced) const {
   const fx::MazeBoard& board = game_.board();
   const fx::MazeConfig& config = game_.config();
 
   canvas.fillCircle(cx_, cy_, boardRadius_, p.floor);
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (enhanced) {
+    gpt::art::draw(canvas, gpt::art::slate, {static_cast<float>(cx_), static_cast<float>(cy_)},
+                   {2.f * boardRadius_, 2.f * boardRadius_}, 0.f, p.floor, .31f);
+  }
+#else
+  (void)enhanced;
+#endif
   drawWalls(canvas, p);
 
   // Holes: the far side of each catches the light.
@@ -371,7 +383,7 @@ void MarbleMazePattern::drawFrame(M5Canvas& canvas) const {
 
   const int band = (boardRadius_ + outerRadius_) / 2;  // the middle of the frame
 
-  char text[16];
+  char text[20];
   std::snprintf(text, sizeof(text), "LEVEL %d", game_.level() + 1);
   canvas.setFont(&fonts::DejaVu18);
   canvas.setTextSize(1.0f);
@@ -404,7 +416,7 @@ void MarbleMazePattern::drawLevelBanner(M5Canvas& canvas) const {
   if (out < 0.25f) scale *= clamp01(out / 0.25f);
   if (scale < 0.05f) return;
 
-  char text[16];
+  char text[20];
   std::snprintf(text, sizeof(text), "LEVEL %d", game_.level() + 1);
   canvas.setFont(&fonts::DejaVu40);
   canvas.setTextSize(scale * unit_);

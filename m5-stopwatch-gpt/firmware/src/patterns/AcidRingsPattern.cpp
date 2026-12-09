@@ -1,5 +1,6 @@
 #include "patterns/AcidRingsPattern.h"
 
+#include <algorithm>
 #include <cmath>
 
 #include "fx/color.h"
@@ -25,7 +26,8 @@ void AcidRingsPattern::begin(int width, int height) {
 
 void AcidRingsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   // Colour: a small nudge each beat, and a new palette every 16 beats that
   // eases in over a second or so (guides 2 and 5).
   if (beat_.beat()) {
@@ -35,7 +37,7 @@ void AcidRingsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   easing::toward(shift_, shiftTarget_, frame.dt, 0.6f);
   // The ripples travel steadily, lifting a little with the music: at most
   // half as fast again on a beat, never a lurch.
-  flow_ += frame.dt * 1.1f * (1.0f + 0.25f * beat_.energy() + 0.5f * pulse);
+  flow_ += frame.dt * 1.1f * (enhanced ? 1.f : 1.f + .25f * beat_.energy() + .5f * pulse);
   if (flow_ > 1000.0f) flow_ -= 1000.0f;
   hue_ += frame.dt * 0.025f;
 
@@ -60,7 +62,8 @@ void AcidRingsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float v = (y + kCell * 0.5f - cy) / radius;
     for (int x = 0; x < w; x += kCell) {
       const float u = (x + kCell * 0.5f - cx) / radius;
-      if (u * u + v * v > 1.05f) continue;  // outside the round panel
+      const float distanceSq = u * u + v * v;
+      if (distanceSq > (enhanced ? .74f : 1.05f)) continue;
 
       const float d1 = std::sqrt((u - ax) * (u - ax) + (v - ay) * (v - ay));
       const float d2 = std::sqrt((u - bx) * (u - bx) + (v - by) * (v - by));
@@ -68,6 +71,17 @@ void AcidRingsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       const float n = std::sin(d1 * k - flow_ * 3.0f) + std::sin(d2 * k * 0.8f - flow_ * 2.3f) +
                       std::sin(d3 * k * 1.2f + flow_ * 1.7f);  // -3..3
 
+      if (enhanced) {
+        const float edge = std::max(0.f, 1.f - 1.34f * distanceSq);
+        const float slick = .5f + .5f * std::cos(n * 4.4f + shift_ * k * .35f);
+        const float specular = slick * slick * slick;
+        const float value = edge * (.04f + slick * .34f + specular * (.52f + .10f * pulse));
+        if (value > .032f) {
+          const float color = .61f + .26f * std::sin(n + hue_ + shift_) + .06f * (d2 - d1);
+          canvas.fillRect(x, y, kCell, kCell, fx::hsv565(color, .9f - .75f * specular, value));
+        }
+        continue;
+      }
       int band = static_cast<int>((n + 3.0f) * (kBands / 6.0f));
       if (band >= kBands) band = kBands - 1;
       const bool lit = ((band % 2) == 0) != invert;

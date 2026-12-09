@@ -1,5 +1,9 @@
 #include "patterns/TheBurnPattern.h"
 
+#ifndef TOTEM_VISUALIZERS_ONLY
+#include "patterns/gpt/Artwork.h"
+#endif
+
 #include <cmath>
 
 #include "fx/color.h"
@@ -47,7 +51,8 @@ void TheBurnPattern::begin(int width, int height) {
 
 void TheBurnPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool gallery = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (gallery && frame.gentleEffects ? .34f : 1.f);
   const float t = frame.timeMs * 0.001f;
 
   // The fire builds a little on every beat. At the top, fireworks burst and
@@ -65,7 +70,7 @@ void TheBurnPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
   easing::toward(burn_, burnTarget_, frame.dt, burnTarget_ < burn_ ? 2.5f : 0.4f);
   sinceBurst_ += frame.dt;
-  rise_ += frame.dt * 0.18f * (1.0f + 0.3f * beat_.energy());
+  rise_ += frame.dt * 0.18f * (gallery ? 1.f : 1.f + .3f * beat_.energy());
   rise_ -= std::floor(rise_);
 
   const float cx = canvas.width() * 0.5f;
@@ -100,45 +105,61 @@ void TheBurnPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
   }
 
-  // The playa: a dusky violet floor with a glow where the fire lights it.
-  canvas.fillRect(0, static_cast<int>(ground), canvas.width(), canvas.height() - static_cast<int>(ground),
-                  fx::hsv565(0.76f, 0.45f, 0.16f));
-  // Firelight on the ground, in deep rose: dim orange would look brown.
-  canvas.fillEllipse(static_cast<int>(cx), static_cast<int>(ground + R * 0.03f),
-                     static_cast<int>(R * (0.45f + 0.3f * burn_)), static_cast<int>(R * 0.14f),
-                     fx::hsv565(0.97f, 0.75f, 0.22f + 0.18f * burn_ + 0.08f * pulse));
-  canvas.fillRect(0, static_cast<int>(ground), canvas.width(), 2, fx::hsv565(0.06f, 0.6f, 0.45f));
+  const float baseHalf = R * .30f;
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (gallery) {
+    const auto warm = fx::hsv565(.063f, .91f, .69f);
+    const float heat = .07f + .20f * burn_ + .12f * pulse;
+    for (int i = 15; i > 0; --i) {
+      const float u = i / 15.f;
+      canvas.fillEllipse(cx, ground + 2.f, R * .52f * u, R * .11f * u,
+                         fx::hsv565(.05f, .95f, (.06f + .13f * burn_) * (1.f - u)));
+    }
+    gpt::art::draw(canvas, gpt::art::effigy, {cx, cy - R * .095f},
+                   {R * .64f, R * 1.06f}, 0.f, warm, heat);
+  } else
+#endif
+  {
+    // The playa: a dusky violet floor with a glow where the fire lights it.
+    canvas.fillRect(0, static_cast<int>(ground), canvas.width(), canvas.height() - static_cast<int>(ground),
+                    fx::hsv565(0.76f, 0.45f, 0.16f));
+    // Firelight on the ground, in deep rose: dim orange would look brown.
+    canvas.fillEllipse(static_cast<int>(cx), static_cast<int>(ground + R * 0.03f),
+                       static_cast<int>(R * (0.45f + 0.3f * burn_)), static_cast<int>(R * 0.14f),
+                       fx::hsv565(0.97f, 0.75f, 0.22f + 0.18f * burn_ + 0.08f * pulse));
+    canvas.fillRect(0, static_cast<int>(ground), canvas.width(), 2, fx::hsv565(0.06f, 0.6f, 0.45f));
 
-  // The effigy's colour: neon blue, warming to burning orange as the fire grows.
-  const float heat = burn_ < 0.5f ? 0.0f : (burn_ - 0.5f) * 2.0f;
-  const float manHue = 0.55f + (1.08f - 0.55f) * heat;  // blue round through violet to orange
-  const float manLight = 0.75f + 0.25f * pulse;
+    // The effigy's colour: neon blue, warming to burning orange as the fire grows.
+    const float heat = burn_ < 0.5f ? 0.0f : (burn_ - 0.5f) * 2.0f;
+    const float manHue = 0.55f + (1.08f - 0.55f) * heat;  // blue round through violet to orange
+    const float manLight = 0.75f + 0.25f * pulse;
 
-  // The base: a stepped pyramid outlined in amber neon.
-  const float baseHalf = R * 0.30f;
-  canvas.fillTriangle(static_cast<int>(cx - baseHalf), static_cast<int>(ground), static_cast<int>(cx + baseHalf),
-                      static_cast<int>(ground), static_cast<int>(cx), static_cast<int>(baseTop - R * 0.06f),
-                      fx::hsv565(0.72f, 0.5f, 0.12f));
-  neon(canvas, cx - baseHalf, ground, cx - baseHalf * 0.35f, baseTop, 2.0f, 0.09f, 0.9f, 0.75f + 0.25f * pulse);
-  neon(canvas, cx + baseHalf, ground, cx + baseHalf * 0.35f, baseTop, 2.0f, 0.09f, 0.9f, 0.75f + 0.25f * pulse);
-  neon(canvas, cx - baseHalf * 0.35f, baseTop, cx + baseHalf * 0.35f, baseTop, 2.0f, 0.09f, 0.9f,
-       0.75f + 0.25f * pulse);
+    // The base: a stepped pyramid outlined in amber neon.
+    canvas.fillTriangle(static_cast<int>(cx - baseHalf), static_cast<int>(ground), static_cast<int>(cx + baseHalf),
+                        static_cast<int>(ground), static_cast<int>(cx), static_cast<int>(baseTop - R * 0.06f),
+                        fx::hsv565(0.72f, 0.5f, 0.12f));
+    neon(canvas, cx - baseHalf, ground, cx - baseHalf * 0.35f, baseTop, 2.0f, 0.09f, 0.9f, 0.75f + 0.25f * pulse);
+    neon(canvas, cx + baseHalf, ground, cx + baseHalf * 0.35f, baseTop, 2.0f, 0.09f, 0.9f, 0.75f + 0.25f * pulse);
+    neon(canvas, cx - baseHalf * 0.35f, baseTop, cx + baseHalf * 0.35f, baseTop, 2.0f, 0.09f, 0.9f,
+         0.75f + 0.25f * pulse);
 
-  // The effigy: legs, body, raised arms, and a diamond head.
-  const float hip = baseTop - R * 0.24f;
-  const float shoulder = baseTop - R * 0.54f;
-  const float w = 4.0f + 1.5f * pulse;
-  neon(canvas, cx - R * 0.10f, baseTop, cx, hip, w, manHue, 0.9f, manLight);
-  neon(canvas, cx + R * 0.10f, baseTop, cx, hip, w, manHue, 0.9f, manLight);
-  neon(canvas, cx, hip, cx, shoulder, w, manHue, 0.9f, manLight);
-  neon(canvas, cx, shoulder, cx - R * 0.22f, shoulder - R * 0.30f, w, manHue, 0.9f, manLight);
-  neon(canvas, cx, shoulder, cx + R * 0.22f, shoulder - R * 0.30f, w, manHue, 0.9f, manLight);
-  const float headY = shoulder - R * 0.11f;
-  const float hs = R * 0.06f;
-  neon(canvas, cx, headY - hs, cx + hs, headY, w * 0.8f, manHue, 0.9f, manLight);
-  neon(canvas, cx + hs, headY, cx, headY + hs, w * 0.8f, manHue, 0.9f, manLight);
-  neon(canvas, cx, headY + hs, cx - hs, headY, w * 0.8f, manHue, 0.9f, manLight);
-  neon(canvas, cx - hs, headY, cx, headY - hs, w * 0.8f, manHue, 0.9f, manLight);
+    // The effigy: legs, body, raised arms, and a diamond head.
+    const float hip = baseTop - R * 0.24f;
+    const float shoulder = baseTop - R * 0.54f;
+    const float w = 4.0f + 1.5f * pulse;
+    neon(canvas, cx - R * 0.10f, baseTop, cx, hip, w, manHue, 0.9f, manLight);
+    neon(canvas, cx + R * 0.10f, baseTop, cx, hip, w, manHue, 0.9f, manLight);
+    neon(canvas, cx, hip, cx, shoulder, w, manHue, 0.9f, manLight);
+    neon(canvas, cx, shoulder, cx - R * 0.22f, shoulder - R * 0.30f, w, manHue, 0.9f, manLight);
+    neon(canvas, cx, shoulder, cx + R * 0.22f, shoulder - R * 0.30f, w, manHue, 0.9f, manLight);
+    const float headY = shoulder - R * 0.11f;
+    const float hs = R * 0.06f;
+    neon(canvas, cx, headY - hs, cx + hs, headY, w * 0.8f, manHue, 0.9f, manLight);
+    neon(canvas, cx + hs, headY, cx, headY + hs, w * 0.8f, manHue, 0.9f, manLight);
+    neon(canvas, cx, headY + hs, cx - hs, headY, w * 0.8f, manHue, 0.9f, manLight);
+    neon(canvas, cx - hs, headY, cx, headY - hs, w * 0.8f, manHue, 0.9f, manLight);
+
+  }
 
   // The fire: tongues of flame round the base, flickering on their own and
   // leaping on the beat, taller as the burn builds.

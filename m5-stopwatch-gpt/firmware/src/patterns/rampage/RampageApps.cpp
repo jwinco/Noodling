@@ -277,7 +277,7 @@ void MistletoePattern::render(M5Canvas& c, const FrameInfo& frame) {
   }
   easing::toward(drop_, with != nullptr ? 1.0f : 0.0f, frame.dt, 0.12f);
 
-  c.fillScreen(drop_ > 0.01f ? hsv(0.95f, 0.7f, 0.15f * drop_) : TFT_BLACK);
+  c.fillScreen(TFT_BLACK);
   if (drop_ > 0.05f) {
     for (int i = 0; i < 14; ++i) {  // hearts floating up
       const float f = std::fmod(time_ * 0.25f + rnd(i), 1.0f);

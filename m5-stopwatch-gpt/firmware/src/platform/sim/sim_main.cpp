@@ -37,9 +37,12 @@
 //                              level, 0.1,0 tilted about 6 degrees to the
 //                              right. Space lays it flat or stands it up, and
 //                              T, F, G and H tilt it while it is flat.
-//   STOPWATCH_MIC=real|demo    what patterns that use sound hear: the
-//                              computer's microphone, or a built-in drum loop.
+//   STOPWATCH_MIC=real|demo|quiet    what patterns that use sound hear: the
+//                              computer's microphone, built-in drums, or silence.
 //                              Default: real, or demo when saving a frame.
+//   STOPWATCH_DEMO_BPM=<60-200> tempo of the built-in drums (default 120).
+//   STOPWATCH_SHOT_CLOCK=1     use a fixed simulation clock while capturing.
+//   STOPWATCH_ART=original    capture the original visualizer rendition.
 #include <M5GFX.h>
 
 #include <cxxabi.h>

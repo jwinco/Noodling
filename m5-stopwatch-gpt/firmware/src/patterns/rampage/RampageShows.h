@@ -173,7 +173,7 @@ class HoHoPattern : public RampageShow {
   void start() override;
   void draw(M5Canvas& canvas, const FrameInfo& frame) override;
   void drawWords(M5Canvas& canvas, float p);
-  void drawSanta(M5Canvas& canvas, float p, float dt);
+  void drawSanta(M5Canvas& canvas, float p, float dt, bool enhanced);
   float flip_ = 1.0f;   // 0 just after a flip, growing to 1
   int card_ = 0;        // 0 the words, 1 Santa
   float arms_ = 0.0f;   // 0 arms down and out, 1 raised

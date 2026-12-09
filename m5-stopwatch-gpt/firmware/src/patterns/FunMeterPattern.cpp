@@ -117,15 +117,16 @@ void FunMeterPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   // The background warms with the level and throbs on the beat.
   const float hue = level == 11 ? std::fmod(t * 0.3f, 1.0f) : hueOf(shown_ > 10.0f ? 10.0f : shown_);
-  const float heat = (shown_ - 1.0f) / 10.0f;
-  canvas.fillScreen(os::hsv(hue, 0.9f, 0.10f * heat + 0.10f * heat * pulse));
+  canvas.fillScreen(TFT_BLACK);
   // When it cracks to 11 the screen flashes white and shakes.
   float shakeX = 0.0f, shakeY = 0.0f;
   if (level == 11 && eleven_ < 1.2f) {
     const float k = 1.0f - eleven_ / 1.2f;
     shakeX = R * 0.05f * k * std::sin(t * 70.0f);
     shakeY = R * 0.05f * k * std::cos(t * 53.0f);
-    if (eleven_ < 0.15f) canvas.fillScreen(TFT_WHITE);
+    if (eleven_ < .15f && !frame.gentleEffects) {
+      canvas.fillSmoothCircle(cx, cy, R * .32f, os::hsv(.86f, .58f, .33f * k));
+    }
   }
   const float ox = cx + shakeX, oy = cy + shakeY;
 

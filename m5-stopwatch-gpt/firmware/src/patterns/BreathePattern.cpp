@@ -72,16 +72,18 @@ void BreathePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cy = canvas.height() * 0.5f;
   const float R = cx < cy ? cx : cy;
   const float hue = 0.80f + 0.12f * glow_;  // violet closed, rose open
-  canvas.fillScreen(hsv(0.75f, 0.7f, 0.04f * glow_));
+  canvas.fillScreen(TFT_BLACK);
 
   // A soft aura, then two rings of petals that open and turn slowly.
-  const float size = R * (0.30f + 0.45f * glow_);
+  const float size = R * (.28f + .32f * glow_);
   for (int k = 5; k >= 1; --k) {
     canvas.fillSmoothCircle(cx, cy, size * (1.0f + 0.12f * k), hsv(hue, 0.6f, (0.05f + 0.10f * glow_) * (6 - k) / 5.0f));
   }
   const float turn = time_ * 0.05f;
   shapes::fillLotus(canvas, cx, cy, 8, size, turn, hsv(hue, 0.55f, 0.45f + 0.25f * glow_));
   shapes::fillLotus(canvas, cx, cy, 8, size * 0.72f, turn + kPi / 8, hsv(hue + 0.04f, 0.45f, 0.65f + 0.25f * glow_));
+  shapes::fillLotus(canvas, cx, cy, 8, size * .48f, -turn + kPi / 16,
+                    hsv(hue + .06f, .40f, .66f + .17f * glow_));
   canvas.fillSmoothCircle(cx, cy, size * 0.22f, hsv(0.12f, 0.4f, 0.75f + 0.25f * glow_));
 
   char text[24];

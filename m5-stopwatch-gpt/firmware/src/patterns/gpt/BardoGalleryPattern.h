@@ -1,19 +1,24 @@
 #pragma once
-#include "patterns/Pattern.h"
+
 #include "fx/beat.h"
-#include <array>
+#include "patterns/Pattern.h"
+
 namespace gpt {
-// Original textured eye, rendered using a cached polar fibre geometry.
-class BardoGalleryPattern : public Pattern {
+
+class BardoGalleryPattern final : public Pattern {
  public:
   const char* name() const override { return "Bardo GPT"; }
   bool usesAudio() const override { return true; }
   void begin(int width, int height) override;
-  void render(M5Canvas& c, const FrameInfo& frame) override;
+  void render(M5Canvas& canvas, const FrameInfo& frame) override;
+
  private:
-  struct Fibre { float x,y,inner,outer,bend,hue,value; };
-  std::array<Fibre,192> fibres_{};
   fx::BeatTracker beat_;
-  float turn_=0, drift_=0, hue_=0, age_=10;
+  float turn_ = 0.f;
+  float time_ = 0.f;
+  float hue_ = 0.f;
+  float sinceBeat_ = 10.f;
+  int beatSkull_ = 0;
 };
-}
+
+}  // namespace gpt

@@ -32,7 +32,8 @@ void HealingAuraPattern::begin(int width, int height) {
 
 void HealingAuraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   const float t = frame.timeMs * 0.001f;
   const float dt = frame.dt < 0.1f ? frame.dt : 0.1f;
   if (beat_.beat()) hue_ += 0.01f;
@@ -61,7 +62,7 @@ void HealingAuraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     // Inner layers follow the finger more closely than outer ones.
     const float x0 = midX + (cx_ - midX) * (0.4f + 0.6f * inward);
     const float y0 = midY + (cy_ - midY) * (0.4f + 0.6f * inward);
-    const float base = radius * (0.98f - 0.17f * layer) * breath;
+    const float base = radius * ((enhanced ? .76f : .98f) - .14f * layer - (enhanced ? 0.f : .03f * layer)) * breath;
     const uint16_t colour =
         fx::hsv565(auraHue + 0.04f * layer, 0.85f - 0.16f * layer, 0.22f + 0.16f * layer + 0.1f * pulse);
     float px = 0.0f, py = 0.0f;
@@ -73,7 +74,13 @@ void HealingAuraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       const float x = x0 + base * edge * std::cos(a);
       const float y = y0 + base * edge * std::sin(a);
       if (i > 0) {
-        canvas.fillTriangle(static_cast<int>(x0), static_cast<int>(y0), static_cast<int>(px), static_cast<int>(py),
+        if (enhanced) {
+          const float intensity = .28f + .28f * inward + .26f * pulse;
+          canvas.drawWideLine(px, py, x, y, 15.f - 8.f * inward,
+                              fx::hsv565(auraHue + .05f * layer, .79f, intensity * .42f));
+          canvas.drawWideLine(px, py, x, y, 4.5f + 2.f * pulse,
+                              fx::hsv565(auraHue + .045f * layer, .61f, intensity));
+        } else canvas.fillTriangle(static_cast<int>(x0), static_cast<int>(y0), static_cast<int>(px), static_cast<int>(py),
                             static_cast<int>(x), static_cast<int>(y), colour);
       }
       px = x;
@@ -84,7 +91,7 @@ void HealingAuraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // Motes of light spiral in to the heart at their own steady pace, a little
   // quicker with louder music, and glow brighter on the beat.
   for (Mote& m : motes_) {
-    m.distance -= dt * m.speed * (1.0f + 0.3f * beat_.energy());
+    m.distance -= dt * m.speed * (enhanced ? 1.f : 1.f + .3f * beat_.energy());
     m.angle += dt * 0.6f;
     if (m.distance <= 0.05f) {
       m.distance = 1.0f;

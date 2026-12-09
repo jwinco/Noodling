@@ -46,11 +46,48 @@ constexpr size_t kFaultlineShow = 80;
 constexpr size_t kLivingFaultlineShow = 81;
 constexpr size_t kBardoGPTShow = 82;
 constexpr size_t kPelagicGPTShow = 83;
+constexpr size_t kPucklingGPTApp = 84;
 
-// GPT-only visuals advertise the original equivalent on the crew radio.
+constexpr size_t kRoseGPTShow = 85;
+constexpr size_t kFaultlineGPTShow = 86;
+constexpr size_t kLivingFaultlineGPTShow = 87;
+constexpr size_t kKundaliniGPTShow = 88;
+constexpr size_t kBurnGPTShow = 89;
+constexpr size_t kLighterGPTShow = 90;
+constexpr size_t kBeesGPTShow = 91;
+constexpr size_t kFirefliesGPTShow = 92;
+constexpr size_t kDiscoGPTShow = 93;
+constexpr size_t kMyceliumGPTShow = 94;
+constexpr size_t kEntanglementGPTShow = 95;
+constexpr size_t kEmberGPTShow = 96;
+constexpr size_t kDanceBattleGPTApp = 97;
+constexpr size_t kPassportGPTApp = 98;
+constexpr size_t kEventPacksGPTApp = 99;
+
+// ESP-NOW advertises the baseline equivalent. Local selection and the
+// negotiated phone pattern list retain the actual GPT IDs.
 constexpr size_t crewPatternId(size_t index) {
-  return index == kBardoGPTShow ? kBardoShow :
-         index == kPelagicGPTShow ? 19 : index;  // Healing Aura: compatible fallback
+  switch (index) {
+    case kBardoGPTShow: return kBardoShow;
+    case kPelagicGPTShow:
+    case kPucklingGPTApp: return 19;  // Healing Aura
+    case kRoseGPTShow: return 16;
+    case kFaultlineGPTShow: return kFaultlineShow;
+    case kLivingFaultlineGPTShow: return kLivingFaultlineShow;
+    case kKundaliniGPTShow: return 18;
+    case kBurnGPTShow: return 26;
+    case kLighterGPTShow: return kLighterApp;
+    case kBeesGPTShow: return kBeesApp;
+    case kFirefliesGPTShow: return kFirefliesApp;
+    case kDiscoGPTShow: return 2;
+    case kMyceliumGPTShow:
+    case kEntanglementGPTShow: return 19;
+    case kEmberGPTShow: return kLighterApp;
+    case kDanceBattleGPTApp: return 33;
+    case kPassportGPTApp:
+    case kEventPacksGPTApp: return kClockApp;
+    default: return index;
+  }
 }
 
 // A group of apps in the Totem OS menu. Its apps are indices into

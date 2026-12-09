@@ -18,3 +18,15 @@ GPT-001 unused pattern memory in stripped build; GPT-002 radio/phone mapping aud
 
 ## Experiment 2 - 2026-12-08
 Pelagic (83): first autonomous jellyfish procedural prototype, reusable bounded steering, eight 13-node trailing chains, independently moving bell and organs, touch attraction, local music accents. No bitmap asset integration yet. Full-only registration guards for GPT patterns address stripped memory regression; crew reset maps local IDs to original equivalents (Pelagic -> Healing Aura 19). CI and mixed-peer testing pending. No physical test or visual inspection yet.
+
+## 2026-12-09 Gallery and Puckling
+
+Bardo and Pelagic now use original textured components. The full build appends Puckling (84), Rose Bloom GPT (85), Faultline GPT (86), Living Faultline GPT (87) and Kundalini GPT (88) in the existing GPT Gallery. Firmware maps those IDs to 19, 16, 80, 81 and 18 for ESP-NOW, respectively. The phone advertises the actual local ID together with its existing negotiated list. No packet layout changes. Mixed physical peers remain a verification item.
+
+Puckling persists versioned stage in `gptPetStage`, with writes at stage transitions. Settings uses `gptGentleFx` for Gallery accent strength. These new keys are local to the GPT edition. The Gallery scene compositor keeps indexed textures in flash and uses a row buffer on the render stack. No full-sized additional surface. See the ledger for actual builds and the bug register for checks that still require hardware.
+
+The Batch 1 Gallery also includes The Burn (89), Lighter (90), Bees (91), Fireflies (92) and Disco Ball (93), mapping to 26, 49, 50, 53 and 2. Those views share their baseline animation/game objects to avoid duplicating their RAM. Range 0–30 and secret Mega Banana use the `gptArt` visual style setting for the additional Batch 2 renderers. Existing numbers and menu positions still refer to the same underlying apps and control behavior.
+
+Winter variants share the `gptArt` setting and use existing seasonal IDs. Clock, menu and safety shortcuts keep their existing routing. The New Year popup and app share the same enhanced renderer. The telemetry field for ear warnings is unchanged. Ear Guard now uses estimate wording regardless of that field.
+
+GPT Extras is appended after GPT Gallery. Mycelium (94), Entanglement (95), Ember (96), Dance Battle (97), Passport (98) and Event Packs (99) advertise compatible IDs 19, 19, 49, 33, 36 and 36. Local Passport stores stamps in `gptPassport`. Pack choice uses `gptEventPack`. Dance Battle is session-only and shares no scores. Transferable gifts and social badges remain separate protocol work.

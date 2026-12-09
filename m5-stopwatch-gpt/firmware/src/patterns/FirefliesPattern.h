@@ -18,7 +18,7 @@ class FirefliesPattern : public Pattern {
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 
  private:
-  void drawFly(M5Canvas& canvas, float x, float y, float glow, float size);
+  void drawFly(M5Canvas& canvas, float x, float y, float glow, float size, bool gallery);
 
   fx::BeatTracker beat_;
   float time_ = 0.0f;

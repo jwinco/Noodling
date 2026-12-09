@@ -48,7 +48,7 @@ class MarbleMazePattern : public Pattern {
   int px(float x) const;
   int py(float y) const;
 
-  void drawBoard(M5Canvas& canvas, const Palette& p, uint32_t timeMs) const;
+  void drawBoard(M5Canvas& canvas, const Palette& p, uint32_t timeMs, bool enhanced) const;
   void drawWalls(M5Canvas& canvas, const Palette& p) const;
   void drawPlayMarble(M5Canvas& canvas, const Palette& p) const;
   void drawFrame(M5Canvas& canvas) const;

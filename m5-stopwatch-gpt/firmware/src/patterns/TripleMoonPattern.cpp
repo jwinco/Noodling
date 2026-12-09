@@ -1,5 +1,9 @@
 #include "patterns/TripleMoonPattern.h"
 
+#ifndef TOTEM_VISUALIZERS_ONLY
+#include "patterns/gpt/Artwork.h"
+#endif
+
 #include <cmath>
 
 #include "fx/color.h"
@@ -41,7 +45,8 @@ void TripleMoonPattern::begin(int width, int height) {
 
 void TripleMoonPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   const float t = frame.timeMs * 0.001f;
   if (beat_.beat()) {
     ripple_[nextRipple_] = 0.0f;
@@ -76,8 +81,8 @@ void TripleMoonPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   for (float r : ripple_) {
     if (r < 0.0f) continue;
     const float age = r / kRippleLife;
-    const int ring = static_cast<int>(moon + age * radius * 0.8f);
-    const uint16_t colour = fx::hsv565(tint[0], tint[1] + 0.2f, 0.6f * (1.0f - age));
+    const int ring = static_cast<int>(moon + age * radius * (enhanced ? .42f : .80f));
+    const uint16_t colour = fx::hsv565(tint[0], tint[1] + 0.2f, (enhanced && frame.gentleEffects ? .21f : .60f) * (1.f - age));
     canvas.drawCircle(static_cast<int>(cx), static_cast<int>(cy), ring, colour);
     canvas.drawCircle(static_cast<int>(cx), static_cast<int>(cy), ring + 1, colour);
   }
@@ -87,12 +92,21 @@ void TripleMoonPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float glow = (0.08f + 0.06f * (4 - i)) * (0.7f + 0.6f * pulse + 0.3f * beat_.bass());
     canvas.fillSmoothCircle(cx, cy, moon * (1.0f + 0.09f * i), fx::hsv565(tint[0], tint[1] + 0.3f, glow));
   }
-  canvas.fillSmoothCircle(cx, cy, moon, fx::hsv565(tint[0], tint[1], 0.88f + 0.12f * pulse));
-  // Its seas, soft and grey.
-  const float seas[][3] = {{-0.30f, -0.25f, 0.22f}, {0.25f, -0.35f, 0.15f}, {0.10f, 0.20f, 0.26f},
-                           {-0.35f, 0.30f, 0.12f}, {0.42f, 0.15f, 0.10f}};
-  for (const auto& s : seas) {
-    canvas.fillSmoothCircle(cx + s[0] * moon, cy + s[1] * moon, s[2] * moon, fx::hsv565(tint[0], tint[1], 0.72f));
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (enhanced) {
+    gpt::art::draw(canvas, gpt::art::moon, {cx, cy}, {2.f * moon, 2.f * moon}, t * .009f,
+                   fx::hsv565(tintHue_, .49f, .83f), .08f + .10f * pulse);
+  } else
+#endif
+  {
+    canvas.fillSmoothCircle(cx, cy, moon, fx::hsv565(tint[0], tint[1], 0.88f + 0.12f * pulse));
+    // Its seas, soft and grey.
+    const float seas[][3] = {{-0.30f, -0.25f, 0.22f}, {0.25f, -0.35f, 0.15f}, {0.10f, 0.20f, 0.26f},
+                             {-0.35f, 0.30f, 0.12f}, {0.42f, 0.15f, 0.10f}};
+    for (const auto& s : seas) {
+      canvas.fillSmoothCircle(cx + s[0] * moon, cy + s[1] * moon, s[2] * moon, fx::hsv565(tint[0], tint[1], 0.72f));
+    }
+
   }
 
   // The crescents either side: a lit disc with the sky's shadow across it,
@@ -105,7 +119,15 @@ void TripleMoonPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float x = cx + side * offset;
     const float y = cy + side * bob;
     canvas.fillSmoothCircle(x, y, crescent * 1.15f, fx::hsv565(tint[0], tint[1] + 0.3f, 0.10f + 0.1f * pulse));
-    canvas.fillSmoothCircle(x, y, crescent, lit);
+#ifndef TOTEM_VISUALIZERS_ONLY
+    if (enhanced) {
+      gpt::art::draw(canvas, gpt::art::moon, {x, y}, {2.f * crescent, 2.f * crescent}, -.014f * t,
+                     fx::hsv565(tintHue_, .48f,.80f), .09f + .08f * pulse);
+    } else
+#endif
+    {
+      canvas.fillSmoothCircle(x, y, crescent, lit);
+    }
     canvas.fillSmoothCircle(x + side * crescent * 0.45f, y, crescent * 0.92f, sky);
   }
 }

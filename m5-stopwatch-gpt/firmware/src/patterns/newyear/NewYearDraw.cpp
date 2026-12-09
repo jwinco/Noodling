@@ -77,7 +77,7 @@ void drawLips(M5Canvas& c, float x, float y, float w, float bright) {
   c.fillEllipse(px(x - w * 0.1f), px(y + w * 0.13f), px(w * 0.11f), px(w * 0.035f), hsv(0.97f, 0.35f, bright));
 }
 
-void drawFinalCount(M5Canvas& c, int count, float frac, int year, float pulse) {
+void drawFinalCount(M5Canvas& c, int count, float frac, int year, float pulse, bool enhanced) {
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
   c.fillScreen(TFT_BLACK);
   // Sixty lights round the edge, going out as the second runs.
@@ -86,7 +86,10 @@ void drawFinalCount(M5Canvas& c, int count, float frac, int year, float pulse) {
   for (int i = 0; i < 60; ++i) {
     const float a = kTwoPi * i / 60.0f - kTwoPi / 4.0f;
     const bool on = i < lit;
-    c.fillCircle(px(cx + R * 0.86f * std::cos(a)), px(cy + R * 0.86f * std::sin(a)), on ? 4 : 2,
+    const float r = R * (enhanced ? .79f : .86f);
+    const float x = cx + r * std::cos(a), y = cy + r * std::sin(a);
+    if (enhanced && on) c.fillSmoothCircle(x, y, 5.6f, hsv(.09f, .85f, .21f + .10f * pulse));
+    c.fillCircle(px(x), px(y), on ? 4 : 2,
                  on ? hsv(0.13f - 0.13f * heat, 0.85f, 0.7f + 0.3f * pulse) : white(0.12f));
   }
   char text[8];
@@ -97,10 +100,19 @@ void drawFinalCount(M5Canvas& c, int count, float frac, int year, float pulse) {
   word(c, text, cx, cy + R * 0.55f, 0.8f * R / 233.0f, white(0.6f), &fonts::FreeSansBold18pt7b);
 }
 
-void drawCheer(M5Canvas& c, float t, int year, float pulse) {
+void drawCheer(M5Canvas& c, float t, int year, float pulse, bool enhanced) {
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
   c.fillScreen(TFT_BLACK);
-  if (t < 0.25f) c.fillScreen(white(1.0f - t / 0.25f));  // the stroke of midnight
+  if (t < .25f) {
+    const float lift = 1.f - t / .25f;
+    if (enhanced) {
+      for (int i = 4; i >= 1; --i) {
+        c.fillSmoothCircle(cx, cy, R * (.16f + i * .07f), gold(lift * (.22f + .11f * (4 - i))));
+      }
+    } else {
+      c.fillScreen(white(lift));
+    }
+  }  // the stroke of midnight
   // After the first few seconds it takes turns: the year, then a kiss.
   const bool kiss = t > 6.0f && static_cast<int>((t - 6.0f) / 4.0f) % 2 == 1;
   fireworks(c, t, pulse, kiss ? 0.45f : 1.0f);

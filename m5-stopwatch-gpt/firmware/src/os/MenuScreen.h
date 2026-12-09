@@ -13,7 +13,7 @@
 //   hold B: open the highlighted row (hold A, going back, is up to the app)
 class MenuScreen {
  public:
-  static constexpr int kMaxItems = 16;
+  static constexpr int kMaxItems = 18;
 
   // Starts a list with `count` rows (set them with setItem), highlighting
   // `highlight`.

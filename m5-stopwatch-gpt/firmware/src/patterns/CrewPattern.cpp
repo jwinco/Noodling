@@ -65,12 +65,10 @@ void CrewPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     canvas.drawCircle(static_cast<int>(cx), static_cast<int>(cy), static_cast<int>(R * rings[i]),
                       hsv(0.45f, 0.8f, 0.25f + 0.35f * pulse));
   }
-  // The sweep, with a fading trail behind it.
-  for (int k = 0; k < 14; ++k) {
-    const float a = sweep_ - k * 0.045f;
-    canvas.drawWideLine(cx, cy, cx + R * 0.88f * std::cos(a), cy + R * 0.88f * std::sin(a), 2.0f,
-                        hsv(0.45f, 0.8f, (0.75f - 0.05f * k) * (0.7f + 0.3f * pulse)));
-  }
+  // A range pulse. Dot angles identify members and carry no bearing.
+  const float scan = std::fmod(sweep_, kTwoPi) / kTwoPi;
+  canvas.drawCircle(static_cast<int>(cx), static_cast<int>(cy), static_cast<int>(R * (.12f + .70f * scan)),
+                    hsv(.48f, .79f, .24f * std::sin(scan * shapes::kPi)));
 
   // Friends: nearer the middle the stronger their signal.
   canvas.setTextDatum(textdatum_t::middle_center);
@@ -103,6 +101,8 @@ void CrewPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   canvas.setFont(&fonts::FreeSans9pt7b);
   canvas.setTextColor(hsv(0.45f, 0.3f, 0.9f));
   canvas.drawString(frame.name, static_cast<int>(cx), static_cast<int>(cy + 26));
+  canvas.setTextColor(hsv(.51f, .18f, .69f));
+  canvas.drawString("Signal strength only", static_cast<int>(cx), static_cast<int>(cy + R * .48f));
 
   if (crew.count() == 0) {
     canvas.setFont(&fonts::FreeSans12pt7b);

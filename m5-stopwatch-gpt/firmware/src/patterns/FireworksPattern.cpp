@@ -48,6 +48,8 @@ void FireworksPattern::burst(float x, float y, float hue, float speed, int count
 
 void FireworksPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
+  const bool enhanced = frame.galleryVariant;
+  const float accent = enhanced && frame.gentleEffects ? .34f : 1.f;
   const float dt = frame.dt < 0.1f ? frame.dt : 0.1f;
   sinceBurst_ += dt;
 
@@ -58,7 +60,7 @@ void FireworksPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float x = cx_ + radius_ * d * std::cos(a);
     const float y = cy_ + radius_ * (d * std::sin(a) - 0.15f);
     const float hue = random01();
-    const float loud = beat_.beat() ? 0.7f + 0.5f * beat_.energy() : 0.6f;
+    const float loud = enhanced ? .84f : (beat_.beat() ? .7f + .5f * beat_.energy() : .6f);
     burst(x, y, hue, radius_ * 0.9f * loud, 70);
     flashHue_ = hue;
     if (beat_.beat() && beat_.count() % 4 == 0) burst(x, y, hue + 0.5f, radius_ * 0.5f * loud, 40);
@@ -66,10 +68,10 @@ void FireworksPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   // The sky lights up for a moment with each burst.
   const float flash = std::exp(-sinceBurst_ / 0.08f);
-  canvas.fillScreen(fx::hsv565(flashHue_, 0.8f, 0.22f * flash));
+  canvas.fillScreen(enhanced ? TFT_BLACK : fx::hsv565(flashHue_, .8f, .22f * flash));
 
   // The sky twinkles with the high hats.
-  const int twinkles = static_cast<int>(beat_.high() * 14.0f);
+  const int twinkles = static_cast<int>(beat_.high() * 14.f * accent);
   for (int i = 0; i < twinkles; ++i) {
     const float a = random01() * kTwoPi;
     const float d = radius_ * std::sqrt(random01());
@@ -93,7 +95,20 @@ void FireworksPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
     const float left = s.life / kLife;  // 1 new, 0 burnt out
     const uint16_t colour = fx::hsv565(s.hue, 1.0f - 0.7f * left * left, 0.45f + 0.55f * left);
-    canvas.drawWideLine(s.x, s.y, s.x - s.vx * kTrail, s.y - s.vy * kTrail, 1.2f + 2.6f * left, colour);
-    if (left > 0.5f) canvas.fillSmoothCircle(s.x, s.y, 3.5f * left, TFT_WHITE);
+    if (enhanced) {
+      const float vx = s.vx * kTrail, vy = s.vy * kTrail;
+      const float gravityBend = radius_ * .75f * kGravity * kTrail * kTrail;
+      for (int tail = 4; tail > 0; --tail) {
+        const float u = tail / 4.f, v = (tail - 1.f) / 4.f;
+        canvas.drawWideLine(s.x - vx * u, s.y - vy * u + gravityBend * u * u,
+                            s.x - vx * v, s.y - vy * v + gravityBend * v * v,
+                            1.1f + 1.9f * left * (1.f - v),
+                            fx::hsv565(s.hue, .62f + .28f * u,
+                                       left * (.25f + .65f * (1.f - u)) * (.6f + .4f * accent)));
+      }
+    } else {
+      canvas.drawWideLine(s.x, s.y, s.x - s.vx * kTrail, s.y - s.vy * kTrail, 1.2f + 2.6f * left, colour);
+    }
+    if (left > .5f) canvas.fillSmoothCircle(s.x, s.y, (enhanced ? 2.4f : 3.5f) * left, TFT_WHITE);
   }
 }

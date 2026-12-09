@@ -19,7 +19,7 @@ class BeesPattern : public Pattern {
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 
  private:
-  void drawBee(M5Canvas& canvas, float x, float y, float hx, float hy, float size, float flap, float glow);
+  void drawBee(M5Canvas& canvas, float x, float y, float hx, float hy, float size, float flap, float glow, bool gallery);
 
   fx::BeatTracker beat_;
   fx::ShakeMeter shake_;

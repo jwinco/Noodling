@@ -1,5 +1,9 @@
 #include "patterns/OrchidPattern.h"
 
+#ifndef TOTEM_VISUALIZERS_ONLY
+#include "patterns/gpt/Artwork.h"
+#endif
+
 #include <cmath>
 
 #include "fx/color.h"
@@ -45,7 +49,8 @@ void OrchidPattern::begin(int width, int height) {
 
 void OrchidPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   const float t = frame.timeMs * 0.001f;
   // A new bloom every 16 beats, its colours easing in over a second or two.
   const Bloom& next = kBlooms[(beat_.count() / 16) % kBloomCount];
@@ -71,8 +76,17 @@ void OrchidPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   // The two broad petals either side, each with a few darker veins.
   for (int side = -1; side <= 1; side += 2) {
-    const float a = side < 0 ? deg(-163) : deg(-17);
-    const float len = r * 0.80f * breath;
+    const float a = (side < 0 ? deg(-163) : deg(-17)) + (enhanced ? .07f * std::sin(t * 1.18f + side) : 0.f);
+    const float len = r * .80f * breath;
+#ifndef TOTEM_VISUALIZERS_ONLY
+    if (enhanced) {
+      const float radial = len * .46f;
+      gpt::art::draw(canvas, gpt::art::orchidPetal,
+                     {cx + radial * std::cos(a), cy + radial * std::sin(a)},
+                     {r * .57f, len}, a + kPi * .5f, fx::hsv565(b.outer, b.saturation, .78f), .11f + .10f * pulse);
+      continue;
+    }
+#endif
     shapes::fillPetal(canvas, cx, cy, a, len, r * 0.56f, fx::hsv565(b.outer, b.saturation, 0.55f), 1.3f, 0.5f);
     shapes::fillPetal(canvas, cx, cy, a, len * 0.97f, r * 0.52f, fx::hsv565(b.outer, b.saturation, 0.92f), 1.3f,
                       0.5f);
@@ -90,7 +104,15 @@ void OrchidPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const uint16_t lipFrill = fx::hsv565(b.lip, 0.6f, 0.95f);
   const uint16_t lipColour = fx::hsv565(b.lip, 0.8f, 0.85f);
   for (int side = -1; side <= 1; side += 2) {
-    const float a = deg(90 + side * 24 * open);
+    const float a = deg(90 + side * 24 * open) + (enhanced ? .05f * std::sin(t * 1.53f + side) : 0.f);
+#ifndef TOTEM_VISUALIZERS_ONLY
+    if (enhanced) {
+      gpt::art::draw(canvas, gpt::art::orchidPetal,
+                     {cx + r * .25f * std::cos(a), lipY + r * .25f * std::sin(a)},
+                     {r * .44f, r * .62f}, a + kPi * .5f, lipColour, .24f + .12f * pulse);
+      continue;
+    }
+#endif
     shapes::fillPetal(canvas, cx, lipY, a, r * 0.60f, r * 0.48f, lipDark, 1.2f, 0.4f);
     for (int f = -1; f <= 1; f += 2) {
       shapes::fillPetal(canvas, cx, lipY, a + f * 0.13f, r * 0.57f, r * 0.40f, lipFrill, 1.2f, 0.4f);

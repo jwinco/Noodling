@@ -11,3 +11,20 @@
 
 ## Experiment 2 - 2026-12-08
 Pelagic (83): first autonomous jellyfish procedural prototype, reusable bounded steering, eight 13-node trailing chains, independently moving bell and organs, touch attraction, local music accents. No bitmap asset integration yet. Full-only registration guards for GPT patterns address stripped memory regression; crew reset maps local IDs to original equivalents (Pelagic -> Healing Aura 19). CI and mixed-peer testing pending. No physical test or visual inspection yet.
+
+## 2026-12-09 Gallery and companion
+
+- Started from `fa3b9db`. Baseline host suite passed 355 assertions. Added four state-level tests for the companion, yielding 359 passing assertions in the current handoff.
+- Two original artwork atlases provide eight components. The checked-in packer reserves index zero for transparency. Rendering uses a reusable stack scanline and never creates a canvas or decodes a bitmap for a frame.
+- Puckling stores a versioned stage only on stage changes. Active-stage progress is session-local. No wall-clock inference, care penalties or sharing of pet progress.
+- Audited firmware phone status, selection, beacon updates and peer follow. Keep local numeric IDs in Party status and apply mapping when the crew subsystem receives a selection or display index.
+- PlatformIO's Arduino package wrapper substituted an isolated certificate bundle. Added the Cloud system trust roots to the temporary toolchain bundle. A simultaneous simulator build shared PlatformIO's default build directory with the ESP32 build, causing an interrupted stripped compile. Subsequent host jobs use separate build directories.
+- Selected 82–92 individually in the full SDL simulator with 124 BPM and silence. Verified actual local status IDs and compatible outgoing beacon IDs. The first Disco Ball render lit 50.8% of the visible circle in music; tightened reflected-spot coverage and queued capture regression.
+- The device build exposed a differing dimension typedef for canvas clipping. Normalized to int. A second attempted build read the generated include during replacement, so the packer now replaces the complete file atomically.
+- Captured two-minute MP4 sequences at 466×466 for Bardo, Pelagic and Puckling under 124 BPM and silence. The scripted Puckling sequence pets the egg through hatching. Native frames showed distinct animation and focus. Video is simulator evidence; device frame pacing stays unmeasured.
+- Batch 2 uses the same original app objects and numeric IDs. Added an A/B setting instead of duplicating their heavy simulation state or filling the menu. The simulator supports a fixed capture clock so equal-time baseline and GPT screenshots use identical demo samples.
+
+- Batch 3 uses the existing seasonal class state and joke timing. Art mode changes only the scene renderer. The same wearable countdown and celebration path serves the current app and global New Year overlay.
+- The app pass shared a visual language across menu cards, focus markers and controls. Retained safety and game state, and changed Find and Ear Guard copy to reflect sensing limits.
+- Batch 5 offline prototypes use fixed particle storage and explicit local interaction. Dance Battle starts each person's motion round only after their separate tap, and scores are temporary. Passport stores local stamps, and Event Packs stores only a palette preference.
+- The fixed-clock Batch 2 comparison generated A/B stills for all 28 affected IDs, each pair visually distinct. See also the full Gallery integration checks and memory ledger.

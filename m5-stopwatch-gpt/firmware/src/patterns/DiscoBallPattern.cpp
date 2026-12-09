@@ -173,18 +173,21 @@ void DiscoBallPattern::begin(int width, int height) {
 void DiscoBallPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // Sliding a finger sideways by the ball's radius turns the ball's front by
   // a radian, so the mirrors under the finger keep up with it.
+  const bool gallery = frame.galleryVariant;
+  radius_ = 2.f * screenRadius_ * kBallSize * (gallery ? .88f : 1.f);
   spin_.update(frame.dt, frame.touch.down, frame.touch.x / radius_);
   beat_.update(frame.dt, frame.audio);
-  spotGain_ = 0.55f + 0.9f * beat_.pulse();
+  const float pulse = beat_.pulse() * (gallery && frame.gentleEffects ? .34f : 1.f);
+  spotGain_ = gallery ? .29f + .57f * pulse : .55f + .9f * pulse;
 
   // From the ball's frame to the view: spin about the hanging axis, then tip
   // the front upward, since we look up at the ball from below.
   const fx::Mat3 view = fx::rotationX(-kTilt) * fx::rotationY(spin_.angle());
 
   canvas.fillScreen(TFT_BLACK);
-  drawSpots(canvas, view);
+  drawSpots(canvas, view, gallery);
   drawChain(canvas);
-  drawBall(canvas, view);
+  drawBall(canvas, view, gallery);
   drawGlints(canvas);
 }
 
@@ -192,17 +195,17 @@ void DiscoBallPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 // as spots on the walls behind the ball. The walls are seen as if through a
 // fisheye: a spot's distance from the centre grows with its beam's angle from
 // straight back.
-void DiscoBallPattern::drawSpots(M5Canvas& canvas, const fx::Mat3& view) const {
+void DiscoBallPattern::drawSpots(M5Canvas& canvas, const fx::Mat3& view, bool gallery) const {
   const float reach = kSpotReach * screenRadius_;
   const float nearest = radius_ + 2.0f;  // any nearer and the ball hides it
-  const float farthest = screenRadius_;
+  const float farthest = screenRadius_ * (gallery ? .84f : 1.f);
 
   for (int i = 0; i < tileCount_; ++i) {
     const Tile& tile = tiles_[i];
     const Vec3 normal = view * tile.normal;
     for (const Light& light : kLights) {
       const float facing = fx::dot(normal, light.dir);
-      if (facing < 0.2f) continue;  // the light misses or only grazes this mirror
+      if (facing < (gallery ? .51f : .2f)) continue;  // the light misses or only grazes this mirror
 
       const Vec3 beam = fx::reflect(-light.dir, normal);
       const float sideways = std::sqrt(beam.x * beam.x + beam.y * beam.y);
@@ -246,7 +249,7 @@ void DiscoBallPattern::drawChain(M5Canvas& canvas) const {
   }
 }
 
-void DiscoBallPattern::drawBall(M5Canvas& canvas, const fx::Mat3& view) {
+void DiscoBallPattern::drawBall(M5Canvas& canvas, const fx::Mat3& view, bool gallery) {
   const Vec3 towardScene = {0.0f, 0.0f, -1.0f};  // the direction we look in
 
   canvas.fillCircle(toPixel(cx_), toPixel(cy_), toPixel(radius_), toRgb565(kGroutColour));
@@ -306,6 +309,14 @@ void DiscoBallPattern::drawBall(M5Canvas& canvas, const fx::Mat3& view) {
       const uint16_t fill = toRgb565(colour);
       canvas.fillTriangle(px[0], py[0], px[1], py[1], px[2], py[2], fill);
       canvas.fillTriangle(px[0], py[0], px[2], py[2], px[3], py[3], fill);
+      if (gallery && centre.z > .24f) {
+        const float bevel = .15f + .35f * std::max(0.f, -centre.x) + .22f * std::max(0.f, -centre.y);
+        const auto bright = toRgb565(colour + Vec3{bevel, bevel, bevel} * .5f);
+        const auto dark = toRgb565(colour * .52f);
+        canvas.drawLine(px[0], py[0], px[1], py[1], dark);
+        canvas.drawLine(px[1], py[1], px[2], py[2], dark);
+        canvas.drawLine(px[2], py[2], px[3], py[3], bright);
+      }
       if (glint.strength > kGlintMin) addGlint(glint);
     }
   }

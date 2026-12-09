@@ -135,6 +135,8 @@ class App {
   bool hidden(int category) const;
   int homeRowOf(int category) const;
   bool brightnessFromMenu_ = false;
+  bool gentleEffects_ = false;
+  bool enhancedArt_ = true;
   bool startLast_ = false;     // start on the last app instead of the Clock
   fx::TapDetector clockTap_;   // taps on the Clock
   float bothFor_ = 0.0f;       // seconds A and B have both been held

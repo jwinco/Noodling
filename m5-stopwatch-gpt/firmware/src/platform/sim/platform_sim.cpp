@@ -24,6 +24,12 @@ constexpr int kPanelSize = 466;
 
 // When the simulator started, for STOPWATCH_SHAKE.
 uint32_t startMs = 0;
+uint32_t shotTimeMs = 0;
+bool fixedShotClock = false;
+
+uint64_t micTimeUs() {
+  return fixedShotClock ? static_cast<uint64_t>(shotTimeMs) * 1000u : lgfx::micros();
+}
 
 // The window can be turned a quarter turn at a time with the R and L keys,
 // which is M5GFX's doing. It keeps how far to itself, so this lets it out.
@@ -232,7 +238,9 @@ void present(M5Canvas& canvas) {
 }
 
 void begin() {
-  startMs = static_cast<uint32_t>(lgfx::millis());
+  fixedShotClock = std::getenv("STOPWATCH_SHOT_CLOCK") != nullptr &&
+                   std::getenv("STOPWATCH_SHOT") != nullptr;
+  startMs = millis();
   simDisplay().init();
 }
 
@@ -310,7 +318,11 @@ void setBrightness(uint8_t level) {
 }
 
 int loadSetting(const char* key, int fallback) {
-  if (!settingsInUse()) return fallback;
+  if (!settingsInUse()) {
+    const char* art = std::getenv("STOPWATCH_ART");
+    if (art != nullptr && std::strcmp(key, "gptArt") == 0) return std::strcmp(art, "original") != 0;
+    return fallback;
+  }
   const auto settings = readSettings();
   const auto found = settings.find(key);
   if (found == settings.end()) return fallback;
@@ -340,13 +352,18 @@ void saveText(const char* key, const char* text) {
 bool micStart(uint32_t sampleRate) {
   micStop();
   micRate = sampleRate;
+  const char* mode = std::getenv("STOPWATCH_MIC");
+  if (mode != nullptr && std::strcmp(mode, "quiet") == 0) return true;
 
   if (!wantDemoBeat()) {
     if (openMicrophone(sampleRate)) return true;
     logf("no microphone to listen to (%s), so playing the demo beat", SDL_GetError());
   }
-  demoBeat.emplace(sampleRate);
-  demoStartedUs = lgfx::micros();
+  const char* tempo = std::getenv("STOPWATCH_DEMO_BPM");
+  char* end = nullptr;
+  const long bpm = tempo != nullptr ? std::strtol(tempo, &end, 10) : 0;
+  demoBeat.emplace(sampleRate, end != nullptr && *end == '\0' && bpm >= 60 && bpm <= 200 ? static_cast<int>(bpm) : 120);
+  demoStartedUs = micTimeUs();
   demoSamplesPlayed = 0;
   return true;
 }
@@ -371,7 +388,7 @@ size_t micRead(int16_t* samples, size_t maxSamples) {
 
   if (demoBeat) {
     // Hands over as much of the loop as a microphone would have heard by now.
-    const uint64_t due = (lgfx::micros() - demoStartedUs) * micRate / 1000000u;
+    const uint64_t due = (micTimeUs() - demoStartedUs) * micRate / 1000000u;
     uint64_t owed = due - demoSamplesPlayed;
     if (owed > backlogLimit()) {  // the app fell behind: skip what it missed
       owed = backlogLimit();
@@ -428,8 +445,8 @@ bool readGravity(fx::Vec3* gravity) {
   constexpr float kKeyTilt = 0.12f;
   static float keyTiltX = 0.0f;
   static float keyTiltY = 0.0f;
-  static uint32_t lastMs = static_cast<uint32_t>(lgfx::millis());
-  const uint32_t nowMs = static_cast<uint32_t>(lgfx::millis());
+  static uint32_t lastMs = millis();
+  const uint32_t nowMs = millis();
   const float step = std::fmin(static_cast<float>(nowMs - lastMs) * 0.001f, 0.1f);
   lastMs = nowMs;
   float wantX = (!lgfx::gpio_in(sim::kPinTiltRight) ? 1.0f : 0.0f) - (!lgfx::gpio_in(sim::kPinTiltLeft) ? 1.0f : 0.0f);
@@ -466,7 +483,7 @@ bool readGravity(fx::Vec3* gravity) {
     shakeTo = std::strtof(end + 1, nullptr);
     return shakeTo > shakeFrom;
   }();
-  const float seconds = static_cast<float>(static_cast<uint32_t>(lgfx::millis()) - startMs) * 0.001f;
+  const float seconds = static_cast<float>(millis() - startMs) * 0.001f;
   const bool shaking = !lgfx::gpio_in(sim::kPinShake) || (shakeAsked && seconds >= shakeFrom && seconds < shakeTo);
   if (shaking) {
     // About as hard as a hand shakes a watch: side to side, and up and down,
@@ -513,9 +530,15 @@ bool readGravity(fx::Vec3* gravity) {
   return true;
 }
 
-uint32_t millis() { return static_cast<uint32_t>(lgfx::millis()); }
+uint32_t millis() { return fixedShotClock ? shotTimeMs : static_cast<uint32_t>(lgfx::millis()); }
 
-void delay(uint32_t ms) { lgfx::delay(ms); }
+void delay(uint32_t ms) {
+  if (fixedShotClock) {
+    shotTimeMs += ms;
+  } else {
+    lgfx::delay(ms);
+  }
+}
 
 void logf(const char* format, ...) {
   va_list args;

@@ -40,16 +40,17 @@ void MegaBananaPattern::begin(int width, int height) {
 void MegaBananaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   banana_.render(canvas, frame);
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   const float R = width_ * 0.5f;
   for (Drop& d : drops_) {
-    d.y += d.speed * R * frame.dt * (1.0f + 0.6f * pulse);
+    d.y += d.speed * R * frame.dt * (enhanced ? 1.f : 1.f + .6f * pulse);
     d.turn += d.spin * frame.dt;
     if (d.y > height_ + R * 0.2f) {
       d.y = -R * 0.2f;
       d.x = rnd(seed_) * width_;
     }
-    smallBanana(canvas, d.x, d.y, R * 0.09f, d.turn);
+    smallBanana(canvas, d.x, d.y, R * (.09f + (enhanced ? .009f * pulse : 0.f)), d.turn);
   }
   const float t = frame.timeMs * 0.001f;
   canvas.setFont(&fonts::FreeSansBold18pt7b);

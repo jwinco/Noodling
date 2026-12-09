@@ -76,7 +76,7 @@ void FindPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   constexpr int kSegments = 30;
   for (int i = 0; i < kSegments; ++i) {
     const float u = (i + 0.5f) / kSegments;
-    const float a0 = 150.0f + 240.0f * i / kSegments, a1 = a0 + 240.0f / kSegments - 2.0f;
+    const float a0 = 150.f + 240.f * i / kSegments, a1 = a0 + 240.f / kSegments - 3.f;
     const bool lit = u <= shown_;
     const float hue = 0.62f - 0.62f * u;
     canvas.fillArc(static_cast<int>(cx), static_cast<int>(cy), static_cast<int>(R * 0.92f), static_cast<int>(R * 0.76f),
@@ -84,11 +84,11 @@ void FindPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
 
   char line[40];
-  const char* word = heat > 0.85f ? "RIGHT HERE" : heat > 0.6f ? "HOT" : heat > 0.35f ? "WARM" : "COLD";
+  const char* word = heat > 0.85f ? "STRONG SIGNAL" : heat > 0.6f ? "HOT" : heat > 0.35f ? "WARM" : "COLD";
   const float hue = 0.62f - 0.62f * shown_;
   os::text(canvas, &fonts::FreeSansBold18pt7b, TFT_WHITE, m.name, cx, cy - R * 0.38f);
   os::text(canvas, &fonts::FreeSansBold24pt7b, os::hsv(hue, 0.8f, 1.0f), word, cx, cy - R * 0.08f);
-  const char* how = trend > 3.0f ? "getting warmer" : trend < -3.0f ? "getting colder" : "walk around";
+  const char* how = trend > 3.0f ? "getting warmer" : trend < -3.0f ? "getting colder" : "signal only, no bearing";
   os::text(canvas, &fonts::FreeSans12pt7b, os::hsv(0.0f, 0.0f, 0.8f), how, cx, cy + R * 0.13f);
   if (m.help || m.lost) {
     os::pill(canvas, cx, cy + R * 0.30f, R * 0.7f, R * 0.14f, os::hsv(m.help ? 0.0f : 0.08f, 1.0f, 0.9f), TFT_WHITE,

@@ -20,7 +20,7 @@ class GateB14Pattern : public Pattern {
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 
  private:
-  void drawLanding(M5Canvas& canvas, float t, float fade);
+  void drawLanding(M5Canvas& canvas, float t, float fade, bool enhanced);
   void drawParty(M5Canvas& canvas, const FrameInfo& frame, float fade);
   float random01();
 

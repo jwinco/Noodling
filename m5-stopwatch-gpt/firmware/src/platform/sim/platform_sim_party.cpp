@@ -175,6 +175,9 @@ void crewSend(const uint8_t* data, size_t size) {
   fx::CrewMessage m;
   if (!fx::decodeCrew(data, size, &m)) return;
   const float t = millis() * 0.001f;
+  if (std::getenv("STOPWATCH_TRACE_CREW") != nullptr) {
+    logf("crew beacon pattern %u", static_cast<unsigned>(m.pattern));
+  }
   mine = m;
   mineAt = t;
   if (m.potato.game != 0 && simPotato.olderThan(m.potato)) {

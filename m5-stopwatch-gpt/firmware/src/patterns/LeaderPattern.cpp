@@ -40,7 +40,7 @@ void LeaderPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
 
   const float hue = leading ? 0.10f : (party.following ? 0.55f : 0.75f);
-  canvas.fillScreen(os::hsv(hue, 0.7f, 0.05f * pulse));
+  canvas.fillScreen(TFT_BLACK);
   // Rings going out from the middle on each beat.
   for (int i = 0; i < 3; ++i) {
     const float r = R * (0.3f + 0.25f * i + 0.12f * pulse);

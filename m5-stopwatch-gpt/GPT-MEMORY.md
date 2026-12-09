@@ -11,7 +11,12 @@ PlatformIO reports 327680 bytes static RAM denominator and 6553600 bytes app fla
 | 3d9ad04 stripped Bardo | 179492 | 54.8 | 995603 | 15.2 | same |
 | c5975e9 full docs-only | 227308 | 69.4 | 1879995 | 28.7 | [log](https://github.com/jwinco/Noodling/actions/runs/48193101436/job/147925750356) |
 | c5975e9 stripped docs-only | 179492 | 54.8 | 995603 | 15.2 | same |
-| c202edd flagship docs | pending | pending | pending | pending | [run](https://github.com/jwinco/Noodling/actions/runs/48194311279) |
+| c202edd full flagship docs | 227308 | 69.4 | 1879995 | 28.7 | [log](https://github.com/jwinco/Noodling/actions/runs/48194311279/job/147929953898) |
+| c202edd stripped flagship docs | 179492 | 54.8 | 995603 | 15.2 | same |
+| f6395af full documentation | 227308 | 69.4 | 1879995 | 28.7 | [log](https://github.com/jwinco/Noodling/actions/runs/48195107403/job/147932718231) |
+| f6395af stripped documentation | 179492 | 54.8 | 995603 | 15.2 | same |
+| fa3b9db full Pelagic prototype | 228364 | 69.7 | 1885735 | 28.8 | [log](https://github.com/jwinco/Noodling/actions/runs/48196026163/job/147935917929) |
+| fa3b9db stripped Pelagic prototype | 173924 | 53.1 | 991935 | 15.1 | same |
 
 Full experiment delta +5568 RAM/+4028 flash. Stripped +5568 RAM/+3668 flash. Full reported static RAM headroom 100372 bytes, app flash headroom 4673605 bytes, NOT safe runtime allocation allowance. Baseline upstream CLAUDE.md Update 24 recorded 67.7% / 28.6%, agrees with measured duplicate.
 
@@ -24,4 +29,15 @@ Full experiment delta +5568 RAM/+4028 flash. Stripped +5568 RAM/+3668 flash. Ful
 ## Required record per firmware change
 Date, commit, build run, both variants RAM and flash exact bytes/% and deltas, asset footprint, test outcome, runtime metrics or explicitly unmeasured, regression decision. Reconcile pending CI at next check. Actual runtime values currently unknown. Use GitHub job logs rather than compressed artifact ZIP size.
 
-Experiment 2: pending CI measurements. Pelagic chain coordinates are 8 x 13 x 8 = 832 bytes of state, excluding tracker, steering and other members. No per-frame heap allocation in new source. Stripped registry guards intended to remove both GPT objects; verify actual compiler output.
+Experiment 2 reconciled. Full adds 1056 RAM bytes and 5740 flash bytes over the Bardo prototype. Stripped matches the isolated baseline exactly, recovering 5568 RAM bytes and 3668 app flash bytes. Pelagic chain coordinates are 8 × 13 × 8 = 832 bytes of state, excluding tracker, steering and other members.
+
+## 2026-12-09 component-art development
+
+The first eight indexed arrays contain 137,448 pixel indices and eight 512-byte RGB565 palettes. The festival and visualizer components add 82,232 pixel indices and seven further palettes. The compositor uses up to 512 bytes for a tinted palette and 512 bytes for a scanline on the stack. The original masters remain outside the firmware tree. Actual linked full/stripped sizes and deltas will be reconciled after the current local builds and dedicated CI. On-device heap, PSRAM, frame pacing and power are unmeasured.
+
+| Local snapshot | Variant | Static RAM | App flash | Build |
+|---|---|---:|---:|---|
+| 2026-12-09 Batch 1 and 2 source | Full | 226100/327680 (69.0%) | 2138035/6553600 (32.6%) | PlatformIO stopwatch |
+| 2026-12-09 Batch 1 and 2 source | Visualizers only | 174092/327680 (53.1%) | 1001859/6553600 (15.3%) | PlatformIO stopwatch-visualizers |
+
+Compared with the isolated Update 24 baseline, that full snapshot adds 4360 RAM bytes and 262068 app flash bytes. Stripped adds 168 RAM bytes and 9924 flash bytes. Compared with experiment 1, stripped RAM drops by 5400 bytes, with image data excluded from stripped and smaller visualizer additions retained. Current final sources are building again.

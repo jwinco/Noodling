@@ -1,5 +1,6 @@
 #include "platform/sim/demo_beat.h"
 
+#include <algorithm>
 #include <cmath>
 
 namespace {
@@ -7,7 +8,7 @@ namespace {
 constexpr float kTwoPi = 6.28318530718f;
 constexpr int kStepsPerBar = 16;  // sixteenth notes
 constexpr int kBars = 4;
-constexpr float kStepsPerSecond = 8.0f;  // 120 beats a minute
+constexpr float kSecondsPerStepAtOneBpm = 15.f;  // 60 seconds / 4 sixteenths
 
 // One chord per bar: A minor, F, C, G.
 constexpr float kBassHz[kBars] = {110.00f, 87.31f, 130.81f, 98.00f};
@@ -33,9 +34,9 @@ float fade(float age, float seconds) { return std::exp(-age / seconds); }
 
 }  // namespace
 
-DemoBeat::DemoBeat(uint32_t sampleRate)
+DemoBeat::DemoBeat(uint32_t sampleRate, int bpm)
     : rate_(sampleRate > 0 ? static_cast<float>(sampleRate) : 16000.0f),
-      samplesPerStep_(static_cast<uint32_t>(rate_ / kStepsPerSecond)) {
+      samplesPerStep_(static_cast<uint32_t>(rate_ * kSecondsPerStepAtOneBpm / std::clamp(bpm, 60, 200))) {
   if (samplesPerStep_ == 0) samplesPerStep_ = 1;
 }
 

@@ -28,6 +28,13 @@ jobs:
           SDL_AUDIODRIVER: dummy
           STOPWATCH_SHOT: frame.bmp
         run: .pio/build/sim/program
+      - name: Render and check GPT Gallery
+        run: python ../tools/check-gpt-gallery.py .pio/build/sim/program gallery-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gpt-gallery-captures
+          path: m5-stopwatch-gpt/firmware/gallery-out/
       - uses: actions/upload-artifact@v4
         with:
           name: gpt-simulator-smoke-test

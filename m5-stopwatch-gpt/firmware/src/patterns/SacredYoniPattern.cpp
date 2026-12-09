@@ -23,7 +23,8 @@ void SacredYoniPattern::begin(int width, int height) {
 
 void SacredYoniPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   const float t = frame.timeMs * 0.001f;
   turn_ += frame.dt * 0.1f;  // the lotus turns steadily
 
@@ -39,11 +40,15 @@ void SacredYoniPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   canvas.fillScreen(TFT_BLACK);
 
   // The lotus it rests in.
-  shapes::fillLotus(canvas, cx, cy, 16, radius * 0.97f, turn_, fx::hsv565(0.93f, 0.75f, 0.28f + 0.1f * pulse));
+  shapes::fillLotus(canvas, cx, cy, 16, radius * (enhanced ? .83f : .97f), turn_, fx::hsv565(0.93f, 0.75f, 0.28f + 0.1f * pulse));
   shapes::fillLotus(canvas, cx, cy, 8, radius * 0.80f, -turn_ + kTwoPi / 16, fx::hsv565(0.95f, 0.7f, 0.42f));
 
   // Golden rays stream out on each beat.
-  if (pulse > 0.05f) {
+  if (enhanced) {
+    shapes::fillLotus(canvas, cx, cy, 12, radius * .69f, -turn_ * .57f,
+                      fx::hsv565(.84f, .79f, .18f + .11f * pulse));
+  }
+  if (pulse > .05f) {
     for (int i = 0; i < kRays; ++i) {
       const float a = kTwoPi * i / kRays + turn_ * 0.5f;
       const float inner = r * 0.6f;
@@ -63,7 +68,7 @@ void SacredYoniPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   // The folds within, deep crimson outside to glowing pink within. A wave
   // runs in from the edge on each beat, opening each fold as it passes.
-  const float wave = 1.0f - pulse;  // 0 at the edge, 1 at the heart
+  const float wave = 1.f - beat_.pulse();  // 0 at the edge, 1 at the heart
   for (int k = 0; k < kFolds; ++k) {
     const float depth = static_cast<float>(k) / (kFolds - 1);
     const float near = depth - wave;

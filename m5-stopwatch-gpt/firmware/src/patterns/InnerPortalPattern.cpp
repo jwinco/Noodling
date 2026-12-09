@@ -24,12 +24,13 @@ void InnerPortalPattern::begin(int width, int height) {
 
 void InnerPortalPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
-  const float pulse = beat_.pulse();
+  const bool enhanced = frame.galleryVariant;
+  const float pulse = beat_.pulse() * (enhanced && frame.gentleEffects ? .34f : 1.f);
   const float t = frame.timeMs * 0.001f;
   // Folds per second, flowing inward: gentle and steady, lifting a little
   // with the music (at most half as fast again on a beat). The beat shows in
   // the light of the folds and the heart instead.
-  travel_ += frame.dt * 0.5f * (1.0f + 0.3f * beat_.energy() + 0.5f * pulse);
+  travel_ += frame.dt * 0.5f * (enhanced ? 1.f : 1.f + .3f * beat_.energy() + .5f * pulse);
   travel_ -= std::floor(travel_);
   if (beat_.beat()) hue_ += 0.01f;
   hue_ += frame.dt * 0.01f;
@@ -45,12 +46,12 @@ void InnerPortalPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cy = canvas.height() * 0.5f;
   const float radius = cx < cy ? cx : cy;
 
-  canvas.fillScreen(fx::hsv565(base, 0.9f, 0.08f));
+  canvas.fillScreen(enhanced ? TFT_BLACK : fx::hsv565(base, .9f, .08f));
 
   // Behind the folds, a soft glow and two rings of lotus petals turning
   // slowly against each other, so the sides are never empty.
-  canvas.fillSmoothCircle(cx, cy, radius, fx::hsv565(base - 0.04f, 0.85f, 0.14f + 0.04f * pulse));
-  shapes::fillLotus(canvas, cx, cy, 16, radius * 1.02f, turn_, fx::hsv565(base - 0.06f, 0.7f, 0.30f + 0.10f * pulse));
+  if (!enhanced) canvas.fillSmoothCircle(cx, cy, radius, fx::hsv565(base - 0.04f, 0.85f, 0.14f + 0.04f * pulse));
+  shapes::fillLotus(canvas, cx, cy, 16, radius * (enhanced ? .83f : 1.02f), turn_, fx::hsv565(base - 0.06f, 0.7f, 0.30f + 0.10f * pulse));
   shapes::fillLotus(canvas, cx, cy, 16, radius * 0.88f, -turn_ * 0.7f + shapes::kPi / 16.0f,
                     fx::hsv565(base - 0.02f, 0.8f, 0.20f + 0.08f * pulse));
 

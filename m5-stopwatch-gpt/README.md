@@ -2,12 +2,14 @@
 
 Independent experimental branch: `gpt-party-puck`, folder `m5-stopwatch-gpt/`. Baseline: Update 24, a21707e4ea04d079b95a9cb4c4cfbb6d7c5ef59d. Built on [Justin Belcher's MIT Stopwatch firmware](https://github.com/jkbelcher/Stopwatch) and the existing Party Puck contributions.
 
-## Current status (2026-12-08 Boise)
-- Original 82 registered patterns retained. Bardo GPT (82) is an experimental procedural rendition, in GPT Gallery.
-- Independent CI: [baseline passed](https://github.com/jwinco/Noodling/actions/runs/48192268781), [experiment 1 passed](https://github.com/jwinco/Noodling/actions/runs/48192562427). Full and visualizers-only firmware, host tests, simulators and headless smoke test passed. No physical test or Bardo-specific preview inspected.
-- Latest verified full firmware: RAM 227308/327680 bytes (69.4%), flash 1879995/6553600 (28.7%); runtime PSRAM unknown. See memory ledger.
-- Living layered artwork, autonomous Jellyfish/Pelagic and Puckling pet remain planned, not implemented.
-- Copied previews, PDF guide, Windows ZIPs and original installer links below are baseline artifacts, not GPT releases. Download experimental Windows binaries from GPT CI artifacts. Do not install from original published site expecting GPT firmware. No GPT deployment.
+## Current GPT development status
+
+- GPT Gallery includes Bardo GPT (82), Pelagic (83), Puckling (84), Rose Bloom GPT (85), Faultline GPT (86), Living Faultline GPT (87), Kundalini GPT (88), The Burn GPT (89), Lighter GPT (90), Bees GPT (91), Fireflies GPT (92) and Disco Ball GPT (93). Baseline IDs 0–81 remain selectable in the full build. The visualizers-only build selects IDs 0–30.
+- Settings → Show art switches between the GPT and original renditions of the other shows and seasonal collection in the full build. Settings → Gentle effects softens beat accents in GPT art. Puckling progresses through egg, hatchling, companion and evolved stages. Touch to pet it and guide its gaze. It dances to kicks and rests in quiet conditions.
+- GPT Gallery also has Mycelium (94), Entanglement (95) and Ember (96). GPT Extras contains a same-watch Dance Battle (97), private Festival Passport stamps (98) and Event Packs (99) that change the palette of the new Gallery scenes.
+- The [artwork masters](artwork/) and their packer provide the independently animated textures. [GPT-MEMORY.md](GPT-MEMORY.md) records build sizes and distinguishes them from hardware measurements.
+- The phone remote in [web/phone](web/phone/) has GPT branding and a separate offline cache. For local development, serve that folder over localhost and open it in a Web Bluetooth-capable browser.
+- The guide, release previews, Windows downloads and installer linked in the baseline documentation are Update 24 artifacts. GPT firmware has no published installer.
 
 ## Start here for GPT and Claude
 | File | Purpose |
@@ -620,9 +622,3 @@ simulator (`tools/build-windows-sim.sh`). SDL (libsdl.org, zlib licence)
 draws the Windows simulator's window. NimBLE-Arduino (h2zero, Apache 2.0
 licence) runs the watch's Bluetooth. ESP Web Tools (Nabu Casa, Apache 2.0)
 runs the installer page. Flight positions: adsb.lol (ODbL).
-
-
-## Experiment 2 update
-
-## Experiment 2 - 2026-12-08
-Pelagic (83): first autonomous jellyfish procedural prototype, reusable bounded steering, eight 13-node trailing chains, independently moving bell and organs, touch attraction, local music accents. No bitmap asset integration yet. Full-only registration guards for GPT patterns address stripped memory regression; crew reset maps local IDs to original equivalents (Pelagic -> Healing Aura 19). CI and mixed-peer testing pending. No physical test or visual inspection yet.

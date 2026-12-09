@@ -39,7 +39,7 @@ void DanceScorePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;
   const float R = cx < cy ? cx : cy;
-  canvas.fillScreen(hsv(0.75f, 0.8f, 0.04f * pulse));
+  canvas.fillScreen(TFT_BLACK);
 
   // The ring: lit as far round as you are dancing hard, in a rainbow.
   const int lit = static_cast<int>(std::lround(now * kSegments));
@@ -47,7 +47,7 @@ void DanceScorePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float a = -kPi * 0.5f + kTwoPi * i / kSegments;
     const float b = a + kTwoPi / kSegments * 0.7f;
     const bool on = i < lit;
-    const float hue = turn_ * 0.05f + static_cast<float>(i) / kSegments;
+    const float hue = .56f + .23f * i / kSegments + .02f * std::sin(turn_);
     const uint16_t c = on ? hsv(hue, 0.8f, 0.7f + 0.3f * pulse) : hsv(hue, 0.5f, 0.12f);
     for (float r = R * 0.80f; r < R * 0.94f; r += 2.0f) {
       canvas.drawWideLine(cx + r * std::cos(a), cy + r * std::sin(a), cx + r * std::cos(b), cy + r * std::sin(b), 2.5f, c);

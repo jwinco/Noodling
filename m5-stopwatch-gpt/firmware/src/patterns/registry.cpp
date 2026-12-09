@@ -66,6 +66,11 @@
 #ifndef TOTEM_VISUALIZERS_ONLY
 #include "patterns/gpt/BardoGalleryPattern.h"
 #include "patterns/gpt/PelagicPattern.h"
+#include "patterns/gpt/PucklingPattern.h"
+#include "patterns/gpt/SignaturePatterns.h"
+#include "patterns/gpt/GalleryVariant.h"
+#include "patterns/gpt/LocalExperiences.h"
+#include "patterns/gpt/NatureGalleryPattern.h"
 #endif
 
 const std::vector<Pattern*>& allPatterns() {
@@ -154,6 +159,22 @@ const std::vector<Pattern*>& allPatterns() {
 #ifndef TOTEM_VISUALIZERS_ONLY
   static gpt::BardoGalleryPattern bardoGPT;
   static gpt::PelagicPattern pelagic;
+  static gpt::PucklingPattern puckling;
+  static gpt::RoseGalleryPattern roseGPT;
+  static gpt::FaultlineGalleryPattern faultlineGPT(false);
+  static gpt::FaultlineGalleryPattern livingFaultlineGPT(true);
+  static gpt::KundaliniGalleryPattern kundaliniGPT;
+  static gpt::GalleryVariant burnGPT(theBurn, "The Burn GPT");
+  static gpt::GalleryVariant lighterGPT(lighter, "Lighter GPT");
+  static gpt::GalleryVariant beesGPT(bees, "Bees GPT");
+  static gpt::GalleryVariant firefliesGPT(fireflies, "Fireflies GPT");
+  static gpt::GalleryVariant discoGPT(discoBall, "Disco Ball GPT");
+  static gpt::NatureGalleryPattern mycelium(gpt::NatureGalleryPattern::Scene::Mycelium);
+  static gpt::NatureGalleryPattern entanglement(gpt::NatureGalleryPattern::Scene::Entanglement);
+  static gpt::NatureGalleryPattern ember(gpt::NatureGalleryPattern::Scene::Ember);
+  static gpt::DanceBattlePattern danceBattle;
+  static gpt::PassportPattern passport;
+  static gpt::EventPacksPattern eventPacks;
 #endif
 
   static const std::vector<Pattern*> patterns = {
@@ -242,6 +263,22 @@ const std::vector<Pattern*>& allPatterns() {
 #ifndef TOTEM_VISUALIZERS_ONLY
       &bardoGPT,
       &pelagic,
+      &puckling,
+      &roseGPT,
+      &faultlineGPT,
+      &livingFaultlineGPT,
+      &kundaliniGPT,
+      &burnGPT,
+      &lighterGPT,
+      &beesGPT,
+      &firefliesGPT,
+      &discoGPT,
+      &mycelium,
+      &entanglement,
+      &ember,
+      &danceBattle,
+      &passport,
+      &eventPacks,
 #endif
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
@@ -267,7 +304,10 @@ const std::vector<Category>& allCategories() {
       {"Utilities", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
       {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
       {"Boise", "Flights and gate B14", 0.08f, {35, 29}},
-      {"GPT Gallery", "Experimental visual art", 0.77f, {82, 83}},
+      {"GPT Gallery", "Experimental visual art", 0.77f, {kBardoGPTShow, kPelagicGPTShow, kPucklingGPTApp, kRoseGPTShow, kFaultlineGPTShow,
+        kLivingFaultlineGPTShow, kKundaliniGPTShow, kBurnGPTShow, kLighterGPTShow, kBeesGPTShow,
+        kFirefliesGPTShow, kDiscoGPTShow, kMyceliumGPTShow, kEntanglementGPTShow, kEmberGPTShow}},
+      {"GPT Extras", "Dance, stamps, and palettes", 0.51f, {kDanceBattleGPTApp, kPassportGPTApp, kEventPacksGPTApp}},
   };
   return categories;
 }

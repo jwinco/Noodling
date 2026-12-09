@@ -105,11 +105,8 @@ class Party {
   const char* wifiName(char* out, size_t size) const;
   bool earCalibrated() const { return earCalibrated_; }
 
-  // The app's own state, for the phone's status answer.
-  void setStatus(uint16_t pattern, int brightness) {
-    statusPattern_ = pattern;
-    statusBrightness_ = brightness;
-  }
+  // The current brightness for the phone's status answer.
+  void setStatusBrightness(int brightness) { statusBrightness_ = brightness; }
 
  private:
   void listenToPhone(const char* name);

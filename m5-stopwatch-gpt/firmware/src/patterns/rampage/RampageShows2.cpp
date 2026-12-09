@@ -6,6 +6,10 @@
 #include "patterns/rampage/RampageShows.h"
 #include "patterns/rampage/xmas.h"
 
+#ifndef TOTEM_VISUALIZERS_ONLY
+#include "patterns/gpt/Artwork.h"
+#endif
+
 using namespace xmas;
 
 // ------------------------------------------------------------- krampus ---
@@ -26,7 +30,6 @@ void eye(M5Canvas& c, float x, float y, float w, float open, float glow) {
 }  // namespace
 
 void KrampusPattern::draw(M5Canvas& c, const FrameInfo& frame) {
-  (void)frame;
   const float p = pulse_;
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
   c.fillScreen(TFT_BLACK);
@@ -60,7 +63,16 @@ void KrampusPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   if (ticks_ % 8 == 7) open = std::fabs(1.0f - 2.0f * std::fmin(1.0f, sinceTick_ / 0.3f));
   const float w = R * 0.14f * (1.0f + 0.08f * p);
   eye(c, cx - R * 0.24f, cy - R * 0.05f, w, open, p);
-  eye(c, cx + R * 0.24f, cy - R * 0.05f, w, open, p);
+  eye(c, cx + R * .24f, cy - R * .05f, w, open, p);
+  if (frame.galleryVariant && open > .15f) {
+    for (int side : {-1, 1}) {
+      const float x = cx + side * R * .24f;
+      const float tension = .057f + .025f * std::sin(time_ * .81f + side) + .029f * p;
+      c.drawWideLine(x - side * w * .72f, cy - R * .13f, x + side * w * .96f,
+                     cy - R * (.13f + tension), w * .09f, hsv(.01f, .82f, .44f + .24f * p));
+      c.fillSmoothCircle(x - w * .26f, cy - R * .066f, 1.8f + p, gold(.51f + .44f * p));
+    }
+  }
 
   // A grin that shows its teeth on the kick.
   const float my = cy + R * 0.3f;
@@ -114,7 +126,14 @@ void GrinchHeartPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   }
   const float s = R * 0.36f * size_ * (1.0f + 0.07f * p);
   heart(c, cx, cy - s * 0.05f, s * 1.06f, white(0.9f));
-  heart(c, cx, cy - s * 0.05f, s, red(1.0f));
+  heart(c, cx, cy - s * .05f, s, red(1.f));
+  if (frame.galleryVariant) {
+    for (int layer = 7; layer >= 1; --layer) {
+      const float u = layer / 7.f;
+      heart(c, cx - s * .074f * (1.f - u), cy - s * (.06f + .17f * (1.f - u)),
+            s * (.31f + .63f * u), hsv(.97f + .07f * (1.f - u), .89f - .49f * (1.f - u), .59f + .36f * (1.f - u)));
+    }
+  }
   c.fillEllipse(px(cx - s * 0.28f), px(cy - s * 0.3f), px(s * 0.1f), px(s * 0.06f), white(0.8f));
   const char* label[] = {"", "ONE SIZE", "TWO SIZES", "THREE SIZES!"};
   if (stage > 0) loudWord(c, label[stage], cx, cy + R * 0.72f, 1.0f, white(), green(0.4f), &fonts::FreeSansBold12pt7b);
@@ -155,7 +174,7 @@ void SweaterPattern::draw(M5Canvas& c, const FrameInfo& frame) {
       {kHeart, 0.0f, 0.0f, 0.99f, 0.9f},
   };
   constexpr int kBandRows = 9, kBands = 6;
-  c.fillScreen(hsv(0.0f, 0.0f, 0.04f));  // the yarn's shadow between stitches
+  c.fillScreen(frame.galleryVariant ? TFT_BLACK : hsv(0.f, 0.f, .04f));  // the yarn's shadow between stitches
   for (int r = 0; r < rows; ++r) {
     const int row = first - r;  // scrolls downward
     const int band = ((row / kBandRows) % kBands + kBands) % kBands;
@@ -176,6 +195,21 @@ void SweaterPattern::draw(M5Canvas& c, const FrameInfo& frame) {
       if (swap && sat > 0.5f) hue = hue > 0.9f || hue < 0.1f ? 0.36f : (hue > 0.3f && hue < 0.4f ? 0.99f : hue);
       const float v = ink ? 0.75f + 0.25f * p : (sat < 0.1f ? 0.8f : 0.5f) + 0.1f * p;
       const float x = col * cell;
+#ifndef TOTEM_VISUALIZERS_ONLY
+      if (frame.galleryVariant) {
+        const float dx = x + .5f * cell - cx, dy = y + .5f * cell - cy;
+        if (dx * dx + dy * dy > R * R * .72f) continue;
+        const auto& knit = gpt::art::knit;
+        const int tx = (col * 3) % knit.width;
+        const int ty = ((row % knit.height) + knit.height) % knit.height;
+        const lgfx::rgb565_t strand{knit.palette[knit.indices[ty * knit.width + tx]]};
+        const float depth = .52f + .48f * strand.G8() / 255.f;
+        const float a = cell * .11f, b = cell * .67f;
+        c.drawWideLine(x + a, y + a, x + cell * .5f, y + b, cell * .19f, hsv(hue, sat, v * depth));
+        c.drawWideLine(x + cell - a, y + a, x + cell * .5f, y + b, cell * .19f, hsv(hue, sat * .83f, v));
+        continue;
+      }
+#endif
       c.fillRoundRect(px(x) + 1, px(y) + 1, px(cell) - 2, px(cell) - 2, 3, hsv(hue, sat, v));
     }
   }
@@ -197,26 +231,34 @@ void BellyPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   wobble_ += speed_ * dt;
   const float w = wobble_ < -0.25f ? -0.25f : (wobble_ > 0.25f ? 0.25f : wobble_);
 
-  c.fillScreen(hsv(0.99f, 0.9f, 0.45f + 0.1f * p));
+  c.fillScreen(frame.galleryVariant ? TFT_BLACK : hsv(.99f, .9f, .45f + .1f * p));
   const float by = cy + R * 0.12f;
   const float rx = R * 0.86f * (1.0f + 0.35f * w), ry = R * 0.72f * (1.0f - 0.35f * w);
-  c.fillEllipse(px(cx), px(by), px(rx), px(ry), red(0.9f + 0.1f * p));
-  c.fillEllipse(px(cx - rx * 0.35f), px(by - ry * 0.4f), px(rx * 0.3f), px(ry * 0.22f), hsv(0.99f, 0.7f, 0.95f));
-  // Buttons above the belt.
-  for (int k = 0; k < 2; ++k) {
-    c.fillCircle(px(cx), px(by - ry * (0.45f + 0.3f * k)), px(R * 0.045f), TFT_BLACK);
-  }
-  // The belt and its buckle, shining on the kick.
-  const float beltH = ry * 0.3f;
-  c.fillRect(px(cx - rx * 1.05f), px(by - beltH / 2), px(rx * 2.1f), px(beltH), hsv(0.0f, 0.0f, 0.08f));
-  const float bw = beltH * 1.4f;
-  c.fillRect(px(cx - bw / 2), px(by - beltH * 0.7f), px(bw), px(beltH * 1.4f), gold(0.75f + 0.25f * p));
-  c.fillRect(px(cx - bw / 2 + beltH * 0.25f), px(by - beltH * 0.45f), px(bw - beltH * 0.5f), px(beltH * 0.9f), hsv(0.0f, 0.0f, 0.08f));
-  c.fillRect(px(cx - beltH * 0.08f), px(by - beltH * 0.45f), px(beltH * 0.16f), px(beltH * 0.9f), gold(0.9f));
-  // Fur along the bottom.
-  for (int i = 0; i < 14; ++i) {
-    const float x = cx - R * 1.05f + R * 2.1f * i / 13.0f;
-    c.fillCircle(px(x), px(cy + R * 0.92f + R * 0.02f * std::sin(i * 2.0f + time_)), px(R * 0.13f), white(0.92f));
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (frame.galleryVariant) {
+    gpt::art::draw(c, gpt::art::santaBelt, {cx, by}, {1.84f * rx, 1.86f * ry},
+                   w * .18f, gold(.73f), .06f + .10f * p);
+  } else
+#endif
+  {
+    c.fillEllipse(px(cx), px(by), px(rx), px(ry), red(0.9f + 0.1f * p));
+    c.fillEllipse(px(cx - rx * 0.35f), px(by - ry * 0.4f), px(rx * 0.3f), px(ry * 0.22f), hsv(0.99f, 0.7f, 0.95f));
+    // Buttons above the belt.
+    for (int k = 0; k < 2; ++k) {
+      c.fillCircle(px(cx), px(by - ry * (0.45f + 0.3f * k)), px(R * 0.045f), TFT_BLACK);
+    }
+    // The belt and its buckle, shining on the kick.
+    const float beltH = ry * 0.3f;
+    c.fillRect(px(cx - rx * 1.05f), px(by - beltH / 2), px(rx * 2.1f), px(beltH), hsv(0.0f, 0.0f, 0.08f));
+    const float bw = beltH * 1.4f;
+    c.fillRect(px(cx - bw / 2), px(by - beltH * 0.7f), px(bw), px(beltH * 1.4f), gold(0.75f + 0.25f * p));
+    c.fillRect(px(cx - bw / 2 + beltH * 0.25f), px(by - beltH * 0.45f), px(bw - beltH * 0.5f), px(beltH * 0.9f), hsv(0.0f, 0.0f, 0.08f));
+    c.fillRect(px(cx - beltH * 0.08f), px(by - beltH * 0.45f), px(beltH * 0.16f), px(beltH * 0.9f), gold(0.9f));
+    // Fur along the bottom.
+    for (int i = 0; i < 14; ++i) {
+      const float x = cx - R * 1.05f + R * 2.1f * i / 13.0f;
+      c.fillCircle(px(x), px(cy + R * 0.92f + R * 0.02f * std::sin(i * 2.0f + time_)), px(R * 0.13f), white(0.92f));
+    }
   }
   if (ticks_ % 4 == 0 && sinceTick_ < 0.9f) {
     const float f = sinceTick_ / 0.9f;
@@ -230,21 +272,31 @@ namespace {
 
 // A reindeer facing right, `s` pixels to its body length, galloping at
 // `phase` (0 to 1 a stride).
-void reindeer(M5Canvas& c, float x, float y, float s, float phase, uint16_t colour, bool rudolph, float glow) {
+void reindeer(M5Canvas& c, float x, float y, float s, float phase, uint16_t colour, bool rudolph, float glow, bool enhanced) {
   const float g = kTwoPi * phase;
   for (int leg = 0; leg < 4; ++leg) {
     const float hip = x + s * (leg < 2 ? 0.3f : -0.3f);
     const float swing = 0.6f * std::sin(g + (leg % 2) * kPi + (leg < 2 ? 0.0f : 0.8f));
     c.drawWideLine(hip, y, hip + s * 0.45f * std::sin(swing), y + s * 0.45f * std::cos(swing), s * 0.06f + 1.0f, colour);
   }
-  c.fillEllipse(px(x), px(y - s * 0.05f), px(s * 0.5f), px(s * 0.2f), colour);
-  const float nx = x + s * 0.55f, ny = y - s * 0.45f;
-  c.drawWideLine(x + s * 0.35f, y - s * 0.1f, nx, ny, s * 0.14f, colour);
-  c.fillEllipse(px(nx + s * 0.1f), px(ny), px(s * 0.18f), px(s * 0.1f), colour);
-  for (int k = 0; k < 2; ++k) {  // antlers
-    const float ax = nx - s * 0.02f - k * s * 0.08f, ay = ny - s * 0.08f;
-    c.drawWideLine(ax, ay, ax - s * 0.12f, ay - s * 0.35f, 2.0f, colour);
-    c.drawWideLine(ax - s * 0.06f, ay - s * 0.18f, ax + s * 0.06f, ay - s * 0.3f, 2.0f, colour);
+  const float nx = x + s * .55f, ny = y - s * .45f;
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (enhanced) {
+    gpt::art::draw(c, gpt::art::reindeer, {x + .11f * s, y - .43f * s}, {1.49f * s, 1.29f * s},
+                   .035f * std::sin(g), gold(.85f), .10f * glow);
+  } else
+#else
+  (void)enhanced;
+#endif
+  {
+    c.fillEllipse(px(x), px(y - s * 0.05f), px(s * 0.5f), px(s * 0.2f), colour);
+    c.drawWideLine(x + s * 0.35f, y - s * 0.1f, nx, ny, s * 0.14f, colour);
+    c.fillEllipse(px(nx + s * 0.1f), px(ny), px(s * 0.18f), px(s * 0.1f), colour);
+    for (int k = 0; k < 2; ++k) {  // antlers
+      const float ax = nx - s * 0.02f - k * s * 0.08f, ay = ny - s * 0.08f;
+      c.drawWideLine(ax, ay, ax - s * 0.12f, ay - s * 0.35f, 2.0f, colour);
+      c.drawWideLine(ax - s * 0.06f, ay - s * 0.18f, ax + s * 0.06f, ay - s * 0.3f, 2.0f, colour);
+    }
   }
   if (rudolph) {
     c.fillCircle(px(nx + s * 0.28f), px(ny), px(s * (0.12f + 0.12f * glow)), hsv(0.0f, 0.9f, 0.25f + 0.3f * glow));
@@ -271,7 +323,7 @@ void StampedePattern::draw(M5Canvas& c, const FrameInfo& frame) {
   const float teamLen = s * 1.25f * 6 + s * 1.8f;
   const float span = c.width() + teamLen;
   const float head = std::fmod(run_, span) - s;  // the front of the team, coming in from the left
-  const float stride = beat_.phase();
+  const float stride = frame.galleryVariant ? std::fmod(time_ * 1.70f, 1.f) : beat_.phase();
   const float fly = cy + R * 0.05f;
   // Sparkles trailing behind the sleigh.
   const float sleighX = head - teamLen + s;
@@ -290,7 +342,7 @@ void StampedePattern::draw(M5Canvas& c, const FrameInfo& frame) {
     const float x = head - (5 - i) * s * 1.25f;
     const float bob = R * 0.025f * std::sin(kTwoPi * (stride + i * 0.12f));
     if (i < 5) c.drawWideLine(x + s * 0.4f, fly + bob, x + s * 1.25f - s * 0.4f, fly, 1.5f, gold(0.6f));
-    reindeer(c, x, fly + bob, s, stride + i * 0.12f, hsv(0.07f, 0.6f, 0.5f + 0.15f * p), i == 5, p);
+    reindeer(c, x, fly + bob, s, stride + i * 0.12f, hsv(0.07f, 0.6f, 0.5f + 0.15f * p), i == 5, p, frame.galleryVariant);
   }
   c.drawWideLine(sleighX + s * 0.8f, fly, head - 5 * s * 1.25f - s * 0.4f, fly, 1.5f, gold(0.6f));
 }
@@ -303,7 +355,7 @@ void UnwrapPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   const int stage = static_cast<int>(ticks_ % 16);
   easing::toward(undone_, stage / 15.0f, frame.dt, stage == 0 ? 0.02f : 0.1f);
   const bool burst = stage == 15 || (stage == 0 && ticks_ >= 16 && sinceTick_ < 0.3f);
-  c.fillScreen(burst ? hsv(0.9f, 0.8f, 0.15f) : TFT_BLACK);
+  c.fillScreen(burst && !frame.galleryVariant ? hsv(.90f, .8f, .15f) : TFT_BLACK);
 
   const float w = R * (0.92f + 0.04f * p), h = R * 0.78f, y = cy + R * 0.12f;
   if (!burst) {
@@ -314,6 +366,12 @@ void UnwrapPattern::draw(M5Canvas& c, const FrameInfo& frame) {
         c.fillCircle(px(cx - w / 2 + w * (i + 0.5f) / 5), px(y - h / 2 + h * (j + 0.5f) / 4), px(R * 0.03f), gold(0.6f + 0.3f * p));
       }
     }
+#ifndef TOTEM_VISUALIZERS_ONLY
+    if (frame.galleryVariant && undone_ < .20f) {
+      gpt::art::draw(c, gpt::art::foilGift, {cx, y}, {w, h}, .045f * std::sin(time_ * .93f),
+                     gold(.76f), .07f + .08f * p);
+    }
+#endif
     // The ribbon slides off as it comes undone.
     const float rw = w * 0.16f;
     const float slide = undone_ * R * 1.2f;
