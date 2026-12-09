@@ -12,6 +12,10 @@ Independent experimental branch: `gpt-party-puck`, folder `m5-stopwatch-gpt/`. B
 - The phone remote in [web/phone](web/phone/) has GPT branding and a separate offline cache. For local development, serve that folder over localhost and open it in a Web Bluetooth-capable browser.
 - The guide, release previews, Windows downloads and installer linked in the baseline documentation are Update 24 artifacts. GPT firmware has no published installer.
 
+Preview the [GPT Gallery and Puckling captures](previews/gpt/) or download builds and verification frames from [GPT CI](https://github.com/jwinco/Noodling/actions/runs/48203970388).
+
+From `m5-stopwatch-gpt/firmware`, use `pio run -e sim -t exec` for the full desktop simulator or `pio run -e sim-visualizers -t exec` for the stripped simulator. For build-only ESP32-S3 binaries, use `pio run -e stopwatch -e stopwatch-visualizers`.
+
 ## Start here for GPT and Claude
 | File | Purpose |
 |---|---|

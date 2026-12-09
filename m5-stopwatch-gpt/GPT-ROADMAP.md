@@ -77,7 +77,7 @@ Record New/Changed/Fixed in GPT changelog. Build baseline first. Run pio test -e
 
 ## Implementation record
 
-| Plan area | Shipped into the experimental source | Open |
+| Plan area | Implemented in the GPT branch | Open |
 |---|---|---|
 | Flagship | Original component textures for Bardo, Pelagic and Puckling, articulated motion, preserved RGB565 black | Device performance, radio coexistence, physical validation |
 | Batch 1 | All ten signature variants in GPT Gallery, with source texture or layered render changes | Visual and hardware acceptance gates |

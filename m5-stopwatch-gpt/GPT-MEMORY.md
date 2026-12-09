@@ -33,7 +33,7 @@ Experiment 2 reconciled. Full adds 1056 RAM bytes and 5740 flash bytes over the 
 
 ## 2026-12-09 component-art development
 
-The first eight indexed arrays contain 137,448 pixel indices and eight 512-byte RGB565 palettes. The festival and visualizer components add 82,232 pixel indices and seven further palettes. The compositor uses up to 512 bytes for a tinted palette and 512 bytes for a scanline on the stack. The original masters remain outside the firmware tree. Actual linked full/stripped sizes and deltas will be reconciled after the current local builds and dedicated CI. On-device heap, PSRAM, frame pacing and power are unmeasured.
+The first eight indexed arrays contain 137,448 pixel indices and eight 512-byte RGB565 palettes. The festival and visualizer components add 82,232 pixel indices and seven further palettes. The winter atlas adds the final nine components. Across all 24 textures the arrays contain 321,583 bytes of indices and 12,288 bytes of palettes, or 333,871 bytes before descriptors and alignment. The compositor uses up to 512 bytes for a tinted palette and 512 bytes for a scanline on the stack. The original masters remain outside the firmware tree. Actual linked full/stripped sizes and deltas will be reconciled after the current local builds and dedicated CI. On-device heap, PSRAM, frame pacing and power are unmeasured.
 
 | Local snapshot | Variant | Static RAM | App flash | Build |
 |---|---|---:|---:|---|
@@ -47,4 +47,19 @@ Compared with the isolated Update 24 baseline, that full snapshot adds 4360 RAM 
 | f892fd8 | Full | 227692/327680 (69.5%) | 2258491/6553600 (34.5%) | [Dedicated CI](https://github.com/jwinco/Noodling/actions/runs/48203283362) and local PlatformIO |
 | f892fd8 | Visualizers only | 174092/327680 (53.1%) | 1004291/6553600 (15.3%) | same |
 
-Local f892fd8 delta from isolated baseline is +5952 RAM and +382524 app flash bytes full, and +168 RAM and +12356 app flash bytes stripped. Gift Badges adds a local state machine and no bitmap data. Both final build numbers are pending validation.
+Local f892fd8 delta from isolated baseline is +5952 RAM and +382524 app flash bytes full, and +168 RAM and +12356 app flash bytes stripped. Gift Badges adds a local state machine and no bitmap data. Dedicated CI measured f892fd8 flash at 2258571 full and 1004339 stripped, with the same RAM as local. See [job log](https://github.com/jwinco/Noodling/actions/runs/48203283362/job/147960747441).
+
+
+| Revision | Variant | Static RAM | App flash | Build |
+|---|---|---:|---:|---|
+| 1ee617b | Full | 227748/327680 (69.5%) | 2261879/6553600 (34.5%) | Local PlatformIO |
+| 1ee617b | Visualizers only | 174092/327680 (53.1%) | 1004291/6553600 (15.3%) | Local PlatformIO |
+
+Local Gift Badges delta is +56 RAM bytes and +3388 app flash bytes full, with stripped sizes unchanged. Firmware compiled with the pinned ESP32-S3 toolchain. The linked stripped ELF has no GPT artwork or extras symbols.
+
+| Revision | Variant | Static RAM | App flash | Verification |
+|---|---|---:|---:|---|
+| 1ee617b | Full | 227748/327680 (69.5%) | 2261959/6553600 (34.5%) | [CI firmware log](https://github.com/jwinco/Noodling/actions/runs/48203970388/job/147963066198) |
+| 1ee617b | Visualizers only | 174092/327680 (53.1%) | 1004339/6553600 (15.3%) | same |
+
+Hosted deltas from f892fd8 are +56 RAM and +3388 app flash bytes full, and zero in the stripped build. Deltas from the isolated Update 24 baseline are +6008 RAM and +385992 flash bytes full, and +168 RAM and +12404 flash bytes stripped. Hosted static RAM matches local. Hosted flash is 80 bytes higher full and 48 bytes higher stripped. Both builds fit their configured app partitions. Runtime memory, frame time, battery and radio performance still require the physical watch.
