@@ -13,6 +13,34 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 26 - 9 December 2026: Living Art moves
+
+Guide: [guide-history/Party-Puck-Guide-update-26.pdf](guide-history/Party-Puck-Guide-update-26.pdf)
+
+**New**
+- The Living Art paintings now move in shape, not just in light. Each
+  painting is bent a little every frame, so the things in it come alive:
+  - **Painted Bardo**: the ring of skulls rocks slowly to and fro round the
+    eye, the iris turns, and the pupil widens on the beat.
+  - **Painted Faultline**, **Painted Rose** and **Sacred Lotus**: a ripple
+    runs out from the middle after each beat, and the painting breathes in
+    on the beat.
+  - **Jellyfish**: the tentacles sway, more on the beat.
+  - **Mycelium**: the roots sway gently.
+  - **Painted Kundalini**: the serpents slither.
+  - **Painted Burn**: the flames waver and lick upward.
+  - **Painted Disco Ball**: the ball swings gently from its top.
+  - Speed never follows the beat; the beat sets how far things swell and
+    ripple.
+
+**Changed**
+- New GIFs for all nine Living Art shows and the three-Bardo comparison.
+- RAM goes from 70.4% to 71.2% (small tables for the turning eye).
+
+**Fixed**
+- Painted Bardo's pupil is no longer a separate dot drawn on top; the real
+  painted pupil widens instead.
+
 ## Update 25 - 8 December 2026: Living Art and ChatGPT's Bardo
 
 Guide: [guide-history/Party-Puck-Guide-update-25.pdf](guide-history/Party-Puck-Guide-update-25.pdf)

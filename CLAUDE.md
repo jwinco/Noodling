@@ -87,7 +87,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `m5-stopwatch/art/originals/`), opened into PSRAM when its show starts,
   then redrawn every frame: each pixel lit by its brightness class and
   position (flow out, round, up, down, or eye), tints eased every 16 beats,
-  steady turn/bob, swell or squash on the beat, additive sparks. The
+  steady turn/bob, swell or squash on the beat, additive sparks. Since update 26 each recipe also has a `Warp` that bends the per-pixel look-up so shapes move: Eye (skull ring rocks with a smoothstep twist zone 0.42R to 0.58R, iris turns, pupil dilates on the beat), Ripple, Tentacles, Roots, Slither, Flame, Swing (the disco ball sways from its top; a full Spin was tried and looked bad, the painted shading turned into dark bands). The
   painting, its pixel map, the sparks and the light table are shared by all
   nine (one shows at a time; internal RAM is tight). Each painting costs
   about 90 KB of flash. **ChatGPT's Takes** (82, Bardo Reimagined) is
@@ -396,3 +396,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-08 | Living Faultline, sharing Faultline's buffers (update 23) | 66.3% | 28.6% |
 | 2026-12-08 | Living Faultline spreads wider, 700 crack segments (update 24) | 67.7% | 28.6% |
 | 2026-12-08 | Living Art (nine paintings, ~835 KB of JPEGs), Bardo Reimagined (update 25) | 70.4% | 41.4% |
+| 2026-12-09 | Living Art warps: shapes move (update 26) | 71.2% | 41.4% |

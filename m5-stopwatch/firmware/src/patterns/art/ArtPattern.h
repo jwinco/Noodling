@@ -26,6 +26,18 @@ struct ArtRecipe {
     Eye,      // outward inside `innerRadius`, round the ring outside it
   };
   enum class Sparks : uint8_t { None, Rise, Drift, Radiate, Twinkle };
+  // How the painting's shapes move: the screen looks up a bent place in
+  // the painting, so parts of it sway, turn, ripple or open up.
+  enum class Warp : uint8_t {
+    None,
+    Eye,        // the outer ring rocks round the eye, the iris turns slowly, the pupil widens on the beat
+    Ripple,     // opens from the middle on the beat, a ripple runs out after each beat
+    Tentacles,  // everything below the bell sways, more toward the tips
+    Roots,      // the lower part sways gently
+    Slither,    // waves run down the whole painting, side to side
+    Flame,      // flickers side to side, more toward the top
+    Swing,      // swings gently from a string at the top
+  };
 
   const char* name;
   const uint8_t* jpeg;
@@ -39,8 +51,9 @@ struct ArtRecipe {
   float squash;        // jellyfish: the bell squeezes on the beat
   float innerRadius;   // Eye flow: radius of the eye, as a share of the screen
   float tints[4][3];   // red, green, blue gains eased in every 16 beats
-  float pupil;         // > 0: a pupil of this radius (share of screen) at pupilY
-  float pupilY;        //   that widens on the beat
+  Warp warp;
+  float warpAmount;    // how far: pixels for sways, a share for Ripple, radians for Swing
+  float centerY;       // height of the eye's centre, as a share of the screen
   float flicker;       // a fire's flicker in the bright parts (0 = none)
 };
 
@@ -65,7 +78,7 @@ class ArtPattern : public Pattern {
   void drawPainting(M5Canvas& canvas, float pulse);
   void moveSparks(float dt, float pulse, float energy);
   void drawSparks(M5Canvas& canvas, float pulse);
-  void drawPupil(M5Canvas& canvas, float pulse);
+  void buildWarp(float pulse);
 
   const ArtRecipe& recipe_;
   fx::BeatTracker beat_;
@@ -82,4 +95,12 @@ class ArtPattern : public Pattern {
   // Light for each of the 256 kinds of pixel (4 brightness classes x 64
   // positions), red, green and blue, in sixteenths (16 = as painted).
   static uint8_t light_[256][3];
+  // This frame's bends: scale toward the centre by distance (squared), and
+  // the eye's twist, which eases from still to the ring's full turn.
+  static constexpr int kRadial = 512;
+  static constexpr int kTwist = 64;
+  static float radial_[kRadial];
+  static float twistCos_[kTwist];
+  static float twistSin_[kTwist];
+  float radialMax2_ = 1.0f;
 };

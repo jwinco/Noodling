@@ -37,6 +37,9 @@ float randomIn(uint32_t& seed, float lo, float hi) {
 
 ArtPattern::Spark ArtPattern::sparks_[ArtPattern::kSparks];
 uint8_t ArtPattern::light_[256][3];
+float ArtPattern::radial_[ArtPattern::kRadial];
+float ArtPattern::twistCos_[ArtPattern::kTwist];
+float ArtPattern::twistSin_[ArtPattern::kTwist];
 
 bool ArtPattern::open(int width, int height) {
   M5Canvas& art = paintingCanvas();
@@ -166,8 +169,51 @@ void ArtPattern::buildLight(float pulse, float energy) {
   }
 }
 
-// The painting, lit, breathing, floating or turning as the recipe says.
-// Each pixel of the screen looks up where it comes from in the painting.
+// This frame's bends for the recipe's warp.
+void ArtPattern::buildWarp(float pulse) {
+  const float R = (width_ < height_ ? width_ : height_) * 0.5f;
+  switch (recipe_.warp) {
+    case ArtRecipe::Warp::Eye: {
+      // The pupil widens: near the centre of the iris the screen looks
+      // closer in, so the dark pupil fills more of it.
+      const float iris = R * 0.27f;
+      radialMax2_ = iris * iris;
+      // The ring of skulls rocks slowly to and fro; between it and the
+      // still eye the turn eases in, so nothing tears.
+      const float turn = 0.15f * std::sin(time_ * kTwoPi / 16.0f);
+      for (int i = 0; i < kTwist; ++i) {
+        const float t = static_cast<float>(i) / (kTwist - 1);
+        const float a = turn * t * t * (3.0f - 2.0f * t);
+        twistCos_[i] = std::cos(a);
+        twistSin_[i] = std::sin(a);
+      }
+      const float d = 0.12f + 0.04f * std::sin(time_ * 0.7f) + 0.38f * pulse;
+      for (int i = 0; i < kRadial; ++i) {
+        const float e = std::sqrt(static_cast<float>(i) / (kRadial - 1));  // distance as a share of the iris
+        radial_[i] = 1.0f - d * (1.0f - e) * (1.0f - e);
+      }
+      break;
+    }
+    case ArtRecipe::Warp::Ripple: {
+      radialMax2_ = 2.0f * R * R;
+      const float front = waves_[0] / kWaveTime;  // the latest beat's ripple, 0 at the centre
+      const float fade = waves_[0] < kWaveTime * 1.5f ? 1.0f - waves_[0] / (kWaveTime * 1.5f) : 0.0f;
+      for (int i = 0; i < kRadial; ++i) {
+        const float rn = std::sqrt(2.0f * i / (kRadial - 1));  // distance as a share of the screen's radius
+        float k = 1.0f - recipe_.warpAmount * pulse * (rn < 1.0f ? 1.0f - rn : 0.0f);
+        const float d = (rn - front) / 0.07f;
+        k += 0.018f * fade * std::exp(-d * d);
+        k += 0.005f * std::sin(rn * 18.0f - time_ * 1.5f);
+        radial_[i] = k;
+      }
+      break;
+    }
+    default: break;
+  }
+}
+
+// The painting, lit, bent, breathing, floating or turning as the recipe
+// says. Each pixel of the screen looks up where it comes from in the painting.
 void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
   auto* out = static_cast<uint16_t*>(canvas.getBuffer());
   const auto* pixels = static_cast<const uint16_t*>(paintingCanvas().getBuffer());
@@ -175,6 +221,9 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
   if (out == nullptr || pixels == nullptr || kind == nullptr) return;
   const int w = width_, h = height_;
   const float cx = w * 0.5f, cy = h * 0.5f;
+  const float R = cx < cy ? cx : cy;
+  using Warp = ArtRecipe::Warp;
+  const Warp warp = recipe_.warp;
 
   const float angle = recipe_.turn * time_;
   const float zoom = 1.0f + recipe_.swell * pulse;
@@ -182,17 +231,83 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
   const float zy = zoom * (1.0f - recipe_.squash * pulse);
   const float bob = recipe_.bob * std::sin(time_ * kTwoPi / 7.0f);
   const float ca = std::cos(angle), sa = std::sin(angle);
-  // Screen to painting, in 16.16 fixed point: one step right on screen.
-  const int32_t stepX = static_cast<int32_t>(ca / zx * 65536.0f);
-  const int32_t stepY = static_cast<int32_t>(-sa / zy * 65536.0f);
+  const float stepX = ca / zx, stepY = -sa / zy;  // one step right on screen, in the painting
+
+  // Bends that need the same numbers for every pixel.
+  const float wcx = cx, wcy = recipe_.centerY > 0.0f ? recipe_.centerY * h : cy;
+  const float radialStep = (kRadial - 1) / radialMax2_;
+  const float twist0 = (R * 0.42f) * (R * 0.42f), twist1 = (R * 0.58f) * (R * 0.58f), iris2 = radialMax2_;
+  const float twistStep = (kTwist - 1) / (twist1 - twist0);
+  const float irisTurn = -0.12f * time_;
+  const float ic = std::cos(irisTurn), is = std::sin(irisTurn);
+  // Swinging from the string at the top.
+  const float swing = recipe_.warpAmount * std::sin(time_ * 1.1f);
+  const float wc = std::cos(swing), ws = std::sin(swing), pivotY = h * 0.03f;
 
   for (int y = 0; y < h; ++y) {
-    const float dy = y - cy - bob, dx = -cx;
-    int32_t sx = static_cast<int32_t>((cx + (dx * ca + dy * sa) / zx) * 65536.0f);
-    int32_t sy = static_cast<int32_t>((cy + (-dx * sa + dy * ca) / zy) * 65536.0f);
+    const float dy0 = y - cy - bob, dx0 = -cx;
+    float sx = cx + (dx0 * ca + dy0 * sa) / zx;
+    float sy = cy + (-dx0 * sa + dy0 * ca) / zy;
+    // Sideways sways, by height in the painting.
+    float shift = 0.0f;
+    const float yn = sy / h;
+    switch (warp) {
+      case Warp::Tentacles:
+        if (yn > 0.4f) {
+          const float depth = (yn - 0.4f) / 0.6f;
+          shift = recipe_.warpAmount * (1.0f + 0.3f * pulse) * depth * std::sin(sy * 0.035f - time_ * 2.2f);
+        }
+        break;
+      case Warp::Roots:
+        if (yn > 0.58f) shift = recipe_.warpAmount * (yn - 0.58f) / 0.42f * std::sin(sy * 0.05f - time_ * 1.5f);
+        break;
+      case Warp::Slither: shift = recipe_.warpAmount * std::sin(sy * 0.028f - time_ * 1.6f); break;
+      case Warp::Flame: {
+        const float up = 1.0f - yn;
+        shift = recipe_.warpAmount * up * up * (std::sin(sy * 0.07f + time_ * 7.0f) + 0.5f * std::sin(sy * 0.13f - time_ * 11.0f));
+        break;
+      }
+      default: break;
+    }
     uint16_t* row = out + y * w;
     for (int x = 0; x < w; ++x, sx += stepX, sy += stepY) {
-      const int px = sx >> 16, py = sy >> 16;
+      float fx = sx + shift, fy = sy;
+      switch (warp) {
+        case Warp::Eye: {
+          const float dx = fx - cx, dy = fy - cy, r2 = dx * dx + dy * dy;
+          if (r2 > twist0) {
+            const int t = r2 >= twist1 ? kTwist - 1 : static_cast<int>((r2 - twist0) * twistStep);
+            const float c = twistCos_[t], s = twistSin_[t];
+            fx = cx + dx * c - dy * s;
+            fy = cy + dx * s + dy * c;
+          } else {
+            const float ex = fx - wcx, ey = fy - wcy, e2 = ex * ex + ey * ey;
+            if (e2 < iris2) {
+              const float k = radial_[static_cast<int>(e2 * radialStep)];
+              fx = wcx + k * (ex * ic - ey * is);
+              fy = wcy + k * (ex * is + ey * ic);
+            }
+          }
+          break;
+        }
+        case Warp::Ripple: {
+          const float dx = fx - cx, dy = fy - cy, r2 = dx * dx + dy * dy;
+          if (r2 < radialMax2_) {
+            const float k = radial_[static_cast<int>(r2 * radialStep)];
+            fx = cx + dx * k;
+            fy = cy + dy * k;
+          }
+          break;
+        }
+        case Warp::Swing: {
+          const float dx = fx - cx, dy = fy - pivotY;
+          fx = cx + dx * wc + dy * ws;
+          fy = pivotY - dx * ws + dy * wc;
+          break;
+        }
+        default: break;
+      }
+      const int px = static_cast<int>(fx), py = static_cast<int>(fy);
       if (static_cast<unsigned>(px) >= static_cast<unsigned>(w) ||
           static_cast<unsigned>(py) >= static_cast<unsigned>(h)) {
         row[x] = 0;
@@ -325,19 +440,6 @@ void ArtPattern::drawSparks(M5Canvas& canvas, float pulse) {
   }
 }
 
-// Bardo's eye: the pupil widens on the beat, with a glint of light.
-void ArtPattern::drawPupil(M5Canvas& canvas, float pulse) {
-  if (recipe_.pupil <= 0.0f) return;
-  const float R = (width_ < height_ ? width_ : height_) * 0.5f;
-  const int x = width_ / 2, y = static_cast<int>(recipe_.pupilY * height_);
-  const float r = R * recipe_.pupil * (1.0f + 0.04f * std::sin(time_ * 0.7f) + 0.45f * pulse);
-  canvas.fillCircle(x, y, static_cast<int>(r + 2.0f),
-                    fx::hsv565(0.08f, 0.6f, 0.35f + 0.5f * pulse));  // a warm ring round it
-  canvas.fillCircle(x, y, static_cast<int>(r), TFT_BLACK);
-  canvas.fillCircle(x - static_cast<int>(r * 0.4f), y - static_cast<int>(r * 0.4f),
-                    static_cast<int>(r * 0.18f) + 1, fx::hsv565(0.58f, 0.15f, 0.85f));
-}
-
 void ArtPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(frame.dt, frame.audio);
   const float dt = frame.dt < 0.1f ? frame.dt : 0.1f;
@@ -358,8 +460,8 @@ void ArtPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     return;
   }
   buildLight(pulse, energy);
+  buildWarp(pulse);
   drawPainting(canvas, pulse);
-  drawPupil(canvas, pulse);
   moveSparks(dt, pulse, energy);
   drawSparks(canvas, pulse);
 }

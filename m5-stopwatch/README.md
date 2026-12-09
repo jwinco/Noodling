@@ -269,11 +269,11 @@ every sixteen beats and sparks drift on top. The originals are in
 | | | |
 |---|---|---|
 | ![Painted Bardo](previews/living-art/83-painted-bardo.gif) | ![Painted Faultline](previews/living-art/84-painted-faultline.gif) | ![Painted Rose](previews/living-art/85-painted-rose.gif) |
-| **83 Painted Bardo**: light runs out through the eye and round the skulls; the pupil widens on the beat; gold sparks fly out. | **84 Painted Faultline**: light pours out from the heart of the stone through its cracks; the stone turns slowly. | **85 Painted Rose**: glows from the middle out, swelling a little on the beat, turning slowly. |
+| **83 Painted Bardo**: the ring of skulls rocks round the eye, the iris turns and the pupil widens on the beat; light runs out and gold sparks fly. | **84 Painted Faultline**: light pours out through the cracks; a ripple runs through the stone after each beat as it turns slowly. | **85 Painted Rose**: glows from the middle out, breathing in on the beat with a ripple running out through the petals. |
 | ![Jellyfish](previews/living-art/86-jellyfish.gif) | ![Mycelium](previews/living-art/87-mycelium.gif) | ![Painted Kundalini](previews/living-art/88-painted-kundalini.gif) |
-| **86 Jellyfish**: floats up and down, its bell squeezing on the beat, light running down its tentacles. | **87 Mycelium**: light runs down from the cap into the roots; spores rise. | **88 Painted Kundalini**: light rises up the serpents; gold sparks climb. |
+| **86 Jellyfish**: floats up and down, its bell squeezing on the beat, its tentacles swaying. | **87 Mycelium**: light runs down into the swaying roots; spores rise. | **88 Painted Kundalini**: the serpents slither as light rises up them; gold sparks climb. |
 | ![Painted Burn](previews/living-art/89-painted-burn.gif) | ![Painted Disco Ball](previews/living-art/90-painted-disco-ball.gif) | ![Sacred Lotus](previews/living-art/91-sacred-lotus.gif) |
-| **89 Painted Burn**: the fire flickers and surges upward on the beat; embers rise. | **90 Painted Disco Ball**: light sweeps round the ball and star glints twinkle on the beat. | **91 Sacred Lotus**: glows from its heart out, swelling on the beat; motes of light rise. |
+| **89 Painted Burn**: the flames waver and lick upward, surging on the beat; embers rise. | **90 Painted Disco Ball**: swings gently from its top as light sweeps round it; star glints twinkle on the beat. | **91 Sacred Lotus**: glows from its heart out, a ripple running through the petals on the beat; motes of light rise. |
 
 ### ChatGPT's Takes
 
