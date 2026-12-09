@@ -1,3 +1,33 @@
+# Party Puck GPT Edition
+
+Independent experimental branch: `gpt-party-puck`, folder `m5-stopwatch-gpt/`. Baseline: Update 24, a21707e4ea04d079b95a9cb4c4cfbb6d7c5ef59d. Built on [Justin Belcher's MIT Stopwatch firmware](https://github.com/jkbelcher/Stopwatch) and the existing Party Puck contributions.
+
+## Current status (2026-12-08 Boise)
+- Original 82 registered patterns retained. Bardo GPT (82) is an experimental procedural rendition, in GPT Gallery.
+- Independent CI: [baseline passed](https://github.com/jwinco/Noodling/actions/runs/48192268781), [experiment 1 passed](https://github.com/jwinco/Noodling/actions/runs/48192562427). Full and visualizers-only firmware, host tests, simulators and headless smoke test passed. No physical test or Bardo-specific preview inspected.
+- Latest verified full firmware: RAM 227308/327680 bytes (69.4%), flash 1879995/6553600 (28.7%); runtime PSRAM unknown. See memory ledger.
+- Living layered artwork, autonomous Jellyfish/Pelagic and Puckling pet remain planned, not implemented.
+- Copied previews, PDF guide, Windows ZIPs and original installer links below are baseline artifacts, not GPT releases. Download experimental Windows binaries from GPT CI artifacts. Do not install from original published site expecting GPT firmware. No GPT deployment.
+
+## Start here for GPT and Claude
+| File | Purpose |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Mandatory operating rules |
+| [CLAUDE.md](CLAUDE.md) | Cross-agent review instructions |
+| [GPT-CHANGELOG.md](GPT-CHANGELOG.md) | Updates, changes and fixes |
+| [GPT-DEVLOG.md](GPT-DEVLOG.md) | Engineering history and lessons |
+| [GPT-BUGS.md](GPT-BUGS.md) | Open issues, reproduction and acceptance |
+| [GPT-MEMORY.md](GPT-MEMORY.md) | Measured resource ledger and proposed budgets |
+| [GPT-RESEARCH.md](GPT-RESEARCH.md) | Evidence, sources, decisions |
+| [GPT-HANDOFF.md](GPT-HANDOFF.md) | Shared interface and integration notes |
+| [GPT-ROADMAP.md](GPT-ROADMAP.md) | Complete inventory and plan |
+| [GPT-LIVING-ART.md](GPT-LIVING-ART.md) | Living motion and pet requirements |
+| [GPT-FLAGSHIP-MOTION.md](GPT-FLAGSHIP-MOTION.md) | Detailed flagship specifications |
+
+Keep these records current with each meaningful change. All work stays isolated from main. Read original root CLAUDE.md, firmware instructions and design guides as upstream requirements.
+
+## Original baseline documentation (retained for context)
+
 # Boise B14 Party Puck
 
 The **Boise B14 Party Puck** (Party Puck for short): beat-reactive light shows
