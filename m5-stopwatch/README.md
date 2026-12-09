@@ -166,8 +166,10 @@ Easter eggs.
 | **Messages**: pick who and what, send; Molly answers. | **Help**: Molly asks for help, then you do (hold A + B). |
 | ![Lost](previews/totem-os/lost.gif) | ![Easter eggs](previews/totem-os/easter-eggs.gif) |
 | **Lost**: it falls off, lies still a minute, then says whose it is. | **Easter eggs**, all nine. |
-| ![Lost lock](previews/totem-os/lost-lock.gif) | |
-| **Lost lock**: locked on the If Lost screen; a wrong code does nothing, ABBA unlocks it. | |
+| ![Lost lock](previews/totem-os/lost-lock.gif) | ![Dusty](previews/totem-os/92-dusty.gif) |
+| **Lost lock**: locked on the If Lost screen; a wrong code does nothing, ABBA unlocks it. | **Dusty**: tap the egg till it hatches, then feed, water, play and bed. |
+| ![Dusty grown up](previews/totem-os/92-dusty-gremlin.gif) | ![Dusty feral](previews/totem-os/92-dusty-feral-elder.gif) |
+| **Dusty as a Gremlin**: dancing, petted, fed, shaken (dizzy), playing. | **Dusty as a feral Elder**: third eye on its cheek, flies, and it bites. |
 | ![Stopwatch](previews/totem-os/stopwatch.gif) | ![Tally](previews/totem-os/tally.gif) |
 | **Stopwatch**, with laps. | **Tally**: water, drinks and gifts. |
 | ![Swarm](previews/totem-os/swarm.gif) | ![Lighter](previews/totem-os/lighter.gif) |
@@ -314,7 +316,7 @@ clock; Settings can make it start on the last app instead.
 | Justin's Originals | Patterns 0 to 8 |
 | Crew | Crew (radar and sync), Find, Messages, If Lost |
 | Swarm | Everything the whole crew does together: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
-| Party Games | Fun Meter, Dance Score, Bounce Sesh |
+| Party Games | Fun Meter, Dance Score, Bounce Sesh, Dusty |
 | Festival | New Year, Set Times, Tally |
 | Utilities | Flashlight, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard |
@@ -377,6 +379,7 @@ music and keep the microphone off. Everything else reacts to the beat.
 | 42 | [Timers](previews/totem-os/timers.gif) | Up to ten named countdowns at once ("John 1:00", "Molly 1:00", "Justin 0:30"). Tap **+**, type a name of up to 10 letters, press B, then tap one of the times round the dial (5, 15, 30, 45 minutes, 1, 1:15, 1:30, 1:45, 2 hours) or turn the dial with a finger for any time up to 12 hours, and tap START. In the list, tap a timer to pause it, hold it to delete it. They keep running in any app (and while the watch is off, once the clock is set), and pop up "Time's up!" when done. Can also be started from the phone page. |
 | 43 | [Fun Meter](previews/totem-os/fun-meter.gif) | How much fun you're having, 1 to 10: tap the middle's left or right side, or put a finger on the dial. Cool blue at 1 to hot red at 10, pulsing on the beat. At 10, dance hard for three seconds and it cracks open to **11**, with sparks and THIS ONE GOES TO 11. The crew sees your level on Find. |
 | 44 | [Bounce Sesh](previews/totem-os/bounce-sesh.gif) | Counts thrusts or bounces from the motion sensor. Tap START, hold the screen (or press a button) to stop. Shows the count, time and pace live, then rates the session out of 10 (from "Just stretching" to "LEGENDARY") with its pace, top pace, power, rhythm and longest run. Tag it with an emoji (heart, fire, star, laugh, wow, sweat, crown, 100); add a comment on the phone page. History keeps the last 40, with the date and time. It only counts while it's on screen. |
+| 92 | [Dusty](previews/totem-os/92-dusty.gif) | A pet that lives on the watch: a scruffy, slightly-off playa dust gremlin with mismatched bloodshot eyes, cracked goggles, patchy fur and a crooked antenna whose light flashes on the beat. Tap the egg five times to hatch it. It grows from **Grub** to **Gremlin** (after 6 hours) to **Elder** (after 3 days: a beard, and a third eye on its cheek). The meters round the top are food, water, sleep and fun; it gets thirsty fastest, and a meter flashes red when low. Tap **Feed** (it eats something odd: half a burrito, a sequin, a lost earring), **Water**, **Play** or **Sleep**; tap Dusty to pet it (now and then it bites). Music keeps it entertained: it sways and squashes to the beat. Shake the watch and it gets dizzy. It mutters things ("I am 40% dust", "I licked an art car"). It never dies: left alone too long it goes **feral** (wild fur, flies, bites a lot) until it is looked after again. Time away counts once the watch's clock is set. [Grown up](previews/totem-os/92-dusty-gremlin.gif), [feral Elder](previews/totem-os/92-dusty-feral-elder.gif). |
 | 45 | [Stopwatch](previews/totem-os/stopwatch.gif) | Tap the middle to start and stop, the bottom for a lap or to reset. Keeps running in other apps. The ring pulses on the beat. |
 | 46 | [Tally](previews/totem-os/tally.gif) | Four counters for the night: water, drinks, gifts given, gifts got. Tap to add one, hold to take one off. If no water's been counted for an hour it reminds you to drink some. Resets 12 hours after the last change. |
 | 48 | [Swarm Cues](previews/totem-os/swarm.gif) | Tap a cue and every crew watch in range does it at the same moment: **Pulse** (four flashes together), **Wave** (a flash that goes round the crew three times), **Countdown** (3, 2, 1, then a big flash, for the drop), **Lighters up** (everyone's watch opens the Lighter), **Bees** (everyone's opens the Bees) and **Colour** (every screen glows the colour the button shows when you tap it). It shows who started it. Friends' watches join in while their crew radio is on (Crew messages or Crew sync on in Settings, Features, plus Swarm cues on and Silent off). The radio can't tell where people stand, so the wave goes round in a fixed order rather than across the room. Also on the phone page. |

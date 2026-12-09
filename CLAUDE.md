@@ -95,6 +95,19 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   artwork: `m5-stopwatch/art/originals/` (as received, never edited) and
   `art/updated/` (as used on the watch); previews in `previews/living-art/`,
   `previews/chatgpt/` and `previews/comparisons/`. When a new version replaces a preview or painting, first copy the old one into a version folder (as `previews/living-art/update-25-light-only/`); the owner never wants to lose an original or an earlier version.
+- **Dusty** (92, Party Games, update 27): the owner asked for a moving,
+  interactive pet "a little haggard and odd", "just a little bit off", for
+  Burning Man; not cute. A scruffy playa dust gremlin (original design: lumpy
+  body, mismatched bloodshot eyes, cracked goggles, crooked antenna that
+  flashes on the beat). Life in `fx/critter.h` (tested: needs, decay rates,
+  Egg/Grub/Gremlin/Elder at 0/6 h/3 days, feral after 6 h of neglect, never
+  dies, bites, sayings, save line); drawing in `DustyPattern.cpp`. It saves
+  itself under "dusty" with `platform::saveText` (on care, every 5 min
+  showing, after catching up) and catches up time away from the clock, or
+  from the app's time if the clock isn't set. Not built yet: a "Dusty
+  needs you" pop-up over other apps (would need a feature switch), and
+  crew pets visiting each other. Don't call it a Tamagotchi in anything
+  the owner shares: that's Bandai's name.
 - Patterns 26 to 30 are just for fun: The Burn, Banana, Hot Dog, Gate B14 and Eye
   (an inside joke about partying at gate B14 in Boise airport; it plays a
   plane-landing intro each time it is chosen, timed from `begin()`).
@@ -397,3 +410,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-08 | Living Faultline spreads wider, 700 crack segments (update 24) | 67.7% | 28.6% |
 | 2026-12-08 | Living Art (nine paintings, ~835 KB of JPEGs), Bardo Reimagined (update 25) | 70.4% | 41.4% |
 | 2026-12-09 | Living Art warps: shapes move (update 26) | 71.2% | 41.4% |
+| 2026-12-09 | Dusty, a pet on the watch (update 27) | 71.3% | 41.7% |

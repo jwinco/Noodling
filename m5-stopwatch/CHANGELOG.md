@@ -13,6 +13,40 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 27 - 9 December 2026: Dusty, a pet on the watch
+
+Guide: [guide-history/Party-Puck-Guide-update-27.pdf](guide-history/Party-Puck-Guide-update-27.pdf)
+
+**New**
+- **Dusty** (92, in Party Games): a pet that lives on the watch. A scruffy,
+  slightly-off playa dust gremlin with mismatched bloodshot eyes that blink
+  on their own schedules, cracked goggles, patchy fur, one snaggletooth and
+  a crooked antenna whose light flashes on the beat.
+  - Tap the dusty egg five times to hatch it.
+  - It grows from Grub to Gremlin (after 6 hours) to Elder (after 3 days:
+    a scraggly beard, and a third eye on its cheek).
+  - Four meters round the top: food, water, sleep and fun. It gets thirsty
+    fastest (it's the desert). A low meter flashes red; thirsty, its tongue
+    hangs out; tired, it gets bags under its eyes.
+  - Feed (it eats something odd: half a burrito, a sequin, a lost earring,
+    someone's bacon), Water, Play (it swats a glow stick) and Sleep. Feed
+    it while it sleeps and it wakes up cross.
+  - Tap Dusty to pet it. Now and then it bites.
+  - Music keeps it entertained: it sways with the music and squashes, waves
+    its arms and flashes its antenna on the beat. Shake the watch and it
+    gets dizzy (spiral eyes, "stop. that.").
+  - It mutters things: "I am 40% dust", "I licked an art car", "the bass is
+    my mother", "hydrate or diedrate".
+  - It never dies. Left alone too long it goes feral: wild fur, flies,
+    bared teeth and a lot more biting, until it is looked after again.
+  - It is saved on the watch, and time away counts once the clock is set.
+
+**Changed**
+- Party Games now has Dusty after Bounce Sesh.
+
+**Fixed**
+- Nothing broken this time.
+
 ## Update 26 - 9 December 2026: Living Art moves
 
 Guide: [guide-history/Party-Puck-Guide-update-26.pdf](guide-history/Party-Puck-Guide-update-26.pdf)

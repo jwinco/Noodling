@@ -65,6 +65,7 @@
 #include "patterns/BardoReimaginedPattern.h"
 #include "patterns/art/ArtShows.h"
 #include "patterns/FaultlinePattern.h"
+#include "patterns/DustyPattern.h"
 
 const std::vector<Pattern*>& allPatterns() {
   static OrbitsPattern orbits;
@@ -150,6 +151,7 @@ const std::vector<Pattern*>& allPatterns() {
   static FaultlinePattern faultline;
   static FaultlinePattern livingFaultline(true);
   static BardoReimaginedPattern bardoReimagined;
+  static DustyPattern dusty;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -244,6 +246,7 @@ const std::vector<Pattern*>& allPatterns() {
       &paintedBurn,
       &paintedDiscoBall,
       &sacredLotusArt,
+      &dusty,
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
   static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
@@ -265,7 +268,7 @@ const std::vector<Category>& allCategories() {
       {"Justin's Originals", "Where it all started", 0.55f, {0, 1, 2, 3, 4, 5, 6, 7, 8}},
       {"Crew", "Find, message, help", 0.45f, {31, 40, 41, 39}},
       {"Swarm", "All the crew at once", 0.13f, {48, 52, 53, 54, 55, 56, 57, 49, 50}},
-      {"Party Games", "Fun meter, dance, bounce", 0.30f, {43, 33, 44}},
+      {"Party Games", "Fun meter, dance, bounce, Dusty", 0.30f, {43, 33, 44, 92}},
       {"Festival", "New Year, set times, tally", 0.75f, {78, 34, 46}},
       {"Utilities", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
       {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},

@@ -46,6 +46,7 @@ constexpr size_t kFaultlineShow = 80;
 constexpr size_t kLivingFaultlineShow = 81;
 constexpr size_t kBardoReimaginedShow = 82;
 constexpr size_t kFirstArtShow = 83;  // Living Art: 83 to 91
+constexpr size_t kDustyApp = 92;       // the pet
 
 // A group of apps in the Totem OS menu. Its apps are indices into
 // allPatterns(), in the order the buttons step through them.
