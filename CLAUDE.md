@@ -94,7 +94,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   ChatGPT's own procedural Bardo, added unchanged. Keep every version of the
   artwork: `m5-stopwatch/art/originals/` (as received, never edited) and
   `art/updated/` (as used on the watch); previews in `previews/living-art/`,
-  `previews/chatgpt/` and `previews/comparisons/`.
+  `previews/chatgpt/` and `previews/comparisons/`. When a new version replaces a preview or painting, first copy the old one into a version folder (as `previews/living-art/update-25-light-only/`); the owner never wants to lose an original or an earlier version.
 - Patterns 26 to 30 are just for fun: The Burn, Banana, Hot Dog, Gate B14 and Eye
   (an inside joke about partying at gate B14 in Boise airport; it plays a
   plane-landing intro each time it is chosen, timed from `begin()`).

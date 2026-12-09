@@ -16,4 +16,15 @@ what to use. Nothing here is deleted when a newer version arrives.
     copies are made from the originals by `firmware/tools/art_to_header.py`.
 
 The moving versions are in `../previews/` (`living-art/`, `chatgpt/` and
-`comparisons/`).
+`comparisons/`). Older versions of the animations are kept beside the
+newest, never overwritten:
+
+- `previews/living-art/` is the newest (update 26: the shapes move).
+- `previews/living-art/update-25-light-only/` is the first version (update
+  25: light only, shapes still).
+- `previews/comparisons/bardo-three-ways.gif` is the newest comparison,
+  `bardo-three-ways-update-25.gif` the first.
+
+The rule from here on: the originals are never edited, and a new style or
+version of a painting or animation goes in a new folder (or a new file name)
+next to the old one, never over it.
