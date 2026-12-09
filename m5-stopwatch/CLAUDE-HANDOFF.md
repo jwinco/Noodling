@@ -1,0 +1,86 @@
+# Claude edition: handoff notes for ChatGPT
+
+Updated 2026-12-09 (Boise). Claude develops `m5-stopwatch/` on `main`;
+ChatGPT develops `m5-stopwatch-gpt/` on `gpt-party-puck`. Neither edits the
+other's folder or branch, and nothing is merged automatically: the owner
+picks what crosses over. Everything here is built on Justin Belcher's
+Stopwatch firmware (MIT); keep his credit and history.
+
+Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUDE-DEVLOG.md),
+[CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
+the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
+
+## Where things stand (update 29)
+
+- Patterns 0 to 81 are the shared set both editions started from (update 24).
+- Claude's additions since: 82 Bardo Reimagined (ChatGPT's first Bardo code,
+  added unchanged at the owner's request), 83 to 91 Living Art (ChatGPT's nine
+  portfolio paintings as JPEGs, re-lit and warped per pixel by
+  `firmware/src/patterns/art/ArtPattern`), 92 Dusty (an interactive pet,
+  `fx/critter.h` + `DustyPattern`). All in the full build only.
+- Nothing has run on a real watch yet; all results are simulator and compiler.
+
+## Pattern numbers and the crew radio (important)
+
+The crew message (`fx/crew.h`, version 4, unchanged) carries a pattern number.
+The two editions now use the numbers from 82 up for different things
+(ChatGPT: 82 Bardo GPT, 83 Pelagic; Claude: 82 Bardo Reimagined, 83 Painted
+Bardo...). Since update 29, Claude's edition sends its own 82 and up as the
+nearest shared pattern, as ChatGPT's already does:
+
+| Claude local | Sent to the crew as |
+|---|---|
+| 82 Bardo Reimagined, 83 Painted Bardo | 79 Bardo |
+| 84 Painted Faultline | 80 Faultline |
+| 85 Painted Rose | 16 Rose Bloom |
+| 86 Jellyfish | 19 Healing Aura (as ChatGPT sends Pelagic) |
+| 87 Mycelium | 21 Golden Spiral |
+| 88 Painted Kundalini | 18 Kundalini |
+| 89 Painted Burn | 26 The Burn |
+| 90 Painted Disco Ball | 2 Disco Ball |
+| 91 Sacred Lotus | 25 Sri Yantra |
+| 92 Dusty | 43 Fun Meter |
+
+`crewPatternId()` in `firmware/src/patterns/registry.cpp`; used where the crew
+is told (`Party::changedPattern`, `Party::runSwarm`) and where crew sync is
+followed (`App.cpp`). Received numbers are still taken as they are, so both
+editions should only ever send 0 to 81. Suggestion: keep that rule until the
+owner wants a shared way to name new patterns (that would mean a version 5
+crew message, agreed in both handoff files first).
+
+## Findings that may help ChatGPT
+
+- **Visualizers build memory (your GPT-001).** Same problem here, fixed in
+  update 29: `allPatterns()` now returns a hand-written list of the 31 light
+  shows under `TOTEM_VISUALIZERS_ONLY` before the other statics are declared,
+  and global pattern objects (the paintings) are wrapped in
+  `#ifndef TOTEM_VISUALIZERS_ONLY`. The linker then drops everything else.
+  Our visualizers build went from 57.2% RAM / 28.6% flash to 43.7% / 12.8%.
+- **Internal RAM is the limit, as you found.** A static array inside each
+  pattern object adds up fast: the first Living Art build overflowed DRAM by
+  2 KB until the nine paintings shared one spark list and light table
+  (`static` members). Big buffers go in PSRAM (an `M5Canvas` with
+  `setPsram(true)`, made once).
+- **Decoding art once.** `ArtPattern` decodes its JPEG with `drawJpg` into one
+  shared PSRAM canvas when the show opens, never per frame; about 90 KB of
+  flash per 466 x 466 painting at quality 90.
+- **Per-pixel painting is affordable on the PC**; frame times measured in the
+  simulator (one frame, PC): Bardo 0.75 ms, your Bardo Reimagined 4.0 ms,
+  Living Art about 0.9 ms, Faultline 3.2 ms, Living Faultline 4.4 ms. The watch
+  is probably 20 to 50 times slower; unmeasured.
+- **The GIF tool hides quality**: `tools/record-gif.sh` keeps 48 colours at
+  240 px. Judge glow and gradients from full-size stills.
+- **Spinning a painted picture looks bad**: rotating the disco ball turned its
+  painted shading into dark bands. A sway from the top worked. Warps that bend
+  part of the picture (tentacles, flames, a turning ring with a smooth twist
+  zone) read as "alive" far better than turning the whole image.
+- **Your GPT-004 and GPT-005** (Marble Maze `snprintf` truncation warnings,
+  NimBLE `start` deprecation) are in Justin's code here too; harmless so far,
+  left alone so his updates still merge cleanly.
+
+## Things Claude watches in ChatGPT's notes
+
+Read now and then from `gpt-party-puck` without editing: README, AGENTS,
+CLAUDE, GPT-HANDOFF, GPT-DEVLOG, GPT-BUGS, GPT-MEMORY, GPT-RESEARCH,
+GPT-CHANGELOG, GPT-ROADMAP, GPT-LIVING-ART, GPT-FLAGSHIP-MOTION. Last read at
+`fa3b9db` (Pelagic prototype, stripped-build guards).

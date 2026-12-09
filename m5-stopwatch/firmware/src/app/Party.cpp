@@ -470,6 +470,7 @@ void Party::playCue(int cue, int hue, float age, const char* from) {
 }
 
 void Party::changedPattern(uint16_t pattern) {
+  pattern = static_cast<uint16_t>(crewPatternId(pattern));
   crew_.changedPattern(pattern);
   crewSendIn_ = 0.0f;  // tell the crew at once
   // Changing pattern by hand while following leaves the leader, until they
@@ -489,7 +490,8 @@ uint32_t Party::seed() {
 // The swarm, which runs whatever is showing: the firefly clock, following the
 // leader, and the hot potato's end.
 void Party::runSwarm(float dt, uint16_t patternIndex) {
-  crew_.setShowing(patternIndex);
+  const uint16_t shared = static_cast<uint16_t>(crewPatternId(patternIndex));
+  crew_.setShowing(shared);
   if (patternIndex != lastShowing_) {
     if (crew_.leading()) crewSendIn_ = 0.0f;  // followers hear at once
     lastShowing_ = patternIndex;
@@ -517,7 +519,7 @@ void Party::runSwarm(float dt, uint16_t patternIndex) {
     const bool declined = fx::idHash(lead.id) == declinedLeader_ && lead.leads == declinedLeads_;
     if (!declined) {
       info_.following = true;
-      if (lead.pattern != patternIndex && lead.pattern < allPatterns().size()) asks_.follow = lead.pattern;
+      if (lead.pattern != shared && lead.pattern < allPatterns().size()) asks_.follow = lead.pattern;
     }
   }
 

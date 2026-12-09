@@ -53,6 +53,7 @@ const ArtRecipe kLotus = {
 
 }  // namespace
 
+#ifndef TOTEM_VISUALIZERS_ONLY  // the paintings are only in the full build
 ArtPattern paintedBardo(kBardo);
 ArtPattern paintedFaultline(kFaultline);
 ArtPattern paintedRose(kRose);
@@ -62,3 +63,4 @@ ArtPattern paintedKundalini(kKundalini);
 ArtPattern paintedBurn(kBurn);
 ArtPattern paintedDiscoBall(kDiscoBall);
 ArtPattern sacredLotusArt(kLotus);
+#endif

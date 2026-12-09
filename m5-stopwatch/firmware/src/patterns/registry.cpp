@@ -99,6 +99,19 @@ const std::vector<Pattern*>& allPatterns() {
   static HotDogPattern hotDog;
   static GateB14Pattern gateB14;
   static EyePattern eye;
+#ifdef TOTEM_VISUALIZERS_ONLY
+  // Only the light shows. Leaving the rest unmentioned keeps their code,
+  // buffers and paintings out of this build altogether.
+  static const std::vector<Pattern*> shows = {
+      &orbits,       &plasma,      &discoBall,     &vuMeter,      &analogVu,       &starField,    &namePlinko,
+      &tumble,       &marbleMaze,  &warpTunnel,    &mandala,      &acidRings,      &fireworks,    &spiralVortex,
+      &laserFan,     &sacredGeometry, &roseBloom,  &tripleMoon,   &kundalini,      &healingAura,  &akashicRecords,
+      &goldenSpiral, &orchid,      &sacredYoni,    &innerPortal,  &sriYantra,      &theBurn,      &banana,
+      &hotDog,       &gateB14,     &eye,
+  };
+  static_assert(kLightShowCount == 31, "the visualizers build lists the light shows by hand");
+  return shows;
+#else
   static CrewPattern crew;
   static EarGuardPattern earGuard;
   static DanceScorePattern danceScore;
@@ -248,10 +261,6 @@ const std::vector<Pattern*>& allPatterns() {
       &sacredLotusArt,
       &dusty,
   };
-#ifdef TOTEM_VISUALIZERS_ONLY
-  static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
-  return shows;
-#else
   return patterns;
 #endif
 }
@@ -275,6 +284,14 @@ const std::vector<Category>& allCategories() {
       {"Boise", "Flights and gate B14", 0.08f, {35, 29}},
   };
   return categories;
+}
+
+size_t crewPatternId(size_t local) {
+  // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Dusty.
+  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43};
+  if (local <= kLastSharedPattern) return local;
+  const size_t i = local - (kLastSharedPattern + 1);
+  return i < sizeof(kShared) ? kShared[i] : local;
 }
 
 int categoryOf(size_t app) {

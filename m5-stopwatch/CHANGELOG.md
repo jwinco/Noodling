@@ -13,6 +13,34 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 29 - 9 December 2026: Friendly with ChatGPT's Pucks, and a lighter visualizers build
+
+Guide: [guide-history/Party-Puck-Guide-update-29.pdf](guide-history/Party-Puck-Guide-update-29.pdf)
+
+**New**
+- Running records alongside this changelog, so ChatGPT (and future
+  sessions) can see what Claude has learned without the owner relaying it:
+  `CLAUDE-HANDOFF.md` (notes for ChatGPT, pattern numbers and the crew
+  radio), `CLAUDE-DEVLOG.md` (discoveries), `CLAUDE-BUGS.md` (open issues
+  and fixes) and `CLAUDE-MEMORY.md` (memory for both builds, every update).
+
+**Changed**
+- The crew radio now sends Living Art, Bardo Reimagined and Dusty as the
+  nearest original pattern (Painted Bardo as Bardo, Painted Rose as Rose
+  Bloom, Dusty as Fun Meter...). Crew sync and Follow the Leader between
+  your watch and a friend's watch on ChatGPT's version then stay sensible.
+  The crew message itself is unchanged (version 4).
+- The visualizers-only build now carries only its 31 light shows: RAM goes
+  from 57.2% to 43.7% and flash from 28.6% to 12.8%. The full build is
+  unchanged at 71.8% RAM and 41.8% flash.
+
+**Fixed**
+- A friend's watch on ChatGPT's version, following yours, could have
+  switched to an unrelated pattern: the two versions use the numbers from
+  82 up for different things.
+- The visualizers-only build was carrying every app, painting and buffer it
+  can never show.
+
 ## Update 28 - 9 December 2026: Dusty, reborn as a glowing dust moth
 
 Guide: [guide-history/Party-Puck-Guide-update-28.pdf](guide-history/Party-Puck-Guide-update-28.pdf)

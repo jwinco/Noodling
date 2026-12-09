@@ -1,0 +1,27 @@
+# Claude edition: memory ledger
+
+From `pio run -e stopwatch` and `pio run -e stopwatch-visualizers` in
+`firmware/`. RAM is static internal RAM out of 327,680 bytes; flash is the
+6.5 MB app partition (6,553,600 bytes). The watch's 8 MB PSRAM is not
+counted, and runtime use (heap, PSRAM, frame time, battery) has not been
+measured: no watch yet.
+
+Review points, as ChatGPT proposed: static RAM 70% (look for savings before
+adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
+
+| Date | Update | Full RAM | Full flash | Visualizers RAM | Visualizers flash |
+|---|---|---|---|---|---|
+| 2026-12-08 | 24 Living Faultline wider | 67.7% | 28.6% | not recorded | not recorded |
+| 2026-12-08 | 25 Living Art, Bardo Reimagined | 70.4% | 41.4% | not recorded | not recorded |
+| 2026-12-09 | 26 Living Art warps | 71.2% | 41.4% | not recorded | not recorded |
+| 2026-12-09 | 27 Dusty (cartoon) | 71.3% | 41.7% | not recorded | not recorded |
+| 2026-12-09 | 28 Dusty (glowing) | 71.8% (235,356 B) | 41.8% (2,740,623 B) | 57.2% (187,532 B) | 28.6% (1,871,523 B) |
+| 2026-12-09 | 29 crew numbers, trimmed visualizers build | 71.8% (235,356 B) | 41.8% (2,740,703 B) | 43.7% (143,324 B) | 12.8% (837,847 B) |
+
+Full build static RAM is past the 70% review point. The biggest single
+users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):
+Tumble 36.1 KB, the App object 27.7 KB, Disco Ball 22.2 KB, Fireworks
+10.3 KB, Marble Maze 7.0 KB, Faultline's crack segments 7.0 KB, Star Field
+4.8 KB. Tumble, Disco Ball, Fireworks, Marble Maze and Star Field are
+Justin's; moving their big arrays into PSRAM (allocated once) would free
+about 80 KB, but should be agreed with him so his updates still merge.

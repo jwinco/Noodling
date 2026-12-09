@@ -426,7 +426,7 @@ void App::runParty(float dt) {
   }
 
   uint16_t follow = 0;
-  if (party_.followPattern(&follow) && follow < count && follow != index_) {
+  if (party_.followPattern(&follow) && follow < count && follow != crewPatternId(index_)) {
     platform::logf("following the crew to pattern %u", static_cast<unsigned>(follow));
     selectPattern(follow);
   }

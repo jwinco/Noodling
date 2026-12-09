@@ -63,3 +63,11 @@ const std::vector<Category>& allCategories();
 
 // The first category holding `app`, or -1.
 int categoryOf(size_t app);
+
+// The pattern number to tell the crew. Patterns 0 to 81 are shared by every
+// version of the Party Puck; ours from 82 on are sent as the nearest shared
+// one (Painted Bardo as Bardo, Sacred Lotus as Sri Yantra...), so a friend's
+// watch on another version (ChatGPT's uses its own 82 and up) never jumps to
+// an unrelated pattern. ChatGPT's version does the same with its own.
+constexpr size_t kLastSharedPattern = 81;
+size_t crewPatternId(size_t local);
