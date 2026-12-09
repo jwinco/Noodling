@@ -41,3 +41,10 @@ The first eight indexed arrays contain 137,448 pixel indices and eight 512-byte 
 | 2026-12-09 Batch 1 and 2 source | Visualizers only | 174092/327680 (53.1%) | 1001859/6553600 (15.3%) | PlatformIO stopwatch-visualizers |
 
 Compared with the isolated Update 24 baseline, that full snapshot adds 4360 RAM bytes and 262068 app flash bytes. Stripped adds 168 RAM bytes and 9924 flash bytes. Compared with experiment 1, stripped RAM drops by 5400 bytes, with image data excluded from stripped and smaller visualizer additions retained. Current final sources are building again.
+
+| Revision | Variant | Static RAM | App flash | Build |
+|---|---|---:|---:|---|
+| f892fd8 | Full | 227692/327680 (69.5%) | 2258491/6553600 (34.5%) | [Dedicated CI](https://github.com/jwinco/Noodling/actions/runs/48203283362) and local PlatformIO |
+| f892fd8 | Visualizers only | 174092/327680 (53.1%) | 1004291/6553600 (15.3%) | same |
+
+Local f892fd8 delta from isolated baseline is +5952 RAM and +382524 app flash bytes full, and +168 RAM and +12356 app flash bytes stripped. Gift Badges adds a local state machine and no bitmap data. Both final build numbers are pending validation.

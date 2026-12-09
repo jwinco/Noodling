@@ -63,6 +63,7 @@ constexpr size_t kEmberGPTShow = 96;
 constexpr size_t kDanceBattleGPTApp = 97;
 constexpr size_t kPassportGPTApp = 98;
 constexpr size_t kEventPacksGPTApp = 99;
+constexpr size_t kGiftBadgesGPTApp = 100;
 
 // ESP-NOW advertises the baseline equivalent. Local selection and the
 // negotiated phone pattern list retain the actual GPT IDs.
@@ -85,7 +86,8 @@ constexpr size_t crewPatternId(size_t index) {
     case kEmberGPTShow: return kLighterApp;
     case kDanceBattleGPTApp: return 33;
     case kPassportGPTApp:
-    case kEventPacksGPTApp: return kClockApp;
+    case kEventPacksGPTApp:
+    case kGiftBadgesGPTApp: return kClockApp;
     default: return index;
   }
 }

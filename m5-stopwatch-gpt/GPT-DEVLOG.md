@@ -28,3 +28,7 @@ Pelagic (83): first autonomous jellyfish procedural prototype, reusable bounded 
 - The app pass shared a visual language across menu cards, focus markers and controls. Retained safety and game state, and changed Find and Ear Guard copy to reflect sensing limits.
 - Batch 5 offline prototypes use fixed particle storage and explicit local interaction. Dance Battle starts each person's motion round only after their separate tap, and scores are temporary. Passport stores local stamps, and Event Packs stores only a palette preference.
 - The fixed-clock Batch 2 comparison generated A/B stills for all 28 affected IDs, each pair visually distinct. See also the full Gallery integration checks and memory ledger.
+
+- All 100 entries up through Event Packs rendered through the normal simulator selector. A live simulator fixture persisted and restored Puckling’s hatchling milestone, a Passport stamp and the Afterglow Event Pack in isolated settings.
+- Mycelium initially had too little visible at app launch. Gave it a luminous starter colony and visible early hyphae, then reran the capture. Disco Ball after the second reduction keeps 62.4% of the visible circle black under the 124 BPM fixture. Three nature shows keep 85.6% to 98.9% black under the same fixture.
+- Gift Badges adds a separate opt-in interaction with no radio packet or phone command change. Design codes carry only a badge number, two varying digits and a typo check. Recipients enter a code before a collectible appears in their case.

@@ -46,4 +46,26 @@ class EventPacksPattern final : public Pattern {
   os::Touches touches_;
 };
 
+class GiftBadgesPattern final : public Pattern {
+ public:
+  const char* name() const override { return "Gift Badges"; }
+  void begin(int width, int height) override;
+  void render(M5Canvas& canvas, const FrameInfo& frame) override;
+
+ private:
+  enum class Page { Case, Choose, Code, Redeem, Result };
+  void drawCase(M5Canvas& canvas);
+  void drawChoice(M5Canvas& canvas, uint32_t salt);
+  void drawCode(M5Canvas& canvas);
+  void drawRedeem(M5Canvas& canvas);
+  void drawResult(M5Canvas& canvas);
+
+  os::Touches touches_;
+  Page page_ = Page::Case;
+  int badges_ = 0;
+  int gift_ = 0;
+  int code_ = 0;
+  int digits_ = 0;
+};
+
 }  // namespace gpt

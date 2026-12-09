@@ -19,7 +19,7 @@ Pelagic (83): first autonomous jellyfish procedural prototype, reusable bounded 
 
 ## Winter, applications and offline extras
 
-**New** — Mycelium, Entanglement and Ember with autonomous motion. Two-person local Dance Battle, Festival Passport stamps and three selectable Event Packs.
+**New** — Mycelium, Entanglement and Ember with autonomous motion. Two-person local Dance Battle, Festival Passport stamps, three selectable Event Packs and Gift Badges with in-person code exchange.
 
 **Changed** — The seasonal shows use textured presents, ornaments, firewood, glass, peppermint, knit stitches and character parts. New Year shares the updated local and system-overlay renderer. Updated the watch menu, utility highlights, music effects and phone styling. Crew and Find describe signal proximity directly. Ear Guard labels estimated values.
 

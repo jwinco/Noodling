@@ -6,12 +6,14 @@
 #include <cstdio>
 
 #include "patterns/PartyInfo.h"
+#include "patterns/shapes.h"
 #include "platform/Platform.h"
 
 namespace {
 
 constexpr char kEventKey[] = "gptEventPack";
 constexpr char kPassportKey[] = "gptPassport";
+constexpr char kGiftKey[] = "gptGiftBadges";
 constexpr int kSaveVersion = 0x200;
 constexpr float kRoundSeconds = 15.f;
 
@@ -34,6 +36,31 @@ int& activePack() {
   return pack;
 }
 
+constexpr const char* kBadgeNames[] = {"Star", "Orbit", "Tide"};
+constexpr float kBadgeHues[] = {.12f, .79f, .53f};
+
+// The code identifies a badge design and includes a decimal typo check.
+// The two middle digits vary from gift to gift. The code carries no identity.
+constexpr int checkDigit(int body) {
+  return ((body / 100) * 3 + ((body / 10) % 10) * 7 + (body % 10) * 9) % 10;
+}
+
+constexpr int giftCode(int gift, uint32_t salt) {
+  const int body = (gift + 1) * 100 + static_cast<int>(salt % 100u);
+  return 10 * body + checkDigit(body);
+}
+
+constexpr int giftFromCode(int code) {
+  const int gift = code / 1000 - 1;
+  return gift >= 0 && gift < 3 && code % 10 == checkDigit(code / 10) ? gift : -1;
+}
+
+static_assert(giftFromCode(giftCode(0, 0)) == 0);
+static_assert(giftFromCode(giftCode(1, 25)) == 1);
+static_assert(giftFromCode(giftCode(2, 999)) == 2);
+static_assert(giftFromCode(0) == -1);
+static_assert(giftFromCode(giftCode(0, 27) ^ 1) == -1);
+
 struct View {
   M5Canvas& canvas;
   const float x = canvas.width() * .5f;
@@ -55,6 +82,49 @@ struct View {
   }
 };
 
+bool button(const View& view, const os::Touches& touches, const char* label, float x, float y,
+            float w, float h, float hue, bool active = true) {
+  const float centerX = view.x + x * view.r;
+  const float centerY = view.y + y * view.r;
+  os::pill(view.canvas, centerX, centerY, view.r * w, view.r * h,
+           os::hsv(hue, active ? .71f : .28f, active ? .43f : .19f), TFT_WHITE, label,
+           &fonts::FreeSansBold9pt7b);
+  return active && touches.tap() && std::abs(touches.x() - centerX) < view.r * w * .5f &&
+         std::abs(touches.y() - centerY) < view.r * h * .5f;
+}
+
+void badge(const View& view, int gift, float x, float y, float size, bool earned = true) {
+  auto& canvas = view.canvas;
+  x = view.x + x * view.r;
+  y = view.y + y * view.r;
+  size *= view.r;
+  const float hue = kBadgeHues[gift];
+  canvas.fillSmoothCircle(x, y, size, os::hsv(hue, .72f, earned ? .30f : .09f));
+  canvas.drawCircle(x, y, size, os::hsv(hue, .67f, earned ? .63f : .20f));
+  const auto ink = os::hsv(hue + .025f * gift, .43f, earned ? .92f : .24f);
+  if (gift == 0) {
+    for (int i = 0; i < 5; ++i) {
+      const float angle = shapes::kTwoPi * i / 5.f - shapes::kPi * .5f;
+      shapes::fillPetal(canvas, x, y, angle, size * .70f, size * .35f, ink);
+    }
+  } else if (gift == 1) {
+    canvas.drawEllipse(x, y, size * .64f, size * .40f, ink);
+    canvas.drawEllipse(x, y, size * .41f, size * .63f, ink);
+    canvas.fillSmoothCircle(x + .49f * size, y - .26f * size, size * .12f, ink);
+  } else {
+    for (int wave : {-1, 1}) {
+      float prevX = x - .57f * size, prevY = y + .2f * wave * size;
+      for (int i = 1; i <= 16; ++i) {
+        const float t = i / 16.f;
+        const float nextX = x + (-.57f + 1.14f * t) * size;
+        const float nextY = y + (.20f * wave + .15f * std::sin(t * shapes::kTwoPi)) * size;
+        canvas.drawWideLine(prevX, prevY, nextX, nextY, .08f * size, ink);
+        prevX = nextX;
+        prevY = nextY;
+      }
+    }
+  }
+}
 }  // namespace
 
 namespace gpt {
@@ -182,6 +252,116 @@ void EventPacksPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       current = i;
       platform::saveSetting(kEventKey, i);
     }
+  }
+}
+
+void GiftBadgesPattern::begin(int, int) {
+  touches_.reset();
+  page_ = Page::Case;
+  code_ = digits_ = gift_ = 0;
+  const int saved = platform::loadSetting(kGiftKey, kSaveVersion);
+  badges_ = saved >= kSaveVersion && saved < kSaveVersion + 8 ? saved - kSaveVersion : 0;
+}
+
+void GiftBadgesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
+  touches_.update(frame.dt, frame.touch);
+  canvas.fillScreen(TFT_BLACK);
+  switch (page_) {
+    case Page::Case: drawCase(canvas); break;
+    case Page::Choose: drawChoice(canvas, frame.timeMs); break;
+    case Page::Code: drawCode(canvas); break;
+    case Page::Redeem: drawRedeem(canvas); break;
+    case Page::Result: drawResult(canvas); break;
+  }
+}
+
+void GiftBadgesPattern::drawCase(M5Canvas& canvas) {
+  const View view{canvas};
+  view.heading("Gift Badges", -.60f);
+  for (int i = 0; i < 3; ++i) {
+    const float x = (i - 1) * .43f;
+    badge(view, i, x, -.16f, .14f, (badges_ & (1 << i)) != 0);
+    os::text(canvas, &fonts::FreeSans9pt7b, TFT_WHITE, kBadgeNames[i], view.x + x * view.r, view.y + .07f * view.r);
+  }
+  if (button(view, touches_, "SHOW A GIFT CODE", 0.f, .34f, 1.10f, .19f, .75f)) page_ = Page::Choose;
+  if (button(view, touches_, "REDEEM A CODE", 0.f, .60f, .99f, .19f, .55f)) {
+    code_ = digits_ = 0;
+    page_ = Page::Redeem;
+  }
+}
+
+void GiftBadgesPattern::drawChoice(M5Canvas& canvas, uint32_t salt) {
+  const View view{canvas};
+  view.heading("Choose a Badge", -.60f);
+  for (int i = 0; i < 3; ++i) {
+    if (button(view, touches_, kBadgeNames[i], 0.f, -.24f + .24f * i, 1.10f, .18f, kBadgeHues[i])) {
+      gift_ = i;
+      code_ = giftCode(i, salt);
+      page_ = Page::Code;
+    }
+  }
+  if (button(view, touches_, "BACK", 0.f, .64f, .69f, .17f, .59f)) page_ = Page::Case;
+}
+
+void GiftBadgesPattern::drawCode(M5Canvas& canvas) {
+  const View view{canvas};
+  view.heading("Gift a Badge", -.64f);
+  badge(view, gift_, 0.f, -.24f, .17f);
+  char code[8];
+  std::snprintf(code, sizeof(code), "%04d", code_);
+  view.heading(code, .11f);
+  view.text("Share this code in person", .34f, os::hsv(.59f, .17f, .78f));
+  if (button(view, touches_, "DONE", 0.f, .64f, .69f, .17f, .59f)) page_ = Page::Case;
+}
+
+void GiftBadgesPattern::drawRedeem(M5Canvas& canvas) {
+  const View view{canvas};
+  view.heading("Redeem a Badge", -.70f);
+  char entry[8] = "----";
+  for (int value = code_, i = digits_ - 1; i >= 0; --i, value /= 10) {
+    entry[i] = static_cast<char>('0' + value % 10);
+  }
+  view.heading(entry, -.46f, os::hsv(.52f, .42f, .95f));
+  constexpr const char* kKeys[] = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "BACK", "0", "DEL"};
+  for (int i = 0; i < 12; ++i) {
+    const float x = (i % 3 - 1) * .38f;
+    const float y = -.22f + (i / 3) * .198f;
+    if (!button(view, touches_, kKeys[i], x, y, .33f, .16f, i < 9 || i == 10 ? .64f : .52f)) continue;
+    if (i == 9) {
+      page_ = Page::Case;
+    } else if (i == 11) {
+      if (digits_ > 0) {
+        code_ /= 10;
+        --digits_;
+      }
+    } else if (digits_ < 4) {
+      code_ = code_ * 10 + (i == 10 ? 0 : i + 1);
+      ++digits_;
+    }
+  }
+  if (button(view, touches_, "ADD BADGE", 0.f, .65f, .97f, .17f, .52f, digits_ == 4)) {
+    gift_ = giftFromCode(code_);
+    if (gift_ >= 0 && (badges_ & (1 << gift_)) == 0) {
+      badges_ |= 1 << gift_;
+      platform::saveSetting(kGiftKey, kSaveVersion + badges_);
+    }
+    page_ = Page::Result;
+  }
+}
+
+void GiftBadgesPattern::drawResult(M5Canvas& canvas) {
+  const View view{canvas};
+  if (gift_ < 0) {
+    view.heading("Check the Code", -.34f);
+    view.text("Ask the sender to read it again", -.06f);
+  } else {
+    view.heading(kBadgeNames[gift_], -.50f);
+    badge(view, gift_, 0.f, -.07f, .23f);
+    view.text("In your badge case", .28f);
+  }
+  if (button(view, touches_, gift_ < 0 ? "TRY AGAIN" : "DONE", 0.f, .65f, .82f, .17f, .54f)) {
+    code_ = digits_ = 0;
+    page_ = gift_ < 0 ? Page::Redeem : Page::Case;
   }
 }
 

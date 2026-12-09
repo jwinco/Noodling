@@ -175,6 +175,7 @@ const std::vector<Pattern*>& allPatterns() {
   static gpt::DanceBattlePattern danceBattle;
   static gpt::PassportPattern passport;
   static gpt::EventPacksPattern eventPacks;
+  static gpt::GiftBadgesPattern giftBadges;
 #endif
 
   static const std::vector<Pattern*> patterns = {
@@ -279,6 +280,7 @@ const std::vector<Pattern*>& allPatterns() {
       &danceBattle,
       &passport,
       &eventPacks,
+      &giftBadges,
 #endif
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
@@ -307,7 +309,7 @@ const std::vector<Category>& allCategories() {
       {"GPT Gallery", "Experimental visual art", 0.77f, {kBardoGPTShow, kPelagicGPTShow, kPucklingGPTApp, kRoseGPTShow, kFaultlineGPTShow,
         kLivingFaultlineGPTShow, kKundaliniGPTShow, kBurnGPTShow, kLighterGPTShow, kBeesGPTShow,
         kFirefliesGPTShow, kDiscoGPTShow, kMyceliumGPTShow, kEntanglementGPTShow, kEmberGPTShow}},
-      {"GPT Extras", "Dance, stamps, and palettes", 0.51f, {kDanceBattleGPTApp, kPassportGPTApp, kEventPacksGPTApp}},
+      {"GPT Extras", "Dance, stamps, and palettes", 0.51f, {kDanceBattleGPTApp, kPassportGPTApp, kEventPacksGPTApp, kGiftBadgesGPTApp}},
   };
   return categories;
 }

@@ -84,4 +84,4 @@ Record New/Changed/Fixed in GPT changelog. Build baseline first. Run pio test -e
 | Batch 2 | Selectable GPT renditions for the remaining visualizer IDs and Mega Banana in the full build | Native-resolution A/B review and hardware acceptance gates |
 | Batch 3 | GPT renderers for the seasonal shows, including a softened shared New Year overlay | Visual and hardware acceptance gates |
 | Batch 4 | GPT menu treatment, app control styling, true-black utilities, proximity and dose wording, calm lotus rendering, phone branding and cache | Individual visual review of every tool, physical control and radio testing |
-| Batch 5 | Pelagic, Puckling, Mycelium, Entanglement, Ember, two-person local Dance Battle, local Passport and Event Packs | Transferable gifts, shared badges and other protocol-dependent trials |
+| Batch 5 | Pelagic, Puckling, Mycelium, Entanglement, Ember, two-person local Dance Battle, local Passport, Event Packs and opt-in Gift Badges via in-person codes | Radio-based encounters and other protocol-dependent trials |
