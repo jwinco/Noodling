@@ -63,6 +63,7 @@
 #include "patterns/newyear/NewYearPattern.h"
 #include "patterns/BardoPattern.h"
 #include "patterns/FaultlinePattern.h"
+#include "patterns/gpt/BardoGalleryPattern.h"
 
 const std::vector<Pattern*>& allPatterns() {
   static OrbitsPattern orbits;
@@ -147,6 +148,7 @@ const std::vector<Pattern*>& allPatterns() {
   static BardoPattern bardo;
   static FaultlinePattern faultline;
   static FaultlinePattern livingFaultline(true);
+  static gpt::BardoGalleryPattern bardoGPT;
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -231,6 +233,7 @@ const std::vector<Pattern*>& allPatterns() {
       &bardo,
       &faultline,
       &livingFaultline,
+      &bardoGPT,
   };
 #ifdef TOTEM_VISUALIZERS_ONLY
   static const std::vector<Pattern*> shows(patterns.begin(), patterns.begin() + kLightShowCount);
@@ -255,6 +258,7 @@ const std::vector<Category>& allCategories() {
       {"Utilities", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
       {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
       {"Boise", "Flights and gate B14", 0.08f, {35, 29}},
+      {"GPT Gallery", "Experimental visual art", 0.77f, {82}},
   };
   return categories;
 }

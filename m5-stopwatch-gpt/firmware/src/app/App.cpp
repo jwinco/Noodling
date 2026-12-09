@@ -126,7 +126,7 @@ void App::selectPattern(size_t index, bool byHand) {
   nameTap_.reset();  // a finger that is down as the pattern changes is not a tap
   pattern_->begin(canvas_.width(), canvas_.height());
 #ifndef TOTEM_VISUALIZERS_ONLY
-  if (byHand) party_.changedPattern(static_cast<uint16_t>(index_));
+  if (byHand) party_.changedPattern(static_cast<uint16_t>(crewPatternId(index_)));
 #else
   (void)byHand;
 #endif
@@ -405,7 +405,7 @@ void App::runParty(float dt) {
   platform::readGravity(&gravity_);
   const float rms = listening_ && screen_ == Screen::Pattern ? audio_.rms() : -1.0f;
   party_.setStatus(static_cast<uint16_t>(index_), savedBrightness_);
-  party_.update(dt, *pattern_, static_cast<uint16_t>(index_), name_, rms, gravity_);
+  party_.update(dt, *pattern_, static_cast<uint16_t>(crewPatternId(index_)), name_, rms, gravity_);
 
   const Party::Asks& asks = party_.asks();
   const size_t count = allPatterns().size();
@@ -426,7 +426,7 @@ void App::runParty(float dt) {
   }
 
   uint16_t follow = 0;
-  if (party_.followPattern(&follow) && follow < count && follow != index_) {
+  if (party_.followPattern(&follow) && follow < count && follow != crewPatternId(index_)) {
     platform::logf("following the crew to pattern %u", static_cast<unsigned>(follow));
     selectPattern(follow);
   }
