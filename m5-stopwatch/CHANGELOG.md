@@ -13,6 +13,31 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 30 - 9 December 2026: Settings is back on the home menu
+
+Guide: [guide-history/Party-Puck-Guide-update-30.pdf](guide-history/Party-Puck-Guide-update-30.pdf)
+
+**New**
+- Nothing new on the watch. Checks when the firmware is built now stop a
+  Settings or Features page from ever growing past what a menu can show.
+
+**Changed**
+- Menus can hold 24 rows (was 16).
+
+**Fixed**
+- Settings had dropped off the bottom of the home menu since update 25: the
+  home menu had grown to 17 rows (the Clock, 15 groups and Settings) and
+  menus stopped at 16. Settings is the last row again.
+- The last two switches on Settings, Features, "New Year countdown" and
+  "Easter eggs", could not be reached for the same reason. Both are back.
+- Changing the crew code from the phone could send one of the newer pattern
+  numbers (82 and up) to the crew radio unmapped, which a friend's
+  ChatGPT-version watch reads as a different pattern. It now sends the
+  shared number, like every other crew message since update 29.
+
+Both menu problems were spotted thanks to ChatGPT's bug notes on its own
+branch (its Features list had the same limit); nothing was copied across.
+
 ## Update 29 - 9 December 2026: Friendly with ChatGPT's Pucks, and a lighter visualizers build
 
 Guide: [guide-history/Party-Puck-Guide-update-29.pdf](guide-history/Party-Puck-Guide-update-29.pdf)

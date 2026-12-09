@@ -54,6 +54,8 @@ enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
   kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatEggs, kFeatureRows
 };
+static_assert(kFeatureRows <= MenuScreen::kMaxItems, "Features has more rows than a menu can show");
+static_assert(kSettingRows <= MenuScreen::kMaxItems, "Settings has more rows than a menu can show");
 }  // namespace
 
 App& app() {

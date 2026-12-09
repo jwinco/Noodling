@@ -13,7 +13,9 @@
 //   hold B: open the highlighted row (hold A, going back, is up to the app)
 class MenuScreen {
  public:
-  static constexpr int kMaxItems = 16;
+  // Enough for the home menu (Clock, every category, Settings), Features and
+  // the longest category. App.cpp checks its lists against this.
+  static constexpr int kMaxItems = 24;
 
   // Starts a list with `count` rows (set them with setItem), highlighting
   // `highlight`.

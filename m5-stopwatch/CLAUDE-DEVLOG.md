@@ -25,6 +25,21 @@ Discoveries and lessons, newest first. The full list of changes is
   specks). The first build overflowed internal RAM by 2 KB; shared statics
   fixed it.
 
+## 2026-12-09, update 30
+- Reading ChatGPT's GPT-BUGS at `629f184` paid off: its GPT-010 (Features
+  list longer than the menu's 16 rows) is in our copy too, and worse here:
+  our home menu grew to 17 rows in update 25, so Settings dropped off it.
+  368 passing tests and a render of every pattern did not catch it, because
+  nothing checked list lengths. Compile-time checks now guard Settings and
+  Features; the category count has a comment, since it is a vector.
+- Its GPT-002 audit (crew reset path) showed update 29 missed one call
+  site: the crew code change. Fixed. Rule: map at every place a pattern
+  number enters `fx::Crew`, never inside `Party`'s own record, which the
+  phone reads.
+- Sim press scripts: with `STOPWATCH_SCREEN=home` and B presses 0.6 s apart
+  from 1.6 s, n presses land on row n+1 (the first highlight step comes
+  from opening). Useful for checking the bottom of a list.
+
 ## Standing lessons
 - Beat drives light, size, colour and flashes; never spin or travel speed.
 - Pure black backgrounds: the OLED edge vanishes on clothing.

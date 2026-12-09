@@ -970,7 +970,7 @@ void Party::obey(const fx::Command& c, const char* name) {
       uint8_t id[6];
       platform::crewId(id);
       const bool sync = crew_.sync();
-      crew_.reset(id, crewCode_, statusPattern_);
+      crew_.reset(id, crewCode_, static_cast<uint16_t>(crewPatternId(statusPattern_)));
       crew_.setSync(sync);
       break;
     }

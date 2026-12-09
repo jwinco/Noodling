@@ -265,6 +265,8 @@ const std::vector<Pattern*>& allPatterns() {
 #endif
 }
 
+// The home menu lists the Clock, these and Settings, so keep the count at or
+// below MenuScreen::kMaxItems - 2 (22); the longest category must fit too.
 const std::vector<Category>& allCategories() {
   static const std::vector<Category> categories = {
       {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},

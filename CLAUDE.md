@@ -304,6 +304,10 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   switchable, in case people dislike one or it glitches: give new features
   a switch there. Flashlight (51, Utilities) forces 100% brightness through
   `Pattern::wantsFullBrightness()`.
+  A menu holds at most `MenuScreen::kMaxItems` (24) rows: the home menu is
+  the Clock, every category and Settings, so 22 categories at most. Update
+  25 pushed it to 17 with a 16-row limit and Settings silently vanished
+  (fixed in update 30); check the bottom of every list after adding rows.
 - The phone page saves itself for use with no signal: `web/phone/sw.js`
   (network first with a 3 s timeout, else the kept copy), plus
   `manifest.webmanifest` and two icons for Add to Home screen. Untested in
@@ -443,3 +447,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-09 | Dusty, a pet on the watch (update 27) | 71.3% | 41.7% |
 | 2026-12-09 | Dusty redrawn as a glowing, per-pixel dust moth (update 28) | 71.8% | 41.8% |
 | 2026-12-09 | Crew numbers mapped to shared ones; visualizers build trimmed to 43.7% / 12.8% (update 29) | 71.8% | 41.8% |
+| 2026-12-09 | Menus hold 24 rows (Settings back on home), crew reset mapped (update 30); visualizers 43.9% / 12.8% | 72.0% | 41.8% |

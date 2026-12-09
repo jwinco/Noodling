@@ -17,6 +17,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-09 | 27 Dusty (cartoon) | 71.3% | 41.7% | not recorded | not recorded |
 | 2026-12-09 | 28 Dusty (glowing) | 71.8% (235,356 B) | 41.8% (2,740,623 B) | 57.2% (187,532 B) | 28.6% (1,871,523 B) |
 | 2026-12-09 | 29 crew numbers, trimmed visualizers build | 71.8% (235,356 B) | 41.8% (2,740,703 B) | 43.7% (143,324 B) | 12.8% (837,847 B) |
+| 2026-12-09 | 30 menus hold 24 rows, crew reset mapped | 72.0% (236,028 B) | 41.8% (2,740,831 B) | 43.9% (143,996 B) | 12.8% (837,823 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):
