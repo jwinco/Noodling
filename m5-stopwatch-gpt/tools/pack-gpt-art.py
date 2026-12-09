@@ -79,9 +79,10 @@ with temporary.open("w", encoding="utf-8") as out:
         with Image.open(ROOT / "artwork" / source) as master:
             master = master.convert("RGB")
             for name, crop, size in entries:
+                out.write("\n")
                 palette, indices = texture(master, crop, size, name == "slate")
                 array(out, f"{name}Palette", "uint16_t", palette, 4)
                 array(out, f"{name}Indices", "uint8_t", indices, 2)
-                out.write(f"const Texture {name}{{{size[0]}, {size[1]}, {name}Indices, {name}Palette}};\n\n")
+                out.write(f"const Texture {name}{{{size[0]}, {size[1]}, {name}Indices, {name}Palette}};\n")
 
 temporary.replace(OUTPUT)
