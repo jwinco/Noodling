@@ -13,6 +13,47 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 28 - 9 December 2026: Dusty, reborn as a glowing dust moth
+
+Guide: [guide-history/Party-Puck-Guide-update-28.pdf](guide-history/Party-Puck-Guide-update-28.pdf)
+
+**New**
+- Dusty has a new body, painted pixel by pixel for the OLED instead of
+  drawn as a flat cartoon: a fluffy, glowing playa dust moth. Its fur is lit
+  like a real ball of fluff, warm amber at the heart and violet toward
+  glowing tips that slowly shift colour. Its eyes are big, deep and glossy,
+  with real highlights and fibres in the iris.
+- Cute at first glance, then a little off: the eyes don't match (one teal,
+  one amber) and one wanders off now and then; every so often it blinks
+  sideways with a milky inner lid; its legs have one joint too many; its
+  wings have staring eyespots; and sometimes it smiles with far too many
+  tiny teeth.
+- Its eyes follow your finger.
+- **Stroke** it and it purrs: it squints, blushes, and ripples run through
+  its fur. Stroking never gets you nipped.
+- **Tilt** the watch and it walks to the low side; **shake** it and its eyes
+  spin.
+- With music it dances: a steady sway and fluttering wings, with fur tips,
+  antennae and pupils flaring on the beat. In a quiet room it dozes off,
+  eyes closed to curved lashes.
+- Back after an hour or more away, it hops about and says "you came back".
+- New stages: Grub (no wings yet), **Dust Moth** (wings and feathery
+  antennae) and Elder (silver fur, long antennae, a third eye on its cheek).
+- The care buttons now appear when you tap the space around it, so the pet
+  has the screen to itself; the four meters stay as faint arcs at the top.
+- Simulator: `STOPWATCH_PRESS` can stroke the screen
+  (`S<x0>/<y0>/<x1>/<y1>`), for recording petting.
+
+**Changed**
+- Neglect now makes it sulk (matted fur, a heavier lid, more nipping)
+  rather than look grim; "Gremlin" is now "Dust Moth".
+- New GIFs; the update 27 cartoon GIFs are kept in
+  `previews/totem-os/dusty-update-27-cartoon/`.
+- RAM goes from 71.3% to 71.8%.
+
+**Fixed**
+- Nothing broken this time.
+
 ## Update 27 - 9 December 2026: Dusty, a pet on the watch
 
 Guide: [guide-history/Party-Puck-Guide-update-27.pdf](guide-history/Party-Puck-Guide-update-27.pdf)

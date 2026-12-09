@@ -6,16 +6,23 @@
 #include "os/AppKit.h"
 #include "patterns/Pattern.h"
 
-// Dusty: a pet that lives on the watch. A scruffy, slightly-off playa dust
-// gremlin with mismatched bloodshot eyes, a crooked antenna whose light
-// flashes on the beat, cracked goggles and patchy fur. It hatches from a
-// dusty egg (tap it five times), grows from Grub to Gremlin to Elder (a third
-// eye, a beard), and needs food, water, sleep and fun; it gets thirsty
-// fastest. Music keeps it entertained, and it sways and squashes to the beat.
-// Tap it to pet it (sometimes it bites). Shake the watch and it gets dizzy.
-// It never dies: left alone for long it goes feral (flies, wild fur, more
-// biting) until it is looked after again. Its life is in fx/critter.h; it is
-// saved on the watch, and time away is caught up from the clock.
+// Dusty: a pet that lives on the watch. A fluffy, glowing playa dust moth,
+// painted pixel by pixel for the OLED: a fur ball lit from above with
+// glowing, colour-shifting fur tips, huge glossy eyes with real highlights,
+// feathery antennae and little moth wings. Cute at first glance, then a
+// little off: its eyes don't match and one wanders, now and then it blinks
+// sideways with a milky inner lid, its legs have one joint too many, and
+// sometimes it smiles with far too many tiny teeth.
+//
+// It hatches from an egg (tap it five times) and grows from Grub to Dust Moth
+// to Elder. Its eyes follow your finger; stroke it and it purrs, its fur
+// rippling; tap it to pet it (now and then it nips). Tilt the watch and it
+// walks to the low side; shake it and it gets dizzy. Music makes it dance:
+// a steady sway and fluttering wings, with its fur tips, antennae and pupils
+// flaring on the beat. Left in quiet it dozes off. Coming back after a while
+// away, it greets you. Tap the space around it for its care buttons (feed,
+// water, play, sleep). Its life is in fx/critter.h; it saves itself on the
+// watch and catches up the time away from the clock.
 class DustyPattern : public Pattern {
  public:
   const char* name() const override { return "Dusty"; }
@@ -28,24 +35,51 @@ class DustyPattern : public Pattern {
   void catchUp(const FrameInfo& frame);
   void save();
   void react(fx::CritterReaction r);
+  void handleTouch(const FrameInfo& frame, float cx, float cy, float R, float bx, float by, float rb);
   void drawMeters(M5Canvas& c, float cx, float cy, float R);
+  void drawButtons(M5Canvas& c, float cx, float cy, float R, float pulse);
   void drawEgg(M5Canvas& c, float x, float y, float r, float pulse);
-  void drawCritter(M5Canvas& c, float x, float y, float r, float pulse);
-  void drawEye(M5Canvas& c, float x, float y, float r, float pulse, float lid, float blink, bool bloodshot,
-               float gazeX, float gazeY);
+  void drawWings(M5Canvas& c, float x, float y, float rb, float pulse);
+  void drawLegs(M5Canvas& c, float x, float y, float rb);
+  void drawFur(M5Canvas& c, float x, float y, float rb, float pulse);
+  void drawEye(M5Canvas& c, float x, float y, float er, float pulse, float irisHue, float gazeX, float gazeY,
+               float lid, float membrane, bool innerOnRight);
+  void drawFace(M5Canvas& c, float x, float y, float rb, float pulse);
+  void drawAntennae(M5Canvas& c, float x, float y, float rb, float pulse);
+  void drawMotes(M5Canvas& c, float x, float y, float rb, float pulse);
 
   fx::BeatTracker beat_;
   fx::ShakeMeter shake_;
   os::Touches touches_;
   float time_ = 0.0f;
+  float dt_ = 0.0f;
   float sinceBeat_ = 99.0f;
-  float dizzy_ = 0.0f;       // seconds left of being dizzy
-  float reaction_ = 0.0f;    // seconds left of showing the last reaction
+  float dizzy_ = 0.0f;      // seconds left of being dizzy
+  float reaction_ = 0.0f;   // seconds left of showing the last reaction
   fx::CritterReaction last_ = fx::CritterReaction::None;
   float hatchBurst_ = 0.0f;  // seconds since hatching, while the shell flies
   float sinceSave_ = 0.0f;
   float mutterAt_ = 0.0f;
   uint32_t mutter_ = 0;
-  float blinkL_ = 0.0f, blinkR_ = 0.0f, blinkTop_ = 0.0f;  // seconds until each eye next blinks
-  float wobble_ = 0.0f;      // the egg's or body's jolt from a tap
+  float wobble_ = 0.0f;     // a jolt from a tap, dying away
+  float hud_ = 0.0f;        // seconds left of showing the care buttons
+  float posX_ = 0.0f, velX_ = 0.0f;  // walking to the low side, pixels from the middle
+  float stride_ = 0.0f;     // walking phase
+  float gazeX_ = 0.0f, gazeY_ = 0.0f;  // where it looks, -1 to 1
+  float lookAt_ = 0.0f;     // seconds left of looking at a finger
+  float lookX_ = 0.0f, lookY_ = 0.0f;
+  float strokeLen_ = 0.0f;  // how far a finger has stroked it, pixels
+  float happy_ = 0.0f;      // 0 to 1, after stroking: eyes squint, fur ripples
+  float rippleAt_ = 0.0f;   // the angle the last stroke ran past
+  float idle_ = 0.0f;       // seconds with no touch and no music
+  float doze_ = 0.0f;       // 0 awake to 1 dozing
+  float greet_ = 0.0f;      // seconds left of greeting you back
+  float blinkAt_ = 2.0f, blinkT_ = -1.0f;   // next blink, and how far into one
+  float lazyAt_ = 5.0f;     // when the wandering eye next drifts
+  float lazy_ = 0.0f;
+  float membraneAt_ = 9.0f, membraneT_ = -1.0f;  // the sideways inner-lid blink
+  float grinAt_ = 25.0f, grin_ = 0.0f;           // the too-many-teeth smile
+  float flutter_ = 0.0f;    // wing phase
+  float wingsOpen_ = 0.0f;  // 0 folded to 1 open
+  int prevX_ = -1, prevY_ = -1;
 };

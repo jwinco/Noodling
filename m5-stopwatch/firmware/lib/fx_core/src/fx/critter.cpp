@@ -19,7 +19,7 @@ constexpr float kSleepFills = 2.0f * kHour;
 constexpr float kMusicFills = 1.0f * kHour;
 
 constexpr float kGrubUntil = 6.0f * kHour;
-constexpr float kGremlinUntil = 72.0f * kHour;
+constexpr float kMothUntil = 72.0f * kHour;
 
 float clamp01(float v) { return v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v); }
 
@@ -82,7 +82,7 @@ void critterPass(Critter& c, float seconds, float music) {
 CritterStage critterStage(const Critter& c) {
   if (!c.hatched) return CritterStage::Egg;
   if (c.age < kGrubUntil) return CritterStage::Grub;
-  if (c.age < kGremlinUntil) return CritterStage::Gremlin;
+  if (c.age < kMothUntil) return CritterStage::Moth;
   return CritterStage::Elder;
 }
 
@@ -162,6 +162,14 @@ CritterReaction critterPet(Critter& c) {
   return CritterReaction::Purr;
 }
 
+CritterReaction critterStroke(Critter& c) {
+  if (!c.hatched) return CritterReaction::None;
+  c.fun = clamp01(c.fun + 0.04f);
+  c.neglect -= 0.03f * kHour;
+  if (c.neglect < 0.0f) c.neglect = 0.0f;
+  return CritterReaction::Purr;
+}
+
 CritterReaction critterSleep(Critter& c) {
   if (!c.hatched) return CritterReaction::None;
   if (c.asleep) {
@@ -181,19 +189,19 @@ namespace {
 constexpr const char* kContent[] = {
     "I am 40% dust",
     "I saw the Man blink",
-    "my teeth are full of playa",
-    "who took my other sock",
-    "the dust speaks to me",
+    "I counted your blinks",
+    "the dust whispers your name",
     "I licked an art car",
     "is this a dream or a burn",
     "the bass is my mother",
-    "I traded my tail for a bracelet",
+    "I love you. I think.",
     "don't tell the rangers",
-    "kick drum = heartbeat",
-    "I have opinions about domes",
-    "radical self-reliance, but feed me",
+    "I can hear the lamps",
+    "I have so many teeth (secret)",
+    "I ate a moonbeam",
     "the moon owes me money",
     "I live in your pocket now",
+    "you smell like sunscreen",
 };
 constexpr const char* kHungry[] = {
     "feed me a sequin",
@@ -222,11 +230,11 @@ constexpr const char* kBored[] = {
     "I've counted every dust grain",
 };
 constexpr const char* kFeral[] = {
-    "I've gone feral",
+    "I'm fine. I'm FINE.",
     "I live under the porta-potties now",
     "who are you",
     "the dust raised me",
-    "I bite. it's my whole thing",
+    "I nip now. it's my thing",
 };
 constexpr const char* kAsleep[] = {"zzz", "zzz... bass...", "zzz... burrito...", "zzz... the Man..."};
 constexpr const char* kGrub[] = {
@@ -263,7 +271,7 @@ const char* critterStageName(CritterStage s) {
   switch (s) {
     case CritterStage::Egg: return "Egg";
     case CritterStage::Grub: return "Grub";
-    case CritterStage::Gremlin: return "Gremlin";
+    case CritterStage::Moth: return "Dust Moth";
     case CritterStage::Elder: return "Elder";
   }
   return "";

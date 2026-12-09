@@ -3,14 +3,15 @@
 #include <cstddef>
 #include <cstdint>
 
-// Dusty, the pet that lives on the watch: a scruffy playa dust gremlin. This
-// is its life, with no drawing: what it needs, how fast it gets hungry,
-// thirsty, tired and bored, what each kind of care does, how it grows up, and
-// what it mutters. It never dies; left alone too long it goes feral, and care
-// brings it back.
+// Dusty, the pet that lives on the watch: a fluffy, glowing playa dust moth,
+// cute at first glance and a little off. This is its life, with no drawing:
+// what it needs, how fast it gets hungry, thirsty, tired and bored, what each
+// kind of care does, how it grows up, and what it mutters. It never dies;
+// left alone too long it sulks (goes "feral": matted fur, more nipping), and
+// care brings it back.
 namespace fx {
 
-enum class CritterStage : uint8_t { Egg, Grub, Gremlin, Elder };
+enum class CritterStage : uint8_t { Egg, Grub, Moth, Elder };
 
 enum class CritterMood : uint8_t { Content, Hungry, Thirsty, Sleepy, Bored, Feral, Asleep };
 
@@ -65,6 +66,8 @@ CritterReaction critterPlay(Critter& c);
 CritterReaction critterPet(Critter& c);
 // Puts it to bed, or wakes it.
 CritterReaction critterSleep(Critter& c);
+// A stroke along its fur: it always likes that (no biting), a little.
+CritterReaction critterStroke(Critter& c);
 
 // What it ate last (critterFeed picks one): "half a burrito", "a sequin"...
 const char* critterLastFood(const Critter& c);
@@ -72,7 +75,7 @@ const char* critterLastFood(const Critter& c);
 // Something it mutters, for its mood; `n` picks one of several.
 const char* critterSays(CritterMood mood, CritterStage stage, uint32_t n);
 
-// The stage's name: "Egg", "Grub", "Gremlin", "Elder".
+// The stage's name: "Egg", "Grub", "Dust Moth", "Elder".
 const char* critterStageName(CritterStage s);
 
 // Saves it as one line of text (with `now`, the time in seconds since 1970,

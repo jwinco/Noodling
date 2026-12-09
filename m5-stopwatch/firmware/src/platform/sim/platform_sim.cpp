@@ -240,11 +240,12 @@ lgfx::LGFX_Device& display() { return simDisplay(); }
 
 // STOPWATCH_PRESS="<seconds>:<what>,...": presses at those times after start,
 // for recording the menus. <what> is B or A (a short press), HB or HA (a
-// hold), AB (both held for the help button), T<x>/<y> (a tap there) or
-// L<x>/<y> (a finger held there).
+// hold), AB (both held for the help button), T<x>/<y> (a tap there),
+// L<x>/<y> (a finger held there) or S<x0>/<y0>/<x1>/<y1> (a finger stroking
+// back and forth between two points for 2 seconds, as when petting).
 struct ScriptedPress {
   float at;
-  char what[16];
+  char what[24];
 };
 
 void scriptedInput(Input* input) {
@@ -257,8 +258,8 @@ void scriptedInput(Input* input) {
     const char* text = std::getenv("STOPWATCH_PRESS");
     while (text != nullptr && *text != '\0') {
       ScriptedPress p = {};
-      char what[16] = "";
-      if (std::sscanf(text, "%f:%15[^,]", &p.at, what) == 2) {
+      char what[24] = "";
+      if (std::sscanf(text, "%f:%23[^,]", &p.at, what) == 2) {
         std::snprintf(p.what, sizeof(p.what), "%s", what);
         presses.push_back(p);
       }
@@ -271,12 +272,19 @@ void scriptedInput(Input* input) {
     const bool hold = p.what[0] == 'H';
     const bool both = std::strcmp(p.what, "AB") == 0;
     const bool longTouch = p.what[0] == 'L';
-    const float length = both ? 2.3f : (longTouch ? 1.3f : (hold ? 0.9f : 0.12f));
+    const bool stroke = p.what[0] == 'S';
+    const float length = both ? 2.3f : (stroke ? 2.0f : (longTouch ? 1.3f : (hold ? 0.9f : 0.12f)));
     if (now < p.at || now > p.at + length) continue;
     const char key = hold ? p.what[1] : p.what[0];
     if (key == 'B' || both) input->buttonB = true;
     if (key == 'A' || both) input->buttonA = true;
-    int x = 0, y = 0;
+    int x = 0, y = 0, x1 = 0, y1 = 0;
+    if (stroke && std::sscanf(p.what + 1, "%d/%d/%d/%d", &x, &y, &x1, &y1) == 4) {
+      const float k = 0.5f - 0.5f * std::cos((now - p.at) * 6.2831853f / 0.8f);  // there and back every 0.8 s
+      input->touching = true;
+      input->touchX = static_cast<int>(x + (x1 - x) * k);
+      input->touchY = static_cast<int>(y + (y1 - y) * k);
+    }
     if ((key == 'T' || key == 'L') && std::sscanf(p.what + 1, "%d/%d", &x, &y) == 2) {
       input->touching = true;
       input->touchX = x;

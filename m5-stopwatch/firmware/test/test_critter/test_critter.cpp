@@ -46,7 +46,7 @@ static void test_it_gets_thirsty_first() {
 static void test_it_grows_up() {
   Critter c = hatched();
   critterPass(c, 7 * 3600.0f);
-  TEST_ASSERT_EQUAL(static_cast<int>(CritterStage::Gremlin), static_cast<int>(critterStage(c)));
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterStage::Moth), static_cast<int>(critterStage(c)));
   critterPass(c, 72 * 3600.0f);
   TEST_ASSERT_EQUAL(static_cast<int>(CritterStage::Elder), static_cast<int>(critterStage(c)));
 }
@@ -67,6 +67,15 @@ static void test_neglect_makes_it_feral_and_care_brings_it_back() {
     critterPass(c, 3600.0f);
   }
   TEST_ASSERT_FALSE(critterFeral(c));
+}
+
+static void test_stroking_never_bites() {
+  Critter c = hatched();
+  c.neglect = kCritterFeral * 1.5f;
+  for (int i = 0; i < 200; ++i) {
+    TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Purr), static_cast<int>(critterStroke(c)));
+  }
+  TEST_ASSERT_FALSE(critterFeral(c));  // enough strokes bring it round
 }
 
 static void test_it_never_dies() {
@@ -155,6 +164,7 @@ int main(int, char**) {
   RUN_TEST(test_it_gets_thirsty_first);
   RUN_TEST(test_it_grows_up);
   RUN_TEST(test_neglect_makes_it_feral_and_care_brings_it_back);
+  RUN_TEST(test_stroking_never_bites);
   RUN_TEST(test_it_never_dies);
   RUN_TEST(test_sleep_restores_it_and_it_wakes_itself);
   RUN_TEST(test_feeding_it_asleep_wakes_it_cross);
