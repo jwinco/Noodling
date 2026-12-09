@@ -1,0 +1,84 @@
+name: Party Puck GPT CI
+on:
+  push:
+    branches: [gpt-party-puck]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: m5-stopwatch-gpt/firmware
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
+      - run: pip install -r tools/requirements.txt
+      - run: pio test -e test
+      - run: pio run -e sim
+      - run: pio run -e sim-visualizers
+      - name: Headless smoke test
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+          STOPWATCH_SHOT: frame.bmp
+        run: .pio/build/sim/program
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gpt-simulator-smoke-test
+          path: m5-stopwatch-gpt/firmware/frame.bmp
+          if-no-files-found: error
+  firmware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      - name: Build both device variants and report storage
+        run: |
+          set -o pipefail
+          pio run -e stopwatch | tee full-build.log
+          pio run -e stopwatch-visualizers | tee visualizers-build.log
+      - name: Collect firmware
+        run: |
+          mkdir -p firmware-out/full firmware-out/visualizers
+          cp .pio/build/stopwatch/{firmware,bootloader,partitions}.bin firmware-out/full/
+          cp .pio/build/stopwatch-visualizers/{firmware,bootloader,partitions}.bin firmware-out/visualizers/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gpt-firmware-build-logs
+          path: m5-stopwatch-gpt/firmware/*-build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gpt-firmware
+          path: m5-stopwatch-gpt/firmware/firmware-out/
+          if-no-files-found: error
+  windows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64-posix zip
+      - run: pip install -r tools/requirements.txt
+      - name: Build independent Windows simulators
+        working-directory: m5-stopwatch-gpt
+        run: |
+          rm -f windows-simulator/Stopwatch-Simulator-Windows.zip windows-simulator/Stopwatch-Visualizers-Windows.zip
+          bash tools/build-windows-sim.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gpt-windows-simulators
+          path: m5-stopwatch-gpt/windows-simulator/*.zip
+          if-no-files-found: error
