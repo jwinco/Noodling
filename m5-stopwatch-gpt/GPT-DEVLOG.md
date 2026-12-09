@@ -8,3 +8,6 @@
 - Owner wants premium OLED true-black negative space, independent articulated motion, non-canned autonomous screensaver-like behavior, and an interactive original pet. Preserve existing beat rules and non-musical safety/wellness exceptions. New specs in GPT-LIVING-ART and GPT-FLAGSHIP-MOTION.
 - Build pipeline uploads firmware, build logs, Windows simulators and smoke frame. The copied baseline ZIPs and PDF are not GPT outputs. Need native-resolution preview and runtime instrumentation.
 - Next engineering tasks: isolate stripped build memory, audit crew reset/follow/phone paths, implement shared bounded movement and asset cache, build Pelagic/Puckling, upgrade Bardo with detailed artwork. Verify in CI, inspect actual motion, report storage.
+
+## Experiment 2 - 2026-12-08
+Pelagic (83): first autonomous jellyfish procedural prototype, reusable bounded steering, eight 13-node trailing chains, independently moving bell and organs, touch attraction, local music accents. No bitmap asset integration yet. Full-only registration guards for GPT patterns address stripped memory regression; crew reset maps local IDs to original equivalents (Pelagic -> Healing Aura 19). CI and mixed-peer testing pending. No physical test or visual inspection yet.

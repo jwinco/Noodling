@@ -621,3 +621,8 @@ draws the Windows simulator's window. NimBLE-Arduino (h2zero, Apache 2.0
 licence) runs the watch's Bluetooth. ESP Web Tools (Nabu Casa, Apache 2.0)
 runs the installer page. Flight positions: adsb.lol (ODbL).
 
+
+## Experiment 2 update
+
+## Experiment 2 - 2026-12-08
+Pelagic (83): first autonomous jellyfish procedural prototype, reusable bounded steering, eight 13-node trailing chains, independently moving bell and organs, touch attraction, local music accents. No bitmap asset integration yet. Full-only registration guards for GPT patterns address stripped memory regression; crew reset maps local IDs to original equivalents (Pelagic -> Healing Aura 19). CI and mixed-peer testing pending. No physical test or visual inspection yet.

@@ -23,3 +23,5 @@ Full experiment delta +5568 RAM/+4028 flash. Stripped +5568 RAM/+3668 flash. Ful
 
 ## Required record per firmware change
 Date, commit, build run, both variants RAM and flash exact bytes/% and deltas, asset footprint, test outcome, runtime metrics or explicitly unmeasured, regression decision. Reconcile pending CI at next check. Actual runtime values currently unknown. Use GitHub job logs rather than compressed artifact ZIP size.
+
+Experiment 2: pending CI measurements. Pelagic chain coordinates are 8 x 13 x 8 = 832 bytes of state, excluding tracker, steering and other members. No per-frame heap allocation in new source. Stripped registry guards intended to remove both GPT objects; verify actual compiler output.

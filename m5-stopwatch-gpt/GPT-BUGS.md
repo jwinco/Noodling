@@ -14,3 +14,5 @@ Status labels: confirmed issue, observed warning, suspected risk, pending valida
 | GPT-008 | Planned | High quality artwork pipeline and living movement not implemented; avoid representing concepts as completed features. | Native-res animation A/B, actual device memory/performance and visual review. |
 
 Source: [baseline firmware log](https://github.com/jwinco/Noodling/actions/runs/48192268781/job/147922884451), [experiment firmware log](https://github.com/jwinco/Noodling/actions/runs/48192562427/job/147923897978).
+
+Experiment 2: GPT-001 registration guard implemented, awaiting measured build; GPT-002 reset mapping corrected, still needs mixed-peer tests. GPT-009: Pelagic 83 procedural appearance, touch, tentacle continuity and frame rate require actual preview and hardware validation.

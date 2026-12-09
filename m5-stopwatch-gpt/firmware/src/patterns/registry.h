@@ -45,10 +45,12 @@ constexpr size_t kBardoShow = 79;    // update 22, for Molly
 constexpr size_t kFaultlineShow = 80;
 constexpr size_t kLivingFaultlineShow = 81;
 constexpr size_t kBardoGPTShow = 82;
+constexpr size_t kPelagicGPTShow = 83;
 
 // GPT-only visuals advertise the original equivalent on the crew radio.
 constexpr size_t crewPatternId(size_t index) {
-  return index == kBardoGPTShow ? kBardoShow : index;
+  return index == kBardoGPTShow ? kBardoShow :
+         index == kPelagicGPTShow ? 19 : index;  // Healing Aura: compatible fallback
 }
 
 // A group of apps in the Totem OS menu. Its apps are indices into
