@@ -20,6 +20,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-09 | 30 menus hold 24 rows, crew reset mapped | 72.0% (236,028 B) | 41.8% (2,740,831 B) | 43.9% (143,996 B) | 12.8% (837,823 B) |
 | 2026-12-10 | 31 welcome, patterns and App in PSRAM, fast drawing | 28.7% (93,940 B) | 41.9% (2,742,767 B) | 12.0% (39,460 B) | 12.9% (845,463 B) |
 | 2026-12-10 | 32 Dusty remembers you (bond, tickle, hearts, resume) | 28.7% (93,972 B) | 41.9% (2,745,875 B) | 12.0% (39,460 B) | 12.9% (845,463 B) |
+| 2026-12-10 | 33 Snowman Globe | 28.7% (93,988 B) | 42.1% (2,756,423 B) | 12.0% (39,460 B) | 12.9% (845,463 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

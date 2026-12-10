@@ -4,6 +4,14 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-10
+- Update 33: Snowman Globe. Snow in the water is kept flake by flake;
+  settled snow on a 6 px grid of cells (3 flakes each) that slides like
+  sand, plus a rare sideways slump on heaps so piles spread flatter than
+  sand. Shake lifts cells with a chance proportional to the shake; the
+  swirl's energy grows with it and fades over about 2.6 s. Flakes only
+  stick once the swirl is weak, so they bounce off while it's stirred. A
+  flake buried by a growing pile settles in the cell above or climbs out.
+  Host CPU about the same as Justin's Plasma.
 - Update 32: the owner wants the pet "cuter and more interactive", with a
   memory so it doesn't restart each time you leave. Pattern objects live as
   long as the app, so resuming is just not resetting in `begin()` when the

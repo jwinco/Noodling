@@ -262,6 +262,12 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `xmas.h` (drawing helpers). Lump of Coal (75) is `PotatoPattern(true)`. Ho Ho Ho's (76, update 20,
   `RampageShows3.cpp`) is a light show added after the apps; it is first in
   Naughty Lights. Leg Lamp (77, update 21) is in `RampageShows3.cpp` too.
+  **Snowman Globe** (93, update 33, first in Naughty Lights,
+  `src/patterns/SnowmanGlobePattern`) is the owner's idea: a snowman with a
+  scarf, snow that swirls in proportion to the shake, settles slowly and
+  piles up (on the floor, hat, shoulders; slides when tilted). Physics in
+  `fx/snowglobe.h` (tested). Not to be confused with Snow Globe Rave (61),
+  whose snow follows the kick. Crew radio sends it as 7, Tumble.
 - **New Year's Eve** (update 21): the New Year app (78, Festival,
   `src/patterns/newyear/`) counts down to midnight on 1 January from the
   watch's clock, then celebrates for the first hour (`fx/newyear.h`,
@@ -470,3 +476,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-09 | Menus hold 24 rows (Settings back on home), crew reset mapped (update 30); visualizers 43.9% / 12.8% | 72.0% | 41.8% |
 | 2026-12-10 | Welcome screen, patterns and App in PSRAM, fast drawing (update 31); visualizers 12.0% / 12.9% | 28.7% | 41.9% |
 | 2026-12-10 | Dusty remembers you: bond, tickle, hearts, resume (update 32); visualizers 12.0% / 12.9% | 28.7% | 41.9% |
+| 2026-12-10 | Snowman Globe (update 33); visualizers 12.0% / 12.9% | 28.7% | 42.1% |

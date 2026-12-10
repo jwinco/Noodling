@@ -30,6 +30,9 @@ the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
   friend, bestie), counts of pets/tickles/meals/games, tickling, hearts,
   warmer greetings, and it resumes where it was if you return within 10
   minutes. Save line `c2` (`fx/critter.h`), older `c1` saves still load.
+- Update 33: Snowman Globe (93), sent on the crew radio as 7 (Tumble).
+  Snow physics in `fx/snowglobe.h` (tested). Not the same as the shared
+  Snow Globe Rave (61).
 
 ## Pattern numbers and the crew radio (important)
 

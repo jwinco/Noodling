@@ -219,6 +219,7 @@ hits on the kick.
 
 | # | Light show | On the beat |
 |---|---|---|
+| 93 | [Snowman Globe](previews/santa-rampage/93-snowman-globe.gif) | A snowman in a red scarf and top hat inside a glass globe. Shake the watch: the snow flies up and swirls, more the harder you shake, his scarf streaming in the current; then it drifts down slowly and piles up on the floor, his hat and his shoulders. Tilt it and the pile slides; tap the glass to stir it. On the beat the flakes glint and the lights at his feet blink (update 33). |
 | 76 | [Ho Ho Ho's](previews/santa-rampage/ho-ho-hos.gif) | "I DO IT FOR MY HO HO HO'S", each HO jumping on its beat, then every four beats it flips to Santa in shades dancing: raise the roof, knee up, hips swaying, "HO!" on the kick. And back. |
 | 77 | [Leg Lamp](previews/santa-rampage/leg-lamp.gif) | A fishnet leg lamp in a black heel under a fringed shade, glowing warm on every kick, its shade swaying in time and the fringe swinging. Every eight beats it becomes a kickline of four lamps doing the can-can, alternate legs on alternate beats. It's a major award. |
 | 58 | [Dick in a Box](previews/santa-rampage/dick-in-a-box.gif) | A red present with a gold bow bouncing on the kick, little presents going round. Every eighth beat the lid blows off and the gift pops out, censored, with "DICK IN A BOX" in lights. |

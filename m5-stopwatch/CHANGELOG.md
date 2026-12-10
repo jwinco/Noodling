@@ -13,6 +13,30 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 33 - 10 December 2026: Snowman Globe
+
+Guide: [guide-history/Party-Puck-Guide-update-33.pdf](guide-history/Party-Puck-Guide-update-33.pdf)
+
+**New**
+- Snowman Globe (93, first in Naughty Lights): a snowman in a red scarf and
+  top hat inside a glass globe. Shake the watch and the snow flies up and
+  swirls, more the harder you shake; then it drifts down slowly (about 15
+  seconds) and piles up on the floor, on his hat brim and on his
+  shoulders, like a real snow globe. Tilt the watch and the pile slides to
+  the low side. Tap the glass to stir it a little. His scarf streams in the
+  swirl, he blinks and now and then waves. On the beat the falling flakes
+  glint and the string of lights at his feet blinks; the beat never moves
+  the snow. Leave and come back and the snow is just as you left it.
+
+**Changed**
+- On the crew radio Snowman Globe goes out as Justin's Tumble, the
+  nearest shared show.
+
+**Fixed**
+- Nothing new to fix.
+
+---
+
 ## Update 32 - 10 December 2026: Dusty remembers you
 
 Guide: [guide-history/Party-Puck-Guide-update-32.pdf](guide-history/Party-Puck-Guide-update-32.pdf)
