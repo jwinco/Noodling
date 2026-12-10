@@ -26,18 +26,19 @@ bool crewOn = false;
 bool wifiWanted = false;
 constexpr uint8_t kCrewChannel = 1;
 
-void radioUpdate() {
+bool radioUpdate() {
   if (crewOn || wifiWanted) {
     if (WiFi.getMode() != WIFI_STA) {
-      WiFi.mode(WIFI_STA);
-      esp_wifi_set_ps(WIFI_PS_NONE);  // hear the crew between beacons
+      if (!WiFi.mode(WIFI_STA)) return false;
+      if (esp_wifi_set_ps(WIFI_PS_NONE) != ESP_OK) return false;  // hear the crew between beacons
     }
     if (!wifiWanted && WiFi.status() != WL_CONNECTED) {
-      esp_wifi_set_channel(kCrewChannel, WIFI_SECOND_CHAN_NONE);
+      if (esp_wifi_set_channel(kCrewChannel, WIFI_SECOND_CHAN_NONE) != ESP_OK) return false;
     }
   } else if (WiFi.getMode() != WIFI_OFF) {
-    WiFi.mode(WIFI_OFF);
+    if (!WiFi.mode(WIFI_OFF)) return false;
   }
+  return true;
 }
 
 // ---------------------------------------------------------------- the crew ---
@@ -153,18 +154,32 @@ namespace platform {
 bool crewStart() {
   if (crewOn) return true;
   crewOn = true;
-  radioUpdate();
+  if (!radioUpdate()) {
+    crewOn = false;
+    radioUpdate();
+    return false;
+  }
   if (esp_now_init() != ESP_OK) {
     crewOn = false;
     radioUpdate();
     return false;
   }
-  esp_now_register_recv_cb(onCrewPacket);
+  if (esp_now_register_recv_cb(onCrewPacket) != ESP_OK) {
+    esp_now_deinit();
+    crewOn = false;
+    radioUpdate();
+    return false;
+  }
   esp_now_peer_info_t peer = {};
   std::memcpy(peer.peer_addr, kBroadcast, 6);
   peer.channel = 0;  // whatever channel the radio is on
   peer.ifidx = WIFI_IF_STA;
-  esp_now_add_peer(&peer);
+  if (esp_now_add_peer(&peer) != ESP_OK) {
+    esp_now_deinit();
+    crewOn = false;
+    radioUpdate();
+    return false;
+  }
   return true;
 }
 
