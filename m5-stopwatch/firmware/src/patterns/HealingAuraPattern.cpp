@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "fx/color.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -94,7 +95,7 @@ void HealingAuraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float x = cx_ + d * std::cos(m.angle);
     const float y = cy_ + d * std::sin(m.angle);
     const float light = (0.4f + 0.6f * (1.0f - m.distance)) * (0.7f + 0.3f * pulse);
-    canvas.fillSmoothCircle(x, y, 1.2f + 1.8f * (1.0f - m.distance), fx::hsv565(0.13f, 0.25f, light));
+    fastdraw::circle(canvas, x, y, 1.2f + 1.8f * (1.0f - m.distance), fx::hsv565(0.13f, 0.25f, light));
   }
-  canvas.fillSmoothCircle(cx_, cy_, radius * (0.05f + 0.04f * pulse), TFT_WHITE);
+  fastdraw::circle(canvas, cx_, cy_, radius * (0.05f + 0.04f * pulse), TFT_WHITE);
 }

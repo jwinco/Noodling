@@ -5,6 +5,7 @@
 #include <cstring>
 
 #include "patterns/PartyInfo.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 constexpr float kPi = 3.14159265f;
@@ -32,7 +33,7 @@ void PotatoPattern::drawPotato(M5Canvas& canvas, float x, float y, float size, f
                        static_cast<int>(size * 0.6f), os::hsv(0.0f, 0.0f, 0.13f));
     for (int i = 0; i < 5; ++i) {
       const float a = i * 1.3f;
-      canvas.drawWideLine(x + size * 0.1f * std::cos(a), y + size * 0.1f * std::sin(a), x + size * 0.6f * std::cos(a + 0.4f),
+      fastdraw::wideLine(canvas, x + size * 0.1f * std::cos(a), y + size * 0.1f * std::sin(a), x + size * 0.6f * std::cos(a + 0.4f),
                           y + size * 0.45f * std::sin(a + 0.4f), 2.0f + 3.0f * heat, os::hsv(0.02f, 1.0f, 0.4f + 0.6f * heat));
     }
     canvas.fillCircle(static_cast<int>(x - size * 0.3f), static_cast<int>(y - size * 0.3f), static_cast<int>(size * 0.08f) + 1,
@@ -118,7 +119,7 @@ void PotatoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
     for (int i = 0; i < 10; ++i) {
       const float a = i * 2 * kPi / 10 + time_ * 0.2f;
-      canvas.drawWideLine(cx + R * 0.12f * std::cos(a), cy - R * 0.38f + R * 0.12f * std::sin(a),
+      fastdraw::wideLine(canvas, cx + R * 0.12f * std::cos(a), cy - R * 0.38f + R * 0.12f * std::sin(a),
                           cx + R * (0.2f + 0.04f * pulse) * std::cos(a),
                           cy - R * 0.38f + R * (0.2f + 0.04f * pulse) * std::sin(a), 4.0f, os::hsv(0.08f, 0.9f, 1.0f));
     }

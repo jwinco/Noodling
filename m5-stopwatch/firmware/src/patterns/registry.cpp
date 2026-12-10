@@ -1,5 +1,10 @@
 #include "patterns/registry.h"
 
+#include <new>
+#include <utility>
+
+#include "platform/Platform.h"
+
 #include "patterns/AcidRingsPattern.h"
 #include "patterns/AkashicRecordsPattern.h"
 #include "patterns/AnalogVuPattern.h"
@@ -67,38 +72,48 @@
 #include "patterns/FaultlinePattern.h"
 #include "patterns/DustyPattern.h"
 
+
+// Every pattern lives in PSRAM, made once the first time the list is asked
+// for: together they would otherwise take over 100 KB of the internal RAM the
+// radios need (Tumble alone is 36 KB). Their code is unchanged.
+template <typename T, typename... Args>
+T& made(Args&&... args) {
+  void* memory = platform::allocLarge(sizeof(T), alignof(T));
+  return *new (memory) T(std::forward<Args>(args)...);
+}
+
 const std::vector<Pattern*>& allPatterns() {
-  static OrbitsPattern orbits;
-  static PlasmaPattern plasma;
-  static DiscoBallPattern discoBall;
-  static VuMeterPattern vuMeter;
-  static AnalogVuPattern analogVu;
-  static StarFieldPattern starField;
-  static NamePlinkoPattern namePlinko;
-  static TumblePattern tumble;
-  static MarbleMazePattern marbleMaze;
-  static WarpTunnelPattern warpTunnel;
-  static MandalaPattern mandala;
-  static AcidRingsPattern acidRings;
-  static FireworksPattern fireworks;
-  static SpiralVortexPattern spiralVortex;
-  static LaserFanPattern laserFan;
-  static SacredGeometryPattern sacredGeometry;
-  static RoseBloomPattern roseBloom;
-  static TripleMoonPattern tripleMoon;
-  static KundaliniPattern kundalini;
-  static HealingAuraPattern healingAura;
-  static AkashicRecordsPattern akashicRecords;
-  static GoldenSpiralPattern goldenSpiral;
-  static OrchidPattern orchid;
-  static SacredYoniPattern sacredYoni;
-  static InnerPortalPattern innerPortal;
-  static SriYantraPattern sriYantra;
-  static TheBurnPattern theBurn;
-  static BananaPattern banana;
-  static HotDogPattern hotDog;
-  static GateB14Pattern gateB14;
-  static EyePattern eye;
+  static OrbitsPattern& orbits = made<OrbitsPattern>();
+  static PlasmaPattern& plasma = made<PlasmaPattern>();
+  static DiscoBallPattern& discoBall = made<DiscoBallPattern>();
+  static VuMeterPattern& vuMeter = made<VuMeterPattern>();
+  static AnalogVuPattern& analogVu = made<AnalogVuPattern>();
+  static StarFieldPattern& starField = made<StarFieldPattern>();
+  static NamePlinkoPattern& namePlinko = made<NamePlinkoPattern>();
+  static TumblePattern& tumble = made<TumblePattern>();
+  static MarbleMazePattern& marbleMaze = made<MarbleMazePattern>();
+  static WarpTunnelPattern& warpTunnel = made<WarpTunnelPattern>();
+  static MandalaPattern& mandala = made<MandalaPattern>();
+  static AcidRingsPattern& acidRings = made<AcidRingsPattern>();
+  static FireworksPattern& fireworks = made<FireworksPattern>();
+  static SpiralVortexPattern& spiralVortex = made<SpiralVortexPattern>();
+  static LaserFanPattern& laserFan = made<LaserFanPattern>();
+  static SacredGeometryPattern& sacredGeometry = made<SacredGeometryPattern>();
+  static RoseBloomPattern& roseBloom = made<RoseBloomPattern>();
+  static TripleMoonPattern& tripleMoon = made<TripleMoonPattern>();
+  static KundaliniPattern& kundalini = made<KundaliniPattern>();
+  static HealingAuraPattern& healingAura = made<HealingAuraPattern>();
+  static AkashicRecordsPattern& akashicRecords = made<AkashicRecordsPattern>();
+  static GoldenSpiralPattern& goldenSpiral = made<GoldenSpiralPattern>();
+  static OrchidPattern& orchid = made<OrchidPattern>();
+  static SacredYoniPattern& sacredYoni = made<SacredYoniPattern>();
+  static InnerPortalPattern& innerPortal = made<InnerPortalPattern>();
+  static SriYantraPattern& sriYantra = made<SriYantraPattern>();
+  static TheBurnPattern& theBurn = made<TheBurnPattern>();
+  static BananaPattern& banana = made<BananaPattern>();
+  static HotDogPattern& hotDog = made<HotDogPattern>();
+  static GateB14Pattern& gateB14 = made<GateB14Pattern>();
+  static EyePattern& eye = made<EyePattern>();
 #ifdef TOTEM_VISUALIZERS_ONLY
   // Only the light shows. Leaving the rest unmentioned keeps their code,
   // buffers and paintings out of this build altogether.
@@ -112,59 +127,59 @@ const std::vector<Pattern*>& allPatterns() {
   static_assert(kLightShowCount == 31, "the visualizers build lists the light shows by hand");
   return shows;
 #else
-  static CrewPattern crew;
-  static EarGuardPattern earGuard;
-  static DanceScorePattern danceScore;
-  static SetTimesPattern setTimes;
-  static BoiseArrivalsPattern boiseArrivals;
-  static ClockPattern clock;
-  static BreathePattern breathe;
-  static MeditatePattern meditate;
-  static LostPattern lost;
-  static FindPattern find;
-  static MessagesPattern messages;
-  static TimersPattern timers;
-  static FunMeterPattern funMeter;
-  static BounceSeshPattern bounceSesh;
-  static StopwatchPattern stopwatch;
-  static TallyPattern tally;
-  static MegaBananaPattern megaBanana;
-  static SwarmPattern swarm;
-  static LighterPattern lighter;
-  static BeesPattern bees;
-  static FlashlightPattern flashlight;
-  static LeaderPattern leader;
-  static FirefliesPattern fireflies;
-  static HeartbeatPattern heartbeat;
-  static MoodRingPattern moodRing;
-  static ConstellationPattern constellation;
-  static PotatoPattern potato;
-  static BoxPattern box;
-  static OrnamentPattern ornament;
-  static YuleLogPattern yuleLog;
-  static SnowGlobePattern snowGlobe;
-  static LightStrandPattern lightStrand;
-  static CandyCanePattern candyCane;
-  static KrampusPattern krampus;
-  static GrinchHeartPattern grinchHeart;
-  static SweaterPattern sweater;
-  static BellyPattern belly;
-  static StampedePattern stampede;
-  static UnwrapPattern unwrap;
-  static RampagePattern rampage;
-  static NorthPolePattern northPole;
-  static MistletoePattern mistletoe;
-  static NaughtyMeterPattern naughtyMeter;
-  static DaresPattern dares;
-  static PotatoPattern coal(true);
-  static HoHoPattern hoHo;
-  static LegLampPattern legLamp;
-  static NewYearPattern newYear;
-  static BardoPattern bardo;
-  static FaultlinePattern faultline;
-  static FaultlinePattern livingFaultline(true);
-  static BardoReimaginedPattern bardoReimagined;
-  static DustyPattern dusty;
+  static CrewPattern& crew = made<CrewPattern>();
+  static EarGuardPattern& earGuard = made<EarGuardPattern>();
+  static DanceScorePattern& danceScore = made<DanceScorePattern>();
+  static SetTimesPattern& setTimes = made<SetTimesPattern>();
+  static BoiseArrivalsPattern& boiseArrivals = made<BoiseArrivalsPattern>();
+  static ClockPattern& clock = made<ClockPattern>();
+  static BreathePattern& breathe = made<BreathePattern>();
+  static MeditatePattern& meditate = made<MeditatePattern>();
+  static LostPattern& lost = made<LostPattern>();
+  static FindPattern& find = made<FindPattern>();
+  static MessagesPattern& messages = made<MessagesPattern>();
+  static TimersPattern& timers = made<TimersPattern>();
+  static FunMeterPattern& funMeter = made<FunMeterPattern>();
+  static BounceSeshPattern& bounceSesh = made<BounceSeshPattern>();
+  static StopwatchPattern& stopwatch = made<StopwatchPattern>();
+  static TallyPattern& tally = made<TallyPattern>();
+  static MegaBananaPattern& megaBanana = made<MegaBananaPattern>();
+  static SwarmPattern& swarm = made<SwarmPattern>();
+  static LighterPattern& lighter = made<LighterPattern>();
+  static BeesPattern& bees = made<BeesPattern>();
+  static FlashlightPattern& flashlight = made<FlashlightPattern>();
+  static LeaderPattern& leader = made<LeaderPattern>();
+  static FirefliesPattern& fireflies = made<FirefliesPattern>();
+  static HeartbeatPattern& heartbeat = made<HeartbeatPattern>();
+  static MoodRingPattern& moodRing = made<MoodRingPattern>();
+  static ConstellationPattern& constellation = made<ConstellationPattern>();
+  static PotatoPattern& potato = made<PotatoPattern>();
+  static BoxPattern& box = made<BoxPattern>();
+  static OrnamentPattern& ornament = made<OrnamentPattern>();
+  static YuleLogPattern& yuleLog = made<YuleLogPattern>();
+  static SnowGlobePattern& snowGlobe = made<SnowGlobePattern>();
+  static LightStrandPattern& lightStrand = made<LightStrandPattern>();
+  static CandyCanePattern& candyCane = made<CandyCanePattern>();
+  static KrampusPattern& krampus = made<KrampusPattern>();
+  static GrinchHeartPattern& grinchHeart = made<GrinchHeartPattern>();
+  static SweaterPattern& sweater = made<SweaterPattern>();
+  static BellyPattern& belly = made<BellyPattern>();
+  static StampedePattern& stampede = made<StampedePattern>();
+  static UnwrapPattern& unwrap = made<UnwrapPattern>();
+  static RampagePattern& rampage = made<RampagePattern>();
+  static NorthPolePattern& northPole = made<NorthPolePattern>();
+  static MistletoePattern& mistletoe = made<MistletoePattern>();
+  static NaughtyMeterPattern& naughtyMeter = made<NaughtyMeterPattern>();
+  static DaresPattern& dares = made<DaresPattern>();
+  static PotatoPattern& coal = made<PotatoPattern>(true);
+  static HoHoPattern& hoHo = made<HoHoPattern>();
+  static LegLampPattern& legLamp = made<LegLampPattern>();
+  static NewYearPattern& newYear = made<NewYearPattern>();
+  static BardoPattern& bardo = made<BardoPattern>();
+  static FaultlinePattern& faultline = made<FaultlinePattern>();
+  static FaultlinePattern& livingFaultline = made<FaultlinePattern>(true);
+  static BardoReimaginedPattern& bardoReimagined = made<BardoReimaginedPattern>();
+  static DustyPattern& dusty = made<DustyPattern>();
 
   static const std::vector<Pattern*> patterns = {
       &orbits,

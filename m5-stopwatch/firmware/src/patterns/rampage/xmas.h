@@ -9,6 +9,7 @@
 
 #include "fx/color.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace xmas {
 
@@ -41,11 +42,11 @@ inline void snowflake(M5Canvas& c, float x, float y, float r, float turn, uint16
   for (int i = 0; i < 6; ++i) {
     const float a = turn + kTwoPi * i / 6;
     const float ex = x + r * std::cos(a), ey = y + r * std::sin(a);
-    c.drawWideLine(x, y, ex, ey, width, colour);
+    fastdraw::wideLine(c, x, y, ex, ey, width, colour);
     const float bx = x + r * 0.55f * std::cos(a), by = y + r * 0.55f * std::sin(a);
     for (int s = -1; s <= 1; s += 2) {
       const float b = a + s * 0.7f;
-      c.drawWideLine(bx, by, bx + r * 0.3f * std::cos(b), by + r * 0.3f * std::sin(b), width * 0.8f, colour);
+      fastdraw::wideLine(c, bx, by, bx + r * 0.3f * std::cos(b), by + r * 0.3f * std::sin(b), width * 0.8f, colour);
     }
   }
 }

@@ -4,6 +4,7 @@
 #include "patterns/easing.h"
 #include "patterns/rampage/RampageShows.h"
 #include "patterns/rampage/xmas.h"
+#include "patterns/fastdraw.h"
 
 using namespace xmas;
 
@@ -121,8 +122,8 @@ void HoHoPattern::drawSanta(M5Canvas& c, float p, float dt) {
     const float lift = lifted ? p : 0.0f;
     const float kx = hx + side * k * (0.06f + 0.1f * lift), ky = hy + k * (0.24f - 0.14f * lift);
     const float fx = hx + side * k * 0.08f, fy = hy + k * (0.5f - 0.2f * lift);
-    c.drawWideLine(hx, hy, kx, ky, k * 0.13f, red(0.85f));
-    c.drawWideLine(kx, ky, fx, fy, k * 0.12f, red(0.85f));
+    fastdraw::wideLine(c, hx, hy, kx, ky, k * 0.13f, red(0.85f));
+    fastdraw::wideLine(c, kx, ky, fx, fy, k * 0.12f, red(0.85f));
     c.fillRoundRect(px(fx - k * 0.09f + side * k * 0.03f), px(fy - k * 0.04f), px(k * 0.2f), px(k * 0.1f), px(k * 0.04f),
                     white(0.12f));
     c.drawFastHLine(px(fx - k * 0.08f + side * k * 0.03f), px(fy - k * 0.04f), px(k * 0.16f), white(0.4f));
@@ -134,8 +135,8 @@ void HoHoPattern::drawSanta(M5Canvas& c, float p, float dt) {
     const float up = arms_;
     const float ex = sx + side * k * (0.2f - 0.05f * up), ey = sy + k * (0.12f - 0.28f * up);
     const float hx = sx + side * k * (0.34f - 0.12f * up), hy = sy + k * (0.3f - 0.62f * up) + bounce;
-    c.drawWideLine(sx, sy, ex, ey, k * 0.12f, red(0.95f));
-    c.drawWideLine(ex, ey, hx, hy, k * 0.11f, red(0.95f));
+    fastdraw::wideLine(c, sx, sy, ex, ey, k * 0.12f, red(0.95f));
+    fastdraw::wideLine(c, ex, ey, hx, hy, k * 0.11f, red(0.95f));
     c.fillCircle(px(hx), px(hy), px(k * 0.075f), white(0.95f));  // gloves
   }
 
@@ -240,9 +241,9 @@ void drawLeg(M5Canvas& c, const LegFrame& f, float glow, bool net) {
                    px(f.py_(pts[i][0], pts[i][1])), px(f.px_(pts[i + 1][0], pts[i + 1][1])),
                    px(f.py_(pts[i + 1][0], pts[i + 1][1])), shoe);
   }
-  c.drawWideLine(f.px_(-0.035f, 1.02f), f.py_(-0.035f, 1.02f), f.px_(-0.03f, 1.13f), f.py_(-0.03f, 1.13f),
+  fastdraw::wideLine(c, f.px_(-0.035f, 1.02f), f.py_(-0.035f, 1.02f), f.px_(-0.03f, 1.13f), f.py_(-0.03f, 1.13f),
                  f.L * 0.016f + 1.0f, shoe);
-  c.drawWideLine(f.px_(0.02f, 0.97f), f.py_(0.02f, 0.97f), f.px_(0.16f, 1.055f), f.py_(0.16f, 1.055f), 1.5f,
+  fastdraw::wideLine(c, f.px_(0.02f, 0.97f), f.py_(0.02f, 0.97f), f.px_(0.16f, 1.055f), f.py_(0.16f, 1.055f), 1.5f,
                  white(0.55f + 0.4f * glow));
 }
 
@@ -257,14 +258,14 @@ void drawShade(M5Canvas& c, float x, float y, float s, float glow, float swing) 
   const uint16_t cream = hsv(0.11f, 0.45f + 0.15f * glow, 0.8f + 0.2f * glow);
   c.fillTriangle(px(x - top), px(y), px(x + top), px(y), px(x + bottom), px(y + h), cream);
   c.fillTriangle(px(x - top), px(y), px(x + bottom), px(y + h), px(x - bottom), px(y + h), cream);
-  c.drawWideLine(x - top, y, x + top, y, 2.0f, gold(0.8f));
-  c.drawWideLine(x - bottom, y + h, x + bottom, y + h, 2.5f, gold(0.8f));
+  fastdraw::wideLine(c, x - top, y, x + top, y, 2.0f, gold(0.8f));
+  fastdraw::wideLine(c, x - bottom, y + h, x + bottom, y + h, 2.5f, gold(0.8f));
   // Fringe.
   const int strands = 22;
   for (int i = 0; i <= strands; ++i) {
     const float fx = x - bottom + 2.0f * bottom * i / strands;
     const float len = s * (0.09f + 0.015f * std::sin(i * 1.7f));
-    c.drawWideLine(fx, y + h, fx + swing * s * 0.06f, y + h + len, 1.5f, hsv(0.08f, 0.85f, 0.55f + 0.3f * glow));
+    fastdraw::wideLine(c, fx, y + h, fx + swing * s * 0.06f, y + h + len, 1.5f, hsv(0.08f, 0.85f, 0.55f + 0.3f * glow));
   }
 }
 

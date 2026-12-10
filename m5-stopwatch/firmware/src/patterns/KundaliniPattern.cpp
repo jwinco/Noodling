@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -55,13 +56,13 @@ void KundaliniPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     for (int i = 0; i < 24; ++i) {
       const float a = turn_ + kTwoPi * i / 24;
       const float reach = radius * (0.35f + 0.25f * pulse);
-      canvas.drawWideLine(cx, top, cx + reach * std::cos(a), top + reach * std::sin(a), 1.5f + 2.0f * pulse,
+      fastdraw::wideLine(canvas, cx, top, cx + reach * std::cos(a), top + reach * std::sin(a), 1.5f + 2.0f * pulse,
                           fx::hsv565(i % 2 ? 0.80f : 0.75f, 0.4f, 0.5f + 0.5f * pulse));
     }
   }
 
   // The central channel, and the two serpents crossing at every chakra.
-  canvas.drawWideLine(cx, bottom, cx, bottom - span, 1.0f, fx::hsv565(0.0f, 0.0f, 0.35f));
+  fastdraw::wideLine(canvas, cx, bottom, cx, bottom - span, 1.0f, fx::hsv565(0.0f, 0.0f, 0.35f));
   constexpr int kSteps = 48;
   const float sway = radius * (0.24f + 0.05f * beat_.energy());
   for (int side = -1; side <= 1; side += 2) {
@@ -74,7 +75,7 @@ void KundaliniPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       // Light runs up the serpents.
       const float near = std::fmod(u - flow_ + 1.0f, 0.25f) / 0.25f;
       const float light = 0.35f + 0.5f * near * near * near;
-      canvas.drawWideLine(px, py, x, y, 3.0f, fx::hsv565(hue, 0.6f, light));
+      fastdraw::wideLine(canvas, px, py, x, y, 3.0f, fx::hsv565(hue, 0.6f, light));
       px = x;
       py = y;
     }
@@ -94,10 +95,10 @@ void KundaliniPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     if (crown && i == kChakras - 1) size *= 1.6f + 0.4f * pulse;
     const float spin = (i % 2 ? -1.0f : 1.0f) * turn_ * (lit || active ? 1.0f : 0.3f);
     if (active || (crown && i == kChakras - 1)) {
-      canvas.fillSmoothCircle(cx, y, size * 1.5f, fx::hsv565(kHue[i], 1.0f, 0.25f + 0.2f * pulse));
+      fastdraw::circle(canvas, cx, y, size * 1.5f, fx::hsv565(kHue[i], 1.0f, 0.25f + 0.2f * pulse));
     }
     shapes::fillLotus(canvas, cx, y, kPetalCount[i], size, spin, fx::hsv565(kHue[i], 0.95f, light));
-    canvas.fillSmoothCircle(cx, y, size * 0.45f, fx::hsv565(kHue[i], 0.6f, light));
-    canvas.fillSmoothCircle(cx, y, size * 0.18f, fx::hsv565(kHue[i], 0.1f, light));
+    fastdraw::circle(canvas, cx, y, size * 0.45f, fx::hsv565(kHue[i], 0.6f, light));
+    fastdraw::circle(canvas, cx, y, size * 0.18f, fx::hsv565(kHue[i], 0.1f, light));
   }
 }

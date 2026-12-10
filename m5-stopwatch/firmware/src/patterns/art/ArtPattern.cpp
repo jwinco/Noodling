@@ -212,6 +212,20 @@ void ArtPattern::buildWarp(float pulse) {
   }
 }
 
+namespace {
+constexpr int kBlock = 2;  // 1 for every pixel (sharper, about 4 times the work)
+
+// Fills the block at x on this row and the one below.
+inline void put(uint16_t* row, uint16_t* below, int x, int w, uint16_t c) {
+  row[x] = c;
+  if (kBlock > 1 && x + 1 < w) row[x + 1] = c;
+  if (kBlock > 1 && below != nullptr) {
+    below[x] = c;
+    if (x + 1 < w) below[x + 1] = c;
+  }
+}
+}  // namespace
+
 // The painting, lit, bent, breathing, floating or turning as the recipe
 // says. Each pixel of the screen looks up where it comes from in the painting.
 void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
@@ -244,7 +258,10 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
   const float swing = recipe_.warpAmount * std::sin(time_ * 1.1f);
   const float wc = std::cos(swing), ws = std::sin(swing), pivotY = h * 0.03f;
 
-  for (int y = 0; y < h; ++y) {
+  // Each look-up fills a kBlock x kBlock square: on the watch, working out
+  // all 217,000 pixels one by one every frame is too slow to stay smooth
+  // (update 31). Justin's Plasma does the same with bigger squares.
+  for (int y = 0; y < h; y += kBlock) {
     const float dy0 = y - cy - bob, dx0 = -cx;
     float sx = cx + (dx0 * ca + dy0 * sa) / zx;
     float sy = cy + (-dx0 * sa + dy0 * ca) / zy;
@@ -270,7 +287,9 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
       default: break;
     }
     uint16_t* row = out + y * w;
-    for (int x = 0; x < w; ++x, sx += stepX, sy += stepY) {
+    uint16_t* below = y + 1 < h ? row + w : nullptr;
+    const float blockX = stepX * kBlock, blockY = stepY * kBlock;
+    for (int x = 0; x < w; x += kBlock, sx += blockX, sy += blockY) {
       float fx = sx + shift, fy = sy;
       switch (warp) {
         case Warp::Eye: {
@@ -310,13 +329,13 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
       const int px = static_cast<int>(fx), py = static_cast<int>(fy);
       if (static_cast<unsigned>(px) >= static_cast<unsigned>(w) ||
           static_cast<unsigned>(py) >= static_cast<unsigned>(h)) {
-        row[x] = 0;
+        put(row, below, x, w, 0);
         continue;
       }
       const int i = py * w + px;
       const uint16_t src = pixels[i];
       if (src == 0) {
-        row[x] = 0;
+        put(row, below, x, w, 0);
         continue;
       }
       const uint8_t* g = light_[kind[i]];
@@ -325,7 +344,7 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
       r = r > 31 ? 31 : r;
       gr = gr > 63 ? 63 : gr;
       b = b > 31 ? 31 : b;
-      row[x] = swap16(static_cast<uint16_t>(r << 11 | gr << 5 | b));
+      put(row, below, x, w, swap16(static_cast<uint16_t>(r << 11 | gr << 5 | b)));
     }
   }
 }

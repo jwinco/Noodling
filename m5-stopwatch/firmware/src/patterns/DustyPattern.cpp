@@ -4,6 +4,7 @@
 #include <cstdio>
 
 #include "platform/Platform.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -532,7 +533,7 @@ void DustyPattern::drawEgg(M5Canvas& c, float x, float y, float r, float pulse) 
   float cxr = x - rx * 0.1f, cyr = y - ry * 0.7f;
   for (int i = 0; i < critter.cracks * 2; ++i) {
     const float nx = cxr + ((i % 2) ? 1.0f : -1.0f) * rx * 0.16f, ny = cyr + ry * 0.15f;
-    c.drawWideLine(cxr, cyr, nx, ny, 2.5f, to565({0.05f, 0.03f, 0.06f}));
+    fastdraw::wideLine(c, cxr, cyr, nx, ny, 2.5f, to565({0.05f, 0.03f, 0.06f}));
     px.glow((cxr + nx) / 2, (cyr + ny) / 2, 5.0f + 4.0f * pulse, {0.15f + 0.2f * pulse, 0.08f, 0.25f + 0.25f * pulse});
     cxr = nx, cyr = ny;
   }
@@ -596,13 +597,13 @@ void DustyPattern::drawLegs(M5Canvas& c, float x, float y, float rb) {
     const float k2x = x + s * rb * 0.42f, k2y = y + rb * (0.7f + 0.42f * tuck) - lift;
     const float fx = x + s * rb * (0.6f + 0.06f * std::cos(ph)), fy = y + rb * (0.7f + 0.6f * tuck) - lift * 0.5f;
     const uint16_t dark = os::hsv(0.76f, 0.45f, 0.32f), lit = os::hsv(0.76f, 0.25f, 0.62f);
-    c.drawWideLine(hx, hy, k1x, k1y, rb * 0.07f, dark);
-    c.drawWideLine(k1x, k1y, k2x, k2y, rb * 0.055f, dark);
-    c.drawWideLine(k2x, k2y, fx, fy, rb * 0.045f, dark);
-    c.drawWideLine(hx - s, hy - 1, k1x - s, k1y - 1, 1.0f, lit);
-    c.drawWideLine(k1x - 1, k1y - 1, k2x - 1, k2y - 1, 1.0f, lit);
-    c.fillSmoothCircle(I(k1x), I(k1y), I(rb * 0.05f), lit);
-    c.fillSmoothCircle(I(k2x), I(k2y), I(rb * 0.04f), lit);
+    fastdraw::wideLine(c, hx, hy, k1x, k1y, rb * 0.07f, dark);
+    fastdraw::wideLine(c, k1x, k1y, k2x, k2y, rb * 0.055f, dark);
+    fastdraw::wideLine(c, k2x, k2y, fx, fy, rb * 0.045f, dark);
+    fastdraw::wideLine(c, hx - s, hy - 1, k1x - s, k1y - 1, 1.0f, lit);
+    fastdraw::wideLine(c, k1x - 1, k1y - 1, k2x - 1, k2y - 1, 1.0f, lit);
+    fastdraw::circle(c, I(k1x), I(k1y), I(rb * 0.05f), lit);
+    fastdraw::circle(c, I(k2x), I(k2y), I(rb * 0.04f), lit);
     c.fillEllipse(I(fx + s * rb * 0.06f), I(fy), I(rb * 0.12f), I(rb * 0.045f), dark);
   }
 }
@@ -778,8 +779,8 @@ void DustyPattern::drawFace(M5Canvas& c, float x, float y, float rb, float pulse
       for (int k = 1; k <= 10; ++k) {
         const float t = k / 10.0f * 2.0f - 1.0f;
         const float nx = ex[e] + t * ers[e] * 0.8f, ny = eyy[e] + ers[e] * 0.28f * (1.0f - t * t);
-        c.drawWideLine(lx, ly, nx, ny, 2.4f, lash);
-        if (k % 3 == 0) c.drawWideLine(nx, ny, nx + t * ers[e] * 0.12f, ny + ers[e] * 0.2f, 1.4f, lash);
+        fastdraw::wideLine(c, lx, ly, nx, ny, 2.4f, lash);
+        if (k % 3 == 0) fastdraw::wideLine(c, nx, ny, nx + t * ers[e] * 0.12f, ny + ers[e] * 0.2f, 1.4f, lash);
         lx = nx, ly = ny;
       }
     }
@@ -808,13 +809,13 @@ void DustyPattern::drawFace(M5Canvas& c, float x, float y, float rb, float pulse
     const float open = 0.5f + 0.5f * std::sin(time_ * 18.0f);
     c.fillEllipse(I(x), I(my), I(rb * 0.09f), I(rb * (0.02f + 0.07f * open)), to565({0.15f, 0.02f, 0.05f}));
   } else if (asleep || doze_ > 0.5f) {
-    c.fillSmoothCircle(I(x), I(my), I(rb * 0.035f), ink);
+    fastdraw::circle(c, I(x), I(my), I(rb * 0.035f), ink);
   } else {
     const float s = rb * 0.1f;
-    c.drawWideLine(x - 2 * s, my - s * 0.3f, x - s, my + s * 0.35f, 2.2f, ink);
-    c.drawWideLine(x - s, my + s * 0.35f, x, my - s * 0.1f, 2.2f, ink);
-    c.drawWideLine(x, my - s * 0.1f, x + s, my + s * 0.35f, 2.2f, ink);
-    c.drawWideLine(x + s, my + s * 0.35f, x + 2 * s, my - s * 0.3f, 2.2f, ink);
+    fastdraw::wideLine(c, x - 2 * s, my - s * 0.3f, x - s, my + s * 0.35f, 2.2f, ink);
+    fastdraw::wideLine(c, x - s, my + s * 0.35f, x, my - s * 0.1f, 2.2f, ink);
+    fastdraw::wideLine(c, x, my - s * 0.1f, x + s, my + s * 0.35f, 2.2f, ink);
+    fastdraw::wideLine(c, x + s, my + s * 0.35f, x + 2 * s, my - s * 0.3f, 2.2f, ink);
     if (mood == fx::CritterMood::Thirsty) {
       c.fillEllipse(I(x + s * 0.5f), I(my + s * 0.9f), I(s * 0.55f), I(s * 0.8f), to565({0.95f, 0.45f, 0.6f}));
     }
@@ -851,7 +852,7 @@ void DustyPattern::drawAntennae(M5Canvas& c, float x, float y, float rb, float p
       const float t = static_cast<float>(i) / kSeg;
       const float ang = base + s * 0.55f * t * t;
       const float nx = px0 + std::sin(ang) * len / kSeg, ny = py0 - std::cos(ang) * len / kSeg;
-      c.drawWideLine(px0, py0, nx, ny, 1.6f, os::hsv(0.12f, 0.35f, 0.55f));
+      fastdraw::wideLine(c, px0, py0, nx, ny, 1.6f, os::hsv(0.12f, 0.35f, 0.55f));
       if (stage != fx::CritterStage::Grub) {
         const float barb = rb * 0.16f * (1.0f - t * 0.8f);
         for (int side = -1; side <= 1; side += 2) {

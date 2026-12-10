@@ -5,6 +5,7 @@
 
 #include "fx/color.h"
 #include "patterns/PartyInfo.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -68,7 +69,7 @@ void BoiseArrivalsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   text(canvas, &fonts::FreeSansBold12pt7b, TFT_BLACK, "ARRIVALS  BOI", cx, top - R * 0.01f);
   for (int i = 0; i < 11; ++i) {
     const float x = cx - R * 0.75f + R * 1.5f * i / 10.0f;
-    canvas.fillSmoothCircle(x, bottom + R * 0.10f, 3.0f, hsv(kAmber, 0.5f, 0.3f + 0.7f * pulse));
+    fastdraw::circle(canvas, x, bottom + R * 0.10f, 3.0f, hsv(kAmber, 0.5f, 0.3f + 0.7f * pulse));
   }
 
   char line[48];
@@ -113,8 +114,8 @@ void BoiseArrivalsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
     // The way in: the plane creeps toward BOI, the last 60 miles across.
     const float lx = cx - R * 0.62f, rx = cx + R * 0.62f, ly = cy + R * 0.30f;
-    canvas.drawWideLine(lx, ly, rx, ly, 1.5f, hsv(0.62f, 0.3f, 0.45f));
-    canvas.fillSmoothCircle(lx, ly, 6.0f, hsv(0.33f, 0.7f, 0.7f + 0.3f * pulse));
+    fastdraw::wideLine(canvas, lx, ly, rx, ly, 1.5f, hsv(0.62f, 0.3f, 0.45f));
+    fastdraw::circle(canvas, lx, ly, 6.0f, hsv(0.33f, 0.7f, 0.7f + 0.3f * pulse));
     text(canvas, &fonts::FreeSansBold9pt7b, hsv(0.33f, 0.5f, 0.9f), "BOI", lx, ly + 18);
     const float u = a.miles > 60.0f ? 1.0f : a.miles / 60.0f;
     plane(canvas, lx + (rx - lx) * u, ly, R * 0.07f, TFT_WHITE);

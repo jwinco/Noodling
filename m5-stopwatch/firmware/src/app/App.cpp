@@ -1,8 +1,13 @@
 #include "app/App.h"
 
+#include <cstdarg>
+
+#include "app/Version.h"
+
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <new>
 
 #include "fx/sky.h"
 #include "fx/swarm.h"
@@ -12,6 +17,7 @@
 #include "patterns/rampage/RampageCues.h"
 #include "patterns/newyear/NewYearDraw.h"
 #include "platform/Platform.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 constexpr uint32_t kFrameIntervalMs = 16;  // cap at roughly 60 fps
@@ -59,7 +65,9 @@ static_assert(kSettingRows <= MenuScreen::kMaxItems, "Settings has more rows tha
 }  // namespace
 
 App& app() {
-  static App instance;
+  // In PSRAM: the App is 28 KB, mostly menus and buffers, and internal RAM
+  // is kept for the radios.
+  static App& instance = *new (platform::allocLarge(sizeof(App), alignof(App))) App();
   return instance;
 }
 
@@ -103,7 +111,154 @@ bool App::begin() {
                     ? static_cast<size_t>(last) : kClockApp);
 #endif
   platform::logf("ready: %dx%d, %u patterns", w, h, static_cast<unsigned>(allPatterns().size()));
+  beginWelcome();
   return true;
+}
+
+// ------------------------------------------------------------- welcome ---
+
+namespace {
+constexpr const char* kBootStepKey = "bootStep";
+// What "bootStep" holds while start-up is under way; 0 once it went well.
+enum BootStep { kBootDone = 0, kBootBluetooth = 1, kBootCrewRadio = 2, kBootFirstSeconds = 3 };
+[[maybe_unused]] const char* bootStepName(int step) {
+  switch (step) {
+    case kBootBluetooth: return "starting Bluetooth";
+    case kBootCrewRadio: return "starting the crew radio";
+    case kBootFirstSeconds: return "the first seconds";
+    default: return "start-up";
+  }
+}
+constexpr float kWelcomeSeconds = 3.2f;
+constexpr float kGoodAfter = 12.0f;  // seconds of running that count as a good start
+uint16_t grey() { return lgfx::color565(150, 150, 160); }
+uint16_t okGreen() { return lgfx::color565(90, 220, 120); }
+uint16_t warnOrange() { return lgfx::color565(255, 150, 40); }
+}  // namespace
+
+void App::addWelcomeLine(uint16_t colour, const char* format, ...) {
+  if (welcomeCount_ == kWelcomeLines) {
+    for (int i = 1; i < kWelcomeLines; ++i) welcomeLines_[i - 1] = welcomeLines_[i];
+    --welcomeCount_;
+  }
+  os::WelcomeLine& line = welcomeLines_[welcomeCount_++];
+  va_list args;
+  va_start(args, format);
+  std::vsnprintf(line.text, sizeof(line.text), format, args);
+  va_end(args);
+  line.colour = colour;
+  platform::logf("start: %s", line.text);
+}
+
+void App::beginWelcome() {
+  welcomeCount_ = 0;
+  welcomeFor_ = 0.0f;
+  welcomePhase_ = 0;
+  const int ram = platform::freeInternalKB();
+  if (ram >= 0) {
+    addWelcomeLine(grey(), "Memory: %d KB fast, %d KB big", ram, platform::freePsramKB());
+  } else {
+    addWelcomeLine(grey(), "Screen ready");
+  }
+  const char* reason = platform::resetReason();
+  const bool trouble = std::strcmp(reason, "crash") == 0 || std::strncmp(reason, "froze", 5) == 0 ||
+                       std::strncmp(reason, "low power", 9) == 0;
+  if (trouble) addWelcomeLine(warnOrange(), "Last restart: %s", reason);
+#ifndef TOTEM_VISUALIZERS_ONLY
+  const int last = platform::loadSetting(kBootStepKey, kBootDone);
+  if (last != kBootDone) {
+    safeStart_ = true;
+    addWelcomeLine(warnOrange(), "Last start stopped at %s", bootStepName(last));
+    addWelcomeLine(warnOrange(), "Safe start: radios off this time");
+  }
+#endif
+  if (!platform::showWelcome()) {
+    // Screenshots and GIFs: straight to the pattern, radios as usual.
+#ifndef TOTEM_VISUALIZERS_ONLY
+    party_.startPhone();
+    party_.allowRadios();
+#endif
+    startGood_ = true;
+    return;
+  }
+  screen_ = Screen::Welcome;
+}
+
+// One step per frame, so each line is on the screen before its step runs
+// (a step that hangs or crashes leaves its line showing).
+void App::runWelcome(float dt, const platform::Input& input) {
+  welcomeFor_ += dt;
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (welcomeFor_ < 0.6f && input.buttonA && !safeStart_) {
+    safeStart_ = true;
+    addWelcomeLine(warnOrange(), "A held: safe start, radios off");
+  }
+  switch (welcomePhase_) {
+    case 0:
+      if (welcomeFor_ >= 0.6f) {
+        if (safeStart_) {
+          welcomePhase_ = 5;
+        } else if (party_.info().phoneOn) {
+          addWelcomeLine(TFT_WHITE, "Starting Bluetooth...");
+          welcomePhase_ = 1;
+        } else {
+          welcomePhase_ = 2;
+        }
+      }
+      return;
+    case 1:
+      platform::saveSetting(kBootStepKey, kBootBluetooth);
+      party_.startPhone();
+      welcomeLines_[welcomeCount_ - 1] = os::WelcomeLine();
+      --welcomeCount_;
+      if (platform::freeInternalKB() >= 0) {
+        addWelcomeLine(okGreen(), "Bluetooth on - %d KB fast free", platform::freeInternalKB());
+      } else {
+        addWelcomeLine(okGreen(), "Bluetooth on");
+      }
+      welcomePhase_ = 2;
+      return;
+    case 2:
+      if (welcomeFor_ >= 1.0f) {
+        addWelcomeLine(TFT_WHITE, "Starting crew radio...");
+        welcomePhase_ = 3;
+      }
+      return;
+    case 3:
+      platform::saveSetting(kBootStepKey, kBootCrewRadio);
+      party_.allowRadios();
+      party_.startCrewRadio();
+      welcomeLines_[welcomeCount_ - 1] = os::WelcomeLine();
+      --welcomeCount_;
+      if (platform::freeInternalKB() >= 0) {
+        addWelcomeLine(okGreen(), "Crew radio on - %d KB fast free", platform::freeInternalKB());
+      } else {
+        addWelcomeLine(okGreen(), "Crew radio on");
+      }
+      welcomePhase_ = 5;
+      return;
+    default:
+      break;
+  }
+  if (welcomePhase_ == 5) {
+    platform::saveSetting(kBootStepKey, kBootFirstSeconds);
+    addWelcomeLine(okGreen(), safeStart_ ? "Ready (radios off)" : "Ready");
+    welcomePhase_ = 6;
+  }
+#else
+  (void)input;
+  if (welcomePhase_ == 0 && welcomeFor_ >= 0.6f) {
+    addWelcomeLine(okGreen(), "Ready");
+    welcomePhase_ = 6;
+  }
+#endif
+  const bool skip = welcomeFor_ > 1.5f && (input.touching || input.buttonA || input.buttonB);
+  if (welcomePhase_ == 6 && (welcomeFor_ >= kWelcomeSeconds || skip)) {
+    screen_ = Screen::Pattern;
+    buttonA_.reset();
+    buttonB_.reset();
+    platform::logf("welcome done");
+  }
 }
 
 void App::selectPattern(size_t index, bool byHand) {
@@ -575,10 +730,10 @@ void App::drawHotDogRain(uint32_t now) {
     const float tilt = 0.4f * std::sin(t * 2.0f + i);
     const float r = W * 0.05f;
     const float dx = r * std::cos(tilt), dy = r * std::sin(tilt);
-    canvas_.drawWideLine(x - dx, y - dy, x + dx, y + dy, r * 0.7f, os::hsv(0.08f, 0.6f, 0.85f));   // the bun
-    canvas_.drawWideLine(x - dx * 1.25f, y - dy * 1.25f, x + dx * 1.25f, y + dy * 1.25f, r * 0.35f,
+    fastdraw::wideLine(canvas_, x - dx, y - dy, x + dx, y + dy, r * 0.7f, os::hsv(0.08f, 0.6f, 0.85f));   // the bun
+    fastdraw::wideLine(canvas_, x - dx * 1.25f, y - dy * 1.25f, x + dx * 1.25f, y + dy * 1.25f, r * 0.35f,
                          os::hsv(0.01f, 0.85f, 0.75f));                                             // the dog
-    canvas_.drawWideLine(x - dx * 0.8f, y - dy * 0.8f, x + dx * 0.8f, y + dy * 0.8f, r * 0.08f,
+    fastdraw::wideLine(canvas_, x - dx * 0.8f, y - dy * 0.8f, x + dx * 0.8f, y + dy * 0.8f, r * 0.08f,
                          os::hsv(0.14f, 0.95f, 1.0f));                                              // mustard
   }
 }
@@ -661,6 +816,33 @@ void App::update() {
   lastFrameMs_ = now;
 
   const platform::Input input = platform::pollInput();
+
+  // The start counts as good once the watch has run a while: clear the note.
+  if (!startGood_) {
+    runningFor_ += dt;
+    if (runningFor_ >= kGoodAfter && screen_ != Screen::Welcome) {
+#ifndef TOTEM_VISUALIZERS_ONLY
+      platform::saveSetting(kBootStepKey, kBootDone);
+#endif
+      startGood_ = true;
+      platform::logf("start went well");
+    }
+  }
+  if (screen_ == Screen::Welcome) {
+    runWelcome(dt, input);
+    os::drawWelcome(canvas_, welcomeFor_,
+#ifdef TOTEM_VISUALIZERS_ONLY
+                    "Light shows - " PARTY_PUCK_UPDATE_TEXT,
+#else
+                    PARTY_PUCK_UPDATE_TEXT,
+#endif
+                    welcomeLines_, welcomeCount_);
+    platform::present(canvas_);
+    ++frame_;
+    const uint32_t spent = platform::millis() - now;
+    platform::delay(spent < kFrameIntervalMs ? kFrameIntervalMs - spent : 1);
+    return;
+  }
   fx::ButtonEvent a = buttonA_.update(dt, input.buttonA);
   fx::ButtonEvent b = buttonB_.update(dt, input.buttonB);
   const TouchInfo touch = {input.touching, input.touchX, input.touchY};
@@ -715,6 +897,8 @@ void App::update() {
 #endif
 
   switch (screen_) {
+    case Screen::Welcome:  // handled before this point
+      break;
     case Screen::Brightness: {
       // Here touch and short presses set the level, and the panel follows.
       // B, the upper button, is brighter and A is dimmer.
@@ -809,6 +993,8 @@ void App::update() {
 #endif
 
   switch (screen_) {
+    case Screen::Welcome:
+      break;
     case Screen::Brightness:
       brightness_.render(canvas_);
       break;
@@ -857,5 +1043,22 @@ void App::update() {
   ++frame_;
 
   const uint32_t spent = platform::millis() - now;
+  logSpeed(now, spent);
   platform::delay(spent < kFrameIntervalMs ? kFrameIntervalMs - spent : 1);
+}
+
+// Every 5 seconds, the serial log (the Chrome loader's "Logs & Console")
+// gets how smooth the show is: frames a second, the slowest frame, and the
+// memory left. Added in update 31 so a stutter can be pinned on a show.
+void App::logSpeed(uint32_t now, uint32_t spent) {
+  ++speedFrames_;
+  if (spent > speedWorst_) speedWorst_ = spent;
+  const uint32_t span = now - speedFrom_;
+  if (span < 5000) return;
+  platform::logf("speed: %s %.1f fps, slowest frame %u ms, %d KB fast free",
+                 pattern_ != nullptr ? pattern_->name() : "-", speedFrames_ * 1000.0f / span,
+                 static_cast<unsigned>(speedWorst_), platform::freeInternalKB());
+  speedFrom_ = now;
+  speedFrames_ = 0;
+  speedWorst_ = 0;
 }

@@ -11,6 +11,7 @@
 #include "patterns/easing.h"
 #include "patterns/rampage/xmas.h"
 #include "patterns/registry.h"
+#include "patterns/fastdraw.h"
 
 using namespace xmas;
 
@@ -225,7 +226,7 @@ void NorthPolePattern::render(M5Canvas& c, const FrameInfo& frame) {
 namespace {
 
 void sprig(M5Canvas& c, float x, float y, float s, float sway, float pulse) {
-  c.drawWideLine(x, y - s * 2.0f, x, y - s * 0.3f, 2.0f, white(0.5f));
+  fastdraw::wideLine(c, x, y - s * 2.0f, x, y - s * 0.3f, 2.0f, white(0.5f));
   for (int k = -1; k <= 1; k += 2) {
     shapes::fillPetal(c, x, y, kPi / 2 + k * (0.7f + sway), s * 1.1f, s * 0.42f, green(1.1f));
     shapes::fillPetal(c, x, y, kPi / 2 + k * (0.25f + sway), s * 0.9f, s * 0.36f, hsv(0.33f, 0.8f, 0.6f));
@@ -365,7 +366,7 @@ void NaughtyMeterPattern::render(M5Canvas& c, const FrameInfo& frame) {
   word(c, "NICE", cx - gr * 0.85f, gy + R * 0.1f, 1.0f, green(1.2f), &fonts::FreeSansBold9pt7b);
   word(c, "NAUGHTY", cx + gr * 0.78f, gy + R * 0.1f, 1.0f, red(1.1f), &fonts::FreeSansBold9pt7b);
   const float a = kPi + kPi * std::fmin(1.0f, level_ + 0.03f * p);
-  c.drawWideLine(cx, gy, cx + gr * 0.85f * std::cos(a), gy + gr * 0.85f * std::sin(a), 5.0f, white());
+  fastdraw::wideLine(c, cx, gy, cx + gr * 0.85f * std::cos(a), gy + gr * 0.85f * std::sin(a), 5.0f, white());
   c.fillCircle(px(cx), px(gy), px(R * 0.07f), white(0.9f));
 
   if (judging_ >= 0.0f && judging_ < 1.6f) {

@@ -13,6 +13,49 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 31 - 10 December 2026: B14 welcome, a safer start, smoother shows
+
+Guide: [guide-history/Party-Puck-Guide-update-31.pdf](guide-history/Party-Puck-Guide-update-31.pdf)
+
+**New**
+- A Boise B14 welcome screen each time the watch starts: runway lights,
+  "Welcome to Boise", a Gate B14 sign and a neon Party Puck, with the
+  update number. Underneath, the start is shown step by step (memory,
+  Bluetooth, crew radio, ready), so if the watch ever stops while starting,
+  the screen says where. The light shows build gets the same welcome.
+- Safe start: hold A while the watch powers on, or let it find that the last
+  start never finished, and it starts with Bluetooth and the crew radio off.
+  The welcome says so.
+- If the watch restarted because of a crash, a freeze or a flat battery, the
+  welcome says that too.
+- A speed report every 5 seconds in the USB log (the installer page's "Logs
+  & Console"): the show, frames a second, the slowest frame and the memory
+  left.
+
+**Changed**
+- Bluetooth and the crew radio now switch on during the welcome, after the
+  screen is up, instead of before anything is drawn.
+- The light shows and apps are kept in the watch's big memory (PSRAM)
+  instead of its small fast memory: the full build now uses 28.7% of the
+  fast memory (was 72.0%), leaving far more room for Bluetooth and Wi-Fi.
+- More room for the main program's working memory (16 KB, was 8 KB).
+- Smoother shows: soft-edged circles and lines took the watch a long time to
+  draw, so the shows now use the plain, fast shapes Justin's own patterns
+  use. The Eye does about a seventh of the work it did; Warp Tunnel, Laser
+  Fan and most others are lighter too. Justin's patterns and ChatGPT's
+  Bardo Reimagined are unchanged.
+- The Living Art paintings are worked out in 2 x 2 pixel squares (a quarter
+  of the work), as Justin's Plasma does. They look a touch softer up close.
+
+**Fixed**
+- The full build flashed from the installer showed a black screen (reported
+  by the owner, not yet seen on our side). The likely cause is the watch
+  running out of fast memory when Bluetooth starts; that memory is now
+  mostly free and the radios start later. Untested on the watch: please try
+  it.
+
+---
+
 ## Update 30 - 9 December 2026: Settings is back on the home menu
 
 Guide: [guide-history/Party-Puck-Guide-update-30.pdf](guide-history/Party-Puck-Guide-update-30.pdf)

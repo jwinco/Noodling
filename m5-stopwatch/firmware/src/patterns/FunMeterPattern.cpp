@@ -6,6 +6,7 @@
 #include "patterns/PartyInfo.h"
 #include "patterns/easing.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -159,8 +160,8 @@ void FunMeterPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // The needle.
   const float na = angleOf(shown_ > 11.0f ? 11.0f : shown_);
   if (level != 11) {  // at 11 it has broken off the scale
-    canvas.drawWideLine(ox, oy, ox + R * 0.64f * std::cos(na), oy + R * 0.64f * std::sin(na), R * 0.03f, TFT_WHITE);
-    canvas.fillSmoothCircle(ox, oy, R * 0.07f, TFT_WHITE);
+    fastdraw::wideLine(canvas, ox, oy, ox + R * 0.64f * std::cos(na), oy + R * 0.64f * std::sin(na), R * 0.03f, TFT_WHITE);
+    fastdraw::circle(canvas, ox, oy, R * 0.07f, TFT_WHITE);
   }
 
   // The number and a word for it.
@@ -189,6 +190,6 @@ void FunMeterPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     s.y += s.vy * frame.dt;
     s.vy += R * 0.8f * frame.dt;
     s.life -= frame.dt * 0.8f;
-    canvas.fillSmoothCircle(s.x, s.y, R * 0.02f * (0.5f + s.life), os::hsv(s.hue, 0.8f, s.life));
+    fastdraw::circle(canvas, s.x, s.y, R * 0.02f * (0.5f + s.life), os::hsv(s.hue, 0.8f, s.life));
   }
 }

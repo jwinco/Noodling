@@ -385,6 +385,18 @@ needs to sync to a DJ instead of listening.
 
 ### Things learned the hard way
 
+- **Startup and speed (update 31).** The full build once showed a black
+  screen after flashing; suspected cause internal RAM. So: patterns are made
+  in PSRAM (`static XPattern& x = made<XPattern>(...)` in `allPatterns()`;
+  use that for new ones), the App too, the loop stack is 16 KB, and the
+  radios start only during the welcome (`App::runWelcome`, which saves the
+  step reached as "bootStep"; hold A at power-on for a safe start). Bump
+  `src/app/Version.h` with every update: the welcome shows it. Draw with
+  `patterns/fastdraw.h` (`fastdraw::circle`, `wideLine`, `wedgeLine`), not
+  `fillSmoothCircle`, `drawWideLine` or `drawWedgeLine`, which are slow on
+  the watch; per-pixel shows work in 2 x 2 squares. The USB log prints each
+  show's frames a second every 5 s. `STOPWATCH_WELCOME=1` shows the welcome
+  in screenshots and GIFs.
 - Beat detection was tuned on the simulator's drum loop: 40 to 90 Hz catches
   every kick and skips the bass line (120 Hz let a bass note through). It has
   not yet been tried in a real club. If it misses or doubles beats there,
@@ -448,3 +460,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-09 | Dusty redrawn as a glowing, per-pixel dust moth (update 28) | 71.8% | 41.8% |
 | 2026-12-09 | Crew numbers mapped to shared ones; visualizers build trimmed to 43.7% / 12.8% (update 29) | 71.8% | 41.8% |
 | 2026-12-09 | Menus hold 24 rows (Settings back on home), crew reset mapped (update 30); visualizers 43.9% / 12.8% | 72.0% | 41.8% |
+| 2026-12-10 | Welcome screen, patterns and App in PSRAM, fast drawing (update 31); visualizers 12.0% / 12.9% | 28.7% | 41.9% |

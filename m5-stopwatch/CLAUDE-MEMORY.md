@@ -18,6 +18,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-09 | 28 Dusty (glowing) | 71.8% (235,356 B) | 41.8% (2,740,623 B) | 57.2% (187,532 B) | 28.6% (1,871,523 B) |
 | 2026-12-09 | 29 crew numbers, trimmed visualizers build | 71.8% (235,356 B) | 41.8% (2,740,703 B) | 43.7% (143,324 B) | 12.8% (837,847 B) |
 | 2026-12-09 | 30 menus hold 24 rows, crew reset mapped | 72.0% (236,028 B) | 41.8% (2,740,831 B) | 43.9% (143,996 B) | 12.8% (837,823 B) |
+| 2026-12-10 | 31 welcome, patterns and App in PSRAM, fast drawing | 28.7% (93,940 B) | 41.9% (2,742,767 B) | 12.0% (39,460 B) | 12.9% (845,463 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):
@@ -26,3 +27,9 @@ Tumble 36.1 KB, the App object 27.7 KB, Disco Ball 22.2 KB, Fireworks
 4.8 KB. Tumble, Disco Ball, Fireworks, Marble Maze and Star Field are
 Justin's; moving their big arrays into PSRAM (allocated once) would free
 about 80 KB, but should be agreed with him so his updates still merge.
+
+Update 31 did the move: every pattern object (`made<T>()` in `registry.cpp`)
+and the App are now built in PSRAM through `platform::allocLarge`, without
+touching the code inside Justin's patterns. Free internal RAM at start is
+unmeasured on the watch; the welcome screen and the 5-second speed log
+show it.

@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -50,8 +51,8 @@ void SriYantraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   shapes::fillLotus(canvas, cx, cy, 16, radius * 0.93f, turn_, fx::hsv565(0.99f, 0.8f, 0.22f));
   shapes::fillLotus(canvas, cx, cy, 8, radius * 0.78f, -turn_, fx::hsv565(0.93f, 0.8f, 0.55f));
   shapes::fillLotus(canvas, cx, cy, 8, radius * 0.73f, -turn_, fx::hsv565(0.96f, 0.85f, 0.25f));
-  canvas.fillSmoothCircle(cx, cy, yr * 1.06f, fx::hsv565(0.12f, 0.8f, 0.7f));
-  canvas.fillSmoothCircle(cx, cy, yr * 1.03f, fx::hsv565(0.98f, 0.95f, 0.22f));
+  fastdraw::circle(canvas, cx, cy, yr * 1.06f, fx::hsv565(0.12f, 0.8f, 0.7f));
+  fastdraw::circle(canvas, cx, cy, yr * 1.03f, fx::hsv565(0.98f, 0.95f, 0.22f));
 
   // The innermost Shakti triangle glows, holding the bindu.
   const Triangle& heart = kTriangles[kTriangleCount - 1];
@@ -69,10 +70,10 @@ void SriYantraPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const uint16_t colour = tri.shakti ? fx::hsv565(0.96f, 0.6f - 0.5f * glow, 0.75f + 0.25f * glow)
                                        : fx::hsv565(0.12f, 0.7f - 0.5f * glow, 0.75f + 0.25f * glow);
     const float thick = 1.6f + 2.5f * glow;
-    canvas.drawWideLine(ax, ay, lx, by, thick, colour);
-    canvas.drawWideLine(lx, by, rx, by, thick, colour);
-    canvas.drawWideLine(rx, by, ax, ay, thick, colour);
+    fastdraw::wideLine(canvas, ax, ay, lx, by, thick, colour);
+    fastdraw::wideLine(canvas, lx, by, rx, by, thick, colour);
+    fastdraw::wideLine(canvas, rx, by, ax, ay, thick, colour);
   }
 
-  canvas.fillSmoothCircle(cx, cy + 0.06f * yr, 3.0f + 4.0f * pulse, fx::hsv565(0.12f, 0.3f, 1.0f));
+  fastdraw::circle(canvas, cx, cy + 0.06f * yr, 3.0f + 4.0f * pulse, fx::hsv565(0.12f, 0.3f, 1.0f));
 }

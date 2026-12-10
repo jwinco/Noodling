@@ -101,6 +101,26 @@ bool readGravity(fx::Vec3* gravity);
 uint32_t millis();
 void delay(uint32_t ms);
 
+// Memory and health, for the start-up screen and the log.
+//   device: free internal RAM (the fast memory the radios need) and free
+//           PSRAM, in KB; why the watch last restarted.
+//   sim:    -1 (not measured) and "power on".
+int freeInternalKB();
+int freePsramKB();
+const char* resetReason();
+
+// Memory for something big that lives as long as the app (a pattern, the
+// App itself), kept out of the scarce internal RAM.
+//   device: PSRAM (8 MB), falling back to internal RAM if that fails.
+//   sim:    the ordinary heap.
+void* allocLarge(size_t size, size_t align);
+
+// Whether to play the welcome when the app starts.
+//   device: always.
+//   sim:    yes, except while saving screenshots, unless STOPWATCH_WELCOME
+//           is set (to record the welcome itself).
+bool showWelcome();
+
 // printf-style logging: USB serial on the device, stdout in the simulator.
 void logf(const char* format, ...) __attribute__((format(printf, 1, 2)));
 

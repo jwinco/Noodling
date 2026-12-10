@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -129,11 +130,11 @@ void RoseBloomPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   // The glowing heart, and pollen thrown up by the high notes.
   const float heart = radius * (0.03f + 0.05f * open_) * (1.0f + 0.6f * pulse);
-  canvas.fillSmoothCircle(cx, cy, heart, fx::hsv565(0.12f, 0.6f, fade_));
+  fastdraw::circle(canvas, cx, cy, heart, fx::hsv565(0.12f, 0.6f, fade_));
   const int pollen = static_cast<int>(beat_.high() * 10.0f * open_);
   for (int i = 0; i < pollen; ++i) {
     const float a = random01() * kTwoPi;
     const float d = radius * 0.35f * open_ * std::sqrt(random01());
-    canvas.fillSmoothCircle(cx + d * std::cos(a), cy + d * std::sin(a), 1.5f, fx::hsv565(0.13f, 0.5f, fade_));
+    fastdraw::circle(canvas, cx + d * std::cos(a), cy + d * std::sin(a), 1.5f, fx::hsv565(0.13f, 0.5f, fade_));
   }
 }

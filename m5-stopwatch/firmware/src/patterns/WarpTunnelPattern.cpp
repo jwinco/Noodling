@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/easing.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -71,7 +72,7 @@ void WarpTunnelPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       const float a = angle + kTwoPi * k / ringSides;
       const float x = cx + radius * std::cos(a);
       const float y = cy + radius * std::sin(a);
-      canvas.drawWideLine(px, py, x, y, thick, colour);
+      fastdraw::wideLine(canvas, px, py, x, y, thick, colour);
       px = x;
       py = y;
     }
@@ -79,6 +80,6 @@ void WarpTunnelPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   // The light at the end of the tunnel.
   const float glow = 6.0f + 26.0f * pulse + 10.0f * beat_.bass();
-  canvas.fillSmoothCircle(cx, cy, glow, fx::hsv565(hue_ + 0.5f, 0.4f, 1.0f));
-  canvas.fillSmoothCircle(cx, cy, glow * 0.5f, TFT_WHITE);
+  fastdraw::circle(canvas, cx, cy, glow, fx::hsv565(hue_ + 0.5f, 0.4f, 1.0f));
+  fastdraw::circle(canvas, cx, cy, glow * 0.5f, TFT_WHITE);
 }

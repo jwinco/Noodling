@@ -4,6 +4,7 @@
 
 #include "patterns/easing.h"
 #include "patterns/rampage/xmas.h"
+#include "patterns/fastdraw.h"
 
 using namespace xmas;
 
@@ -80,7 +81,7 @@ void BoxPattern::draw(M5Canvas& c, const FrameInfo& frame) {
     const float gy = top - rise + R * 0.12f;
     for (int i = 0; i < 12; ++i) {  // a burst behind it
       const float a = kTwoPi * i / 12 + time_;
-      c.drawWideLine(cx + R * 0.15f * std::cos(a), gy + R * 0.15f * std::sin(a), cx + R * 0.45f * pop_ * std::cos(a),
+      fastdraw::wideLine(c, cx + R * 0.15f * std::cos(a), gy + R * 0.15f * std::sin(a), cx + R * 0.45f * pop_ * std::cos(a),
                      gy + R * 0.45f * pop_ * std::sin(a), 3.0f, gold(pop_));
     }
     shapes::fillAlmond(c, cx, gy, R * 0.34f, R * 0.14f, hsv(0.78f, 0.75f, 0.75f), 0.8f);
@@ -123,7 +124,7 @@ void OrnamentPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   }
   for (int i = 0; i < 12; ++i) {  // beams
     const float a = turn_ * 0.25f + kTwoPi * i / 12;
-    c.drawWideLine(cx, cy, cx + R * std::cos(a), cy + R * std::sin(a), 2.0f + 4.0f * p, hsv(hue, 0.3f, 0.12f + 0.5f * p));
+    fastdraw::wideLine(c, cx, cy, cx + R * std::cos(a), cy + R * std::sin(a), 2.0f + 4.0f * p, hsv(hue, 0.3f, 0.12f + 0.5f * p));
   }
 
   const float rb = R * (0.56f + 0.03f * p);
@@ -150,7 +151,7 @@ void OrnamentPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   c.fillRoundRect(px(cx - rb * 0.2f), px(by - rb - R * 0.1f), px(rb * 0.4f), px(R * 0.13f), px(R * 0.03f), gold(0.85f));
   c.drawCircle(px(cx), px(by - rb - R * 0.16f), px(R * 0.06f), gold(0.9f));
   c.drawCircle(px(cx), px(by - rb - R * 0.16f), px(R * 0.06f) - 1, gold(0.9f));
-  c.drawWideLine(cx, by - rb - R * 0.22f, cx, cy - R, 2.0f, white(0.5f));
+  fastdraw::wideLine(c, cx, by - rb - R * 0.22f, cx, cy - R, 2.0f, white(0.5f));
 }
 
 // ----------------------------------------------------------- yule log ---
@@ -190,7 +191,7 @@ void YuleLogPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   for (int k = 0; k < 2; ++k) {
     const float y = logY + k * R * 0.15f, w = R * (1.25f - k * 0.2f), h = R * 0.17f;
     c.fillRoundRect(px(cx - w / 2), px(y - h / 2), px(w), px(h), px(h / 2), hsv(0.06f, 0.7f, 0.3f + 0.08f * k));
-    c.drawWideLine(cx - w * 0.35f, y - h * 0.15f, cx + w * 0.2f, y - h * 0.15f, 2.0f, hsv(0.06f, 0.7f, 0.2f));
+    fastdraw::wideLine(c, cx - w * 0.35f, y - h * 0.15f, cx + w * 0.2f, y - h * 0.15f, 2.0f, hsv(0.06f, 0.7f, 0.2f));
     const float ex = cx + (k == 0 ? 1 : -1) * (w / 2 - h / 2);
     c.fillCircle(px(ex), px(y), px(h / 2), hsv(0.08f, 0.55f, 0.6f));
     c.drawCircle(px(ex), px(y), px(h * 0.32f), hsv(0.06f, 0.6f, 0.4f));
@@ -307,7 +308,7 @@ void LightStrandPattern::draw(M5Canvas& c, const FrameInfo& frame) {
       const float rr = r - sag * std::sin(kPi * frac);
       const float a = turn + kTwoPi * u / count;
       const float x = cx + rr * std::cos(a), y = cy + rr * std::sin(a);
-      if (i > 0) c.drawWideLine(lx, ly, x, y, 2.0f, hsv(0.36f, 0.6f, 0.25f));
+      if (i > 0) fastdraw::wideLine(c, lx, ly, x, y, 2.0f, hsv(0.36f, 0.6f, 0.25f));
       lx = x, ly = y;
     }
     for (int i = 0; i < count; ++i) {
@@ -348,7 +349,7 @@ void CandyCanePattern::draw(M5Canvas& c, const FrameInfo& frame) {
       const float r = R * 1.1f * i / 36.0f;
       const float a = turn_ + kTwoPi * k / kArms + 2.6f * r / R;
       const float x = cx + r * std::cos(a), y = cy + r * std::sin(a);
-      c.drawWideLine(lx, ly, x, y, 3.0f + r * (0.2f + 0.06f * p), col);
+      fastdraw::wideLine(c, lx, ly, x, y, 3.0f + r * (0.2f + 0.06f * p), col);
       lx = x, ly = y;
     }
   }

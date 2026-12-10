@@ -1,10 +1,13 @@
 // Platform implementation for the real watch. Built only by the `stopwatch`
 // environment.
+#include <Arduino.h>
 #include <M5Unified.h>
 #include <Preferences.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/semphr.h>
 #include <freertos/task.h>
+#include <esp_heap_caps.h>
+#include <esp_system.h>
 
 #include <cstdarg>
 #include <cstdio>
@@ -176,6 +179,36 @@ uint32_t millis() { return M5.millis(); }
 
 void delay(uint32_t ms) { M5.delay(ms); }
 
+int freeInternalKB() {
+  return static_cast<int>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT) / 1024);
+}
+
+int freePsramKB() { return static_cast<int>(heap_caps_get_free_size(MALLOC_CAP_SPIRAM) / 1024); }
+
+const char* resetReason() {
+  switch (esp_reset_reason()) {
+    case ESP_RST_POWERON: return "power on";
+    case ESP_RST_SW: return "restart";
+    case ESP_RST_PANIC: return "crash";
+    case ESP_RST_INT_WDT:
+    case ESP_RST_TASK_WDT:
+    case ESP_RST_WDT: return "froze (watchdog)";
+    case ESP_RST_BROWNOUT: return "low power (brownout)";
+    case ESP_RST_DEEPSLEEP: return "woke from sleep";
+    case ESP_RST_USB: return "USB reset";
+    default: return "unknown";
+  }
+}
+
+void* allocLarge(size_t size, size_t align) {
+  if (align < 4) align = 4;
+  void* p = heap_caps_aligned_alloc(align, size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+  if (p == nullptr) p = heap_caps_aligned_alloc(align, size, MALLOC_CAP_8BIT);
+  return p;
+}
+
+bool showWelcome() { return true; }
+
 void logf(const char* format, ...) {
   char line[192];
   va_list args;
@@ -219,3 +252,8 @@ void waitForJob() {
 }
 
 }  // namespace platform
+
+// The loop task's stack. The core's default is 8 KB, little for the drawing
+// library, text and the bigger apps together; an overflow restarts the watch
+// with a blank screen. 16 KB costs 8 KB of internal RAM.
+SET_LOOP_TASK_STACK_SIZE(16 * 1024);

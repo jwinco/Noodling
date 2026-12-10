@@ -3,6 +3,20 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-10
+- Update 31: the owner's full-build flash showed a black screen. Static
+  internal RAM was 72% and Bluetooth (NimBLE, internal RAM only) started
+  before anything was drawn. Patterns and the App now live in PSRAM via
+  placement new (`made<T>()`, `platform::allocLarge`): 72.0% to 28.7%
+  with no change inside Justin's classes.
+- Justin's recipe for smooth shows: plain `fillCircle`, `fillRect`,
+  `drawLine`, coarse cells (Plasma). The soft-edged M5GFX calls scan whole
+  bounding boxes and blend edges. Swapping them (`fastdraw.h`) cut the Eye's
+  work to about a seventh in a CPU-time measurement of the simulator.
+  Lines 1.5 to 2 px wide need two parallel lines or they look thin.
+- A welcome screen that reports each start step and saves the step it
+  reached ("bootStep") turns a black screen into a message.
+
 ## 2026-12-09
 - Update 29: crew pattern numbers mapped to the shared 0 to 81 (see
   CLAUDE-HANDOFF), and the visualizers-only build trimmed to its 31 shows

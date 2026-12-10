@@ -9,6 +9,8 @@
 # Extra settings pass straight through, for example
 #   STOPWATCH_SHAKE=1-2 tools/record-gif.sh 7      Tumble, shaken
 #   STOPWATCH_TILT=0.1,0.1 tools/record-gif.sh 8   Marble Maze, tilted
+# The welcome as the watch starts: STOPWATCH_WELCOME=1 STOPWATCH_SHOT_FRAME=1
+# (and STOPWATCH_SIM_ENV=sim-visualizers for the light-shows build).
 # For a long, slow pattern, keep fewer frames: STOPWATCH_SHOT_EVERY=6
 # tools/record-gif.sh 16 32 records 32 seconds at 8 frames a second.
 set -euo pipefail
@@ -23,11 +25,12 @@ frames=$(( seconds * 48 / every ))  # the simulator records about 48 frames a se
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-(cd firmware && pio run -e sim --silent)
+simEnv="${STOPWATCH_SIM_ENV:-sim}"  # sim-visualizers for the light-shows build
+(cd firmware && pio run -e "$simEnv" --silent)
 SDL_VIDEODRIVER="${SDL_VIDEODRIVER:-dummy}" SDL_AUDIODRIVER="${SDL_AUDIODRIVER:-dummy}" \
 STOPWATCH_PATTERN="$pattern" STOPWATCH_SHOT="$work/f%04d.bmp" \
-STOPWATCH_SHOT_FRAME=30 STOPWATCH_SHOT_COUNT="$frames" \
-  firmware/.pio/build/sim/program >/dev/null
+STOPWATCH_SHOT_FRAME="${STOPWATCH_SHOT_FRAME:-30}" STOPWATCH_SHOT_COUNT="$frames" \
+  "firmware/.pio/build/$simEnv/program" >/dev/null
 
 mkdir -p "$(dirname "$out")"
 python3 - "$work" "$out" "$every" <<'PY'

@@ -6,6 +6,7 @@
 #include "fx/party.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -26,9 +27,9 @@ void dateOf(int64_t start, char* out, size_t size) {
 }
 
 void yellowFace(M5Canvas& c, float x, float y, float r) {
-  c.fillSmoothCircle(x, y, r, os::hsv(0.14f, 0.9f, 1.0f));
-  c.fillSmoothCircle(x - r * 0.35f, y - r * 0.25f, r * 0.13f, TFT_BLACK);
-  c.fillSmoothCircle(x + r * 0.35f, y - r * 0.25f, r * 0.13f, TFT_BLACK);
+  fastdraw::circle(c, x, y, r, os::hsv(0.14f, 0.9f, 1.0f));
+  fastdraw::circle(c, x - r * 0.35f, y - r * 0.25f, r * 0.13f, TFT_BLACK);
+  fastdraw::circle(c, x + r * 0.35f, y - r * 0.25f, r * 0.13f, TFT_BLACK);
 }
 
 }  // namespace
@@ -37,8 +38,8 @@ void BounceSeshPattern::drawEmoji(M5Canvas& c, int emoji, float x, float y, floa
   switch (emoji) {
     case 0: {  // heart
       const uint16_t red = os::hsv(0.98f, 0.9f, 1.0f);
-      c.fillSmoothCircle(x - r * 0.45f, y - r * 0.25f, r * 0.5f, red);
-      c.fillSmoothCircle(x + r * 0.45f, y - r * 0.25f, r * 0.5f, red);
+      fastdraw::circle(c, x - r * 0.45f, y - r * 0.25f, r * 0.5f, red);
+      fastdraw::circle(c, x + r * 0.45f, y - r * 0.25f, r * 0.5f, red);
       c.fillTriangle(static_cast<int>(x - r * 0.93f), static_cast<int>(y - r * 0.1f), static_cast<int>(x + r * 0.93f),
                      static_cast<int>(y - r * 0.1f), static_cast<int>(x), static_cast<int>(y + r * 0.9f), red);
       break;
@@ -58,7 +59,7 @@ void BounceSeshPattern::drawEmoji(M5Canvas& c, int emoji, float x, float y, floa
                        static_cast<int>(x + r * 0.4f * std::cos(a - 1.257f)),
                        static_cast<int>(y + r * 0.4f * std::sin(a - 1.257f)), gold);
       }
-      c.fillSmoothCircle(x, y, r * 0.42f, gold);
+      fastdraw::circle(c, x, y, r * 0.42f, gold);
       break;
     }
     case 3:  // laugh
@@ -68,11 +69,11 @@ void BounceSeshPattern::drawEmoji(M5Canvas& c, int emoji, float x, float y, floa
       break;
     case 4:  // wow
       yellowFace(c, x, y, r);
-      c.fillSmoothCircle(x, y + r * 0.4f, r * 0.24f, TFT_BLACK);
+      fastdraw::circle(c, x, y + r * 0.4f, r * 0.24f, TFT_BLACK);
       break;
     case 5: {  // sweat drop
       const uint16_t blue = os::hsv(0.57f, 0.8f, 1.0f);
-      c.fillSmoothCircle(x, y + r * 0.3f, r * 0.6f, blue);
+      fastdraw::circle(c, x, y + r * 0.3f, r * 0.6f, blue);
       c.fillTriangle(static_cast<int>(x - r * 0.57f), static_cast<int>(y + r * 0.15f), static_cast<int>(x + r * 0.57f),
                      static_cast<int>(y + r * 0.15f), static_cast<int>(x), static_cast<int>(y - r), blue);
       break;
@@ -86,7 +87,7 @@ void BounceSeshPattern::drawEmoji(M5Canvas& c, int emoji, float x, float y, floa
         c.fillTriangle(static_cast<int>(px - r * 0.35f), static_cast<int>(y + r * 0.15f),
                        static_cast<int>(px + r * 0.35f), static_cast<int>(y + r * 0.15f), static_cast<int>(px),
                        static_cast<int>(y - r * 0.7f), gold);
-        c.fillSmoothCircle(px, y - r * 0.7f, r * 0.13f, gold);
+        fastdraw::circle(c, px, y - r * 0.7f, r * 0.13f, gold);
       }
       break;
     }
@@ -256,7 +257,7 @@ void BounceSeshPattern::renderSummary(M5Canvas& c, const FrameInfo& f, float pul
   }
   for (int i = 0; i < fx::kBounceEmojiCount; ++i) {
     const float x = cx - step * 3.5f + step * i;
-    if (s.emoji == i) c.fillSmoothCircle(x, rowY, step * 0.52f, os::hsv(hue, 0.5f, 0.45f + 0.3f * pulse));
+    if (s.emoji == i) fastdraw::circle(c, x, rowY, step * 0.52f, os::hsv(hue, 0.5f, 0.45f + 0.3f * pulse));
     drawEmoji(c, i, x, rowY, step * 0.36f);
   }
   os::pill(c, cx, cy + R * 0.68f, R * 0.5f, R * 0.18f, os::hsv(hue, 0.5f, 0.4f), TFT_WHITE, "Done",

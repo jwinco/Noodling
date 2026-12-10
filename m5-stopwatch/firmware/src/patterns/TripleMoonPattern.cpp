@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/easing.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -68,7 +69,7 @@ void TripleMoonPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   for (const Star& s : stars_) {
     const float twinkle = 0.5f + 0.5f * std::sin(t * s.rate + s.phase);
     const float light = 0.25f + 0.45f * twinkle + 0.3f * beat_.high();
-    canvas.fillSmoothCircle(s.x, s.y, s.size, fx::hsv565(tint[0], 0.15f, light > 1.0f ? 1.0f : light));
+    fastdraw::circle(canvas, s.x, s.y, s.size, fx::hsv565(tint[0], 0.15f, light > 1.0f ? 1.0f : light));
   }
 
   // Ripples of moonlight spreading from the full moon.
@@ -85,14 +86,14 @@ void TripleMoonPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // The full moon in its halo.
   for (int i = 4; i >= 1; --i) {
     const float glow = (0.08f + 0.06f * (4 - i)) * (0.7f + 0.6f * pulse + 0.3f * beat_.bass());
-    canvas.fillSmoothCircle(cx, cy, moon * (1.0f + 0.09f * i), fx::hsv565(tint[0], tint[1] + 0.3f, glow));
+    fastdraw::circle(canvas, cx, cy, moon * (1.0f + 0.09f * i), fx::hsv565(tint[0], tint[1] + 0.3f, glow));
   }
-  canvas.fillSmoothCircle(cx, cy, moon, fx::hsv565(tint[0], tint[1], 0.88f + 0.12f * pulse));
+  fastdraw::circle(canvas, cx, cy, moon, fx::hsv565(tint[0], tint[1], 0.88f + 0.12f * pulse));
   // Its seas, soft and grey.
   const float seas[][3] = {{-0.30f, -0.25f, 0.22f}, {0.25f, -0.35f, 0.15f}, {0.10f, 0.20f, 0.26f},
                            {-0.35f, 0.30f, 0.12f}, {0.42f, 0.15f, 0.10f}};
   for (const auto& s : seas) {
-    canvas.fillSmoothCircle(cx + s[0] * moon, cy + s[1] * moon, s[2] * moon, fx::hsv565(tint[0], tint[1], 0.72f));
+    fastdraw::circle(canvas, cx + s[0] * moon, cy + s[1] * moon, s[2] * moon, fx::hsv565(tint[0], tint[1], 0.72f));
   }
 
   // The crescents either side: a lit disc with the sky's shadow across it,
@@ -104,8 +105,8 @@ void TripleMoonPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   for (int side = -1; side <= 1; side += 2) {
     const float x = cx + side * offset;
     const float y = cy + side * bob;
-    canvas.fillSmoothCircle(x, y, crescent * 1.15f, fx::hsv565(tint[0], tint[1] + 0.3f, 0.10f + 0.1f * pulse));
-    canvas.fillSmoothCircle(x, y, crescent, lit);
-    canvas.fillSmoothCircle(x + side * crescent * 0.45f, y, crescent * 0.92f, sky);
+    fastdraw::circle(canvas, x, y, crescent * 1.15f, fx::hsv565(tint[0], tint[1] + 0.3f, 0.10f + 0.1f * pulse));
+    fastdraw::circle(canvas, x, y, crescent, lit);
+    fastdraw::circle(canvas, x + side * crescent * 0.45f, y, crescent * 0.92f, sky);
   }
 }

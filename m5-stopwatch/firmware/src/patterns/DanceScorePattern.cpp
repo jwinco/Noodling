@@ -6,6 +6,7 @@
 #include "fx/color.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -50,7 +51,7 @@ void DanceScorePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float hue = turn_ * 0.05f + static_cast<float>(i) / kSegments;
     const uint16_t c = on ? hsv(hue, 0.8f, 0.7f + 0.3f * pulse) : hsv(hue, 0.5f, 0.12f);
     for (float r = R * 0.80f; r < R * 0.94f; r += 2.0f) {
-      canvas.drawWideLine(cx + r * std::cos(a), cy + r * std::sin(a), cx + r * std::cos(b), cy + r * std::sin(b), 2.5f, c);
+      fastdraw::wideLine(canvas, cx + r * std::cos(a), cy + r * std::sin(a), cx + r * std::cos(b), cy + r * std::sin(b), 2.5f, c);
     }
   }
 
@@ -75,7 +76,7 @@ void DanceScorePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     s.x += s.vx * frame.dt;
     s.y += s.vy * frame.dt;
     s.life -= frame.dt * 1.4f;
-    canvas.fillSmoothCircle(s.x, s.y, 2.0f + 3.0f * s.life, hsv(s.hue, 0.6f, s.life));
+    fastdraw::circle(canvas, s.x, s.y, 2.0f + 3.0f * s.life, hsv(s.hue, 0.6f, s.life));
   }
 
   // The score, and how you are doing.
@@ -113,10 +114,10 @@ void DanceScorePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     for (int i = 0; i <= 16; ++i) {
       const float a = 0.55f * kPi - 0.30f * kPi + 0.60f * kPi * i / 16.0f;
       const float w = R * (0.03f + 0.07f * std::sin(kPi * i / 16.0f));
-      canvas.fillSmoothCircle(bx + br * std::cos(a), by - bob + br * 0.55f * std::sin(a), w,
+      fastdraw::circle(canvas, bx + br * std::cos(a), by - bob + br * 0.55f * std::sin(a), w,
                               hsv(0.14f, 0.95f, 1.0f));
     }
-    canvas.fillSmoothCircle(bx + br * std::cos(0.25f * kPi), by - bob + br * 0.55f * std::sin(0.25f * kPi), R * 0.03f,
+    fastdraw::circle(canvas, bx + br * std::cos(0.25f * kPi), by - bob + br * 0.55f * std::sin(0.25f * kPi), R * 0.03f,
                             hsv(0.07f, 0.8f, 0.4f));
     const float ry = cy + R * 0.66f;
     canvas.fillRect(static_cast<int>(cx - R * 0.5f), static_cast<int>(ry), static_cast<int>(R), 4, TFT_WHITE);

@@ -58,27 +58,30 @@ table.tight td, table.tight th { padding: 2px 6px; }
   </div>
   <p class="sub">For the M5Stack StopWatch. Built on Justin Belcher's open-source Stopwatch firmware
   (github.com/jkbelcher/Stopwatch). Free to install, free to change.</p>
-  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 30 · December 2026</p>
+  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 31 · December 2026</p>
 </div>
 
 <!-- what's new -->
 <div class="page">
-  <h2>What's new in update 30</h2>
+  <h2>What's new in update 31</h2>
   <p class="small">Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder);
   every past copy of this guide is in its <b>guide-history</b> folder.</p>
+  <img src="img/welcome.png" style="float:right;width:30%;margin:0 0 8px 12px;border-radius:50%">
   <h3>New</h3>
-  <p class="small">Nothing new on the watch this time: this one is fixes.</p>
-  <h3>Changed</h3>
-  <p class="small">Menus can now hold 24 rows instead of 16.</p>
-  <h3>Fixed</h3>
   <table class="tight">
-    <tr><td style="width:26%"><b>Settings</b></td><td>It had dropped off the bottom of the home menu since update 25. It is the
-      last row again</td></tr>
-    <tr><td><b>Features</b></td><td>The last two switches, New Year countdown and Easter eggs, can be reached again</td></tr>
-    <tr><td><b>Crew radio</b></td><td>Changing the crew code no longer sends a pattern number a friend's ChatGPT-version watch
-      would misread</td></tr>
+    <tr><td style="width:26%"><b>Welcome</b></td><td>A Boise B14 welcome each time it starts, showing each step of the start.
+      If it ever stops while starting, the screen says where</td></tr>
+    <tr><td><b>Safe start</b></td><td>Hold A while it powers on to start with Bluetooth and the crew radio off. It does this
+      by itself if the last start never finished</td></tr>
+    <tr><td><b>Speed report</b></td><td>The USB log shows how smooth each show runs, every 5 seconds</td></tr>
   </table>
-  <p class="small">Both menu problems were spotted from ChatGPT's notes on its own version.</p>
+  <h3>Changed</h3>
+  <p class="small">Smoother shows: they now draw with the fast plain shapes Justin's own patterns use (the Eye does a
+  seventh of the work). The shows live in the watch's big memory, leaving the fast memory for Bluetooth, which now
+  switches on after the screen is up.</p>
+  <h3>Fixed</h3>
+  <p class="small">The full build could show a black screen after flashing. The likely cause, running out of fast memory
+  as Bluetooth starts, is fixed; not yet tried on a watch.</p>
   <div class="foot"><span>Party Puck</span><span>2</span></div>
 </div>
 

@@ -4,6 +4,7 @@
 #include <cstdio>
 
 #include "patterns/rampage/xmas.h"
+#include "patterns/fastdraw.h"
 
 using namespace xmas;
 
@@ -37,7 +38,7 @@ void fireworks(M5Canvas& c, float t, float pulse, float dim) {
       const float x = bx + spread * std::cos(sa), y = by + spread * std::sin(sa) + drop;
       const float tx = bx + spread * 0.75f * std::cos(sa), ty = by + spread * 0.75f * std::sin(sa) + drop * 0.8f;
       const uint16_t col = hsv(hue + 0.04f * (i % 3), 0.75f, std::fmin(1.0f, fade * (1.0f + 0.5f * pulse)));
-      c.drawWideLine(tx, ty, x, y, 2.0f, col);
+      fastdraw::wideLine(c, tx, ty, x, y, 2.0f, col);
       c.fillCircle(px(x), px(y), 2 + (pulse > 0.6f ? 1 : 0), col);
     }
     if (age < 0.15f) c.fillCircle(px(bx), px(by), px(R * 0.06f), white(dim));  // the bang
@@ -72,8 +73,8 @@ void drawLips(M5Canvas& c, float x, float y, float w, float bright) {
   c.fillTriangle(px(x - w * 0.5f), px(y), px(x - w * 0.3f), px(y - w * 0.02f), px(x - w * 0.3f), px(y + w * 0.1f), lip);
   c.fillTriangle(px(x + w * 0.5f), px(y), px(x + w * 0.3f), px(y - w * 0.02f), px(x + w * 0.3f), px(y + w * 0.1f), lip);
   // Where they meet, and a shine.
-  c.drawWideLine(x - w * 0.47f, y, x, y + w * 0.025f, w * 0.018f + 1.0f, hsv(0.98f, 0.9f, 0.3f * bright));
-  c.drawWideLine(x, y + w * 0.025f, x + w * 0.47f, y, w * 0.018f + 1.0f, hsv(0.98f, 0.9f, 0.3f * bright));
+  fastdraw::wideLine(c, x - w * 0.47f, y, x, y + w * 0.025f, w * 0.018f + 1.0f, hsv(0.98f, 0.9f, 0.3f * bright));
+  fastdraw::wideLine(c, x, y + w * 0.025f, x + w * 0.47f, y, w * 0.018f + 1.0f, hsv(0.98f, 0.9f, 0.3f * bright));
   c.fillEllipse(px(x - w * 0.1f), px(y + w * 0.13f), px(w * 0.11f), px(w * 0.035f), hsv(0.97f, 0.35f, bright));
 }
 

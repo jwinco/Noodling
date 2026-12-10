@@ -5,6 +5,7 @@
 #include "fx/color.h"
 #include "patterns/easing.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -78,7 +79,7 @@ void OrchidPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
                       0.5f);
     for (int v = -2; v <= 2; ++v) {
       const float va = a + v * 0.12f;
-      canvas.drawWideLine(cx, cy, cx + std::cos(va) * len * 0.75f, cy + std::sin(va) * len * 0.75f, 0.8f,
+      fastdraw::wideLine(canvas, cx, cy, cx + std::cos(va) * len * 0.75f, cy + std::sin(va) * len * 0.75f, 0.8f,
                           fx::hsv565(b.lip, b.saturation + 0.3f, 0.7f));
     }
   }
@@ -119,6 +120,6 @@ void OrchidPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   for (int i = 0; i < dew; ++i) {
     const float a = random01() * kTwoPi;
     const float d = r * (0.2f + 0.6f * random01());
-    canvas.fillSmoothCircle(cx + d * std::cos(a), cy + d * std::sin(a), 1.6f, fx::hsv565(0.13f, 0.2f, 1.0f));
+    fastdraw::circle(canvas, cx + d * std::cos(a), cy + d * std::sin(a), 1.6f, fx::hsv565(0.13f, 0.2f, 1.0f));
   }
 }

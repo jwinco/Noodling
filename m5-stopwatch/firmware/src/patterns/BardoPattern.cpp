@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/easing.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -107,7 +108,7 @@ void BardoPattern::render(M5Canvas& c, const FrameInfo& frame) {
   for (int i = 0; i < kCorona; ++i) {
     const float a = kTwoPi * (i + 0.5f * rnd(i)) / kCorona;
     const float len = iris * (0.06f + 0.2f * rnd(i + 100)) * (0.8f + 0.4f * pulse);
-    c.drawWideLine(cx + pupil * std::cos(a), cy + pupil * std::sin(a), cx + (pupil + len) * std::cos(a),
+    fastdraw::wideLine(c, cx + pupil * std::cos(a), cy + pupil * std::sin(a), cx + (pupil + len) * std::cos(a),
                    cy + (pupil + len) * std::sin(a), 1.0f + 1.5f * rnd(i + 200), ink);
   }
   // Fine fibres from pupil to rim, with a slow waver.

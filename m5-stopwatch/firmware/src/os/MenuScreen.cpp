@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -105,7 +106,7 @@ void MenuScreen::render(M5Canvas& canvas, const os::Theme& theme, const PartyInf
                            os::accent(theme, hue));
     }
     // A coloured dot, the name, and the detail under it.
-    canvas.fillSmoothCircle(cx - w + h * 0.5f, y, h * 0.24f, os::accent(theme, items_[i].hue));
+    fastdraw::circle(canvas, cx - w + h * 0.5f, y, h * 0.24f, os::accent(theme, items_[i].hue));
     const int textX = static_cast<int>(cx - w + h * 0.95f);
     const uint16_t ink = lit && !theme.light ? TFT_WHITE : theme.text;
     canvas.setTextDatum(textdatum_t::middle_left);

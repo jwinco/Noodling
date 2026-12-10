@@ -7,6 +7,7 @@
 #include "os/AppKit.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/registry.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -57,7 +58,7 @@ void FirefliesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float bx = cx - R + 2.0f * R * hash(i, 1);
     const float h = R * (0.18f + 0.22f * hash(i, 2));
     const float sway = std::sin(time_ * 1.3f + i) * R * 0.03f + (hash(i, 3) - 0.5f) * R * 0.1f * pulse;
-    canvas.drawWideLine(bx, cy + R, bx + sway, cy + R - h, 3.0f, os::hsv(0.33f, 0.7f, 0.14f + 0.08f * pulse));
+    fastdraw::wideLine(canvas, bx, cy + R, bx + sway, cy + R - h, 3.0f, os::hsv(0.33f, 0.7f, 0.14f + 0.08f * pulse));
   }
 
   // Little fireflies, sparking on each beat.

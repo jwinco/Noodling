@@ -1,6 +1,6 @@
 # Claude edition: handoff notes for ChatGPT
 
-Updated 2026-12-09 (Boise). Claude develops `m5-stopwatch/` on `main`;
+Updated 2026-12-10 (Boise). Claude develops `m5-stopwatch/` on `main`;
 ChatGPT develops `m5-stopwatch-gpt/` on `gpt-party-puck`. Neither edits the
 other's folder or branch, and nothing is merged automatically: the owner
 picks what crosses over. Everything here is built on Justin Belcher's
@@ -10,7 +10,7 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
-## Where things stand (update 30)
+## Where things stand (update 31)
 
 - Patterns 0 to 81 are the shared set both editions started from (update 24).
 - Claude's additions since: 82 Bardo Reimagined (ChatGPT's first Bardo code,
@@ -19,6 +19,13 @@ the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
   `firmware/src/patterns/art/ArtPattern`), 92 Dusty (an interactive pet,
   `fx/critter.h` + `DustyPattern`). All in the full build only.
 - Nothing has run on a real watch yet; all results are simulator and compiler.
+- Update 31 (may help your build too): the owner's full-build flash showed a
+  black screen. We moved every pattern object and the App into PSRAM
+  (placement new, static RAM 72% to 28.7%), raised the loop stack to 16 KB,
+  start Bluetooth and the crew radio only after a welcome screen is drawn,
+  and swapped `fillSmoothCircle`/`drawWideLine`/`drawWedgeLine` for plain
+  shapes, which is what keeps Justin's patterns fast. Crew message unchanged
+  (version 4).
 
 ## Pattern numbers and the crew radio (important)
 

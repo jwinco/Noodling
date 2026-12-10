@@ -5,6 +5,7 @@
 #include "fx/color.h"
 #include "patterns/easing.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -73,7 +74,7 @@ void BananaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
                         static_cast<int>(cy + 1.5f * R * std::sin(a0)), static_cast<int>(cx + 1.5f * R * std::cos(a1)),
                         static_cast<int>(cy + 1.5f * R * std::sin(a1)), c);
   }
-  canvas.fillSmoothCircle(cx, cy, R * 0.55f, fx::hsv565(0.85f, 0.6f, 0.30f + 0.1f * pulse));
+  fastdraw::circle(canvas, cx, cy, R * 0.55f, fx::hsv565(0.85f, 0.6f, 0.30f + 0.1f * pulse));
 
   // The banana: it sways on its own, and squashes and bounces on the beat.
   // A fresh one pops in from small.
@@ -143,6 +144,6 @@ void BananaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   for (int i = 0; i < sparkles; ++i) {
     const float a = kTwoPi * i / 10.0f + t * 0.4f;
     const float d = R * (0.62f + 0.1f * std::sin(t * 3.0f + i));
-    canvas.fillSmoothCircle(cx + d * std::cos(a), cy + d * std::sin(a), 2.0f, TFT_WHITE);
+    fastdraw::circle(canvas, cx + d * std::cos(a), cy + d * std::sin(a), 2.0f, TFT_WHITE);
   }
 }

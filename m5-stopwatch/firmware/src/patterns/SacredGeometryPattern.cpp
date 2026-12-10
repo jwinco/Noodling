@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/easing.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -21,7 +22,7 @@ void triangle(M5Canvas& canvas, float x, float y, float r, float angle, float th
   for (int k = 1; k <= 3; ++k) {
     const float a = angle + kTwoPi * k / 3.0f;
     const float nx = x + r * std::cos(a), ny = y + r * std::sin(a);
-    canvas.drawWideLine(px, py, nx, ny, thick, colour);
+    fastdraw::wideLine(canvas, px, py, nx, ny, thick, colour);
     px = nx;
     py = ny;
   }
@@ -74,7 +75,7 @@ void SacredGeometryPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   triangle(canvas, cx, cy, star, -spin_ * 1.5f, 3.0f + 3.0f * pulse, fx::hsv565(starHue, 0.9f, 1.0f));
   triangle(canvas, cx, cy, star, -spin_ * 1.5f + kTwoPi / 6.0f, 3.0f + 3.0f * pulse,
            fx::hsv565(starHue + 0.1f, 0.9f, 1.0f));
-  canvas.fillSmoothCircle(cx, cy, 5.0f + 14.0f * pulse, fx::hsv565(starHue, 0.2f, 1.0f));
+  fastdraw::circle(canvas, cx, cy, 5.0f + 14.0f * pulse, fx::hsv565(starHue, 0.2f, 1.0f));
 
   // A ring of dots that chase round, one step a beat, with a fading tail.
   const int head = static_cast<int>(beat_.count() % kChaseDots);
@@ -83,7 +84,7 @@ void SacredGeometryPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const int behind = (head - d + kChaseDots) % kChaseDots;
     const float glow = behind < 6 ? 1.0f - behind / 6.0f : 0.0f;
     const float a = kTwoPi * d / kChaseDots - spin_ * 0.3f;
-    canvas.fillSmoothCircle(cx + outer * std::cos(a), cy + outer * std::sin(a), 3.0f + 6.0f * glow,
+    fastdraw::circle(canvas, cx + outer * std::cos(a), cy + outer * std::sin(a), 3.0f + 6.0f * glow,
                             fx::hsv565(hue + 0.25f + d * 0.02f, 0.9f - 0.5f * glow, 0.3f + 0.7f * glow));
   }
 }

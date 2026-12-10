@@ -5,6 +5,7 @@
 #include "fx/color.h"
 #include "patterns/easing.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -57,7 +58,7 @@ void hotDog(M5Canvas& canvas, float x, float y, float s, const Topping& topping,
       const float u = static_cast<float>(i) / steps;
       const float sx = x + (-0.55f + 1.10f * u) * s;
       const float sy = y - 0.03f * s + 0.035f * s * std::sin((u * 7.0f + offset) * kTwoPi * 0.5f);
-      if (i > 0) canvas.drawWideLine(lx, ly, sx, sy, 0.022f * s + 1.0f, fx::hsv565(hue, 0.95f, 1.0f));
+      if (i > 0) fastdraw::wideLine(canvas, lx, ly, sx, sy, 0.022f * s + 1.0f, fx::hsv565(hue, 0.95f, 1.0f));
       lx = sx;
       ly = sy;
     }
@@ -126,7 +127,7 @@ void HotDogPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       const float x = cx + w * R * 0.15f + R * 0.04f * std::sin(u * 9.0f - t * 3.0f + w);
       const float y = cy - R * 0.14f + bob - u * R * (0.22f + 0.10f * pulse);
       if (i > 0) {
-        canvas.drawWideLine(lx, ly, x, y, 2.5f * (1.0f - u) + 0.8f,
+        fastdraw::wideLine(canvas, lx, ly, x, y, 2.5f * (1.0f - u) + 0.8f,
                             fx::hsv565(0.0f, 0.0f, (0.45f + 0.35f * pulse) * (1.0f - u)));
       }
       lx = x;

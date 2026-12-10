@@ -6,6 +6,7 @@
 #include "fx/color.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -52,7 +53,7 @@ void EarGuardPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float v = lit ? 0.75f + 0.25f * pulse : 0.14f;
     const uint16_t c = hsv(hueFor(db), lit ? 0.85f : 0.6f, v);
     for (float r = R * 0.78f; r < R * 0.93f; r += 2.0f) {
-      canvas.drawWideLine(cx + r * std::cos(a), cy + r * std::sin(a), cx + r * std::cos(b), cy + r * std::sin(b), 2.5f, c);
+      fastdraw::wideLine(canvas, cx + r * std::cos(a), cy + r * std::sin(a), cx + r * std::cos(b), cy + r * std::sin(b), 2.5f, c);
     }
   }
 

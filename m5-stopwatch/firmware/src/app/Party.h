@@ -51,6 +51,17 @@ class Party {
 
   void begin(const char* name, uint16_t pattern);
 
+  // The radios stay off after begin() until these are called, so the watch
+  // has drawn its first frames before any of them start (App's welcome).
+  // startPhone() turns on Bluetooth for the phone page if it is switched on;
+  // allowRadios() then lets the crew radio and Wi-Fi start when wanted.
+  // A safe start (radios off for this session) calls neither.
+  void startPhone();
+  void allowRadios() { radiosAllowed_ = true; }
+  // Starts the crew radio now rather than on the next frame that wants it.
+  void startCrewRadio();
+  bool radiosAllowed() const { return radiosAllowed_; }
+
   // Runs a frame. `rms` is the microphone's level, or a negative number when
   // it is off. `gravity` is the motion sensor's reading.
   void update(float dt, const Pattern& showing, uint16_t patternIndex, const char* name, float rms,
@@ -133,6 +144,8 @@ class Party {
 
   fx::Crew crew_;
   bool crewRadio_ = false;
+  bool radiosAllowed_ = false;
+  bool phoneStarted_ = false;
   float crewSendIn_ = 0.0f;
   char crewCode_[fx::kCrewCodeLength + 1] = "";
 

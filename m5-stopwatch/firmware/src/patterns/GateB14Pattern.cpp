@@ -5,6 +5,7 @@
 #include "fx/color.h"
 #include "patterns/easing.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -90,7 +91,7 @@ void GateB14Pattern::drawLanding(M5Canvas& canvas, float t, float fade) {
     canvas.fillRect(0, static_cast<int>(y0), w, static_cast<int>(y1 - y0) + 1,
                     hsv(hue, 0.75f, (0.30f + 0.55f * u) * fade));
   }
-  canvas.fillSmoothCircle(cx + R * 0.30f, horizon - R * 0.02f, R * 0.13f, hsv(0.09f, 0.65f, fade));
+  fastdraw::circle(canvas, cx + R * 0.30f, horizon - R * 0.02f, R * 0.13f, hsv(0.09f, 0.65f, fade));
 
   // The Boise foothills, rolling across the horizon.
   for (int x = 0; x < w; x += 2) {
@@ -105,7 +106,7 @@ void GateB14Pattern::drawLanding(M5Canvas& canvas, float t, float fade) {
     const float x = cx + (scatter(i, 1.0f) * 2.0f - 1.0f) * R;
     const float y = horizon + R * 0.015f + scatter(i, 2.0f) * R * 0.09f;
     const float tw = 0.6f + 0.4f * std::sin(t * (2.0f + 3.0f * scatter(i, 3.0f)) + 6.0f * scatter(i, 4.0f));
-    canvas.fillSmoothCircle(x, y, 1.0f + scatter(i, 5.0f), hsv(0.10f + 0.05f * scatter(i, 6.0f), 0.6f, tw * fade));
+    fastdraw::circle(canvas, x, y, 1.0f + scatter(i, 5.0f), hsv(0.10f + 0.05f * scatter(i, 6.0f), 0.6f, tw * fade));
   }
 
   // The runway, running from the horizon to our feet, its lights streaming
@@ -121,8 +122,8 @@ void GateB14Pattern::drawLanding(M5Canvas& canvas, float t, float fade) {
     const float y = horizon + d * d * (h - horizon);
     const float half = far + (near - far) * d * d;
     const float size = 0.8f + 3.0f * d * d;
-    canvas.fillSmoothCircle(cx - half, y, size, hsv(0.12f, 0.3f, fade));
-    canvas.fillSmoothCircle(cx + half, y, size, hsv(0.12f, 0.3f, fade));
+    fastdraw::circle(canvas, cx - half, y, size, hsv(0.12f, 0.3f, fade));
+    fastdraw::circle(canvas, cx + half, y, size, hsv(0.12f, 0.3f, fade));
     canvas.fillRect(static_cast<int>(cx - size * 0.5f), static_cast<int>(y), static_cast<int>(size) + 1,
                     static_cast<int>(size * 3.0f) + 1, hsv(0.0f, 0.0f, 0.8f * fade));
   }
@@ -135,31 +136,31 @@ void GateB14Pattern::drawLanding(M5Canvas& canvas, float t, float fade) {
   const uint16_t body = hsv(0.6f, 0.06f, 0.80f * fade);
   const uint16_t grey = hsv(0.6f, 0.08f, 0.55f * fade);
   const float line = S * 0.05f > 1.5f ? S * 0.05f : 1.5f;
-  canvas.drawWideLine(x, y - S * 0.08f, x, y - S * 0.45f, line, body);                         // tail fin
-  canvas.drawWideLine(x - S * 0.33f, y - S * 0.37f, x + S * 0.33f, y - S * 0.37f, line * 0.6f, grey);  // tailplane
-  canvas.drawWideLine(x - S, y - S * 0.05f, x, y + S * 0.04f, line, body);                     // wings
-  canvas.drawWideLine(x, y + S * 0.04f, x + S, y - S * 0.05f, line, body);
+  fastdraw::wideLine(canvas, x, y - S * 0.08f, x, y - S * 0.45f, line, body);                         // tail fin
+  fastdraw::wideLine(canvas, x - S * 0.33f, y - S * 0.37f, x + S * 0.33f, y - S * 0.37f, line * 0.6f, grey);  // tailplane
+  fastdraw::wideLine(canvas, x - S, y - S * 0.05f, x, y + S * 0.04f, line, body);                     // wings
+  fastdraw::wideLine(canvas, x, y + S * 0.04f, x + S, y - S * 0.05f, line, body);
   for (int side = -1; side <= 1; side += 2) {
-    canvas.fillSmoothCircle(x + side * S * 0.42f, y + S * 0.08f, S * 0.075f, grey);  // engines
-    canvas.fillSmoothCircle(x + side * S * 0.42f, y + S * 0.08f, S * 0.045f, hsv(0.6f, 0.2f, 0.15f * fade));
+    fastdraw::circle(canvas, x + side * S * 0.42f, y + S * 0.08f, S * 0.075f, grey);  // engines
+    fastdraw::circle(canvas, x + side * S * 0.42f, y + S * 0.08f, S * 0.045f, hsv(0.6f, 0.2f, 0.15f * fade));
   }
   if (p > 0.35f) {  // the wheels come down
-    canvas.drawWideLine(x, y + S * 0.12f, x, y + S * 0.30f, line * 0.5f, grey);
+    fastdraw::wideLine(canvas, x, y + S * 0.12f, x, y + S * 0.30f, line * 0.5f, grey);
     for (int side = -1; side <= 1; side += 2) {
-      canvas.drawWideLine(x + side * S * 0.2f, y + S * 0.05f, x + side * S * 0.2f, y + S * 0.27f, line * 0.5f, grey);
+      fastdraw::wideLine(canvas, x + side * S * 0.2f, y + S * 0.05f, x + side * S * 0.2f, y + S * 0.27f, line * 0.5f, grey);
     }
   }
-  canvas.fillSmoothCircle(x, y, S * 0.15f, body);                                            // the fuselage
-  canvas.fillSmoothCircle(x, y - S * 0.035f, S * 0.07f, hsv(0.6f, 0.5f, 0.25f * fade));     // the windscreen
+  fastdraw::circle(canvas, x, y, S * 0.15f, body);                                            // the fuselage
+  fastdraw::circle(canvas, x, y - S * 0.035f, S * 0.07f, hsv(0.6f, 0.5f, 0.25f * fade));     // the windscreen
   // Landing lights blazing, red and green at the wingtips, a white strobe.
   for (int side = -1; side <= 1; side += 2) {
-    canvas.fillSmoothCircle(x + side * S * 0.22f, y + S * 0.02f, S * 0.10f + 3.0f, hsv(0.12f, 0.25f, 0.35f * fade));
-    canvas.fillSmoothCircle(x + side * S * 0.22f, y + S * 0.02f, S * 0.035f + 1.5f, hsv(0.0f, 0.0f, fade));
-    canvas.fillSmoothCircle(x + side * S, y - S * 0.05f, S * 0.025f + 1.5f, side < 0 ? hsv(0.0f, 1.0f, fade) : hsv(0.35f, 1.0f, fade));
+    fastdraw::circle(canvas, x + side * S * 0.22f, y + S * 0.02f, S * 0.10f + 3.0f, hsv(0.12f, 0.25f, 0.35f * fade));
+    fastdraw::circle(canvas, x + side * S * 0.22f, y + S * 0.02f, S * 0.035f + 1.5f, hsv(0.0f, 0.0f, fade));
+    fastdraw::circle(canvas, x + side * S, y - S * 0.05f, S * 0.025f + 1.5f, side < 0 ? hsv(0.0f, 1.0f, fade) : hsv(0.35f, 1.0f, fade));
   }
   if (std::fmod(t, 1.0f) < 0.08f) {
-    canvas.fillSmoothCircle(x - S, y - S * 0.05f, S * 0.05f + 2.5f, hsv(0.0f, 0.0f, fade));
-    canvas.fillSmoothCircle(x + S, y - S * 0.05f, S * 0.05f + 2.5f, hsv(0.0f, 0.0f, fade));
+    fastdraw::circle(canvas, x - S, y - S * 0.05f, S * 0.05f + 2.5f, hsv(0.0f, 0.0f, fade));
+    fastdraw::circle(canvas, x + S, y - S * 0.05f, S * 0.05f + 2.5f, hsv(0.0f, 0.0f, fade));
   }
 
   // The welcome.
@@ -199,7 +200,7 @@ void GateB14Pattern::drawParty(M5Canvas& canvas, const FrameInfo& frame, float f
     const float swing = 0.25f + 0.30f * (0.5f + 0.5f * std::sin(t * 0.8f + j * 1.7f));
     const float a = -kPi * 0.5f - side * swing;
     const float x0 = cx + side * R * 0.45f, y0 = cy + R * 0.95f;
-    canvas.drawWideLine(x0, y0, x0 + 2.2f * R * std::cos(a), y0 + 2.2f * R * std::sin(a), 2.0f + 3.0f * pulse,
+    fastdraw::wideLine(canvas, x0, y0, x0 + 2.2f * R * std::cos(a), y0 + 2.2f * R * std::sin(a), 2.0f + 3.0f * pulse,
                         hsv(party[j % 3] + shift, 0.8f, (0.35f + 0.5f * pulse) * fade));
   }
 
@@ -208,7 +209,7 @@ void GateB14Pattern::drawParty(M5Canvas& canvas, const FrameInfo& frame, float f
     const float a = spin_ + kTwoPi * scatter(i, 1.0f);
     const float d = R * (0.30f + 0.65f * scatter(i, 2.0f));
     const float tw = 0.5f + 0.5f * std::sin(t * (2.0f + 2.0f * scatter(i, 3.0f)) + 6.0f * scatter(i, 4.0f));
-    canvas.fillSmoothCircle(cx + d * std::cos(a), cy + d * std::sin(a), 1.2f + 1.3f * scatter(i, 5.0f),
+    fastdraw::circle(canvas, cx + d * std::cos(a), cy + d * std::sin(a), 1.2f + 1.3f * scatter(i, 5.0f),
                             hsv(party[i % 3] + shift, 0.3f, (0.25f + 0.35f * tw + 0.4f * beat_.high()) * fade));
   }
 
@@ -235,7 +236,7 @@ void GateB14Pattern::drawParty(M5Canvas& canvas, const FrameInfo& frame, float f
     behind -= std::floor(behind / bulbs) * bulbs;  // 0 at the head of the chase
     const float lit = behind < 4.0f ? 1.0f - behind / 4.0f : 0.0f;
     const float glow = lit > pulse ? lit : pulse;
-    canvas.fillSmoothCircle(bx, by, 3.5f, hsv(0.12f, 0.45f, (0.30f + 0.70f * glow) * fade));
+    fastdraw::circle(canvas, bx, by, 3.5f, hsv(0.12f, 0.45f, (0.30f + 0.70f * glow) * fade));
   }
 
   // GATE, an arrow, the big glowing B14, and the boarding call.

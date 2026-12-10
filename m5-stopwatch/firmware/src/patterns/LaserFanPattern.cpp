@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/easing.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -15,8 +16,8 @@ constexpr int kBeams = 7;
 void beam(M5Canvas& canvas, float x, float y, float angle, float length, float hue, float flash) {
   const float x1 = x + length * std::cos(angle);
   const float y1 = y + length * std::sin(angle);
-  canvas.drawWideLine(x, y, x1, y1, 3.0f + 4.0f * flash, fx::hsv565(hue, 1.0f, 0.35f + 0.3f * flash));
-  canvas.drawWideLine(x, y, x1, y1, 1.0f + 1.2f * flash, fx::hsv565(hue, 0.7f - 0.7f * flash, 1.0f));
+  fastdraw::wideLine(canvas, x, y, x1, y1, 3.0f + 4.0f * flash, fx::hsv565(hue, 1.0f, 0.35f + 0.3f * flash));
+  fastdraw::wideLine(canvas, x, y, x1, y1, 1.0f + 1.2f * flash, fx::hsv565(hue, 0.7f - 0.7f * flash, 1.0f));
 }
 
 // A fan of beams from (x, y), centred on `aim` and `spread` wide.
@@ -85,7 +86,7 @@ void LaserFanPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       for (int i = 0; i < rays; ++i) {
         beam(canvas, cx, cy, sweep_ + kTwoPi * i / rays, length, hue + (i % 2) * 0.5f, pulse);
       }
-      canvas.fillSmoothCircle(cx, cy, 5.0f + 10.0f * pulse, TFT_WHITE);
+      fastdraw::circle(canvas, cx, cy, 5.0f + 10.0f * pulse, TFT_WHITE);
       break;
     }
   }

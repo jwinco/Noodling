@@ -8,6 +8,7 @@
 #include "os/Theme.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 using shapes::kPi;
@@ -25,7 +26,7 @@ constexpr int kFortuneCount = sizeof(kFortunes) / sizeof(kFortunes[0]);
 
 // The moon as it looks: lit on the right while waxing, on the left waning.
 void drawMoon(M5Canvas& c, float x, float y, float r, float phase, uint16_t lit, uint16_t dark) {
-  c.fillSmoothCircle(x, y, r, dark);
+  fastdraw::circle(c, x, y, r, dark);
   // Each row: the lit part runs from one limb to the terminator, whose
   // distance across is cos(2 pi phase) of the radius.
   const float k = std::cos(kTwoPi * phase);
@@ -81,13 +82,13 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   for (int i = 0; i < 60; ++i) {
     const float a = -kPi * 0.5f + kTwoPi * i / 60.0f;
     const float r0 = R * (i % 5 == 0 ? 0.86f : 0.90f);
-    canvas.drawWideLine(cx + r0 * std::cos(a), cy + r0 * std::sin(a), cx + R * 0.94f * std::cos(a),
+    fastdraw::wideLine(canvas, cx + r0 * std::cos(a), cy + r0 * std::sin(a), cx + R * 0.94f * std::cos(a),
                         cy + R * 0.94f * std::sin(a), i % 5 == 0 ? 3.0f : 1.5f, i % 5 == 0 ? theme.text : theme.dim);
   }
   const float sa = -kPi * 0.5f + kTwoPi * seconds / 60.0f;
   for (int k = 0; k < 10; ++k) {  // a short comet tail
     const float a = sa - k * 0.025f;
-    canvas.fillSmoothCircle(cx + R * 0.90f * std::cos(a), cy + R * 0.90f * std::sin(a), 6.0f - 0.5f * k,
+    fastdraw::circle(canvas, cx + R * 0.90f * std::cos(a), cy + R * 0.90f * std::sin(a), 6.0f - 0.5f * k,
                             fx::hsv565(hue, 0.7f, theme.accentValue * (1.0f - k * 0.09f)));
   }
 
@@ -150,7 +151,7 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
                          static_cast<int>(h), 8, fx::hsv565(0.10f, 1.0f, 0.95f));
     for (int i = 0; i < 12; ++i) {
       const bool on = (i + static_cast<int>(now * 8.0f)) % 3 == 0;
-      canvas.fillSmoothCircle(cx - w / 2 + w * (i + 0.5f) / 12.0f, y1 + R * 0.05f - h / 2 - 6, 3.5f,
+      fastdraw::circle(canvas, cx - w / 2 + w * (i + 0.5f) / 12.0f, y1 + R * 0.05f - h / 2 - 6, 3.5f,
                               on ? TFT_WHITE : fx::hsv565(0.12f, 0.6f, 0.4f));
     }
     os::text(canvas, &fonts::FreeSansBold12pt7b, TFT_BLACK, "GATE B14", cx, y1 + R * 0.05f);
@@ -161,7 +162,7 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       const float a = kTwoPi * static_cast<float>(seed_ >> 8) / 16777216.0f;
       const float r = R * (0.3f + 0.5f * static_cast<float>(seed_ % 1000) / 1000.0f);
       const float tw = 0.5f + 0.5f * std::sin(now * 5.0f + i * 1.7f);
-      canvas.fillSmoothCircle(cx + r * std::cos(a), cy + r * std::sin(a), 1.5f + 2.5f * tw,
+      fastdraw::circle(canvas, cx + r * std::cos(a), cy + r * std::sin(a), 1.5f + 2.5f * tw,
                               fx::hsv565(0.12f + 0.05f * (i % 3), 0.3f, tw));
     }
     seed_ = 12345;  // the same sparkles each frame, twinkling in place

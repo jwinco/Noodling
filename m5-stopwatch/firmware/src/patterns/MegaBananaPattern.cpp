@@ -4,6 +4,7 @@
 
 #include "os/AppKit.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -18,9 +19,9 @@ void smallBanana(M5Canvas& c, float x, float y, float r, float turn) {
   for (int i = 0; i < 7; ++i) {
     const float a = turn - 0.9f + 1.8f * i / 6.0f;
     const float w = r * (0.18f + 0.14f * std::sin(shapes::kPi * i / 6.0f));
-    c.fillSmoothCircle(x + r * std::cos(a), y + r * std::sin(a), w, yellow);
+    fastdraw::circle(c, x + r * std::cos(a), y + r * std::sin(a), w, yellow);
   }
-  c.fillSmoothCircle(x + r * std::cos(turn + 0.95f), y + r * std::sin(turn + 0.95f), r * 0.1f,
+  fastdraw::circle(c, x + r * std::cos(turn + 0.95f), y + r * std::sin(turn + 0.95f), r * 0.1f,
                      os::hsv(0.07f, 0.8f, 0.4f));
 }
 

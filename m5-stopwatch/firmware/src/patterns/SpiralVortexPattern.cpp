@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "fx/color.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -51,9 +52,9 @@ void SpiralVortexPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       const float lit = std::exp(-near * near * 60.0f) * pulse;
       const float size = (1.5f + 13.0f * s) * (1.0f + 0.6f * lit);
       const float hue = hue_ + s * 0.55f + arm * 0.02f;
-      canvas.fillSmoothCircle(cx + r * std::cos(a), cy + r * std::sin(a), size,
+      fastdraw::circle(canvas, cx + r * std::cos(a), cy + r * std::sin(a), size,
                               fx::hsv565(hue, 1.0f - 0.8f * lit, 0.45f + 0.35f * beat_.energy() + lit));
     }
   }
-  canvas.fillSmoothCircle(cx, cy, 6.0f + 12.0f * pulse, fx::hsv565(hue_ + 0.5f, 0.3f, 1.0f));
+  fastdraw::circle(canvas, cx, cy, 6.0f + 12.0f * pulse, fx::hsv565(hue_ + 0.5f, 0.3f, 1.0f));
 }

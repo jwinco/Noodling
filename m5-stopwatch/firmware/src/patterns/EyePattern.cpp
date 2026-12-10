@@ -6,6 +6,7 @@
 #include "fx/color.h"
 #include "patterns/easing.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -94,9 +95,9 @@ void EyePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   // The white of the eye round the edge, then the dark rim of the iris.
   canvas.fillScreen(hsv(0.60f, 0.10f, 0.42f));
-  canvas.fillSmoothCircle(cx, cy, R * 0.97f, hsv(0.60f, 0.08f, 0.55f));
-  canvas.fillSmoothCircle(cx, cy, irisR + R * 0.05f, hsv(hue_ + spread, 0.8f, 0.10f));
-  canvas.fillSmoothCircle(cx, cy, irisR, hsv(hue_ + spread * 0.5f + drift, 0.85f, 0.18f));
+  fastdraw::circle(canvas, cx, cy, R * 0.97f, hsv(0.60f, 0.08f, 0.55f));
+  fastdraw::circle(canvas, cx, cy, irisR + R * 0.05f, hsv(hue_ + spread, 0.8f, 0.10f));
+  fastdraw::circle(canvas, cx, cy, irisR, hsv(hue_ + spread * 0.5f + drift, 0.85f, 0.18f));
 
   // The fibres: each one the colour of its place between pupil and rim,
   // lit out from the pupil as far as its band is loud.
@@ -116,27 +117,27 @@ void EyePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float lit = r0 + (irisR - r0) * (0.25f + 0.75f * level);
     // A dim fibre the full width of the iris.
     const uint16_t dim = hsv(hue_ + spread * 0.7f + drift, 0.85f, 0.30f);
-    canvas.drawWideLine(cx + r0 * ca, cy + r0 * sa, cx + rm * cb, cy + rm * sb, 1.2f, dim);
-    canvas.drawWideLine(cx + rm * cb, cy + rm * sb, cx + irisR * ca, cy + irisR * sa, 1.2f, dim);
+    fastdraw::wideLine(canvas, cx + r0 * ca, cy + r0 * sa, cx + rm * cb, cy + rm * sb, 1.2f, dim);
+    fastdraw::wideLine(canvas, cx + rm * cb, cy + rm * sb, cx + irisR * ca, cy + irisR * sa, 1.2f, dim);
     // Its lit part, from the pupil out.
     const float mid = lit < rm ? lit : rm;
     const float hueIn = hue_ + drift, hueOut = hue_ + spread * (lit - r0) / (irisR - r0) + drift;
     const float v = 0.55f + 0.35f * level + 0.10f * pulse;
-    canvas.drawWideLine(cx + r0 * ca, cy + r0 * sa, cx + mid * cb, cy + mid * sb, 1.8f, hsv(hueIn, 0.75f, v));
+    fastdraw::wideLine(canvas, cx + r0 * ca, cy + r0 * sa, cx + mid * cb, cy + mid * sb, 1.8f, hsv(hueIn, 0.75f, v));
     if (lit > rm) {
-      canvas.drawWideLine(cx + rm * cb, cy + rm * sb, cx + lit * ca, cy + lit * sa, 1.8f, hsv(hueOut, 0.85f, v));
+      fastdraw::wideLine(canvas, cx + rm * cb, cy + rm * sb, cx + lit * ca, cy + lit * sa, 1.8f, hsv(hueOut, 0.85f, v));
     }
     // A bright bead at its tip.
-    canvas.fillSmoothCircle(cx + lit * ca, cy + lit * sa, 1.5f + 1.5f * level, hsv(hueOut, 0.5f, 0.6f + 0.4f * level));
+    fastdraw::circle(canvas, cx + lit * ca, cy + lit * sa, 1.5f + 1.5f * level, hsv(hueOut, 0.5f, 0.6f + 0.4f * level));
   }
 
   // The bright ring round the pupil, flashing on the beat, then the pupil.
-  canvas.fillSmoothCircle(cx, cy, pupilR + R * 0.035f, hsv(hue_ + 0.5f, 0.6f, 0.45f + 0.55f * pulse));
-  canvas.fillSmoothCircle(cx, cy, pupilR, TFT_BLACK);
+  fastdraw::circle(canvas, cx, cy, pupilR + R * 0.035f, hsv(hue_ + 0.5f, 0.6f, 0.45f + 0.55f * pulse));
+  fastdraw::circle(canvas, cx, cy, pupilR, TFT_BLACK);
 
   // The catch-lights: reflections stay put while the iris turns.
-  canvas.fillSmoothCircle(cx - R * 0.30f, cy - R * 0.32f, R * 0.075f, hsv(0.0f, 0.0f, 0.95f));
-  canvas.fillSmoothCircle(cx + R * 0.20f, cy + R * 0.24f, R * 0.03f, hsv(0.0f, 0.0f, 0.75f));
+  fastdraw::circle(canvas, cx - R * 0.30f, cy - R * 0.32f, R * 0.075f, hsv(0.0f, 0.0f, 0.95f));
+  fastdraw::circle(canvas, cx + R * 0.20f, cy + R * 0.24f, R * 0.03f, hsv(0.0f, 0.0f, 0.75f));
 
   // A blink every 32 beats: lids close from above and below and open again.
   if (beat_.beat() && beat_.count() - blinkedAt_ >= kBlinkBeats) {

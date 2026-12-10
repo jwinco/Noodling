@@ -139,7 +139,13 @@ void Party::begin(const char* name, uint16_t pattern) {
 
   // The phone finds the watch by this name.
   std::snprintf(deviceName_, sizeof(deviceName_), "Puck %s", name);
-  if (info_.phoneOn) platform::phoneStart(deviceName_);
+}
+
+void Party::startPhone() {
+  if (info_.phoneOn && !phoneStarted_) {
+    platform::phoneStart(deviceName_);
+    phoneStarted_ = true;
+  }
 }
 
 // ------------------------------------------------------------ settings ---
@@ -155,9 +161,13 @@ void Party::setPhoneOn(bool on) {
   info_.phoneOn = on;
   platform::saveSetting(kPhoneKey, on ? 1 : 0);
   if (on) {
-    platform::phoneStart(deviceName_);
-  } else {
+    if (radiosAllowed_ && !phoneStarted_) {
+      platform::phoneStart(deviceName_);
+      phoneStarted_ = true;
+    }
+  } else if (phoneStarted_) {
     platform::phoneStop();
+    phoneStarted_ = false;
   }
 }
 
@@ -802,7 +812,14 @@ void Party::runSky() {
 
 // ---------------------------------------------------------------- crew ---
 
+void Party::startCrewRadio() {
+  if (!radiosAllowed_ || crewRadio_) return;
+  crewRadio_ = platform::crewStart();
+  platform::logf(crewRadio_ ? "crew radio on" : "crew radio would not start");
+}
+
 void Party::runCrew(float dt, bool wanted, const char* name) {
+  wanted = wanted && radiosAllowed_;
   if (wanted && !crewRadio_) {
     crewRadio_ = platform::crewStart();
     platform::logf(crewRadio_ ? "crew radio on" : "crew radio would not start");
@@ -841,7 +858,7 @@ void Party::runFlight(float dt, bool wanted) {
   phonePlaneAge_ += dt;
   info_.viaPhone = phonePlaneAge_ < kPhonePlaneFresh;
   // The phone's positions save the watch its Wi-Fi, and the phone its hotspot.
-  wanted = wanted && info_.wifiSetUp && info_.wifiAllowed && !info_.viaPhone;
+  wanted = wanted && radiosAllowed_ && info_.wifiSetUp && info_.wifiAllowed && !info_.viaPhone;
   if (wanted && !wifiOn_) {
     char ssid[64];
     const char* bar = std::strchr(wifi_, '|');

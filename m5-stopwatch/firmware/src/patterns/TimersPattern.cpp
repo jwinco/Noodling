@@ -6,6 +6,7 @@
 
 #include "patterns/PartyInfo.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -224,7 +225,7 @@ void TimersPattern::renderTime(M5Canvas& canvas, const FrameInfo& frame, float p
   for (int m : fx::kTimerPresets) {
     const float pa = angleOf(static_cast<float>(m));
     const bool on = std::fabs(minutes_ - m) < 0.5f;
-    canvas.fillSmoothCircle(cx + R * 0.80f * std::cos(pa), cy + R * 0.80f * std::sin(pa), R * 0.085f,
+    fastdraw::circle(canvas, cx + R * 0.80f * std::cos(pa), cy + R * 0.80f * std::sin(pa), R * 0.085f,
                             on ? TFT_WHITE : os::hsv(0.12f, 0.6f, 0.22f));
     label(m, text, sizeof(text));
     os::text(canvas, &fonts::FreeSansBold9pt7b, on ? TFT_BLACK : TFT_WHITE, text, cx + R * 0.80f * std::cos(pa),
@@ -232,7 +233,7 @@ void TimersPattern::renderTime(M5Canvas& canvas, const FrameInfo& frame, float p
   }
   // A knob where the finger turns it.
   const float ka = angleOf(minutes_);
-  canvas.fillSmoothCircle(cx + R * 0.66f * std::cos(ka), cy + R * 0.66f * std::sin(ka), R * 0.05f, TFT_WHITE);
+  fastdraw::circle(canvas, cx + R * 0.66f * std::cos(ka), cy + R * 0.66f * std::sin(ka), R * 0.05f, TFT_WHITE);
 
   os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.12f, 0.7f, 1.0f), name_, cx, cy - R * 0.30f);
   const int whole = static_cast<int>(std::round(minutes_));

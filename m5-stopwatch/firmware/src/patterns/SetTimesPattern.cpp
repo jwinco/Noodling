@@ -6,6 +6,7 @@
 #include "fx/color.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -75,7 +76,7 @@ void SetTimesPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     float chase = chase_ - u * 4.0f;
     chase -= std::floor(chase);
     const float v = lit ? 0.7f + 0.3f * pulse : 0.15f + 0.25f * std::pow(chase, 8.0f);
-    canvas.drawWideLine(cx + R * 0.84f * std::cos(a), cy + R * 0.84f * std::sin(a), cx + R * 0.94f * std::cos(a),
+    fastdraw::wideLine(canvas, cx + R * 0.84f * std::cos(a), cy + R * 0.84f * std::sin(a), cx + R * 0.94f * std::cos(a),
                         cy + R * 0.94f * std::sin(a), i % 5 == 0 ? 4.0f : 2.5f, hsv(0.85f - 0.3f * u, 0.7f, v));
   }
 

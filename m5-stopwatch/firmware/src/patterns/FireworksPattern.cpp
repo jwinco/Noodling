@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "fx/color.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -93,7 +94,7 @@ void FireworksPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
     const float left = s.life / kLife;  // 1 new, 0 burnt out
     const uint16_t colour = fx::hsv565(s.hue, 1.0f - 0.7f * left * left, 0.45f + 0.55f * left);
-    canvas.drawWideLine(s.x, s.y, s.x - s.vx * kTrail, s.y - s.vy * kTrail, 1.2f + 2.6f * left, colour);
-    if (left > 0.5f) canvas.fillSmoothCircle(s.x, s.y, 3.5f * left, TFT_WHITE);
+    fastdraw::wideLine(canvas, s.x, s.y, s.x - s.vx * kTrail, s.y - s.vy * kTrail, 1.2f + 2.6f * left, colour);
+    if (left > 0.5f) fastdraw::circle(canvas, s.x, s.y, 3.5f * left, TFT_WHITE);
   }
 }

@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/easing.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -101,8 +102,8 @@ void MandalaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
 
   const float eye = radius * (0.07f + 0.06f * pulse);
-  canvas.fillSmoothCircle(cx, cy, eye, fx::hsv565(hue_ + 0.5f, 0.9f, 1.0f));
-  canvas.fillSmoothCircle(cx, cy, eye * 0.55f, fx::hsv565(hue_, 0.3f, 1.0f));
+  fastdraw::circle(canvas, cx, cy, eye, fx::hsv565(hue_ + 0.5f, 0.9f, 1.0f));
+  fastdraw::circle(canvas, cx, cy, eye * 0.55f, fx::hsv565(hue_, 0.3f, 1.0f));
 
   // A ring of dots round the edge, flickering with the highs.
   const int dots = 30;
@@ -110,7 +111,7 @@ void MandalaPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float a = -spin_ * kTwoPi + kTwoPi * (d + 0.5f) / dots;
     const float r = radius * 0.93f;
     const float size = 1.5f + 4.0f * beat_.high() * (d % 3 == 0 ? 1.0f : 0.5f);
-    canvas.fillSmoothCircle(cx + r * std::cos(a), cy + r * std::sin(a), size,
+    fastdraw::circle(canvas, cx + r * std::cos(a), cy + r * std::sin(a), size,
                             fx::hsv565(hue_ + 0.5f + d * 0.01f, 0.6f, 1.0f));
   }
 }

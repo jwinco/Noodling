@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -48,7 +49,7 @@ void SacredYoniPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       const float a = kTwoPi * i / kRays + turn_ * 0.5f;
       const float inner = r * 0.6f;
       const float outer = r * (0.9f + 0.9f * pulse);
-      canvas.drawWideLine(cx + inner * std::cos(a), cy + inner * std::sin(a), cx + outer * std::cos(a),
+      fastdraw::wideLine(canvas, cx + inner * std::cos(a), cy + inner * std::sin(a), cx + outer * std::cos(a),
                           cy + outer * std::sin(a), 1.0f + 2.0f * pulse, fx::hsv565(0.12f, 0.6f, pulse));
     }
   }
@@ -75,5 +76,5 @@ void SacredYoniPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
   // The glowing cleft at the heart, and the bindu.
   shapes::fillAlmond(canvas, cx, cy, halfHeight * 0.3f, 1.5f + 2.5f * pulse, fx::hsv565(0.95f, 0.2f, 1.0f), 1.3f);
-  canvas.fillSmoothCircle(cx, cy - halfHeight * 0.36f, 3.0f + 3.0f * pulse, fx::hsv565(0.12f, 0.4f, 1.0f));
+  fastdraw::circle(canvas, cx, cy - halfHeight * 0.36f, 3.0f + 3.0f * pulse, fx::hsv565(0.12f, 0.4f, 1.0f));
 }

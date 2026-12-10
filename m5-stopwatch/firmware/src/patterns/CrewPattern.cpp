@@ -6,6 +6,7 @@
 #include "fx/color.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -68,7 +69,7 @@ void CrewPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // The sweep, with a fading trail behind it.
   for (int k = 0; k < 14; ++k) {
     const float a = sweep_ - k * 0.045f;
-    canvas.drawWideLine(cx, cy, cx + R * 0.88f * std::cos(a), cy + R * 0.88f * std::sin(a), 2.0f,
+    fastdraw::wideLine(canvas, cx, cy, cx + R * 0.88f * std::cos(a), cy + R * 0.88f * std::sin(a), 2.0f,
                         hsv(0.45f, 0.8f, (0.75f - 0.05f * k) * (0.7f + 0.3f * pulse)));
   }
 
@@ -86,8 +87,8 @@ void CrewPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     if (behind < 0.0f) behind += kTwoPi;
     const float lit = std::exp(-behind * 1.5f);
     const float hue = 0.83f + 0.08f * i;
-    canvas.fillSmoothCircle(x, y, 13.0f + 5.0f * pulse, hsv(hue, 0.7f, 0.25f + 0.3f * lit));
-    canvas.fillSmoothCircle(x, y, 7.0f + 2.0f * pulse, hsv(hue, 0.4f, 0.7f + 0.3f * lit));
+    fastdraw::circle(canvas, x, y, 13.0f + 5.0f * pulse, hsv(hue, 0.7f, 0.25f + 0.3f * lit));
+    fastdraw::circle(canvas, x, y, 7.0f + 2.0f * pulse, hsv(hue, 0.4f, 0.7f + 0.3f * lit));
     canvas.setFont(&fonts::FreeSansBold12pt7b);
     canvas.setTextColor(TFT_WHITE);
     const float ly = y < cy ? y - 26.0f : y + 26.0f;
@@ -99,7 +100,7 @@ void CrewPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
 
   // Me in the middle.
-  canvas.fillSmoothCircle(cx, cy, 10.0f + 4.0f * pulse, hsv(0.45f, 0.5f, 1.0f));
+  fastdraw::circle(canvas, cx, cy, 10.0f + 4.0f * pulse, hsv(0.45f, 0.5f, 1.0f));
   canvas.setFont(&fonts::FreeSans9pt7b);
   canvas.setTextColor(hsv(0.45f, 0.3f, 0.9f));
   canvas.drawString(frame.name, static_cast<int>(cx), static_cast<int>(cy + 26));

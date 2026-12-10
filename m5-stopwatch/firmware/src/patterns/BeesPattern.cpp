@@ -5,6 +5,7 @@
 
 #include "os/AppKit.h"
 #include "patterns/PartyInfo.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -55,12 +56,12 @@ void BeesPattern::drawBee(M5Canvas& canvas, float x, float y, float hx, float hy
   canvas.fillCircle(static_cast<int>(x - px * size * 0.32f), static_cast<int>(y - py * size * 0.32f),
                     static_cast<int>(wing), wingColour);
   // The body, tail to head.
-  canvas.drawWideLine(x - hx * size * 0.55f, y - hy * size * 0.55f, x + hx * size * 0.4f, y + hy * size * 0.4f,
+  fastdraw::wideLine(canvas, x - hx * size * 0.55f, y - hy * size * 0.55f, x + hx * size * 0.4f, y + hy * size * 0.4f,
                       size * 0.38f, os::hsv(0.12f, 0.95f, 0.9f + 0.1f * glow));
   for (int s = 0; s < 2; ++s) {  // the stripes
     const float at = -0.3f + 0.3f * s;
     const float bx = x + hx * size * at, by = y + hy * size * at;
-    canvas.drawWideLine(bx - px * size * 0.3f, by - py * size * 0.3f, bx + px * size * 0.3f, by + py * size * 0.3f,
+    fastdraw::wideLine(canvas, bx - px * size * 0.3f, by - py * size * 0.3f, bx + px * size * 0.3f, by + py * size * 0.3f,
                         size * 0.08f, TFT_BLACK);
   }
   canvas.fillCircle(static_cast<int>(x + hx * size * 0.55f), static_cast<int>(y + hy * size * 0.55f),

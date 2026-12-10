@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -49,7 +50,7 @@ void InnerPortalPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   // Behind the folds, a soft glow and two rings of lotus petals turning
   // slowly against each other, so the sides are never empty.
-  canvas.fillSmoothCircle(cx, cy, radius, fx::hsv565(base - 0.04f, 0.85f, 0.14f + 0.04f * pulse));
+  fastdraw::circle(canvas, cx, cy, radius, fx::hsv565(base - 0.04f, 0.85f, 0.14f + 0.04f * pulse));
   shapes::fillLotus(canvas, cx, cy, 16, radius * 1.02f, turn_, fx::hsv565(base - 0.06f, 0.7f, 0.30f + 0.10f * pulse));
   shapes::fillLotus(canvas, cx, cy, 16, radius * 0.88f, -turn_ * 0.7f + shapes::kPi / 16.0f,
                     fx::hsv565(base - 0.02f, 0.8f, 0.20f + 0.08f * pulse));
@@ -78,7 +79,7 @@ void InnerPortalPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float a = static_cast<float>(k) * 2.399963f;
     const float d = radius * 0.95f * r;
     const float light = (0.45f + 0.55f * (1.0f - r)) * (0.7f + 0.3f * pulse);
-    canvas.fillSmoothCircle(cx + d * std::cos(a), cy + d * std::sin(a), 1.2f + 1.6f * (1.0f - r),
+    fastdraw::circle(canvas, cx + d * std::cos(a), cy + d * std::sin(a), 1.2f + 1.6f * (1.0f - r),
                             fx::hsv565(0.08f, 0.35f, light));
   }
 

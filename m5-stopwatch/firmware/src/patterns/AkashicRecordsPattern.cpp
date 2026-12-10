@@ -3,6 +3,7 @@
 #include <cmath>
 
 #include "fx/color.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -30,7 +31,7 @@ void drawGlyph(M5Canvas& canvas, float x, float y, float size, float up, uint32_
                uint16_t colour) {
   const float ux = std::cos(up), uy = std::sin(up);    // toward the glyph's top
   const float rx = -uy, ry = ux;                       // toward its right
-  canvas.drawWideLine(x + ux * size * 0.5f, y + uy * size * 0.5f, x - ux * size * 0.5f, y - uy * size * 0.5f, thick,
+  fastdraw::wideLine(canvas, x + ux * size * 0.5f, y + uy * size * 0.5f, x - ux * size * 0.5f, y - uy * size * 0.5f, thick,
                       colour);
   for (int s = 0; s < kStrokes - 1; ++s) {
     const uint32_t h = hash(seed * 7u + static_cast<uint32_t>(s));
@@ -39,7 +40,7 @@ void drawGlyph(M5Canvas& canvas, float x, float y, float size, float up, uint32_
     if (a == b) b = (b + 4) % 9;
     const float ax = (a % 3 - 1) * size * 0.5f, ay = (a / 3 - 1) * size * 0.5f;
     const float bx = (b % 3 - 1) * size * 0.5f, by = (b / 3 - 1) * size * 0.5f;
-    canvas.drawWideLine(x + rx * ax - ux * ay, y + ry * ax - uy * ay, x + rx * bx - ux * by, y + ry * bx - uy * by,
+    fastdraw::wideLine(canvas, x + rx * ax - ux * ay, y + ry * ax - uy * ay, x + rx * bx - ux * by, y + ry * bx - uy * by,
                         thick, colour);
   }
 }
@@ -98,8 +99,8 @@ void AkashicRecordsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       const float glow = lit ? glow_[r] : 0.0f;
       if (lit) {
         // The record being read sends its light to the centre.
-        canvas.drawWideLine(x, y, cx, cy, 1.0f + 2.0f * glow, fx::hsv565(0.12f, 0.5f, 0.6f * glow));
-        canvas.fillSmoothCircle(x, y, size * 0.8f, fx::hsv565(0.12f, 0.7f, 0.35f * glow));
+        fastdraw::wideLine(canvas, x, y, cx, cy, 1.0f + 2.0f * glow, fx::hsv565(0.12f, 0.5f, 0.6f * glow));
+        fastdraw::circle(canvas, x, y, size * 0.8f, fx::hsv565(0.12f, 0.7f, 0.35f * glow));
       }
       drawGlyph(canvas, x, y, size, a, static_cast<uint32_t>(r * 101 + g), 1.6f + 1.5f * glow,
                 fx::hsv565(0.12f, 0.65f - 0.5f * glow, 0.55f + 0.2f * beat_.mid() + 0.45f * glow));
@@ -114,9 +115,9 @@ void AkashicRecordsPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     for (int k = 0; k < 4; ++k) {
       const float a0 = base + kTwoPi * k / 4.0f;
       const float a1 = base + kTwoPi * (k + 1) / 4.0f;
-      canvas.drawWideLine(cx + star * std::cos(a0), cy + star * std::sin(a0), cx + star * std::cos(a1),
+      fastdraw::wideLine(canvas, cx + star * std::cos(a0), cy + star * std::sin(a0), cx + star * std::cos(a1),
                           cy + star * std::sin(a1), 1.8f, fx::hsv565(0.12f, 0.6f, 0.85f));
     }
   }
-  canvas.fillSmoothCircle(cx, cy, star * (0.35f + 0.25f * pulse), fx::hsv565(0.14f, 0.3f, 1.0f));
+  fastdraw::circle(canvas, cx, cy, star * (0.35f + 0.25f * pulse), fx::hsv565(0.14f, 0.3f, 1.0f));
 }

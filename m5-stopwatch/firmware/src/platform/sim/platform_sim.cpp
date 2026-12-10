@@ -4,6 +4,8 @@
 
 #include <cmath>
 #include <cstdarg>
+#include <new>
+#include <cstddef>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -524,6 +526,18 @@ bool readGravity(fx::Vec3* gravity) {
 uint32_t millis() { return static_cast<uint32_t>(lgfx::millis()); }
 
 void delay(uint32_t ms) { lgfx::delay(ms); }
+
+int freeInternalKB() { return -1; }
+int freePsramKB() { return -1; }
+const char* resetReason() { return "power on"; }
+
+void* allocLarge(size_t size, size_t align) {
+  return ::operator new(size, std::align_val_t(align < alignof(std::max_align_t) ? alignof(std::max_align_t) : align));
+}
+
+bool showWelcome() {
+  return std::getenv("STOPWATCH_SHOT") == nullptr || std::getenv("STOPWATCH_WELCOME") != nullptr;
+}
 
 void logf(const char* format, ...) {
   va_list args;

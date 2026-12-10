@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/easing.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -62,7 +63,7 @@ void GoldenSpiralPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float size = spacing * (0.32f + 0.14f * s) * (1.0f + 0.35f * lit + 0.08f * beat_.bass());
     const float hue = f.heart + (f.rim - f.heart) * s + 0.015f * (i % 3);
     const float light = 0.45f + 0.35f * s + 0.5f * lit;
-    canvas.fillSmoothCircle(cx + r * std::cos(a), cy + r * std::sin(a), size,
+    fastdraw::circle(canvas, cx + r * std::cos(a), cy + r * std::sin(a), size,
                             fx::hsv565(hue, f.saturation * (1.0f - 0.6f * lit), light > 1.0f ? 1.0f : light));
   }
 }

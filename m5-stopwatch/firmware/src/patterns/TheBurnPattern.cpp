@@ -6,6 +6,7 @@
 #include "patterns/PartyInfo.h"
 #include "patterns/easing.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -28,8 +29,8 @@ float scatter(int i, float salt) {
 // One neon line: a wide dim glow under a thin bright core.
 void neon(M5Canvas& canvas, float x0, float y0, float x1, float y1, float width, float hue, float sat,
           float light) {
-  canvas.drawWideLine(x0, y0, x1, y1, width * 2.6f, fx::hsv565(hue, sat, 0.30f * light));
-  canvas.drawWideLine(x0, y0, x1, y1, width, fx::hsv565(hue, sat * 0.6f, light));
+  fastdraw::wideLine(canvas, x0, y0, x1, y1, width * 2.6f, fx::hsv565(hue, sat, 0.30f * light));
+  fastdraw::wideLine(canvas, x0, y0, x1, y1, width, fx::hsv565(hue, sat * 0.6f, light));
 }
 
 }  // namespace
@@ -81,7 +82,7 @@ void TheBurnPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float y = scatter(i, 2.0f) * (ground - cy + R) + cy - R;
     const float tw = 0.5f + 0.5f * std::sin(t * (1.0f + 2.0f * scatter(i, 3.0f)) + 6.0f * scatter(i, 4.0f));
     const float light = 0.25f + 0.35f * tw + 0.4f * beat_.high();
-    canvas.fillSmoothCircle(x, y, 0.8f + 0.9f * scatter(i, 5.0f), fx::hsv565(0.6f, 0.2f, light > 1.0f ? 1.0f : light));
+    fastdraw::circle(canvas, x, y, 0.8f + 0.9f * scatter(i, 5.0f), fx::hsv565(0.6f, 0.2f, light > 1.0f ? 1.0f : light));
   }
 
   // Fireworks behind the effigy at the climax.
@@ -93,7 +94,7 @@ void TheBurnPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       const float spread = R * (0.12f + 0.38f * std::sqrt(age)) * (ring == 0 ? 1.0f : 0.8f);
       for (int k = 0; k < kBurstSparks; ++k) {
         const float a = kTwoPi * k / kBurstSparks;
-        canvas.fillSmoothCircle(bx + spread * std::cos(a), by + spread * std::sin(a) + age * age * R * 0.12f,
+        fastdraw::circle(canvas, bx + spread * std::cos(a), by + spread * std::sin(a) + age * age * R * 0.12f,
                                 2.4f * (1.0f - age) + 0.6f,
                                 fx::hsv565(burstHue_ + ring * 0.3f + k * 0.01f, 0.7f, 1.0f - 0.8f * age));
       }
@@ -164,6 +165,6 @@ void TheBurnPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float x = cx + (scatter(k, 8.0f) * 2.0f - 1.0f) * baseHalf + std::sin(t * 1.3f + k) * R * 0.08f * h;
     const float y = ground - R * 0.1f - h * R * (0.7f + 0.5f * burn_);
     const float light = (1.0f - h) * (0.55f + 0.45f * pulse) * (0.5f + 0.5f * burn_);
-    canvas.fillSmoothCircle(x, y, 1.0f + 1.4f * (1.0f - h), fx::hsv565(0.07f, 0.85f, light));
+    fastdraw::circle(canvas, x, y, 1.0f + 1.4f * (1.0f - h), fx::hsv565(0.07f, 0.85f, light));
   }
 }

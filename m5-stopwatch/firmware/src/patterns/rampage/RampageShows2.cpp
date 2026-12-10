@@ -5,6 +5,7 @@
 #include "patterns/easing.h"
 #include "patterns/rampage/RampageShows.h"
 #include "patterns/rampage/xmas.h"
+#include "patterns/fastdraw.h"
 
 using namespace xmas;
 
@@ -15,7 +16,7 @@ namespace {
 // A glowing eye: an almond with a slit pupil, `open` 0 to 1.
 void eye(M5Canvas& c, float x, float y, float w, float open, float glow) {
   if (open < 0.05f) {
-    c.drawWideLine(x - w, y, x + w, y, 2.0f, hsv(0.0f, 0.9f, 0.4f * glow));
+    fastdraw::wideLine(c, x - w, y, x + w, y, 2.0f, hsv(0.0f, 0.9f, 0.4f * glow));
     return;
   }
   c.fillEllipse(px(x), px(y), px(w * 1.5f), px(w * open), hsv(0.0f, 0.95f, 0.18f * glow));
@@ -50,7 +51,7 @@ void KrampusPattern::draw(M5Canvas& c, const FrameInfo& frame) {
       const float u = i / 14.0f;
       const float x = cx + s * R * (0.2f + 0.42f * u + 0.1f * std::sin(u * kPi));
       const float y = cy - R * (0.32f + 0.5f * u) + R * 0.18f * u * u;
-      c.drawWideLine(lx, ly, x, y, R * 0.09f * (1.0f - u) + 2.0f, hsv(0.07f, 0.35f, 0.22f + 0.05f * (i % 2)));
+      fastdraw::wideLine(c, lx, ly, x, y, R * 0.09f * (1.0f - u) + 2.0f, hsv(0.07f, 0.35f, 0.22f + 0.05f * (i % 2)));
       lx = x, ly = y;
     }
   }
@@ -68,7 +69,7 @@ void KrampusPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   for (int i = 1; i <= 12; ++i) {
     const float u = i / 12.0f;
     const float x = cx - R * 0.35f + R * 0.7f * u, y = my + R * 0.1f * std::sin(u * kPi);
-    c.drawWideLine(lx, ly, x, y, 3.0f + 5.0f * p, hsv(0.0f, 0.9f, 0.35f + 0.4f * p));
+    fastdraw::wideLine(c, lx, ly, x, y, 3.0f + 5.0f * p, hsv(0.0f, 0.9f, 0.35f + 0.4f * p));
     lx = x, ly = y;
   }
   if (p > 0.15f) {
@@ -100,7 +101,7 @@ void GrinchHeartPattern::draw(M5Canvas& c, const FrameInfo& frame) {
   for (int i = 0; i < 48; ++i) {
     const float a = kTwoPi * i / 48 + 0.15f * std::sin(time_ * 1.5f + i);
     const float r0 = g * (1.05f + 0.1f * rnd(i)), r1 = r0 + g * (0.18f + 0.12f * p);
-    c.drawWideLine(cx + r0 * std::cos(a), cy + r0 * std::sin(a), cx + r1 * std::cos(a + 0.2f), cy + r1 * std::sin(a + 0.2f),
+    fastdraw::wideLine(c, cx + r0 * std::cos(a), cy + r0 * std::sin(a), cx + r1 * std::cos(a + 0.2f), cy + r1 * std::sin(a + 0.2f),
                    2.0f, hsv(0.27f, 0.75f, 0.45f + 0.35f * p));
   }
   // The burst as it goes back to small.
@@ -235,16 +236,16 @@ void reindeer(M5Canvas& c, float x, float y, float s, float phase, uint16_t colo
   for (int leg = 0; leg < 4; ++leg) {
     const float hip = x + s * (leg < 2 ? 0.3f : -0.3f);
     const float swing = 0.6f * std::sin(g + (leg % 2) * kPi + (leg < 2 ? 0.0f : 0.8f));
-    c.drawWideLine(hip, y, hip + s * 0.45f * std::sin(swing), y + s * 0.45f * std::cos(swing), s * 0.06f + 1.0f, colour);
+    fastdraw::wideLine(c, hip, y, hip + s * 0.45f * std::sin(swing), y + s * 0.45f * std::cos(swing), s * 0.06f + 1.0f, colour);
   }
   c.fillEllipse(px(x), px(y - s * 0.05f), px(s * 0.5f), px(s * 0.2f), colour);
   const float nx = x + s * 0.55f, ny = y - s * 0.45f;
-  c.drawWideLine(x + s * 0.35f, y - s * 0.1f, nx, ny, s * 0.14f, colour);
+  fastdraw::wideLine(c, x + s * 0.35f, y - s * 0.1f, nx, ny, s * 0.14f, colour);
   c.fillEllipse(px(nx + s * 0.1f), px(ny), px(s * 0.18f), px(s * 0.1f), colour);
   for (int k = 0; k < 2; ++k) {  // antlers
     const float ax = nx - s * 0.02f - k * s * 0.08f, ay = ny - s * 0.08f;
-    c.drawWideLine(ax, ay, ax - s * 0.12f, ay - s * 0.35f, 2.0f, colour);
-    c.drawWideLine(ax - s * 0.06f, ay - s * 0.18f, ax + s * 0.06f, ay - s * 0.3f, 2.0f, colour);
+    fastdraw::wideLine(c, ax, ay, ax - s * 0.12f, ay - s * 0.35f, 2.0f, colour);
+    fastdraw::wideLine(c, ax - s * 0.06f, ay - s * 0.18f, ax + s * 0.06f, ay - s * 0.3f, 2.0f, colour);
   }
   if (rudolph) {
     c.fillCircle(px(nx + s * 0.28f), px(ny), px(s * (0.12f + 0.12f * glow)), hsv(0.0f, 0.9f, 0.25f + 0.3f * glow));
@@ -282,17 +283,17 @@ void StampedePattern::draw(M5Canvas& c, const FrameInfo& frame) {
   }
   // The sleigh, with a sack of presents.
   c.fillRoundRect(px(sleighX - s * 0.6f), px(fly - s * 0.2f), px(s * 1.4f), px(s * 0.45f), px(s * 0.15f), red(1.0f));
-  c.drawWideLine(sleighX - s * 0.7f, fly + s * 0.35f, sleighX + s * 0.9f, fly + s * 0.35f, 3.0f, gold(0.9f));
+  fastdraw::wideLine(c, sleighX - s * 0.7f, fly + s * 0.35f, sleighX + s * 0.9f, fly + s * 0.35f, 3.0f, gold(0.9f));
   c.fillCircle(px(sleighX - s * 0.2f), px(fly - s * 0.35f), px(s * 0.3f), hsv(0.08f, 0.6f, 0.55f));
   c.fillCircle(px(sleighX + s * 0.35f), px(fly - s * 0.3f), px(s * 0.18f), red(0.9f));
   c.fillCircle(px(sleighX + s * 0.35f), px(fly - s * 0.5f), px(s * 0.1f), white());
   for (int i = 0; i < 6; ++i) {
     const float x = head - (5 - i) * s * 1.25f;
     const float bob = R * 0.025f * std::sin(kTwoPi * (stride + i * 0.12f));
-    if (i < 5) c.drawWideLine(x + s * 0.4f, fly + bob, x + s * 1.25f - s * 0.4f, fly, 1.5f, gold(0.6f));
+    if (i < 5) fastdraw::wideLine(c, x + s * 0.4f, fly + bob, x + s * 1.25f - s * 0.4f, fly, 1.5f, gold(0.6f));
     reindeer(c, x, fly + bob, s, stride + i * 0.12f, hsv(0.07f, 0.6f, 0.5f + 0.15f * p), i == 5, p);
   }
-  c.drawWideLine(sleighX + s * 0.8f, fly, head - 5 * s * 1.25f - s * 0.4f, fly, 1.5f, gold(0.6f));
+  fastdraw::wideLine(c, sleighX + s * 0.8f, fly, head - 5 * s * 1.25f - s * 0.4f, fly, 1.5f, gold(0.6f));
 }
 
 // ----------------------------------------------------------- unwrap me ---

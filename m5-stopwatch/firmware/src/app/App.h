@@ -14,7 +14,9 @@
 #include "fx/name.h"
 #include "fx/tap.h"
 #include "os/MenuScreen.h"
+#include "os/Welcome.h"
 #include "patterns/Pattern.h"
+#include "platform/Platform.h"
 
 // Owns the off-screen canvas, runs the active pattern and handles input.
 //
@@ -111,7 +113,26 @@ class App {
   void drawNewYear();
 
   // What is on the screen: the active pattern, or a screen over it.
-  enum class Screen { Pattern, Brightness, NameEdit, Menu };
+  enum class Screen { Pattern, Brightness, NameEdit, Menu, Welcome };
+
+  // The welcome and start-up steps (os/Welcome.h). The radios start while it
+  // shows, one at a time, each written on screen first and noted in the
+  // settings ("bootStep"), so a start that stops part way is known next
+  // time: that start is then a safe one, radios off. So is holding A.
+  void beginWelcome();
+  void runWelcome(float dt, const platform::Input& input);
+  void logSpeed(uint32_t now, uint32_t spent);
+  void addWelcomeLine(uint16_t colour, const char* format, ...) __attribute__((format(printf, 3, 4)));
+  static constexpr int kWelcomeLines = 8;
+  os::WelcomeLine welcomeLines_[kWelcomeLines];
+  int welcomeCount_ = 0;
+  float welcomeFor_ = 0.0f;
+  int welcomePhase_ = 0;
+  bool safeStart_ = false;
+  float runningFor_ = 0.0f;  // since start, until the start counts as good
+  bool startGood_ = false;
+  uint32_t speedFrom_ = 0, speedWorst_ = 0;
+  int speedFrames_ = 0;
 
   M5Canvas canvas_;
   fx::Button buttonA_;

@@ -5,6 +5,7 @@
 
 #include "fx/color.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -79,7 +80,7 @@ void MeditatePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const float u = static_cast<float>(i) / kTicks;
     const float a = -kPi * 0.5f + kTwoPi * u;
     const bool gone = u < done;
-    canvas.drawWideLine(cx + R * 0.84f * std::cos(a), cy + R * 0.84f * std::sin(a), cx + R * 0.93f * std::cos(a),
+    fastdraw::wideLine(canvas, cx + R * 0.84f * std::cos(a), cy + R * 0.84f * std::sin(a), cx + R * 0.93f * std::cos(a),
                         cy + R * 0.93f * std::sin(a), 2.5f,
                         gone ? hsv(0.72f, 0.4f, 0.14f) : hsv(0.78f + 0.12f * u, 0.55f, 0.65f));
   }
@@ -88,7 +89,7 @@ void MeditatePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float breath = 0.5f + 0.5f * std::sin(t * kTwoPi / 10.0f);
   const float size = R * (0.36f + 0.06f * breath);
   for (int k = 5; k >= 1; --k) {
-    canvas.fillSmoothCircle(cx, cy, size * (1.0f + 0.14f * k), hsv(0.80f, 0.5f, 0.05f + 0.05f * (6 - k) * (0.6f + 0.4f * breath)));
+    fastdraw::circle(canvas, cx, cy, size * (1.0f + 0.14f * k), hsv(0.80f, 0.5f, 0.05f + 0.05f * (6 - k) * (0.6f + 0.4f * breath)));
   }
   if (state_ == State::Done) {
     const float bloom = std::fmin(since_ / 3.0f, 1.0f);

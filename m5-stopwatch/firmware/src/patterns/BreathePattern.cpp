@@ -5,6 +5,7 @@
 
 #include "fx/color.h"
 #include "patterns/shapes.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -77,12 +78,12 @@ void BreathePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // A soft aura, then two rings of petals that open and turn slowly.
   const float size = R * (0.30f + 0.45f * glow_);
   for (int k = 5; k >= 1; --k) {
-    canvas.fillSmoothCircle(cx, cy, size * (1.0f + 0.12f * k), hsv(hue, 0.6f, (0.05f + 0.10f * glow_) * (6 - k) / 5.0f));
+    fastdraw::circle(canvas, cx, cy, size * (1.0f + 0.12f * k), hsv(hue, 0.6f, (0.05f + 0.10f * glow_) * (6 - k) / 5.0f));
   }
   const float turn = time_ * 0.05f;
   shapes::fillLotus(canvas, cx, cy, 8, size, turn, hsv(hue, 0.55f, 0.45f + 0.25f * glow_));
   shapes::fillLotus(canvas, cx, cy, 8, size * 0.72f, turn + kPi / 8, hsv(hue + 0.04f, 0.45f, 0.65f + 0.25f * glow_));
-  canvas.fillSmoothCircle(cx, cy, size * 0.22f, hsv(0.12f, 0.4f, 0.75f + 0.25f * glow_));
+  fastdraw::circle(canvas, cx, cy, size * 0.22f, hsv(0.12f, 0.4f, 0.75f + 0.25f * glow_));
 
   char text[24];
   canvas.setTextDatum(textdatum_t::middle_center);

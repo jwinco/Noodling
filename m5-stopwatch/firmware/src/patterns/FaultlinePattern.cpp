@@ -4,6 +4,7 @@
 
 #include "fx/color.h"
 #include "patterns/easing.h"
+#include "patterns/fastdraw.h"
 
 namespace {
 
@@ -238,7 +239,7 @@ void FaultlinePattern::render(M5Canvas& c, const FrameInfo& frame) {
   for (int i = 0; i < segCount_; ++i) {
     const Seg& s = segs_[i];
     if (s.along / 255.0f > grown) continue;
-    c.drawWideLine(s.x0, s.y0, s.x1, s.y1, s.width * breath + 1.0f, TFT_BLACK);
+    fastdraw::wideLine(c, s.x0, s.y0, s.x1, s.y1, s.width * breath + 1.0f, TFT_BLACK);
   }
   for (int i = 0; i < segCount_; ++i) {
     const Seg& s = segs_[i];
@@ -246,6 +247,6 @@ void FaultlinePattern::render(M5Canvas& c, const FrameInfo& frame) {
     const float l = light(s.along / 255.0f);
     if (l < 0.05f) continue;
     const float w = (s.width * 0.3f + 0.5f) * (0.6f + 0.4f * l) * (living_ ? breath : 1.0f);
-    c.drawWideLine(s.x0, s.y0, s.x1, s.y1, w, fx::hsv565(hue_, 0.75f - 0.35f * l * l, 0.25f + 0.75f * l));
+    fastdraw::wideLine(c, s.x0, s.y0, s.x1, s.y1, w, fx::hsv565(hue_, 0.75f - 0.35f * l * l, 0.25f + 0.75f * l));
   }
 }
