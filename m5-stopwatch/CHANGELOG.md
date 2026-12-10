@@ -13,6 +13,38 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 32 - 10 December 2026: Dusty remembers you
+
+Guide: [guide-history/Party-Puck-Guide-update-32.pdf](guide-history/Party-Puck-Guide-update-32.pdf)
+
+**New**
+- Dusty remembers you. Petting, stroking, tickling, feeding and playing
+  slowly turn it from "new here" into a buddy, a friend and then your
+  bestie, shown on its title line. It remembers how often you have done
+  each thing, keeps it through restarts, and asks for its favourite ("more
+  tickles?").
+- Tickling: rub a finger quickly back and forth on Dusty and it giggles and
+  wriggles. It wakes up giggling if it was asleep. A friend never nips.
+- Hearts: once Dusty knows you, little pink hearts float up when you're
+  sweet to it.
+- Warmer hellos: how Dusty greets you depends on how close you are and how
+  long you were gone, from "...oh. you." to "MY PERSON". A friend says
+  hello after only a minute and a half away.
+
+**Changed**
+- Leaving Dusty for another app and coming back within 10 minutes no longer
+  starts it over: it carries on exactly where it was, mid-dance, mid-nap or
+  mid-giggle.
+- Dusty's save line has a new version that holds the memories; saves from
+  earlier updates still load (the friendship starts fresh).
+- Left badly looked after, Dusty slowly trusts you less (a bestie lasts
+  about four days of that). It never forgets you completely.
+
+**Fixed**
+- Nothing new to fix.
+
+---
+
 ## Update 31 - 10 December 2026: B14 welcome, a safer start, smoother shows
 
 Guide: [guide-history/Party-Puck-Guide-update-31.pdf](guide-history/Party-Puck-Guide-update-31.pdf)

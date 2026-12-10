@@ -244,7 +244,8 @@ lgfx::LGFX_Device& display() { return simDisplay(); }
 // for recording the menus. <what> is B or A (a short press), HB or HA (a
 // hold), AB (both held for the help button), T<x>/<y> (a tap there),
 // L<x>/<y> (a finger held there) or S<x0>/<y0>/<x1>/<y1> (a finger stroking
-// back and forth between two points for 2 seconds, as when petting).
+// back and forth between two points for 2 seconds, as when petting) or
+// K<x0>/<y0>/<x1>/<y1> (quick little rubs for 2 seconds, a tickle).
 struct ScriptedPress {
   float at;
   char what[24];
@@ -274,7 +275,8 @@ void scriptedInput(Input* input) {
     const bool hold = p.what[0] == 'H';
     const bool both = std::strcmp(p.what, "AB") == 0;
     const bool longTouch = p.what[0] == 'L';
-    const bool stroke = p.what[0] == 'S';
+    const bool tickle = p.what[0] == 'K';
+    const bool stroke = p.what[0] == 'S' || tickle;
     const float length = both ? 2.3f : (stroke ? 2.0f : (longTouch ? 1.3f : (hold ? 0.9f : 0.12f)));
     if (now < p.at || now > p.at + length) continue;
     const char key = hold ? p.what[1] : p.what[0];
@@ -282,7 +284,8 @@ void scriptedInput(Input* input) {
     if (key == 'A' || both) input->buttonA = true;
     int x = 0, y = 0, x1 = 0, y1 = 0;
     if (stroke && std::sscanf(p.what + 1, "%d/%d/%d/%d", &x, &y, &x1, &y1) == 4) {
-      const float k = 0.5f - 0.5f * std::cos((now - p.at) * 6.2831853f / 0.8f);  // there and back every 0.8 s
+      const float period = tickle ? 0.22f : 0.8f;  // there and back every 0.8 s, or quick rubs
+      const float k = 0.5f - 0.5f * std::cos((now - p.at) * 6.2831853f / period);
       input->touching = true;
       input->touchX = static_cast<int>(x + (x1 - x) * k);
       input->touchY = static_cast<int>(y + (y1 - y) * k);
@@ -334,6 +337,13 @@ void saveSetting(const char* key, int value) {
 bool loadText(const char* key, char* out, size_t size) {
   if (size == 0) return false;
   out[0] = '\0';
+  // STOPWATCH_DUSTY=<save line>: start Dusty from that save, for screenshots
+  // (e.g. a hatched moth that already knows you).
+  const char* dusty = std::getenv("STOPWATCH_DUSTY");
+  if (dusty != nullptr && std::strcmp(key, "dusty") == 0 && std::strlen(dusty) < size) {
+    std::memcpy(out, dusty, std::strlen(dusty) + 1);
+    return true;
+  }
   if (!settingsInUse()) return false;
 
   const auto settings = readSettings();

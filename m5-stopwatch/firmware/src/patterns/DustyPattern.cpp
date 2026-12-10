@@ -14,6 +14,10 @@ constexpr char kSaveKey[] = "dusty";
 constexpr float kSaveEvery = 300.0f;  // seconds, while it is showing
 constexpr float kReactFor = 2.6f;     // seconds a reaction shows
 constexpr float kAwayToGreet = 3600.0f;
+// Back within this long, it carries on exactly where it was (update 32).
+constexpr uint32_t kResumeMs = 10u * 60u * 1000u;
+// A friend says hello after this many seconds away.
+constexpr float kFriendGreetsAfter = 90.0f;
 
 // One Dusty for the whole watch, kept while other apps show.
 fx::Critter critter;
@@ -159,6 +163,13 @@ void DustyPattern::begin(int width, int height) {
   beat_.reset();
   shake_.reset();
   touches_.reset();
+  prevX_ = prevY_ = -1;
+  strokeLen_ = 0.0f;
+  tickleFlips_ = 0, tickleDir_ = 0;
+  tickleFor_ = tickleRun_ = 0.0f;
+  everShown = false;  // catch up on the first frame
+  // Back soon: it is just as you left it, mid-dance, mid-nap or mid-giggle.
+  if (lastMs != 0 && platform::millis() - lastMs < kResumeMs) return;
   time_ = 0.0f;
   sinceBeat_ = 99.0f;
   dizzy_ = reaction_ = hatchBurst_ = wobble_ = 0.0f;
@@ -173,8 +184,8 @@ void DustyPattern::begin(int width, int height) {
   membraneAt_ = 9.0f, membraneT_ = -1.0f;
   grinAt_ = 25.0f, grin_ = 0.0f;
   flutter_ = wingsOpen_ = 0.0f;
-  prevX_ = prevY_ = -1;
-  everShown = false;  // catch up on the first frame
+  giggle_ = 0.0f;
+  for (Heart& h : hearts_) h.life = 0.0f;
 }
 
 void DustyPattern::save() {
@@ -204,10 +215,14 @@ void DustyPattern::catchUp(const FrameInfo& frame) {
   }
   if (away > 1.0f) fx::critterPass(critter, away);
   if (away > 60.0f) save();
-  if (away >= kAwayToGreet && critter.hatched) {
-    greet_ = 4.0f;
+  const bool friendly = fx::critterBond(critter) >= fx::CritterBond::Friend;
+  if (critter.hatched && (away >= kAwayToGreet || (friendly && away >= kFriendGreetsAfter))) {
+    greet_ = friendly ? 4.0f : 2.5f;
     critter.asleep = false;
-    std::snprintf(reactText, sizeof(reactText), "you came back");
+    std::snprintf(reactText, sizeof(reactText), "%s",
+                  fx::critterGreet(critter, away, hash(static_cast<uint32_t>(away) + critter.seed)));
+    if (friendly) heartsFrom_ = 1.5f;
+    save();
     reaction_ = kReactFor + 1.0f;
     last_ = fx::CritterReaction::None;
   }
@@ -239,9 +254,21 @@ void DustyPattern::react(fx::CritterReaction r) {
       break;
     case R::Snore: std::snprintf(reactText, sizeof(reactText), "fine. night."); break;
     case R::Grumpy: std::snprintf(reactText, sizeof(reactText), "WHAT. I was asleep"); break;
+    case R::Giggle: {
+      static const char* const kSay[] = {"hee hee hee", "STOP. no. more.", "*squeak*", "hehehe not there"};
+      std::snprintf(reactText, sizeof(reactText), "%s", kSay[n % 4]);
+      giggle_ = 1.6f;
+      happy_ = 1.0f;
+      break;
+    }
     case R::None: break;
   }
-  if (r != R::Crack && r != R::Purr && r != R::Bite) save();
+  // Once it trusts you, hearts float up when you're sweet to it.
+  if ((r == R::Purr || r == R::Giggle || r == R::Play || r == R::Yum) &&
+      fx::critterBond(critter) >= fx::CritterBond::Buddy) {
+    heartsFrom_ = r == R::Purr ? 0.25f : 0.6f;
+  }
+  if (r != R::Crack && r != R::Purr && r != R::Bite && r != R::Giggle) save();
 }
 
 void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float R, float bx, float by, float rb) {
@@ -257,6 +284,25 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
     if (prevX_ >= 0 && d < rb * 1.3f && critter.hatched) {
       strokeLen_ += std::hypot(static_cast<float>(t.x - prevX_), static_cast<float>(t.y - prevY_));
       rippleAt_ = fastAtan2(t.y - by, t.x - bx);
+      // Quick little rubs back and forth tickle it.
+      const int dx = t.x - prevX_;
+      if (std::abs(dx) >= 2) {
+        const int dir = dx > 0 ? 1 : -1;
+        tickleRun_ += std::abs(dx);
+        if (dir != tickleDir_) {
+          if (tickleDir_ != 0 && tickleRun_ >= 6.0f && tickleRun_ < rb * 1.2f) {
+            ++tickleFlips_;
+            tickleFor_ = 0.5f;
+          }
+          tickleDir_ = dir;
+          tickleRun_ = 0.0f;
+        }
+      }
+      if (tickleFlips_ >= 4) {
+        tickleFlips_ = 0;
+        strokeLen_ = 0.0f;
+        react(fx::critterTickle(critter));
+      }
       if (strokeLen_ > 70.0f) {
         strokeLen_ = 0.0f;
         happy_ = 1.0f;
@@ -268,6 +314,11 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
   } else {
     prevX_ = prevY_ = -1;
     strokeLen_ = 0.0f;
+  }
+  // Too slow between rubs: it was a stroke, not a tickle.
+  if (tickleFor_ > 0.0f) {
+    tickleFor_ -= dt_;
+    if (tickleFor_ <= 0.0f) tickleFlips_ = 0;
   }
   if (!touches_.tap()) return;
   const float tx = touches_.x(), ty = touches_.y();
@@ -355,6 +406,30 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   down(happy_, 0.4f);
   down(greet_);
   down(grin_);
+  down(giggle_);
+  // Hearts rise one at a time while there are some to send.
+  if (heartsFrom_ > 0.0f) {
+    heartsFrom_ -= dt;
+    heartGap_ -= dt;
+    if (heartGap_ <= 0.0f) {
+      heartGap_ = 0.18f;
+      for (Heart& h : hearts_) {
+        if (h.life > 0.0f) continue;
+        const uint32_t k = hash(static_cast<uint32_t>(time_ * 1000.0f));
+        h.life = 1.0f;
+        h.x = ((k % 200) / 100.0f - 1.0f) * rb * 0.7f;
+        h.y = -rb * 0.9f;
+        h.drift = ((k / 200 % 100) / 100.0f - 0.5f) * 30.0f;
+        break;
+      }
+    }
+  }
+  for (Heart& h : hearts_) {
+    if (h.life <= 0.0f) continue;
+    h.life -= dt * 0.55f;
+    h.y -= dt * 60.0f;
+    h.x += dt * h.drift;
+  }
   if (hatchBurst_ > 0.0f) hatchBurst_ = hatchBurst_ < 1.4f ? hatchBurst_ + dt : 0.0f;
   idle_ = music ? 0.0f : idle_ + dt;
   doze_ += ((idle_ > 40.0f && !critter.asleep) ? 0.3f : -2.0f) * dt;
@@ -418,6 +493,12 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const bool asleep = critter.asleep;
     if (music && !asleep) bx += std::sin(time_ * 2.2f) * rb * 0.1f;
     bx += std::sin(time_ * 31.0f) * rb * 0.05f * wobble_;
+    // Giggling: a fast wriggle that settles.
+    if (giggle_ > 0.0f) {
+      const float g = std::fmin(1.0f, giggle_);
+      bx += std::sin(time_ * 24.0f) * rb * 0.09f * g;
+      by -= std::fabs(std::sin(time_ * 12.0f)) * rb * 0.08f * g;
+    }
     if (greet_ > 0.0f) by -= std::fabs(std::sin(time_ * 7.0f)) * rb * 0.25f;
     by += rb * (asleep || doze_ > 0.5f ? 0.12f : 0.0f) + std::sin(time_ * 1.7f) * rb * 0.02f;
     drawMotes(canvas, bx, by, rb, pulse);
@@ -436,6 +517,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
         px.glow(x, y, 7.0f, {0.6f * fade, 0.55f * fade, 0.8f * fade});
       }
     }
+    drawHearts(canvas, bx, by, pulse);
     drawMeters(canvas, cx, cy, R);
     if (hud_ > 0.0f) drawButtons(canvas, cx, cy, R, pulse);
   }
@@ -449,7 +531,16 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   } else if (!critter.hatched) {
     says = critter.cracks == 0 ? "tap the egg" : "keep tapping";
   } else if (mutterAt_ - time_ > 7.0f || hud_ > 0.0f) {
-    says = doze_ > 0.5f ? "zzz" : fx::critterSays(mood, stage, mutter_);
+    const char* fav = fx::critterFavourite(critter);
+    if (doze_ > 0.5f) {
+      says = "zzz";
+    } else if (fav != nullptr && mood == fx::CritterMood::Content && mutter_ % 4 == 0) {
+      // It remembers what you do together and asks for it.
+      std::snprintf(favText_, sizeof(favText_), "%s %s?", mutter_ % 8 == 0 ? "more" : "um. any", fav);
+      says = favText_;
+    } else {
+      says = fx::critterSays(mood, stage, mutter_);
+    }
   }
   if (says) {
     os::text(canvas, &fonts::FreeSans9pt7b, last_ == fx::CritterReaction::Bite && reaction_ > 0.0f
@@ -459,9 +550,23 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
   if (hud_ > 0.0f && critter.hatched) {
     char title[40];
-    std::snprintf(title, sizeof(title), "Dusty  -  %s%s", fx::critterStageName(stage),
-                  fx::critterFeral(critter) ? " (sulking)" : "");
+    std::snprintf(title, sizeof(title), "Dusty  -  %s  -  %s%s", fx::critterStageName(stage),
+                  fx::critterBondName(fx::critterBond(critter)), fx::critterFeral(critter) ? " (sulking)" : "");
     os::text(canvas, &fonts::Font2, os::hsv(0.75f, 0.2f, 0.55f), title, cx, cy - R * 0.74f);
+  }
+}
+
+// Little pink hearts floating up from its head, brighter on the beat.
+void DustyPattern::drawHearts(M5Canvas& c, float x, float y, float pulse) {
+  for (const Heart& h : hearts_) {
+    if (h.life <= 0.0f) continue;
+    const float s = 6.0f + 5.0f * (1.0f - h.life);
+    const float hx = x + h.x, hy = y + h.y;
+    const uint16_t col = os::hsv(0.95f, 0.55f, std::fmin(1.0f, h.life * 1.4f) * (0.8f + 0.2f * pulse));
+    c.fillCircle(I(hx - s * 0.5f), I(hy), I(s * 0.55f), col);
+    c.fillCircle(I(hx + s * 0.5f), I(hy), I(s * 0.55f), col);
+    c.fillTriangle(I(hx - s * 1.02f), I(hy + s * 0.15f), I(hx + s * 1.02f), I(hy + s * 0.15f), I(hx), I(hy + s * 1.2f),
+                   col);
   }
 }
 

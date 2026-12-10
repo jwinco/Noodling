@@ -170,6 +170,8 @@ Easter eggs.
 | **Lost lock**: locked on the If Lost screen; a wrong code does nothing, ABBA unlocks it. | **Dusty**: hatching, stroking, eyes following a finger, feeding and watering. |
 | ![Dusty grown up](previews/totem-os/92-dusty-dust-moth.gif) | ![Dusty as an Elder](previews/totem-os/92-dusty-elder.gif) |
 | **Dusty as a Dust Moth**: dancing, stroked (it purrs), petted, walking with the tilt, shaken (dizzy). | **Dusty as an Elder**, sulking: silver fur, a third eye on its cheek; stroking brings it round. |
+| ![Dusty tickled](previews/totem-os/92-dusty-tickle.gif) | |
+| **Dusty remembers you** (update 32): tickled (it giggles), hearts for a friend, then off to another app and back: it carries on where it was. | |
 | ![Stopwatch](previews/totem-os/stopwatch.gif) | ![Tally](previews/totem-os/tally.gif) |
 | **Stopwatch**, with laps. | **Tally**: water, drinks and gifts. |
 | ![Swarm](previews/totem-os/swarm.gif) | ![Lighter](previews/totem-os/lighter.gif) |

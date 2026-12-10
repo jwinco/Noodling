@@ -4,6 +4,13 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-10
+- Update 32: the owner wants the pet "cuter and more interactive", with a
+  memory so it doesn't restart each time you leave. Pattern objects live as
+  long as the app, so resuming is just not resetting in `begin()` when the
+  last frame was under 10 minutes ago. Long-term memory is in the save line
+  (`c2`: bond and counts; `c1` still loads). A tickle is four quick
+  direction changes of a finger on the fur, each rub 6 px to 1.2 body radii,
+  within half a second of each other.
 - Update 31: the owner's full-build flash showed a black screen. Static
   internal RAM was 72% and Bluetooth (NimBLE, internal RAM only) started
   before anything was drawn. Patterns and the App now live in PSRAM via

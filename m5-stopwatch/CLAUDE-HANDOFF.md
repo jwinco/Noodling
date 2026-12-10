@@ -26,6 +26,10 @@ the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
   and swapped `fillSmoothCircle`/`drawWideLine`/`drawWedgeLine` for plain
   shapes, which is what keeps Justin's patterns fast. Crew message unchanged
   (version 4).
+- Update 32: Dusty (92) remembers you: a bond from care (stranger, buddy,
+  friend, bestie), counts of pets/tickles/meals/games, tickling, hearts,
+  warmer greetings, and it resumes where it was if you return within 10
+  minutes. Save line `c2` (`fx/critter.h`), older `c1` saves still load.
 
 ## Pattern numbers and the crew radio (important)
 

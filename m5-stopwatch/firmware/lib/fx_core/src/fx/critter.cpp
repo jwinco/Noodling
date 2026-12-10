@@ -1,6 +1,7 @@
 #include "fx/critter.h"
 
 #include <cstdio>
+#include <cstring>
 
 namespace fx {
 
@@ -68,6 +69,9 @@ void critterPass(Critter& c, float seconds, float music) {
       c.fun = clamp01(c.fun - dt / kFunLasts + music * dt / kMusicFills);
     }
     const bool bad = c.water < 0.08f || c.food < 0.08f || c.fun < 0.05f || c.energy < 0.05f;
+    // Left badly looked after, it slowly trusts you less (a bestie lasts
+    // about four days of that); it never forgets you completely.
+    if (bad) c.bond = c.bond - dt / (4.0f * 24.0f * kHour) > 0.0f ? c.bond - dt / (4.0f * 24.0f * kHour) : 0.0f;
     const bool good = c.water > 0.35f && c.food > 0.35f && c.fun > 0.35f && c.energy > 0.2f;
     if (bad) {
       c.neglect += dt;
@@ -122,6 +126,11 @@ bool wokenBy(Critter& c) {
 
 }  // namespace
 
+namespace {
+// Each kind thing brings it a little closer; less so the closer it is.
+void befriend(Critter& c, float amount) { c.bond = clamp01(c.bond + amount * (1.0f - c.bond)); }
+}  // namespace
+
 CritterReaction critterFeed(Critter& c) {
   if (!c.hatched) return CritterReaction::None;
   if (wokenBy(c)) return CritterReaction::Grumpy;
@@ -129,6 +138,8 @@ CritterReaction critterFeed(Critter& c) {
   c.food = clamp01(c.food + 0.35f);
   c.lastFood = static_cast<int>(next(c) % kFoodCount);
   careHelps(c);
+  ++c.meals;
+  befriend(c, 0.03f);
   return CritterReaction::Yum;
 }
 
@@ -138,6 +149,7 @@ CritterReaction critterWater(Critter& c) {
   if (c.water > 0.95f) return CritterReaction::Full;
   c.water = clamp01(c.water + 0.4f);
   careHelps(c);
+  befriend(c, 0.02f);
   return CritterReaction::Gulp;
 }
 
@@ -147,6 +159,8 @@ CritterReaction critterPlay(Critter& c) {
   c.fun = clamp01(c.fun + 0.3f);
   c.energy = clamp01(c.energy - 0.04f);
   careHelps(c);
+  ++c.games;
+  befriend(c, 0.04f);
   return CritterReaction::Play;
 }
 
@@ -159,6 +173,8 @@ CritterReaction critterPet(Critter& c) {
   c.fun = clamp01(c.fun + 0.08f);
   c.neglect -= 0.05f * kHour;
   if (c.neglect < 0.0f) c.neglect = 0.0f;
+  ++c.pets;
+  befriend(c, 0.02f);
   return CritterReaction::Purr;
 }
 
@@ -167,7 +183,74 @@ CritterReaction critterStroke(Critter& c) {
   c.fun = clamp01(c.fun + 0.04f);
   c.neglect -= 0.03f * kHour;
   if (c.neglect < 0.0f) c.neglect = 0.0f;
+  ++c.pets;
+  befriend(c, 0.01f);
   return CritterReaction::Purr;
+}
+
+CritterReaction critterTickle(Critter& c) {
+  if (!c.hatched) return CritterReaction::None;
+  c.asleep = false;
+  // A sulking one may nip; a friend never does.
+  if (critterFeral(c) && c.bond < 0.45f && next(c) % 100 < 30) return CritterReaction::Bite;
+  c.fun = clamp01(c.fun + 0.1f);
+  c.energy = clamp01(c.energy - 0.02f);
+  c.neglect -= 0.04f * kHour;
+  if (c.neglect < 0.0f) c.neglect = 0.0f;
+  ++c.tickles;
+  befriend(c, 0.015f);
+  return CritterReaction::Giggle;
+}
+
+CritterBond critterBond(const Critter& c) {
+  if (c.bond >= 0.8f) return CritterBond::Bestie;
+  if (c.bond >= 0.45f) return CritterBond::Friend;
+  if (c.bond >= 0.15f) return CritterBond::Buddy;
+  return CritterBond::Stranger;
+}
+
+const char* critterBondName(CritterBond b) {
+  switch (b) {
+    case CritterBond::Stranger: return "new here";
+    case CritterBond::Buddy: return "buddy";
+    case CritterBond::Friend: return "friend";
+    case CritterBond::Bestie: return "bestie";
+  }
+  return "";
+}
+
+const char* critterFavourite(const Critter& c) {
+  const uint32_t counts[4] = {c.pets, c.tickles, c.meals, c.games};
+  const char* names[4] = {"pets", "tickles", "snacks", "games"};
+  int best = -1;
+  for (int i = 0; i < 4; ++i) {
+    if (counts[i] > 0 && (best < 0 || counts[i] > counts[best])) best = i;
+  }
+  return best < 0 ? nullptr : names[best];
+}
+
+const char* critterGreet(Critter& c, float away, uint32_t n) {
+  ++c.visits;
+  const bool long_ = away >= 24.0f * kHour;
+  switch (critterBond(c)) {
+    case CritterBond::Stranger: {
+      static const char* const kSay[] = {"...oh. you.", "who are you again", "hm. hi."};
+      return kSay[n % 3];
+    }
+    case CritterBond::Buddy: {
+      static const char* const kSay[] = {"oh hi!", "you're back", "hey. hey you."};
+      return long_ ? "where WERE you" : kSay[n % 3];
+    }
+    case CritterBond::Friend: {
+      static const char* const kSay[] = {"YOU!", "missed you", "I saved you a sequin"};
+      return long_ ? "I counted every second" : kSay[n % 3];
+    }
+    case CritterBond::Bestie: {
+      static const char* const kSay[] = {"MY PERSON", "you came back!!", "best day. BEST day."};
+      return long_ ? "never leave again. ever." : kSay[n % 3];
+    }
+  }
+  return "hi";
 }
 
 CritterReaction critterSleep(Critter& c) {
@@ -278,9 +361,13 @@ const char* critterStageName(CritterStage s) {
 }
 
 void critterEncode(const Critter& c, int64_t now, char* out, size_t size) {
-  std::snprintf(out, size, "c1,%d,%d,%d,%.4f,%.4f,%.4f,%.4f,%.0f,%.0f,%lu,%d,%lld", c.hatched ? 1 : 0, c.cracks,
-                c.asleep ? 1 : 0, c.food, c.water, c.energy, c.fun, c.age, c.neglect,
-                static_cast<unsigned long>(c.seed), c.lastFood, static_cast<long long>(now));
+  // c2 (update 32) adds what it remembers of you; c1 lines still load.
+  std::snprintf(out, size, "c2,%d,%d,%d,%.4f,%.4f,%.4f,%.4f,%.0f,%.0f,%lu,%d,%lld,%.4f,%lu,%lu,%lu,%lu,%lu",
+                c.hatched ? 1 : 0, c.cracks, c.asleep ? 1 : 0, c.food, c.water, c.energy, c.fun, c.age, c.neglect,
+                static_cast<unsigned long>(c.seed), c.lastFood, static_cast<long long>(now), c.bond,
+                static_cast<unsigned long>(c.pets), static_cast<unsigned long>(c.tickles),
+                static_cast<unsigned long>(c.meals), static_cast<unsigned long>(c.games),
+                static_cast<unsigned long>(c.visits));
 }
 
 bool critterDecode(const char* text, Critter& c, int64_t* savedAt) {
@@ -289,11 +376,23 @@ bool critterDecode(const char* text, Critter& c, int64_t* savedAt) {
   float f = 0, w = 0, e = 0, fun = 0, age = 0, neglect = 0;
   unsigned long seed = 0;
   long long when = 0;
-  if (std::sscanf(text, "c1,%d,%d,%d,%f,%f,%f,%f,%f,%f,%lu,%d,%lld", &hatched, &cracks, &asleep, &f, &w, &e, &fun,
-                  &age, &neglect, &seed, &food, &when) != 12) {
+  float bond = 0;
+  unsigned long pets = 0, tickles = 0, meals = 0, games = 0, visits = 0;
+  if (std::strncmp(text, "c2,", 3) == 0) {
+    if (std::sscanf(text, "c2,%d,%d,%d,%f,%f,%f,%f,%f,%f,%lu,%d,%lld,%f,%lu,%lu,%lu,%lu,%lu", &hatched, &cracks,
+                    &asleep, &f, &w, &e, &fun, &age, &neglect, &seed, &food, &when, &bond, &pets, &tickles, &meals,
+                    &games, &visits) != 18) {
+      return false;
+    }
+  } else if (std::sscanf(text, "c1,%d,%d,%d,%f,%f,%f,%f,%f,%f,%lu,%d,%lld", &hatched, &cracks, &asleep, &f, &w, &e,
+                         &fun, &age, &neglect, &seed, &food, &when) != 12) {
     return false;
   }
   Critter n;
+  n.bond = clamp01(bond);
+  n.pets = static_cast<uint32_t>(pets), n.tickles = static_cast<uint32_t>(tickles);
+  n.meals = static_cast<uint32_t>(meals), n.games = static_cast<uint32_t>(games);
+  n.visits = static_cast<uint32_t>(visits);
   n.hatched = hatched != 0;
   n.cracks = cracks;
   n.asleep = asleep != 0;

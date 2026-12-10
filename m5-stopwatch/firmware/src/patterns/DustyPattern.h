@@ -36,6 +36,7 @@ class DustyPattern : public Pattern {
   void save();
   void react(fx::CritterReaction r);
   void handleTouch(const FrameInfo& frame, float cx, float cy, float R, float bx, float by, float rb);
+  void drawHearts(M5Canvas& c, float x, float y, float pulse);
   void drawMeters(M5Canvas& c, float cx, float cy, float R);
   void drawButtons(M5Canvas& c, float cx, float cy, float R, float pulse);
   void drawEgg(M5Canvas& c, float x, float y, float r, float pulse);
@@ -82,4 +83,16 @@ class DustyPattern : public Pattern {
   float flutter_ = 0.0f;    // wing phase
   float wingsOpen_ = 0.0f;  // 0 folded to 1 open
   int prevX_ = -1, prevY_ = -1;
+  // Update 32: tickles, hearts, and asking for its favourite.
+  int tickleFlips_ = 0, tickleDir_ = 0;  // direction changes of a rubbing finger
+  float tickleFor_ = 0.0f;   // seconds left to make the next one
+  float tickleRun_ = 0.0f;   // pixels moved since the last change
+  float giggle_ = 0.0f;      // seconds left of giggling
+  struct Heart {
+    float x = 0.0f, y = 0.0f, drift = 0.0f, life = 0.0f;
+  };
+  Heart hearts_[8];
+  float heartsFrom_ = 0.0f;  // seconds left of sending hearts up
+  float heartGap_ = 0.0f;
+  char favText_[32] = "";
 };

@@ -134,7 +134,15 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   finger, stroke (purr), tap (pet, may nip), tilt (walks), shake (dizzy),
   music (dances), quiet (dozes), greeting after an hour away; care buttons
   appear on a tap around it. Simulator: `STOPWATCH_PRESS` `S<x0>/<y0>/<x1>/<y1>`
-  strokes. Not built yet: a "Dusty needs you" pop-up (needs a feature
+  strokes. Update 32 (the owner: "the cuter and more interactive the
+  better", and it must remember, not restart when you navigate away): a
+  bond that grows with care (`critterBond`: new here, buddy, friend,
+  bestie), counts of what you do (`critterFavourite`, it asks for it),
+  tickling (`critterTickle`, quick back-and-forth rubs; `K<x0>/<y0>/<x1>/<y1>`
+  in `STOPWATCH_PRESS`), hearts once it knows you, greetings by bond
+  (`critterGreet`), and `begin()` keeps everything if you're back within 10
+  minutes. `STOPWATCH_DUSTY=<save line>` starts the simulator from a save.
+  Keep new interactions remembered the same way. Not built yet: a "Dusty needs you" pop-up (needs a feature
   switch) and crew pets meeting. Frame time on the watch is unmeasured; if
   it stutters, shrink the fur box or skip every other fur row. Don't call
   it a Tamagotchi in anything shared: that's Bandai's name.
@@ -461,3 +469,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-09 | Crew numbers mapped to shared ones; visualizers build trimmed to 43.7% / 12.8% (update 29) | 71.8% | 41.8% |
 | 2026-12-09 | Menus hold 24 rows (Settings back on home), crew reset mapped (update 30); visualizers 43.9% / 12.8% | 72.0% | 41.8% |
 | 2026-12-10 | Welcome screen, patterns and App in PSRAM, fast drawing (update 31); visualizers 12.0% / 12.9% | 28.7% | 41.9% |
+| 2026-12-10 | Dusty remembers you: bond, tickle, hearts, resume (update 32); visualizers 12.0% / 12.9% | 28.7% | 41.9% |

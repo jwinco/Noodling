@@ -28,7 +28,11 @@ enum class CritterReaction : uint8_t {
   Bite,     // bit you
   Snore,    // went to sleep
   Grumpy,   // woken up
+  Giggle,   // tickled
 };
+
+// How close it is to you, from all the care it remembers (update 32).
+enum class CritterBond : uint8_t { Stranger, Buddy, Friend, Bestie };
 
 struct Critter {
   // Needs, 0 (none) to 1 (full).
@@ -40,6 +44,10 @@ struct Critter {
   bool asleep = false;
   uint32_t seed = 12345;  // for its little choices (what it eats, when it bites)
   int lastFood = 0;       // what it ate last, for critterLastFood
+  // What it remembers of you (update 32): how close you are, 0 to 1, and
+  // how often you have done each thing with it. Kept in the save line.
+  float bond = 0.0f;
+  uint32_t pets = 0, tickles = 0, meals = 0, games = 0, visits = 0;
 };
 
 // Taps that hatch the egg.
@@ -68,6 +76,20 @@ CritterReaction critterPet(Critter& c);
 CritterReaction critterSleep(Critter& c);
 // A stroke along its fur: it always likes that (no biting), a little.
 CritterReaction critterStroke(Critter& c);
+
+// Fingers rubbed quickly back and forth on it. It giggles (or, feral,
+// may nip); a tickle wakes it up giggling.
+CritterReaction critterTickle(Critter& c);
+
+CritterBond critterBond(const Critter& c);
+// "new here", "buddy", "friend", "bestie".
+const char* critterBondName(CritterBond b);
+// What it likes best, from what you do with it most: "pets", "tickles",
+// "snacks" or "games"; nullptr until you have done anything.
+const char* critterFavourite(const Critter& c);
+// What it says when you come back after `away` seconds; warmer the closer
+// you are. Counts the visit. `n` picks one of several.
+const char* critterGreet(Critter& c, float away, uint32_t n);
 
 // What it ate last (critterFeed picks one): "half a burrito", "a sequin"...
 const char* critterLastFood(const Critter& c);

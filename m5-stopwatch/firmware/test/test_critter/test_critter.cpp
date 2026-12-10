@@ -157,6 +157,87 @@ static void test_it_saves_and_loads() {
   TEST_ASSERT_FALSE(e.hatched);
 }
 
+static void test_care_makes_a_friend_it_remembers() {
+  Critter c = hatched();
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterBond::Stranger), static_cast<int>(critterBond(c)));
+  TEST_ASSERT_NULL(critterFavourite(c));
+  for (int i = 0; i < 60; ++i) {
+    critterStroke(c);
+    critterTickle(c);
+    critterPlay(c);
+  }
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterBond::Bestie), static_cast<int>(critterBond(c)));
+  TEST_ASSERT_TRUE(c.bond <= 1.0f);
+  TEST_ASSERT_EQUAL_UINT32(60, c.tickles);
+  // Stroked 60 times, tickled 60, played 60: a tie goes to the first, pets.
+  TEST_ASSERT_EQUAL_STRING("pets", critterFavourite(c));
+  critterTickle(c);
+  TEST_ASSERT_EQUAL_STRING("tickles", critterFavourite(c));
+}
+
+static void test_neglect_cools_a_friendship_but_never_to_below_zero() {
+  Critter c = hatched();
+  c.bond = 0.9f;
+  critterPass(c, kCritterMaxPass);  // a week alone
+  critterPass(c, kCritterMaxPass);
+  TEST_ASSERT_TRUE(c.bond < 0.9f);
+  TEST_ASSERT_TRUE(c.bond >= 0.0f);
+  // Looked after, a short time away costs nothing.
+  Critter d = hatched();
+  d.bond = 0.5f;
+  critterPass(d, 600.0f);
+  TEST_ASSERT_FLOAT_WITHIN(0.0001f, 0.5f, d.bond);
+}
+
+static void test_tickling_giggles_and_wakes_it() {
+  Critter c = hatched();
+  c.asleep = true;
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Giggle), static_cast<int>(critterTickle(c)));
+  TEST_ASSERT_FALSE(c.asleep);
+  Critter egg;
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::None), static_cast<int>(critterTickle(egg)));
+  // A friend never nips, even sulking.
+  Critter f = hatched();
+  f.bond = 0.6f;
+  f.neglect = kCritterFeral * 2.0f;
+  for (int i = 0; i < 200; ++i) {
+    TEST_ASSERT_NOT_EQUAL(static_cast<int>(CritterReaction::Bite), static_cast<int>(critterTickle(f)));
+  }
+}
+
+static void test_greetings_warm_up_and_count_visits() {
+  Critter c = hatched();
+  const char* cold = critterGreet(c, 7200.0f, 0);
+  c.bond = 0.95f;
+  const char* warm = critterGreet(c, 7200.0f, 0);
+  TEST_ASSERT_TRUE(std::strcmp(cold, warm) != 0);
+  TEST_ASSERT_EQUAL_UINT32(2, c.visits);
+}
+
+static void test_memories_are_saved_and_old_saves_still_load() {
+  Critter c = hatched();
+  c.bond = 0.42f;
+  c.pets = 7, c.tickles = 3, c.meals = 5, c.games = 2, c.visits = 9;
+  char text[160];
+  critterEncode(c, 1800000000LL, text, sizeof(text));
+  Critter d;
+  int64_t when = 0;
+  TEST_ASSERT_TRUE(critterDecode(text, d, &when));
+  TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.42f, d.bond);
+  TEST_ASSERT_EQUAL_UINT32(7, d.pets);
+  TEST_ASSERT_EQUAL_UINT32(3, d.tickles);
+  TEST_ASSERT_EQUAL_UINT32(5, d.meals);
+  TEST_ASSERT_EQUAL_UINT32(2, d.games);
+  TEST_ASSERT_EQUAL_UINT32(9, d.visits);
+  TEST_ASSERT_TRUE(when == 1800000000LL);
+  // An update 27 to 31 save: everything loads, the memories start fresh.
+  Critter e;
+  TEST_ASSERT_TRUE(critterDecode("c1,1,5,0,0.5000,0.6000,0.7000,0.8000,3600,0,99,2,1800000000", e, &when));
+  TEST_ASSERT_TRUE(e.hatched);
+  TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.6f, e.water);
+  TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.0f, e.bond);
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_the_egg_hatches_after_five_taps);
@@ -172,5 +253,10 @@ int main(int, char**) {
   RUN_TEST(test_a_feral_one_bites_more);
   RUN_TEST(test_it_always_has_something_to_say);
   RUN_TEST(test_it_saves_and_loads);
+  RUN_TEST(test_care_makes_a_friend_it_remembers);
+  RUN_TEST(test_neglect_cools_a_friendship_but_never_to_below_zero);
+  RUN_TEST(test_tickling_giggles_and_wakes_it);
+  RUN_TEST(test_greetings_warm_up_and_count_visits);
+  RUN_TEST(test_memories_are_saved_and_old_saves_still_load);
   return UNITY_END();
 }
