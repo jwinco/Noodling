@@ -72,6 +72,7 @@
 #include "patterns/FaultlinePattern.h"
 #include "patterns/DustyPattern.h"
 #include "patterns/SnowmanGlobePattern.h"
+#include "patterns/holiday/HolidayShows.h"
 
 
 // Every pattern lives in PSRAM, made once the first time the list is asked
@@ -182,6 +183,8 @@ const std::vector<Pattern*>& allPatterns() {
   static BardoReimaginedPattern& bardoReimagined = made<BardoReimaginedPattern>();
   static DustyPattern& dusty = made<DustyPattern>();
   static SnowmanGlobePattern& snowmanGlobe = made<SnowmanGlobePattern>();
+  static HollyPattern& holly = made<HollyPattern>();
+  static CandlePattern& candle = made<CandlePattern>();
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -278,6 +281,8 @@ const std::vector<Pattern*>& allPatterns() {
       &sacredLotusArt,
       &dusty,
       &snowmanGlobe,
+      &holly,
+      &candle,
   };
   return patterns;
 #endif
@@ -287,6 +292,7 @@ const std::vector<Pattern*>& allPatterns() {
 // below MenuScreen::kMaxItems - 2 (22); the longest category must fit too.
 const std::vector<Category>& allCategories() {
   static const std::vector<Category> categories = {
+      {"Holiday", "Quiet and classy, for any party", 0.02f, {94, 95}},
       {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},
       {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
       {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
@@ -310,8 +316,9 @@ const std::vector<Category>& allCategories() {
 
 size_t crewPatternId(size_t local) {
   // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Gizmoth (was Dusty), 93 Snowman Globe (as
-  // Justin's Tumble, whose squares swirl like snow when shaken).
-  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7};
+  // Justin's Tumble, whose squares swirl like snow when shaken), 94 Holly (as Light Strand),
+  // 95 Candle (as Yule Log Inferno).
+  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7, 62, 60};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;

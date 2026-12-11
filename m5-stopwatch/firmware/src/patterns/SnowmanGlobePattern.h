@@ -11,8 +11,9 @@
 // shake; then it drifts down and piles up on the floor, on his hat and on
 // his shoulders, slowly, like a real one. Tilt it and the pile slides to the
 // low side. Tap the glass to stir it a little. His scarf streams in the
-// swirl. On the beat the falling flakes glint and the little lights round his
-// feet blink; the beat never moves the snow. The snow's life is fx/snowglobe.h.
+// swirl. On the beat the falling flakes glint, the little lights round his
+// feet blink, and (since update 42) the snow gets a small knock, as in Snow
+// Globe Rave. The snow's life is fx/snowglobe.h.
 class SnowmanGlobePattern : public Pattern {
  public:
   const char* name() const override { return "Snowman Globe"; }

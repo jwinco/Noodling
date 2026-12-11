@@ -26,8 +26,8 @@ struct SnowFlake {
 class SnowGlobe {
  public:
   static constexpr int kFlakes = 520;
-  static constexpr int kCell = 6;       // pixels a side
-  static constexpr int kGrid = 80;      // cells a side, enough for 466 px
+  static constexpr int kCell = 4;       // pixels a side (6 until update 42: blockier piles)
+  static constexpr int kGrid = 120;     // cells a side, enough for 466 px
   static constexpr int kPerCell = 3;    // flakes a cell holds
   static constexpr uint8_t kSolid = 255;
 
@@ -45,6 +45,9 @@ class SnowGlobe {
   void update(float dt, float gx, float gy, float shake, float kickX = 0.0f, float kickY = 0.0f);
   // A tap on the glass: stirs the water and lifts the snow near (x, y).
   void stir(float x, float y, float amount);
+  // A beat: every flake in the water gets its own small knock, and a few
+  // flakes hop off the tops of the piles. `amount` 0 to about 1.5.
+  void kick(float amount);
 
   const SnowFlake* flakes() const { return flakes_; }
   int flying() const;

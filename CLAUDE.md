@@ -203,7 +203,9 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Apps 37 and 38 are Molly's Breathe and Meditate. **The Clock, Breathe and
   Meditate are deliberately not beat-reactive**, the one exception to the
   beat rule, at the owner's request (and the Flashlight, 51, which they
-  asked for as a plain white or red light). If Lost (39) is not either, so it stays
+  asked for as a plain white or red light, and the **Holiday** group, 94 Holly
+  and 95 Candle, update 42: "doesn't move to the beat - just make it shift
+  enough to make it interesting and maybe slight sway with movement"). If Lost (39) is not either, so it stays
   easy to read; that one was not asked for, so check with the owner if it
   matters.
 - Apps 39 to 47 (December 2026): If Lost, Find (hot/cold and SHOUT),
@@ -288,7 +290,23 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   scarf, snow that swirls in proportion to the shake, settles slowly and
   piles up (on the floor, hat, shoulders; slides when tilted). Physics in
   `fx/snowglobe.h` (tested). Not to be confused with Snow Globe Rave (61),
-  whose snow follows the kick. Crew radio sends it as 7, Tumble.
+  whose snow follows the kick. Crew radio sends it as 7, Tumble. The owner
+  found its physics worse than Snow Globe Rave's; update 42 gave each flake
+  its own weight, flutter and random knocks (no more ribbons along the
+  swirl), 4 px cells with flatter slumping, and a beat knock (`kick`).
+- **Holiday** (update 42, first in the home menu, `src/patterns/holiday/`):
+  Holly (94) and Candle (95), painted per pixel straight into the canvas
+  with ordered dither (no rings in glows), no beat, sway from `fx/sway.h`
+  (tested spring toward a share of the tilt; the flame uses follow -1 to
+  stand up against gravity). Adding the group at the top moved the saved
+  Show in menu bits to "hideCats3" (shifted up one). Paintings for more
+  are coming from ChatGPT into `m5-stopwatch/art/originals/holiday/` (its
+  README holds the prompt). ChatGPT's branch also has 31 photographic
+  pieces in `m5-stopwatch-gpt/artwork/*-atlas.png` (winter: gift, bauble,
+  firewood, globe, peppermint, knit, Santa's belt, reindeer, Santa; plus
+  eye, skull, jellyfish, egg, alien, rose petal, obsidian, serpent,
+  effigy, lighter, bee, disco ball, moon, orchid petal, hot dog, slate):
+  only bring them in when the owner picks them.
 - **New Year's Eve** (update 21): the New Year app (78, Festival,
   `src/patterns/newyear/`) counts down to midnight on 1 January from the
   watch's clock, then celebrates for the first hour (`fx/newyear.h`,
@@ -525,3 +543,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | Settings, Beat: sensitivity, deep bass mic, keep time (update 39); visualizers 12.1% / 12.9% | 28.7% | 42.4% |
 | 2026-12-11 | Crew receive buffer 64 to 128 bytes, the real crew radio bug (update 40); visualizers 12.1% / 12.9% | 29.0% | 42.4% |
 | 2026-12-11 | Tap to stop a SHOUT (update 41); visualizers 12.1% / 12.9% | 29.0% | 42.4% |
+| 2026-12-11 | Holiday (Holly, Candle), Snowman Globe physics (update 42); visualizers 12.1% / 12.9% | 29.0% | 42.6% |

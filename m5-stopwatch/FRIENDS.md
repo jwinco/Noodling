@@ -106,6 +106,12 @@ Under **Wellness**. They're calm on purpose and ignore the music.
   30 minutes, then the middle to begin (and to pause). At the end a lotus
   blooms and the screen gently brightens. The watch makes no sound.
 
+## Holiday
+
+First in the home menu: **Holly** and **Candle**, quiet, realistic pieces
+for a work party or a family dinner. They don't follow the music; they drift
+slowly and sway a little when you move.
+
 ## Santa Rampage (Saturday, December 19th)
 
 Two groups at the top of the home menu. **Santa Rampage**: **Rampage**

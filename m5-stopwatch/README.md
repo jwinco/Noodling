@@ -188,6 +188,22 @@ Easter eggs.
 | ![Hot Potato](previews/totem-os/hot-potato.gif) | |
 | **Hot Potato**: Molly starts it, throws it here, and it burns this watch. | |
 
+### Holiday
+
+Quiet, realistic pieces for a work party or a family dinner, first in the
+home menu (update 42). Painted pixel by pixel, like Gizmoth. These don't
+follow the music: they drift slowly on their own and sway a little when you
+move.
+
+| # | Show | What it does |
+|---|---|---|
+| 94 | [Holly](previews/holiday/94-holly.gif) | A sprig of holly: four waxy, spiny leaves and glossy red berries. The light drifts slowly so the shine slides over the leaves, each leaf trembles on its own, the berries swing a touch behind the sprig, and now and then one catches the light. Tilt or move the watch and it sways. |
+| 95 | [Candle](previews/holiday/95-candle.gif) | A cream pillar candle. The flame flickers, stays upright when you tilt the watch and trails when you move; now and then a draught makes it dance. Warm light glows through the wax near the top, the melted pool reflects the flame, and every so often a new drip runs down the side. |
+
+More are on the way from paintings (frosted window, poinsettia, pine and
+snow, an ornament, a wreath, cocoa, gingerbread): see
+[art/originals/holiday/](art/originals/holiday/README.md).
+
 ### Santa Rampage
 
 For **Boise Santa Rampage** on **Saturday, December 19th, 2026**: the
@@ -220,7 +236,7 @@ hits on the kick.
 
 | # | Light show | On the beat |
 |---|---|---|
-| 93 | [Snowman Globe](previews/santa-rampage/93-snowman-globe.gif) | A snowman in a red scarf and top hat inside a glass globe. Shake the watch: the snow flies up and swirls, more the harder you shake, his scarf streaming in the current; then it drifts down slowly and piles up on the floor, his hat and his shoulders. Tilt it and the pile slides; tap the glass to stir it. On the beat the flakes glint and the lights at his feet blink (update 33). |
+| 93 | [Snowman Globe](previews/santa-rampage/93-snowman-globe.gif) | A snowman in a red scarf and top hat inside a glass globe. Shake the watch: the snow flies up and swirls, more the harder you shake, his scarf streaming in the current; then it drifts down slowly and piles up on the floor, his hat and his shoulders. Tilt it and the pile slides; tap the glass to stir it. On the beat the flakes glint, the lights at his feet blink and the snow gets a small knock. Since update 42 each flake moves on its own (its own weight, a flutter as it falls, its own knocks when shaken) and the piles are smoother and flatter, like Snow Globe Rave's snow ([update 33 version](previews/santa-rampage/update-33-snowman-globe/93-snowman-globe.gif)). |
 | 76 | [Ho Ho Ho's](previews/santa-rampage/ho-ho-hos.gif) | "I DO IT FOR MY HO HO HO'S", each HO jumping on its beat, then every four beats it flips to Santa in shades dancing: raise the roof, knee up, hips swaying, "HO!" on the kick. And back. |
 | 77 | [Leg Lamp](previews/santa-rampage/leg-lamp.gif) | A fishnet leg lamp in a black heel under a fringed shade, glowing warm on every kick, its shade swaying in time and the fringe swinging. Every eight beats it becomes a kickline of four lamps doing the can-can, alternate legs on alternate beats. It's a major award. |
 | 58 | [Dick in a Box](previews/santa-rampage/dick-in-a-box.gif) | A red present with a gold bow bouncing on the kick, little presents going round. Every eighth beat the lid blows off and the gift pops out, censored, with "DICK IN A BOX" in lights. |
@@ -313,6 +329,7 @@ clock; Settings can make it start on the last app instead.
 | Group | What's in it |
 |---|---|
 | Clock | Time and date |
+| Holiday | Holly, Candle: quiet and realistic, no beat |
 | Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
 | Naughty Lights | The Rampage light shows: Ho Ho Ho's (76), Leg Lamp (77), then 58 to 69 |
 | Beat Shows | Patterns 9 to 15 |

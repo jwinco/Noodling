@@ -15,6 +15,46 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 42 - 11 December 2026: Holiday, and a better Snowman Globe
+
+Guide: [guide-history/Party-Puck-Guide-update-42.pdf](guide-history/Party-Puck-Guide-update-42.pdf)
+
+**New**
+- **Holiday**, a new group first in the home menu: quiet, realistic pieces
+  for a work party or a family dinner. At the owner's request these don't
+  follow the beat; they drift slowly on their own and sway a little when
+  the watch moves.
+  - **Holly** (94): a sprig of four waxy, spiny leaves and glossy red
+    berries, painted pixel by pixel. The light drifts so the shine slides
+    over the leaves, each leaf trembles, the berries swing a touch behind,
+    and now and then one sparkles.
+  - **Candle** (95): a cream pillar candle. The flame flickers, stays
+    upright when the watch tilts and trails when it moves, and dances in
+    a draught now and then; warm light glows through the wax, the melted
+    pool reflects the flame, and every so often a new drip runs down.
+- A folder for the coming holiday paintings, with the prompt to give
+  ChatGPT: `art/originals/holiday/`.
+- On the crew radio Holly goes out as Light Strand (62) and Candle as Yule
+  Log Inferno (60).
+
+**Changed**
+- **Snowman Globe**: each flake now moves on its own, with its own weight
+  (big flakes sink faster and follow the water more slowly), a flutter from
+  side to side as it falls, and its own random knocks while the water is
+  stirred, so the snow no longer travels in ribbons. The swirl is gentler,
+  the piles are made of smaller pieces and spread out flatter, and on the
+  beat the snow gets a small knock and a little lifts off the piles, like
+  Snow Globe Rave. The update 33 preview is kept in
+  `previews/santa-rampage/update-33-snowman-globe/`.
+- Settings, Show in menu: the saved choices moved to a new key
+  ("hideCats3") one place up, so any group you hid stays hidden with
+  Holiday added at the top.
+
+**Fixed**
+- Nothing else.
+
+---
+
 ## Update 41 - 11 December 2026: tap to stop a SHOUT
 
 Guide: [guide-history/Party-Puck-Guide-update-41.pdf](guide-history/Party-Puck-Guide-update-41.pdf)

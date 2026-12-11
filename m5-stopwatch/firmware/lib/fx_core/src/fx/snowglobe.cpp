@@ -5,8 +5,9 @@
 namespace fx {
 
 namespace {
-constexpr float kSettleSpeed = 22.0f;   // pixels a second, sinking through still water
-constexpr float kSwirlSpeed = 75.0f;    // pixels a second of swirl per unit of energy
+constexpr float kSettleSpeed = 20.0f;   // pixels a second, sinking through still water
+constexpr float kSwirlSpeed = 48.0f;    // pixels a second of swirl per unit of energy
+constexpr float kTumble = 300.0f;       // each flake's own random knocks, per unit of energy
 constexpr float kStickBelow = 0.55f;    // energy under which flakes settle instead of bouncing
 constexpr float kEnergyFades = 2.6f;    // seconds for the swirl to fade to about a third
 constexpr float kMaxEnergy = 3.0f;
@@ -103,8 +104,10 @@ int SnowGlobe::settled() const {
 void SnowGlobe::swirl(float x, float y, float* vx, float* vy) const {
   const float t = time_;
   const float rx = (x - centre_) / radius_, ry = (y - centre_) / radius_;
-  *vx = std::sin(y * 0.017f + t * 1.3f) + 0.6f * std::sin((x + y) * 0.011f - t * 0.9f) - ry * spin_ * 0.9f;
-  *vy = std::cos(x * 0.019f - t * 1.1f) + 0.6f * std::cos((x - y) * 0.013f + t * 0.7f) + rx * spin_ * 0.9f;
+  *vx = std::sin(y * 0.017f + t * 1.3f) + 0.6f * std::sin((x + y) * 0.011f - t * 0.9f) +
+        0.45f * std::sin(y * 0.047f - x * 0.021f + t * 2.3f) - ry * spin_ * 0.9f;
+  *vy = std::cos(x * 0.019f - t * 1.1f) + 0.6f * std::cos((x - y) * 0.013f + t * 0.7f) +
+        0.45f * std::cos(x * 0.043f + y * 0.025f - t * 2.1f) + rx * spin_ * 0.9f;
 }
 
 void SnowGlobe::flow(float x, float y, float* vx, float* vy) const {
@@ -164,20 +167,32 @@ void SnowGlobe::update(float dt, float gx, float gy, float shake, float kickX, f
     }
   }
 
-  // Flakes sink, swirl and pile up.
+  // Flakes sink, swirl and pile up. Each one is its own: a weight (big
+  // flakes sink faster and are slower to follow the water), a flutter from
+  // side to side as it falls, and its own random knocks while the water is
+  // stirred, so neighbours don't travel together in ribbons.
   const bool sticky = energy_ < kStickBelow;
-  const float follow = dt * 2.5f < 1.0f ? dt * 2.5f : 1.0f;
-  for (SnowFlake& f : flakes_) {
+  const float perpX = -downY_, perpY = downX_;
+  const float knock = (energy_ * kTumble + shake * 120.0f) * dt;
+  for (int i = 0; i < kFlakes; ++i) {
+    SnowFlake& f = flakes_[i];
     if (!f.flying) continue;
     float sx, sy;
     swirl(f.x, f.y, &sx, &sy);
-    const float sink = kSettleSpeed * pull_ * (0.75f + 0.15f * f.size);
-    const float tx = downX_ * sink + sx * energy_ * kSwirlSpeed + waterX_;
-    const float ty = downY_ * sink + sy * energy_ * kSwirlSpeed + waterY_;
+    const float sink = kSettleSpeed * pull_ * (0.55f + 0.3f * f.size);
+    const float flutter = std::sin(time_ * (1.1f + 0.23f * (i % 7)) + i * 2.399f) * (5.0f + 2.5f * f.size);
+    const float tx = downX_ * sink + perpX * flutter + sx * energy_ * kSwirlSpeed + waterX_;
+    const float ty = downY_ * sink + perpY * flutter + sy * energy_ * kSwirlSpeed + waterY_;
+    const float rate = 4.5f - f.size;  // 3.5 a second for the finest, 1.5 for the biggest
+    const float follow = dt * rate < 1.0f ? dt * rate : 1.0f;
     f.vx += (tx - f.vx) * follow;
     f.vy += (ty - f.vy) * follow;
-    const float nx = f.x + f.vx * dt, ny = f.y + f.vy * dt;
+    if (knock > 0.0f) {
+      f.vx += (rand01() - 0.5f) * 2.0f * knock;
+      f.vy += (rand01() - 0.5f) * 2.0f * knock;
+    }
     const int ccx = static_cast<int>(f.x / kCell), ccy = static_cast<int>(f.y / kCell);
+    const float nx = f.x + f.vx * dt, ny = f.y + f.vy * dt;
     const int ncx = static_cast<int>(nx / kCell), ncy = static_cast<int>(ny / kCell);
     if (!blocked(ncx, ncy)) {
       f.x = nx, f.y = ny;
@@ -251,12 +266,34 @@ void SnowGlobe::update(float dt, float gx, float gy, float shake, float kickX, f
           const uint8_t under = cell(cx + stepX, cy + stepY);
           const bool top = cell(ux, uy) == 0 && under != kSolid;  // a heap, not a dusting
           const bool supported = blocked(tx + stepX, ty + stepY);
-          if (!top || !supported || blocked(tx, ty) || ((r >> 24) & 7) != 0) continue;
+          if (!top || !supported || blocked(tx, ty) || ((r >> 24) & 1) != 0) continue;
         }
       }
     }
     --c;
     ++cells_[ty * kGrid + tx];
+  }
+}
+
+void SnowGlobe::kick(float amount) {
+  amount = clampf(amount, 0.0f, 1.5f);
+  for (SnowFlake& f : flakes_) {
+    if (!f.flying) continue;
+    const float side = (rand01() - 0.5f) * 36.0f, up = 8.0f + 26.0f * rand01();
+    f.vx += (-downY_ * side - downX_ * up) * amount;
+    f.vy += (downX_ * side - downY_ * up) * amount;
+  }
+  // A few flakes hop off the tops of the piles.
+  int hops = static_cast<int>(amount * 10.0f);
+  for (int tries = 0; tries < 600 && hops > 0; ++tries) {
+    const uint32_t r = rand();
+    const int cx = static_cast<int>(r % kGrid), cy = static_cast<int>((r >> 8) % kGrid);
+    const uint8_t c = cells_[cy * kGrid + cx];
+    if (c == 0 || c == kSolid) continue;
+    const int ux = static_cast<int>(cx - downX_ * 1.5f), uy = static_cast<int>(cy - downY_ * 1.5f);
+    if (blocked(ux, uy)) continue;  // only from the top of a pile
+    release(cx, cy, 20.0f + 25.0f * amount, -downX_, -downY_);
+    --hops;
   }
 }
 

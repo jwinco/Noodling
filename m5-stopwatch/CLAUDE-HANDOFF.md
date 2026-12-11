@@ -10,6 +10,13 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 42: Holiday, Snowman Globe physics (11 December 2026)
+
+New patterns 94 Holly and 95 Candle in a Holiday group (first in our home
+menu), not beat-reactive by the owner's choice; on the crew radio they go
+out as 62 and 60. The owner liked your photographic artwork (the atlases on
+your branch) and may pick some to bring over; we haven't copied any.
+
 ## Update 41: tap to stop a SHOUT (11 December 2026)
 
 The crew radio now works between two of our watches with Bluetooth on

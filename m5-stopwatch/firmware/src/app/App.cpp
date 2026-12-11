@@ -41,10 +41,12 @@ constexpr char kNameKey[] = "name";
 // Totem OS: start on the last app rather than the Clock, and which it was.
 constexpr char kStartLastKey[] = "startLast";
 constexpr char kLastAppKey[] = "lastApp";
-constexpr char kHiddenKey[] = "hideCats2";  // the menu groups hidden from home, one bit each
-// Before update 36 the bits were kept under "hideCats", with ChatGPT's Takes
-// as the 7th group (bit 6). It left the menu then, so the bits after it moved
-// down one place and were saved again under the new key.
+constexpr char kHiddenKey[] = "hideCats3";  // the menu groups hidden from home, one bit each
+// Update 42 put Holiday first, so the bits saved under "hideCats2" all move
+// up one place. Before update 36 they were kept under "hideCats", with
+// ChatGPT's Takes as the 7th group (bit 6); it left the menu then, so the
+// bits after it moved down one place.
+constexpr char kPreviousHiddenKey[] = "hideCats2";
 constexpr char kOldHiddenKey[] = "hideCats";
 constexpr int kRemovedCategory = 6;
 
@@ -116,9 +118,13 @@ bool App::begin() {
   startLast_ = platform::loadSetting(kStartLastKey, 0) != 0;
   hiddenCats_ = platform::loadSetting(kHiddenKey, -1);
   if (hiddenCats_ < 0) {
-    const int old = platform::loadSetting(kOldHiddenKey, 0);
-    const int below = old & ((1 << kRemovedCategory) - 1);
-    hiddenCats_ = below | ((old >> (kRemovedCategory + 1)) << kRemovedCategory);
+    int previous = platform::loadSetting(kPreviousHiddenKey, -1);
+    if (previous < 0) {
+      const int old = platform::loadSetting(kOldHiddenKey, 0);
+      const int below = old & ((1 << kRemovedCategory) - 1);
+      previous = below | ((old >> (kRemovedCategory + 1)) << kRemovedCategory);
+    }
+    hiddenCats_ = previous << 1;  // Holiday, now first, starts shown
     platform::saveSetting(kHiddenKey, hiddenCats_);
   }
   const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));

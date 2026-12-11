@@ -48,6 +48,8 @@ void SnowmanGlobePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float kickX = frame.gravity.x - steady.x, kickY = frame.gravity.y - steady.y;
   globe_.update(dt, steady.x, steady.y, shake > 0.15f ? shake : 0.0f, kickX, kickY);
   if (touches_.tap()) globe_.stir(touches_.x(), touches_.y(), 0.8f);
+  // On the beat the snow gets a knock and a little lifts off the piles.
+  if (beat_.beat()) globe_.kick(0.6f + 0.6f * beat_.energy());
 
   // The scarf tail streams in the water's flow; hangs down when it's still.
   const float c = globe_.centre(), R = globe_.radius();

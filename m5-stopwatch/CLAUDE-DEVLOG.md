@@ -4,6 +4,20 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 42: why the Snowman Globe felt wrong next to Snow Globe Rave. In
+  the Snowman's model every flake's speed was eased toward one shared swirl
+  field, so neighbouring flakes travelled together in ribbons along its
+  streamlines, and 6 px sand-like cells made 45-degree dunes. Snow Globe
+  Rave gives each flake its own random knocks and drag. Now each flake has
+  its own weight (follow rate 1.5 to 3.5 a second, sink 0.85 to 1.45 times),
+  a flutter across "down", random knocks scaled by the water's energy, a
+  gentler swirl with a smaller eddy term, 4 px cells and slumping half the
+  time instead of an eighth. Six existing tests still pass unchanged.
+- The first holiday shows (Holly, Candle) use a static 1 KB table at first:
+  +1,064 B of internal RAM for one float array. Moved into the pattern
+  object, which lives in PSRAM. Keep per-pattern tables as members.
+- RGB565 glows ring badly at low levels; a 4 x 4 ordered dither in the
+  pixel writer fixes it for the cost of one table read a pixel.
 - Update 41: the owner confirmed the crew radio works between Molly's and
   John's watches with Bluetooth left on, so ESP-NOW and BLE coexist well
   enough here despite Espressif's warnings. First real crew feature tried:
