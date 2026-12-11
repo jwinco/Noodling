@@ -13,6 +13,19 @@ own page for loading it onto their watch.
 
 None of it has run on a real watch yet: the watches are on the way.
 
+## Put it on a watch
+
+1. On a computer, open **Chrome or Edge** and go to
+   **jwinco.github.io/Noodling/kids/**
+2. Turn the watch on and plug it in with a USB-C cable that carries data.
+3. Click **Install the Kids Puck**, pick the watch from the list (it may
+   be called "USB JTAG/serial debug unit"), click **Connect**, then
+   **Install**. If it asks about erasing, say no.
+4. Wait about a minute. It restarts on "Hello, friend!", then the clock.
+
+To set the child's name, open Games, then Name Plinko, and tap the screen
+to type it. Dusty uses it to say hello.
+
 ## Try it now on the Windows PC
 
 1. Download [`windows-simulator/Kids-Puck-Simulator-Windows.zip`](windows-simulator/Kids-Puck-Simulator-Windows.zip).
@@ -26,26 +39,29 @@ With Dusty:
 
 | Do this | It does this |
 |---|---|
-| Click the egg five times | It cracks, hatches, and says hello to the watch's owner by name |
+| Click anywhere, five times | The egg cracks, hatches, and Dusty says hello to the watch's owner by name |
 | Drag back and forth over it | It purrs and blushes |
-| Click it | It purrs, or giggles "that tickles!" |
-| Click the apple | It eats (a strawberry, a cookie, a moonbeam...) |
-| Click the water drop | It drinks: glug glug glug |
-| Click the music note | It sings Jingle Bells or Twinkle Twinkle and dances |
-| Click the moon | It hums a lullaby, falls asleep and snores; the moon turns into a sun to wake it |
+| Click it, or anywhere that isn't a button | It purrs, or giggles "that tickles!" |
+| Click the red apple | It eats (a strawberry, a cookie, a moonbeam...) |
+| Click the blue water drop | It drinks: glug glug glug |
+| Click the green music note | It sings Jingle Bells or Twinkle Twinkle and dances |
+| Click the purple moon | It hums a lullaby, falls asleep and snores; the moon turns into a sun to wake it |
 | Press S (shake) | It gets dizzy: swirly eyes, "whoa! wheee!" |
 | Play music near it | It dances |
 | Leave it in quiet | It dozes off |
 
-If the pictures under it have gone, click the space around it to bring
-them back. A picture bounces when Dusty needs that thing. Every so often it
-says what it's thinking, out loud in its own babble.
+The four buttons are always there. The ring round each one shows how full
+that need is; a button bounces and its ring flashes when Dusty needs it.
+Taps don't have to be exact. Every so often Dusty says what it's thinking,
+out loud in its own babble.
 
 ## See and hear it here
 
 - [Dusty's first day, with sound](previews/dusty/dusty-first-day.mp4): the
   egg hatching, stroking, a tickle, food, water, Jingle Bells, a shake and
-  bedtime. The [same as a GIF](previews/dusty/dusty-first-day.gif), silent.
+  bedtime. The [same as a GIF](previews/dusty/dusty-first-day.gif), silent,
+  and [Dusty grown up](previews/dusty/dusty-grown-up.gif), with wings.
+  Update 1's are in [previews/dusty/update-1/](previews/dusty/update-1/).
 - [Every sound](previews/sounds/): each sound and song as an MP3, and
   [all of them in a row](previews/sounds/every-sound-in-a-row.mp3).
   [Babble](previews/sounds/babble-hello-bjorn-hello-artemis.mp3) is it
@@ -107,6 +123,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | Update | RAM | Flash |
 |---|---|---|
 | 1 (11 December 2026) | 22.9% | 27.8% |
+| 2 (11 December 2026) | 22.9% | 27.7% |
 
 ## For builders
 
@@ -123,6 +140,9 @@ From `pio run -e stopwatch` in `firmware/`:
   sound and a GIF; `tools/record-gif.sh` a GIF only;
   `tools/build-windows-sim.sh` the Windows simulator;
   `tools/make-sound-samples.cpp` the MP3s' sounds (as WAV files).
+- `web/install/index.html` is the loading page. The workflow
+  `.github/workflows/m5-stopwatch.yml` (job "Kids Puck") builds the firmware
+  and publishes the page at `kids/` on the Party Puck's website, from `main`.
 - `CHANGELOG.md` lists every update.
 
 ## Credits

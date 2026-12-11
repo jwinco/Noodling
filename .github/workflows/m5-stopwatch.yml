@@ -1,16 +1,20 @@
 # Justin Belcher's checks from m5-stopwatch/firmware/.github/workflows/build.yml,
 # moved here because GitHub only runs workflows from the top of a repository.
-# They run when anything under m5-stopwatch/ changes.
+# They run when anything under m5-stopwatch/ or kids-puck/ changes. The
+# Kids Puck (kids-puck/, a copy made for children) is checked and built the
+# same way, and its installer goes on the same website, under kids/.
 name: m5-stopwatch
 
 on:
   push:
     paths:
       - "m5-stopwatch/**"
+      - "kids-puck/**"
       - ".github/workflows/m5-stopwatch.yml"
   pull_request:
     paths:
       - "m5-stopwatch/**"
+      - "kids-puck/**"
       - ".github/workflows/m5-stopwatch.yml"
 
 defaults:
@@ -75,13 +79,50 @@ jobs:
           if-no-files-found: error
           path: m5-stopwatch/firmware/firmware-out/
 
+  # The Kids Puck: its tests and simulator, then its firmware, built through
+  # its own copy of flash.sh.
+  kids:
+    name: Kids Puck
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: kids-puck/firmware
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SDL2
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
+      - name: Install PlatformIO
+        run: pip install -r tools/requirements.txt
+      - name: Unit tests
+        run: pio test -e test
+      - name: Build simulator
+        run: pio run -e sim
+      - uses: actions/cache@v4
+        with:
+          path: ~/.stopwatch-flash
+          key: kids-flash-tools-${{ runner.os }}-${{ hashFiles('kids-puck/firmware/flash.sh', 'kids-puck/firmware/tools/requirements.txt', 'kids-puck/firmware/platformio.ini') }}
+      - name: Build firmware
+        run: ./flash.sh --build-only
+      - name: Gather the firmware
+        run: |
+          mkdir -p firmware-out/kids
+          cp .pio/build/stopwatch/{firmware,bootloader,partitions}.bin firmware-out/kids/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kids-firmware
+          if-no-files-found: error
+          path: kids-puck/firmware/firmware-out/
+
   # Publishes the friends' website on GitHub Pages: the one-click installer
   # (with the firmware just built) and the phone remote. Only from main.
   # GitHub Pages has to be switched on once, in the repository's Settings,
   # Pages, Source: "GitHub Actions". Until then this job skips publishing.
   website:
     name: Friends' website
-    needs: firmware
+    needs: [firmware, kids]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -125,6 +166,36 @@ jobs:
           }
           JSON
           done
+          ls -laR
+      # The Kids Puck's installer, at kids/ on the same website.
+      - uses: actions/download-artifact@v4
+        with:
+          name: kids-firmware
+          path: m5-stopwatch/web/kids
+      - name: Add the Kids Puck's page and install list
+        working-directory: m5-stopwatch/web/kids
+        run: |
+          cp ../../../kids-puck/web/install/index.html .
+          cp ../install/boot_app0.bin .
+          version="$(sed -n 's/.*PARTY_PUCK_UPDATE_TEXT "\(.*\)"/\1/p' ../../../kids-puck/firmware/src/app/Version.h)"
+          cat > manifest-kids.json <<JSON
+          {
+            "name": "Kids Puck for M5Stack StopWatch",
+            "version": "$version (${GITHUB_SHA::7})",
+            "new_install_prompt_erase": false,
+            "builds": [
+              {
+                "chipFamily": "ESP32-S3",
+                "parts": [
+                  { "path": "kids/bootloader.bin", "offset": 0 },
+                  { "path": "kids/partitions.bin", "offset": 32768 },
+                  { "path": "boot_app0.bin", "offset": 57344 },
+                  { "path": "kids/firmware.bin", "offset": 65536 }
+                ]
+              }
+            ]
+          }
+          JSON
           ls -laR
       - uses: actions/upload-pages-artifact@v3
         with:

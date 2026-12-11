@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put the Kids Puck on a watch</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root { color-scheme: dark; --pink: #ff78c8; --blue: #5cc8ff; --green: #5fe07a; }
+  body { margin: 0 auto; max-width: 640px; padding: 20px; font: 17px/1.5 system-ui, sans-serif; background: #0b0b16; color: #eee; }
+  h1 { color: var(--pink); }
+  h2 { color: var(--blue); font-size: 19px; margin: 0 0 6px; }
+  .pick { border: 1px solid #334; border-radius: 14px; padding: 14px 16px; margin: 14px 0; }
+  li { margin: 8px 0; }
+  .note { color: #aab; font-size: 15px; }
+  .version { color: var(--green); font-size: 15px; }
+  esp-web-install-button button { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 14px 22px;
+    background: var(--pink); color: #000; }
+</style>
+</head>
+<body>
+<h1>Put the Kids Puck on a watch</h1>
+<p>For the <b>M5Stack StopWatch</b> (model C152). The Kids Puck is made for children: Dusty the pet moth (it hatches,
+  purrs, giggles, sings and goes to bed), games, Christmas lights, dance-party lights and a night light, with sound.</p>
+<div class="pick">
+  <h2>Kids Puck</h2>
+  <p class="version">This page installs: <span id="version">the latest build</span></p>
+  <esp-web-install-button manifest="manifest-kids.json">
+    <button slot="activate">Install the Kids Puck</button>
+    <span slot="unsupported">This browser can't do it. Use Chrome or Edge on a computer.</span>
+    <span slot="not-allowed">This page has to be opened over https.</span>
+  </esp-web-install-button>
+</div>
+<h2>How</h2>
+<ol>
+  <li>Use <b>Chrome or Edge on a computer</b> (Windows, Mac or Linux). Phones can't do this step.</li>
+  <li>Turn the watch on and plug it into the computer with a USB-C cable that carries data (some charge-only cables
+    don't).</li>
+  <li>Click <b>Install the Kids Puck</b>, pick the watch from the list (it may be called "USB JTAG/serial debug
+    unit"), click <b>Connect</b>, then <b>Install</b>. If it asks whether to erase the watch, choose <b>no</b>:
+    that keeps its settings.</li>
+  <li>Wait about a minute. When it finishes, the watch restarts on the "Hello, friend!" screen, then the clock.</li>
+</ol>
+<h2>Then</h2>
+<ul>
+  <li><b>Their name:</b> open Games, then Name Plinko, and tap the screen to type it. Dusty says hello to that name.</li>
+  <li><b>Dusty:</b> from the clock, tap for the menu, open Dusty. It starts as an egg: tap it five times.</li>
+  <li><b>Sound:</b> Settings, Features, Loudness (quiet, medium or loud), or Sounds to turn it off.</li>
+</ul>
+<p class="note">If the watch doesn't show in the list, try another cable or USB port. This replaces whatever was on the watch: the Party Puck or M5Stack's own firmware can be put back
+  the same way (the <a href="../install/">Party Puck page</a>, or M5Stack's M5Burner tool).</p>
+<p class="note">Not yet tried on a real watch (December 2026). Built on Justin Belcher's Stopwatch firmware
+  (github.com/jkbelcher/Stopwatch, MIT licence), by way of the Boise B14 Party Puck.</p>
+<script>
+  fetch("manifest-kids.json").then(r => r.json()).then(m => {
+    if (m.version) document.getElementById("version").textContent = m.version;
+  }).catch(() => {});
+</script>
+</body>
+</html>

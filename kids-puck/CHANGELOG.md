@@ -4,6 +4,37 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 2 - 11 December 2026: bigger Dusty, easy buttons, a loading page
+
+**New**
+- A loading page for the Kids Puck: one button installs it on a watch from
+  Chrome or Edge over USB. GitHub builds the firmware and publishes the
+  page at jwinco.github.io/Noodling/kids/ (next to the Party Puck's
+  installer), and the page shows which update it holds.
+- GitHub's checks now test and build the Kids Puck too.
+- A picture of the fully grown moth: `previews/dusty/dusty-grown-up.gif`.
+
+**Changed**
+- Dusty is bigger: about a quarter bigger as a moth, and the baby a bit
+  more again, sitting higher on the screen to make room for the buttons.
+- The four care buttons are always showing now, bigger, in an arc round
+  the bottom, and each has its own colour that goes with its picture: red
+  apple (food), blue water drop (drink), green music note (play: it sings),
+  purple night with a yellow moon (bedtime; a sun to wake it).
+- Each button has a ring round it in its colour showing how full that need
+  is. They replace the thin meters round the top edge and their words. A
+  button that's needed bounces and its ring flashes.
+- Easier tapping: a tap counts for a button up to about half as far again
+  outside the button as it looks; a tap anywhere else pets Dusty; a tap
+  anywhere at all cracks the egg; stroking counts from further out.
+- A button grows a little when pressed, so a child can see it worked.
+- What Dusty says is a little higher up, clear of its antennae. The small
+  "Dusty - Baby" title is gone.
+- The update 1 video and GIF are kept in `previews/dusty/update-1/`.
+
+**Fixed**
+- Nothing broken was found in update 1.
+
 ## Update 1 - 11 December 2026: the Kids Puck begins, with Dusty
 
 **New**

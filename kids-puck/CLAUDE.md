@@ -16,7 +16,8 @@ after every firmware change). On top of them:
 - Dusty the moth is the **initial model** for the pet. Once the owner is
   happy with it, each child gets a creature of their own, in a separate
   folder (`kids-puck/bjorn/`, `kids-puck/artemis/`) with its own **loading
-  page** (a web installer like `m5-stopwatch/web/install/`). Not built yet:
+  page** (a web installer like `kids-puck/web/install/`, published at
+  `kids/` by the workflow since update 2). The kids' folders are not built yet:
   ask what each child loves before designing their creature. No characters
   from shows or films (originals only; the repo is public).
 - The copy is independent: never change `m5-stopwatch/` for the Kids Puck,
@@ -62,10 +63,18 @@ after every firmware change). On top of them:
   GIF. The owner can't hear a GIF: give them the MP4 or MP3s for sound.
 - Settings, Features: Sounds (key "sounds") and Loudness ("loud", 0 to 2).
 
+## Dusty's layout (update 2, the owner: bigger, easy buttons, colour coded)
+
+Body radius `0.37 R` (baby `0.88` of that), centred `0.1 R` above the
+middle. Four buttons always showing, in an arc at `0.70 R` from the middle
+(`kButtonAngle`), drawn `0.15 R` across, tappable to `0.26 R`; colours red
+food, blue water, green play, purple sleep (`kButtonHue`), each with a ring
+showing its need. Any other tap pets it; any tap cracks the egg.
+
 ## Recording Dusty
 
-The egg is at (233, 252); the care buttons at y 391, x 123 (food), 196
-(water), 270 (play), 343 (sleep); a tap at (233, 110) shows the buttons.
+Any tap cracks the egg. The buttons' middles are about (101, 329) food,
+(183, 388) water, (283, 388) play and (365, 329) sleep.
 `STOPWATCH_CREW=off` keeps the pretend crew's pop-ups out of the picture,
 and `STOPWATCH_NAME=Artemis` sets the name it greets. Screenshot mode runs
 at about 64 frames a second of real time, so ask record-video.sh for about
@@ -83,3 +92,4 @@ to the storage table in `README.md`.
 | Date | Change | RAM | Flash |
 |---|---|---|---|
 | 2026-12-11 | Update 1: the Kids Puck begins, sound, kids' Dusty | 22.9% | 27.8% |
+| 2026-12-11 | Update 2: bigger Dusty, always-on colour buttons, loading page | 22.9% | 27.7% |

@@ -29,6 +29,21 @@ float voiceOf(fx::CritterStage s) {
   return s == fx::CritterStage::Grub ? 1.3f : (s == fx::CritterStage::Elder ? 0.88f : 1.08f);
 }
 
+// The four care buttons, in an arc round the bottom of the screen, left to
+// right: food, water, play, sleep. Each has its own colour, used for its
+// ring (how full that need is) and its picture.
+constexpr int kButtons = 4;
+constexpr float kButtonAngle[kButtons] = {0.94f, 0.31f, -0.31f, -0.94f};  // from straight down, radians
+constexpr float kButtonFrom = 0.70f;   // of the radius, from the middle
+constexpr float kButtonSize = 0.15f;   // as drawn, of the radius
+constexpr float kButtonReach = 0.26f;  // a tap this close counts: kids' fingers miss
+constexpr float kButtonHue[kButtons] = {0.0f, 0.58f, 0.33f, 0.76f};  // red, blue, green, purple
+
+void buttonAt(int i, float cx, float cy, float R, float* x, float* y) {
+  *x = cx - std::sin(kButtonAngle[i]) * R * kButtonFrom;
+  *y = cy + std::cos(kButtonAngle[i]) * R * kButtonFrom;
+}
+
 // The two songs it sings when you play with it, taking turns.
 int nextSong = 0;
 
@@ -287,15 +302,15 @@ void DustyPattern::react(fx::CritterReaction r) {
 
 void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float R, float bx, float by, float rb) {
   const TouchInfo& t = frame.touch;
-  const float rowY = cy + R * 0.68f;
-  const float btnX[4] = {-0.47f, -0.16f, 0.16f, 0.47f};
   if (t.down) {
     idle_ = 0.0f;
     lookAt_ = 1.5f;
     lookX_ = t.x, lookY_ = t.y;
-    // A finger moving over the fur strokes it.
+    hud_ = 6.0f;
+    // A finger moving over the fur (or near it: small fingers wander)
+    // strokes it.
     const float d = std::hypot(t.x - bx, t.y - by);
-    if (prevX_ >= 0 && d < rb * 1.3f && critter.hatched) {
+    if (prevX_ >= 0 && d < rb * 1.7f && critter.hatched) {
       strokeLen_ += std::hypot(static_cast<float>(t.x - prevX_), static_cast<float>(t.y - prevY_));
       rippleAt_ = fastAtan2(t.y - by, t.x - bx);
       if (strokeLen_ > 70.0f) {
@@ -312,26 +327,27 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
   }
   if (!touches_.tap()) return;
   const float tx = touches_.x(), ty = touches_.y();
+  // The egg: a tap anywhere counts.
   if (!critter.hatched) {
     react(fx::critterTapEgg(critter));
     return;
   }
-  if (hud_ > 0.0f && std::fabs(ty - rowY) < R * 0.11f) {
-    int best = 0;
-    for (int i = 1; i < 4; ++i) {
-      if (std::fabs(tx - (cx + btnX[i] * R)) < std::fabs(tx - (cx + btnX[best] * R))) best = i;
-    }
-    switch (best) {
-      case 0: react(fx::critterFeed(critter)); break;
-      case 1: react(fx::critterWater(critter)); break;
-      case 2: react(fx::critterPlay(critter)); break;
-      default: react(fx::critterSleep(critter)); break;
-    }
-    hud_ = 6.0f;
-  } else if (std::hypot(tx - bx, ty - by) < rb * 1.2f) {
-    react(fx::critterPet(critter));
-  } else {
-    hud_ = 7.0f;
+  // The nearest button, if the tap is anywhere near it.
+  int best = -1;
+  float bestD = R * kButtonReach;
+  for (int i = 0; i < kButtons; ++i) {
+    float x, y;
+    buttonAt(i, cx, cy, R, &x, &y);
+    const float d = std::hypot(tx - x, ty - y);
+    if (d < bestD) best = i, bestD = d;
+  }
+  if (best >= 0) pressed_[best] = 0.35f;
+  switch (best) {
+    case 0: react(fx::critterFeed(critter)); break;
+    case 1: react(fx::critterWater(critter)); break;
+    case 2: react(fx::critterPlay(critter)); break;
+    case 3: react(fx::critterSleep(critter)); break;
+    default: react(fx::critterPet(critter)); break;  // a tap anywhere else pets it
   }
 }
 
@@ -362,8 +378,8 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float cx = canvas.width() * 0.5f, cy = canvas.height() * 0.5f;
   const float R = cx < cy ? cx : cy;
   const fx::CritterStage stage = fx::critterStage(critter);
-  const float scale = stage == fx::CritterStage::Grub ? 0.78f : (stage == fx::CritterStage::Elder ? 1.05f : 1.0f);
-  const float rb = R * 0.3f * scale;
+  const float scale = stage == fx::CritterStage::Grub ? 0.88f : (stage == fx::CritterStage::Elder ? 1.05f : 1.0f);
+  const float rb = R * 0.37f * scale;  // big, for small eyes and fingers
 
   // Walking to the low side when the watch is tilted, at a steady pace.
   const bool awake = critter.hatched && !critter.asleep && doze_ < 0.5f;
@@ -374,7 +390,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   velX_ = dt > 0.0f ? step / dt : 0.0f;
   stride_ += std::fabs(velX_) * dt * 0.05f;
 
-  float bx = cx + posX_, by = cy + R * 0.08f;
+  float bx = cx + posX_, by = cy - R * 0.1f;
   handleTouch(frame, cx, cy, R, bx, by, rb);
 
   // Shaken: dizzy for a bit.
@@ -396,6 +412,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   down(reaction_);
   down(wobble_, 2.0f);
   down(hud_);
+  for (float& p : pressed_) down(p);
   down(lookAt_);
   down(happy_, 0.4f);
   down(greet_);
@@ -496,8 +513,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
         px.glow(x, y, 7.0f, {0.6f * fade, 0.55f * fade, 0.8f * fade});
       }
     }
-    drawMeters(canvas, cx, cy, R);
-    if (hud_ > 0.0f) drawButtons(canvas, cx, cy, R, pulse);
+    drawButtons(canvas, cx, cy, R, pulse);
   }
 
   // What it says, quietly at the top: a reaction, or a mutter for a few
@@ -508,98 +524,87 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     says = reactText;
   } else if (!critter.hatched) {
     says = critter.cracks == 0 ? "tap the egg" : "keep tapping";
-  } else if (mutterAt_ - time_ > 7.0f || hud_ > 0.0f) {
+  } else if (mutterAt_ - time_ > 7.0f) {
     says = doze_ > 0.5f ? "zzz" : fx::critterSays(mood, stage, mutter_);
   }
   if (says) {
     os::text(canvas, &fonts::FreeSans9pt7b, last_ == fx::CritterReaction::Giggle && reaction_ > 0.0f
                                                 ? os::hsv(0.97f, 0.6f, 1.0f)
                                                 : os::hsv(0.75f, 0.15f, 0.85f),
-             says, cx, cy - R * 0.62f);
-  }
-  if (hud_ > 0.0f && critter.hatched) {
-    char title[40];
-    std::snprintf(title, sizeof(title), "Dusty  -  %s%s", fx::critterStageName(stage),
-                  fx::critterFeral(critter) ? " (lonely)" : "");
-    os::text(canvas, &fonts::Font2, os::hsv(0.75f, 0.2f, 0.55f), title, cx, cy - R * 0.74f);
-  }
-}
-
-void DustyPattern::drawMeters(M5Canvas& c, float cx, float cy, float R) {
-  const float levels[4] = {critter.food, critter.water, critter.energy, critter.fun};
-  const float hues[4] = {0.07f, 0.55f, 0.75f, 0.9f};
-  const char* names[4] = {"food", "water", "sleep", "fun"};
-  const float show = hud_ > 0.0f ? 1.0f : 0.45f;
-  for (int i = 0; i < 4; ++i) {
-    const float a0 = 216.0f + i * 28.0f, span = 25.0f;
-    const bool low = levels[i] < 0.25f;
-    const bool flash = low && std::fmod(time_, 1.0f) < 0.5f;
-    c.fillArc(I(cx), I(cy), I(R * 0.975f), I(R * 0.945f), a0, a0 + span, os::hsv(hues[i], 0.7f, 0.12f * show));
-    c.fillArc(I(cx), I(cy), I(R * 0.975f), I(R * 0.945f), a0, a0 + span * levels[i],
-              flash ? os::hsv(0.0f, 0.9f, 1.0f) : os::hsv(hues[i], 0.75f, 0.85f * show));
-    if (hud_ > 0.0f) {
-      const float mid = (a0 + span * 0.5f) * kTwoPi / 360.0f;
-      os::text(c, &fonts::Font2, os::hsv(hues[i], 0.4f, low ? 1.0f : 0.7f), names[i], cx + std::cos(mid) * R * 0.87f,
-               cy + std::sin(mid) * R * 0.87f);
-    }
+             says, cx, cy - R * 0.82f);
   }
 }
 
 void DustyPattern::drawButtons(M5Canvas& c, float cx, float cy, float R, float pulse) {
-  // Pictures, not words, so a four-year-old can use them: an apple (food),
-  // a water drop, a music note (play: it sings) and a moon (bedtime), or a
-  // sun to wake it.
-  const float rowY = cy + R * 0.68f;
-  const float btnX[4] = {-0.47f, -0.16f, 0.16f, 0.47f};
-  const float hues[4] = {0.0f, 0.57f, 0.85f, critter.asleep ? 0.13f : 0.7f};
-  const float fade = clamp01(hud_ / 0.6f);
-  const float levels[4] = {critter.food, critter.water, critter.fun, critter.energy};
-  for (int i = 0; i < 4; ++i) {
-    const float x = cx + btnX[i] * R, r = R * 0.12f;
-    // Bouncing gently when it's wanted.
-    const float bob = levels[i] < 0.3f ? std::fabs(std::sin(time_ * 4.0f)) * r * 0.25f : 0.0f;
-    const float y = rowY - bob;
-    fastdraw::circle(c, I(x), I(y), I(r), os::hsv(hues[i], 0.6f, 0.16f * fade));
-    c.drawCircle(I(x), I(y), I(r), os::hsv(hues[i], 0.5f, (0.55f + 0.2f * pulse) * fade));
-    const float k = fade * (0.9f + 0.1f * pulse);
-    switch (i) {
-      case 0: {  // an apple, with a leaf
-        fastdraw::circle(c, I(x - r * 0.2f), I(y + r * 0.1f), I(r * 0.42f), os::hsv(0.99f, 0.85f, 0.9f * k));
-        fastdraw::circle(c, I(x + r * 0.2f), I(y + r * 0.1f), I(r * 0.42f), os::hsv(0.99f, 0.85f, 0.9f * k));
-        fastdraw::circle(c, I(x - r * 0.25f), I(y - r * 0.05f), I(r * 0.12f), os::hsv(0.0f, 0.3f, 1.0f * k));
-        fastdraw::wideLine(c, x, y - r * 0.25f, x + r * 0.05f, y - r * 0.6f, r * 0.1f, os::hsv(0.08f, 0.6f, 0.5f * k));
-        c.fillEllipse(I(x + r * 0.28f), I(y - r * 0.5f), I(r * 0.22f), I(r * 0.1f), os::hsv(0.33f, 0.8f, 0.75f * k));
-        break;
-      }
-      case 1: {  // a water drop
-        fastdraw::circle(c, I(x), I(y + r * 0.18f), I(r * 0.42f), os::hsv(0.57f, 0.75f, 0.95f * k));
-        c.fillTriangle(I(x), I(y - r * 0.62f), I(x - r * 0.38f), I(y + r * 0.02f), I(x + r * 0.38f), I(y + r * 0.02f),
-                       os::hsv(0.57f, 0.75f, 0.95f * k));
-        fastdraw::circle(c, I(x - r * 0.14f), I(y + r * 0.08f), I(r * 0.1f), os::hsv(0.57f, 0.15f, 1.0f * k));
-        break;
-      }
-      case 2: {  // a music note
-        const uint16_t col = os::hsv(0.85f, 0.6f, 1.0f * k);
-        c.fillEllipse(I(x - r * 0.18f), I(y + r * 0.38f), I(r * 0.24f), I(r * 0.17f), col);
-        fastdraw::wideLine(c, x + r * 0.04f, y + r * 0.36f, x + r * 0.04f, y - r * 0.55f, r * 0.1f, col);
-        fastdraw::wideLine(c, x + r * 0.04f, y - r * 0.55f, x + r * 0.42f, y - r * 0.3f, r * 0.12f, col);
-        break;
-      }
-      default: {
-        if (critter.asleep) {  // a sun, to wake it
-          const uint16_t col = os::hsv(0.13f, 0.85f, 1.0f * k);
-          fastdraw::circle(c, I(x), I(y), I(r * 0.3f), col);
-          for (int ray = 0; ray < 8; ++ray) {
-            const float a = ray * kTwoPi / 8.0f;
-            fastdraw::wideLine(c, x + std::cos(a) * r * 0.42f, y + std::sin(a) * r * 0.42f, x + std::cos(a) * r * 0.62f,
-                               y + std::sin(a) * r * 0.62f, r * 0.08f, col);
-          }
-        } else {  // a moon, for bedtime
-          fastdraw::circle(c, I(x), I(y), I(r * 0.5f), os::hsv(0.14f, 0.35f, 1.0f * k));
-          fastdraw::circle(c, I(x + r * 0.24f), I(y - r * 0.16f), I(r * 0.44f), os::hsv(hues[3], 0.6f, 0.16f * fade));
+  // Always there, big, and each its own colour with a picture that needs no
+  // reading: a red apple (food), a blue water drop, a green music note (play:
+  // it sings) and a purple night with a moon (bedtime), or a sun to wake it.
+  // The ring round each shows how full that need is; a button that's needed
+  // bounces and its ring flashes.
+  const float levels[kButtons] = {critter.food, critter.water, critter.fun, critter.energy};
+  const float bright = 0.78f + 0.22f * clamp01(hud_ / 0.6f);
+  for (int i = 0; i < kButtons; ++i) {
+    float x, y;
+    buttonAt(i, cx, cy, R, &x, &y);
+    const float r = R * kButtonSize;
+    const bool low = levels[i] < 0.3f;
+    if (low) y -= std::fabs(std::sin(time_ * 4.0f + i)) * r * 0.25f;
+    const float press = pressed_[i] > 0.0f ? 1.0f + 0.15f * std::sin(pressed_[i] / 0.35f * kPi) : 1.0f;
+    const float h = kButtonHue[i];
+    const float k = bright * (0.9f + 0.1f * pulse);
+    fastdraw::circle(c, I(x), I(y), I(r * press), os::hsv(h, 0.75f, 0.32f * k));
+    // Its ring: dim all round, bright as far as the need is met.
+    const int ro = I(r * press + 7), ri = I(r * press + 2);
+    c.fillArc(I(x), I(y), ro, ri, 0.0f, 360.0f, os::hsv(h, 0.6f, 0.15f));
+    const bool flash = low && std::fmod(time_, 0.8f) < 0.4f;
+    const float span = 360.0f * clamp01(levels[i]);
+    if (span > 1.0f) {
+      c.fillArc(I(x), I(y), ro, ri, -90.0f, -90.0f + span, flash ? os::hsv(h, 0.2f, 1.0f) : os::hsv(h, 0.8f, 0.95f * k));
+    }
+    drawIcon(c, i, x, y, r * press, k);
+  }
+}
+
+void DustyPattern::drawIcon(M5Canvas& c, int which, float x, float y, float r, float k) {
+  switch (which) {
+    case 0: {  // a red apple with a green leaf
+      const uint16_t apple = os::hsv(0.99f, 0.85f, 0.95f * k);
+      fastdraw::circle(c, I(x - r * 0.22f), I(y + r * 0.08f), I(r * 0.48f), apple);
+      fastdraw::circle(c, I(x + r * 0.22f), I(y + r * 0.08f), I(r * 0.48f), apple);
+      fastdraw::circle(c, I(x - r * 0.3f), I(y - r * 0.1f), I(r * 0.13f), os::hsv(0.0f, 0.25f, 1.0f * k));
+      fastdraw::wideLine(c, x, y - r * 0.3f, x + r * 0.06f, y - r * 0.68f, r * 0.12f, os::hsv(0.08f, 0.6f, 0.55f * k));
+      c.fillEllipse(I(x + r * 0.32f), I(y - r * 0.58f), I(r * 0.26f), I(r * 0.12f), os::hsv(0.33f, 0.8f, 0.85f * k));
+      break;
+    }
+    case 1: {  // a blue water drop
+      const uint16_t drop = os::hsv(0.57f, 0.7f, 1.0f * k);
+      fastdraw::circle(c, I(x), I(y + r * 0.2f), I(r * 0.46f), drop);
+      c.fillTriangle(I(x), I(y - r * 0.68f), I(x - r * 0.42f), I(y + r * 0.04f), I(x + r * 0.42f), I(y + r * 0.04f), drop);
+      fastdraw::circle(c, I(x - r * 0.16f), I(y + r * 0.1f), I(r * 0.12f), os::hsv(0.57f, 0.1f, 1.0f * k));
+      break;
+    }
+    case 2: {  // a green music note
+      const uint16_t note = os::hsv(0.33f, 0.7f, 1.0f * k);
+      c.fillEllipse(I(x - r * 0.2f), I(y + r * 0.4f), I(r * 0.27f), I(r * 0.19f), note);
+      fastdraw::wideLine(c, x + r * 0.05f, y + r * 0.38f, x + r * 0.05f, y - r * 0.6f, r * 0.12f, note);
+      fastdraw::wideLine(c, x + r * 0.05f, y - r * 0.6f, x + r * 0.46f, y - r * 0.32f, r * 0.14f, note);
+      break;
+    }
+    default: {
+      if (critter.asleep) {  // a sun, to wake it
+        const uint16_t sun = os::hsv(0.13f, 0.85f, 1.0f * k);
+        fastdraw::circle(c, I(x), I(y), I(r * 0.32f), sun);
+        for (int ray = 0; ray < 8; ++ray) {
+          const float a = ray * kTwoPi / 8.0f;
+          fastdraw::wideLine(c, x + std::cos(a) * r * 0.46f, y + std::sin(a) * r * 0.46f, x + std::cos(a) * r * 0.68f,
+                             y + std::sin(a) * r * 0.68f, r * 0.09f, sun);
         }
-        break;
+      } else {  // a yellow moon on the purple night, and a star
+        fastdraw::circle(c, I(x - r * 0.06f), I(y + r * 0.04f), I(r * 0.52f), os::hsv(0.14f, 0.45f, 1.0f * k));
+        fastdraw::circle(c, I(x + r * 0.2f), I(y - r * 0.14f), I(r * 0.46f), os::hsv(0.76f, 0.75f, 0.32f * k));
+        fastdraw::circle(c, I(x + r * 0.42f), I(y + r * 0.36f), I(r * 0.07f), os::hsv(0.14f, 0.2f, 1.0f * k));
       }
+      break;
     }
   }
 }

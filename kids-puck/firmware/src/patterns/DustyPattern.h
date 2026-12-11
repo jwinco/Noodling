@@ -13,7 +13,9 @@
 // at bedtime, snores, and says what it's thinking in its own babble. It
 // greets the watch's owner by name. The care buttons are pictures (apple,
 // water drop, music note, moon), so it needs no reading. The model for each
-// child's own creature to come.
+// child's own creature to come. Big, with four big buttons always showing
+// in an arc round the bottom (tap areas bigger than they look), and a tap
+// anywhere else pets it.
 //
 // The Party Puck's notes follow. A pet that lives on the watch. A fluffy, glowing playa dust moth,
 // painted pixel by pixel for the OLED: a fur ball lit from above with
@@ -45,8 +47,8 @@ class DustyPattern : public Pattern {
   void save();
   void react(fx::CritterReaction r);
   void handleTouch(const FrameInfo& frame, float cx, float cy, float R, float bx, float by, float rb);
-  void drawMeters(M5Canvas& c, float cx, float cy, float R);
   void drawButtons(M5Canvas& c, float cx, float cy, float R, float pulse);
+  void drawIcon(M5Canvas& c, int which, float x, float y, float r, float k);
   void drawEgg(M5Canvas& c, float x, float y, float r, float pulse);
   void drawWings(M5Canvas& c, float x, float y, float rb, float pulse);
   void drawLegs(M5Canvas& c, float x, float y, float rb);
@@ -71,7 +73,8 @@ class DustyPattern : public Pattern {
   float mutterAt_ = 0.0f;
   uint32_t mutter_ = 0;
   float wobble_ = 0.0f;     // a jolt from a tap, dying away
-  float hud_ = 0.0f;        // seconds left of showing the care buttons
+  float hud_ = 0.0f;        // seconds left of the care buttons at full brightness
+  float pressed_[4] = {};   // seconds left of each button's press bounce
   float posX_ = 0.0f, velX_ = 0.0f;  // walking to the low side, pixels from the middle
   float stride_ = 0.0f;     // walking phase
   float gazeX_ = 0.0f, gazeY_ = 0.0f;  // where it looks, -1 to 1
