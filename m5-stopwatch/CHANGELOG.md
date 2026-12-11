@@ -41,6 +41,17 @@ update 50.
   and `phone/?tap` link the TAP guide. The website's build copies both
   PDFs to `/guide/`.
 
+- **Phone notices on the web pages** (added the same day, website only,
+  after the owner opened an install page on their phone and saw no
+  buttons): on a phone, tablet, Safari or Firefox, the B14, TAP and
+  Molly install pages show a big "Install from a computer" box in place
+  of the install buttons (Chrome or Edge on a computer, USB-C), with a
+  button to copy or send the link and links to the phone remote and the
+  guide (`web/desktop-only.js`). The phone remote shows "Open this in
+  Bluefy" on an iPhone or iPad (Safari has no Bluetooth), or "Open this
+  in Chrome or Edge" elsewhere, with a Copy this link button. Computers
+  in Chrome or Edge see the pages as before.
+
 **Changed**
 - In TAP, "Rampage cues" is **Seasonal cues** (Features, the North Pole
   app), the North Pole app says "watches", and Spell it out's words are

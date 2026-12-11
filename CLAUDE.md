@@ -430,7 +430,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `topdf.js` every update, save a copy in `guide-history/` as
   `TAP-Guide-update-N.pdf`); its pictures are `guide-source/img/tap/` and
   `guide-source/phone-tap/` (`node phone.js "$PWD/phone-tap" tap`). Keep new Boise,
-  B14, Rampage and Celeste things out of TAP. Every installer page and the phone remote link their guide, and each installer shows a build box
+  B14, Rampage and Celeste things out of TAP. Every installer page and the phone remote link their guide; on a phone or any browser without Web Serial the installers show an "Install from a computer" notice instead of the buttons (`web/desktop-only.js`), and the phone remote a Bluefy / Chrome notice without Web Bluetooth. Each installer shows a build box
   (`web/build-info.js` reading `build-info.json`, which CI writes with the
   guide copied to `web/guide/`).
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,

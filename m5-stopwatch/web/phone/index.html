@@ -38,6 +38,34 @@
   <div id="status">Not connected</div>
 </header>
 
+<!-- Update 49: a clear notice where this browser can't use Bluetooth (Safari on iPhone, Firefox). -->
+<div class="card" id="nobt" hidden style="border:2px solid var(--amber)">
+  <h2 style="color:var(--amber)" id="nobtTitle">This browser can't connect</h2>
+  <p id="nobtText"></p>
+  <button class="go" id="nobtSend" style="background:var(--amber)">Copy this link</button> <span class="note" id="nobtNote"></span>
+</div>
+<script>
+if (!navigator.bluetooth) {
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  document.getElementById('nobt').hidden = false;
+  document.getElementById('nobtTitle').textContent = apple ? 'Open this in Bluefy' : 'Open this in Chrome or Edge';
+  document.getElementById('nobtText').innerHTML = apple
+    ? 'Safari on iPhone and iPad can\'t use Bluetooth, so it can\'t reach your watch. Get the free <b>Bluefy</b> app ' +
+      'from the App Store, then open this same page in it.'
+    : 'This browser can\'t use Bluetooth, so it can\'t reach your watch. Open this same page in <b>Chrome</b> or <b>Edge</b>.';
+  const send = document.getElementById('nobtSend');
+  const share = navigator.share && !apple;  // on an iPhone, copy it to paste into Bluefy
+  if (share) send.textContent = 'Send this link';
+  send.addEventListener('click', async () => {
+    const note = document.getElementById('nobtNote');
+    try {
+      if (share) await navigator.share({ title: document.title, url: location.href });
+      else { await navigator.clipboard.writeText(location.href); note.textContent = 'Copied. Paste it into Bluefy.'; }
+    } catch (e) { note.textContent = location.href; }
+  });
+}
+</script>
+
 <div class="card">
   <button class="big" id="connect">Connect to my watch</button>
   <p class="note" id="help">

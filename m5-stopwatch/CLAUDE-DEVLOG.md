@@ -4,6 +4,11 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Phones and the installer: ESP Web Tools only shows a small "unsupported"
+  line where the install button goes, so on a phone the page looked broken
+  (the owner checked from theirs). `web/desktop-only.js` now puts a big
+  notice there when `navigator.serial` is missing; the phone remote does
+  the same when `navigator.bluetooth` is (Bluefy on iPhone).
 - Update 49: a second guide made from the first, not copied. The TAP
   guide is the friends' guide with changes made in the page before it
   prints, each found by its text and stopping if missing, then a scan
