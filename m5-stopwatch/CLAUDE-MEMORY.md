@@ -28,6 +28,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-11 | 38 Beat back to update 35, crew radio stays awake | 28.7% (94,020 B) | 42.4% (2,776,875 B) | 12.0% (39,476 B) | 12.9% (846,011 B) |
 | 2026-12-11 | 39 Settings, Beat | 28.7% (94,100 B) | 42.4% (2,778,559 B) | 12.1% (39,500 B) | 12.9% (846,731 B) |
 | 2026-12-11 | 40 Crew receive buffer fixed (+1,024 B: 16 packets x 64 more bytes) | 29.0% (95,132 B) | 42.4% (2,778,607 B) | 12.1% (39,500 B) | 12.9% (846,731 B) |
+| 2026-12-11 | 41 Tap to stop a SHOUT | 29.0% (95,132 B) | 42.4% (2,778,719 B) | 12.1% (39,500 B) | 12.9% (846,731 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

@@ -151,7 +151,8 @@ radio hears ("Heard nothing" means the radios aren't reaching each other;
   changes too. Sync keeps the radio on, which uses more battery.
 - **Hot and cold:** **Find** shows how close one friend is, filling up and
   turning red as you get nearer. Tap the sides to pick who. **SHOUT** makes
-  their watch strobe so you can spot it.
+  their watch strobe so you can spot it. On the flashing watch, a tap or
+  either button stops it (otherwise it stops after 30 seconds).
 - **Messages:** send a ready-made message (Where are you?, I'm OK, You OK?,
   Meet at camp, On my way, Need water, Leaving soon, Come dance!, Love you,
   Bathroom run) to one friend or everyone. Tap the top for who, the arrows

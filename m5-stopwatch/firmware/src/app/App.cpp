@@ -889,7 +889,7 @@ void App::update() {
   }
   fx::ButtonEvent a = buttonA_.update(dt, input.buttonA);
   fx::ButtonEvent b = buttonB_.update(dt, input.buttonB);
-  const TouchInfo touch = {input.touching, input.touchX, input.touchY};
+  TouchInfo touch = {input.touching, input.touchX, input.touchY};
   int captured = 0;  // a press handed to an app that takes them: 1 for B, -1 for A
 
 #ifndef TOTEM_VISUALIZERS_ONLY
@@ -938,6 +938,21 @@ void App::update() {
     }
     a = b = fx::ButtonEvent::None;
   }
+
+  // Strobing "HERE!" after a SHOUT: a touch or either button stops it. That
+  // press does nothing else, and a finger left on the screen counts for
+  // nothing until it is lifted.
+  if (party_.info().strobe > 0.0f && (input.touching || input.buttonA || input.buttonB)) {
+    party_.stopStrobe();
+    if (input.buttonA || input.buttonB) {
+      buttonA_.reset();
+      buttonB_.reset();
+    }
+    a = b = fx::ButtonEvent::None;
+    if (input.touching) ignoreTouch_ = true;
+  }
+  if (!input.touching) ignoreTouch_ = false;
+  if (ignoreTouch_) touch.down = false;
 #endif
 
   switch (screen_) {

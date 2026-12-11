@@ -4,6 +4,14 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 41: the owner confirmed the crew radio works between Molly's and
+  John's watches with Bluetooth left on, so ESP-NOW and BLE coexist well
+  enough here despite Espressif's warnings. First real crew feature tried:
+  SHOUT. The strobe it starts (`PartyInfo::strobe`, 30 s) had no way to
+  stop. Now any touch or button stops it in `App::update`; the button state
+  machines are reset and the touch is ignored until lifted so the same
+  press can't reach the app underneath (a tap on Find's SHOUT pill would
+  otherwise shout straight back).
 - Update 40: the crew radio's real bug. The update 39 radio check read
   awake, channel 1, sent = out, heard 0 on both watches: transmit
   confirmed, nothing at all arriving at the counter. The receive callback

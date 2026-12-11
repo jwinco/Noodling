@@ -159,6 +159,7 @@ class App {
   bool startLast_ = false;     // start on the last app instead of the Clock
   fx::TapDetector clockTap_;   // taps on the Clock
   float bothFor_ = 0.0f;       // seconds A and B have both been held
+  bool ignoreTouch_ = false;   // a touch that stopped the strobe, until lifted
   bool helpToggled_ = false;   // this hold of both has already asked for help
   char presses_[8] = "";       // the latest presses, for the secret code
   bool wasLost_ = false;

@@ -15,6 +15,31 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 41 - 11 December 2026: tap to stop a SHOUT
+
+Guide: [guide-history/Party-Puck-Guide-update-41.pdf](guide-history/Party-Puck-Guide-update-41.pdf)
+
+The owner, with the crew radio now working between two watches (Bluetooth
+left on): SHOUT in Find made the other watch flash "HERE!", with no way to
+stop it.
+
+**New**
+- **Tap to stop.** While a watch is flashing HERE! (from a SHOUT in Find or
+  Find my watch on the phone page), a tap on the screen or a press of
+  either button stops it. That tap or press does nothing else, so it can't
+  change the app or send a SHOUT back.
+- The flashing screen says "tap to stop" under HERE!.
+
+**Changed**
+- Nothing else. If left alone it still stops by itself after 30 seconds.
+
+**Fixed**
+- The flashing could only be stopped by waiting the full 30 seconds.
+- The records now say the crew radio works between two real watches with
+  Bluetooth on (it was marked untested after update 40).
+
+---
+
 ## Update 40 - 11 December 2026: the crew radio's real bug
 
 Guide: [guide-history/Party-Puck-Guide-update-40.pdf](guide-history/Party-Puck-Guide-update-40.pdf)

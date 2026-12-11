@@ -87,6 +87,7 @@ class Party {
 
   // Help, as holding both buttons asks for or calls off.
   void toggleHelp();
+  void stopStrobe() { info_.strobe = 0.0f; }  // ends "HERE!" early
   // Someone pressed a button: lost mode ends, unless it is locked.
   void found();
   // A press of A or B on the locked screen, toward the unlock code.

@@ -10,6 +10,13 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 41: tap to stop a SHOUT (11 December 2026)
+
+The crew radio now works between two of our watches with Bluetooth on
+(owner, 11 December). The HERE! strobe a SHOUT starts on the target watch
+can now be stopped with a touch or either button; nothing changed on the
+radio or in the crew message.
+
 ## Update 40: the crew receive buffer (11 December 2026)
 
 Our device receive buffer was 64 bytes and the crew message 94, so every

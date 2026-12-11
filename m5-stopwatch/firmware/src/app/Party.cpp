@@ -1198,6 +1198,8 @@ void Party::drawAlerts(M5Canvas& canvas) {
     canvas.setFont(&fonts::FreeSansBold24pt7b);
     canvas.setTextColor(step % 2 == 0 ? TFT_BLACK : TFT_WHITE);
     canvas.drawString("HERE!", w / 2, h / 2);
+    canvas.setFont(&fonts::FreeSansBold12pt7b);
+    canvas.drawString("tap to stop", w / 2, h / 2 + 56);
   }
   // Asking for help: a red ring round everything, and how to call it off.
   if (info_.helpOn) {
