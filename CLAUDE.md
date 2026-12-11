@@ -51,9 +51,10 @@ branch, `gpt-party-puck`, with a copy of the update 24 project in
   keep it as its own set: its own menu group, its own preview folder, and
   the originals as received in `m5-stopwatch/art/originals/`.
 - Preserve Justin Belcher's attribution, licence (MIT) and Git history.
-- Keep crew-radio compatibility between the versions where practical: don't
-  change the crew message (`fx/crew.h`, version 4) without a reason, and
-  note any change in the changelog.
+- Crew-radio compatibility with ChatGPT's edition no longer matters (the
+  owner, 11 December 2026: "I don't really care about ChatGPT's edition").
+  Change the crew message or the radio itself if it helps; still note any
+  change in the changelog.
 - Firmware builds, simulators, the web remotes, documentation and version
   histories stay independent.
 - The owner wants us to keep an eye on what ChatGPT is learning: read its
