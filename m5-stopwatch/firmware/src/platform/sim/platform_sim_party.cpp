@@ -7,6 +7,7 @@
 #include <ctime>
 #include <string>
 
+#include "app/Version.h"
 #include "fx/crew.h"
 #include "fx/flight.h"
 #include "platform/Platform.h"
@@ -209,7 +210,7 @@ size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
   nextFriend = (nextFriend + 1) % 2;
   const float t = now * 0.001f;
   fx::CrewMessage m;
-  m.crew = fx::crewHash(fx::kDefaultCrewCode);
+  m.crew = fx::crewHash(PUCK_CREW_CODE);  // the pretend crew shares the build's code
   std::strcpy(m.name, f.name);
   m.calls = (&f == &kFriends[0] && t > 6.0f && !crewEventsAsked()) ? 1 : 0;  // Molly calls once, after 6 seconds
   const int who = &f == &kFriends[0] ? 0 : 1;

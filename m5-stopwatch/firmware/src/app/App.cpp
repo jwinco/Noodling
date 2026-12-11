@@ -45,8 +45,10 @@ constexpr char kLastAppKey[] = "lastApp";
 // lists: Molly's edition puts For Molly first, everyone else's has none, so
 // each moves the update 43 bits ("hideCats3", For Molly the 6th group) its
 // own way and keeps them under its own name.
-#ifdef TOTEM_MOLLY
+#if defined(TOTEM_MOLLY)
 constexpr char kHiddenKey[] = "hideCatsM";
+#elif defined(TOTEM_TAP)
+constexpr char kHiddenKey[] = "hideCatsT";  // TAP's groups differ (update 48); nothing older to move
 #else
 constexpr char kHiddenKey[] = "hideCats4";
 #endif
@@ -132,6 +134,9 @@ bool App::begin() {
   party_.begin(name_, 0);
   startLast_ = platform::loadSetting(kStartLastKey, 0) != 0;
   hiddenCats_ = platform::loadSetting(kHiddenKey, -1);
+#ifdef TOTEM_TAP
+  if (hiddenCats_ < 0) hiddenCats_ = 0;
+#endif
   if (hiddenCats_ < 0) {
     // Not saved by this update yet: start from update 43's bits, made from
     // older ones if need be, then move For Molly's.
@@ -383,12 +388,7 @@ void App::openMenu(int kind, int highlight) {
       if (!hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
     }
     const int count = homeCount_ + 2;
-#ifdef TOTEM_MOLLY
-    constexpr const char* kHomeTitle = "Molly's Puck";
-#else
-    constexpr const char* kHomeTitle = "Party Puck";
-#endif
-    menu_.open(kHomeTitle, count, highlight < count ? highlight : count - 1);
+    menu_.open(PARTY_PUCK_HOME_TITLE, count, highlight < count ? highlight : count - 1);
     menu_.setItem(0, "Clock", "Time and date", 0.60f);
     for (int r = 0; r < homeCount_; ++r) {
       const Category& c = categories[homeCats_[r]];
@@ -453,9 +453,9 @@ void App::fillSettings() {
     std::snprintf(text, sizeof(text), "On - locks after %d min still", info.autoLockMinutes);
     menu_.setItem(kFeatAuto, "Party mode auto-lock", info.autoLock ? text : "Off", 0.70f);
     menu_.setItem(kFeatRampage, "Rampage cues", onOff(info.rampageCues, "On - Ho Ho Ho, Snowstorm, ..."), 0.98f);
-    menu_.setItem(kFeatMistletoe, "Mistletoe", onOff(info.mistletoe, "On - drops on two close Pucks"), 0.36f);
+    menu_.setItem(kFeatMistletoe, "Mistletoe", onOff(info.mistletoe, "On - drops on two close " PUCK_WORDS), 0.36f);
     menu_.setItem(kFeatSpicy, "Spicy dares", info.spicyDares ? "On - naughty deck in" : "Off - mild dares only", 0.94f);
-    menu_.setItem(kFeatNewYear, "New Year countdown", onOff(info.newYearPopUp, "On - every Puck at midnight"), 0.13f);
+    menu_.setItem(kFeatNewYear, "New Year countdown", onOff(info.newYearPopUp, "On - every " PUCK_WORD " at midnight"), 0.13f);
     menu_.setItem(kFeatPetSounds, "Pet sounds", onOff(info.petSounds, "On - Gizmoth chirps (not when Silent)"), 0.30f);
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
@@ -939,8 +939,10 @@ void App::update() {
   if (screen_ == Screen::Welcome) {
     runWelcome(dt, input);
     os::drawWelcome(canvas_, welcomeFor_,
-#ifdef TOTEM_VISUALIZERS_ONLY
+#if defined(TOTEM_VISUALIZERS_ONLY)
                     "Light shows - " PARTY_PUCK_UPDATE_TEXT,
+#elif defined(TOTEM_TAP)
+                    PARTY_PUCK_UPDATE_TEXT,  // TAP is already written big above
 #else
                     PARTY_PUCK_EDITION " - " PARTY_PUCK_UPDATE_TEXT,
 #endif

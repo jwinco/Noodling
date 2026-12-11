@@ -4,6 +4,12 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 48: a build for another group means more than a title. The
+  Party Puck's Boise identity sits in many places: the welcome, the menu
+  title, Bluetooth name, crew code, clock eggs and fortunes, a word on a
+  light show, phone alerts ("Puck"), the phone page and the installer.
+  `Version.h` now holds the brand words, so a new build only sets them.
+  The visualizers build is Boise-branded too, so TAP's page leaves it out.
 - Update 47: why photos looked grainy. Two causes, measured on a zoomed
   face: the GIF previews (240 px, 48 colours) and the living art engine's
   2 x 2 squares. Painted art hides both; photos (hair, skin, sequins) show

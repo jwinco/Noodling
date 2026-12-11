@@ -6,6 +6,9 @@
   const box = document.getElementById('buildinfo');
   if (!box) return;
   const root = box.dataset.root || '../';
+  // data-plain (the TAP page, update 48): just this version, no Party Puck
+  // guide or change list.
+  const plain = 'plain' in box.dataset;
   const guide = `<a href="${root}guide/Party-Puck-Guide.pdf">the guide (PDF)</a>`;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   fetch(`${root}build-info.json`, { cache: 'no-store' })
@@ -16,14 +19,23 @@
       const items = (info.history || [])
         .map((h) => `<li><b>Update ${esc(h.update)}</b> (${esc(h.date)}): ${esc(h.title)}</li>`)
         .join('');
+      const line = `<p><b>Update ${esc(info.update)}</b>, built ${esc(local)} (your time), version ${esc(info.commit)}.</p>`;
+      if (plain) {
+        box.innerHTML = line;
+        return;
+      }
       box.innerHTML =
-        `<p><b>Update ${esc(info.update)}</b>, built ${esc(local)} (your time), version ${esc(info.commit)}.</p>` +
+        line +
         `<p>Everything is explained in ${guide}, always the latest. ` +
         `<a href="https://github.com/jwinco/Noodling/blob/main/m5-stopwatch/CHANGELOG.md">Full change history</a> · ` +
         `<a href="https://github.com/jwinco/Noodling/tree/main/m5-stopwatch/guide-history">older guides</a></p>` +
         (items ? `<p>Recent updates:</p><ul>${items}</ul>` : '');
     })
     .catch(() => {
+      if (plain) {
+        box.innerHTML = '<p>Build details show here once the site is published.</p>';
+        return;
+      }
       box.innerHTML = `<p>Everything is explained in ${guide}. Build details show here once the site is published.</p>`;
     });
 })();

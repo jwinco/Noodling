@@ -71,8 +71,9 @@ jobs:
           PATH="$tools/venv/bin:$tools/bin:$PATH" PLATFORMIO_CORE_DIR="$tools/platformio" \
             UV_CACHE_DIR="$tools/uv-cache" UV_PYTHON_INSTALL_DIR="$tools/python" UV_NO_CONFIG=1 \
             "$tools/venv/bin/pio" run -e stopwatch-molly
-      # The TAP friend build (update 45), a copy of the B14 one with its own name.
-      - name: Build the TAP friend build
+      # TAP (update 45; all TAP since 48): the full build without Boise, B14,
+      # Santa Rampage or Celeste, under its own name.
+      - name: Build TAP
         run: |
           tools="$HOME/.stopwatch-flash"
           PATH="$tools/venv/bin:$tools/bin:$PATH" PLATFORMIO_CORE_DIR="$tools/platformio" \
@@ -124,7 +125,7 @@ jobs:
           for build in full visualizers molly tap; do
             case "$build" in
               full) title="Party Puck B14 friend build" ;;
-              tap) title="Party Puck TAP friend build" ;;
+              tap) title="TAP" ;;
               visualizers) title="Party Puck visualizers" ;;
               molly) title="Molly's Party Puck" ;;
             esac

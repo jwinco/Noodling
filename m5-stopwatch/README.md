@@ -28,7 +28,7 @@ and [guide-history/](guide-history/) keeps the guide as it was at each one.
 |---|---|---|---|
 | **Just the visualizers**: beat-reactive light shows, nothing else | [Visualizers only](#visualizers-only) | [Stopwatch-Visualizers-Windows.zip](windows-simulator/Stopwatch-Visualizers-Windows.zip) | Installer, "Install the visualizers" |
 | **The B14 friend build** (the full Party Puck): clock, menus, settings, apps, light shows and party tools | [B14 friend build](#b14-friend-build-the-full-party-puck) | [Stopwatch-Simulator-Windows.zip](windows-simulator/Stopwatch-Simulator-Windows.zip) | Installer, "Install the B14 friend build" |
-| **The TAP friend build**: the same, under its own name, for another group of friends | [TAP friend build](#tap-friend-build) | (use the B14 one: it's the same) | Its own page, /tap/ on the friends' website |
+| **TAP**: the full build for another group of friends, all TAP, without the Boise and Celeste parts | [TAP](#tap) | (none yet) | Its own page, /tap/ on the friends' website |
 | **Molly's own edition**: the full build plus her shows, colours and living art backgrounds | [Molly's edition](#mollys-edition) | [Molly-Puck-Simulator-Windows.zip](windows-simulator/Molly-Puck-Simulator-Windows.zip) | Her own page, /molly/ on the friends' website |
 | **To build or change it** | [For builders](#for-builders) | | `pio run -e stopwatch -t upload` |
 
@@ -304,7 +304,7 @@ More living art (update 43): twelve photographic pieces ChatGPT made on its own 
 
 For our friend Celeste (update 45, redone in 47): the piggy herself, two
 badges, two name signs and four photos as living art, all on the beat, in
-every full build (B14, TAP and Molly's). The piggy is an original drawing.
+the B14 friend build and Molly's (not TAP). The piggy is an original drawing.
 The rest are pictures: the owner's photos of Celeste and ChatGPT's badges
 and lettering, as received in
 [art/originals/celeste/](art/originals/celeste/) (ChatGPT's round crops of
@@ -577,13 +577,32 @@ and a click is a tap. In the simulator a pretend crew (Molly and Justin) is
 always near. Press both arrow keys together for two seconds for the help
 button.
 
-## TAP friend build
+## TAP
 
-A copy of the B14 friend build for another group of friends (update 45):
-the same shows and features, called "TAP friend build" on the welcome and in
-About, with its own installer page, `/tap/` on the friends' website
-(`web/tap/`). Anything made just for them goes behind `TOTEM_TAP`. Build it
-with `pio run -e stopwatch-tap` (simulator: `sim-tap`).
+The full build for another group of friends (update 45, all TAP since
+update 48). TAP stands for Team Ass Pop. It's everything in the B14 friend
+build except the parts that are ours: no Boise group (Boise Arrivals, Gate
+B14), no Santa Rampage group (Boise's bar crawl), no Dragon Piggy group
+(Celeste), and no B14 Easter eggs (the 14:14 clock sign says TAP, "pop
+o'clock"). Its numbers hold similar shows instead, as Molly's do in the
+friends' builds.
+
+- **Startup**: a champagne bottle trembles, its cork pops ("POP!"), foam
+  sprays out and bubbles rise, over a big gold **TAP**
+  ([previews/tap/welcome.gif](previews/tap/welcome.gif)).
+- The home menu is called **TAP** ([previews/tap/home-menu.gif](previews/tap/home-menu.gif)), About
+  says "TAP, on Justin's Stopwatch", the watch calls itself a "watch" (not a
+  Puck) on screen and in phone alerts, and on Bluetooth it shows up as
+  **TAP** and the wearer's name.
+- Its crew code starts as **TAP**, so TAP watches are a crew of their own.
+- Its installer page, `/tap/` on the friends' website (`web/tap/`), has a
+  champagne logo, TAP throughout, only the TAP install button (the
+  visualizers build is Boise-branded), and when it was built. It links the
+  phone remote as `phone/?tap`, which shows "TAP remote" without the Santa
+  Rampage and Boise flight cards.
+
+Anything just for TAP goes behind `TOTEM_TAP`. Build it with `pio run -e
+stopwatch-tap` (simulator: `sim-tap`).
 
 Every installer page (B14, TAP, Molly's) links the latest guide and shows
 when its firmware was built, the update number and the last few updates;
@@ -661,7 +680,7 @@ original code can always be recovered.
 
 ### The builds
 
-| | B14 friend build | TAP friend build | Visualizers only | Molly's edition |
+| | B14 friend build | TAP | Visualizers only | Molly's edition |
 |---|---|---|---|---|
 | Watch | `pio run -e stopwatch` | `pio run -e stopwatch-tap` | `pio run -e stopwatch-visualizers` | `pio run -e stopwatch-molly` |
 | Simulator | `pio run -e sim -t exec` | `pio run -e sim-tap -t exec` | `pio run -e sim-visualizers -t exec` | `pio run -e sim-molly -t exec` |

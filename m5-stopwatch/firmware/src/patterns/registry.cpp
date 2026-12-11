@@ -117,7 +117,9 @@ const std::vector<Pattern*>& allPatterns() {
   static TheBurnPattern& theBurn = made<TheBurnPattern>();
   static BananaPattern& banana = made<BananaPattern>();
   static HotDogPattern& hotDog = made<HotDogPattern>();
+#ifndef TOTEM_TAP  // the TAP friend build has nothing of Boise (update 48)
   static GateB14Pattern& gateB14 = made<GateB14Pattern>();
+#endif
   static EyePattern& eye = made<EyePattern>();
 #ifdef TOTEM_VISUALIZERS_ONLY
   // Only the light shows. Leaving the rest unmentioned keeps their code,
@@ -135,7 +137,9 @@ const std::vector<Pattern*>& allPatterns() {
   static EarGuardPattern& earGuard = made<EarGuardPattern>();
   static DanceScorePattern& danceScore = made<DanceScorePattern>();
   static SetTimesPattern& setTimes = made<SetTimesPattern>();
+#ifndef TOTEM_TAP
   static BoiseArrivalsPattern& boiseArrivals = made<BoiseArrivalsPattern>();
+#endif
   static ClockPattern& clock = made<ClockPattern>();
   static BreathePattern& breathe = made<BreathePattern>();
   static MeditatePattern& meditate = made<MeditatePattern>();
@@ -170,12 +174,14 @@ const std::vector<Pattern*>& allPatterns() {
   static BellyPattern& belly = made<BellyPattern>();
   static StampedePattern& stampede = made<StampedePattern>();
   static UnwrapPattern& unwrap = made<UnwrapPattern>();
+#ifndef TOTEM_TAP  // Santa Rampage is Boise's bar crawl
   static RampagePattern& rampage = made<RampagePattern>();
   static NorthPolePattern& northPole = made<NorthPolePattern>();
   static MistletoePattern& mistletoe = made<MistletoePattern>();
   static NaughtyMeterPattern& naughtyMeter = made<NaughtyMeterPattern>();
   static DaresPattern& dares = made<DaresPattern>();
   static PotatoPattern& coal = made<PotatoPattern>(true);
+#endif
   static HoHoPattern& hoHo = made<HoHoPattern>();
   static LegLampPattern& legLamp = made<LegLampPattern>();
   static NewYearPattern& newYear = made<NewYearPattern>();
@@ -203,6 +209,7 @@ const std::vector<Pattern*>& allPatterns() {
   static ArtPattern& grillDogArt = made<ArtPattern>(galleryRecipe(11));
   static ArtPattern& ornamentArt = made<ArtPattern>(galleryRecipe(12));
   static ArtPattern& fireplaceArt = made<ArtPattern>(galleryRecipe(13));
+#ifndef TOTEM_TAP  // Celeste's group is in the B14 and Molly builds only
   static DragonPiggyPattern& dragonPiggy = made<DragonPiggyPattern>();
   static ArtPattern& laserPiggyArt = made<ArtPattern>(celesteRecipe(0));
   static ArtPattern& fightForLoveArt = made<ArtPattern>(celesteRecipe(1));
@@ -212,6 +219,7 @@ const std::vector<Pattern*>& allPatterns() {
   static ArtPattern& piggyBadgeArt = made<ArtPattern>(celesteRecipe(5));
   static ArtPattern& celesteLettersArt = made<ArtPattern>(celesteRecipe(6));
   static ArtPattern& piggyLettersArt = made<ArtPattern>(celesteRecipe(7));
+#endif
 #ifdef TOTEM_MOLLY
   static ArtPattern& moonArt = made<ArtPattern>(galleryRecipe(14));
   static ArtPattern& rosePetalArt = made<ArtPattern>(galleryRecipe(15));
@@ -227,6 +235,13 @@ const std::vector<Pattern*>& allPatterns() {
 #define MOLLY(hers, standIn) &hers
 #else
 #define MOLLY(hers, standIn) &standIn
+#endif
+// The same for the TAP friend build (update 48): no Boise, B14, Santa
+// Rampage or Celeste, each number holding a show TAP has.
+#ifdef TOTEM_TAP
+#define NOT_TAP(ours, standIn) &standIn
+#else
+#define NOT_TAP(ours, standIn) &ours
 #endif
 
   static const std::vector<Pattern*> patterns = {
@@ -259,13 +274,13 @@ const std::vector<Pattern*>& allPatterns() {
       &theBurn,
       &banana,
       &hotDog,
-      &gateB14,
+      NOT_TAP(gateB14, eye),
       &eye,
       &crew,
       &earGuard,
       &danceScore,
       &setTimes,
-      &boiseArrivals,
+      NOT_TAP(boiseArrivals, crew),
       &clock,
       &breathe,
       &meditate,
@@ -300,12 +315,12 @@ const std::vector<Pattern*>& allPatterns() {
       &belly,
       &stampede,
       &unwrap,
-      &rampage,
-      &northPole,
-      &mistletoe,
-      &naughtyMeter,
-      &dares,
-      &coal,
+      NOT_TAP(rampage, swarm),
+      NOT_TAP(northPole, hoHo),
+      NOT_TAP(mistletoe, heartbeat),
+      NOT_TAP(naughtyMeter, funMeter),
+      NOT_TAP(dares, tally),
+      NOT_TAP(coal, potato),
       &hoHo,
       &legLamp,
       &newYear,
@@ -344,18 +359,19 @@ const std::vector<Pattern*>& allPatterns() {
       MOLLY(rosePetalArt, paintedRose),
       MOLLY(orchidPetalArt, paintedRose),
       MOLLY(tealSlateArt, obsidianArt),
-      &teamCelesteArt,  // 114: drawn Team Celeste until update 46, ChatGPT's picture since 47
-      &dragonPiggy,
-      &piggyBadgeArt,  // 116: Dance Commander until update 46, Piggy Badge since 47
-      &laserPiggyArt,
-      &fightForLoveArt,
-      &laserHaloArt,
-      &shadesDuoArt,
-      &celesteLettersArt,
-      &piggyLettersArt,
+      NOT_TAP(teamCelesteArt, fireworks),  // 114: drawn Team Celeste until update 46, ChatGPT's picture since 47
+      NOT_TAP(dragonPiggy, banana),
+      NOT_TAP(piggyBadgeArt, banana),  // 116: Dance Commander until update 46, Piggy Badge since 47
+      NOT_TAP(laserPiggyArt, discoBall),
+      NOT_TAP(fightForLoveArt, mandala),
+      NOT_TAP(laserHaloArt, laserFan),
+      NOT_TAP(shadesDuoArt, warpTunnel),
+      NOT_TAP(celesteLettersArt, fireworks),
+      NOT_TAP(piggyLettersArt, banana),
   };
   return patterns;
 #undef MOLLY
+#undef NOT_TAP
 #endif
 }
 
@@ -367,7 +383,9 @@ const std::vector<Category>& allCategories() {
       {"For Molly", "Roses, moons, lotuses", 0.48f, {110, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81, 111, 112, 113}},
 #endif
       {"Holiday", "Quiet and classy, for any party", 0.02f, {94, 95, 108, 109}},
+#ifndef TOTEM_TAP
       {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},
+#endif
       {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
       {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
       {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
@@ -383,9 +401,11 @@ const std::vector<Category>& allCategories() {
       {"Festival", "New Year, set times, tally", 0.75f, {78, 34, 46}},
       {"Utilities", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
       {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
+#ifndef TOTEM_TAP
       {"Boise", "Flights and gate B14", 0.08f, {35, 29}},
       // Update 45, for Celeste. Last, so the saved Show in menu bits stay put.
       {"Dragon Piggy", "Celeste's piggy, badges and art", 0.9f, {115, 114, 116, 121, 122, 117, 118, 119, 120}},
+#endif
   };
   return categories;
 }

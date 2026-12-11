@@ -389,14 +389,14 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `Molly-Puck-Simulator-Windows.zip`. Every full build has Settings,
   Background (colours behind the clock and menus; light shows stay black).
   Saved hidden groups: "hideCats4" (friends) and "hideCatsM" (Molly). New
-  things just for her go behind `TOTEM_MOLLY`. Coming next (update 48):
+  things just for her go behind `TOTEM_MOLLY`. Coming next (update 49):
   her own Meditate (1 to 60 min, prompt on screen, hold to finish and
   record, chime and glow, streak and total minutes, 60 bpm living art
   glow); friends keep the original Meditate. Notes: the owner is still
   thinking.
 - **Dragon Piggy** (update 45, for the owner's friend Celeste): Dragon
   Piggy (115) in `src/patterns/celeste/`, last group in the menu, in every
-  full build (B14, TAP and Molly's). Crew radio 27. Team Celeste (114) and
+  B14 and Molly builds (not TAP since update 48). Crew radio 27. Team Celeste (114) and
   Dance Commander (116, ranks in `fx/badge.h`) were taken out in update 46
   (drawn code in commit d808738). Since update 47 114 is ChatGPT's Team
   Celeste picture and 116 its Piggy Badge, plus title-case lettering 121
@@ -408,10 +408,19 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   living art 117 to 120 (`celesteRecipe(i)`, crew 2, 10, 14, 9); squares
   made by `art/updated/celeste/update-45-claude-crops/make_squares.py` (ChatGPT's own crops since update 47); very bright pictures need
   `gain` about 0.78 or the beat swell whites them out. Add new ones here. **Builds renamed**: the full build is the **B14 friend build**
-  (`PARTY_PUCK_EDITION` in `Version.h`), and the **TAP friend build**
-  (`-DTOTEM_TAP`, `stopwatch-tap`, `sim-tap`) is the same firmware under
-  its own name for other folks, installer `web/tap/`, manifest
-  `manifest-tap.json`. Every installer page shows a build box
+  (`PARTY_PUCK_EDITION` in `Version.h`). **TAP** (`-DTOTEM_TAP`,
+  `stopwatch-tap`, `sim-tap`, installer `web/tap/`, manifest
+  `manifest-tap.json`) is for another group: TAP is Team Ass Pop (popping a
+  champagne cork at someone; the owner wants a champagne bottle, not the
+  butt part). Since update 48 it has nothing of Boise, B14, Santa Rampage
+  or Celeste (the owner: "Tap build shouldnt have Celeste, piggy, Boise or
+  b14 stuff"): `NOT_TAP(ours, standIn)` in `allPatterns()` keeps the
+  numbers, its groups are saved as "hideCatsT". Branding is all TAP:
+  `PARTY_PUCK_HOME_TITLE`, `PUCK_WORD` ("watch"), `PUCK_BLUETOOTH_PREFIX`
+  ("TAP "), `PUCK_CREW_CODE` ("TAP") in `Version.h`; its own welcome
+  (popping champagne bottle, `drawTap` in `os/Welcome.cpp`); a TAP clock
+  egg; `phone/?tap` hides the Rampage and Boise cards. Keep new Boise,
+  B14, Rampage and Celeste things out of TAP. Every installer page shows a build box
   (`web/build-info.js` reading `build-info.json`, which CI writes with the
   guide copied to `web/guide/`).
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
@@ -598,3 +607,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | Dragon Piggy for Celeste, TAP friend build, installer build info (update 45); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.6%; TAP as B14 | 26.0% | 55.8% |
 | 2026-12-11 | Team Celeste and Dance Commander taken out (update 46); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.4%; TAP as B14 | 26.0% | 55.7% |
 | 2026-12-11 | ChatGPT's Celeste badges and lettering, sharp photos (update 47); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP as B14 | 26.0% | 56.2% |
+| 2026-12-11 | TAP all TAP: own startup and name, no Boise, Rampage or Celeste (update 48); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP 25.9% / 48.7% | 26.0% | 56.2% |

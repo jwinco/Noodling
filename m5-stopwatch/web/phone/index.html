@@ -59,7 +59,7 @@
   <div id="alerts"></div>
 </div>
 
-<div class="card">
+<div class="card notap">
   <h2>North Pole Control</h2>
   <p class="note">The Santa Rampage cues, for the crew or the DJ booth: every crew Puck in range of your watch does it
     at once. Friends need <b>Rampage cues</b> on (Settings, Features) and Silent off.</p>
@@ -259,7 +259,7 @@
   <p class="note">The clock is set by itself each time you connect.</p>
 </div>
 
-<div class="card">
+<div class="card notap">
   <h2>Boise flight</h2>
   <label>Flight number, like <code>WN 1234</code> or <code>Alaska 512</code> (empty for any plane landing in Boise)
     <input id="flight" placeholder="WN 1234"></label>
@@ -297,6 +297,22 @@
 </div>
 
 <script>
+// TAP (update 48): the TAP install page links here as phone/?tap. The same
+// remote, in TAP's name, without the Santa Rampage and Boise cards.
+if (new URLSearchParams(location.search).has('tap')) {
+  document.title = 'TAP remote';
+  document.querySelector('header h1').textContent = 'TAP remote';
+  // Hidden, not removed: the script below still wires up their buttons.
+  document.querySelectorAll('.notap').forEach((el) => { el.hidden = true; el.style.display = 'none'; });
+  const help = document.getElementById('help');
+  help.innerHTML = help.innerHTML.replace('<b>Puck</b>', '<b>TAP</b>');
+  const camp = document.getElementById('lostCamp').parentElement;
+  camp.firstChild.textContent = 'Camp or address (like ';
+  camp.querySelector('code').textContent = 'Camp TAP, 7:30 & D';
+  document.querySelectorAll('.card .note').forEach((el) => {
+    el.innerHTML = el.innerHTML.replace('worked out for Boise until', 'worked out for a default place until');
+  });
+}
 const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';   // the watch reads what we write here
 const TX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';   // the watch writes to us here

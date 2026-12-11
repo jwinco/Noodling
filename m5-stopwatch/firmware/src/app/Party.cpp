@@ -1,5 +1,7 @@
 #include "app/Party.h"
 
+#include "app/Version.h"
+
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -74,7 +76,7 @@ char setsText[kSetsText + 1];
 
 void Party::begin(const char* name, uint16_t pattern) {
   if (!platform::loadText(kCrewKey, crewCode_, sizeof(crewCode_))) {
-    std::strcpy(crewCode_, fx::kDefaultCrewCode);
+    std::strcpy(crewCode_, PUCK_CREW_CODE);  // TAP watches are their own crew
   }
   uint8_t id[6];
   platform::crewId(id);
@@ -154,7 +156,7 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.meet = meet_;
 
   // The phone finds the watch by this name.
-  std::snprintf(deviceName_, sizeof(deviceName_), "Puck %s", name);
+  std::snprintf(deviceName_, sizeof(deviceName_), PUCK_BLUETOOTH_PREFIX "%s", name);
 }
 
 void Party::startPhone() {
@@ -374,7 +376,7 @@ void Party::lock() {
   info_.lockPresses = 0;
   platform::saveSetting(kLockedKey, 1);
   platform::logf("locked");
-  phoneAlert("Your Puck locked itself");
+  phoneAlert("Your " PUCK_WORD " locked itself");
 }
 
 void Party::unlock() {
@@ -701,7 +703,7 @@ void Party::runSafety(float dt, const fx::Vec3& gravity) {
     crewSendIn_ = 0.0f;
     sinceFall_ = 0.0f;
     still_.reset();
-    phoneAlert("Your Puck fell!");
+    phoneAlert("Your " PUCK_WORD " fell!");
   }
   still_.update(dt, gravity);
   if (sinceFall_ >= 0.0f) {
@@ -736,9 +738,9 @@ void Party::hearCrew(float dt) {
   while (crew_.nextEvent(&e)) {
     switch (e.kind) {
       case fx::CrewEvent::Kind::Fell:
-        std::snprintf(line, sizeof(line), "%s's Puck", e.name);
+        std::snprintf(line, sizeof(line), "%s's " PUCK_WORD, e.name);
         showAlert(line, "fell! Find shows how close", fx::hsv565(0.08f, 0.9f, 1.0f));
-        std::snprintf(line, sizeof(line), "%s's Puck fell", e.name);
+        std::snprintf(line, sizeof(line), "%s's " PUCK_WORD " fell", e.name);
         phoneAlert(line);
         break;
       case fx::CrewEvent::Kind::Shout:
@@ -1012,7 +1014,7 @@ void Party::obey(const fx::Command& c, const char* name) {
   // Locked: the phone may only unlock it (or set the clock, or ask how it is).
   if (info_.locked && c.type != fx::CommandType::Unlock && c.type != fx::CommandType::Time &&
       c.type != fx::CommandType::Status) {
-    phoneAlert("Your Puck is locked: unlock it first");
+    phoneAlert("Your " PUCK_WORD " is locked: unlock it first");
     return;
   }
   switch (c.type) {

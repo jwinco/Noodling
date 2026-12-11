@@ -10,6 +10,13 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 48: TAP is all TAP (11 December 2026)
+
+Our TAP build (`TOTEM_TAP`) has no Boise, B14, Santa Rampage or Celeste
+parts; their numbers hold stand-ins (`NOT_TAP` in `allPatterns()`), its
+crew code starts as TAP and its Bluetooth name is "TAP <name>". Its
+welcome is a champagne bottle popping. The phone remote takes `?tap`.
+
 ## Update 47: Celeste's badges and lettering, sharp photos (11 December 2026)
 
 Your round crops of the four photos replaced ours at 117 to 120. Your

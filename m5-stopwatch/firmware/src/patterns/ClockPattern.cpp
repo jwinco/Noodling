@@ -19,7 +19,12 @@ const char* const kFortunes[] = {
     "The drop is coming",      "Hydrate or diedrate",    "Your crew is near",
     "Tonight: legendary",      "Trust the bassline",     "Dance like nobody's filming",
     "Leave no trace",          "A hug is in your future","Water. Now.",
-    "Gate B14 awaits",         "Follow the lasers",      "Sunrise set incoming",
+#ifdef TOTEM_TAP  // the TAP build has nothing of Boise (update 48)
+    "Pop the cork",
+#else
+    "Gate B14 awaits",
+#endif
+    "Follow the lasers",      "Sunrise set incoming",
     "You are the vibe",        "Radical self-reliance",  "One more song",
     "Banana for scale",
 };
@@ -157,8 +162,13 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       fastdraw::circle(canvas, cx - w / 2 + w * (i + 0.5f) / 12.0f, y1 + R * 0.05f - h / 2 - 6, 3.5f,
                               on ? TFT_WHITE : fx::hsv565(0.12f, 0.6f, 0.4f));
     }
+#ifdef TOTEM_TAP
+    os::text(canvas, &fonts::FreeSansBold12pt7b, TFT_BLACK, "TAP", cx, y1 + R * 0.05f);
+    os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "pop o'clock", cx, y2 + R * 0.08f);
+#else
     os::text(canvas, &fonts::FreeSansBold12pt7b, TFT_BLACK, "GATE B14", cx, y1 + R * 0.05f);
     os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "now boarding: the party", cx, y2 + R * 0.08f);
+#endif
   } else if (eggs && hour12 == 11 && t.minute == 11) {
     for (int i = 0; i < 24; ++i) {
       seed_ = seed_ * 1664525u + 1013904223u;

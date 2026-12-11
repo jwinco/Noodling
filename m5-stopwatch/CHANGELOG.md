@@ -15,6 +15,52 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 48 - 11 December 2026: TAP is all TAP
+
+Guide: [guide-history/Party-Puck-Guide-update-48.pdf](guide-history/Party-Puck-Guide-update-48.pdf)
+
+The owner: "Tap build shouldnt have Celeste, piggy, Boise or b14 stuff.
+Make startup and branding all tap." TAP stands for Team Ass Pop (a
+champagne cork popped at someone), so a popping champagne bottle, and
+"just capital TAP for the name". Molly's Meditate moves to update 49.
+
+**New**
+- **TAP's own startup**: a champagne bottle trembles, its cork pops with
+  a "POP!" burst, foam sprays out and bubbles rise round the edge, over a
+  big gold **TAP** and the update number.
+- **TAP's installer page** (`web/tap/`) is all TAP: a champagne bottle
+  logo, gold on black, "Install TAP", when the firmware was built, and no
+  Party Puck guide or change list.
+- **The phone remote as TAP**: `phone/?tap` (linked from TAP's page) says
+  "TAP remote" and hides the North Pole Control and Boise flight cards.
+
+**Changed**
+- The TAP build leaves out the Boise group (Boise Arrivals, Gate B14),
+  the Santa Rampage group (Boise's bar crawl: Rampage, North Pole,
+  Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal) and the Dragon
+  Piggy group (Celeste). Their numbers hold similar shows, so the crew
+  radio still lines up.
+- TAP's branding: the home menu is called TAP, About says "TAP, on
+  Justin's Stopwatch", the watch calls itself a "watch" instead of a Puck
+  (on screen and in phone alerts), its Bluetooth name is "TAP" and the
+  wearer's name, and its crew code starts as TAP, so TAP watches are a
+  crew of their own.
+- TAP's clock: the 14:14 sign says TAP, "pop o'clock", and the "Gate B14
+  awaits" fortune is "Pop the cork". The Snow Globe Rave base says TAP,
+  not BOISE.
+- TAP's page no longer offers the visualizers build (its welcome and its
+  Gate B14 show are Boise's).
+- The B14 friend build and Molly's edition are unchanged.
+- Storage: B14 friend build 26.0% RAM (85,196 bytes), 56.2% flash
+  (3,680,207 bytes); TAP 25.9% (84,924 bytes) and 48.7% (3,194,603 bytes),
+  smaller now it leaves Celeste, Boise and Santa Rampage out; visualizers
+  12.0% / 12.6%; Molly's edition 29.3% / 58.9%. 401 of 401 tests passed.
+
+**Fixed**
+- Nothing broken was fixed in this update.
+
+---
+
 ## Update 47 - 11 December 2026: Celeste's badges and name signs, sharper photos
 
 Guide: [guide-history/Party-Puck-Guide-update-47.pdf](guide-history/Party-Puck-Guide-update-47.pdf)
