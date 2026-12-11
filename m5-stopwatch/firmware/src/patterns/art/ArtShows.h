@@ -19,9 +19,10 @@ extern ArtPattern sacredLotusArt;
 constexpr int kGalleryPieces = 18;
 const ArtRecipe& galleryRecipe(int i);
 
-// Update 45: Celeste's pictures as living art, patterns 117 to 120, in the
-// Dragon Piggy group of every full build.
-constexpr int kCelestePieces = 4;
+// Celeste's living art, in the Dragon Piggy group of every full build: her
+// photos 117 to 120 (update 45), then update 47's Team Celeste (114), Piggy
+// Badge (116), Celeste Letters (121) and Piggy Letters (122).
+constexpr int kCelestePieces = 8;
 const ArtRecipe& celesteRecipe(int i);
 
 #ifdef TOTEM_MOLLY

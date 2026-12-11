@@ -34,6 +34,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-11 | 44 Molly's shows only in her edition (her classes and paintings no longer linked here), Background setting. Molly's edition (`stopwatch-molly`): 29.3% (96,012 B) RAM, 51.8% (3,395,171 B) flash | 26.0% (85,052 B) | 49.0% (3,214,535 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
 | 2026-12-11 | 45 Dragon Piggy group (3 drawn shows, 4 of Celeste's pictures, ~430 KB of JPEGs), TAP friend build. Molly's edition: 29.3% (96,124 B) RAM, 58.6% (3,837,783 B) flash; TAP: the same as B14 (85,164 B, 3,657,383 B) | 26.0% (85,164 B) | 55.8% (3,657,319 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
 | 2026-12-11 | 46 Team Celeste and Dance Commander taken out. Molly's edition: 29.3% (96,092 B) RAM, 58.4% (3,829,803 B) flash; TAP as B14 | 26.0% (85,132 B) | 55.7% (3,649,243 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
+| 2026-12-11 | 47 ChatGPT's Celeste pictures (8 pieces, ~456 KB of JPEGs), sharp living art. Molly's edition: 29.3% (96,172 B) RAM, 58.9% (3,860,883 B) flash; TAP as B14 | 26.0% (85,196 B) | 56.2% (3,680,223 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

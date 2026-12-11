@@ -4,6 +4,11 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 47: why photos looked grainy. Two causes, measured on a zoomed
+  face: the GIF previews (240 px, 48 colours) and the living art engine's
+  2 x 2 squares. Painted art hides both; photos (hair, skin, sequins) show
+  them. Fixes: `ArtRecipe::sharp`, photo-mode GIFs, and `calmSkin`, because
+  pale skin landed in the brightest class and flashed white on the beat.
 - Update 46: taking shows out without moving the others' numbers: the
   emptied slots point at a show that stays (as Molly's stand-ins do), and
   the crew table sends what the slot now shows.

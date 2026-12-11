@@ -302,18 +302,27 @@ More living art (update 43): twelve photographic pieces ChatGPT made on its own 
 
 ### Dragon Piggy
 
-For our friend Celeste (update 45): the piggy herself and four pictures as
-living art, on the beat, in every full build (B14, TAP and Molly's). The
-piggy is an original drawing; the four living art pieces are pictures the
-owner gave us for her ([art/originals/celeste/](art/originals/celeste/),
-squared on black in [art/updated/celeste/](art/updated/celeste/)). The
-Team Celeste and Dance Commander badges were taken out in update 46, to be
-redone from better pictures; their previews are kept in
+For our friend Celeste (update 45, redone in 47): the piggy herself, two
+badges, two name signs and four photos as living art, all on the beat, in
+every full build (B14, TAP and Molly's). The piggy is an original drawing.
+The rest are pictures: the owner's photos of Celeste and ChatGPT's badges
+and lettering, as received in
+[art/originals/celeste/](art/originals/celeste/) (ChatGPT's round crops of
+the photos are the ones used since update 47). Since update 47 they are
+drawn at full detail ("sharp"), and the photos keep skin tones out of the
+beat's brightest flash. Earlier versions are kept: update 45's crops in
+[art/updated/celeste/update-45-claude-crops/](art/updated/celeste/update-45-claude-crops/),
+their previews in [previews/celeste/update-45/](previews/celeste/update-45/),
+and the first drawn badges (taken out in update 46) in
 [previews/celeste/removed-update-46/](previews/celeste/removed-update-46/).
 
 | # | Pattern | What it does |
 |---|---|---|
 | 115 | [Dragon Piggy](previews/celeste/115-dragon-piggy.gif) | A round pink piglet with little horns, bat wings that flap steadily and a spiky tail that wags. She hops on each kick and snorts puffs of fire, a big burst every fourth beat; the fire changes colour every 16 beats (orange, blue, pink, green). She blinks and looks about, and embers drift in quiet music. |
+| 114 | [Team Celeste](previews/celeste/114-team-celeste.gif) | Living art: ChatGPT's Team Celeste badge, a glowing orb with a star and a crescent moon, swinging gently; light sweeps round it on the beat and stars twinkle. |
+| 116 | [Piggy Badge](previews/celeste/116-piggy-badge.gif) | Living art: ChatGPT's little red dragon piggy over the words "dragon piggy"; light rises through it on the kick, it pops out a little and embers float up. |
+| 121 | [Celeste Letters](previews/celeste/121-celeste-letters.gif) | Living art: "Team Celeste" in cyan to lilac letters that pop on each kick, with light rising through them and twinkles round them. |
+| 122 | [Piggy Letters](previews/celeste/122-piggy-letters.gif) | Living art: "Dragon Piggy" in fire-coloured letters that waver like heat, with embers rising. |
 | 117 | [Laser Piggy](previews/celeste/117-laser-piggy.gif) | Living art: a purple dragon pig shooting rainbow lasers under a disco ball, swaying gently from the ball; light runs out from the middle on each kick and sparkles twinkle. |
 | 118 | [Fight For Love](previews/celeste/118-fight-for-love.gif) | Living art: Celeste dancing in a web of golden light; the light lines ripple out on each kick and gold sparks fly outward. |
 | 119 | [Laser Halo](previews/celeste/119-laser-halo.gif) | Living art: Celeste in shades and a fur coat under a halo of lasers; the rays ripple out on the kick and the sequins sparkle. |
@@ -366,7 +375,7 @@ clock; Settings can make it start on the last app instead.
 | Utilities | Flashlight, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard |
 | Boise | Boise Arrivals, Gate B14 |
-| Dragon Piggy | For Celeste: Dragon Piggy and her living art: Laser Piggy, Fight For Love, Laser Halo, Shades Duo (update 45; badges out in 46) |
+| Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo (update 45, redone in 47) |
 | Settings | See below |
 
 ### Settings

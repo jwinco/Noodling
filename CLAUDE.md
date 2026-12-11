@@ -389,7 +389,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `Molly-Puck-Simulator-Windows.zip`. Every full build has Settings,
   Background (colours behind the clock and menus; light shows stay black).
   Saved hidden groups: "hideCats4" (friends) and "hideCatsM" (Molly). New
-  things just for her go behind `TOTEM_MOLLY`. Coming next (update 47):
+  things just for her go behind `TOTEM_MOLLY`. Coming next (update 48):
   her own Meditate (1 to 60 min, prompt on screen, hold to finish and
   record, chime and glow, streak and total minutes, 60 bpm living art
   glow); friends keep the original Meditate. Notes: the owner is still
@@ -398,11 +398,15 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Piggy (115) in `src/patterns/celeste/`, last group in the menu, in every
   full build (B14, TAP and Molly's). Crew radio 27. Team Celeste (114) and
   Dance Commander (116, ranks in `fx/badge.h`) were taken out in update 46
-  (the owner will have ChatGPT make better pictures for them; the code is
-  in commit d808738); their numbers are stand-ins (Dragon Piggy, Laser
-  Piggy; crew 27, 2). Her pictures (`m5-stopwatch/art/originals/celeste/`) are
+  (drawn code in commit d808738). Since update 47 114 is ChatGPT's Team
+  Celeste picture and 116 its Piggy Badge, plus title-case lettering 121
+  and 122 (crew 12, 27, 12, 27), all living art. Photos and designs use
+  `ArtRecipe::sharp` (every pixel; 4 times the work, untested on a watch:
+  turn it off if Celeste's shows stutter) and photos `calmSkin`.
+  `tools/record-gif.sh` with `STOPWATCH_GIF_PHOTO=1 STOPWATCH_SHOT_EVERY=4`
+  records photo previews at 360 px and 256 colours. Her pictures (`m5-stopwatch/art/originals/celeste/`) are
   living art 117 to 120 (`celesteRecipe(i)`, crew 2, 10, 14, 9); squares
-  made by `art/updated/celeste/make_squares.py`; very bright pictures need
+  made by `art/updated/celeste/update-45-claude-crops/make_squares.py` (ChatGPT's own crops since update 47); very bright pictures need
   `gain` about 0.78 or the beat swell whites them out. Add new ones here. **Builds renamed**: the full build is the **B14 friend build**
   (`PARTY_PUCK_EDITION` in `Version.h`), and the **TAP friend build**
   (`-DTOTEM_TAP`, `stopwatch-tap`, `sim-tap`) is the same firmware under
@@ -593,3 +597,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | Molly's edition: her shows only in her build, Background setting (update 44); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 51.8% | 26.0% | 49.0% |
 | 2026-12-11 | Dragon Piggy for Celeste, TAP friend build, installer build info (update 45); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.6%; TAP as B14 | 26.0% | 55.8% |
 | 2026-12-11 | Team Celeste and Dance Commander taken out (update 46); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.4%; TAP as B14 | 26.0% | 55.7% |
+| 2026-12-11 | ChatGPT's Celeste badges and lettering, sharp photos (update 47); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP as B14 | 26.0% | 56.2% |

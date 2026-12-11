@@ -4,9 +4,14 @@ The owner's first four pictures came in on 11 December 2026 (update 45):
 `laser-piggy.png`, `fight-for-love.png`, `laser-halo.png` and
 `shades-duo.png`, now shows 117 to 120.
 
-Put more pictures for Celeste's Dragon Piggy group here. Still wanted
-(update 46): pictures for the **Team Celeste** and **Dance Commander**
-badges, which came out until there are better pictures to make them from. Each one
+`chatgpt-2026-12-11/` is ChatGPT's delivery (update 47, from the
+`puck-art-handoff-2026-12-11` branch's zip): its round crops of the four
+photos (used since update 47), the Team Celeste and Dragon Piggy designs,
+the lettering in lowercase and title case (the owner chose title case),
+its README and contact sheet. Still wanted: a **Dance Commander** badge, if
+the owner wants it back.
+
+Put more pictures for Celeste's Dragon Piggy group here. Each one
 becomes a living art show in the Dragon Piggy group, in every full build
 (B14, TAP and Molly's), the same way the Gallery pieces were made.
 

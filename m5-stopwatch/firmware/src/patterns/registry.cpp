@@ -208,6 +208,10 @@ const std::vector<Pattern*>& allPatterns() {
   static ArtPattern& fightForLoveArt = made<ArtPattern>(celesteRecipe(1));
   static ArtPattern& laserHaloArt = made<ArtPattern>(celesteRecipe(2));
   static ArtPattern& shadesDuoArt = made<ArtPattern>(celesteRecipe(3));
+  static ArtPattern& teamCelesteArt = made<ArtPattern>(celesteRecipe(4));
+  static ArtPattern& piggyBadgeArt = made<ArtPattern>(celesteRecipe(5));
+  static ArtPattern& celesteLettersArt = made<ArtPattern>(celesteRecipe(6));
+  static ArtPattern& piggyLettersArt = made<ArtPattern>(celesteRecipe(7));
 #ifdef TOTEM_MOLLY
   static ArtPattern& moonArt = made<ArtPattern>(galleryRecipe(14));
   static ArtPattern& rosePetalArt = made<ArtPattern>(galleryRecipe(15));
@@ -340,13 +344,15 @@ const std::vector<Pattern*>& allPatterns() {
       MOLLY(rosePetalArt, paintedRose),
       MOLLY(orchidPetalArt, paintedRose),
       MOLLY(tealSlateArt, obsidianArt),
-      &dragonPiggy,  // 114: was Team Celeste (taken out in update 46)
+      &teamCelesteArt,  // 114: drawn Team Celeste until update 46, ChatGPT's picture since 47
       &dragonPiggy,
-      &laserPiggyArt,  // 116: was Dance Commander (taken out in update 46)
+      &piggyBadgeArt,  // 116: Dance Commander until update 46, Piggy Badge since 47
       &laserPiggyArt,
       &fightForLoveArt,
       &laserHaloArt,
       &shadesDuoArt,
+      &celesteLettersArt,
+      &piggyLettersArt,
   };
   return patterns;
 #undef MOLLY
@@ -379,7 +385,7 @@ const std::vector<Category>& allCategories() {
       {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
       {"Boise", "Flights and gate B14", 0.08f, {35, 29}},
       // Update 45, for Celeste. Last, so the saved Show in menu bits stay put.
-      {"Dragon Piggy", "The piggy and Celeste's art", 0.9f, {115, 117, 118, 119, 120}},
+      {"Dragon Piggy", "Celeste's piggy, badges and art", 0.9f, {115, 114, 116, 121, 122, 117, 118, 119, 120}},
   };
   return categories;
 }
@@ -389,14 +395,14 @@ size_t crewPatternId(size_t local) {
   // Justin's Tumble, whose squares swirl like snow when shaken), 94 Holly (as Light Strand),
   // 95 Candle (as Yule Log Inferno), then update 43's living art: 96 to 107 the
   // Gallery, 108 Ornament, 109 Fireplace, 110 to 113 Molly's (Moon, Rose Petal,
-  // Orchid Petal, Teal Slate), then update 45's Dragon Piggy series: 114 and 116
-  // (the badges until update 46, now Dragon Piggy and Laser Piggy again),
-  // Dragon Piggy (as Banana),
+  // Orchid Petal, Teal Slate), then the Dragon Piggy series: Team Celeste (as
+  // Beat Fireworks), Dragon Piggy (as Banana), Piggy Badge (as Banana),
   // and Celeste's living art: Laser Piggy (as Disco Ball), Fight For Love (as
-  // Mandala), Laser Halo (as Laser Fan), Shades Duo (as Warp Tunnel).
+  // Mandala), Laser Halo (as Laser Fan), Shades Duo (as Warp Tunnel), Celeste
+  // Letters (as Beat Fireworks), Piggy Letters (as Banana).
   static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7, 62, 60,
                                         10, 30, 13, 12, 5, 11, 9, 26, 26, 0, 2, 28, 59, 60, 17, 18, 22, 19,
-                                        27, 27, 2, 2, 10, 14, 9};
+                                        12, 27, 27, 2, 10, 14, 9, 12, 27};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;

@@ -79,7 +79,13 @@ bool ArtPattern::open(int width, int height) {
         kind[i] = 0;
         continue;
       }
-      const int cls = lum < 45 ? 0 : lum < 110 ? 1 : lum < 190 ? 2 : 3;
+      int cls = lum < 45 ? 0 : lum < 110 ? 1 : lum < 190 ? 2 : 3;
+      // Skin (warm, not too saturated) stays in the middle class, so faces
+      // don't flash white on the beat while the bright light around them does.
+      if (recipe_.calmSkin && cls > 1 && red > green && green > blue) {
+        const int sat = (red - blue) * 100 / red;
+        if (sat > 15 && sat < 62 && green * 100 > red * 55) cls = 1;
+      }
       const float dx = x - cx, dy = y - cy;
       const float dist = std::sqrt(dx * dx + dy * dy) / r;
       const float angle = wrap01(std::atan2(dy, dx) / kTwoPi + 0.25f);  // 0 at the top, clockwise
@@ -215,13 +221,14 @@ void ArtPattern::buildWarp(float pulse) {
 }
 
 namespace {
-constexpr int kBlock = 2;  // 1 for every pixel (sharper, about 4 times the work)
+constexpr int kBlock = 2;  // 1 for every pixel: sharper, about 4 times the work (ArtRecipe::sharp)
 
-// Fills the block at x on this row and the one below.
-inline void put(uint16_t* row, uint16_t* below, int x, int w, uint16_t c) {
+// Fills the block at x on this row and the one below (one pixel when sharp).
+inline void put(uint16_t* row, uint16_t* below, int x, int w, uint16_t c, int block) {
   row[x] = c;
-  if (kBlock > 1 && x + 1 < w) row[x + 1] = c;
-  if (kBlock > 1 && below != nullptr) {
+  if (block == 1) return;
+  if (x + 1 < w) row[x + 1] = c;
+  if (below != nullptr) {
     below[x] = c;
     if (x + 1 < w) below[x + 1] = c;
   }
@@ -263,7 +270,8 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
   // Each look-up fills a kBlock x kBlock square: on the watch, working out
   // all 217,000 pixels one by one every frame is too slow to stay smooth
   // (update 31). Justin's Plasma does the same with bigger squares.
-  for (int y = 0; y < h; y += kBlock) {
+  const int block = recipe_.sharp ? 1 : kBlock;
+  for (int y = 0; y < h; y += block) {
     const float dy0 = y - cy - bob, dx0 = -cx;
     float sx = cx + (dx0 * ca + dy0 * sa) / zx;
     float sy = cy + (-dx0 * sa + dy0 * ca) / zy;
@@ -290,8 +298,8 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
     }
     uint16_t* row = out + y * w;
     uint16_t* below = y + 1 < h ? row + w : nullptr;
-    const float blockX = stepX * kBlock, blockY = stepY * kBlock;
-    for (int x = 0; x < w; x += kBlock, sx += blockX, sy += blockY) {
+    const float blockX = stepX * block, blockY = stepY * block;
+    for (int x = 0; x < w; x += block, sx += blockX, sy += blockY) {
       float fx = sx + shift, fy = sy;
       switch (warp) {
         case Warp::Eye: {
@@ -331,13 +339,13 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
       const int px = static_cast<int>(fx), py = static_cast<int>(fy);
       if (static_cast<unsigned>(px) >= static_cast<unsigned>(w) ||
           static_cast<unsigned>(py) >= static_cast<unsigned>(h)) {
-        put(row, below, x, w, 0);
+        put(row, below, x, w, 0, block);
         continue;
       }
       const int i = py * w + px;
       const uint16_t src = pixels[i];
       if (src == 0) {
-        put(row, below, x, w, 0);
+        put(row, below, x, w, 0, block);
         continue;
       }
       const uint8_t* g = light_[kind[i]];
@@ -346,7 +354,7 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
       r = r > 31 ? 31 : r;
       gr = gr > 63 ? 63 : gr;
       b = b > 31 ? 31 : b;
-      put(row, below, x, w, swap16(static_cast<uint16_t>(r << 11 | gr << 5 | b)));
+      put(row, below, x, w, swap16(static_cast<uint16_t>(r << 11 | gr << 5 | b)), block);
     }
   }
 }

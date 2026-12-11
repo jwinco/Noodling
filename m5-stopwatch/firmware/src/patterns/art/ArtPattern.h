@@ -64,6 +64,11 @@ struct ArtRecipe {
   // How bright the whole picture is drawn (update 44: Molly's backgrounds
   // are dimmed so the menu and clock read over them).
   float gain = 1.0f;
+  // Update 47, for photos: draw every pixel instead of 2 x 2 squares (sharp
+  // hair and sequins, about 4 times the work a frame), and keep skin tones
+  // out of the beat's brightest lift (faces stay natural).
+  bool sharp = false;
+  bool calmSkin = false;
 };
 
 class ArtPattern : public Pattern {

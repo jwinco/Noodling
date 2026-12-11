@@ -15,6 +15,57 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 47 - 11 December 2026: Celeste's badges and name signs, sharper photos
+
+Guide: [guide-history/Party-Puck-Guide-update-47.pdf](guide-history/Party-Puck-Guide-update-47.pdf)
+
+The owner found Celeste's photos "a little grainy" and asked to fix them,
+and sent ChatGPT's new pictures (branch `puck-art-handoff-2026-12-11`):
+round crops of the four photos, Team Celeste and Dragon Piggy designs, and
+lettering in two styles (the owner chose title case). Molly's Meditate
+moves to update 48.
+
+**New**
+- In the Dragon Piggy group, all living art on the beat:
+  - **Team Celeste** (114): ChatGPT's badge, a glowing orb with a star and
+    a moon, swinging gently, light sweeping round it, stars twinkling.
+  - **Piggy Badge** (116): ChatGPT's little red dragon piggy over "dragon
+    piggy"; light rises through it on the kick and embers float up.
+  - **Celeste Letters** (121): "Team Celeste" in cyan to lilac letters
+    that pop on each kick.
+  - **Piggy Letters** (122): "Dragon Piggy" in fire-coloured letters that
+    waver like heat, embers rising.
+  - The group's order: Dragon Piggy, Team Celeste, Piggy Badge, the two
+    signs, then the four photos.
+- `ArtRecipe::sharp`: a living art show can draw every pixel instead of 2 x
+  2 squares. All eight of Celeste's pieces use it.
+- `ArtRecipe::calmSkin`: skin tones stay out of the beat's brightest flash,
+  so faces keep their colour while the light round them flashes. Celeste's
+  photos use it.
+- `tools/record-gif.sh` has a photo mode (`STOPWATCH_GIF_PHOTO=1`: 360
+  pixels, 256 colours instead of 240 and 48), used for Celeste's previews.
+
+**Changed**
+- Celeste's four photos (117 to 120) now use ChatGPT's round crops with
+  a soft faded edge. They are smaller, so 4 more pictures cost about 30 KB
+  more than before in all. Update 45's crops and previews are kept
+  (`art/updated/celeste/update-45-claude-crops/`, `previews/celeste/update-45/`).
+- ChatGPT's delivery is kept as received in
+  `art/originals/celeste/chatgpt-2026-12-11/`.
+- Crew radio: 114 and 121 go out as Beat Fireworks, 116 and 122 as Banana.
+- The guide's page 2 shows all nine Dragon Piggy shows.
+- Storage: B14 friend build 26.0% RAM (85,196 bytes), 56.2% flash
+  (3,680,223 bytes); TAP the same; visualizers 12.0% / 12.6% (unchanged);
+  Molly's edition 29.3% / 58.9%. 401 of 401 tests passed.
+
+**Fixed**
+- Grainy photos: they were drawn at half detail (2 x 2 squares) and the
+  previews had only 48 colours at half size; faces also flashed white on
+  the beat. All three are fixed as above. A side-by-side is in
+  `previews/comparisons/fight-for-love-grain-update-46.png`.
+
+---
+
 ## Update 46 - 11 December 2026: the two badges come out for now
 
 Guide: [guide-history/Party-Puck-Guide-update-46.pdf](guide-history/Party-Puck-Guide-update-46.pdf)

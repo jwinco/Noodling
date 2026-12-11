@@ -27,6 +27,10 @@
 #include "patterns/art/assets/fight_for_love.h"
 #include "patterns/art/assets/laser_halo.h"
 #include "patterns/art/assets/shades_duo.h"
+#include "patterns/art/assets/team_celeste.h"
+#include "patterns/art/assets/piggy_badge.h"
+#include "patterns/art/assets/celeste_letters.h"
+#include "patterns/art/assets/piggy_letters.h"
 #ifdef TOTEM_MOLLY  // Molly's pieces are in her edition only (update 44)
 #include "patterns/art/assets/moon.h"
 #include "patterns/art/assets/rose_petal.h"
@@ -119,20 +123,42 @@ const ArtRecipe kOrnament = {
 const ArtRecipe kFireplace = {
     "Fireplace", kArtFireplace, kArtFireplaceSize, Flow::Upward, Sparks::Rise, 0.07f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
     {AS_PAINTED, {1.15f, 0.95f, 0.85f}, {1.08f, 0.88f, 1.15f}, {1.15f, 1.02f, 0.85f}}, Warp::Flame, 3.0f, 0.0f, 0.3f, true};
-// Update 45: Celeste's pictures, from the owner (art/originals/celeste/),
-// squared on black. Faces are kept still: the light moves round them.
+// Update 45: Celeste's pictures, from the owner; since update 47 ChatGPT's
+// round crops of them (art/originals/celeste/chatgpt-2026-12-11/). Photos
+// are drawn sharp (every pixel) with calm skin, so faces stay natural and
+// the light moves round them. Then update 47's badges and lettering.
 const ArtRecipe kLaserPiggy = {
     "Laser Piggy", kArtLaserPiggy, kArtLaserPiggySize, Flow::Outward, Sparks::Twinkle, 0.8f, 0.0f, 0.0f, 0.02f, 0.0f, 0.0f,
-    {AS_PAINTED, {1.1f, 0.88f, 1.18f}, {0.88f, 1.02f, 1.2f}, {1.15f, 0.95f, 1.0f}}, Warp::Swing, 0.05f, 0.0f, 0.0f};
+    {AS_PAINTED, {1.1f, 0.88f, 1.18f}, {0.88f, 1.02f, 1.2f}, {1.15f, 0.95f, 1.0f}}, Warp::Swing, 0.05f, 0.0f, 0.0f,
+    false, 0.0f, 1.0f, true, false};
 const ArtRecipe kFightForLove = {
     "Fight For Love", kArtFightForLove, kArtFightForLoveSize, Flow::Outward, Sparks::Radiate, 0.1f, 0.0f, 0.0f, 0.012f, 0.0f, 0.0f,
-    {AS_PAINTED, {1.08f, 0.92f, 1.12f}, {1.12f, 1.0f, 0.88f}, {1.0f, 0.9f, 1.15f}}, Warp::Ripple, 0.03f, 0.0f, 0.0f, false, 0.0f, 0.78f};
+    {AS_PAINTED, {1.08f, 0.92f, 1.12f}, {1.12f, 1.0f, 0.88f}, {1.0f, 0.9f, 1.15f}}, Warp::Ripple, 0.03f, 0.0f, 0.0f,
+    false, 0.0f, 0.85f, true, true};
 const ArtRecipe kLaserHalo = {
     "Laser Halo", kArtLaserHalo, kArtLaserHaloSize, Flow::Outward, Sparks::Radiate, 0.85f, 0.0f, 0.0f, 0.012f, 0.0f, 0.0f,
-    {AS_PAINTED, {0.92f, 1.0f, 1.15f}, {1.12f, 0.9f, 1.05f}, {1.1f, 1.04f, 0.9f}}, Warp::Ripple, 0.025f, 0.0f, 0.0f, false, 0.0f, 0.78f};
+    {AS_PAINTED, {0.92f, 1.0f, 1.15f}, {1.12f, 0.9f, 1.05f}, {1.1f, 1.04f, 0.9f}}, Warp::Ripple, 0.025f, 0.0f, 0.0f,
+    false, 0.0f, 0.85f, true, true};
 const ArtRecipe kShadesDuo = {
     "Shades Duo", kArtShadesDuo, kArtShadesDuoSize, Flow::Around, Sparks::Twinkle, 0.55f, 0.0f, 0.0f, 0.012f, 0.0f, 0.0f,
-    {AS_PAINTED, {1.1f, 0.9f, 1.1f}, {0.9f, 1.02f, 1.15f}, {1.12f, 1.0f, 0.9f}}, Warp::Ripple, 0.025f, 0.0f, 0.0f, false, 0.0f, 0.9f};
+    {AS_PAINTED, {1.1f, 0.9f, 1.1f}, {0.9f, 1.02f, 1.15f}, {1.12f, 1.0f, 0.9f}}, Warp::Ripple, 0.025f, 0.0f, 0.0f,
+    false, 0.0f, 0.92f, true, true};
+const ArtRecipe kTeamCeleste = {
+    "Team Celeste", kArtTeamCeleste, kArtTeamCelesteSize, Flow::Around, Sparks::Twinkle, 0.55f, 0.0f, 0.0f, 0.025f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.1f, 0.88f, 1.15f}, {0.88f, 1.05f, 1.15f}, {1.12f, 1.0f, 0.9f}}, Warp::Swing, 0.05f, 0.0f, 0.0f,
+    false, 0.0f, 1.0f, true, false};
+const ArtRecipe kPiggyBadge = {
+    "Piggy Badge", kArtPiggyBadge, kArtPiggyBadgeSize, Flow::Upward, Sparks::Rise, 0.05f, 0.0f, 0.0f, 0.025f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.12f, 0.95f, 0.88f}, {1.05f, 0.88f, 1.15f}, {0.95f, 1.0f, 1.12f}}, Warp::Ripple, 0.04f, 0.0f, 0.0f,
+    false, 0.0f, 1.0f, true, false};
+const ArtRecipe kCelesteLetters = {
+    "Celeste Letters", kArtCelesteLetters, kArtCelesteLettersSize, Flow::Upward, Sparks::Twinkle, 0.5f, 0.0f, 0.0f, 0.03f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.1f, 0.9f, 1.15f}, {0.9f, 1.05f, 1.15f}, {1.15f, 0.95f, 1.05f}}, Warp::Ripple, 0.05f, 0.0f, 0.0f,
+    false, 0.0f, 1.0f, true, false};
+const ArtRecipe kPiggyLetters = {
+    "Piggy Letters", kArtPiggyLetters, kArtPiggyLettersSize, Flow::Upward, Sparks::Rise, 0.06f, 0.0f, 0.0f, 0.03f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.12f, 0.95f, 0.85f}, {1.08f, 0.88f, 1.12f}, {1.15f, 1.02f, 0.85f}}, Warp::Flame, 2.5f, 0.0f, 0.12f,
+    false, 0.0f, 1.0f, true, false};
 
 #ifdef TOTEM_MOLLY
 const ArtRecipe kMoon = {
@@ -184,7 +210,8 @@ const ArtRecipe& galleryRecipe(int i) {
 }
 
 const ArtRecipe& celesteRecipe(int i) {
-  static const ArtRecipe* const kAll[kCelestePieces] = {&kLaserPiggy, &kFightForLove, &kLaserHalo, &kShadesDuo};
+  static const ArtRecipe* const kAll[kCelestePieces] = {&kLaserPiggy,  &kFightForLove,   &kLaserHalo,     &kShadesDuo,
+                                                        &kTeamCeleste, &kPiggyBadge, &kCelesteLetters, &kPiggyLetters};
   return *kAll[i];
 }
 

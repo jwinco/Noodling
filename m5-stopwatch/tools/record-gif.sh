@@ -13,6 +13,9 @@
 # (and STOPWATCH_SIM_ENV=sim-visualizers for the light-shows build).
 # For a long, slow pattern, keep fewer frames: STOPWATCH_SHOT_EVERY=6
 # tools/record-gif.sh 16 32 records 32 seconds at 8 frames a second.
+# Photos and living art look grainy at the usual 240 pixels and 48 colours:
+# STOPWATCH_GIF_PHOTO=1 records 360 pixels and 256 colours. Those files are
+# big, so record them with STOPWATCH_SHOT_EVERY=4 (12 frames a second).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -33,14 +36,15 @@ STOPWATCH_SHOT_FRAME="${STOPWATCH_SHOT_FRAME:-30}" STOPWATCH_SHOT_COUNT="$frames
   "firmware/.pio/build/$simEnv/program" >/dev/null
 
 mkdir -p "$(dirname "$out")"
-python3 - "$work" "$out" "$every" <<'PY'
+python3 - "$work" "$out" "$every" "${STOPWATCH_GIF_PHOTO:-0}" <<'PY'
 import glob, sys
 from PIL import Image
-src, out, every = sys.argv[1], sys.argv[2], int(sys.argv[3])
+src, out, every, photo = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4] == "1"
+size, colours = (360, 256) if photo else (240, 48)
 step = 2 if every == 1 else 1  # at full speed, every other frame: about 24 a second
 files = sorted(glob.glob(src + "/f*.bmp"))[::step]
-frames = [Image.open(f).convert("RGB").resize((240, 240), Image.LANCZOS)
-          .quantize(colors=48, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE) for f in files]
+frames = [Image.open(f).convert("RGB").resize((size, size), Image.LANCZOS)
+          .quantize(colors=colours, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE) for f in files]
 frames[0].save(out, save_all=True, append_images=frames[1:], duration=round(1000 / 48 * every * step), loop=0, optimize=True)
 print("wrote", out)
 PY

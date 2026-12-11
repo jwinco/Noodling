@@ -56,7 +56,7 @@ constexpr size_t kCandleShow = 95;
 // Update 45: the Dragon Piggy series for Celeste, in every full build.
 constexpr size_t kDragonPiggyShow = 115;
 // Celeste's pictures as living art (update 45): 117 to 120.
-constexpr size_t kCelesteArtFirst = 117;
+constexpr size_t kCelesteArtFirst = 117;  // and 114, 116, 121, 122 since update 47
 // Molly's shows: 16 to 25, 79 to 81 and 110 to 113. Only her edition
 // (TOTEM_MOLLY, update 44) has them; the others' full builds hold stand-ins
 // at those numbers, and her group, For Molly, is first in her menu.

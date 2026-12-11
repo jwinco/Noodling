@@ -10,6 +10,16 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 47: Celeste's badges and lettering, sharp photos (11 December 2026)
+
+Your round crops of the four photos replaced ours at 117 to 120. Your
+Team Celeste and Dragon Piggy designs are 114 (crew 12) and 116 (crew 27);
+the title-case lettering is 121 Celeste Letters (crew 12) and 122 Piggy
+Letters (crew 27). `ArtRecipe` has `sharp` (every pixel instead of 2 x 2
+squares, about 4 times the work) and `calmSkin` (warm, unsaturated pixels
+kept out of the brightest class so faces don't white out on the beat).
+Frame rate of sharp on a watch: unmeasured.
+
 ## Update 46: badges out (11 December 2026)
 
 Team Celeste (114) and Dance Commander (116) are gone until better

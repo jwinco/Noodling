@@ -23,8 +23,9 @@ what to use. Nothing here is deleted when a newer version arrives.
   - `gallery/`: update 43's pieces cut from the atlases and set on black
     (466 x 466), named by show number. The ornament got a drawn brass cap
     and thread.
-  - `celeste/`: update 45's pictures for Celeste squared on black (466 x
-    466) with soft edges, named by show number; `make_squares.py` is how.
+  - `celeste/`: Celeste's pieces as used, named by show number (since
+    update 47 ChatGPT's 466 x 466 versions); update 45's own squares and
+    `make_squares.py` are in `update-45-claude-crops/`.
 
 The moving versions are in `../previews/` (`living-art/`, `chatgpt/` and
 `comparisons/`). Older versions of the animations are kept beside the
