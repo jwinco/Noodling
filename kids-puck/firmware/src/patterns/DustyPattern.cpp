@@ -5,6 +5,7 @@
 
 #include "app/Sound.h"
 #include "platform/Platform.h"
+#include "patterns/DustyProps.h"
 #include "patterns/fastdraw.h"
 
 namespace {
@@ -198,16 +199,98 @@ void DustyPattern::begin(int width, int height) {
   grinAt_ = 25.0f, grin_ = 0.0f;
   flutter_ = wingsOpen_ = 0.0f;
   prevX_ = prevY_ = -1;
+  prop_ = Prop::None;
+  propT_ = 0.0f;
+  chewing_ = sipping_ = false;
+  blanket_ = critter.asleep ? 1.0f : 0.0f;
+  sunT_ = 0.0f;
+  wasAsleep_ = critter.asleep;
   everShown = false;  // catch up on the first frame
 }
 
-void DustyPattern::save() {
+namespace {
+void saveCritter() {
   int64_t now = 0;
   if (!platform::clockNow(&now)) now = 0;
   char text[160];
   fx::critterEncode(critter, now, text, sizeof(text));
   platform::saveText(kSaveKey, text);
+}
+
+// Loads it for the grown-ups page, if Dusty hasn't shown since the watch
+// started, catching up the time it was off.
+void loadForGrownUps() {
+  if (loaded) return;
+  loaded = true;
+  char text[160];
+  int64_t savedAt = 0, now = 0;
+  const bool clock = platform::clockNow(&now);
+  if (platform::loadText(kSaveKey, text, sizeof(text)) && fx::critterDecode(text, critter, &savedAt)) {
+    if (clock && savedAt > 0 && now > savedAt) fx::critterPass(critter, static_cast<float>(now - savedAt));
+  }
+  // So its first showing catches up only from here.
+  lastEpoch = clock ? now : 0;
+  lastMs = platform::millis();
+}
+
+constexpr float kDay = 24.0f * 3600.0f;
+}  // namespace
+
+void DustyPattern::save() {
+  saveCritter();
   sinceSave_ = 0.0f;
+}
+
+void DustyPattern::describe(char* out, size_t size) {
+  loadForGrownUps();
+  const fx::CritterStage stage = fx::critterStage(critter);
+  if (stage == fx::CritterStage::Egg) {
+    std::snprintf(out, size, "Egg, not hatched yet");
+    return;
+  }
+  const int hours = static_cast<int>(critter.age / 3600.0f);
+  if (hours < 24) {
+    std::snprintf(out, size, "%s, %d hour%s old", fx::critterStageName(stage), hours, hours == 1 ? "" : "s");
+  } else {
+    const int days = hours / 24;
+    std::snprintf(out, size, "%s, %d day%s old", fx::critterStageName(stage), days, days == 1 ? "" : "s");
+  }
+}
+
+void DustyPattern::nextStage() {
+  loadForGrownUps();
+  switch (fx::critterStage(critter)) {
+    case fx::CritterStage::Egg:
+      critter.hatched = true, critter.cracks = fx::kCritterHatchTaps, critter.age = 0.5f * 3600.0f;
+      break;
+    case fx::CritterStage::Grub: critter.age = 1.0f * kDay; break;
+    case fx::CritterStage::Moth: critter.age = 4.0f * kDay; break;
+    case fx::CritterStage::Elder: critter.age = 0.5f * 3600.0f; break;
+  }
+  saveCritter();
+}
+
+void DustyPattern::addDay() {
+  loadForGrownUps();
+  if (!critter.hatched) critter.hatched = true, critter.cracks = fx::kCritterHatchTaps, critter.age = 0.0f;
+  critter.age += kDay;
+  saveCritter();
+}
+
+void DustyPattern::fillUp() {
+  loadForGrownUps();
+  critter.food = critter.water = critter.fun = critter.energy = 1.0f;
+  critter.neglect = 0.0f;
+  critter.asleep = false;
+  saveCritter();
+}
+
+void DustyPattern::newEgg() {
+  loadForGrownUps();
+  const uint32_t seed = critter.seed;
+  critter = fx::Critter();
+  critter.seed = seed;
+  saveCritter();
 }
 
 void DustyPattern::catchUp(const FrameInfo& frame) {
@@ -242,6 +325,7 @@ void DustyPattern::react(fx::CritterReaction r) {
   using R = fx::CritterReaction;
   using fx::Sound;
   if (r == R::None) return;
+  if (r != R::Play && r != R::Purr) singing_ = 0.0f;  // the song (and its ball) stops
   last_ = r;
   reaction_ = kReactFor;
   wobble_ = 1.0f;
@@ -259,15 +343,23 @@ void DustyPattern::react(fx::CritterReaction r) {
       break;
     case R::Yum:
       std::snprintf(reactText, sizeof(reactText), "*munch* %s!", fx::critterLastFood(critter));
-      sound::play(Sound::Munch, 1.0f, n);
+      // The munches come with the bites (runProp).
+      prop_ = Prop::Food, propT_ = 0.0f, propSounds_ = 0, propFood_ = critter.lastFood;
       break;
     case R::Gulp:
       std::snprintf(reactText, sizeof(reactText), "*glug glug glug*");
-      sound::play(Sound::Gulp, voice, n);
+      // The gulps come as the glass drains (runProp).
+      prop_ = Prop::Glass, propT_ = 0.0f, propSounds_ = 0;
       break;
     case R::Full:
       std::snprintf(reactText, sizeof(reactText), "I'm full!");
       sound::play(Sound::UhOh, voice);
+      // What it turned down, shaking side to side.
+      if (lastCare_ == 0) {
+        prop_ = Prop::FoodNo, propT_ = 0.0f, propFood_ = static_cast<int>(n % dustyprops::kFoods);
+      } else if (lastCare_ == 1) {
+        prop_ = Prop::GlassNo, propT_ = 0.0f;
+      }
       break;
     case R::Play: {
       // It sings and dances.
@@ -342,6 +434,7 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
     if (d < bestD) best = i, bestD = d;
   }
   if (best >= 0) pressed_[best] = 0.35f;
+  lastCare_ = best;
   switch (best) {
     case 0: react(fx::critterFeed(critter)); break;
     case 1: react(fx::critterWater(critter)); break;
@@ -418,6 +511,12 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   down(greet_);
   down(grin_);
   if (hatchBurst_ > 0.0f) hatchBurst_ = hatchBurst_ < 1.4f ? hatchBurst_ + dt : 0.0f;
+  down(sunT_);
+  if (wasAsleep_ && !critter.asleep) sunT_ = 3.0f;  // good morning!
+  wasAsleep_ = critter.asleep;
+  blanket_ += (critter.asleep ? 1.0f : -1.6f) * dt;
+  blanket_ = clamp01(blanket_);
+  runProp(cx, cy, R, bx, by, rb);
   idle_ = music ? 0.0f : idle_ + dt;
   doze_ += ((idle_ > 40.0f && !critter.asleep) ? 0.3f : -2.0f) * dt;
   doze_ = clamp01(doze_);
@@ -487,6 +586,9 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   canvas.fillScreen(TFT_BLACK);
   if (canvas.getBuffer() == nullptr) return;
 
+  // The sky behind it: night while it sleeps, the sun when it wakes.
+  dustyprops::night(canvas, cx, cy, R, blanket_, time_);
+  dustyprops::sun(canvas, cx + R * 0.5f, cy - R * 0.48f, R * 0.1f, clamp01(sunT_ / 0.8f) * clamp01((3.0f - sunT_) / 0.5f), time_);
   if (!critter.hatched) {
     drawEgg(canvas, cx, by + rb * 0.1f, rb * 1.1f, pulse);
   } else {
@@ -503,6 +605,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     drawFur(canvas, bx, by, rb, pulse);
     drawFace(canvas, bx, by, rb, pulse);
     drawAntennae(canvas, bx, by, rb, pulse);
+    drawProps(canvas, cx, cy, R, bx, by, rb);
     if (hatchBurst_ > 0.0f) {
       Pixels px = pixelsOf(canvas);
       for (int i = 0; i < 12; ++i) {
@@ -908,8 +1011,8 @@ void DustyPattern::drawFace(M5Canvas& c, float x, float y, float rb, float pulse
         c.drawFastVLine(I(mx), I(bottom - (bottom - top) * 0.4f), I((bottom - top) * 0.4f), to565({0.95f, 0.45f, 0.6f}));
       }
     }
-  } else if (last_ == fx::CritterReaction::Yum && reaction_ > kReactFor - 1.5f) {
-    const float open = 0.5f + 0.5f * std::sin(time_ * 18.0f);
+  } else if (chewing_ || sipping_) {
+    const float open = sipping_ ? 0.7f : 0.5f + 0.5f * std::sin(time_ * 18.0f);
     c.fillEllipse(I(x), I(my), I(rb * 0.09f), I(rb * (0.02f + 0.07f * open)), to565({0.15f, 0.02f, 0.05f}));
   } else if (asleep || doze_ > 0.5f) {
     fastdraw::circle(c, I(x), I(my), I(rb * 0.035f), ink);
@@ -985,5 +1088,162 @@ void DustyPattern::drawMotes(M5Canvas& c, float x, float y, float rb, float puls
     const float k = (0.05f + 0.1f * tw + 0.25f * pulse * (i % 3 == 0 ? 1.0f : 0.3f));
     const Rgb g = hsvf(0.08f + 0.7f * (i % 2), 0.35f, 1.0f);
     px.glow(mx, my, 2.5f + 1.5f * tw, {g.r * k, g.g * k, g.b * k});
+  }
+}
+
+// --------------------------------------------------------------- props ---
+
+namespace {
+constexpr float kBiteAt[3] = {0.7f, 1.3f, 1.9f};  // seconds after it is given
+constexpr float kFoodFor = 2.6f;
+constexpr float kGulpAt[2] = {1.0f, 1.7f};
+constexpr float kGlassFor = 2.8f;
+constexpr float kNoFor = 2.2f;
+
+float ease(float t) {
+  t = clamp01(t);
+  return t * t * (3.0f - 2.0f * t);
+}
+}  // namespace
+
+// Moves the food or the glass along, with its sounds, and has it watched.
+void DustyPattern::runProp(float cx, float cy, float R, float bx, float by, float rb) {
+  chewing_ = sipping_ = false;
+  if (prop_ == Prop::None) return;
+  propT_ += dt_;
+  const float voice = voiceOf(fx::critterStage(critter));
+  float lookX = bx, lookY = by + rb * 0.6f;
+  switch (prop_) {
+    case Prop::Food:
+      if (propSounds_ < 3 && propT_ >= kBiteAt[propSounds_]) {
+        sound::play(fx::Sound::Munch, 1.0f + 0.05f * propSounds_, critter.seed + propSounds_);
+        ++propSounds_;
+      }
+      chewing_ = propT_ > kBiteAt[0] - 0.1f && propT_ < kFoodFor - 0.2f;
+      if (propT_ > kFoodFor) prop_ = Prop::None;
+      break;
+    case Prop::Glass:
+      if (propSounds_ < 2 && propT_ >= kGulpAt[propSounds_]) {
+        sound::play(fx::Sound::Gulp, voice, critter.seed + propSounds_);
+        ++propSounds_;
+      }
+      sipping_ = propT_ > 0.8f && propT_ < 2.2f;
+      lookX = bx + rb * 0.6f, lookY = by + rb * 0.2f;
+      if (propT_ > kGlassFor) prop_ = Prop::None;
+      break;
+    default:
+      lookX = bx + rb * 0.8f, lookY = by + rb * 0.4f;
+      if (propT_ > kNoFor) prop_ = Prop::None;
+      break;
+  }
+  (void)cx, (void)cy, (void)R;
+  // It watches what it is given.
+  if (propT_ < 1.2f) lookAt_ = std::fmax(lookAt_, 0.3f), lookX_ = lookX, lookY_ = lookY;
+}
+
+void DustyPattern::drawProps(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb) {
+  // Tucked in for the night.
+  dustyprops::blanket(c, bx, by, rb, ease(blanket_), time_);
+
+  // A ball bouncing on its head while it sings, in time with the song.
+  if (singing_ > 0.0f) {
+    const float br = rb * 0.24f;
+    const float hop = std::fabs(std::sin(time_ * kPi * 1.5f));
+    const float squash = hop < 0.2f ? 0.22f * (1.0f - hop / 0.2f) : 0.0f;
+    dustyprops::ball(c, bx, by - rb * 1.02f - br - hop * rb * 0.45f, br, time_ * 3.0f, squash);
+    // And music notes floating up round it.
+    for (int i = 0; i < 3; ++i) {
+      const float k = std::fmod(time_ * 0.45f + i / 3.0f, 1.0f);
+      const float side = i == 1 ? 1.0f : -1.0f;
+      dustyprops::note(c, bx + side * rb * (1.15f + 0.25f * k) + std::sin(time_ * 3.0f + i) * rb * 0.08f,
+                       by - rb * (0.1f + 0.9f * k), rb * 0.17f, 0.33f + 0.25f * i, std::sin(k * kPi));
+    }
+  }
+
+  // Hearts when it's petted.
+  if (reaction_ > 0.0f && (last_ == fx::CritterReaction::Purr || last_ == fx::CritterReaction::Giggle)) {
+    const float t = (kReactFor - reaction_) / kReactFor;
+    for (int i = 0; i < 3; ++i) {
+      const float k = clamp01(t * 1.4f - i * 0.15f);
+      if (k <= 0.0f || k >= 1.0f) continue;
+      const float side = (i - 1) * 0.6f;
+      dustyprops::heart(c, bx + side * rb + std::sin(k * 7.0f + i) * rb * 0.08f, by - rb * (0.8f + 0.9f * k),
+                        rb * (0.13f + 0.04f * i), 0.95f + 0.03f * i, std::sin(k * kPi));
+    }
+  }
+
+  if (prop_ == Prop::None) return;
+  const float my = by + rb * 0.4f;  // its mouth
+  switch (prop_) {
+    case Prop::Food: {
+      // Flies up from the food button to its mouth, then is eaten in three
+      // bites, crumbs flying.
+      float fromX, fromY;
+      buttonAt(0, cx, cy, R, &fromX, &fromY);
+      const float toX = bx, toY = my + rb * 0.36f;
+      const float t = ease(propT_ / 0.45f);
+      const float x = fromX + (toX - fromX) * t;
+      const float y = fromY + (toY - fromY) * t - std::sin(t * kPi) * rb * 0.5f;
+      const float r = rb * 0.42f * (0.6f + 0.4f * t);
+      int bites = 0;
+      for (float at : kBiteAt) bites += propT_ >= at ? 1 : 0;
+      dustyprops::food(c, propFood_, x, y, r, bites, 0.15f * std::sin(propT_ * 3.0f));
+      for (int b = 0; b < bites; ++b) {
+        const float s = propT_ - kBiteAt[b];
+        if (s > 0.8f) continue;
+        for (int k = 0; k < 7; ++k) {
+          const uint32_t h = hash(b * 31u + k * 7u + static_cast<uint32_t>(propFood_));
+          const float a = -kPi * 0.5f + ((h & 255) / 255.0f - 0.5f) * 2.6f;
+          const float speed = rb * (1.2f + ((h >> 8) & 255) / 255.0f * 1.4f);
+          const float px = toX + std::cos(a) * speed * s;
+          const float py = toY - r * 0.6f + std::sin(a) * speed * s + rb * 4.0f * s * s;
+          fastdraw::circle(c, px, py, 2.0f + (h >> 16) % 3, dustyprops::foodCrumb(propFood_, k));
+        }
+      }
+      break;
+    }
+    case Prop::Glass: {
+      // Slides up from the water button, tips towards its mouth and drains,
+      // a stream of drops running in, then stands up again, empty.
+      float fromX, fromY;
+      buttonAt(1, cx, cy, R, &fromX, &fromY);
+      const float h = rb * 0.46f;
+      const float t = ease(propT_ / 0.45f);
+      const float restX = bx + rb * 0.78f, restY = my - rb * 0.1f;
+      float x = fromX + (restX - fromX) * t, y = fromY + (restY - fromY) * t;
+      const float tilt = 1.05f * ease((propT_ - 0.4f) / 0.5f) + 0.55f * ease((propT_ - 0.9f) / 1.2f) -
+                         1.6f * ease((propT_ - 2.15f) / 0.35f);
+      const float fill = 0.85f * (1.0f - ease((propT_ - 0.85f) / 1.3f));
+      const float fade = clamp01((kGlassFor - propT_) / 0.3f);
+      // Tipped, it leans in so its lip reaches the mouth.
+      x -= rb * 0.3f * clamp01(tilt);
+      y -= rb * 0.18f * clamp01(tilt);
+      float lipX = x, lipY = y;
+      dustyprops::glass(c, x, y, h, tilt, fill, fade, &lipX, &lipY);
+      if (tilt > 0.8f && fill > 0.03f) {
+        const uint16_t drop = to565({0.45f, 0.75f, 1.0f});
+        for (int k = 0; k < 5; ++k) {
+          const float s = std::fmod(propT_ * 3.0f + k / 5.0f, 1.0f);
+          const float px = lipX + (bx + rb * 0.06f - lipX) * s;
+          const float py = lipY + (my - lipY) * s + std::sin(s * kPi) * rb * 0.06f;
+          fastdraw::circle(c, px, py, 2.5f, drop);
+        }
+      }
+      break;
+    }
+    case Prop::FoodNo:
+    case Prop::GlassNo: {
+      // Held up beside it, shaken "no thank you", fading away.
+      const float k = clamp01(propT_ / 0.25f) * clamp01((kNoFor - propT_) / 0.5f);
+      const float shake = 0.35f * std::sin(propT_ * 16.0f) * clamp01(1.5f - propT_);
+      const float x = bx + rb * 0.95f, y = my + rb * 0.05f;
+      if (prop_ == Prop::FoodNo) {
+        dustyprops::food(c, propFood_, x, y, rb * 0.36f, 0, shake, k);
+      } else {
+        dustyprops::glass(c, x, y, rb * 0.4f, shake * 0.5f, 0.9f, k, nullptr, nullptr);
+      }
+      break;
+    }
+    case Prop::None: break;
   }
 }

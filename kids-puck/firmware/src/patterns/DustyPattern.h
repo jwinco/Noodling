@@ -42,6 +42,20 @@ class DustyPattern : public Pattern {
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 
+  // For the grown-ups page in Settings (update 3): put Dusty back as it was
+  // after the watch has been wiped, or get it ready for Christmas morning.
+  // Each saves at once.
+  // Its stage and age, as words: "Moth, 2 days old".
+  static void describe(char* out, size_t size);
+  // Baby, Moth, Big Moth in turn (an egg hatches as a baby).
+  static void nextStage();
+  // A day older.
+  static void addDay();
+  // Food, water, fun and rest all full, and not lonely.
+  static void fillUp();
+  // A new egg, to hatch again.
+  static void newEgg();
+
  private:
   void catchUp(const FrameInfo& frame);
   void save();
@@ -58,6 +72,22 @@ class DustyPattern : public Pattern {
   void drawFace(M5Canvas& c, float x, float y, float rb, float pulse);
   void drawAntennae(M5Canvas& c, float x, float y, float rb, float pulse);
   void drawMotes(M5Canvas& c, float x, float y, float rb, float pulse);
+  void runProp(float cx, float cy, float R, float bx, float by, float rb);
+  void drawProps(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb);
+
+  // What it was just given, shown as a picture (update 3): food eaten bite
+  // by bite, a glass tipped up and drained, or either one turned down when
+  // it is full.
+  enum class Prop : uint8_t { None, Food, FoodNo, Glass, GlassNo };
+  Prop prop_ = Prop::None;
+  float propT_ = 0.0f;      // seconds since it was given
+  int propFood_ = 0;        // which food
+  int propSounds_ = 0;      // munches or gulps played so far
+  int lastCare_ = -1;       // the button last pressed, for "I'm full"
+  bool chewing_ = false, sipping_ = false;
+  float blanket_ = 0.0f;    // 0 off to 1 tucked in
+  float sunT_ = 0.0f;       // seconds left of the morning sun
+  bool wasAsleep_ = false;
 
   fx::BeatTracker beat_;
   fx::ShakeMeter shake_;

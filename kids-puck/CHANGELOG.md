@@ -4,6 +4,51 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 3 - 11 December 2026: you can see what it eats and drinks
+
+**New**
+- Pictures for every kind of care, so a child can follow it without reading:
+  - **Food**: the food flies up from the apple button to Dusty's mouth and
+    is eaten in three bites, with a crunch and crumbs flying at each bite,
+    until it's gone. Fifteen foods, each drawn: strawberry, cookie,
+    blueberry, pancakes, carrot (crunched from the point), moonbeam,
+    snowflake, gingerbread man, honey pot, candy cane, noodle, grapes,
+    cheese, star and sugar plum.
+  - **Water**: a glass slides up from the water button, tips towards its
+    mouth and drains, the water staying level as the glass tilts and a
+    trickle of drops running in, with a gulp, then a second gulp, then the
+    empty glass stands up again and fades.
+  - **Full**: when it won't eat or drink any more it holds the food or the
+    full glass up beside it and shakes it, "no thank you".
+  - **Play**: a striped beach ball bounces on its head in time with the
+    song, and music notes float up round it.
+  - **Bedtime**: a patchwork quilt pulls up to its chin, and a moon and
+    twinkling stars come out round the top of the screen.
+  - **Waking up**: a smiling sun rises for a few seconds.
+  - **Petting**: hearts float up.
+  - Dusty watches the food and the glass arrive.
+- A **Grown-ups** page in Settings, behind a quick sum (like "7 x 8?",
+  four answers to pick from, so small children don't wander in): set
+  Dusty's **stage** (egg, baby, moth, big moth), make it **a day older**,
+  **fill up** all its needs, or start a **new egg** (tap twice). For
+  putting Dusty back after the watch has been wiped, or getting a new egg
+  ready for Christmas morning.
+- Pictures: `previews/dusty/growing-up.png` (baby, moth, big moth),
+  `previews/dusty/foods.png` (every food and the glass),
+  `previews/menus/grown-ups-check.png` and `grown-ups-page.png`.
+
+**Changed**
+- The munches and gulps now come with the bites and sips instead of all at
+  once.
+- Dusty's mouth chews while it eats and opens to sip while it drinks.
+- The welcome says "Kids Puck 3".
+- The update 2 video and GIF are kept in `previews/dusty/update-2/`.
+
+**Fixed**
+- Pressing another button while Dusty sang cut the song off but the
+  dancing carried on (it would have kept the ball bouncing into bedtime).
+  Now any other care stops the song and its dance.
+
 ## Update 2 - 11 December 2026: bigger Dusty, easy buttons, a loading page
 
 **New**

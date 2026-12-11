@@ -71,7 +71,31 @@ middle. Four buttons always showing, in an arc at `0.70 R` from the middle
 food, blue water, green play, purple sleep (`kButtonHue`), each with a ring
 showing its need. Any other tap pets it; any tap cracks the egg.
 
+## What it's given (update 3, the owner: "feed a carrot, have a carrot appear and crunch down")
+
+`src/patterns/DustyProps.*` paints the props per pixel with signed
+distances and keeps no state; `DustyPattern::runProp` and `drawProps` time
+them (`prop_`, `propT_`): food bitten at 0.7, 1.3 and 1.9 s (a Munch each),
+the glass drained with gulps at 1.0 and 1.7 s (its water level is found by
+sampling, so the surface stays flat on the screen), "full" shakes the item,
+the ball bounces while `singing_`, the quilt and night sky follow
+`blanket_`, the sun `sunT_` after waking, hearts on Purr and Giggle. Food
+numbers are the order of `kFoods` in `fx/critter.cpp`; add a drawing in
+`paintFood` for any new food. Any care but Play and Purr ends `singing_`.
+
+## Grown-ups page (update 3)
+
+Settings, Grown-ups (`kGate` then `kGrownUps` in `App.cpp`): a random sum
+of 6 to 9 times 6 to 9 with four answers, then `DustyPattern::describe`,
+`nextStage`, `addDay`, `fillUp`, `newEgg`, which load the pet if Dusty
+hasn't shown yet and save at once. For restoring the pet after a wipe.
+Installing from the loading page keeps settings (NVS is not erased).
+
 ## Recording Dusty
+
+The simulator very rarely (about one run in twenty) crashes as it quits
+after a recording; the recording is already written. Not seen on the
+watch, which never quits. Unexplained so far.
 
 Any tap cracks the egg. The buttons' middles are about (101, 329) food,
 (183, 388) water, (283, 388) play and (365, 329) sleep.
@@ -93,3 +117,4 @@ to the storage table in `README.md`.
 |---|---|---|---|
 | 2026-12-11 | Update 1: the Kids Puck begins, sound, kids' Dusty | 22.9% | 27.8% |
 | 2026-12-11 | Update 2: bigger Dusty, always-on colour buttons, loading page | 22.9% | 27.7% |
+| 2026-12-11 | Update 3: pictures for food, water, play, bed; Grown-ups page | 22.9% | 28.1% |

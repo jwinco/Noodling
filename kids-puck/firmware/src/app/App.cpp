@@ -1,4 +1,5 @@
 #include "app/App.h"
+#include "patterns/DustyPattern.h"
 
 #include <cstdarg>
 
@@ -49,10 +50,10 @@ constexpr int kSaverBrightness = 30;
 constexpr int kLowBattery = 20;
 
 // The menu's lists, and the rows of Settings.
-enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu };
+enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu, kGate, kGrownUps };
 enum SettingRow {
   kRowBrightness, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
-  kRowFeatures, kRowShowMenu, kRowBattery, kRowAbout, kSettingRows
+  kRowFeatures, kRowShowMenu, kRowGrownUps, kRowBattery, kRowAbout, kSettingRows
 };
 // Settings, Features: everything that can be switched off, in case someone
 // doesn't like it or it misbehaves.
@@ -60,6 +61,10 @@ enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
   kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatSounds, kFeatLoud, kFeatNewYear, kFeatEggs, kFeatureRows
 };
+// The grown-ups page, behind a sum: set Dusty's age after the watch has been
+// wiped, fill it up, or start a new egg for Christmas morning.
+enum GrownUpRow { kGrownStage, kGrownDay, kGrownFill, kGrownEgg, kGrownBack, kGrownRows };
+constexpr int kGateRows = 4;
 // Kids Puck: sound on or off, and three loudnesses.
 constexpr char kSoundsKey[] = "sounds";
 constexpr char kLoudKey[] = "loud";
@@ -355,6 +360,26 @@ void App::openMenu(int kind, int highlight) {
   } else if (kind == kShowMenu) {
     menu_.open("Show in menu", static_cast<int>(categories.size()), highlight);
     fillSettings();
+  } else if (kind == kGate) {
+    // A sum a grown-up knows and a small child doesn't, with four answers.
+    const uint32_t r = platform::millis() * 2654435761u;
+    gateA_ = 6 + static_cast<int>((r >> 8) % 4);
+    gateB_ = 6 + static_cast<int>((r >> 16) % 4);
+    gateRow_ = static_cast<int>((r >> 24) % kGateRows);
+    char title[32];
+    std::snprintf(title, sizeof(title), "Grown-ups: %d x %d?", gateA_, gateB_);
+    menu_.open(title, kGateRows, 0);
+    const int answer = gateA_ * gateB_;
+    static constexpr int kWrong[3] = {-6, 7, 12};
+    for (int i = 0, w = 0; i < kGateRows; ++i) {
+      char n[8];
+      std::snprintf(n, sizeof(n), "%d", i == gateRow_ ? answer : answer + kWrong[w++]);
+      menu_.setItem(i, n, "", 0.08f + 0.2f * i);
+    }
+  } else if (kind == kGrownUps) {
+    eggArmed_ = false;
+    menu_.open("Grown-ups: Dusty", kGrownRows, highlight);
+    fillSettings();
   } else {
     menu_.open("Settings", kSettingRows, highlight);
     fillSettings();
@@ -402,6 +427,15 @@ void App::fillSettings() {
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
   }
+  if (menuKind_ == kGrownUps) {
+    DustyPattern::describe(text, sizeof(text));
+    menu_.setItem(kGrownStage, "Stage", text, 0.80f);
+    menu_.setItem(kGrownDay, "A day older", "Tap to add a day", 0.62f);
+    menu_.setItem(kGrownFill, "Fill up", "Food, water, fun and rest all full", 0.33f);
+    menu_.setItem(kGrownEgg, "New egg", eggArmed_ ? "Tap again to start over" : "Start again from an egg", 0.0f);
+    menu_.setItem(kGrownBack, "Back", "", 0.55f);
+    return;
+  }
   if (menuKind_ == kShowMenu) {
     const auto& categories = allCategories();
     for (size_t i = 0; i < categories.size(); ++i) {
@@ -433,6 +467,7 @@ void App::fillSettings() {
   for (size_t i = 0; i < allCategories().size(); ++i) shown += hidden(static_cast<int>(i)) ? 0 : 1;
   std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, static_cast<int>(allCategories().size()));
   menu_.setItem(kRowShowMenu, "Show in menu", text, 0.75f);
+  menu_.setItem(kRowGrownUps, "Grown-ups", "Dusty's age, a new egg", 0.08f);
   if (info.battery < 0) {
     std::snprintf(text, sizeof(text), "Unknown");
   } else {
@@ -520,6 +555,29 @@ void App::menuPicked(int row) {
       default: break;
     }
     fillSettings();
+  } else if (menuKind_ == kGate) {
+    if (row == gateRow_) {
+      openMenu(kGrownUps, 0);
+    } else {
+      openMenu(kSettings, kRowGrownUps);
+    }
+  } else if (menuKind_ == kGrownUps) {
+    switch (row) {
+      case kGrownStage: DustyPattern::nextStage(); break;
+      case kGrownDay: DustyPattern::addDay(); break;
+      case kGrownFill: DustyPattern::fillUp(); break;
+      case kGrownEgg:
+        if (eggArmed_) {
+          DustyPattern::newEgg();
+          eggArmed_ = false;
+        } else {
+          eggArmed_ = true;
+        }
+        break;
+      default: openMenu(kSettings, kRowGrownUps); return;
+    }
+    if (row != kGrownEgg) eggArmed_ = false;
+    fillSettings();
   } else if (menuKind_ == kShowMenu) {
     hiddenCats_ ^= 1 << row;
     platform::saveSetting(kHiddenKey, hiddenCats_);
@@ -539,6 +597,7 @@ void App::menuPicked(int row) {
       case kRowClock: party_.setClock24(!info.clock24); break;
       case kRowFeatures: openMenu(kFeatures, 0); return;
       case kRowShowMenu: openMenu(kShowMenu, 0); return;
+      case kRowGrownUps: openMenu(kGate, 0); return;
       case kRowStart:
         startLast_ = !startLast_;
         platform::saveSetting(kStartLastKey, startLast_ ? 1 : 0);
@@ -561,6 +620,8 @@ void App::menuBack() {
     openMenu(kSettings, kRowFeatures);
   } else if (menuKind_ == kShowMenu) {
     openMenu(kSettings, kRowShowMenu);
+  } else if (menuKind_ == kGate || menuKind_ == kGrownUps) {
+    openMenu(kSettings, kRowGrownUps);
   } else {
     openMenu(kHome, homeRowOf(category_));
   }

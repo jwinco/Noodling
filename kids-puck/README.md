@@ -41,11 +41,11 @@ With Dusty:
 |---|---|
 | Click anywhere, five times | The egg cracks, hatches, and Dusty says hello to the watch's owner by name |
 | Drag back and forth over it | It purrs and blushes |
-| Click it, or anywhere that isn't a button | It purrs, or giggles "that tickles!" |
-| Click the red apple | It eats (a strawberry, a cookie, a moonbeam...) |
-| Click the blue water drop | It drinks: glug glug glug |
-| Click the green music note | It sings Jingle Bells or Twinkle Twinkle and dances |
-| Click the purple moon | It hums a lullaby, falls asleep and snores; the moon turns into a sun to wake it |
+| Click it, or anywhere that isn't a button | It purrs, or giggles "that tickles!", and hearts float up |
+| Click the red apple | A food flies to its mouth (a carrot, a cookie, a strawberry...) and it eats it in three crunchy bites. When it's full it shakes the food "no thank you" |
+| Click the blue water drop | A glass of water tips up to its mouth and drains: glug glug |
+| Click the green music note | It sings Jingle Bells or Twinkle Twinkle and dances, bouncing a ball on its head |
+| Click the purple moon | It hums a lullaby, a quilt pulls up to its chin, the moon and stars come out, and it snores; the moon button turns into a sun to wake it, and a sun rises |
 | Press S (shake) | It gets dizzy: swirly eyes, "whoa! wheee!" |
 | Play music near it | It dances |
 | Leave it in quiet | It dozes off |
@@ -55,13 +55,38 @@ that need is; a button bounces and its ring flashes when Dusty needs it.
 Taps don't have to be exact. Every so often Dusty says what it's thinking,
 out loud in its own babble.
 
+## How it grows
+
+| Stage | When | What changes |
+|---|---|---|
+| Egg | Until it's tapped five times | Cracks a little more with each tap |
+| Baby | Its first 6 hours | Small and round, big eyes, short antennae, no wings or legs yet, a high little voice |
+| Moth | From 6 hours to 3 days | Bigger, with wings (round eyespots), legs and longer feathery antennae |
+| Big Moth | From 3 days on | A bit bigger again, its fur turning silvery white, long antennae, a lower voice |
+
+It never dies. Left alone a long time it gets lonely ("I missed you!") and
+comes back with care. Time keeps counting while the watch is off.
+
+## If the watch gets wiped
+
+Updating from the loading page keeps Dusty (say no if it asks about
+erasing). If Dusty is ever lost anyway, open **Settings**, then
+**Grown-ups**, answer the sum, and set its **Stage** and **A day older**
+until it's back as it was. **Fill up** tops up everything, and **New egg**
+(tap it twice) starts again from an egg, for Christmas morning.
+
 ## See and hear it here
 
 - [Dusty's first day, with sound](previews/dusty/dusty-first-day.mp4): the
   egg hatching, stroking, a tickle, food, water, Jingle Bells, a shake and
   bedtime. The [same as a GIF](previews/dusty/dusty-first-day.gif), silent,
   and [Dusty grown up](previews/dusty/dusty-grown-up.gif), with wings.
-  Update 1's are in [previews/dusty/update-1/](previews/dusty/update-1/).
+  Earlier ones are in [update-1/](previews/dusty/update-1/) and
+  [update-2/](previews/dusty/update-2/).
+- [Growing up](previews/dusty/growing-up.png): baby, moth and big moth.
+  [Every food](previews/dusty/foods.png) and the glass.
+- [The grown-ups check](previews/menus/grown-ups-check.png) and
+  [the Grown-ups page](previews/menus/grown-ups-page.png).
 - [Every sound](previews/sounds/): each sound and song as an MP3, and
   [all of them in a row](previews/sounds/every-sound-in-a-row.mp3).
   [Babble](previews/sounds/babble-hello-bjorn-hello-artemis.mp3) is it
@@ -82,7 +107,7 @@ The watch starts on the clock. A tap opens the home menu:
 | **Silly** | Banana and Hot Dog |
 | **Bedtime** | Flashlight (a night light) and Breathe |
 | **Grown-ups** | Timers, Stopwatch, If Lost |
-| **Settings** | Brightness, and under Features: **Sounds** on or off, and **Loudness** (quiet, medium, loud) |
+| **Settings** | Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); **Grown-ups**, for Dusty's age |
 
 The secret Mega Banana is still there (B B A A B A on the clock).
 
@@ -124,6 +149,7 @@ From `pio run -e stopwatch` in `firmware/`:
 |---|---|---|
 | 1 (11 December 2026) | 22.9% | 27.8% |
 | 2 (11 December 2026) | 22.9% | 27.7% |
+| 3 (11 December 2026) | 22.9% | 28.1% |
 
 ## For builders
 
@@ -135,7 +161,8 @@ From `pio run -e stopwatch` in `firmware/`:
 - New here: `lib/fx_core/src/fx/sound.h` (the sounds, tested in
   `test/test_sound`), `src/app/Sound.h` (playing them), the speaker in
   `src/platform/` (`soundPlay` and friends; `platform_sim_sound.cpp` in the
-  simulator), and the kids' Dusty in `src/patterns/DustyPattern.cpp`.
+  simulator), the kids' Dusty in `src/patterns/DustyPattern.cpp`, and the
+  pictures of what it's given in `src/patterns/DustyProps.cpp`.
 - `tools/record-video.sh <pattern> [seconds] [out]` records a video with
   sound and a GIF; `tools/record-gif.sh` a GIF only;
   `tools/build-windows-sim.sh` the Windows simulator;

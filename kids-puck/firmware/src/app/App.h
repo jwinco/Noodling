@@ -154,6 +154,9 @@ class App {
   int hiddenCats_ = 0;         // menu groups hidden from home (Settings, Show in menu), a bit each
   int homeCats_[32] = {};      // the categories home lists, in order
   int homeCount_ = 0;
+  // The grown-ups check (update 3): a sum, and which row holds its answer.
+  int gateA_ = 7, gateB_ = 8, gateRow_ = 0;
+  bool eggArmed_ = false;  // "New egg" tapped once, waiting for the second tap
   bool hidden(int category) const;
   int homeRowOf(int category) const;
   bool brightnessFromMenu_ = false;
