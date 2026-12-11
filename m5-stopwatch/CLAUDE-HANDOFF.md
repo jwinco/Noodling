@@ -10,6 +10,12 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 46: badges out (11 December 2026)
+
+Team Celeste (114) and Dance Commander (116) are gone until better
+pictures come. Their numbers now hold Dragon Piggy and Laser Piggy and go
+out on the crew radio as 27 and 2.
+
 ## Update 45: Dragon Piggy, TAP friend build (11 December 2026)
 
 Our patterns 114 to 116 are a Dragon Piggy group (Team Celeste, Dragon

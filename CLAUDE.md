@@ -389,16 +389,18 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `Molly-Puck-Simulator-Windows.zip`. Every full build has Settings,
   Background (colours behind the clock and menus; light shows stay black).
   Saved hidden groups: "hideCats4" (friends) and "hideCatsM" (Molly). New
-  things just for her go behind `TOTEM_MOLLY`. Coming next (update 46):
+  things just for her go behind `TOTEM_MOLLY`. Coming next (update 47):
   her own Meditate (1 to 60 min, prompt on screen, hold to finish and
   record, chime and glow, streak and total minutes, 60 bpm living art
   glow); friends keep the original Meditate. Notes: the owner is still
   thinking.
-- **Dragon Piggy** (update 45, for the owner's friend Celeste): Team
-  Celeste (114), Dragon Piggy (115) and Dance Commander (116) in
-  `src/patterns/celeste/`, last group in the menu, in every full build
-  (B14, TAP and Molly's). Ranks are `fx/badge.h` (tested). Crew radio:
-  12, 27, 14. Her pictures (`m5-stopwatch/art/originals/celeste/`) are
+- **Dragon Piggy** (update 45, for the owner's friend Celeste): Dragon
+  Piggy (115) in `src/patterns/celeste/`, last group in the menu, in every
+  full build (B14, TAP and Molly's). Crew radio 27. Team Celeste (114) and
+  Dance Commander (116, ranks in `fx/badge.h`) were taken out in update 46
+  (the owner will have ChatGPT make better pictures for them; the code is
+  in commit d808738); their numbers are stand-ins (Dragon Piggy, Laser
+  Piggy; crew 27, 2). Her pictures (`m5-stopwatch/art/originals/celeste/`) are
   living art 117 to 120 (`celesteRecipe(i)`, crew 2, 10, 14, 9); squares
   made by `art/updated/celeste/make_squares.py`; very bright pictures need
   `gain` about 0.78 or the beat swell whites them out. Add new ones here. **Builds renamed**: the full build is the **B14 friend build**
@@ -590,3 +592,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | Gallery and 18 living art pieces from ChatGPT's atlases (update 43); visualizers 12.1% / 12.9% | 29.2% | 51.8% |
 | 2026-12-11 | Molly's edition: her shows only in her build, Background setting (update 44); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 51.8% | 26.0% | 49.0% |
 | 2026-12-11 | Dragon Piggy for Celeste, TAP friend build, installer build info (update 45); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.6%; TAP as B14 | 26.0% | 55.8% |
+| 2026-12-11 | Team Celeste and Dance Commander taken out (update 46); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.4%; TAP as B14 | 26.0% | 55.7% |

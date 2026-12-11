@@ -302,17 +302,18 @@ More living art (update 43): twelve photographic pieces ChatGPT made on its own 
 
 ### Dragon Piggy
 
-For our friend Celeste (update 45): two badges and the piggy herself, on
-the beat, in every full build (B14, TAP and Molly's). The badges and the
-piggy are original drawings; the four living art pieces are pictures the
+For our friend Celeste (update 45): the piggy herself and four pictures as
+living art, on the beat, in every full build (B14, TAP and Molly's). The
+piggy is an original drawing; the four living art pieces are pictures the
 owner gave us for her ([art/originals/celeste/](art/originals/celeste/),
-squared on black in [art/updated/celeste/](art/updated/celeste/)).
+squared on black in [art/updated/celeste/](art/updated/celeste/)). The
+Team Celeste and Dance Commander badges were taken out in update 46, to be
+redone from better pictures; their previews are kept in
+[previews/celeste/removed-update-46/](previews/celeste/removed-update-46/).
 
 | # | Pattern | What it does |
 |---|---|---|
 | 115 | [Dragon Piggy](previews/celeste/115-dragon-piggy.gif) | A round pink piglet with little horns, bat wings that flap steadily and a spiky tail that wags. She hops on each kick and snorts puffs of fire, a big burst every fourth beat; the fire changes colour every 16 beats (orange, blue, pink, green). She blinks and looks about, and embers drift in quiet music. |
-| 114 | [Team Celeste](previews/celeste/114-team-celeste.gif) | A round embroidered patch: a gold star that swells on the beat with rays bursting behind it, a celeste-blue ribbon reading CELESTE, and stitches round the rim lit in a chase that jumps on each kick. New colours every 16 beats. |
-| 116 | [Dance Commander](previews/celeste/116-dance-commander.gif) | A military medal on a striped ribbon, swinging gently. A glint runs round its eight points on each kick. Every 16 beats you're promoted, Cadet to General and then Dance Commander: the medal's stars and the ribbon's chevrons count up, the rank shows in the middle, and confetti flies. |
 | 117 | [Laser Piggy](previews/celeste/117-laser-piggy.gif) | Living art: a purple dragon pig shooting rainbow lasers under a disco ball, swaying gently from the ball; light runs out from the middle on each kick and sparkles twinkle. |
 | 118 | [Fight For Love](previews/celeste/118-fight-for-love.gif) | Living art: Celeste dancing in a web of golden light; the light lines ripple out on each kick and gold sparks fly outward. |
 | 119 | [Laser Halo](previews/celeste/119-laser-halo.gif) | Living art: Celeste in shades and a fur coat under a halo of lasers; the rays ripple out on the kick and the sequins sparkle. |
@@ -365,7 +366,7 @@ clock; Settings can make it start on the last app instead.
 | Utilities | Flashlight, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard |
 | Boise | Boise Arrivals, Gate B14 |
-| Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Dance Commander, and her living art: Laser Piggy, Fight For Love, Laser Halo, Shades Duo (update 45) |
+| Dragon Piggy | For Celeste: Dragon Piggy and her living art: Laser Piggy, Fight For Love, Laser Halo, Shades Duo (update 45; badges out in 46) |
 | Settings | See below |
 
 ### Settings

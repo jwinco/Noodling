@@ -15,6 +15,39 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 46 - 11 December 2026: the two badges come out for now
+
+Guide: [guide-history/Party-Puck-Guide-update-46.pdf](guide-history/Party-Puck-Guide-update-46.pdf)
+
+The owner: "You can remove the dance commander and team Celeste ones - I'll
+have to have gpt do better images for you to work with." Molly's Meditate
+moves to update 47.
+
+**New**
+- Nothing new.
+
+**Changed**
+- **Team Celeste** (114) and **Dance Commander** (116) are out of the
+  Dragon Piggy group and out of the code, with the dance ranks
+  (`fx/badge.h`) and their 5 tests. They're in git (commit d808738) if
+  wanted, and their previews are kept in `previews/celeste/removed-update-46/`.
+  The group is now Dragon Piggy, Laser Piggy, Fight For Love, Laser Halo
+  and Shades Duo.
+- Numbers 114 and 116 now hold Dragon Piggy and Laser Piggy, so 117 to
+  120 keep their numbers; on the crew radio they go out as Banana and
+  Disco Ball.
+- `art/originals/celeste/README.md` asks for the badge pictures.
+- The guide's page 2 and its Dragon Piggy picture match.
+- Storage: B14 friend build 26.0% RAM (85,132 bytes), 55.7% flash
+  (3,649,243 bytes); TAP the same; visualizers 12.0% / 12.6% (unchanged);
+  Molly's edition 29.3% / 58.4%. 401 of 401 tests passed (5 fewer: the
+  rank tests went with Dance Commander).
+
+**Fixed**
+- Nothing broken was fixed in this update.
+
+---
+
 ## Update 45 - 11 December 2026: Dragon Piggy, and the installer pages say what they hold
 
 Guide: [guide-history/Party-Puck-Guide-update-45.pdf](guide-history/Party-Puck-Guide-update-45.pdf)

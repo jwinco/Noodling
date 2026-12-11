@@ -94,9 +94,9 @@ Sesh), Festival (Set Times, Tally), Utilities (Flashlight, Timers,
 Stopwatch), Wellness (Breathe, Meditate, Ear Guard) and Boise.
 Previews of each are in the [README](README.md#visualizers-only).
 Settings, Background puts a colour behind the clock and menus (update 44).
-Dragon Piggy (update 45) is Celeste's group: Dragon Piggy, the Team
-Celeste badge, the Dance Commander badge and four living art pictures
-(Laser Piggy, Fight For Love, Laser Halo, Shades Duo), all on the beat.
+Dragon Piggy (update 45) is Celeste's group: Dragon Piggy and four living
+art pictures (Laser Piggy, Fight For Love, Laser Halo, Shades Duo), all on
+the beat.
 Molly's own shows are only on her watch, in her edition.
 
 With **just the visualizers**, B is the next pattern, A the previous, and

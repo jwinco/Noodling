@@ -5,29 +5,11 @@
 #include "fx/beat.h"
 #include "patterns/Pattern.h"
 
-// The Dragon Piggy series (update 45), for the owner's friend Celeste: two
-// badges and the piggy herself, all on the beat, on black. Original
-// drawings made from plain shapes. In every full build (B14, TAP and
+// The Dragon Piggy series (update 45), for the owner's friend Celeste: the
+// piggy herself, on the beat, on black, an original drawing made from plain
+// shapes. (Update 46 took out the Team Celeste and Dance Commander badges,
+// 114 and 116, to be redone from pictures; they are in git, commit d808738.) In every full build (B14, TAP and
 // Molly's), not the visualizers build.
-
-// Team Celeste (114): a round embroidered patch. Its stitched rim lights
-// in a chase that jumps on each kick, a gold star swells on the beat with
-// rays bursting behind it, and a ribbon across it reads CELESTE. New
-// colours ease in every 16 beats.
-class TeamCelestePattern : public Pattern {
- public:
-  const char* name() const override { return "Team Celeste"; }
-  bool usesAudio() const override { return true; }
-  void begin(int width, int height) override;
-  void render(M5Canvas& canvas, const FrameInfo& frame) override;
-
- private:
-  fx::BeatTracker beat_;
-  float turn_ = 0.0f;   // the rim and star turn slowly, always at one speed
-  float chase_ = 0.0f;  // the lit stitch
-  float hue_ = 0.85f;
-  float time_ = 0.0f;
-};
 
 // Dragon Piggy (115): a round pink piglet with little horns and bat wings
 // that flap steadily. She bounces on each kick and snorts puffs of fire
@@ -55,32 +37,4 @@ class DragonPiggyPattern : public Pattern {
   float time_ = 0.0f;
   float palette_ = 0.0f;  // eased towards the current fire colour
   uint32_t seed_ = 1;
-};
-
-// Dance Commander (116): a military medal. A striped ribbon hangs it, an
-// eight-pointed star swings gently (always at one speed), a glint runs round
-// its points on each kick, and the wearer is promoted every 16 beats from
-// Cadet to Dance Commander (fx/badge.h): stars on the medal and chevrons on
-// the ribbon count up, the rank shows in the middle, and confetti flies at
-// each promotion.
-class DanceCommanderPattern : public Pattern {
- public:
-  const char* name() const override { return "Dance Commander"; }
-  bool usesAudio() const override { return true; }
-  void begin(int width, int height) override;
-  void render(M5Canvas& canvas, const FrameInfo& frame) override;
-
- private:
-  static constexpr int kConfetti = 60;
-  struct Bit {
-    float x, y, vx, vy, life, hue;
-  };
-
-  fx::BeatTracker beat_;
-  Bit confetti_[kConfetti] = {};
-  float time_ = 0.0f;
-  float glint_ = 0.0f;   // where the glint is round the star, in points
-  float promoted_ = 0.0f;  // seconds since the last promotion
-  int rank_ = 0;
-  uint32_t seed_ = 7;
 };
