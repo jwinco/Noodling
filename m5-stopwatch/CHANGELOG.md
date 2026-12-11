@@ -41,6 +41,12 @@ and fixes one way it could get stuck.
   comes back.
 - The watch no longer saves the flight Wi-Fi network in a way that could
   make it rejoin on its own and pull the crew radio off its channel.
+- Phone page: Timers is under Utilities now (it said Festival), and the Crew
+  card explains that watches find each other by radio with no pairing, and
+  points to the radio check. Every button on the page was checked against
+  this build: the page was run in a browser with a pretend watch, all 61
+  lines it sent were played into the simulator, and the watch took every
+  one with no errors.
 
 ---
 

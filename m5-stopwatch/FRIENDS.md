@@ -131,8 +131,12 @@ right. Settings, Features, **New Year countdown** turns the takeover off.
 
 Everyone in your crew types the **same crew code** on the phone page (it
 starts as **B14**, so if you all leave it alone, you're already a crew).
-The watches talk to each other directly, with no Wi-Fi or phone signal
-needed.
+The watches talk to each other directly, over their own radio, with no
+pairing, Wi-Fi or phone signal needed. Crew messages (Settings, Features)
+must be on, as it is to start with. If friends don't show up, open
+**Crew**: under "Looking for the crew..." it shows your code and what the
+radio hears ("Heard nothing" means the radios aren't reaching each other;
+"from a different code" means the codes don't match).
 
 - **Find each other:** pick the **Crew** pattern. Friends' names show on a
   radar, nearer the middle the closer they are. The radio can tell how near,
