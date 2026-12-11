@@ -389,11 +389,25 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `Molly-Puck-Simulator-Windows.zip`. Every full build has Settings,
   Background (colours behind the clock and menus; light shows stay black).
   Saved hidden groups: "hideCats4" (friends) and "hideCatsM" (Molly). New
-  things just for her go behind `TOTEM_MOLLY`. Coming next (update 45):
+  things just for her go behind `TOTEM_MOLLY`. Coming next (update 46):
   her own Meditate (1 to 60 min, prompt on screen, hold to finish and
   record, chime and glow, streak and total minutes, 60 bpm living art
   glow); friends keep the original Meditate. Notes: the owner is still
   thinking.
+- **Dragon Piggy** (update 45, for the owner's friend Celeste): Team
+  Celeste (114), Dragon Piggy (115) and Dance Commander (116) in
+  `src/patterns/celeste/`, last group in the menu, in every full build
+  (B14, TAP and Molly's). Ranks are `fx/badge.h` (tested). Crew radio:
+  12, 27, 14. Her pictures (`m5-stopwatch/art/originals/celeste/`) are
+  living art 117 to 120 (`celesteRecipe(i)`, crew 2, 10, 14, 9); squares
+  made by `art/updated/celeste/make_squares.py`; very bright pictures need
+  `gain` about 0.78 or the beat swell whites them out. Add new ones here. **Builds renamed**: the full build is the **B14 friend build**
+  (`PARTY_PUCK_EDITION` in `Version.h`), and the **TAP friend build**
+  (`-DTOTEM_TAP`, `stopwatch-tap`, `sim-tap`) is the same firmware under
+  its own name for other folks, installer `web/tap/`, manifest
+  `manifest-tap.json`. Every installer page shows a build box
+  (`web/build-info.js` reading `build-info.json`, which CI writes with the
+  guide copied to `web/guide/`).
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
   `sim-visualizers`) is just patterns 0 to 30 with flat B/A cycling, no
   menus and no `Party` (`FrameInfo::party` is null there, so light shows 0
@@ -575,3 +589,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | Holiday (Holly, Candle), Snowman Globe physics (update 42); visualizers 12.1% / 12.9% | 29.0% | 42.6% |
 | 2026-12-11 | Gallery and 18 living art pieces from ChatGPT's atlases (update 43); visualizers 12.1% / 12.9% | 29.2% | 51.8% |
 | 2026-12-11 | Molly's edition: her shows only in her build, Background setting (update 44); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 51.8% | 26.0% | 49.0% |
+| 2026-12-11 | Dragon Piggy for Celeste, TAP friend build, installer build info (update 45); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.6%; TAP as B14 | 26.0% | 55.8% |

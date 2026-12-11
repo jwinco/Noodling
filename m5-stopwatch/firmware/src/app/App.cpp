@@ -521,7 +521,7 @@ void App::fillSettings() {
 #ifdef TOTEM_MOLLY
   menu_.setItem(kRowAbout, "About", "Made for Molly, on Justin's Stopwatch", 0.48f);
 #else
-  menu_.setItem(kRowAbout, "About", "Boise B14 Party Puck, on Justin's Stopwatch", 0.83f);
+  menu_.setItem(kRowAbout, "About", PARTY_PUCK_EDITION ", on Justin's Stopwatch", 0.83f);
 #endif
 }
 
@@ -941,10 +941,8 @@ void App::update() {
     os::drawWelcome(canvas_, welcomeFor_,
 #ifdef TOTEM_VISUALIZERS_ONLY
                     "Light shows - " PARTY_PUCK_UPDATE_TEXT,
-#elif defined(TOTEM_MOLLY)
-                    PARTY_PUCK_EDITION " - " PARTY_PUCK_UPDATE_TEXT,
 #else
-                    PARTY_PUCK_UPDATE_TEXT,
+                    PARTY_PUCK_EDITION " - " PARTY_PUCK_UPDATE_TEXT,
 #endif
                     welcomeLines_, welcomeCount_);
     platform::present(canvas_);

@@ -4,6 +4,13 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 45: the Dragon Piggy group was put last in `allCategories()` so the
+  saved Show in menu bits needed no move (a new last bit reads as shown).
+  The installer pages' build details come from CI at publish time, not from
+  the firmware: `build-info.json` (UTC build time, update from `Version.h`,
+  the newest changelog headings); the page shows the time in the viewer's
+  own zone. Fire that fades by darkening goes brown in RGB565; the piggy's
+  puffs keep their brightness and shrink away instead.
 - Update 44: Molly's edition is `TOTEM_MOLLY` on top of the full build.
   To keep crew radio numbers and categories the same in every full build,
   the friends' pattern list keeps Molly's slots and points them at an

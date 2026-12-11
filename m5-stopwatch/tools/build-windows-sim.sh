@@ -6,7 +6,7 @@
 #
 # Run from the m5-stopwatch folder, on Linux. Writes three zips to
 # windows-simulator/:
-#   Stopwatch-Simulator-Windows.zip    the full build, Totem OS: the clock,
+#   Stopwatch-Simulator-Windows.zip    the B14 friend build (the full Party Puck): the clock,
 #                                      menus, Settings, apps and light shows
 #   Stopwatch-Visualizers-Windows.zip  just the light shows
 #   Molly-Puck-Simulator-Windows.zip   Molly's edition (update 44)
@@ -101,9 +101,10 @@ Double-click \"Start with drum loop\" to have it play its own drum beat.
 Double-click \"Stopwatch Simulator\" to have it listen to your microphone.
 Close the window to quit."
 
-build windows-simulator/Stopwatch-Simulator-Windows.zip "Stopwatch Simulator" "Totem OS Simulator for Windows
+build windows-simulator/Stopwatch-Simulator-Windows.zip "Stopwatch Simulator" "Party Puck Simulator for Windows: the B14 friend build
 
-The full M5Stack StopWatch build, Totem OS, running on your PC: the clock,
+The full Party Puck build (the B14 friend build; the TAP friend build is
+the same), running on your PC: the clock,
 the menus, Settings, the apps and every light show. $credit
 
 The arrow keys are the watch's two buttons (Right is B, Left is A).

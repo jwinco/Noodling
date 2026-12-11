@@ -17,6 +17,9 @@
   .note { color: #9fb4b6; font-size: 15px; }
   esp-web-install-button button { font: 17px Georgia, serif; font-weight: 700; border: 0; border-radius: 22px;
     padding: 14px 26px; background: var(--teal); color: #032; }
+  .build { border: 1px solid #1d3a3a; border-radius: 16px; padding: 6px 18px; margin: 16px 0; font-size: 15px; color: #b9cccc; }
+  .build ul { padding-left: 20px; } .build li { margin: 4px 0; }
+  .build a, a { color: var(--teal); }
 </style>
 </head>
 <body>
@@ -31,6 +34,7 @@
     plain colour (Settings, Background).</li>
   <li>A clock that shows tonight's moon and its name.</li>
 </ul>
+<div class="build"><h2>This version</h2><div id="buildinfo" data-root="../"><p>Loading the build details...</p></div></div>
 <div class="pick">
   <esp-web-install-button manifest="../install/manifest-molly.json">
     <button slot="activate">Install Molly's Party Puck</button>
@@ -48,5 +52,6 @@
 </ol>
 <p>Then open the <a href="../phone/">phone remote</a> on your phone to set the time, your name and your crew.</p>
 <p class="note">Built on Justin Belcher's Stopwatch firmware (github.com/jkbelcher/Stopwatch, MIT licence).</p>
+<script src="../build-info.js"></script>
 </body>
 </html>

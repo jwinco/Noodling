@@ -23,6 +23,10 @@
 #include "patterns/art/assets/grill_dog.h"
 #include "patterns/art/assets/ornament.h"
 #include "patterns/art/assets/fireplace.h"
+#include "patterns/art/assets/laser_piggy.h"
+#include "patterns/art/assets/fight_for_love.h"
+#include "patterns/art/assets/laser_halo.h"
+#include "patterns/art/assets/shades_duo.h"
 #ifdef TOTEM_MOLLY  // Molly's pieces are in her edition only (update 44)
 #include "patterns/art/assets/moon.h"
 #include "patterns/art/assets/rose_petal.h"
@@ -115,6 +119,21 @@ const ArtRecipe kOrnament = {
 const ArtRecipe kFireplace = {
     "Fireplace", kArtFireplace, kArtFireplaceSize, Flow::Upward, Sparks::Rise, 0.07f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
     {AS_PAINTED, {1.15f, 0.95f, 0.85f}, {1.08f, 0.88f, 1.15f}, {1.15f, 1.02f, 0.85f}}, Warp::Flame, 3.0f, 0.0f, 0.3f, true};
+// Update 45: Celeste's pictures, from the owner (art/originals/celeste/),
+// squared on black. Faces are kept still: the light moves round them.
+const ArtRecipe kLaserPiggy = {
+    "Laser Piggy", kArtLaserPiggy, kArtLaserPiggySize, Flow::Outward, Sparks::Twinkle, 0.8f, 0.0f, 0.0f, 0.02f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.1f, 0.88f, 1.18f}, {0.88f, 1.02f, 1.2f}, {1.15f, 0.95f, 1.0f}}, Warp::Swing, 0.05f, 0.0f, 0.0f};
+const ArtRecipe kFightForLove = {
+    "Fight For Love", kArtFightForLove, kArtFightForLoveSize, Flow::Outward, Sparks::Radiate, 0.1f, 0.0f, 0.0f, 0.012f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.08f, 0.92f, 1.12f}, {1.12f, 1.0f, 0.88f}, {1.0f, 0.9f, 1.15f}}, Warp::Ripple, 0.03f, 0.0f, 0.0f, false, 0.0f, 0.78f};
+const ArtRecipe kLaserHalo = {
+    "Laser Halo", kArtLaserHalo, kArtLaserHaloSize, Flow::Outward, Sparks::Radiate, 0.85f, 0.0f, 0.0f, 0.012f, 0.0f, 0.0f,
+    {AS_PAINTED, {0.92f, 1.0f, 1.15f}, {1.12f, 0.9f, 1.05f}, {1.1f, 1.04f, 0.9f}}, Warp::Ripple, 0.025f, 0.0f, 0.0f, false, 0.0f, 0.78f};
+const ArtRecipe kShadesDuo = {
+    "Shades Duo", kArtShadesDuo, kArtShadesDuoSize, Flow::Around, Sparks::Twinkle, 0.55f, 0.0f, 0.0f, 0.012f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.1f, 0.9f, 1.1f}, {0.9f, 1.02f, 1.15f}, {1.12f, 1.0f, 0.9f}}, Warp::Ripple, 0.025f, 0.0f, 0.0f, false, 0.0f, 0.9f};
+
 #ifdef TOTEM_MOLLY
 const ArtRecipe kMoon = {
     "Moon", kArtMoon, kArtMoonSize, Flow::Around, Sparks::Twinkle, 0.6f, 0.015f, 0.0f, 0.012f, 0.0f, 0.0f,
@@ -161,6 +180,11 @@ const ArtRecipe& galleryRecipe(int i) {
                                           &kMoon, &kRosePetal, &kOrchidPetal, &kTealSlate
 #endif
   };
+  return *kAll[i];
+}
+
+const ArtRecipe& celesteRecipe(int i) {
+  static const ArtRecipe* const kAll[kCelestePieces] = {&kLaserPiggy, &kFightForLove, &kLaserHalo, &kShadesDuo};
   return *kAll[i];
 }
 

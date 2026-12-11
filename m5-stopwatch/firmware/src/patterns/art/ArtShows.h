@@ -19,6 +19,11 @@ extern ArtPattern sacredLotusArt;
 constexpr int kGalleryPieces = 18;
 const ArtRecipe& galleryRecipe(int i);
 
+// Update 45: Celeste's pictures as living art, patterns 117 to 120, in the
+// Dragon Piggy group of every full build.
+constexpr int kCelestePieces = 4;
+const ArtRecipe& celesteRecipe(int i);
+
 #ifdef TOTEM_MOLLY
 // Molly's living art backgrounds for her menus and clock (update 44):
 // Moon, Teal Slate, Orchid Petal and Rose Petal, calm and dimmed.

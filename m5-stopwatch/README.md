@@ -27,7 +27,8 @@ and [guide-history/](guide-history/) keeps the guide as it was at each one.
 | You want | Go to | Download for Windows | Put on the watch |
 |---|---|---|---|
 | **Just the visualizers**: beat-reactive light shows, nothing else | [Visualizers only](#visualizers-only) | [Stopwatch-Visualizers-Windows.zip](windows-simulator/Stopwatch-Visualizers-Windows.zip) | Installer, "Install the visualizers" |
-| **The full build**: clock, menus, settings, apps, light shows and party tools | [Party Puck](#party-puck-the-full-build) | [Stopwatch-Simulator-Windows.zip](windows-simulator/Stopwatch-Simulator-Windows.zip) | Installer, "Install Party Puck" |
+| **The B14 friend build** (the full Party Puck): clock, menus, settings, apps, light shows and party tools | [B14 friend build](#b14-friend-build-the-full-party-puck) | [Stopwatch-Simulator-Windows.zip](windows-simulator/Stopwatch-Simulator-Windows.zip) | Installer, "Install the B14 friend build" |
+| **The TAP friend build**: the same, under its own name, for another group of friends | [TAP friend build](#tap-friend-build) | (use the B14 one: it's the same) | Its own page, /tap/ on the friends' website |
 | **Molly's own edition**: the full build plus her shows, colours and living art backgrounds | [Molly's edition](#mollys-edition) | [Molly-Puck-Simulator-Windows.zip](windows-simulator/Molly-Puck-Simulator-Windows.zip) | Her own page, /molly/ on the friends' website |
 | **To build or change it** | [For builders](#for-builders) | | `pio run -e stopwatch -t upload` |
 
@@ -123,7 +124,9 @@ the mic. To check the mic itself, go to VU Meter (press Right 3 times) and
 talk: its bars move with any sound. If they don't, turn on Settings >
 Privacy > Microphone > "Allow desktop apps to access your microphone".
 
-## Party Puck (the full build)
+## B14 friend build (the full Party Puck)
+
+(Called simply the full build until update 45.)
 
 Everything above, organised into menus, plus a clock, settings, Molly's
 breathing and meditation apps, the party tools, crew messages and a help
@@ -297,6 +300,24 @@ More living art (update 43): twelve photographic pieces ChatGPT made on its own 
 | 106 | [Mirror Ball](previews/gallery/106-mirror-ball.gif) | A purple and teal mirror ball swinging gently, its tiles twinkling. |
 | 107 | [Grill Dog](previews/gallery/107-grill-dog.gif) | A grilled hot dog in its bun, bobbing, light rippling out on the kick. |
 
+### Dragon Piggy
+
+For our friend Celeste (update 45): two badges and the piggy herself, on
+the beat, in every full build (B14, TAP and Molly's). The badges and the
+piggy are original drawings; the four living art pieces are pictures the
+owner gave us for her ([art/originals/celeste/](art/originals/celeste/),
+squared on black in [art/updated/celeste/](art/updated/celeste/)).
+
+| # | Pattern | What it does |
+|---|---|---|
+| 115 | [Dragon Piggy](previews/celeste/115-dragon-piggy.gif) | A round pink piglet with little horns, bat wings that flap steadily and a spiky tail that wags. She hops on each kick and snorts puffs of fire, a big burst every fourth beat; the fire changes colour every 16 beats (orange, blue, pink, green). She blinks and looks about, and embers drift in quiet music. |
+| 114 | [Team Celeste](previews/celeste/114-team-celeste.gif) | A round embroidered patch: a gold star that swells on the beat with rays bursting behind it, a celeste-blue ribbon reading CELESTE, and stitches round the rim lit in a chase that jumps on each kick. New colours every 16 beats. |
+| 116 | [Dance Commander](previews/celeste/116-dance-commander.gif) | A military medal on a striped ribbon, swinging gently. A glint runs round its eight points on each kick. Every 16 beats you're promoted, Cadet to General and then Dance Commander: the medal's stars and the ribbon's chevrons count up, the rank shows in the middle, and confetti flies. |
+| 117 | [Laser Piggy](previews/celeste/117-laser-piggy.gif) | Living art: a purple dragon pig shooting rainbow lasers under a disco ball, swaying gently from the ball; light runs out from the middle on each kick and sparkles twinkle. |
+| 118 | [Fight For Love](previews/celeste/118-fight-for-love.gif) | Living art: Celeste dancing in a web of golden light; the light lines ripple out on each kick and gold sparks fly outward. |
+| 119 | [Laser Halo](previews/celeste/119-laser-halo.gif) | Living art: Celeste in shades and a fur coat under a halo of lasers; the rays ripple out on the kick and the sequins sparkle. |
+| 120 | [Shades Duo](previews/celeste/120-shades-duo.gif) | Living art: Celeste and a friend in party shades on a burst of colour rays; light sweeps round the rays with the beat. |
+
 ### ChatGPT's Takes (no longer in the menu)
 
 ChatGPT's own code, added so it could be compared with Claude's. The owner
@@ -344,6 +365,7 @@ clock; Settings can make it start on the last app instead.
 | Utilities | Flashlight, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard |
 | Boise | Boise Arrivals, Gate B14 |
+| Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Dance Commander, and her living art: Laser Piggy, Fight For Love, Laser Halo, Shades Duo (update 45) |
 | Settings | See below |
 
 ### Settings
@@ -545,6 +567,18 @@ and a click is a tap. In the simulator a pretend crew (Molly and Justin) is
 always near. Press both arrow keys together for two seconds for the help
 button.
 
+## TAP friend build
+
+A copy of the B14 friend build for another group of friends (update 45):
+the same shows and features, called "TAP friend build" on the welcome and in
+About, with its own installer page, `/tap/` on the friends' website
+(`web/tap/`). Anything made just for them goes behind `TOTEM_TAP`. Build it
+with `pio run -e stopwatch-tap` (simulator: `sim-tap`).
+
+Every installer page (B14, TAP, Molly's) links the latest guide and shows
+when its firmware was built, the update number and the last few updates;
+the website's build writes those into `web/build-info.json` as it publishes.
+
 ## Molly's edition
 
 The Party Puck began as a Christmas present for Molly. Since update 44 she
@@ -615,12 +649,12 @@ frame rate. Healing Aura's touch can't show in a preview.
 "Add two marble maze levels". Everything after that is new here, so his
 original code can always be recovered.
 
-### The two builds
+### The builds
 
-| | Party Puck | Visualizers only | Molly's edition |
-|---|---|---|---|
-| Watch | `pio run -e stopwatch` | `pio run -e stopwatch-visualizers` | `pio run -e stopwatch-molly` |
-| Simulator | `pio run -e sim -t exec` | `pio run -e sim-visualizers -t exec` | `pio run -e sim-molly -t exec` |
+| | B14 friend build | TAP friend build | Visualizers only | Molly's edition |
+|---|---|---|---|---|
+| Watch | `pio run -e stopwatch` | `pio run -e stopwatch-tap` | `pio run -e stopwatch-visualizers` | `pio run -e stopwatch-molly` |
+| Simulator | `pio run -e sim -t exec` | `pio run -e sim-tap -t exec` | `pio run -e sim-visualizers -t exec` | `pio run -e sim-molly -t exec` |
 
 Molly's edition is the full build with `TOTEM_MOLLY` set (update 44): her
 shows, colours and backgrounds; everyone else's builds leave her shows out.

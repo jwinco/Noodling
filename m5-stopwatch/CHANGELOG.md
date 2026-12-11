@@ -15,6 +15,68 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 45 - 11 December 2026: Dragon Piggy, and the installer pages say what they hold
+
+Guide: [guide-history/Party-Puck-Guide-update-45.pdf](guide-history/Party-Puck-Guide-update-45.pdf)
+
+The owner asked for a "dragon piggy" badge series for their friend Celeste,
+build details and the guide on every installer page, the full build to be
+called the B14 friend build, and a copy of it for other folks: the TAP
+friend build. Molly's Meditate moves to update 46.
+
+**New**
+- **Dragon Piggy**, a menu group for Celeste, in every full build (B14, TAP
+  and Molly's), last in the menu so saved choices stay put:
+  - **Dragon Piggy** (115): a pink piglet with horns, bat wings that flap
+    steadily and a wagging spiky tail; she hops on each kick and snorts
+    fire, a big burst every fourth beat, the fire's colour changing every
+    16 beats; she blinks and looks about; embers drift in quiet music.
+  - **Team Celeste** (114): a round embroidered patch, a gold star that
+    swells on the beat with rays bursting behind it, a celeste-blue ribbon
+    reading CELESTE, stitches chasing round the rim and jumping on the kick.
+  - **Dance Commander** (116): a medal on a striped ribbon, swinging gently;
+    a glint runs round its points on each kick, and every 16 beats you are
+    promoted (Cadet, Corporal, Sergeant, Lieutenant, Captain, Major,
+    Colonel, General, Dance Commander), with stars, chevrons and confetti.
+    The ranks are `fx/badge.h`, with 5 new tests.
+  - Four of Celeste's pictures from the owner as living art, on the beat:
+    **Laser Piggy** (117, a purple dragon pig with rainbow lasers, swaying
+    from the disco ball), **Fight For Love** (118, Celeste dancing in
+    golden light that ripples out on the kick), **Laser Halo** (119,
+    Celeste in shades under a laser halo) and **Shades Duo** (120, Celeste
+    and a friend on a burst of rays, light sweeping round). Each is
+    squared on black with soft edges (`art/updated/celeste/`); the two
+    brightest are drawn at 78% so the beat swell doesn't white them out.
+    About 430 KB of flash.
+  - On the crew radio they go out as Beat Fireworks, Banana and Laser Fan,
+    and the pictures as Disco Ball, Mandala, Laser Fan and Warp Tunnel.
+- `art/originals/celeste/` holds Celeste's pictures as received, with how
+  to add more.
+- **The TAP friend build** (`stopwatch-tap`, `sim-tap`, `TOTEM_TAP`): a copy
+  of the B14 friend build under its own name, with its own installer page,
+  `web/tap/` (/tap/ on the friends' website). CI builds it and writes
+  `manifest-tap.json`.
+- **Every installer page** (B14, TAP, Molly's) links the latest guide and
+  shows when its firmware was built (in your own time), the update number,
+  the version (commit), and the last six updates, with links to the full
+  change history and older guides. The website's build copies the guide in
+  and writes `build-info.json`; `web/build-info.js` shows it.
+
+**Changed**
+- The full build is now called the **B14 friend build**: on the welcome
+  ("B14 friend build - Update 45"), in About, on its installer page, in
+  the README, the guide, FRIENDS.md and the Windows simulator's read-me.
+  Its file names (`stopwatch`, `Stopwatch-Simulator-Windows.zip`) stay.
+- The guide's page 2 drops update 43 and 42 for room.
+- Storage: B14 friend build 26.0% RAM (85,164 bytes), 55.8% flash
+  (3,657,319 bytes); TAP the same; visualizers 12.0% / 12.6% (unchanged);
+  Molly's edition 29.3% / 58.6%. 406 of 406 tests passed.
+
+**Fixed**
+- Nothing broken was fixed in this update.
+
+---
+
 ## Update 44 - 11 December 2026: Molly's own edition
 
 Guide: [guide-history/Party-Puck-Guide-update-44.pdf](guide-history/Party-Puck-Guide-update-44.pdf)

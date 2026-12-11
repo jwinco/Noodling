@@ -10,6 +10,17 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 45: Dragon Piggy, TAP friend build (11 December 2026)
+
+Our patterns 114 to 116 are a Dragon Piggy group (Team Celeste, Dragon
+Piggy, Dance Commander), sent on the crew radio as 12, 27 and 14, and 117
+to 120 are the owner's pictures of Celeste as living art (Laser Piggy,
+Fight For Love, Laser Halo, Shades Duo), sent as 2, 10, 14 and 9. Our full
+build is now called the B14 friend build, and a copy, the TAP friend build
+(`TOTEM_TAP`), has its own installer page. The installer pages read a
+`build-info.json` our CI writes (build time, update, last changes): an idea
+you could use too.
+
 ## Update 44: Molly's edition (11 December 2026)
 
 A third build, `stopwatch-molly` (`TOTEM_MOLLY`): the full build plus

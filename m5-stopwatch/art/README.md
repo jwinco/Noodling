@@ -11,6 +11,8 @@ what to use. Nothing here is deleted when a newer version arrives.
     the previews it rendered.
   - `chatgpt-artwork-atlases-2026-12-09/`: ChatGPT's five artwork sheets
     from its branch (commit 629f184), and its README for them.
+  - `celeste/`: the owner's pictures for Celeste's Dragon Piggy group
+    (update 45), as received.
   - `holiday/`: where the owner puts ChatGPT's holiday paintings (its
     README holds the prompt).
 - `updated/` holds the versions actually used on the watch, one folder per
@@ -21,6 +23,8 @@ what to use. Nothing here is deleted when a newer version arrives.
   - `gallery/`: update 43's pieces cut from the atlases and set on black
     (466 x 466), named by show number. The ornament got a drawn brass cap
     and thread.
+  - `celeste/`: update 45's pictures for Celeste squared on black (466 x
+    466) with soft edges, named by show number; `make_squares.py` is how.
 
 The moving versions are in `../previews/` (`living-art/`, `chatgpt/` and
 `comparisons/`). Older versions of the animations are kept beside the

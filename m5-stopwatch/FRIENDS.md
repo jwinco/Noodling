@@ -3,7 +3,7 @@
 Light patterns that dance to the music, worn as a pin at shows, for the
 **M5Stack StopWatch** (model C152). There are two versions:
 
-- **Party Puck** (the full build): a clock, menus, settings, all the light
+- **Party Puck, the B14 friend build** (the full build): a clock, menus, settings, all the light
   shows, breathing and meditation, and tools for a night out with your
   crew: find each other, sync your lights, track your dancing and your
   ears, check set times, and follow a friend's flight into Boise.
@@ -44,8 +44,9 @@ guide's second page shows the latest.
 
 1. On a computer, open the installer page in Chrome or Edge:
    **https://jwinco.github.io/Noodling/install/**
-2. Plug the watch in. Click **Install Party Puck** (or **Install the
-   visualizers**), pick the watch from the list, then **Install**.
+2. Plug the watch in. Click **Install the B14 friend build** (or **Install
+   the visualizers**), pick the watch from the list, then **Install**. The
+   page also links the latest guide and says when that version was built.
 3. Wait about a minute. The watch restarts with the patterns.
 
 To get updates later, or to switch versions, do the same again. Your
@@ -93,6 +94,9 @@ Sesh), Festival (Set Times, Tally), Utilities (Flashlight, Timers,
 Stopwatch), Wellness (Breathe, Meditate, Ear Guard) and Boise.
 Previews of each are in the [README](README.md#visualizers-only).
 Settings, Background puts a colour behind the clock and menus (update 44).
+Dragon Piggy (update 45) is Celeste's group: Dragon Piggy, the Team
+Celeste badge, the Dance Commander badge and four living art pictures
+(Laser Piggy, Fight For Love, Laser Halo, Shades Duo), all on the beat.
 Molly's own shows are only on her watch, in her edition.
 
 With **just the visualizers**, B is the next pattern, A the previous, and
