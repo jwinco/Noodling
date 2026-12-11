@@ -75,7 +75,7 @@ branch, `gpt-party-puck`, with a copy of the update 24 project in
   editions; each edition's own patterns from 82 up mean different things.
   Ours go out as the nearest shared pattern (`crewPatternId()` in
   `registry.cpp`; add a row there for every new pattern). Never send 82 or
-  up raw. The visualizers build lists its 31 shows by hand in
+  up raw. The visualizers build lists its 21 shows by hand in
   `allPatterns()` so nothing else is linked in; keep new full-build-only
   global objects inside `#ifndef TOTEM_VISUALIZERS_ONLY`.
 
@@ -96,8 +96,9 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   feminine, witchcraft, tantra, chakras, reiki and healing touch, the
   Akashic records. Bardo (79), Faultline (80, update 22) and Living Faultline (81, update 23, the same class with `living` set: the crack grows, swells and heals; its laterals are laid after the main crack so they can't use up its segments) are hers too,
   inspired by her Wild Unknown Archetypes cards: original drawings, not
-  copies of the card art (the repo is public). They are in For Molly in
-  the full build only, not the visualizers build (0 to 30). Design for her with organic, flowing shapes and soft,
+  copies of the card art (the repo is public). Since update 44 they
+  are in **Molly's edition** only (see below), not the friends' full or
+  visualizers builds. Design for her with organic, flowing shapes and soft,
   glowing colour (roses, moons, lotuses, auras, golden spirals), tasteful
   and symbolic. 22 to 25 are yoni symbols (orchid, vesica piscis, nested
   folds, Sri Yantra): suggestive but abstract, like O'Keeffe's flowers. Gentler on the beat than the show patterns, but still
@@ -371,6 +372,28 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   (network first with a 3 s timeout, else the kept copy), plus
   `manifest.webmanifest` and two icons for Add to Home screen. Untested in
   Bluefy. Bump nothing on changes: it refetches whenever online.
+- **Molly's edition** (update 44, the owner: "Take all of the Molly shows
+  to private just for her", a Christmas present she gets early for Santa
+  Rampage): `-DTOTEM_MOLLY` (`stopwatch-molly`, `sim-molly`) is the full
+  build plus her shows (16 to 25, 79 to 81, 110 to 113), For Molly first
+  in her menu, "Molly's Puck" as the home title, Settings, Colours
+  (`os::kPalettes` in `src/os/Looks.h`, teal first: the owner says she
+  likes teal), living art backgrounds (Moon first; `backdropRecipe()`,
+  calm, `gain` dims them; `App::drawBackdrop` behind the clock and menus)
+  and a moon-phase line on her clock. Everyone else's full build keeps her
+  numbers with stand-ins (`MOLLY(hers, standIn)` in `allPatterns()`) so
+  crew numbers and categories stay put; her code isn't linked there. Her
+  install page is `web/molly/` (not linked from the friends' pages; the
+  repo stays public, the owner is fine with that), CI builds her firmware
+  (`manifest-molly.json`), and the third Windows zip is
+  `Molly-Puck-Simulator-Windows.zip`. Every full build has Settings,
+  Background (colours behind the clock and menus; light shows stay black).
+  Saved hidden groups: "hideCats4" (friends) and "hideCatsM" (Molly). New
+  things just for her go behind `TOTEM_MOLLY`. Coming next (update 45):
+  her own Meditate (1 to 60 min, prompt on screen, hold to finish and
+  record, chime and glow, streak and total minutes, 60 bpm living art
+  glow); friends keep the original Meditate. Notes: the owner is still
+  thinking.
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
   `sim-visualizers`) is just patterns 0 to 30 with flat B/A cycling, no
   menus and no `Party` (`FrameInfo::party` is null there, so light shows 0
@@ -392,7 +415,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   has the pretend Molly do things. Screenshot mode runs faster than real
   time, so allow extra seconds for anything timed (lost mode, timers).
 - `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
-  `beat-reactive/` (9 to 15), `for-molly/` (16 to 25, 79 to 81), `just-for-fun/` (26 to 30),
+  `beat-reactive/` (9 to 15), `for-molly/` (16 to 25, 79 to 81, 110 to 113, and her edition's clock and settings; record with `STOPWATCH_SIM_ENV=sim-molly`), `just-for-fun/` (26 to 30),
   `party-tools/` (31 to 35) and `totem-os/` (the clock, menus, Settings,
   Breathe, Meditate, apps 39 to 51, Features, help, lost and the Easter eggs). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
@@ -551,3 +574,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | Tap to stop a SHOUT (update 41); visualizers 12.1% / 12.9% | 29.0% | 42.4% |
 | 2026-12-11 | Holiday (Holly, Candle), Snowman Globe physics (update 42); visualizers 12.1% / 12.9% | 29.0% | 42.6% |
 | 2026-12-11 | Gallery and 18 living art pieces from ChatGPT's atlases (update 43); visualizers 12.1% / 12.9% | 29.2% | 51.8% |
+| 2026-12-11 | Molly's edition: her shows only in her build, Background setting (update 44); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 51.8% | 26.0% | 49.0% |

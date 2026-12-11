@@ -86,12 +86,14 @@ It starts on the **clock**. Tap it, or press a button, for the menu.
   help.** Do it again to cancel.
 - The phone remote can switch patterns too, and pick one from a list.
 
-The menu groups everything: Beat Shows, Just for Fun, For Molly, Justin's
-Originals, Crew (radar, Find, Messages, If Lost), Swarm (everything the
+The menu groups everything: Holiday, Santa Rampage, Beat Shows, Just for
+Fun, Living Art, Gallery, Justin's Originals, Crew (radar, Find, Messages, If Lost), Swarm (everything the
 crew does together, below), Party Games (Fun Meter, Dance Score, Bounce
 Sesh), Festival (Set Times, Tally), Utilities (Flashlight, Timers,
 Stopwatch), Wellness (Breathe, Meditate, Ear Guard) and Boise.
 Previews of each are in the [README](README.md#visualizers-only).
+Settings, Background puts a colour behind the clock and menus (update 44).
+Molly's own shows are only on her watch, in her edition.
 
 With **just the visualizers**, B is the next pattern, A the previous, and
 holding B is brightness.

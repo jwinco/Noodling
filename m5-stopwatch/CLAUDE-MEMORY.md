@@ -31,6 +31,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-11 | 41 Tap to stop a SHOUT | 29.0% (95,132 B) | 42.4% (2,778,719 B) | 12.1% (39,500 B) | 12.9% (846,731 B) |
 | 2026-12-11 | 42 Holiday (Holly, Candle), Snowman Globe physics (holly table kept in the pattern, in PSRAM: +32 B internal) | 29.0% (95,164 B) | 42.6% (2,789,943 B) | 12.1% (39,500 B) | 12.9% (846,731 B) |
 | 2026-12-11 | 43 Gallery: 18 living art pieces (~600 KB of JPEGs); patterns made in PSRAM (as globals they cost 4,392 B internal) | 29.2% (95,524 B) | 51.8% (3,392,683 B) | 12.1% (39,500 B) | 12.9% (846,731 B) |
+| 2026-12-11 | 44 Molly's shows only in her edition (her classes and paintings no longer linked here), Background setting. Molly's edition (`stopwatch-molly`): 29.3% (96,012 B) RAM, 51.8% (3,395,171 B) flash | 26.0% (85,052 B) | 49.0% (3,214,535 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

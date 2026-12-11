@@ -41,7 +41,17 @@ constexpr char kNameKey[] = "name";
 // Totem OS: start on the last app rather than the Clock, and which it was.
 constexpr char kStartLastKey[] = "startLast";
 constexpr char kLastAppKey[] = "lastApp";
-constexpr char kHiddenKey[] = "hideCats3";  // the menu groups hidden from home, one bit each
+// The menu groups hidden from home, one bit each. Update 44 made two
+// lists: Molly's edition puts For Molly first, everyone else's has none, so
+// each moves the update 43 bits ("hideCats3", For Molly the 6th group) its
+// own way and keeps them under its own name.
+#ifdef TOTEM_MOLLY
+constexpr char kHiddenKey[] = "hideCatsM";
+#else
+constexpr char kHiddenKey[] = "hideCats4";
+#endif
+constexpr char kUpdate43HiddenKey[] = "hideCats3";
+constexpr int kUpdate43MollyCategory = 5;
 // Update 42 put Holiday first, so the bits saved under "hideCats2" all move
 // up one place, and update 43 added Gallery after Living Art. Before update 36 they were kept under "hideCats", with
 // ChatGPT's Takes as the 7th group (bit 6); it left the menu then, so the
@@ -61,7 +71,11 @@ constexpr int kLowBattery = 20;
 // The menu's lists, and the rows of Settings.
 enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu, kBeatMenu };
 enum SettingRow {
-  kRowBrightness, kRowBeat, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
+  kRowBrightness, kRowBeat, kRowTheme, kRowBackdrop,
+#ifdef TOTEM_MOLLY
+  kRowPalette,
+#endif
+  kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
   kRowFeatures, kRowShowMenu, kRowBattery, kRowAbout, kSettingRows
 };
 // Settings, Features: everything that can be switched off, in case someone
@@ -119,15 +133,30 @@ bool App::begin() {
   startLast_ = platform::loadSetting(kStartLastKey, 0) != 0;
   hiddenCats_ = platform::loadSetting(kHiddenKey, -1);
   if (hiddenCats_ < 0) {
-    int previous = platform::loadSetting(kPreviousHiddenKey, -1);
-    if (previous < 0) {
-      const int old = platform::loadSetting(kOldHiddenKey, 0);
-      const int below = old & ((1 << kRemovedCategory) - 1);
-      previous = below | ((old >> (kRemovedCategory + 1)) << kRemovedCategory);
+    // Not saved by this update yet: start from update 43's bits, made from
+    // older ones if need be, then move For Molly's.
+    int bits = platform::loadSetting(kUpdate43HiddenKey, -1);
+    if (bits < 0) {
+      int previous = platform::loadSetting(kPreviousHiddenKey, -1);
+      if (previous < 0) {
+        const int old = platform::loadSetting(kOldHiddenKey, 0);
+        const int below = old & ((1 << kRemovedCategory) - 1);
+        previous = below | ((old >> (kRemovedCategory + 1)) << kRemovedCategory);
+      }
+      bits = previous << 1;  // Holiday, now first, starts shown
+      // Gallery (update 43) came in as the 8th group, after Living Art.
+      bits = (bits & ((1 << kGalleryCategory) - 1)) | ((bits >> kGalleryCategory) << (kGalleryCategory + 1));
     }
-    hiddenCats_ = previous << 1;  // Holiday, now first, starts shown
-    // Gallery (update 43) came in as the 8th group, after Living Art.
-    hiddenCats_ = (hiddenCats_ & ((1 << kGalleryCategory) - 1)) | ((hiddenCats_ >> kGalleryCategory) << (kGalleryCategory + 1));
+    // Update 44: For Molly's bit comes out, and in her edition goes first.
+    const int m = kUpdate43MollyCategory;
+    const int mollyBit = (bits >> m) & 1;
+    bits = (bits & ((1 << m) - 1)) | ((bits >> (m + 1)) << m);
+#ifdef TOTEM_MOLLY
+    bits = (bits << 1) | mollyBit;
+#else
+    (void)mollyBit;
+#endif
+    hiddenCats_ = bits;
     platform::saveSetting(kHiddenKey, hiddenCats_);
   }
   const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));
@@ -303,6 +332,10 @@ void App::selectPattern(size_t index, bool byHand) {
   if (startLast_) platform::saveSetting(kLastAppKey, static_cast<int>(index_));
 #endif
   platform::logf("pattern %u: %s", static_cast<unsigned>(index_), pattern_->name());
+#ifndef TOTEM_VISUALIZERS_ONLY
+  // Any other show may load its own painting over the background's.
+  if (index_ != kClockApp) backdropLoaded_ = -1;
+#endif
   setListening(pattern_->usesAudio());
   nameTap_.reset();  // a finger that is down as the pattern changes is not a tap
   pattern_->begin(canvas_.width(), canvas_.height());
@@ -350,7 +383,12 @@ void App::openMenu(int kind, int highlight) {
       if (!hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
     }
     const int count = homeCount_ + 2;
-    menu_.open("Party Puck", count, highlight < count ? highlight : count - 1);
+#ifdef TOTEM_MOLLY
+    constexpr const char* kHomeTitle = "Molly's Puck";
+#else
+    constexpr const char* kHomeTitle = "Party Puck";
+#endif
+    menu_.open(kHomeTitle, count, highlight < count ? highlight : count - 1);
     menu_.setItem(0, "Clock", "Time and date", 0.60f);
     for (int r = 0; r < homeCount_; ++r) {
       const Category& c = categories[homeCats_[r]];
@@ -445,6 +483,15 @@ void App::fillSettings() {
                 info.keepTime ? ", keep time" : "");
   menu_.setItem(kRowBeat, "Beat", text, 0.92f);
   menu_.setItem(kRowTheme, "Theme", info.lightTheme ? "Light" : "Dark", 0.70f);
+  // Update 44: the background behind the menus and clock (and in Molly's
+  // edition living art ones), and Molly's colours.
+  const os::Backdrop& backdrop = os::kBackdrops[info.backdrop];
+  std::snprintf(text, sizeof(text), "%s%s - tap to change", backdrop.name, backdrop.art >= 0 ? " (living art)" : "");
+  menu_.setItem(kRowBackdrop, "Background", text, backdrop.art >= 0 || backdrop.sat > 0.0f ? backdrop.hue : 0.6f);
+#ifdef TOTEM_MOLLY
+  std::snprintf(text, sizeof(text), "%s - tap to change", os::kPalettes[info.palette].name);
+  menu_.setItem(kRowPalette, "Colours", text, os::kPalettes[info.palette].hue);
+#endif
   menu_.setItem(kRowSilent, "Silent", info.silent ? "On - no pop-ups or cues" : "Off - crew calls pop up", 0.95f);
   menu_.setItem(kRowBluetooth, "Bluetooth",
                 !info.phoneOn ? "Off" : (info.phoneConnected ? "On - phone connected" : "On - waiting for phone"), 0.60f);
@@ -471,7 +518,11 @@ void App::fillSettings() {
     std::snprintf(text, sizeof(text), "%d%%%s", info.battery, info.charging ? " - charging" : "");
   }
   menu_.setItem(kRowBattery, "Battery", text, 0.33f);
+#ifdef TOTEM_MOLLY
+  menu_.setItem(kRowAbout, "About", "Made for Molly, on Justin's Stopwatch", 0.48f);
+#else
   menu_.setItem(kRowAbout, "About", "Boise B14 Party Puck, on Justin's Stopwatch", 0.83f);
+#endif
 }
 
 void App::showHome() {
@@ -567,6 +618,10 @@ void App::menuPicked(int row) {
         showBrightness();
         return;
       case kRowTheme: party_.setLightTheme(!info.lightTheme); break;
+      case kRowBackdrop: party_.setBackdrop((info.backdrop + 1) % os::kBackdropCount); break;
+#ifdef TOTEM_MOLLY
+      case kRowPalette: party_.setPalette((info.palette + 1) % os::kPaletteCount); break;
+#endif
       case kRowSilent: party_.setSilent(!info.silent); break;
       case kRowBluetooth: party_.setPhoneOn(!info.phoneOn); break;
       case kRowWifi: party_.setWifiAllowed(!info.wifiAllowed); break;
@@ -886,6 +941,8 @@ void App::update() {
     os::drawWelcome(canvas_, welcomeFor_,
 #ifdef TOTEM_VISUALIZERS_ONLY
                     "Light shows - " PARTY_PUCK_UPDATE_TEXT,
+#elif defined(TOTEM_MOLLY)
+                    PARTY_PUCK_EDITION " - " PARTY_PUCK_UPDATE_TEXT,
 #else
                     PARTY_PUCK_UPDATE_TEXT,
 #endif
@@ -1075,7 +1132,9 @@ void App::update() {
         const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
         allPatterns()[kLostApp]->render(canvas_, info);
       } else {
-        menu_.render(canvas_, os::themeFor(party_.info().lightTheme), party_.info());
+        const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
+        drawBackdrop(info);
+        menu_.render(canvas_, os::themeFor(party_.info()), party_.info());
       }
       party_.drawAlerts(canvas_);
 #endif
@@ -1095,6 +1154,7 @@ void App::update() {
       if (lost) {
         allPatterns()[kLostApp]->render(canvas_, info);
       } else {
+        if (index_ == kClockApp) drawBackdrop(info);
         pattern_->render(canvas_, info);
         if (micMissing_) drawNoMicrophone();
       }
@@ -1114,6 +1174,26 @@ void App::update() {
   logSpeed(now, spent);
   platform::delay(spent < kFrameIntervalMs ? kFrameIntervalMs - spent : 1);
 }
+
+#ifndef TOTEM_VISUALIZERS_ONLY
+// Molly's edition: her living art background behind the menus and the
+// clock (update 44). The painting shares its memory with the Living Art
+// shows, so it is opened again after one of them has shown.
+void App::drawBackdrop(const FrameInfo& frame) {
+#ifdef TOTEM_MOLLY
+  const int art = os::kBackdrops[party_.info().backdrop].art;
+  Pattern* backdrop = art >= 0 ? backdropPattern(art) : nullptr;
+  if (backdrop == nullptr) return;
+  if (backdropLoaded_ != art) {
+    backdrop->begin(canvas_.width(), canvas_.height());
+    backdropLoaded_ = art;
+  }
+  backdrop->render(canvas_, frame);
+#else
+  (void)frame;
+#endif
+}
+#endif
 
 // Every 5 seconds, the serial log (the Chrome loader's "Logs & Console")
 // gets how smooth the show is: frames a second, the slowest frame, and the

@@ -18,3 +18,10 @@ extern ArtPattern sacredLotusArt;
 // order 96 to 113. The registry makes their patterns in PSRAM.
 constexpr int kGalleryPieces = 18;
 const ArtRecipe& galleryRecipe(int i);
+
+#ifdef TOTEM_MOLLY
+// Molly's living art backgrounds for her menus and clock (update 44):
+// Moon, Teal Slate, Orchid Petal and Rose Petal, calm and dimmed.
+constexpr int kBackdropPieces = 4;
+const ArtRecipe& backdropRecipe(int i);
+#endif

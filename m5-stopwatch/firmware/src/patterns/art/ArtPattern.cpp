@@ -163,7 +163,7 @@ void ArtPattern::buildLight(float pulse, float energy) {
     for (int cls = 0; cls < 4; ++cls) {
       float g = kBase[cls] + breath + kBeat[cls] * pulse + kWave[cls] * wave + (cls >= 2 ? flicker : 0.0f);
       for (int c = 0; c < 3; ++c) {
-        float v = g * (cls == 0 ? 1.0f : tint_[c]) * 16.0f;
+        float v = g * (cls == 0 ? 1.0f : tint_[c]) * 16.0f * recipe_.gain;
         v = v < 0.0f ? 0.0f : (v > 40.0f ? 40.0f : v);
         light_[cls << 6 | p][c] = static_cast<uint8_t>(v + 0.5f);
       }
@@ -428,7 +428,7 @@ void ArtPattern::drawSparks(M5Canvas& canvas, float pulse) {
     const Spark& s = sparks_[i];
     if (s.life <= 0.0f) continue;
     const float fade = s.life < 0.6f ? s.life / 0.6f : 1.0f;
-    const float v = (0.6f + 0.4f * pulse) * fade;
+    const float v = (0.6f + 0.4f * pulse) * fade * recipe_.gain;
     // The spark's colour, as red, green and blue from 0 to 1.
     const uint16_t c = fx::hsv565(recipe_.sparkHue + 0.04f * std::sin(i * 2.3f), 0.55f, 1.0f);
     const float r = (c >> 11) / 31.0f * v, g = ((c >> 5) & 63) / 63.0f * v, b = (c & 31) / 31.0f * v;

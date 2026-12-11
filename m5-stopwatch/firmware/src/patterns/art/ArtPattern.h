@@ -61,6 +61,9 @@ struct ArtRecipe {
   // beat (Molly's meditation: 1.0 s, 60 a minute).
   bool calm = false;
   float pulseEvery = 0.0f;
+  // How bright the whole picture is drawn (update 44: Molly's backgrounds
+  // are dimmed so the menu and clock read over them).
+  float gain = 1.0f;
 };
 
 class ArtPattern : public Pattern {

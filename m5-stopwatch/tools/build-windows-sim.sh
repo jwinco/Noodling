@@ -4,11 +4,12 @@
 #
 #   tools/build-windows-sim.sh
 #
-# Run from the m5-stopwatch folder, on Linux. Writes two zips to
+# Run from the m5-stopwatch folder, on Linux. Writes three zips to
 # windows-simulator/:
 #   Stopwatch-Simulator-Windows.zip    the full build, Totem OS: the clock,
 #                                      menus, Settings, apps and light shows
 #   Stopwatch-Visualizers-Windows.zip  just the light shows
+#   Molly-Puck-Simulator-Windows.zip   Molly's edition (update 44)
 # Needs the MinGW-w64 compiler (apt-get install g++-mingw-w64-x86-64-posix)
 # and PlatformIO; downloads SDL2 for Windows the first time.
 #
@@ -128,3 +129,17 @@ few seconds. Ask Claude for changes by that name.
 The beat patterns (9 on) react to the thump of a kick drum, not to voices
 or claps. To check the microphone, go to VU Meter (press Right 3 times)
 and talk: its bars move with any sound." -DTOTEM_VISUALIZERS_ONLY
+
+build windows-simulator/Molly-Puck-Simulator-Windows.zip "Molly's Puck Simulator" "Molly's Party Puck Simulator for Windows
+
+Molly's own edition of the Party Puck, running on your PC: everything in
+the full build, plus her For Molly shows, her colours and the living art
+behind the clock and menus (Settings, Background and Colours). $credit
+
+The arrow keys are the watch's two buttons (Right is B, Left is A).
+- On the clock: click it, or press an arrow, for the menu.
+- In a menu: Right and Left move, hold Right (or click a row) to open,
+  hold Left to go back.
+- In an app or light show: Right and Left step through its group,
+  hold Left to go back to the menu, hold Right for brightness.
+Click or drag on the watch face: touch." -DTOTEM_MOLLY

@@ -8,6 +8,7 @@
 #include "fx/newyear.h"
 #include "fx/color.h"
 #include "fx/sky.h"
+#include "os/Looks.h"
 #include "patterns/Pattern.h"
 #include "fx/rampage.h"
 #include "fx/swarm.h"
@@ -28,6 +29,8 @@ constexpr char kSilentKey[] = "silent";
 constexpr char kPhoneKey[] = "bt";
 constexpr char kWifiOnKey[] = "wifiOn";
 constexpr char kLightKey[] = "light";
+constexpr char kBackdropKey[] = "backdrop";
+constexpr char kPaletteKey[] = "palette";
 constexpr char kClock24Key[] = "clock24";
 constexpr char kFallKey[] = "fallOn";
 constexpr char kCrewAlertsKey[] = "crewAlr";
@@ -93,6 +96,10 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.phoneOn = platform::loadSetting(kPhoneKey, 1) != 0;
   info_.wifiAllowed = platform::loadSetting(kWifiOnKey, 1) != 0;
   info_.lightTheme = platform::loadSetting(kLightKey, 0) != 0;
+  info_.backdrop = platform::loadSetting(kBackdropKey, os::kDefaultBackdrop);
+  if (info_.backdrop < 0 || info_.backdrop >= os::kBackdropCount) info_.backdrop = 0;
+  info_.palette = platform::loadSetting(kPaletteKey, 0);
+  if (info_.palette < 0 || info_.palette >= os::kPaletteCount) info_.palette = 0;
   info_.clock24 = platform::loadSetting(kClock24Key, 0) != 0;
   info_.fallAlert = platform::loadSetting(kFallKey, 1) != 0;
   info_.crewAlerts = platform::loadSetting(kCrewAlertsKey, 1) != 0;
@@ -188,6 +195,16 @@ void Party::setWifiAllowed(bool on) {
 void Party::setLightTheme(bool on) {
   info_.lightTheme = on;
   platform::saveSetting(kLightKey, on ? 1 : 0);
+}
+
+void Party::setBackdrop(int backdrop) {
+  info_.backdrop = backdrop >= 0 && backdrop < os::kBackdropCount ? backdrop : 0;
+  platform::saveSetting(kBackdropKey, info_.backdrop);
+}
+
+void Party::setPalette(int palette) {
+  info_.palette = palette >= 0 && palette < os::kPaletteCount ? palette : 0;
+  platform::saveSetting(kPaletteKey, info_.palette);
 }
 
 void Party::setClock24(bool on) {
@@ -1169,7 +1186,13 @@ void Party::sendStatus(const char* name) {
   while (i < patterns.size()) {
     int n = std::snprintf(line, sizeof(line), "patterns %u", static_cast<unsigned>(i));
     for (int k = 0; k < 8 && i < patterns.size(); ++k, ++i) {
-      n += std::snprintf(line + n, sizeof(line) - n, "|%s", patterns[i]->name());
+      // A stand-in for one of Molly's shows (the same show again, in no
+      // group; update 44) is sent blank, so the list has no doubles.
+      bool standIn = false;
+      if (categoryOf(i) < 0) {
+        for (size_t j = 0; j < patterns.size(); ++j) standIn = standIn || (j != i && patterns[j] == patterns[i]);
+      }
+      n += std::snprintf(line + n, sizeof(line) - n, "|%s", standIn ? "" : patterns[i]->name());
     }
     platform::phoneWrite(line);
   }

@@ -28,11 +28,13 @@ and [guide-history/](guide-history/) keeps the guide as it was at each one.
 |---|---|---|---|
 | **Just the visualizers**: beat-reactive light shows, nothing else | [Visualizers only](#visualizers-only) | [Stopwatch-Visualizers-Windows.zip](windows-simulator/Stopwatch-Visualizers-Windows.zip) | Installer, "Install the visualizers" |
 | **The full build**: clock, menus, settings, apps, light shows and party tools | [Party Puck](#party-puck-the-full-build) | [Stopwatch-Simulator-Windows.zip](windows-simulator/Stopwatch-Simulator-Windows.zip) | Installer, "Install Party Puck" |
+| **Molly's own edition**: the full build plus her shows, colours and living art backgrounds | [Molly's edition](#mollys-edition) | [Molly-Puck-Simulator-Windows.zip](windows-simulator/Molly-Puck-Simulator-Windows.zip) | Her own page, /molly/ on the friends' website |
 | **To build or change it** | [For builders](#for-builders) | | `pio run -e stopwatch -t upload` |
 
 The installer is the friends' website (see [the guide for friends](FRIENDS.md)):
 a computer with Chrome or Edge and a USB-C cable, one click. Both versions
-have every light show; the full build adds everything else.
+have every light show below; the full build adds everything else. Molly's
+shows are only in her edition (update 44).
 
 Nothing here has run on a real watch yet, only in the simulator (December 2026).
 
@@ -76,34 +78,6 @@ Gate B14 is the inside joke: partying at gate B14 in Boise airport.
 | 28 | [Hot Dog](previews/just-for-fun/28-hot-dog.gif) | A hot dog hopping inside a ring of picnic checks, with little ones orbiting. Each beat adds topping; every 16 beats a new one: mustard, ketchup, relish, everything. |
 | 29 | [Gate B14](previews/just-for-fun/29-gate-b14.gif) | Every time you pick it, a plane lands in Boise at dusk. Then the gate B14 sign becomes the party: bulbs chase and flash on the beat, B14 glows, lasers sweep, confetti falls. New colours every 16 beats. |
 | 30 | [Eye](previews/just-for-fun/30-eye.gif) | An eye whose iris is a spectrum analyser: fibres light out from the pupil as far as their band of the music is loud, bass to treble and back round the ring. The iris turns slowly and changes colour every 16 beats; the pupil opens wide on each kick, and the eye blinks every 32 beats. |
-
-### For Molly
-
-Nature, the sacred feminine and energy work. These pulse to the music too,
-but more gently, and keep flowing in quiet music.
-
-| # | Pattern | What it does |
-|---|---|---|
-| 16 | [Rose Bloom](previews/for-molly/16-rose-bloom.gif) | A rosebud unfurls into a full rose, rests, lets its petals drift away, and a new bud in another colour begins. Each beat warms it and opens it a little further. |
-| 17 | [Triple Moon](previews/for-molly/17-triple-moon.gif) | The Triple Goddess: waxing, full and waning moons in a starry sky. Ripples of moonlight on the beat; a new tint eases in every 8 beats. |
-| 18 | [Kundalini](previews/for-molly/18-kundalini.gif) | The seven chakras up the spine, with the two serpent channels. Energy rises a chakra each beat and bursts from the crown. |
-| 19 | [Healing Aura](previews/for-molly/19-healing-aura.gif) | A breathing aura in teal, blue, violet and rose. **Touch it** and the light gathers under your finger. |
-| 20 | [Akashic Records](previews/for-molly/20-akashic-records.gif) | Rings of golden runes around a star; on each beat a rune flares and sends its light to the centre. |
-| 21 | [Golden Spiral](previews/for-molly/21-golden-spiral.gif) | Seeds in a sunflower's Fibonacci spiral, with a wave of light on each beat. Fades into lavender, wild rose and meadow every 16 beats. |
-| 22 | [Orchid](previews/for-molly/22-orchid.gif) | An orchid seen face on, its frilled lip and soft inner folds opening on each beat, with a glowing heart. Fades to a new colour every 16 beats. |
-| 23 | [Sacred Yoni](previews/for-molly/23-sacred-yoni.gif) | The vesica piscis: two golden circles, and in their overlap nested folds from deep crimson to glowing pink, resting in a lotus. Each beat sends a wave in through the folds and golden rays out. |
-| 24 | [Inner Portal](previews/for-molly/24-inner-portal.gif) | Endless soft folds flowing inward to a glowing centre, drifting between crimson, rose and violet, framed by two rings of lotus petals turning opposite ways, with golden sparkles drifting in. The folds and petals glow brighter and the heart widens on each beat. |
-| 25 | [Sri Yantra](previews/for-molly/25-sri-yantra.gif) | The Sri Yantra, the tantric emblem of the Goddess: nine interlocking triangles in a ring of lotus petals. A triangle lights on each beat while the lotus turns slowly. |
-| 79 | [Bardo](previews/for-molly/79-bardo.gif) | Inspired by The Bardo card from the Wild Unknown Archetypes deck (an original drawing, not the card's art): a watercolour eye in blue, green and gold round a mirror-black pupil, ringed by turning skulls. Each beat the iris breathes and a light runs round the skulls, lighting their eyes. Full Party Puck build only. |
-| 80 | [Faultline](previews/for-molly/80-faultline.gif) | Inspired by The Faultline card from the same deck: pale stipple stone split by a branching crack. Each beat pours light down the crack, in rose gold, violet, teal and rose. A new crack each time. Full Party Puck build only. |
-| 81 | [Living Faultline](previews/for-molly/81-living-faultline.gif) | The same stone with a crack that lives, spreading side cracks right across the stone: it glows all along, grows a step on each beat, swells wider on the beat and narrows between, rests at the edge, then heals back and a new crack begins. Full Party Puck build only. |
-| 110 | [Moon](previews/for-molly/110-moon.gif) | A full moon turning very slowly, stars twinkling round it, light swelling gently on the beat (update 43, from ChatGPT's artwork). |
-| 111 | [Rose Petal](previews/for-molly/111-rose-petal.gif) | A single velvet rose petal floating and swaying, pink sparks drifting (update 43). |
-| 112 | [Orchid Petal](previews/for-molly/112-orchid-petal.gif) | A pink orchid petal floating and swaying (update 43). |
-| 113 | [Teal Slate](previews/for-molly/113-teal-slate.gif) | Teal slate filling the circle, light rippling across it like water (update 43). |
-
-The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
-frame rate. Healing Aura's touch can't show in a preview.
 
 ### Justin's originals
 
@@ -360,7 +334,7 @@ clock; Settings can make it start on the last app instead.
 | Naughty Lights | The Rampage light shows: Ho Ho Ho's (76), Leg Lamp (77), then 58 to 69 |
 | Beat Shows | Patterns 9 to 15 |
 | Just for Fun | The Burn, Banana, Hot Dog, Eye |
-| For Molly | Patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Rose Petal, Orchid Petal, Teal Slate |
+| For Molly | Molly's edition only, first there: patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Rose Petal, Orchid Petal, Teal Slate |
 | Gallery | More living art from ChatGPT's photographic pieces (96 to 107) |
 | Justin's Originals | Patterns 0 to 8 |
 | Crew | Crew (radar and sync), Find, Messages, If Lost |
@@ -379,6 +353,7 @@ clock; Settings can make it start on the last app instead.
 | Brightness | Opens the brightness screen |
 | **Beat** | How the light shows find the kick drum, below |
 | Theme | Dark (the default, kind to the battery) or Light, for the clock and menus. The light shows stay as they are. |
+| Background | Behind the clock and menus: Black (the default), Midnight, Plum, Teal, Wine or Forest, pale versions with the light theme. Tap to step through (update 44). The light shows stay on black. |
 | Silent | No pop-ups over the patterns (crew calls, ear warnings) and no swarm cues |
 | Bluetooth | On so the phone page can connect; off saves battery. Shows whether a phone is connected. |
 | Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
@@ -570,6 +545,59 @@ and a click is a tap. In the simulator a pretend crew (Molly and Justin) is
 always near. Press both arrow keys together for two seconds for the help
 button.
 
+## Molly's edition
+
+The Party Puck began as a Christmas present for Molly. Since update 44 she
+has an edition of her own: everything in the full build, plus
+
+- **For Molly**, first in her menu: the shows below. Nobody else's watch
+  has them; at those numbers the others' builds hold a similar show, so
+  following her watch on the crew radio still works.
+- **Colours** (Settings): Teal to start, Moonlight, Rose, Lavender, Sea
+  Glass or Gold, for the titles, menu highlights and the clock's sweep.
+- **Background** (Settings): living art behind the clock and menus, calm
+  and dimmed: Moon to start, Teal Slate, Orchid Petal or Rose Petal, or the
+  plain colours everyone has.
+- **Her clock** shows tonight's moon and its name under the date.
+- "Molly's Puck" on the home menu, "Molly's edition" on the welcome.
+
+| | |
+|---|---|
+| Watch | `pio run -e stopwatch-molly` |
+| Simulator | `pio run -e sim-molly -t exec` |
+| Install | `/molly/` on the friends' website (`web/molly/`) |
+| Windows | [Molly-Puck-Simulator-Windows.zip](windows-simulator/Molly-Puck-Simulator-Windows.zip) |
+
+![Molly's clock](previews/for-molly/44-molly-clock.gif) ![Her colours and backgrounds](previews/for-molly/44-molly-colours-and-backgrounds.gif)
+
+### For Molly (her shows)
+
+Nature, the sacred feminine and energy work. These pulse to the music too,
+but more gently, and keep flowing in quiet music.
+
+| # | Pattern | What it does |
+|---|---|---|
+| 16 | [Rose Bloom](previews/for-molly/16-rose-bloom.gif) | A rosebud unfurls into a full rose, rests, lets its petals drift away, and a new bud in another colour begins. Each beat warms it and opens it a little further. |
+| 17 | [Triple Moon](previews/for-molly/17-triple-moon.gif) | The Triple Goddess: waxing, full and waning moons in a starry sky. Ripples of moonlight on the beat; a new tint eases in every 8 beats. |
+| 18 | [Kundalini](previews/for-molly/18-kundalini.gif) | The seven chakras up the spine, with the two serpent channels. Energy rises a chakra each beat and bursts from the crown. |
+| 19 | [Healing Aura](previews/for-molly/19-healing-aura.gif) | A breathing aura in teal, blue, violet and rose. **Touch it** and the light gathers under your finger. |
+| 20 | [Akashic Records](previews/for-molly/20-akashic-records.gif) | Rings of golden runes around a star; on each beat a rune flares and sends its light to the centre. |
+| 21 | [Golden Spiral](previews/for-molly/21-golden-spiral.gif) | Seeds in a sunflower's Fibonacci spiral, with a wave of light on each beat. Fades into lavender, wild rose and meadow every 16 beats. |
+| 22 | [Orchid](previews/for-molly/22-orchid.gif) | An orchid seen face on, its frilled lip and soft inner folds opening on each beat, with a glowing heart. Fades to a new colour every 16 beats. |
+| 23 | [Sacred Yoni](previews/for-molly/23-sacred-yoni.gif) | The vesica piscis: two golden circles, and in their overlap nested folds from deep crimson to glowing pink, resting in a lotus. Each beat sends a wave in through the folds and golden rays out. |
+| 24 | [Inner Portal](previews/for-molly/24-inner-portal.gif) | Endless soft folds flowing inward to a glowing centre, drifting between crimson, rose and violet, framed by two rings of lotus petals turning opposite ways, with golden sparkles drifting in. The folds and petals glow brighter and the heart widens on each beat. |
+| 25 | [Sri Yantra](previews/for-molly/25-sri-yantra.gif) | The Sri Yantra, the tantric emblem of the Goddess: nine interlocking triangles in a ring of lotus petals. A triangle lights on each beat while the lotus turns slowly. |
+| 79 | [Bardo](previews/for-molly/79-bardo.gif) | Inspired by The Bardo card from the Wild Unknown Archetypes deck (an original drawing, not the card's art): a watercolour eye in blue, green and gold round a mirror-black pupil, ringed by turning skulls. Each beat the iris breathes and a light runs round the skulls, lighting their eyes. |
+| 80 | [Faultline](previews/for-molly/80-faultline.gif) | Inspired by The Faultline card from the same deck: pale stipple stone split by a branching crack. Each beat pours light down the crack, in rose gold, violet, teal and rose. A new crack each time. |
+| 81 | [Living Faultline](previews/for-molly/81-living-faultline.gif) | The same stone with a crack that lives, spreading side cracks right across the stone: it glows all along, grows a step on each beat, swells wider on the beat and narrows between, rests at the edge, then heals back and a new crack begins. |
+| 110 | [Moon](previews/for-molly/110-moon.gif) | A full moon turning very slowly, stars twinkling round it, light swelling gently on the beat (update 43, from ChatGPT's artwork). |
+| 111 | [Rose Petal](previews/for-molly/111-rose-petal.gif) | A single velvet rose petal floating and swaying, pink sparks drifting (update 43). |
+| 112 | [Orchid Petal](previews/for-molly/112-orchid-petal.gif) | A pink orchid petal floating and swaying (update 43). |
+| 113 | [Teal Slate](previews/for-molly/113-teal-slate.gif) | Teal slate filling the circle, light rippling across it like water (update 43). |
+
+The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
+frame rate. Healing Aura's touch can't show in a preview.
+
 ## For builders
 
 | Folder | What it's for |
@@ -589,13 +617,15 @@ original code can always be recovered.
 
 ### The two builds
 
-| | Party Puck | Visualizers only |
-|---|---|---|
-| Watch | `pio run -e stopwatch` | `pio run -e stopwatch-visualizers` |
-| Simulator | `pio run -e sim -t exec` | `pio run -e sim-visualizers -t exec` |
+| | Party Puck | Visualizers only | Molly's edition |
+|---|---|---|---|
+| Watch | `pio run -e stopwatch` | `pio run -e stopwatch-visualizers` | `pio run -e stopwatch-molly` |
+| Simulator | `pio run -e sim -t exec` | `pio run -e sim-visualizers -t exec` | `pio run -e sim-molly -t exec` |
 
+Molly's edition is the full build with `TOTEM_MOLLY` set (update 44): her
+shows, colours and backgrounds; everyone else's builds leave her shows out.
 The visualizers build is the same code with `TOTEM_VISUALIZERS_ONLY` set:
-just patterns 0 to 30, no menus, and none of the night-out features. The
+the 21 light shows 0 to 15 and 26 to 30, no menus, and none of the night-out features. The
 menu's groups are in [`registry.cpp`](firmware/src/patterns/registry.cpp);
 the menus themselves in [`src/os/`](firmware/src/os) and `App.cpp`.
 

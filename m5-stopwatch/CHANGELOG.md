@@ -15,6 +15,62 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 44 - 11 December 2026: Molly's own edition
+
+Guide: [guide-history/Party-Puck-Guide-update-44.pdf](guide-history/Party-Puck-Guide-update-44.pdf)
+
+The owner: "Take all of the Molly shows to private just for her ... She
+likes teal for colors. Give the friends one selectable background colors in
+settings - give Molly selectable colors and living art options." She gets
+it early, for Santa Rampage.
+
+**New**
+- **Molly's edition**, a third build (`stopwatch-molly`, `sim-molly`,
+  `TOTEM_MOLLY`): everything in the full build plus her shows, first in
+  her menu as For Molly (Moon first). "Molly's Puck" on the home menu,
+  "Molly's edition" on the welcome, "Made for Molly" in About.
+- **Her install page**, `web/molly/` (jwinco.github.io/Noodling/molly/
+  once published), in teal with a moon. Not linked from the friends'
+  pages. CI builds her firmware and writes `manifest-molly.json`.
+- **Settings, Colours** (Molly's edition): Teal (the start), Moonlight,
+  Rose, Lavender, Sea Glass or Gold, for the titles, the menu highlight
+  and its edge, the menu rows and the clock's sweep.
+- **Settings, Background** (every full build): Black (the start), Midnight,
+  Plum, Teal, Wine or Forest behind the clock and menus; pale versions with
+  the light theme. The light shows stay on black.
+- **Living art backgrounds** (Molly's edition, in Background): Moon (her
+  start), Teal Slate, Orchid Petal and Rose Petal, calm (no microphone)
+  and dimmed so the text reads, behind the clock and menus.
+- **Molly's clock** shows tonight's moon, drawn in its phase, and its name
+  ("Waxing crescent") under the date, then the sunrise or sunset.
+- A third Windows simulator, `Molly-Puck-Simulator-Windows.zip`.
+- Living Art recipes take a `gain` (how bright the whole picture is).
+
+**Changed**
+- Molly's shows (16 to 25, Bardo 79, Faultline 80, Living Faultline 81,
+  Moon 110, Rose Petal 111, Orchid Petal 112, Teal Slate 113) are only in
+  her edition. Everyone else's full build keeps those numbers with a similar
+  show standing in (Mandala, Star Field, Spiral Vortex, Plasma, Warp Tunnel,
+  Sacred Geometry, Painted Bardo, Painted Faultline, Moon Jelly, Painted
+  Rose, Obsidian), so a friend following her watch on the crew radio sees
+  something like hers. Their menu has no For Molly group.
+- The visualizers build has 21 light shows (Molly's ten left it).
+- The saved Show in menu choices moved to "hideCats4" (everyone else, For
+  Molly's bit taken out) and "hideCatsM" (Molly, her group first); hidden
+  groups stay hidden.
+- The phone remote's pattern list leaves out the stand-ins, so no show is
+  listed twice.
+- The friends' guide no longer lists Molly's shows; page 2 drops updates
+  37 to 41 and the Snowman Globe note for room (they stay here and in
+  guide-history).
+- Storage: full build 26.0% RAM, 49.0% Flash (was 29.2% / 51.8%);
+  visualizers 12.0% / 12.6%; Molly's edition 29.3% / 51.8%.
+
+**Fixed**
+- Nothing broken was fixed in this update.
+
+---
+
 ## Update 43 - 11 December 2026: every ChatGPT picture comes to life
 
 Guide: [guide-history/Party-Puck-Guide-update-43.pdf](guide-history/Party-Puck-Guide-update-43.pdf)

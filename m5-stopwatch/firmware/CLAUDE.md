@@ -134,6 +134,9 @@ screenshot shows them reacting and does not depend on the room. Set
   Built with `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
   `sim-visualizers`) the app behaves as described below, with only the
   light shows, and `FrameInfo::party` is null.
+  Built with `-DTOTEM_MOLLY` (`stopwatch-molly`, `sim-molly`) it is Molly's
+  edition: the full build plus her shows, colours and living art
+  backgrounds (see the root `CLAUDE.md`).
 - Buttons: a short press of B is the next pattern and of A the previous one.
   Holding B, the top right button, opens the brightness screen; holding it
   again or tapping Done closes it. On that screen a short press of B is

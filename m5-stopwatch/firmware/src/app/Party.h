@@ -100,6 +100,9 @@ class Party {
   void setPhoneOn(bool on);
   void setWifiAllowed(bool on);
   void setLightTheme(bool on);
+  // Settings, Background and (Molly's edition) Colours; update 44.
+  void setBackdrop(int backdrop);
+  void setPalette(int palette);
   void setClock24(bool on);
   void setEarAlerts(bool on);
   void setSync(bool on);

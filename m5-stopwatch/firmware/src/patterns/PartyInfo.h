@@ -83,6 +83,8 @@ struct PartyInfo {
   bool wifiAllowed = true;         // Boise Arrivals may use Wi-Fi
   bool silent = false;             // no pop-up alerts over the patterns
   bool lightTheme = false;         // menus and clock in light colours
+  int backdrop = 0;                // behind the menus and clock: os::kBackdrops (update 44)
+  int palette = 0;                 // Molly's edition: the menu colours, os::kPalettes
   bool clock24 = false;            // 24-hour clock
   fx::LocalTime local;             // the date and time, when timeKnown
   int64_t localSeconds = 0;        // the same, as seconds since 1970

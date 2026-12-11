@@ -101,6 +101,7 @@ const std::vector<Pattern*>& allPatterns() {
   static SpiralVortexPattern& spiralVortex = made<SpiralVortexPattern>();
   static LaserFanPattern& laserFan = made<LaserFanPattern>();
   static SacredGeometryPattern& sacredGeometry = made<SacredGeometryPattern>();
+#ifdef TOTEM_MOLLY  // Molly's own shows (16 to 25) are only in her edition
   static RoseBloomPattern& roseBloom = made<RoseBloomPattern>();
   static TripleMoonPattern& tripleMoon = made<TripleMoonPattern>();
   static KundaliniPattern& kundalini = made<KundaliniPattern>();
@@ -111,6 +112,7 @@ const std::vector<Pattern*>& allPatterns() {
   static SacredYoniPattern& sacredYoni = made<SacredYoniPattern>();
   static InnerPortalPattern& innerPortal = made<InnerPortalPattern>();
   static SriYantraPattern& sriYantra = made<SriYantraPattern>();
+#endif
   static TheBurnPattern& theBurn = made<TheBurnPattern>();
   static BananaPattern& banana = made<BananaPattern>();
   static HotDogPattern& hotDog = made<HotDogPattern>();
@@ -122,11 +124,10 @@ const std::vector<Pattern*>& allPatterns() {
   static const std::vector<Pattern*> shows = {
       &orbits,       &plasma,      &discoBall,     &vuMeter,      &analogVu,       &starField,    &namePlinko,
       &tumble,       &marbleMaze,  &warpTunnel,    &mandala,      &acidRings,      &fireworks,    &spiralVortex,
-      &laserFan,     &sacredGeometry, &roseBloom,  &tripleMoon,   &kundalini,      &healingAura,  &akashicRecords,
-      &goldenSpiral, &orchid,      &sacredYoni,    &innerPortal,  &sriYantra,      &theBurn,      &banana,
-      &hotDog,       &gateB14,     &eye,
+      &laserFan,     &sacredGeometry, &theBurn,    &banana,       &hotDog,         &gateB14,      &eye,
   };
-  static_assert(kLightShowCount == 31, "the visualizers build lists the light shows by hand");
+  // Update 44 took Molly's ten (16 to 25) out: they are in her edition only.
+  static_assert(kVisualizerShows == 21, "the visualizers build lists the light shows by hand");
   return shows;
 #else
   static CrewPattern& crew = made<CrewPattern>();
@@ -177,9 +178,11 @@ const std::vector<Pattern*>& allPatterns() {
   static HoHoPattern& hoHo = made<HoHoPattern>();
   static LegLampPattern& legLamp = made<LegLampPattern>();
   static NewYearPattern& newYear = made<NewYearPattern>();
+#ifdef TOTEM_MOLLY
   static BardoPattern& bardo = made<BardoPattern>();
   static FaultlinePattern& faultline = made<FaultlinePattern>();
   static FaultlinePattern& livingFaultline = made<FaultlinePattern>(true);
+#endif
   static BardoReimaginedPattern& bardoReimagined = made<BardoReimaginedPattern>();
   static DustyPattern& dusty = made<DustyPattern>();
   static SnowmanGlobePattern& snowmanGlobe = made<SnowmanGlobePattern>();
@@ -199,10 +202,22 @@ const std::vector<Pattern*>& allPatterns() {
   static ArtPattern& grillDogArt = made<ArtPattern>(galleryRecipe(11));
   static ArtPattern& ornamentArt = made<ArtPattern>(galleryRecipe(12));
   static ArtPattern& fireplaceArt = made<ArtPattern>(galleryRecipe(13));
+#ifdef TOTEM_MOLLY
   static ArtPattern& moonArt = made<ArtPattern>(galleryRecipe(14));
   static ArtPattern& rosePetalArt = made<ArtPattern>(galleryRecipe(15));
   static ArtPattern& orchidPetalArt = made<ArtPattern>(galleryRecipe(16));
   static ArtPattern& tealSlateArt = made<ArtPattern>(galleryRecipe(17));
+#endif
+
+// Molly's shows keep their numbers in every full build, so the crew radio
+// and the categories mean the same everywhere. In everyone else's (update
+// 44) each number holds a show they do have instead: if Molly's watch is
+// followed, a friend's shows something like hers.
+#ifdef TOTEM_MOLLY
+#define MOLLY(hers, standIn) &hers
+#else
+#define MOLLY(hers, standIn) &standIn
+#endif
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -221,16 +236,16 @@ const std::vector<Pattern*>& allPatterns() {
       &spiralVortex,
       &laserFan,
       &sacredGeometry,
-      &roseBloom,
-      &tripleMoon,
-      &kundalini,
-      &healingAura,
-      &akashicRecords,
-      &goldenSpiral,
-      &orchid,
-      &sacredYoni,
-      &innerPortal,
-      &sriYantra,
+      MOLLY(roseBloom, mandala),
+      MOLLY(tripleMoon, starField),
+      MOLLY(kundalini, spiralVortex),
+      MOLLY(healingAura, plasma),
+      MOLLY(akashicRecords, warpTunnel),
+      MOLLY(goldenSpiral, spiralVortex),
+      MOLLY(orchid, mandala),
+      MOLLY(sacredYoni, sacredGeometry),
+      MOLLY(innerPortal, warpTunnel),
+      MOLLY(sriYantra, sacredGeometry),
       &theBurn,
       &banana,
       &hotDog,
@@ -284,9 +299,9 @@ const std::vector<Pattern*>& allPatterns() {
       &hoHo,
       &legLamp,
       &newYear,
-      &bardo,
-      &faultline,
-      &livingFaultline,
+      MOLLY(bardo, paintedBardo),
+      MOLLY(faultline, paintedFaultline),
+      MOLLY(livingFaultline, paintedFaultline),
       &bardoReimagined,
       &paintedBardo,
       &paintedFaultline,
@@ -315,12 +330,13 @@ const std::vector<Pattern*>& allPatterns() {
       &grillDogArt,
       &ornamentArt,
       &fireplaceArt,
-      &moonArt,
-      &rosePetalArt,
-      &orchidPetalArt,
-      &tealSlateArt,
+      MOLLY(moonArt, moonJellyArt),
+      MOLLY(rosePetalArt, paintedRose),
+      MOLLY(orchidPetalArt, paintedRose),
+      MOLLY(tealSlateArt, obsidianArt),
   };
   return patterns;
+#undef MOLLY
 #endif
 }
 
@@ -328,12 +344,14 @@ const std::vector<Pattern*>& allPatterns() {
 // below MenuScreen::kMaxItems - 2 (22); the longest category must fit too.
 const std::vector<Category>& allCategories() {
   static const std::vector<Category> categories = {
+#ifdef TOTEM_MOLLY  // her own group comes first in her edition
+      {"For Molly", "Roses, moons, lotuses", 0.48f, {110, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81, 111, 112, 113}},
+#endif
       {"Holiday", "Quiet and classy, for any party", 0.02f, {94, 95, 108, 109}},
       {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},
       {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
       {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
       {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
-      {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81, 110, 111, 112, 113}},
       {"Living Art", "Paintings that dance", 0.8f, {83, 84, 85, 86, 87, 88, 89, 90, 91}},
       {"Gallery", "More living art: eye, jelly, bee...", 0.58f, {96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107}},
       // ChatGPT's Takes (82, Bardo Reimagined) left the menu in update 36, at
@@ -363,6 +381,15 @@ size_t crewPatternId(size_t local) {
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;
 }
+
+#ifdef TOTEM_MOLLY
+Pattern* backdropPattern(int art) {
+  static ArtPattern* pieces[kBackdropPieces] = {};
+  if (art < 0 || art >= kBackdropPieces) return nullptr;
+  if (pieces[art] == nullptr) pieces[art] = &made<ArtPattern>(backdropRecipe(art));
+  return pieces[art];
+}
+#endif
 
 int categoryOf(size_t app) {
   const auto& categories = allCategories();

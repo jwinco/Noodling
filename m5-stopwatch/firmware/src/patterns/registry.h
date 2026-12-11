@@ -15,6 +15,9 @@ const std::vector<Pattern*>& allPatterns();
 
 // The light shows come first: patterns 0 to 30.
 constexpr size_t kLightShowCount = 31;
+// The visualizers build has 21 of them: Molly's ten (16 to 25) are in her
+// edition only since update 44.
+constexpr size_t kVisualizerShows = 21;
 
 // Where some of the apps are in allPatterns().
 constexpr size_t kClockApp = 36;
@@ -50,6 +53,9 @@ constexpr size_t kDustyApp = 92;       // the pet
 constexpr size_t kSnowmanGlobeShow = 93;
 constexpr size_t kHollyShow = 94;      // update 42: Holiday, no beat
 constexpr size_t kCandleShow = 95;
+// Molly's shows: 16 to 25, 79 to 81 and 110 to 113. Only her edition
+// (TOTEM_MOLLY, update 44) has them; the others' full builds hold stand-ins
+// at those numbers, and her group, For Molly, is first in her menu.
 
 // A group of apps in the Totem OS menu. Its apps are indices into
 // allPatterns(), in the order the buttons step through them.
@@ -63,6 +69,12 @@ struct Category {
 // The menu's categories, top to bottom. Every app is in at least one,
 // except Mega Banana, which only the secret code opens.
 const std::vector<Category>& allCategories();
+
+#ifdef TOTEM_MOLLY
+// Molly's living art backgrounds (os::kBackdrops' art), made the first time
+// each is asked for. Not in the pattern list.
+Pattern* backdropPattern(int art);
+#endif
 
 // The first category holding `app`, or -1.
 int categoryOf(size_t app);

@@ -23,10 +23,12 @@
 #include "patterns/art/assets/grill_dog.h"
 #include "patterns/art/assets/ornament.h"
 #include "patterns/art/assets/fireplace.h"
+#ifdef TOTEM_MOLLY  // Molly's pieces are in her edition only (update 44)
 #include "patterns/art/assets/moon.h"
 #include "patterns/art/assets/rose_petal.h"
 #include "patterns/art/assets/orchid_petal.h"
 #include "patterns/art/assets/teal_slate.h"
+#endif
 
 namespace {
 
@@ -113,6 +115,7 @@ const ArtRecipe kOrnament = {
 const ArtRecipe kFireplace = {
     "Fireplace", kArtFireplace, kArtFireplaceSize, Flow::Upward, Sparks::Rise, 0.07f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
     {AS_PAINTED, {1.15f, 0.95f, 0.85f}, {1.08f, 0.88f, 1.15f}, {1.15f, 1.02f, 0.85f}}, Warp::Flame, 3.0f, 0.0f, 0.3f, true};
+#ifdef TOTEM_MOLLY
 const ArtRecipe kMoon = {
     "Moon", kArtMoon, kArtMoonSize, Flow::Around, Sparks::Twinkle, 0.6f, 0.015f, 0.0f, 0.012f, 0.0f, 0.0f,
     {AS_PAINTED, {0.88f, 1.02f, 1.2f}, {1.1f, 0.88f, 1.15f}, {0.9f, 1.1f, 1.05f}}, Warp::Ripple, 0.02f, 0.0f, 0.0f};
@@ -125,6 +128,16 @@ const ArtRecipe kOrchidPetal = {
 const ArtRecipe kTealSlate = {
     "Teal Slate", kArtTealSlate, kArtTealSlateSize, Flow::Downward, Sparks::Drift, 0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
     {AS_PAINTED, {0.9f, 1.06f, 1.08f}, {0.86f, 1.02f, 1.18f}, {1.0f, 1.08f, 0.96f}}, Warp::Ripple, 0.04f, 0.0f, 0.0f};
+
+// Her menu and clock backgrounds (update 44): the same pieces, calm (no
+// microphone), dimmed so the text over them reads, and slow.
+ArtRecipe calmBackdrop(ArtRecipe r, float gain) {
+  r.calm = true;
+  r.gain = gain;
+  r.swell = 0.0f;
+  return r;
+}
+#endif
 
 }  // namespace
 
@@ -141,7 +154,20 @@ ArtPattern sacredLotusArt(kLotus);
 #endif
 
 // Update 43's pieces, made in PSRAM by the registry (allPatterns()).
+// Molly's four (14 to 17) are only in her edition.
 const ArtRecipe& galleryRecipe(int i) {
-  static const ArtRecipe* const kAll[kGalleryPieces] = {&kIris, &kSkull, &kMoonJelly, &kCrystalEgg, &kAlienGlow, &kObsidian, &kSerpent, &kTheMan, &kFlipLighter, &kHoneybee, &kMirrorBall, &kGrillDog, &kOrnament, &kFireplace, &kMoon, &kRosePetal, &kOrchidPetal, &kTealSlate};
+  static const ArtRecipe* const kAll[] = {&kIris, &kSkull, &kMoonJelly, &kCrystalEgg, &kAlienGlow, &kObsidian, &kSerpent, &kTheMan, &kFlipLighter, &kHoneybee, &kMirrorBall, &kGrillDog, &kOrnament, &kFireplace,
+#ifdef TOTEM_MOLLY
+                                          &kMoon, &kRosePetal, &kOrchidPetal, &kTealSlate
+#endif
+  };
   return *kAll[i];
 }
+
+#ifdef TOTEM_MOLLY
+const ArtRecipe& backdropRecipe(int i) {
+  static const ArtRecipe kAll[kBackdropPieces] = {calmBackdrop(kMoon, 0.45f), calmBackdrop(kTealSlate, 0.42f),
+                                                  calmBackdrop(kOrchidPetal, 0.45f), calmBackdrop(kRosePetal, 0.45f)};
+  return kAll[i];
+}
+#endif

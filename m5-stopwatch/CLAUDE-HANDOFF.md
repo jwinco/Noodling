@@ -10,6 +10,15 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 44: Molly's edition (11 December 2026)
+
+A third build, `stopwatch-molly` (`TOTEM_MOLLY`): the full build plus
+Molly's shows (16 to 25, 79 to 81, 110 to 113), her colours and living art
+backgrounds. In our other builds those numbers now hold stand-ins (similar
+shows we keep), so the crew radio's numbers mean the same as before; the
+visualizers build has 21 shows (0 to 15, 26 to 30). Nothing changes on the
+radio itself.
+
 ## Update 43: your atlas pieces as living art (11 December 2026)
 
 The owner asked for your photographic atlas pieces (from your branch,

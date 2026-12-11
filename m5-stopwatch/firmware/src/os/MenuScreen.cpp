@@ -80,7 +80,7 @@ void MenuScreen::render(M5Canvas& canvas, const os::Theme& theme, const PartyInf
   const float row = R * kRowHeight;
   const float centre = cy + R * kListCentre;
   const float top = cy - R * 0.50f;  // the bottom of the title band
-  canvas.fillScreen(theme.background);
+  if (!theme.painted) canvas.fillScreen(theme.background);  // else App drew a living art background
 
   canvas.setTextSize(1);
   for (int i = 0; i < count_; ++i) {
@@ -95,15 +95,17 @@ void MenuScreen::render(M5Canvas& canvas, const os::Theme& theme, const PartyInf
     // The highlighted row is lighter, with an edge in its colour (a deep shade
     // of the colour itself goes muddy for yellows).
     const float hue = items_[i].hue - std::floor(items_[i].hue);
-    const uint16_t card = !lit ? theme.card : (theme.light ? fx::hsv565(0.6f, 0.02f, 1.0f) : fx::hsv565(0.65f, 0.25f, 0.27f));
+    uint16_t card = !lit ? theme.card : (theme.light ? fx::hsv565(0.6f, 0.02f, 1.0f) : fx::hsv565(0.65f, 0.25f, 0.27f));
+    if (lit && theme.tint >= 0.0f && !theme.light) card = fx::hsv565(theme.tint, theme.tintSat * 0.7f, 0.30f);
+    const uint16_t edge = theme.tint >= 0.0f ? os::tintOr(theme, 0) : os::accent(theme, hue);
     canvas.fillRoundRect(static_cast<int>(cx - w), static_cast<int>(y - h * 0.5f), static_cast<int>(2 * w),
                          static_cast<int>(h), static_cast<int>(h * 0.5f), card);
     if (lit) {
       canvas.drawRoundRect(static_cast<int>(cx - w), static_cast<int>(y - h * 0.5f), static_cast<int>(2 * w),
-                           static_cast<int>(h), static_cast<int>(h * 0.5f), os::accent(theme, hue));
+                           static_cast<int>(h), static_cast<int>(h * 0.5f), edge);
       canvas.drawRoundRect(static_cast<int>(cx - w) + 1, static_cast<int>(y - h * 0.5f) + 1,
                            static_cast<int>(2 * w) - 2, static_cast<int>(h) - 2, static_cast<int>(h * 0.5f) - 1,
-                           os::accent(theme, hue));
+                           edge);
     }
     // A coloured dot, the name, and the detail under it.
     fastdraw::circle(canvas, cx - w + h * 0.5f, y, h * 0.24f, os::accent(theme, items_[i].hue));
@@ -121,10 +123,10 @@ void MenuScreen::render(M5Canvas& canvas, const os::Theme& theme, const PartyInf
   }
 
   // The title and the status row, over a plain band at the top.
-  canvas.fillRect(0, 0, canvas.width(), static_cast<int>(top), theme.background);
+  if (!theme.painted) canvas.fillRect(0, 0, canvas.width(), static_cast<int>(top), theme.background);
   os::drawStatus(canvas, theme, info, static_cast<int>(cy - R * 0.82f));
   canvas.setTextDatum(textdatum_t::middle_center);
   canvas.setFont(&fonts::FreeSansBold18pt7b);
-  canvas.setTextColor(theme.text);
+  canvas.setTextColor(os::tintOr(theme, theme.text));
   canvas.drawString(title_, static_cast<int>(cx), static_cast<int>(cy - R * 0.64f));
 }

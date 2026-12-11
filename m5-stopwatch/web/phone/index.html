@@ -334,7 +334,8 @@ function heard(line) {
     const parts = line.slice(9).split('|');
     const first = parseInt(parts[0], 10);
     parts.slice(1).forEach((name, k) => { patterns[first + k] = name; });
-    $('pattern').innerHTML = patterns.map((n, i) => `<option value="${i}">${i}  ${n}</option>`).join('');
+    // Blank names are numbers this watch doesn't use (Molly's shows on other watches).
+    $('pattern').innerHTML = patterns.map((n, i) => n ? `<option value="${i}">${i}  ${n}</option>` : '').join('');
     $('pattern').value = showing;
   } else if (line.startsWith('alert ')) {
     const div = document.createElement('div');

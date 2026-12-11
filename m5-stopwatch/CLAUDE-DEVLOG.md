@@ -4,6 +4,19 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 44: Molly's edition is `TOTEM_MOLLY` on top of the full build.
+  To keep crew radio numbers and categories the same in every full build,
+  the friends' pattern list keeps Molly's slots and points them at an
+  existing show (a `MOLLY(hers, standIn)` macro in `allPatterns()`); her
+  classes, paintings and buffers are then never referenced, so the linker
+  drops them: the friends' build fell from 29.2% to 26.0% RAM (Bardo and
+  Faultline's static buffers) and 51.8% to 49.0% flash. The phone list
+  sends a stand-in's name blank (in no category and the same object as
+  another number). Living art behind the menus shares the one painting
+  buffer with the Living Art shows, so App reopens it (`backdropLoaded_`)
+  after any other pattern is chosen. Scripted presses in the simulator are
+  timed by the wall clock, and with art behind the menu the simulator runs
+  slower, so the same press script lands differently in the two builds.
 - Update 43: ChatGPT's atlases cut into 18 pieces (bounding box of pixels
   above 18 in each grid cell, scaled so the half-diagonal is 205 px, on
   black). The winter sheet's cells overlap a little at row edges; the two

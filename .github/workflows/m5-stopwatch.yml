@@ -64,11 +64,19 @@ jobs:
           PATH="$tools/venv/bin:$tools/bin:$PATH" PLATFORMIO_CORE_DIR="$tools/platformio" \
             UV_CACHE_DIR="$tools/uv-cache" UV_PYTHON_INSTALL_DIR="$tools/python" UV_NO_CONFIG=1 \
             "$tools/venv/bin/pio" run -e stopwatch-visualizers
-      - name: Gather both firmwares
+      # Molly's own edition (update 44), the same way.
+      - name: Build Molly's edition
         run: |
-          mkdir -p firmware-out/full firmware-out/visualizers
+          tools="$HOME/.stopwatch-flash"
+          PATH="$tools/venv/bin:$tools/bin:$PATH" PLATFORMIO_CORE_DIR="$tools/platformio" \
+            UV_CACHE_DIR="$tools/uv-cache" UV_PYTHON_INSTALL_DIR="$tools/python" UV_NO_CONFIG=1 \
+            "$tools/venv/bin/pio" run -e stopwatch-molly
+      - name: Gather the firmwares
+        run: |
+          mkdir -p firmware-out/full firmware-out/visualizers firmware-out/molly
           cp .pio/build/stopwatch/{firmware,bootloader,partitions}.bin firmware-out/full/
           cp .pio/build/stopwatch-visualizers/{firmware,bootloader,partitions}.bin firmware-out/visualizers/
+          cp .pio/build/stopwatch-molly/{firmware,bootloader,partitions}.bin firmware-out/molly/
       - uses: actions/upload-artifact@v4
         with:
           name: firmware
@@ -103,9 +111,13 @@ jobs:
           curl -fsSL -o boot_app0.bin \
             https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.0/tools/partitions/boot_app0.bin
           # One install list for each build: full/ is the Party Puck, visualizers/
-          # the light shows alone.
-          for build in full visualizers; do
-            if [ "$build" = full ]; then title="Party Puck"; else title="Party Puck visualizers"; fi
+          # the light shows alone, molly/ Molly's edition (its page is ../molly/).
+          for build in full visualizers molly; do
+            case "$build" in
+              full) title="Party Puck" ;;
+              visualizers) title="Party Puck visualizers" ;;
+              molly) title="Molly's Party Puck" ;;
+            esac
             cat > "manifest-$build.json" <<JSON
           {
             "name": "$title for M5Stack StopWatch",
