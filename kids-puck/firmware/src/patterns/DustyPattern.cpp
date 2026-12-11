@@ -351,7 +351,21 @@ void DustyPattern::react(fx::CritterReaction r) {
       // The gulps come as the glass drains (runProp).
       prop_ = Prop::Glass, propT_ = 0.0f, propSounds_ = 0;
       break;
+    case R::Bottle:
+      std::snprintf(reactText, sizeof(reactText), "*glug glug* milk!");
+      prop_ = Prop::Bottle, propT_ = 0.0f, propSounds_ = 0;
+      break;
+    case R::Fresh:
+      std::snprintf(reactText, sizeof(reactText), "all clean! ahhh");
+      sound::play(Sound::Sparkle, voice);
+      prop_ = Prop::Diaper, propT_ = 0.0f;
+      break;
     case R::Full:
+      if (fx::critterBaby(critter) && lastCare_ == 1) {
+        std::snprintf(reactText, sizeof(reactText), "I'm already clean!");
+        sound::play(Sound::Giggle, voice, n);
+        break;
+      }
       std::snprintf(reactText, sizeof(reactText), "I'm full!");
       sound::play(Sound::UhOh, voice);
       // What it turned down, shaking side to side.
@@ -436,8 +450,9 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
   if (best >= 0) pressed_[best] = 0.35f;
   lastCare_ = best;
   switch (best) {
-    case 0: react(fx::critterFeed(critter)); break;
-    case 1: react(fx::critterWater(critter)); break;
+    // A baby has a bottle (food and drink at once) and a diaper instead.
+    case 0: react(fx::critterBaby(critter) ? fx::critterBottle(critter) : fx::critterFeed(critter)); break;
+    case 1: react(fx::critterBaby(critter) ? fx::critterChange(critter) : fx::critterWater(critter)); break;
     case 2: react(fx::critterPlay(critter)); break;
     case 3: react(fx::critterSleep(critter)); break;
     default: react(fx::critterPet(critter)); break;  // a tap anywhere else pets it
@@ -644,7 +659,9 @@ void DustyPattern::drawButtons(M5Canvas& c, float cx, float cy, float R, float p
   // it sings) and a purple night with a moon (bedtime), or a sun to wake it.
   // The ring round each shows how full that need is; a button that's needed
   // bounces and its ring flashes.
-  const float levels[kButtons] = {critter.food, critter.water, critter.fun, critter.energy};
+  const bool baby = fx::critterBaby(critter);
+  const float levels[kButtons] = {baby ? std::fmin(critter.food, critter.water) : critter.food,
+                                  baby ? critter.clean : critter.water, critter.fun, critter.energy};
   const float bright = 0.78f + 0.22f * clamp01(hud_ / 0.6f);
   for (int i = 0; i < kButtons; ++i) {
     float x, y;
@@ -670,7 +687,18 @@ void DustyPattern::drawButtons(M5Canvas& c, float cx, float cy, float R, float p
 
 void DustyPattern::drawIcon(M5Canvas& c, int which, float x, float y, float r, float k) {
   switch (which) {
-    case 0: {  // a red apple with a green leaf
+    case 0:
+      if (fx::critterBaby(critter)) {  // a baby's bottle of milk
+        const uint16_t milk = os::hsv(0.1f, 0.08f, 1.0f * k);
+        c.fillRoundRect(I(x - r * 0.26f), I(y - r * 0.3f), I(r * 0.52f), I(r * 0.9f), I(r * 0.14f), milk);
+        c.fillRect(I(x - r * 0.3f), I(y - r * 0.42f), I(r * 0.6f), I(r * 0.16f), os::hsv(0.58f, 0.45f, 1.0f * k));
+        c.fillEllipse(I(x), I(y - r * 0.56f), I(r * 0.13f), I(r * 0.18f), os::hsv(0.08f, 0.4f, 1.0f * k));
+        for (int line = 0; line < 2; ++line) {
+          c.drawFastHLine(I(x - r * 0.1f), I(y + r * (0.05f + 0.22f * line)), I(r * 0.2f), os::hsv(0.58f, 0.5f, 0.8f * k));
+        }
+        break;
+      }
+      {  // a red apple with a green leaf
       const uint16_t apple = os::hsv(0.99f, 0.85f, 0.95f * k);
       fastdraw::circle(c, I(x - r * 0.22f), I(y + r * 0.08f), I(r * 0.48f), apple);
       fastdraw::circle(c, I(x + r * 0.22f), I(y + r * 0.08f), I(r * 0.48f), apple);
@@ -679,7 +707,17 @@ void DustyPattern::drawIcon(M5Canvas& c, int which, float x, float y, float r, f
       c.fillEllipse(I(x + r * 0.32f), I(y - r * 0.58f), I(r * 0.26f), I(r * 0.12f), os::hsv(0.33f, 0.8f, 0.85f * k));
       break;
     }
-    case 1: {  // a blue water drop
+    case 1:
+      if (fx::critterBaby(critter)) {  // a diaper
+        const uint16_t white = os::hsv(0.6f, 0.04f, 1.0f * k);
+        c.fillTriangle(I(x - r * 0.5f), I(y - r * 0.3f), I(x + r * 0.5f), I(y - r * 0.3f), I(x), I(y + r * 0.45f), white);
+        c.fillRoundRect(I(x - r * 0.52f), I(y - r * 0.42f), I(r * 1.04f), I(r * 0.36f), I(r * 0.1f), white);
+        fastdraw::circle(c, I(x - r * 0.5f), I(y - r * 0.28f), I(r * 0.1f), os::hsv(0.58f, 0.6f, 1.0f * k));
+        fastdraw::circle(c, I(x + r * 0.5f), I(y - r * 0.28f), I(r * 0.1f), os::hsv(0.58f, 0.6f, 1.0f * k));
+        fastdraw::circle(c, I(x), I(y - r * 0.08f), I(r * 0.08f), os::hsv(0.95f, 0.5f, 1.0f * k));
+        break;
+      }
+      {  // a blue water drop
       const uint16_t drop = os::hsv(0.57f, 0.7f, 1.0f * k);
       fastdraw::circle(c, I(x), I(y + r * 0.2f), I(r * 0.46f), drop);
       c.fillTriangle(I(x), I(y - r * 0.68f), I(x - r * 0.42f), I(y + r * 0.04f), I(x + r * 0.42f), I(y + r * 0.04f), drop);
@@ -1122,6 +1160,11 @@ void DustyPattern::runProp(float cx, float cy, float R, float bx, float by, floa
       chewing_ = propT_ > kBiteAt[0] - 0.1f && propT_ < kFoodFor - 0.2f;
       if (propT_ > kFoodFor) prop_ = Prop::None;
       break;
+    case Prop::Diaper:
+      lookX = bx, lookY = by + rb * 0.9f;
+      if (propT_ > 1.8f) prop_ = Prop::None;
+      break;
+    case Prop::Bottle:
     case Prop::Glass:
       if (propSounds_ < 2 && propT_ >= kGulpAt[propSounds_]) {
         sound::play(fx::Sound::Gulp, voice, critter.seed + propSounds_);
@@ -1202,11 +1245,35 @@ void DustyPattern::drawProps(M5Canvas& c, float cx, float cy, float R, float bx,
       }
       break;
     }
+    case Prop::Diaper: {
+      // Flies up from the diaper button and onto its bottom, then sparkles.
+      float fromX, fromY;
+      buttonAt(1, cx, cy, R, &fromX, &fromY);
+      const float toX = bx, toY = by + rb * 0.78f;
+      const float t = ease(propT_ / 0.5f);
+      const float x = fromX + (toX - fromX) * t;
+      const float y = fromY + (toY - fromY) * t - std::sin(t * kPi) * rb * 0.4f;
+      const float fade = clamp01((1.8f - propT_) / 0.4f);
+      dustyprops::diaper(c, x, y, rb * (0.32f + 0.12f * t), 0.3f * (1.0f - t), fade);
+      if (propT_ > 0.45f) {
+        const float s = propT_ - 0.45f;
+        for (int k = 0; k < 8; ++k) {
+          const float a = k * kTwoPi / 8.0f + 0.3f;
+          const float d = rb * (0.3f + 0.9f * s);
+          const float tw = clamp01(1.0f - s / 1.2f);
+          fastdraw::circle(c, toX + std::cos(a) * d, toY + std::sin(a) * d * 0.7f, 2.0f + 2.5f * tw,
+                           os::hsv(0.12f + 0.1f * (k % 3), 0.3f, tw));
+        }
+      }
+      break;
+    }
+    case Prop::Bottle:
     case Prop::Glass: {
       // Slides up from the water button, tips towards its mouth and drains,
       // a stream of drops running in, then stands up again, empty.
+      const bool bottle = prop_ == Prop::Bottle;  // a baby's milk, from the red button
       float fromX, fromY;
-      buttonAt(1, cx, cy, R, &fromX, &fromY);
+      buttonAt(bottle ? 0 : 1, cx, cy, R, &fromX, &fromY);
       const float h = rb * 0.46f;
       const float t = ease(propT_ / 0.45f);
       const float restX = bx + rb * 0.78f, restY = my - rb * 0.1f;
@@ -1219,8 +1286,9 @@ void DustyPattern::drawProps(M5Canvas& c, float cx, float cy, float R, float bx,
       x -= rb * 0.3f * clamp01(tilt);
       y -= rb * 0.18f * clamp01(tilt);
       float lipX = x, lipY = y;
-      dustyprops::glass(c, x, y, h, tilt, fill, fade, &lipX, &lipY);
-      if (tilt > 0.8f && fill > 0.03f) {
+      y += rb * (bottle ? 0.4f : 0.2f) * clamp01(tilt);  // the teat or the rim to its mouth
+      dustyprops::glass(c, x, y, h, tilt, fill, fade, &lipX, &lipY, bottle);
+      if (!bottle && tilt > 0.8f && fill > 0.03f) {
         const uint16_t drop = to565({0.45f, 0.75f, 1.0f});
         for (int k = 0; k < 5; ++k) {
           const float s = std::fmod(propT_ * 3.0f + k / 5.0f, 1.0f);
@@ -1240,7 +1308,7 @@ void DustyPattern::drawProps(M5Canvas& c, float cx, float cy, float R, float bx,
       if (prop_ == Prop::FoodNo) {
         dustyprops::food(c, propFood_, x, y, rb * 0.36f, 0, shake, k);
       } else {
-        dustyprops::glass(c, x, y, rb * 0.4f, shake * 0.5f, 0.9f, k, nullptr, nullptr);
+        dustyprops::glass(c, x, y, rb * 0.4f, shake * 0.5f, 0.9f, k, nullptr, nullptr, fx::critterBaby(critter));
       }
       break;
     }

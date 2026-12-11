@@ -91,13 +91,48 @@ of 6 to 9 times 6 to 9 with four answers, then `DustyPattern::describe`,
 hasn't shown yet and save at once. For restoring the pet after a wipe.
 Installing from the loading page keeps settings (NVS is not erased).
 
+## Update 4: grown-ups' controls, picture menu, learning games
+
+- **Parental controls**: `fx/parental.h` (tested: rules, today's count,
+  quiet hours across midnight, save lines "parRules" and "parDay") and
+  `src/app/Parental` (Party owns one; phone commands `parent <PIN> ...`,
+  listed at the top of `Parental.h`; every reply is a `parental ...` line
+  plus `kidapps <group>|n:name|...`). App: `selectPattern` refuses what
+  isn't allowed (rest screen while resting, "uh oh" otherwise),
+  `runParty` switches to Rest (93) or back to the Clock, `stepApp` skips.
+  The Clock (36) and Rest (93) are always allowed. The parents' page is
+  `web/phone/index.html`, published at `kids/phone/` by the workflow.
+  Simulator: `STOPWATCH_PHONE="parent 1 lock"` (any PIN until one is set),
+  `"parent 1 daily 1"` rests after a minute of play.
+- **Picture menu**: `os/PictureHome` replaces the home list (bubbles with
+  drawn icons; `homeIcon()` in `App.cpp` maps group names to pictures; add
+  one for a new group). Groups open straight into their first allowed app
+  (`App::openCategory`); A goes home from any app; Settings is behind the
+  sum gate (`gateTo_`). Its bubbles in the simulator: centre (233, 233),
+  ring radius 163 px from the top, clockwise, 11 bubbles.
+- **Learn** (94 Picture Words, 95 Numbers, 96 Copy Me) in
+  `src/patterns/learn/LearnGames`, questions in `fx/learn.h` (tested),
+  pictures in `dustyprops::picture`. Not beat-reactive on purpose (told
+  the owner), nor is Rest (93). Crew radio sends all four as the Clock.
+- **Clock face**: `ClockPattern.cpp`, numbers 1-12 at 0.72 R, minutes at
+  0.885 R, words at -0.2 R (clear of the 10 and the 2), digits at
+  +0.33 R, status or hint at +0.52 R.
+- **Baby care**: `Critter::clean`, `critterBottle`, `critterChange`,
+  `critterBaby`, `CritterMood::Messy` (tested); the save line has `clean`
+  on the end (old lines load with 1). Props `Prop::Bottle` (`glass(...,
+  bottle)`) and `Prop::Diaper` (`dustyprops::diaper`). `glass()` tips
+  with `a = -tilt` since update 4: positive tilt brings the rim left, to
+  the mouth (update 3 had it pouring away).
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
 after a recording; the recording is already written. Not seen on the
 watch, which never quits. Unexplained so far.
 
-Any tap cracks the egg. The buttons' middles are about (101, 329) food,
+Any tap cracks the egg. The learning games' answers are at about
+(96, 329), (231, 329), (373, 329) for words and (109, 342), (233, 342),
+(354, 342) for numbers. The buttons' middles are about (101, 329) food,
 (183, 388) water, (283, 388) play and (365, 329) sleep.
 `STOPWATCH_CREW=off` keeps the pretend crew's pop-ups out of the picture,
 and `STOPWATCH_NAME=Artemis` sets the name it greets. Screenshot mode runs
@@ -118,3 +153,4 @@ to the storage table in `README.md`.
 | 2026-12-11 | Update 1: the Kids Puck begins, sound, kids' Dusty | 22.9% | 27.8% |
 | 2026-12-11 | Update 2: bigger Dusty, always-on colour buttons, loading page | 22.9% | 27.7% |
 | 2026-12-11 | Update 3: pictures for food, water, play, bed; Grown-ups page | 22.9% | 28.1% |
+| 2026-12-11 | Update 4: parental controls, picture menu, Learn games, kids' clock, bottle and diaper | 22.9% | 28.6% |

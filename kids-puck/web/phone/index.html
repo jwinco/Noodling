@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Puck: grown-ups' controls</title>
+<style>
+  :root { color-scheme: dark; --pink: #ff78c8; --blue: #5cc8ff; --green: #5fe07a; --amber: #ffb347; }
+  body { margin: 0 auto; max-width: 640px; padding: 16px; font: 17px/1.45 system-ui, sans-serif; background: #0b0b16; color: #eee; }
+  h1 { color: var(--pink); font-size: 26px; margin: 4px 0 8px; }
+  h2 { color: var(--blue); font-size: 19px; margin: 0 0 8px; }
+  .card { border: 1px solid #334; border-radius: 14px; padding: 14px 16px; margin: 14px 0; }
+  .off { opacity: 0.35; pointer-events: none; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 11px 16px; margin: 4px 4px 4px 0;
+    background: var(--blue); color: #000; }
+  button.pink { background: var(--pink); }
+  button.green { background: var(--green); }
+  button.amber { background: var(--amber); }
+  input { font: inherit; background: #1a1a2e; color: #eee; border: 1px solid #445; border-radius: 8px; padding: 8px; }
+  input[type=number] { width: 6em; }
+  input[type=checkbox] { width: 22px; height: 22px; vertical-align: middle; }
+  .note { color: #aab; font-size: 15px; }
+  #status { color: var(--green); font-weight: 700; }
+  #today { font-size: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; color: var(--blue); font-weight: 600; padding: 10px 0 4px; }
+  td { padding: 4px 0; border-top: 1px solid #223; }
+  td.c { text-align: center; width: 5.5em; }
+</style>
+</head>
+<body>
+<h1>Kids Puck: grown-ups' controls</h1>
+<p class="note">Set how long the watch can be played with each day, quiet hours when it rests, and which apps work.
+  The watch keeps the rules itself, so the phone doesn't need to stay near it.</p>
+
+<div class="card">
+  <button id="connect" class="pink">Connect to the watch</button>
+  <p id="status">Not connected.</p>
+  <p class="note">On iPhone, open this page in the free <b>Bluefy</b> app; on Android use Chrome. The watch needs
+    Bluetooth on (Settings, Bluetooth). Its name starts with "Puck".</p>
+</div>
+
+<div id="controls" class="off">
+<div class="card">
+  <h2>Grown-up PIN</h2>
+  <p><input id="pin" type="password" inputmode="numeric" placeholder="PIN" size="8"> <button id="usePin">Use</button></p>
+  <p class="note">Every change needs the PIN, so the kids can't change the rules from another phone. Until you set one, any
+    PIN works. This phone remembers it.</p>
+  <p><input id="newPin" type="password" inputmode="numeric" placeholder="New PIN, 4 to 8 digits" size="14">
+    <button id="setPin">Set PIN</button></p>
+</div>
+
+<div class="card">
+  <h2>Today</h2>
+  <p id="today">-</p>
+  <button id="lock" class="amber">Rest now</button>
+  <button id="free" class="green">Let them play</button>
+  <button id="bonus" >+15 minutes</button>
+  <button id="free30">Play 30 min in quiet hours</button>
+  <button id="reset">Start today's count again</button>
+  <p class="note"><b>Rest now</b> stays on until you tap <b>Let them play</b>. While it rests, the watch shows a sleepy
+    moon, and only the clock and the apps you tick below still work.</p>
+</div>
+
+<div class="card">
+  <h2>Screen time</h2>
+  <p><input id="daily" type="number" min="0" max="1440" step="5"> minutes a day <button id="saveDaily">Save</button></p>
+  <p class="note">0 means no limit. The clock, the rest screen and the "still works" apps don't count. The count starts again
+    at midnight.</p>
+</div>
+
+<div class="card">
+  <h2>Quiet hours</h2>
+  <p>From <input id="quietFrom" type="time"> to <input id="quietTo" type="time">
+    <button id="saveQuiet">Save</button> <button id="quietOff">None</button></p>
+  <p class="note">For example 7:30 pm to 7:00 am: bedtime. The watch needs to know the time: connecting this page sets it.</p>
+</div>
+
+<div class="card">
+  <h2>Apps</h2>
+  <p class="note"><b>Still works</b>: allowed even while resting (the flashlight is handy at night).
+    <b>Never</b>: switched off all the time.</p>
+  <table id="apps"></table>
+  <p><button id="saveApps">Save apps</button></p>
+</div>
+</div>
+
+<p class="note">Kids Puck, built on Justin Belcher's Stopwatch firmware (github.com/jkbelcher/Stopwatch, MIT licence),
+  by way of the Boise B14 Party Puck. Not yet tried on a real watch (December 2026).</p>
+
+<script>
+const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+const RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+const TX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+const $ = (id) => document.getElementById(id);
+const say = (text) => { $('status').textContent = text; };
+let rx = null, incoming = '', groups = [], state = {};
+
+$('pin').value = localStorage.getItem('kidsPin') || '';
+const pin = () => ($('pin').value.trim() || '0');
+
+let queue = Promise.resolve();
+function send(line) {
+  if (!rx) return;
+  const bytes = new TextEncoder().encode(line + '\n');
+  queue = queue.then(async () => {
+    for (let i = 0; i < bytes.length; i += 20) await rx.writeValueWithResponse(bytes.slice(i, i + 20));
+  }).catch((e) => say('Send failed: ' + e.message));
+}
+const parent = (what) => send('parent ' + pin() + ' ' + what);
+
+const clock = (m) => {
+  const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0');
+  return `${h % 12 === 0 ? 12 : h % 12}:${mm} ${h < 12 ? 'am' : 'pm'}`;
+};
+const toInput = (text) => {
+  const [h, m] = text.split(':');
+  return String(h).padStart(2, '0') + ':' + m;
+};
+
+function heard(line) {
+  if (line.startsWith('parental error=')) {
+    say('The watch said: ' + line.slice(15));
+  } else if (line.startsWith('parental ')) {
+    state = Object.fromEntries(line.slice(9).split('|').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
+    groups = [];
+    const rest = { none: 'playing', time: 'resting: time is up for today', quiet: 'resting: quiet hours',
+                   locked: 'resting: you said rest' }[state.rest] || state.rest;
+    const left = state.left === '-1' ? 'no limit' : state.left + ' min left';
+    $('today').textContent = `Played ${state.used} min today, ${left}` + (state.bonus !== '0' ? ` (with ${state.bonus} bonus)` : '') +
+        `. Now ${rest}.`;
+    $('daily').value = state.daily;
+    if (state.quiet && state.quiet !== 'off') {
+      const [a, b] = state.quiet.split('-');
+      $('quietFrom').value = toInput(a);
+      $('quietTo').value = toInput(b);
+    }
+    say(state.pin === '1' ? 'Connected. Your PIN is set.' : 'Connected. No PIN yet: set one below.');
+  } else if (line.startsWith('kidapps ')) {
+    const parts = line.slice(8).split('|');
+    groups.push({ name: parts[0], apps: parts.slice(1).map((p) => p.split(':')) });
+    drawApps();
+  }
+}
+
+function drawApps() {
+  const restOk = new Set((state.restok || '').split(',').filter((s) => s));
+  const blocked = new Set((state.block || '').split(',').filter((s) => s));
+  const seen = new Set();
+  let html = '';
+  for (const g of groups) {
+    html += `<tr><th>${g.name}</th><th class="c">Still works</th><th class="c">Never</th></tr>`;
+    for (const [n, name] of g.apps) {
+      const again = seen.has(n);
+      seen.add(n);
+      html += `<tr><td>${name}</td>` +
+          `<td class="c"><input type="checkbox" data-ok="${n}" ${restOk.has(n) ? 'checked' : ''} ${again ? 'disabled' : ''}></td>` +
+          `<td class="c"><input type="checkbox" data-no="${n}" ${blocked.has(n) ? 'checked' : ''} ${again ? 'disabled' : ''}></td></tr>`;
+    }
+  }
+  $('apps').innerHTML = html;
+}
+
+async function connect() {
+  if (!navigator.bluetooth) {
+    say('This browser cannot use Bluetooth. On iPhone use the Bluefy app; elsewhere use Chrome.');
+    return;
+  }
+  try {
+    say('Looking for the watch...');
+    const device = await navigator.bluetooth.requestDevice({ filters: [{ services: [UART] }] });
+    device.addEventListener('gattserverdisconnected', () => {
+      rx = null;
+      $('controls').classList.add('off');
+      say('Disconnected. Tap Connect to try again.');
+    });
+    const server = await device.gatt.connect();
+    const service = await server.getPrimaryService(UART);
+    rx = await service.getCharacteristic(RX);
+    const tx = await service.getCharacteristic(TX);
+    tx.addEventListener('characteristicvaluechanged', (e) => {
+      incoming += new TextDecoder().decode(e.target.value);
+      let at;
+      while ((at = incoming.indexOf('\n')) >= 0) {
+        heard(incoming.slice(0, at));
+        incoming = incoming.slice(at + 1);
+      }
+    });
+    await tx.startNotifications();
+    $('controls').classList.remove('off');
+    say('Connected to ' + device.name);
+    const now = new Date();
+    send(`time ${Math.floor(now.getTime() / 1000)} ${-now.getTimezoneOffset()}`);
+    parent('status');
+  } catch (e) {
+    say('Could not connect: ' + e.message);
+  }
+}
+
+$('connect').onclick = connect;
+$('usePin').onclick = () => { localStorage.setItem('kidsPin', $('pin').value.trim()); parent('status'); };
+$('setPin').onclick = () => {
+  const fresh = $('newPin').value.trim();
+  if (!/^\d{4,8}$/.test(fresh)) { say('The PIN must be 4 to 8 digits.'); return; }
+  parent('pin ' + fresh);
+  $('pin').value = fresh;
+  $('newPin').value = '';
+  localStorage.setItem('kidsPin', fresh);
+};
+$('lock').onclick = () => parent('lock');
+$('free').onclick = () => parent('free');
+$('free30').onclick = () => parent('free 30');
+$('bonus').onclick = () => parent('bonus 15');
+$('reset').onclick = () => parent('reset');
+$('saveDaily').onclick = () => parent('daily ' + (parseInt($('daily').value, 10) || 0));
+$('saveQuiet').onclick = () => {
+  if (!$('quietFrom').value || !$('quietTo').value) { say('Pick both times first.'); return; }
+  parent('quiet ' + $('quietFrom').value + ' ' + $('quietTo').value);
+};
+$('quietOff').onclick = () => parent('quiet off');
+$('saveApps').onclick = () => {
+  const ok = [...document.querySelectorAll('[data-ok]:checked')].map((c) => c.dataset.ok);
+  const no = [...document.querySelectorAll('[data-no]:checked')].map((c) => c.dataset.no);
+  parent('restok ' + ['36', ...ok].filter((v, i, a) => a.indexOf(v) === i).join(','));
+  parent('block ' + no.join(','));
+};
+</script>
+</body>
+</html>

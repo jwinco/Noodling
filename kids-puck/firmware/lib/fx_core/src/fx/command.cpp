@@ -137,6 +137,9 @@ Command parseCommand(char* line) {
     c.type = CommandType::Unlock;
   } else if (std::strcmp(word, "autolock") == 0) {
     if (readInteger(rest, &c.number) && c.number >= 0 && c.number <= 24 * 60) c.type = CommandType::AutoLock;
+  } else if (std::strcmp(word, "parent") == 0) {
+    c.type = CommandType::Parent;
+    c.text = rest;
   } else if (std::strcmp(word, "status") == 0) {
     c.type = CommandType::Status;
   }

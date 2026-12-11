@@ -14,7 +14,7 @@ namespace fx {
 
 enum class CritterStage : uint8_t { Egg, Grub, Moth, Elder };
 
-enum class CritterMood : uint8_t { Content, Hungry, Thirsty, Sleepy, Bored, Feral, Asleep };
+enum class CritterMood : uint8_t { Content, Hungry, Thirsty, Sleepy, Bored, Feral, Asleep, Messy };
 
 // What it does when cared for, for the app to show.
 enum class CritterReaction : uint8_t {
@@ -29,11 +29,14 @@ enum class CritterReaction : uint8_t {
   Giggle,   // being petted tickled
   Snore,    // went to sleep
   Grumpy,   // woken up
+  Bottle,   // a baby drank its bottle (food and drink at once)
+  Fresh,    // a baby got a clean diaper
 };
 
 struct Critter {
   // Needs, 0 (none) to 1 (full).
   float food = 0.8f, water = 0.8f, energy = 0.9f, fun = 0.7f;
+  float clean = 1.0f;    // a baby's diaper: 1 fresh, 0 needs changing (Kids Puck update 4)
   float age = 0.0f;      // seconds since it hatched
   float neglect = 0.0f;  // seconds of being badly looked after, less as it is cared for
   int cracks = 0;        // taps on the egg so far
@@ -65,6 +68,13 @@ CritterReaction critterFeed(Critter& c);
 CritterReaction critterWater(Critter& c);
 CritterReaction critterPlay(Critter& c);
 CritterReaction critterPet(Critter& c);
+// A baby (Grub) has a bottle instead of food and water, and a diaper to
+// change (Kids Puck update 4). The bottle fills both food and water and makes
+// the diaper a little messier; changing it makes it fresh.
+CritterReaction critterBottle(Critter& c);
+CritterReaction critterChange(Critter& c);
+// Whether it's a baby: bottle and diaper rather than food and water.
+bool critterBaby(const Critter& c);
 // Puts it to bed, or wakes it.
 CritterReaction critterSleep(Critter& c);
 // A stroke along its fur: it always likes that (no biting), a little.

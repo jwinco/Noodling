@@ -4,6 +4,83 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 4 - 11 December 2026: grown-ups' controls, learning games, a clock to learn on
+
+**New**
+- **Grown-ups' controls from your phone**, on a new page,
+  jwinco.github.io/Noodling/kids/phone/ (Bluefy on iPhone, Chrome on
+  Android), linked from the loading page. The watch keeps the rules itself,
+  so the phone doesn't have to stay nearby:
+  - **Screen time**: minutes of play a day; when they're used up the watch
+    rests until midnight. The clock, the rest screen and the apps allowed
+    while resting don't count.
+  - **Quiet hours**, for example 7:30 pm to 7:00 am.
+  - **Rest now** (stays on until **Let them play**), **+15 minutes**,
+    **Play 30 min in quiet hours**, and **Start today's count again**.
+  - **Apps**: tick what **still works** while resting (the clock always
+    does; the flashlight is ticked to start with) and what **never**
+    works.
+  - A **PIN** (4 to 8 digits) for every change, so the kids can't change
+    it from another phone. The phone remembers it.
+  - Every change shows today's play time and minutes left.
+- **Resting screen**: a sleepy moon in a nightcap with stars and z's, and
+  why ("All done for today!", "Sleepy time, back at 7:00 am", "Resting for
+  now"). A tap opens the flashlight when it is allowed, and a button opens
+  the picture menu, where only what's allowed is unlocked.
+- **A picture menu** instead of the list: a ring of coloured bubbles, each
+  with a picture (clock, Dusty, abc 123, game pad, Christmas tree, music
+  note, flower, banana, moon, stopwatch, gear), the chosen one big in the
+  middle with its name. Tap a bubble to open it. Locked ones are grey with
+  a padlock and say "uh oh" when tapped.
+- **Learn** group (abc 123 bubble), three games with no reading needed to
+  play, a "ta-da" for right and a gentle "uh oh" for wrong, sparkles, a
+  row of stars, and a level that goes up after five right in a row (tap
+  the dots at the top to pick a level; each game remembers it):
+  - **Picture Words**: a picture (cat, dog, sun, bee, hat, car, cup, egg,
+    fish, star, moon, cake, duck, frog, tree, ball, apple, carrot, cookie,
+    grapes, cheese, honey) and three words; tap the right one. Level 1
+    has three-letter words, level 3 longer ones.
+  - **Numbers**: count the pictures up to 5, then 10, then adding (to 5,
+    then 10), then taking away (the ones taken away are crossed out), with
+    the sum written underneath; tap the right number.
+  - **Copy Me**: four coloured pads play a tune; copy it. One note longer
+    each time; the best is remembered.
+- **The clock is for learning to tell the time**: a round face with big
+  rainbow numbers 1 to 12, the minutes (5, 10, 15...) round the edge, a
+  short red hour hand, a long blue minute hand, a green dot for the
+  seconds, the time in words ("quarter past three", "ten minutes to
+  four"), the time in numbers with a sun by day or a moon by night. If it
+  doesn't know the time: "Ask a grown-up to set the time".
+- **Baby Dusty has a bottle and a diaper.** While it's a baby (its first
+  6 hours), the red button is a **bottle of milk** (it drinks from the
+  teat, which fills its food and drink at once) and the blue button is a
+  **diaper**: a fresh one flies onto its bottom with sparkles ("all clean!
+  ahhh"). The diaper runs out in about three hours, sooner after a
+  bottle; it says "uh oh! stinky!" or "change me please!" when it needs
+  changing. Grown up, it's food and water again.
+- Previews: `previews/learn/` (each game, with sound),
+  `previews/menus/picture-home`, `kids-clock`, `resting`, and
+  `previews/dusty/baby-bottle-diaper` (with sound).
+
+**Changed**
+- **Easier buttons in the apps**: A (pressed or held) always goes back to
+  the picture menu; B is the next app in the group (skipping any that are
+  switched off); holding B is still brightness.
+- Opening a group goes straight into its first app (or the one last shown
+  there), instead of a list of names to read.
+- **Settings** is behind the grown-ups' sum now, so little fingers stay
+  out. Grown-ups, inside Settings, no longer asks again.
+- The clock no longer shows the camp, sunrise, burn night or gate B14
+  egg; birthdays, fortunes (shake it), 11:11 and upside down stay.
+- Dusty's save line has the diaper on the end; older saves still load.
+- Loading page: how to get around, the grown-ups' page, Settings' sum.
+- Update number 4 on the welcome screen.
+
+**Fixed**
+- The water glass (and now the bottle) tipped away from Dusty's mouth;
+  it tips towards it now, the stream of drops running in, and sits a
+  little lower so it doesn't cover an eye.
+
 ## Update 3 - 11 December 2026: you can see what it eats and drinks
 
 **New**

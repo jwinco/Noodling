@@ -78,7 +78,7 @@ class DustyPattern : public Pattern {
   // What it was just given, shown as a picture (update 3): food eaten bite
   // by bite, a glass tipped up and drained, or either one turned down when
   // it is full.
-  enum class Prop : uint8_t { None, Food, FoodNo, Glass, GlassNo };
+  enum class Prop : uint8_t { None, Food, FoodNo, Glass, GlassNo, Bottle, Diaper };
   Prop prop_ = Prop::None;
   float propT_ = 0.0f;      // seconds since it was given
   int propFood_ = 0;        // which food

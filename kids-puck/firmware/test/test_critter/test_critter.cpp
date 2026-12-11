@@ -156,6 +156,40 @@ static void test_it_saves_and_loads() {
   TEST_ASSERT_FALSE(e.hatched);
 }
 
+
+// Kids Puck update 4: a baby has a bottle and a diaper.
+void test_a_baby_has_a_bottle_and_a_diaper() {
+  using namespace fx;
+  Critter c;
+  for (int i = 0; i < kCritterHatchTaps; ++i) critterTapEgg(c);
+  TEST_ASSERT_TRUE(critterBaby(c));
+  c.food = 0.3f, c.water = 0.3f;
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Bottle), static_cast<int>(critterBottle(c)));
+  TEST_ASSERT_TRUE(c.food > 0.6f && c.water > 0.6f);
+  TEST_ASSERT_TRUE(c.clean < 1.0f);
+  // Three hours on, the diaper needs changing and it says so.
+  critterPass(c, 3.0f * 3600.0f);
+  TEST_ASSERT_TRUE(c.clean < 0.05f);
+  c.food = c.water = c.fun = c.energy = 0.9f;
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterMood::Messy), static_cast<int>(critterMood(c)));
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Fresh), static_cast<int>(critterChange(c)));
+  TEST_ASSERT_EQUAL_FLOAT(1.0f, c.clean);
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Full), static_cast<int>(critterChange(c)));
+  // Grown up, no more diapers.
+  critterPass(c, 7.0f * 3600.0f);
+  TEST_ASSERT_FALSE(critterBaby(c));
+  TEST_ASSERT_EQUAL_FLOAT(1.0f, c.clean);
+  // The diaper is saved, and an older save line (no diaper) still loads.
+  c.clean = 0.4f;
+  char line[160];
+  critterEncode(c, 0, line, sizeof(line));
+  Critter d;
+  TEST_ASSERT_TRUE(critterDecode(line, d, nullptr));
+  TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.4f, d.clean);
+  TEST_ASSERT_TRUE(critterDecode("c1,1,5,0,0.5,0.5,0.5,0.5,100,0,123,2,0", d, nullptr));
+  TEST_ASSERT_EQUAL_FLOAT(1.0f, d.clean);
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_the_egg_hatches_after_five_taps);
@@ -171,5 +205,6 @@ int main(int, char**) {
   RUN_TEST(test_it_never_bites_and_sometimes_giggles);
   RUN_TEST(test_it_always_has_something_to_say);
   RUN_TEST(test_it_saves_and_loads);
+  RUN_TEST(test_a_baby_has_a_bottle_and_a_diaper);
   return UNITY_END();
 }

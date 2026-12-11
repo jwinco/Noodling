@@ -77,6 +77,7 @@ void Party::begin(const char* name, uint16_t pattern) {
   std::memcpy(ownId_, id, 6);
   firefly_.setPhase(static_cast<float>(fx::idHash(id) % 1000) / 1000.0f);  // each starts out of step
   info_.mood = platform::loadSetting(kMoodKey, 0);
+  parental_.begin();
   crew_.setMood(info_.mood);
 
   // Warnings only once the ear guard has been calibrated on the phone page:
@@ -944,6 +945,11 @@ void Party::listenToPhone(const char* name) {
 }
 
 void Party::obey(const fx::Command& c, const char* name) {
+  // The parents' page: its own PIN, and it answers for itself.
+  if (c.type == fx::CommandType::Parent) {
+    parental_.obey(const_cast<char*>(c.text), info_);
+    return;
+  }
   // Locked: the phone may only unlock it (or set the clock, or ask how it is).
   if (info_.locked && c.type != fx::CommandType::Unlock && c.type != fx::CommandType::Time &&
       c.type != fx::CommandType::Status) {
@@ -1100,6 +1106,7 @@ void Party::obey(const fx::Command& c, const char* name) {
       return;
     }
     case fx::CommandType::Status: break;
+    case fx::CommandType::Parent: return;  // handled above
     case fx::CommandType::Unknown:
       platform::phoneWrite("error unknown command");
       return;

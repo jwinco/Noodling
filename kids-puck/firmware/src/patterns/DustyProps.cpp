@@ -336,14 +336,16 @@ void food(M5Canvas& c, int id, float x, float y, float r, int bites, float angle
   });
 }
 
-void glass(M5Canvas& c, float x, float y, float h, float tilt, float fill, float alpha, float* lipX, float* lipY) {
+void glass(M5Canvas& c, float x, float y, float h, float tilt, float fill, float alpha, float* lipX, float* lipY,
+           bool bottle) {
   // The glass in its own units: 1 tall from the middle to the rim, a little
   // wider at the top. Tipped by `tilt` towards the left.
-  const float a = tilt;
+  const float a = -tilt;  // positive tips the rim to the left, towards its mouth
   const float ca = std::cos(a), sa = std::sin(a);
   auto halfWidth = [](float ly) { return 0.56f - 0.1f * (ly + 1.0f) * 0.5f; };  // ly -1 rim, 1 bottom
   // The lip nearest the mouth: the rim's left corner.
-  const float lx0 = -halfWidth(-1.0f), ly0 = -1.0f;
+  // A baby's bottle drinks from the tip of its teat.
+  const float lx0 = bottle ? 0.0f : -halfWidth(-1.0f), ly0 = bottle ? -1.5f : -1.0f;
   if (lipX) *lipX = x + h * (lx0 * ca - ly0 * sa);
   if (lipY) *lipY = y + h * (lx0 * sa + ly0 * ca);
   // Where the water's surface is: level on the screen, high enough to hold
@@ -366,17 +368,29 @@ void glass(M5Canvas& c, float x, float y, float h, float tilt, float fill, float
   }
   Px px(c);
   if (!px.buf) return;
-  const int reach = static_cast<int>(h * 1.25f) + 2;
+  const int reach = static_cast<int>(h * (bottle ? 1.6f : 1.25f)) + 2;
   const float inv = 1.0f / h, e = inv * 1.2f;
   const float wall = 0.09f;
+  const Rgb deep = bottle ? Rgb{0.92f, 0.88f, 0.8f} : Rgb{0.15f, 0.45f, 0.95f};
+  const Rgb shallow = bottle ? Rgb{1.0f, 0.98f, 0.93f} : Rgb{0.55f, 0.85f, 1.0f};
   for (int py = static_cast<int>(y) - reach; py <= static_cast<int>(y) + reach; ++py) {
     if (py < 0 || py >= px.h) continue;
     for (int pxi = static_cast<int>(x) - reach; pxi <= static_cast<int>(x) + reach; ++pxi) {
       if (pxi < 0 || pxi >= px.w) continue;
       const float dx = (pxi - x) * inv, dy = (py - y) * inv;
       const float lx = dx * ca + dy * sa, ly = -dx * sa + dy * ca;
-      if (ly < -1.05f || ly > 1.05f) continue;
+      if (ly < (bottle ? -1.55f : -1.05f) || ly > 1.05f) continue;
       const float hw = halfWidth(ly);
+      if (bottle) {
+        // A soft teat on a pastel blue cap.
+        const float teat = std::sqrt(lx * lx / (0.2f * 0.2f) + (ly + 1.22f) * (ly + 1.22f) / (0.28f * 0.28f)) - 1.0f;
+        const float tk = clamp01(0.5f - teat * 0.22f / e);
+        if (tk > 0.0f) px.blend(pxi, py, mix({0.98f, 0.82f, 0.62f}, {1.0f, 0.92f, 0.8f}, clamp01(-lx * 3.0f)), tk * alpha);
+        const float cap = std::fmax(std::fabs(lx) - (halfWidth(-1.0f) + 0.06f), std::fabs(ly + 1.02f) - 0.11f);
+        const float ck = clamp01(0.5f - cap / e);
+        if (ck > 0.0f) px.blend(pxi, py, {0.55f, 0.75f, 1.0f}, ck * alpha);
+        if (ly < -0.95f) continue;
+      }
       const float side = std::fabs(lx) - hw;      // < 0 inside the sides
       const float bottom = ly - 1.0f;              // < 0 above the bottom
       const float outer = std::fmax(side, std::fmax(bottom, -1.0f - ly));
@@ -386,8 +400,8 @@ void glass(M5Canvas& c, float x, float y, float h, float tilt, float fill, float
       if (inner < 0.0f && dy > level) {
         const float k = clamp01(0.5f - inner / e);
         const float depth = (dy - level) * 3.0f;
-        Rgb water = mix({0.55f, 0.85f, 1.0f}, {0.15f, 0.45f, 0.95f}, clamp01(depth));
-        if (dy - level < 0.05f) water = {0.85f, 0.97f, 1.0f};
+        Rgb water = mix(shallow, deep, clamp01(depth));
+        if (dy - level < 0.05f) water = bottle ? Rgb{1.0f, 1.0f, 1.0f} : Rgb{0.85f, 0.97f, 1.0f};
         px.blend(pxi, py, water, k * 0.92f * alpha);
       } else if (inner < 0.0f) {
         px.add(pxi, py, {0.06f * alpha, 0.08f * alpha, 0.1f * alpha});  // the empty glass, faintly
@@ -515,6 +529,25 @@ void heart(M5Canvas& c, float x, float y, float r, float hue, float k) {
   });
 }
 
+void diaper(M5Canvas& c, float x, float y, float r, float angle, float k) {
+  if (k <= 0.01f) return;
+  // A puffy white diaper: wide at the top, narrow between the legs, two
+  // blue tabs and a little pink heart.
+  paintShape(c, x, y, r, angle, k, [&](float u, float v, Paint& p) {
+    const float w = 0.95f - 0.5f * clamp01((v + 0.4f) / 1.1f);  // narrower lower down
+    const float body = std::fmax(std::fabs(u) - w, std::fabs(v - 0.05f) - 0.65f) - 0.08f;
+    const float shade = 0.88f + 0.12f * clamp01(-v);
+    p.put(body, {shade, shade, 0.98f * shade});
+    // The waistband's gathered edge.
+    p.put(std::fmax(std::fabs(u) - 0.9f, std::fabs(v + 0.52f) - 0.05f), {0.8f, 0.86f, 0.95f}, 0.8f);
+    p.put(std::fmax(std::fabs(std::fabs(u) - 0.98f) - 0.12f, std::fabs(v + 0.4f) - 0.12f), {0.45f, 0.7f, 1.0f});
+    const float hu = u * 4.0f, hv = (v - 0.05f) * 4.0f;
+    const float heart = std::fmin(std::fmin(sdCircle(hu, hv, -0.42f, -0.25f, 0.47f), sdCircle(hu, hv, 0.42f, -0.25f, 0.47f)),
+                                  sdTri(hu, hv, -0.86f, -0.1f, 0.86f, -0.1f, 0.0f, 0.9f)) / 4.0f;
+    p.put(heart, {1.0f, 0.55f, 0.7f});
+  });
+}
+
 void note(M5Canvas& c, float x, float y, float r, float hue, float k) {
   if (k <= 0.01f) return;
   const Rgb col = scale(hsvf(hue, 0.6f, 1.0f), 1.0f);
@@ -523,6 +556,204 @@ void note(M5Canvas& c, float x, float y, float r, float hue, float k) {
     d = std::fmin(d, sdSeg(u, v, 0.06f, 0.6f, 0.06f, -0.75f, 0.08f));
     d = std::fmin(d, sdSeg(u, v, 0.06f, -0.75f, 0.55f, -0.4f, 0.1f));
     p.put(d, col);
+  });
+}
+
+namespace {
+
+const Rgb kInk{0.08f, 0.05f, 0.08f};
+
+void paintPicture(fx::Picture p, float u, float v, Paint& pt) {
+  using P = fx::Picture;
+  switch (p) {
+    case P::Cat: {  // an orange cat's face
+      const Rgb fur = scale({1.0f, 0.6f, 0.2f}, lit(u, v, 0, 0.1f, 0.8f));
+      pt.put(sdTri(u, v, -0.8f, -0.25f, -0.62f, -0.95f, -0.2f, -0.55f) - 0.04f, fur);
+      pt.put(sdTri(u, v, 0.8f, -0.25f, 0.62f, -0.95f, 0.2f, -0.55f) - 0.04f, fur);
+      pt.put(sdTri(u, v, -0.68f, -0.4f, -0.6f, -0.8f, -0.35f, -0.58f), {1.0f, 0.65f, 0.7f});
+      pt.put(sdTri(u, v, 0.68f, -0.4f, 0.6f, -0.8f, 0.35f, -0.58f), {1.0f, 0.65f, 0.7f});
+      pt.put(sdEllipse(u, v, 0.0f, 0.12f, 0.8f, 0.68f), fur);
+      pt.put(sdEllipse(u, v, -0.3f, 0.0f, 0.13f, 0.17f), {0.3f, 0.75f, 0.3f});
+      pt.put(sdEllipse(u, v, 0.3f, 0.0f, 0.13f, 0.17f), {0.3f, 0.75f, 0.3f});
+      pt.put(sdEllipse(u, v, -0.3f, 0.0f, 0.05f, 0.14f), kInk);
+      pt.put(sdEllipse(u, v, 0.3f, 0.0f, 0.05f, 0.14f), kInk);
+      pt.put(sdTri(u, v, -0.09f, 0.22f, 0.09f, 0.22f, 0.0f, 0.33f) - 0.02f, {1.0f, 0.5f, 0.6f});
+      for (int s = -1; s <= 1; s += 2) {
+        pt.put(sdSeg(u, v, s * 0.25f, 0.35f, s * 0.95f, 0.25f, 0.018f), {1, 1, 1});
+        pt.put(sdSeg(u, v, s * 0.25f, 0.42f, s * 0.95f, 0.48f, 0.018f), {1, 1, 1});
+      }
+      pt.put(std::fmax(std::fabs(sdCircle(u, v, -0.08f, 0.36f, 0.09f)) - 0.02f, 0.36f - v), kInk);
+      pt.put(std::fmax(std::fabs(sdCircle(u, v, 0.08f, 0.36f, 0.09f)) - 0.02f, 0.36f - v), kInk);
+      break;
+    }
+    case P::Dog: {  // a brown puppy with floppy ears and its tongue out
+      const Rgb fur = scale({0.75f, 0.5f, 0.28f}, lit(u, v, 0, 0, 0.8f));
+      pt.put(sdEllipse(u, v, 0.0f, 0.0f, 0.68f, 0.72f), fur);
+      pt.put(sdEllipse(u, v, -0.72f, 0.05f, 0.22f, 0.5f), {0.45f, 0.28f, 0.15f});
+      pt.put(sdEllipse(u, v, 0.72f, 0.05f, 0.22f, 0.5f), {0.45f, 0.28f, 0.15f});
+      pt.put(sdEllipse(u, v, 0.0f, 0.35f, 0.4f, 0.3f), {0.95f, 0.85f, 0.7f});
+      pt.put(sdCircle(u, v, -0.25f, -0.15f, 0.1f), kInk);
+      pt.put(sdCircle(u, v, 0.25f, -0.15f, 0.1f), kInk);
+      pt.put(sdCircle(u, v, -0.22f, -0.18f, 0.035f), {1, 1, 1});
+      pt.put(sdCircle(u, v, 0.28f, -0.18f, 0.035f), {1, 1, 1});
+      pt.put(sdEllipse(u, v, 0.0f, 0.2f, 0.14f, 0.1f), kInk);
+      pt.put(sdEllipse(u, v, 0.05f, 0.55f, 0.11f, 0.15f), {0.95f, 0.4f, 0.5f});
+      break;
+    }
+    case P::Sun: {
+      for (int i = 0; i < 10; ++i) {
+        const float a = i * kTwoPi / 10.0f;
+        pt.put(sdSeg(u, v, std::cos(a) * 0.62f, std::sin(a) * 0.62f, std::cos(a) * 0.92f, std::sin(a) * 0.92f, 0.06f),
+               {1.0f, 0.7f, 0.15f});
+      }
+      pt.put(sdCircle(u, v, 0, 0, 0.5f), scale({1.0f, 0.85f, 0.25f}, 0.9f + 0.2f * clamp01(-u - v)));
+      pt.put(sdCircle(u, v, -0.17f, -0.08f, 0.05f), {0.5f, 0.25f, 0.05f});
+      pt.put(sdCircle(u, v, 0.17f, -0.08f, 0.05f), {0.5f, 0.25f, 0.05f});
+      pt.put(std::fmax(std::fabs(sdCircle(u, v, 0.0f, 0.02f, 0.23f)) - 0.03f, -(v - 0.1f)), {0.5f, 0.25f, 0.05f});
+      break;
+    }
+    case P::Bee: {
+      pt.put(sdEllipse(u, v, -0.2f, -0.45f, 0.3f, 0.22f), {0.85f, 0.92f, 1.0f}, 0.85f);
+      pt.put(sdEllipse(u, v, 0.2f, -0.5f, 0.3f, 0.22f), {0.85f, 0.92f, 1.0f}, 0.85f);
+      const float body = sdEllipse(u, v, 0.0f, 0.1f, 0.75f, 0.45f);
+      const bool stripe = fract((u + 0.75f) * 2.6f) < 0.4f && u > -0.35f;
+      pt.put(body, stripe ? kInk : scale({1.0f, 0.82f, 0.15f}, lit(u, v, 0, 0.1f, 0.7f)));
+      pt.put(sdTri(u, v, 0.7f, 0.02f, 0.7f, 0.2f, 0.95f, 0.12f), kInk);
+      pt.put(sdCircle(u, v, -0.5f, 0.0f, 0.08f), kInk);
+      pt.put(std::fmax(std::fabs(sdCircle(u, v, -0.52f, 0.12f, 0.12f)) - 0.02f, 0.12f - v), kInk);
+      break;
+    }
+    case P::Hat: {  // a top hat with a red band
+      pt.put(sdEllipse(u, v, 0.0f, 0.55f, 0.92f, 0.18f), {0.15f, 0.12f, 0.18f});
+      pt.put(sdBox(u, v, 0.0f, -0.05f, 0.52f, 0.6f, 0.06f), scale({0.2f, 0.17f, 0.25f}, 0.8f + 0.4f * clamp01(-u)));
+      pt.put(sdBox(u, v, 0.0f, 0.35f, 0.52f, 0.1f), {0.9f, 0.15f, 0.2f});
+      break;
+    }
+    case P::Car: {
+      pt.put(sdBox(u, v, -0.05f, -0.2f, 0.45f, 0.25f, 0.18f), {0.9f, 0.2f, 0.2f});
+      pt.put(sdBox(u, v, -0.25f, -0.22f, 0.16f, 0.14f, 0.05f), {0.6f, 0.85f, 1.0f});
+      pt.put(sdBox(u, v, 0.15f, -0.22f, 0.16f, 0.14f, 0.05f), {0.6f, 0.85f, 1.0f});
+      pt.put(sdBox(u, v, 0.0f, 0.18f, 0.9f, 0.24f, 0.14f), scale({0.95f, 0.25f, 0.22f}, lit(u, v, 0, 0.1f, 0.9f)));
+      pt.put(sdCircle(u, v, 0.82f, 0.12f, 0.08f), {1.0f, 0.95f, 0.5f});
+      for (int s = -1; s <= 1; s += 2) {
+        pt.put(sdCircle(u, v, s * 0.5f, 0.45f, 0.22f), kInk);
+        pt.put(sdCircle(u, v, s * 0.5f, 0.45f, 0.09f), {0.7f, 0.7f, 0.75f});
+      }
+      break;
+    }
+    case P::Cup: {  // a mug of cocoa
+      pt.put(std::fabs(sdCircle(u, v, 0.55f, 0.1f, 0.27f)) - 0.08f, {0.3f, 0.55f, 0.95f});
+      pt.put(sdBox(u, v, -0.1f, 0.1f, 0.55f, 0.62f, 0.12f), scale({0.3f, 0.55f, 0.95f}, lit(u, v, -0.1f, 0.1f, 0.6f)));
+      pt.put(sdEllipse(u, v, -0.1f, -0.45f, 0.48f, 0.1f), {0.45f, 0.25f, 0.12f});
+      pt.put(sdCircle(u, v, -0.1f, 0.15f, 0.16f), {1.0f, 0.95f, 0.95f});
+      for (int s = -1; s <= 1; s += 2) pt.put(sdSeg(u, v, -0.1f + s * 0.2f, -0.65f, -0.1f + s * 0.25f, -0.95f, 0.04f), {0.8f, 0.8f, 0.85f}, 0.6f);
+      break;
+    }
+    case P::Egg: {
+      const float d = len(u / 0.62f, (v - 0.05f) / (v < 0.05f ? 0.88f : 0.72f)) - 1.0f;
+      pt.put(d * 0.62f, scale({1.0f, 0.97f, 0.9f}, 0.75f + 0.35f * clamp01(-u - v * 0.5f + 0.3f)));
+      break;
+    }
+    case P::Fish: {
+      const Rgb scales = scale({1.0f, 0.55f, 0.15f}, lit(u, v, 0, 0, 0.7f));
+      pt.put(sdTri(u, v, 0.45f, 0.0f, 0.95f, -0.45f, 0.95f, 0.45f) - 0.03f, {1.0f, 0.45f, 0.1f});
+      pt.put(sdEllipse(u, v, -0.15f, 0.0f, 0.68f, 0.45f), scales);
+      pt.put(sdTri(u, v, -0.2f, -0.35f, 0.2f, -0.35f, 0.05f, -0.65f), {1.0f, 0.45f, 0.1f});
+      pt.put(sdCircle(u, v, -0.5f, -0.08f, 0.1f), {1, 1, 1});
+      pt.put(sdCircle(u, v, -0.52f, -0.08f, 0.055f), kInk);
+      for (int k = 0; k < 3; ++k) pt.put(std::fmax(std::fabs(sdCircle(u, v, -0.05f + k * 0.2f, 0.0f, 0.18f)) - 0.015f, -u + (-0.05f + k * 0.2f)), {0.85f, 0.35f, 0.05f});
+      break;
+    }
+    case P::Star: paintFood(13, u, v, pt); break;
+    case P::Moon: paintFood(5, u, v, pt); break;
+    case P::Cake: {  // a birthday cake with a candle
+      pt.put(sdBox(u, v, 0.0f, 0.35f, 0.75f, 0.4f, 0.08f), {0.95f, 0.55f, 0.7f});
+      const float icing = std::fmax(sdBox(u, v, 0.0f, -0.05f, 0.78f, 0.12f, 0.08f),
+                                    -(0.05f + 0.06f * std::cos(u * 14.0f) - (v - 0.05f)));
+      pt.put(std::fmin(icing, sdBox(u, v, 0.0f, -0.05f, 0.78f, 0.1f, 0.08f)), {1.0f, 0.97f, 0.97f});
+      for (int k = 0; k < 5; ++k) pt.put(sdCircle(u, v, -0.55f + k * 0.27f, 0.4f, 0.06f), k % 2 ? Rgb{0.3f, 0.6f, 1.0f} : Rgb{1.0f, 0.85f, 0.2f});
+      pt.put(sdBox(u, v, 0.0f, -0.4f, 0.06f, 0.22f), {0.5f, 0.75f, 1.0f});
+      pt.put(sdEllipse(u, v, 0.0f, -0.75f, 0.09f, 0.16f), {1.0f, 0.75f, 0.15f});
+      break;
+    }
+    case P::Duck: {
+      const Rgb y = scale({1.0f, 0.88f, 0.2f}, lit(u, v, 0, 0, 0.8f));
+      pt.put(sdEllipse(u, v, 0.1f, 0.35f, 0.7f, 0.42f), y);
+      pt.put(sdTri(u, v, 0.6f, 0.15f, 0.95f, 0.0f, 0.75f, 0.4f), y);
+      pt.put(sdCircle(u, v, -0.25f, -0.35f, 0.38f), y);
+      pt.put(sdEllipse(u, v, -0.7f, -0.25f, 0.25f, 0.1f), {1.0f, 0.5f, 0.1f});
+      pt.put(sdCircle(u, v, -0.33f, -0.45f, 0.07f), kInk);
+      pt.put(sdEllipse(u, v, 0.15f, 0.3f, 0.35f, 0.18f), {0.95f, 0.75f, 0.1f});
+      break;
+    }
+    case P::Frog: {
+      const Rgb g = scale({0.3f, 0.8f, 0.3f}, lit(u, v, 0, 0, 0.8f));
+      pt.put(sdCircle(u, v, -0.38f, -0.4f, 0.28f), g);
+      pt.put(sdCircle(u, v, 0.38f, -0.4f, 0.28f), g);
+      pt.put(sdEllipse(u, v, 0.0f, 0.15f, 0.88f, 0.55f), g);
+      for (int s = -1; s <= 1; s += 2) {
+        pt.put(sdCircle(u, v, s * 0.38f, -0.42f, 0.17f), {1, 1, 1});
+        pt.put(sdCircle(u, v, s * 0.38f, -0.42f, 0.08f), kInk);
+        pt.put(sdCircle(u, v, s * 0.55f, 0.25f, 0.09f), {1.0f, 0.55f, 0.6f}, 0.6f);
+      }
+      pt.put(std::fmax(std::fabs(sdCircle(u, v, 0.0f, -0.05f, 0.5f)) - 0.035f, -(v - 0.25f)), {0.1f, 0.35f, 0.1f});
+      break;
+    }
+    case P::Tree: {  // a leafy tree
+      pt.put(sdBox(u, v, 0.0f, 0.6f, 0.13f, 0.35f, 0.03f), {0.5f, 0.32f, 0.15f});
+      const float leaves = std::fmin(std::fmin(sdCircle(u, v, 0.0f, -0.4f, 0.45f), sdCircle(u, v, -0.4f, -0.05f, 0.38f)),
+                                     std::fmin(sdCircle(u, v, 0.4f, -0.05f, 0.38f), sdCircle(u, v, 0.0f, 0.05f, 0.4f)));
+      pt.put(leaves, scale({0.25f, 0.7f, 0.3f}, lit(u, v, 0, -0.2f, 0.8f)));
+      const float apples[3][2] = {{-0.3f, -0.15f}, {0.25f, -0.35f}, {0.35f, 0.1f}};
+      for (auto& a : apples) pt.put(sdCircle(u, v, a[0], a[1], 0.08f), {0.95f, 0.2f, 0.2f});
+      break;
+    }
+    case P::Ball: {  // a beach ball, painted here so it isn't squashed
+      const float d = len(u, v) - 0.85f;
+      const float a = std::atan2(v, u);
+      static const Rgb kStripes[6] = {{1.0f, 0.2f, 0.25f}, {1.0f, 0.85f, 0.2f}, {0.2f, 0.55f, 1.0f},
+                                      {1.0f, 1.0f, 1.0f},  {0.25f, 0.8f, 0.35f}, {1.0f, 0.5f, 0.1f}};
+      const int s = static_cast<int>(std::floor((a + kTwoPi) / kTwoPi * 6.0f)) % 6;
+      pt.put(d, scale(kStripes[s], lit(u, v, 0, 0, 0.85f)));
+      pt.put(sdCircle(u, v, 0, 0, 0.12f), {0.95f, 0.95f, 0.95f});
+      break;
+    }
+    case P::Apple: {
+      const Rgb red = scale({0.92f, 0.12f, 0.15f}, lit(u, v, 0, 0.1f, 0.8f));
+      pt.put(std::fmin(sdCircle(u, v, -0.28f, 0.12f, 0.55f), sdCircle(u, v, 0.28f, 0.12f, 0.55f)), red);
+      pt.put(sdSeg(u, v, 0.0f, -0.35f, 0.08f, -0.8f, 0.06f), {0.45f, 0.28f, 0.12f});
+      pt.put(sdEllipse(u, v, 0.32f, -0.68f, 0.28f, 0.12f), {0.3f, 0.75f, 0.3f});
+      pt.put(sdCircle(u, v, -0.35f, -0.08f, 0.1f), {1.0f, 0.8f, 0.8f}, 0.7f);
+      break;
+    }
+    case P::Carrot: paintFood(4, u, v, pt); break;
+    case P::Cookie: paintFood(1, u, v, pt); break;
+    case P::Grapes: paintFood(11, u, v, pt); break;
+    case P::Cheese: paintFood(12, u, v, pt); break;
+    case P::Honey: paintFood(8, u, v, pt); break;
+    case P::kCount: break;
+  }
+}
+
+}  // namespace
+
+void picture(M5Canvas& c, fx::Picture p, float x, float y, float r) {
+  paintShape(c, x, y, r, 0.0f, 1.0f, [&](float u, float v, Paint& pt) { paintPicture(p, u, v, pt); });
+}
+
+void sleepyMoon(M5Canvas& c, float x, float y, float r, float time) {
+  const float bob = std::sin(time * 1.2f) * 0.04f;
+  paintShape(c, x, y, r * 1.2f, 0.0f, 1.0f, [&](float u, float v, Paint& p) {
+    v -= bob;
+    const float moon = std::fmax(sdCircle(u, v, 0.0f, 0.0f, 0.75f), -sdCircle(u, v, 0.42f, -0.25f, 0.62f));
+    p.put(moon - 0.12f, {0.3f, 0.28f, 0.15f}, 0.5f);
+    p.put(moon, scale({1.0f, 0.93f, 0.55f}, 0.85f + 0.2f * clamp01(-u - v)));
+    // A closed, happy sleeping eye and a smile, and a nightcap.
+    p.put(std::fmax(std::fabs(sdCircle(u, v, -0.38f, -0.12f, 0.12f)) - 0.03f, -(v + 0.12f)), {0.45f, 0.35f, 0.1f});
+    p.put(std::fmax(std::fabs(sdCircle(u, v, -0.3f, 0.22f, 0.16f)) - 0.03f, -(v - 0.22f)), {0.45f, 0.35f, 0.1f});
+    p.put(sdCircle(u, v, -0.52f, 0.1f, 0.08f), {1.0f, 0.6f, 0.6f}, 0.6f);
+    p.put(sdTri(u, v, -0.75f, -0.42f, 0.05f, -0.72f, 0.45f, -1.0f) - 0.03f, {0.4f, 0.35f, 0.95f});
+    p.put(sdCircle(u, v, 0.5f, -1.0f, 0.12f), {1, 1, 1});
   });
 }
 

@@ -18,6 +18,8 @@ constexpr float kSleepFills = 2.0f * kHour;
 // An hour of music fills its fun.
 constexpr float kMusicFills = 1.0f * kHour;
 
+// A baby's diaper lasts about three hours, less after a bottle.
+constexpr float kCleanLasts = 3.0f * kHour;
 constexpr float kGrubUntil = 6.0f * kHour;
 constexpr float kMothUntil = 72.0f * kHour;
 
@@ -57,6 +59,11 @@ void critterPass(Critter& c, float seconds, float music) {
     seconds -= dt;
     c.age += dt;
     const float slow = c.asleep ? 0.5f : 1.0f;
+    if (c.age < kGrubUntil) {
+      c.clean = clamp01(c.clean - slow * dt / kCleanLasts);
+    } else {
+      c.clean = 1.0f;  // big moths don't wear diapers
+    }
     c.water = clamp01(c.water - slow * dt / kWaterLasts);
     c.food = clamp01(c.food - slow * dt / kFoodLasts);
     if (c.asleep) {
@@ -98,7 +105,8 @@ CritterMood critterMood(const Critter& c) {
   if (c.water < worst) worst = c.water, mood = CritterMood::Thirsty;
   if (c.food < worst) worst = c.food, mood = CritterMood::Hungry;
   if (c.energy < 0.2f && c.energy < worst) worst = c.energy, mood = CritterMood::Sleepy;
-  if (c.fun < worst) mood = CritterMood::Bored;
+  if (c.fun < worst) worst = c.fun, mood = CritterMood::Bored;
+  if (critterBaby(c) && c.clean < worst) mood = CritterMood::Messy;
   return mood;
 }
 
@@ -139,6 +147,28 @@ CritterReaction critterWater(Critter& c) {
   c.water = clamp01(c.water + 0.4f);
   careHelps(c);
   return CritterReaction::Gulp;
+}
+
+bool critterBaby(const Critter& c) { return c.hatched && c.age < kGrubUntil; }
+
+CritterReaction critterBottle(Critter& c) {
+  if (!c.hatched) return CritterReaction::None;
+  if (wokenBy(c)) return CritterReaction::Grumpy;
+  if (c.food > 0.92f && c.water > 0.92f) return CritterReaction::Full;
+  c.food = clamp01(c.food + 0.35f);
+  c.water = clamp01(c.water + 0.4f);
+  c.clean = clamp01(c.clean - 0.15f);
+  careHelps(c);
+  return CritterReaction::Bottle;
+}
+
+CritterReaction critterChange(Critter& c) {
+  if (!c.hatched) return CritterReaction::None;
+  // A sleeping baby can be changed without waking it.
+  if (c.clean > 0.9f) return CritterReaction::Full;
+  c.clean = 1.0f;
+  careHelps(c);
+  return CritterReaction::Fresh;
 }
 
 CritterReaction critterPlay(Critter& c) {
@@ -235,6 +265,12 @@ constexpr const char* kFeral[] = {
     "please stay with me",
     "will you play with me?",
 };
+constexpr const char* kMessy[] = {
+    "uh oh! stinky!",
+    "change me please!",
+    "new diaper?",
+    "pee-yew!",
+};
 constexpr const char* kAsleep[] = {"zzz", "zzz... cookies...", "zzz... stars...", "zzz..."};
 constexpr const char* kGrub[] = {
     "goo goo!",
@@ -260,6 +296,7 @@ const char* critterSays(CritterMood mood, CritterStage stage, uint32_t n) {
     case CritterMood::Bored: return pick(kBored, n);
     case CritterMood::Feral: return pick(kFeral, n);
     case CritterMood::Asleep: return pick(kAsleep, n);
+    case CritterMood::Messy: return pick(kMessy, n);
     case CritterMood::Content: break;
   }
   if (stage == CritterStage::Egg) return "...";
@@ -278,9 +315,9 @@ const char* critterStageName(CritterStage s) {
 }
 
 void critterEncode(const Critter& c, int64_t now, char* out, size_t size) {
-  std::snprintf(out, size, "c1,%d,%d,%d,%.4f,%.4f,%.4f,%.4f,%.0f,%.0f,%lu,%d,%lld", c.hatched ? 1 : 0, c.cracks,
+  std::snprintf(out, size, "c1,%d,%d,%d,%.4f,%.4f,%.4f,%.4f,%.0f,%.0f,%lu,%d,%lld,%.4f", c.hatched ? 1 : 0, c.cracks,
                 c.asleep ? 1 : 0, c.food, c.water, c.energy, c.fun, c.age, c.neglect,
-                static_cast<unsigned long>(c.seed), c.lastFood, static_cast<long long>(now));
+                static_cast<unsigned long>(c.seed), c.lastFood, static_cast<long long>(now), c.clean);
 }
 
 bool critterDecode(const char* text, Critter& c, int64_t* savedAt) {
@@ -289,8 +326,9 @@ bool critterDecode(const char* text, Critter& c, int64_t* savedAt) {
   float f = 0, w = 0, e = 0, fun = 0, age = 0, neglect = 0;
   unsigned long seed = 0;
   long long when = 0;
-  if (std::sscanf(text, "c1,%d,%d,%d,%f,%f,%f,%f,%f,%f,%lu,%d,%lld", &hatched, &cracks, &asleep, &f, &w, &e, &fun,
-                  &age, &neglect, &seed, &food, &when) != 12) {
+  float clean = 1.0f;  // saved since update 4; older lines have none
+  if (std::sscanf(text, "c1,%d,%d,%d,%f,%f,%f,%f,%f,%f,%lu,%d,%lld,%f", &hatched, &cracks, &asleep, &f, &w, &e, &fun,
+                  &age, &neglect, &seed, &food, &when, &clean) < 12) {
     return false;
   }
   Critter n;
@@ -301,6 +339,7 @@ bool critterDecode(const char* text, Critter& c, int64_t* savedAt) {
   n.age = age > 0.0f ? age : 0.0f;
   n.neglect = neglect > 0.0f ? neglect : 0.0f;
   n.seed = static_cast<uint32_t>(seed);
+  n.clean = clamp01(clean);
   n.lastFood = food >= 0 ? food % kFoodCount : 0;
   c = n;
   if (savedAt) *savedAt = when;

@@ -14,6 +14,7 @@
 #include "fx/name.h"
 #include "fx/tap.h"
 #include "os/MenuScreen.h"
+#include "os/PictureHome.h"
 #include "os/Welcome.h"
 #include "patterns/Pattern.h"
 #include "platform/Platform.h"
@@ -107,6 +108,12 @@ class App {
   void menuPicked(int row);
   void menuBack();
   void stepApp(int step);
+  // Kids Puck (update 4): what the parental controls let open, and the
+  // picture home.
+  bool appAllowed(size_t app);
+  bool categoryOpen(int category);
+  void openCategory(int category);
+  void refreshHomeLocks();
   void runPower();
   void drawHotDogRain(uint32_t now);
   void drawSwarmCue();
@@ -149,6 +156,8 @@ class App {
   Party party_;
 #endif
   MenuScreen menu_;
+  PictureHome home_;           // the Kids Puck's home: bubbles with pictures
+  int gateTo_ = 0;             // what the grown-ups check opens (a MenuKind)
   int menuKind_ = 0;           // which list the menu shows (App.cpp)
   int category_ = -1;          // the category the app showing was opened from
   int hiddenCats_ = 0;         // menu groups hidden from home (Settings, Show in menu), a bit each

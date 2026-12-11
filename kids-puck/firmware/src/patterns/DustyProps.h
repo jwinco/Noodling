@@ -2,6 +2,8 @@
 
 #include <M5GFX.h>
 
+#include "fx/learn.h"
+
 // The things Dusty is given, as pictures a child can follow without reading
 // (Kids Puck update 3): the food it eats, bitten away bite by bite; a glass of
 // water it tips up and drains, the water staying level as the glass tilts; a
@@ -28,7 +30,12 @@ uint16_t foodCrumb(int id, int n);
 // radians towards the left (its mouth). `fill` is how full, 0 to 1; the
 // water's surface stays level. Writes where its lip is (the corner nearest
 // the mouth), for the stream.
-void glass(M5Canvas& c, float x, float y, float h, float tilt, float fill, float alpha, float* lipX, float* lipY);
+// With `bottle`, a baby's bottle of milk with a teat, drunk from the teat.
+void glass(M5Canvas& c, float x, float y, float h, float tilt, float fill, float alpha, float* lipX, float* lipY,
+           bool bottle = false);
+
+// A fresh diaper, `r` across, turned `angle`, `k` faded in (update 4).
+void diaper(M5Canvas& c, float x, float y, float r, float angle, float k);
 
 // A beach ball, `r` across, spun `spin` radians, squashed by `squash`
 // (0 round, 0.3 flattened against what it hit).
@@ -50,5 +57,11 @@ void heart(M5Canvas& c, float x, float y, float r, float hue, float k);
 
 // A music note, `r` tall, in hue `hue`.
 void note(M5Canvas& c, float x, float y, float r, float hue, float k);
+
+// A picture for the learning games (fx::Picture), `r` across.
+void picture(M5Canvas& c, fx::Picture p, float x, float y, float r);
+
+// A tired-out, sleeping moon face, for the rest screen.
+void sleepyMoon(M5Canvas& c, float x, float y, float r, float time);
 
 }  // namespace dustyprops

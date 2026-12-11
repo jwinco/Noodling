@@ -51,6 +51,22 @@ constexpr int kLowBattery = 20;
 
 // The menu's lists, and the rows of Settings.
 enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu, kGate, kGrownUps };
+
+// The picture for a group on the Kids Puck's home, found by its name.
+PictureHome::Icon homeIcon(const char* name) {
+  struct Pair { const char* name; PictureHome::Icon icon; };
+  static constexpr Pair kIcons[] = {
+      {"Dusty", PictureHome::Moth},        {"Learn", PictureHome::Learn},
+      {"Games", PictureHome::Games},       {"Christmas", PictureHome::Tree},
+      {"Dance Party", PictureHome::Note},  {"Pretty Lights", PictureHome::Flower},
+      {"Silly", PictureHome::Banana},      {"Bedtime", PictureHome::Moon},
+      {"Grown-ups", PictureHome::Timer},
+  };
+  for (const Pair& p : kIcons) {
+    if (std::strcmp(p.name, name) == 0) return p.icon;
+  }
+  return PictureHome::Flower;
+}
 enum SettingRow {
   kRowBrightness, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
   kRowFeatures, kRowShowMenu, kRowGrownUps, kRowBattery, kRowAbout, kSettingRows
@@ -279,6 +295,20 @@ void App::selectPattern(size_t index, bool byHand) {
   const auto& patterns = allPatterns();
   if (!ready_ || patterns.empty()) return;
 
+#ifndef TOTEM_VISUALIZERS_ONLY
+  // Kids Puck: an app the parental controls don't allow doesn't open. While
+  // it rests, the rest screen shows instead; otherwise it says no.
+  if (!appAllowed(index % patterns.size())) {
+    if (pattern_ == nullptr) {
+      index = kClockApp;
+    } else if (party_.parental().resting()) {
+      index = kRestApp;
+    } else {
+      sound::play(fx::Sound::UhOh);
+      return;
+    }
+  }
+#endif
   index_ = index % patterns.size();
   pattern_ = patterns[index_];
 #ifndef TOTEM_VISUALIZERS_ONLY
@@ -317,15 +347,68 @@ void App::stepApp(int step) {
 void App::stepApp(int step) {
   if (category_ < 0) {
     const size_t count = allPatterns().size();
-    selectPattern(index_ + count + step, true);
+    for (size_t k = 1; k < count; ++k) {
+      const size_t next = (index_ + count + step * k) % count;
+      if (appAllowed(next)) {
+        selectPattern(next, true);
+        return;
+      }
+    }
     return;
   }
   const std::vector<size_t>& apps = allCategories()[category_].apps;
+  const size_t n = apps.size();
   size_t at = 0;
-  for (size_t i = 0; i < apps.size(); ++i) {
+  for (size_t i = 0; i < n; ++i) {
     if (apps[i] == index_) at = i;
   }
-  selectPattern(apps[(at + apps.size() + step) % apps.size()], true);
+  for (size_t k = 1; k <= n; ++k) {
+    const size_t next = apps[(at + n * k + step * k) % n];
+    if (appAllowed(next)) {
+      if (next != index_) selectPattern(next, true);
+      return;
+    }
+  }
+}
+
+bool App::appAllowed(size_t app) { return party_.parental().allows(static_cast<int>(app)); }
+
+bool App::categoryOpen(int category) {
+  for (size_t app : allCategories()[category].apps) {
+    if (appAllowed(app)) return true;
+  }
+  return false;
+}
+
+// Kids Puck: a group opens straight into its first app that may open (the
+// one last shown, if it was in this group); B then steps through the group.
+// Nothing to read on the way.
+void App::openCategory(int category) {
+  const std::vector<size_t>& apps = allCategories()[category].apps;
+  size_t pick = apps.size();
+  for (size_t i = 0; i < apps.size(); ++i) {
+    if (apps[i] == index_ && category == category_ && appAllowed(apps[i])) pick = i;
+  }
+  for (size_t i = 0; i < apps.size() && pick == apps.size(); ++i) {
+    if (appAllowed(apps[i])) pick = i;
+  }
+  if (pick == apps.size()) {
+    sound::play(fx::Sound::UhOh);
+    return;
+  }
+  category_ = category;
+  sound::play(fx::Sound::Pop);
+  selectPattern(apps[pick], true);
+}
+
+// The picture home's padlocks, as the parental controls stand now.
+void App::refreshHomeLocks() {
+  if (menuKind_ != kHome) return;
+  const auto& categories = allCategories();
+  for (int r = 0; r < homeCount_; ++r) {
+    const Category& c = categories[homeCats_[r]];
+    home_.setItem(r + 1, c.name, c.hue, homeIcon(c.name), !categoryOpen(homeCats_[r]));
+  }
 }
 
 void App::openMenu(int kind, int highlight) {
@@ -340,13 +423,10 @@ void App::openMenu(int kind, int highlight) {
       if (!hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
     }
     const int count = homeCount_ + 2;
-    menu_.open("Kids Puck", count, highlight < count ? highlight : count - 1);
-    menu_.setItem(0, "Clock", "Time and date", 0.60f);
-    for (int r = 0; r < homeCount_; ++r) {
-      const Category& c = categories[homeCats_[r]];
-      menu_.setItem(r + 1, c.name, c.blurb, c.hue);
-    }
-    menu_.setItem(count - 1, "Settings", "Light, sound, features", 0.0f);
+    home_.open(count, highlight < count ? highlight : count - 1);
+    home_.setItem(0, "Clock", 0.58f, PictureHome::Clock, false);
+    refreshHomeLocks();
+    home_.setItem(count - 1, "Settings", 0.0f, PictureHome::Gear, false);
   } else if (kind == kCategoryMenu) {
     const Category& c = categories[category_];
     menu_.open(c.name, static_cast<int>(c.apps.size()), highlight);
@@ -368,7 +448,8 @@ void App::openMenu(int kind, int highlight) {
     gateRow_ = static_cast<int>((r >> 24) % kGateRows);
     char title[32];
     std::snprintf(title, sizeof(title), "Grown-ups: %d x %d?", gateA_, gateB_);
-    menu_.open(title, kGateRows, 0);
+    gateTo_ = highlight;  // what it opens: Settings or the Grown-ups page
+    menu_.open(title, kGateRows, gateRow_ == 0 ? 1 : 0);
     const int answer = gateA_ * gateB_;
     static constexpr int kWrong[3] = {-6, 7, 12};
     for (int i = 0, w = 0; i < kGateRows; ++i) {
@@ -481,6 +562,7 @@ void App::showHome() {
   if (!ready_) return;
   if (screen_ == Screen::Brightness) closeBrightness();
   openMenu(kHome, category_ >= 0 && screen_ != Screen::Menu ? homeRowOf(category_) : 1);
+  sound::play(fx::Sound::Tick);
 }
 
 void App::showSettings() {
@@ -510,14 +592,9 @@ void App::menuPicked(int row) {
       category_ = -1;
       selectPattern(kClockApp, true);
     } else if (row == homeCount_ + 1) {
-      openMenu(kSettings, 0);
+      openMenu(kGate, kSettings);  // Settings is for grown-ups
     } else {
-      category_ = homeCats_[row - 1];
-      if (categories[category_].apps.size() == 1) {
-        selectPattern(categories[category_].apps[0], true);
-      } else {
-        openMenu(kCategoryMenu, 0);
-      }
+      openCategory(homeCats_[row - 1]);
     }
   } else if (menuKind_ == kCategoryMenu) {
     selectPattern(categories[category_].apps[row], true);
@@ -557,9 +634,10 @@ void App::menuPicked(int row) {
     fillSettings();
   } else if (menuKind_ == kGate) {
     if (row == gateRow_) {
-      openMenu(kGrownUps, 0);
+      openMenu(gateTo_ == kSettings ? kSettings : kGrownUps, 0);
     } else {
-      openMenu(kSettings, kRowGrownUps);
+      sound::play(fx::Sound::UhOh);
+      openMenu(kHome, homeCount_ + 1);
     }
   } else if (menuKind_ == kGrownUps) {
     switch (row) {
@@ -597,7 +675,7 @@ void App::menuPicked(int row) {
       case kRowClock: party_.setClock24(!info.clock24); break;
       case kRowFeatures: openMenu(kFeatures, 0); return;
       case kRowShowMenu: openMenu(kShowMenu, 0); return;
-      case kRowGrownUps: openMenu(kGate, 0); return;
+      case kRowGrownUps: openMenu(kGrownUps, 0); return;  // already past the check
       case kRowStart:
         startLast_ = !startLast_;
         platform::saveSetting(kStartLastKey, startLast_ ? 1 : 0);
@@ -620,7 +698,9 @@ void App::menuBack() {
     openMenu(kSettings, kRowFeatures);
   } else if (menuKind_ == kShowMenu) {
     openMenu(kSettings, kRowShowMenu);
-  } else if (menuKind_ == kGate || menuKind_ == kGrownUps) {
+  } else if (menuKind_ == kGate) {
+    openMenu(kHome, homeCount_ + 1);
+  } else if (menuKind_ == kGrownUps) {
     openMenu(kSettings, kRowGrownUps);
   } else {
     openMenu(kHome, homeRowOf(category_));
@@ -640,6 +720,22 @@ void App::runParty(float dt) {
   const float rms = listening_ && screen_ == Screen::Pattern ? audio_.rms() : -1.0f;
   party_.setStatus(static_cast<uint16_t>(index_), savedBrightness_);
   party_.update(dt, *pattern_, static_cast<uint16_t>(index_), name_, rms, gravity_);
+
+  // Kids Puck: the parental controls. Time on screen counts as play; when an
+  // app stops being allowed (time up, quiet hours, a parent's "rest") the
+  // rest screen takes over, and when resting ends the Clock comes back.
+  const bool awake = screen_ == Screen::Pattern || screen_ == Screen::Menu || screen_ == Screen::Brightness;
+  party_.parental().update(dt, static_cast<int>(index_), awake && screen_ != Screen::Menu, party_.info());
+  if (screen_ == Screen::Pattern && !party_.info().lostMode) {
+    if (!appAllowed(index_)) {
+      category_ = -1;
+      selectPattern(party_.parental().resting() ? kRestApp : kClockApp);
+    } else if (index_ == kRestApp && !party_.parental().resting()) {
+      category_ = -1;
+      selectPattern(kClockApp);
+    }
+  }
+  if (screen_ == Screen::Menu) refreshHomeLocks();
 
   const Party::Asks& asks = party_.asks();
   const size_t count = allPatterns().size();
@@ -997,7 +1093,8 @@ void App::update() {
     case Screen::Menu: {
       if (party_.info().lostMode) break;
       const int step = (b == fx::ButtonEvent::Click ? 1 : 0) - (a == fx::ButtonEvent::Click ? 1 : 0);
-      const int picked = menu_.update(dt, touch, step, b == fx::ButtonEvent::Hold);
+      const int picked = menuKind_ == kHome ? home_.update(dt, touch, step, b == fx::ButtonEvent::Hold)
+                                            : menu_.update(dt, touch, step, b == fx::ButtonEvent::Hold);
       if (a == fx::ButtonEvent::Hold) {
         menuBack();
       } else if (picked >= 0) {
@@ -1024,21 +1121,28 @@ void App::update() {
         selectPattern(kClockApp, true);
         break;
       }
-      // On the Clock a tap or a press opens the home menu.
-      const bool clockTapped = index_ == kClockApp && clockTap_.update(dt, touch.down);
+      // On the Clock (and the rest screen) a tap or a press opens home.
+      const bool clockTapped = (index_ == kClockApp || index_ == kRestApp) && clockTap_.update(dt, touch.down);
       // Holding A on the Clock: the Flashlight, in a hurry.
       if (index_ == kClockApp && a == fx::ButtonEvent::Hold && party_.info().flashlightKey) {
         category_ = -1;
         selectPattern(kFlashlightApp, true);
         break;
       }
-      if (index_ == kClockApp && b != fx::ButtonEvent::Hold &&
+      // Resting, a tap is the flashlight when that still works (it says so).
+      if (index_ == kRestApp && clockTapped && appAllowed(kFlashlightApp)) {
+        category_ = -1;
+        selectPattern(kFlashlightApp, true);
+        break;
+      }
+      if ((index_ == kClockApp || index_ == kRestApp) && b != fx::ButtonEvent::Hold &&
           (clockTapped || a != fx::ButtonEvent::None || b == fx::ButtonEvent::Click)) {
         showHome();
         break;
       }
-      if (a == fx::ButtonEvent::Hold) {
-        showCategory();
+      // Kids Puck: A, pressed or held, always goes home; B is the next one.
+      if (a != fx::ButtonEvent::None) {
+        showHome();
         break;
       }
 #endif
@@ -1082,7 +1186,11 @@ void App::update() {
         const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
         allPatterns()[kLostApp]->render(canvas_, info);
       } else {
-        menu_.render(canvas_, os::themeFor(party_.info().lightTheme), party_.info());
+        if (menuKind_ == kHome) {
+          home_.render(canvas_, os::themeFor(party_.info().lightTheme), party_.info());
+        } else {
+          menu_.render(canvas_, os::themeFor(party_.info().lightTheme), party_.info());
+        }
       }
       party_.drawAlerts(canvas_);
 #endif

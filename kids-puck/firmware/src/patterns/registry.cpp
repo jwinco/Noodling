@@ -43,6 +43,7 @@
 #include "patterns/rampage/RampageShows.h"
 #include "patterns/newyear/NewYearPattern.h"
 #include "patterns/DustyPattern.h"
+#include "patterns/learn/LearnGames.h"
 
 
 // Every pattern lives in PSRAM, made once the first time the list is asked
@@ -105,6 +106,10 @@ const std::vector<Pattern*>& allPatterns() {
   static UnwrapPattern& unwrap = made<UnwrapPattern>();
   static NewYearPattern& newYear = made<NewYearPattern>();
   static DustyPattern& dusty = made<DustyPattern>();
+  static RestPattern& rest = made<RestPattern>();
+  static WordsPattern& words = made<WordsPattern>();
+  static NumbersPattern& numbers = made<NumbersPattern>();
+  static CopyMePattern& copyMe = made<CopyMePattern>();
   Pattern* const none = &orbits;  // a number not on this watch
 
   static const std::vector<Pattern*> patterns = {
@@ -120,6 +125,7 @@ const std::vector<Pattern*>& allPatterns() {
       none, none, none, none, none, none, none, none, &newYear,                                        // 70-78
       none, none, none, none, none, none, none, none, none, none, none, none, none,                    // 79-91
       &dusty,                                                                                          // 92
+      &rest, &words, &numbers, &copyMe,                                                                // 93-96 (Kids Puck)
   };
   return patterns;
 }
@@ -129,6 +135,7 @@ const std::vector<Pattern*>& allPatterns() {
 const std::vector<Category>& allCategories() {
   static const std::vector<Category> categories = {
       {"Dusty", "Your pet moth", 0.80f, {92}},
+      {"Learn", "Words, numbers, copy me", 0.13f, {94, 95, 96}},
       {"Games", "Tilt, bounce, dance, catch", 0.30f, {8, 7, 44, 33, 57, 6}},
       {"Christmas", "Snow, lights, reindeer", 0.99f, {61, 62, 59, 63, 60, 66, 67, 68, 69, 78}},
       {"Dance Party", "Lights that dance to music", 0.83f, {9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5}},
@@ -141,8 +148,9 @@ const std::vector<Category>& allCategories() {
 }
 
 size_t crewPatternId(size_t local) {
-  // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Dusty.
-  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43};
+  // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Dusty; Kids Puck: 93 the
+  // rest screen, 94 to 96 the learning games, sent as the Clock.
+  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 36, 36, 36, 36};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;
