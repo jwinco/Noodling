@@ -31,6 +31,21 @@ struct PartyInfo {
   // The crew (fx/crew.h). The radio is on while sync is on or a pattern that
   // uses it is showing.
   const fx::Crew* crew = nullptr;
+  // The radio check the Crew app shows while no one is found (update 37):
+  // the crew code, and what the radio has sent and heard since it started.
+  // Heard from other crews: watches nearby with a different code. Unreadable:
+  // radio messages that aren't a crew message this watch understands (other
+  // gadgets, or a watch on a different crew-message version).
+  const char* crewCode = "";
+  bool radioOn = false;
+  int radioChannel = 0;
+  uint32_t radioSent = 0;
+  uint32_t radioFailed = 0;
+  uint32_t radioOut = 0;     // sent messages the radio put on the air
+  bool radioAwake = false;   // listening all the time (not dozing)
+  uint32_t radioHeard = 0;
+  uint32_t radioOtherCrews = 0;
+  uint32_t radioUnreadable = 0;
   // Everyone in the crew seen tonight, kept when they wander off (fx/rampage.h).
   const fx::Roster* roster = nullptr;
 
@@ -68,6 +83,8 @@ struct PartyInfo {
   bool wifiAllowed = true;         // Boise Arrivals may use Wi-Fi
   bool silent = false;             // no pop-up alerts over the patterns
   bool lightTheme = false;         // menus and clock in light colours
+  int backdrop = 0;                // behind the menus and clock: os::kBackdrops (update 44)
+  int palette = 0;                 // Molly's edition: the menu colours, os::kPalettes
   bool clock24 = false;            // 24-hour clock
   fx::LocalTime local;             // the date and time, when timeKnown
   int64_t localSeconds = 0;        // the same, as seconds since 1970
@@ -105,6 +122,10 @@ struct PartyInfo {
   bool burnNight = false;
   bool july4 = false;
   bool batterySaver = true;        // dim when low (Settings)
+  // Settings, Beat.
+  int beatSensitivity = 3;         // 1 to 5, fx::kBeatSensitivityNormal is 3
+  bool deepBass = false;           // the microphone hears under 200 Hz
+  bool keepTime = false;           // fill missed kicks once the tempo is steady
   // Features that can be switched off (Settings, Features).
   bool swarmCues = true;           // play the crew's swarm cues
   bool helpButton = true;          // holding A and B asks for help
@@ -119,6 +140,7 @@ struct PartyInfo {
   bool mistletoe = true;           // the Mistletoe app may drop mistletoe on two close Pucks
   bool spicyDares = true;          // Naughty Dares deals the spicy deck too
   bool newYearPopUp = true;        // the New Year countdown and cheer over every screen
+  bool petSounds = true;           // Gizmoth chirps through the speaker (not while Silent)
 
   // New Year's Eve (fx/newyear.h), once the time is known.
   int newYearYear = 0;             // the year coming, or just come

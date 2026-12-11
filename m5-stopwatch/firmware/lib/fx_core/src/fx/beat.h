@@ -12,6 +12,7 @@ namespace fx {
 
 class AudioAnalyzer;  // fx/audio.h
 
+
 struct BeatConfig {
   // The kick drum's band. Most of a kick's thump sits here, and little else.
   float bassLowHz = 40.0f;
@@ -32,6 +33,28 @@ struct BeatConfig {
   // Time constant, in seconds, of pulse() dying away after a beat.
   float pulseTime = 0.18f;
 };
+
+// Settings the owner picks on the watch (Settings, Beat). They apply to every
+// BeatTracker at once, so no pattern has to know about them.
+constexpr int kBeatSensitivityLevels = 5;
+constexpr int kBeatSensitivityNormal = 3;  // exactly the tracker of update 35
+struct BeatTuning {
+  // 1 needs the biggest kick to flash, 5 the smallest. Changes how far the
+  // bass must jump, how near the loudest recent beats it must come and how
+  // quiet the room may be.
+  int sensitivity = kBeatSensitivityNormal;
+  // Once the kicks have come steadily for a while: a kick that doesn't come
+  // when expected still gets its beat, a little late (up to four in a row),
+  // and a hit well before the next beat is due is ignored.
+  bool keepTime = false;
+};
+BeatTuning& beatTuning();
+
+// The thresholds a sensitivity uses, from `config`'s (which level 3 keeps).
+struct BeatThresholds {
+  float jump, nearPeak, quietest;
+};
+BeatThresholds beatThresholds(const BeatConfig& config, int sensitivity);
 
 // Feed it the sound once a frame and it says when a beat lands:
 //  - beat() is true for the one update in which a beat begins.
@@ -81,6 +104,8 @@ class BeatTracker {
   float sinceBeat_ = 0.0f;  // seconds
   float interval_ = 0.5f;   // seconds
   bool started_ = false;    // the average has been given a first level
+  int steady_ = 0;          // beats in a row that came when expected
+  int fills_ = 0;           // beats in a row filled in by keepTime
 
   AutoGain bassGain_, midGain_, highGain_;
   Ema bass_, mid_, high_;

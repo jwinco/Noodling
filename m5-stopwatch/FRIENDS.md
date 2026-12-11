@@ -3,7 +3,7 @@
 Light patterns that dance to the music, worn as a pin at shows, for the
 **M5Stack StopWatch** (model C152). There are two versions:
 
-- **Party Puck** (the full build): a clock, menus, settings, all the light
+- **Party Puck, the B14 friend build** (the full build): a clock, menus, settings, all the light
   shows, breathing and meditation, and tools for a night out with your
   crew: find each other, sync your lights, track your dancing and your
   ears, check set times, and follow a friend's flight into Boise.
@@ -44,8 +44,9 @@ guide's second page shows the latest.
 
 1. On a computer, open the installer page in Chrome or Edge:
    **https://jwinco.github.io/Noodling/install/**
-2. Plug the watch in. Click **Install Party Puck** (or **Install the
-   visualizers**), pick the watch from the list, then **Install**.
+2. Plug the watch in. Click **Install the B14 friend build** (or **Install
+   the visualizers**), pick the watch from the list, then **Install**. The
+   page also links the latest guide and says when that version was built.
 3. Wait about a minute. The watch restarts with the patterns.
 
 To get updates later, or to switch versions, do the same again. Your
@@ -75,7 +76,9 @@ It starts on the **clock**. Tap it, or press a button, for the menu.
 - **In a light show or app:** **B** and **A** flip through the others in
   its group. **Hold A** goes back to the menu. **Hold B** is brightness.
 - **On the clock, hold A** for the **Flashlight**.
-- **Settings** (at the bottom of the menu): brightness, dark or light look,
+- **Settings** (at the bottom of the menu): brightness, **Beat** (how
+  easily the lights flash on the kick drum, 1 to 5, plus two switches to
+  try), dark or light look,
   silent (no pop-ups), Bluetooth, Wi-Fi, 12 or 24 hour clock, whether to
   start on the clock or the last app, **Features** (an on/off switch for
   each feature) and **Show in menu** (hide groups you don't use), and the
@@ -84,12 +87,17 @@ It starts on the **clock**. Tap it, or press a button, for the menu.
   help.** Do it again to cancel.
 - The phone remote can switch patterns too, and pick one from a list.
 
-The menu groups everything: Beat Shows, Just for Fun, For Molly, Justin's
-Originals, Crew (radar, Find, Messages, If Lost), Swarm (everything the
+The menu groups everything: Holiday, Santa Rampage, Beat Shows, Just for
+Fun, Living Art, Gallery, Justin's Originals, Crew (radar, Find, Messages, If Lost), Swarm (everything the
 crew does together, below), Party Games (Fun Meter, Dance Score, Bounce
 Sesh), Festival (Set Times, Tally), Utilities (Flashlight, Timers,
 Stopwatch), Wellness (Breathe, Meditate, Ear Guard) and Boise.
 Previews of each are in the [README](README.md#visualizers-only).
+Settings, Background puts a colour behind the clock and menus (update 44).
+Dragon Piggy (update 45) is Celeste's group: Dragon Piggy, the Team
+Celeste and Piggy badges, the two name signs and four photos as living art,
+all on the beat.
+Molly's own shows are only on her watch, in her edition.
 
 With **just the visualizers**, B is the next pattern, A the previous, and
 holding B is brightness.
@@ -103,6 +111,12 @@ Under **Wellness**. They're calm on purpose and ignore the music.
 - **Meditate:** a timer. Tap the left or right of the screen to choose 1 to
   30 minutes, then the middle to begin (and to pause). At the end a lotus
   blooms and the screen gently brightens. The watch makes no sound.
+
+## Holiday
+
+First in the home menu: **Holly**, **Candle**, **Ornament** and **Fireplace**, quiet, realistic pieces
+for a work party or a family dinner. They don't follow the music; they drift
+slowly and sway a little when you move.
 
 ## Santa Rampage (Saturday, December 19th)
 
@@ -131,8 +145,12 @@ right. Settings, Features, **New Year countdown** turns the takeover off.
 
 Everyone in your crew types the **same crew code** on the phone page (it
 starts as **B14**, so if you all leave it alone, you're already a crew).
-The watches talk to each other directly, with no Wi-Fi or phone signal
-needed.
+The watches talk to each other directly, over their own radio, with no
+pairing, Wi-Fi or phone signal needed. Crew messages (Settings, Features)
+must be on, as it is to start with. If friends don't show up, open
+**Crew**: under "Looking for the crew..." it shows your code and what the
+radio hears ("Heard nothing" means the radios aren't reaching each other;
+"from a different code" means the codes don't match).
 
 - **Find each other:** pick the **Crew** pattern. Friends' names show on a
   radar, nearer the middle the closer they are. The radio can tell how near,
@@ -145,7 +163,8 @@ needed.
   changes too. Sync keeps the radio on, which uses more battery.
 - **Hot and cold:** **Find** shows how close one friend is, filling up and
   turning red as you get nearer. Tap the sides to pick who. **SHOUT** makes
-  their watch strobe so you can spot it.
+  their watch strobe so you can spot it. On the flashing watch, a tap or
+  either button stops it (otherwise it stops after 30 seconds).
 - **Messages:** send a ready-made message (Where are you?, I'm OK, You OK?,
   Meet at camp, On my way, Need water, Leaving soon, Come dance!, Love you,
   Bathroom run) to one friend or everyone. Tap the top for who, the arrows

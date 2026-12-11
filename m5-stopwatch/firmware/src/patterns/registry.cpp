@@ -71,6 +71,9 @@
 #include "patterns/art/ArtShows.h"
 #include "patterns/FaultlinePattern.h"
 #include "patterns/DustyPattern.h"
+#include "patterns/SnowmanGlobePattern.h"
+#include "patterns/holiday/HolidayShows.h"
+#include "patterns/celeste/CelesteShows.h"
 
 
 // Every pattern lives in PSRAM, made once the first time the list is asked
@@ -99,6 +102,7 @@ const std::vector<Pattern*>& allPatterns() {
   static SpiralVortexPattern& spiralVortex = made<SpiralVortexPattern>();
   static LaserFanPattern& laserFan = made<LaserFanPattern>();
   static SacredGeometryPattern& sacredGeometry = made<SacredGeometryPattern>();
+#ifdef TOTEM_MOLLY  // Molly's own shows (16 to 25) are only in her edition
   static RoseBloomPattern& roseBloom = made<RoseBloomPattern>();
   static TripleMoonPattern& tripleMoon = made<TripleMoonPattern>();
   static KundaliniPattern& kundalini = made<KundaliniPattern>();
@@ -109,10 +113,13 @@ const std::vector<Pattern*>& allPatterns() {
   static SacredYoniPattern& sacredYoni = made<SacredYoniPattern>();
   static InnerPortalPattern& innerPortal = made<InnerPortalPattern>();
   static SriYantraPattern& sriYantra = made<SriYantraPattern>();
+#endif
   static TheBurnPattern& theBurn = made<TheBurnPattern>();
   static BananaPattern& banana = made<BananaPattern>();
   static HotDogPattern& hotDog = made<HotDogPattern>();
+#ifndef TOTEM_TAP  // the TAP friend build has nothing of Boise (update 48)
   static GateB14Pattern& gateB14 = made<GateB14Pattern>();
+#endif
   static EyePattern& eye = made<EyePattern>();
 #ifdef TOTEM_VISUALIZERS_ONLY
   // Only the light shows. Leaving the rest unmentioned keeps their code,
@@ -120,18 +127,19 @@ const std::vector<Pattern*>& allPatterns() {
   static const std::vector<Pattern*> shows = {
       &orbits,       &plasma,      &discoBall,     &vuMeter,      &analogVu,       &starField,    &namePlinko,
       &tumble,       &marbleMaze,  &warpTunnel,    &mandala,      &acidRings,      &fireworks,    &spiralVortex,
-      &laserFan,     &sacredGeometry, &roseBloom,  &tripleMoon,   &kundalini,      &healingAura,  &akashicRecords,
-      &goldenSpiral, &orchid,      &sacredYoni,    &innerPortal,  &sriYantra,      &theBurn,      &banana,
-      &hotDog,       &gateB14,     &eye,
+      &laserFan,     &sacredGeometry, &theBurn,    &banana,       &hotDog,         &gateB14,      &eye,
   };
-  static_assert(kLightShowCount == 31, "the visualizers build lists the light shows by hand");
+  // Update 44 took Molly's ten (16 to 25) out: they are in her edition only.
+  static_assert(kVisualizerShows == 21, "the visualizers build lists the light shows by hand");
   return shows;
 #else
   static CrewPattern& crew = made<CrewPattern>();
   static EarGuardPattern& earGuard = made<EarGuardPattern>();
   static DanceScorePattern& danceScore = made<DanceScorePattern>();
   static SetTimesPattern& setTimes = made<SetTimesPattern>();
+#ifndef TOTEM_TAP
   static BoiseArrivalsPattern& boiseArrivals = made<BoiseArrivalsPattern>();
+#endif
   static ClockPattern& clock = made<ClockPattern>();
   static BreathePattern& breathe = made<BreathePattern>();
   static MeditatePattern& meditate = made<MeditatePattern>();
@@ -166,7 +174,9 @@ const std::vector<Pattern*>& allPatterns() {
   static BellyPattern& belly = made<BellyPattern>();
   static StampedePattern& stampede = made<StampedePattern>();
   static UnwrapPattern& unwrap = made<UnwrapPattern>();
+#ifndef TOTEM_TAP  // the Rampage route app is Boise's bar crawl; TAP has the rest (update 49)
   static RampagePattern& rampage = made<RampagePattern>();
+#endif
   static NorthPolePattern& northPole = made<NorthPolePattern>();
   static MistletoePattern& mistletoe = made<MistletoePattern>();
   static NaughtyMeterPattern& naughtyMeter = made<NaughtyMeterPattern>();
@@ -175,11 +185,64 @@ const std::vector<Pattern*>& allPatterns() {
   static HoHoPattern& hoHo = made<HoHoPattern>();
   static LegLampPattern& legLamp = made<LegLampPattern>();
   static NewYearPattern& newYear = made<NewYearPattern>();
+#ifdef TOTEM_MOLLY
   static BardoPattern& bardo = made<BardoPattern>();
   static FaultlinePattern& faultline = made<FaultlinePattern>();
   static FaultlinePattern& livingFaultline = made<FaultlinePattern>(true);
+#endif
   static BardoReimaginedPattern& bardoReimagined = made<BardoReimaginedPattern>();
   static DustyPattern& dusty = made<DustyPattern>();
+  static SnowmanGlobePattern& snowmanGlobe = made<SnowmanGlobePattern>();
+  static HollyPattern& holly = made<HollyPattern>();
+  static CandlePattern& candle = made<CandlePattern>();
+  static ArtPattern& irisArt = made<ArtPattern>(galleryRecipe(0));
+  static ArtPattern& skullArt = made<ArtPattern>(galleryRecipe(1));
+  static ArtPattern& moonJellyArt = made<ArtPattern>(galleryRecipe(2));
+  static ArtPattern& crystalEggArt = made<ArtPattern>(galleryRecipe(3));
+  static ArtPattern& alienGlowArt = made<ArtPattern>(galleryRecipe(4));
+  static ArtPattern& obsidianArt = made<ArtPattern>(galleryRecipe(5));
+  static ArtPattern& serpentArt = made<ArtPattern>(galleryRecipe(6));
+  static ArtPattern& theManArt = made<ArtPattern>(galleryRecipe(7));
+  static ArtPattern& flipLighterArt = made<ArtPattern>(galleryRecipe(8));
+  static ArtPattern& honeybeeArt = made<ArtPattern>(galleryRecipe(9));
+  static ArtPattern& mirrorBallArt = made<ArtPattern>(galleryRecipe(10));
+  static ArtPattern& grillDogArt = made<ArtPattern>(galleryRecipe(11));
+  static ArtPattern& ornamentArt = made<ArtPattern>(galleryRecipe(12));
+  static ArtPattern& fireplaceArt = made<ArtPattern>(galleryRecipe(13));
+#ifndef TOTEM_TAP  // Celeste's group is in the B14 and Molly builds only
+  static DragonPiggyPattern& dragonPiggy = made<DragonPiggyPattern>();
+  static ArtPattern& laserPiggyArt = made<ArtPattern>(celesteRecipe(0));
+  static ArtPattern& fightForLoveArt = made<ArtPattern>(celesteRecipe(1));
+  static ArtPattern& laserHaloArt = made<ArtPattern>(celesteRecipe(2));
+  static ArtPattern& shadesDuoArt = made<ArtPattern>(celesteRecipe(3));
+  static ArtPattern& teamCelesteArt = made<ArtPattern>(celesteRecipe(4));
+  static ArtPattern& piggyBadgeArt = made<ArtPattern>(celesteRecipe(5));
+  static ArtPattern& celesteLettersArt = made<ArtPattern>(celesteRecipe(6));
+  static ArtPattern& piggyLettersArt = made<ArtPattern>(celesteRecipe(7));
+#endif
+#ifdef TOTEM_MOLLY
+  static ArtPattern& moonArt = made<ArtPattern>(galleryRecipe(14));
+  static ArtPattern& rosePetalArt = made<ArtPattern>(galleryRecipe(15));
+  static ArtPattern& orchidPetalArt = made<ArtPattern>(galleryRecipe(16));
+  static ArtPattern& tealSlateArt = made<ArtPattern>(galleryRecipe(17));
+#endif
+
+// Molly's shows keep their numbers in every full build, so the crew radio
+// and the categories mean the same everywhere. In everyone else's (update
+// 44) each number holds a show they do have instead: if Molly's watch is
+// followed, a friend's shows something like hers.
+#ifdef TOTEM_MOLLY
+#define MOLLY(hers, standIn) &hers
+#else
+#define MOLLY(hers, standIn) &standIn
+#endif
+// The same for the TAP friend build (update 48): no Boise, B14, Santa
+// Rampage or Celeste, each number holding a show TAP has.
+#ifdef TOTEM_TAP
+#define NOT_TAP(ours, standIn) &standIn
+#else
+#define NOT_TAP(ours, standIn) &ours
+#endif
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -198,26 +261,26 @@ const std::vector<Pattern*>& allPatterns() {
       &spiralVortex,
       &laserFan,
       &sacredGeometry,
-      &roseBloom,
-      &tripleMoon,
-      &kundalini,
-      &healingAura,
-      &akashicRecords,
-      &goldenSpiral,
-      &orchid,
-      &sacredYoni,
-      &innerPortal,
-      &sriYantra,
+      MOLLY(roseBloom, mandala),
+      MOLLY(tripleMoon, starField),
+      MOLLY(kundalini, spiralVortex),
+      MOLLY(healingAura, plasma),
+      MOLLY(akashicRecords, warpTunnel),
+      MOLLY(goldenSpiral, spiralVortex),
+      MOLLY(orchid, mandala),
+      MOLLY(sacredYoni, sacredGeometry),
+      MOLLY(innerPortal, warpTunnel),
+      MOLLY(sriYantra, sacredGeometry),
       &theBurn,
       &banana,
       &hotDog,
-      &gateB14,
+      NOT_TAP(gateB14, eye),
       &eye,
       &crew,
       &earGuard,
       &danceScore,
       &setTimes,
-      &boiseArrivals,
+      NOT_TAP(boiseArrivals, crew),
       &clock,
       &breathe,
       &meditate,
@@ -252,7 +315,7 @@ const std::vector<Pattern*>& allPatterns() {
       &belly,
       &stampede,
       &unwrap,
-      &rampage,
+      NOT_TAP(rampage, swarm),
       &northPole,
       &mistletoe,
       &naughtyMeter,
@@ -261,9 +324,9 @@ const std::vector<Pattern*>& allPatterns() {
       &hoHo,
       &legLamp,
       &newYear,
-      &bardo,
-      &faultline,
-      &livingFaultline,
+      MOLLY(bardo, paintedBardo),
+      MOLLY(faultline, paintedFaultline),
+      MOLLY(livingFaultline, paintedFaultline),
       &bardoReimagined,
       &paintedBardo,
       &paintedFaultline,
@@ -275,8 +338,40 @@ const std::vector<Pattern*>& allPatterns() {
       &paintedDiscoBall,
       &sacredLotusArt,
       &dusty,
+      &snowmanGlobe,
+      &holly,
+      &candle,
+      &irisArt,
+      &skullArt,
+      &moonJellyArt,
+      &crystalEggArt,
+      &alienGlowArt,
+      &obsidianArt,
+      &serpentArt,
+      &theManArt,
+      &flipLighterArt,
+      &honeybeeArt,
+      &mirrorBallArt,
+      &grillDogArt,
+      &ornamentArt,
+      &fireplaceArt,
+      MOLLY(moonArt, moonJellyArt),
+      MOLLY(rosePetalArt, paintedRose),
+      MOLLY(orchidPetalArt, paintedRose),
+      MOLLY(tealSlateArt, obsidianArt),
+      NOT_TAP(teamCelesteArt, fireworks),  // 114: drawn Team Celeste until update 46, ChatGPT's picture since 47
+      NOT_TAP(dragonPiggy, banana),
+      NOT_TAP(piggyBadgeArt, banana),  // 116: Dance Commander until update 46, Piggy Badge since 47
+      NOT_TAP(laserPiggyArt, discoBall),
+      NOT_TAP(fightForLoveArt, mandala),
+      NOT_TAP(laserHaloArt, laserFan),
+      NOT_TAP(shadesDuoArt, warpTunnel),
+      NOT_TAP(celesteLettersArt, fireworks),
+      NOT_TAP(piggyLettersArt, banana),
   };
   return patterns;
+#undef MOLLY
+#undef NOT_TAP
 #endif
 }
 
@@ -284,32 +379,66 @@ const std::vector<Pattern*>& allPatterns() {
 // below MenuScreen::kMaxItems - 2 (22); the longest category must fit too.
 const std::vector<Category>& allCategories() {
   static const std::vector<Category> categories = {
+#ifdef TOTEM_MOLLY  // her own group comes first in her edition
+      {"For Molly", "Roses, moons, lotuses", 0.48f, {110, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81, 111, 112, 113}},
+#endif
+#ifdef TOTEM_TAP  // update 49: one Seasonal group, no Rampage heading (24 rows, the menu's limit)
+      {"Seasonal", "North Pole, mistletoe, holiday lights", 0.02f,
+       {71, 72, 73, 74, 75, 94, 95, 108, 109, 93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
+#else
+      {"Holiday", "Quiet and classy, for any party", 0.02f, {94, 95, 108, 109}},
       {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},
-      {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
+      {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
+#endif
       {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
       {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
-      {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81}},
       {"Living Art", "Paintings that dance", 0.8f, {83, 84, 85, 86, 87, 88, 89, 90, 91}},
-      {"ChatGPT's Takes", "Its own code, to compare", 0.62f, {82}},
+      {"Gallery", "More living art: eye, jelly, bee...", 0.58f, {96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107}},
+      // ChatGPT's Takes (82, Bardo Reimagined) left the menu in update 36, at
+      // the owner's request; its code stays. App moves the saved "Show in
+      // menu" bits to match (kRemovedCategory).
       {"Justin's Originals", "Where it all started", 0.55f, {0, 1, 2, 3, 4, 5, 6, 7, 8}},
       {"Crew", "Find, message, help", 0.45f, {31, 40, 41, 39}},
       {"Swarm", "All the crew at once", 0.13f, {48, 52, 53, 54, 55, 56, 57, 49, 50}},
-      {"Party Games", "Fun meter, dance, bounce, Dusty", 0.30f, {43, 33, 44, 92}},
+      {"Party Games", "Fun meter, dance, bounce, Gizmoth", 0.30f, {43, 33, 44, 92}},
       {"Festival", "New Year, set times, tally", 0.75f, {78, 34, 46}},
       {"Utilities", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
       {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
+#ifndef TOTEM_TAP
       {"Boise", "Flights and gate B14", 0.08f, {35, 29}},
+      // Update 45, for Celeste. Last, so the saved Show in menu bits stay put.
+      {"Dragon Piggy", "Celeste's piggy, badges and art", 0.9f, {115, 114, 116, 121, 122, 117, 118, 119, 120}},
+#endif
   };
   return categories;
 }
 
 size_t crewPatternId(size_t local) {
-  // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Dusty.
-  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43};
+  // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Gizmoth (was Dusty), 93 Snowman Globe (as
+  // Justin's Tumble, whose squares swirl like snow when shaken), 94 Holly (as Light Strand),
+  // 95 Candle (as Yule Log Inferno), then update 43's living art: 96 to 107 the
+  // Gallery, 108 Ornament, 109 Fireplace, 110 to 113 Molly's (Moon, Rose Petal,
+  // Orchid Petal, Teal Slate), then the Dragon Piggy series: Team Celeste (as
+  // Beat Fireworks), Dragon Piggy (as Banana), Piggy Badge (as Banana),
+  // and Celeste's living art: Laser Piggy (as Disco Ball), Fight For Love (as
+  // Mandala), Laser Halo (as Laser Fan), Shades Duo (as Warp Tunnel), Celeste
+  // Letters (as Beat Fireworks), Piggy Letters (as Banana).
+  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7, 62, 60,
+                                        10, 30, 13, 12, 5, 11, 9, 26, 26, 0, 2, 28, 59, 60, 17, 18, 22, 19,
+                                        12, 27, 27, 2, 10, 14, 9, 12, 27};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;
 }
+
+#ifdef TOTEM_MOLLY
+Pattern* backdropPattern(int art) {
+  static ArtPattern* pieces[kBackdropPieces] = {};
+  if (art < 0 || art >= kBackdropPieces) return nullptr;
+  if (pieces[art] == nullptr) pieces[art] = &made<ArtPattern>(backdropRecipe(art));
+  return pieces[art];
+}
+#endif
 
 int categoryOf(size_t app) {
   const auto& categories = allCategories();

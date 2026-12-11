@@ -15,6 +15,7 @@ with PlatformIO. The same app also runs in a desktop simulator.
 | Save the brightness screen as an image | `tools/shot.sh brightness` |
 | Save the name screen as an image | `tools/shot.sh name` |
 | Record a pattern as a GIF | `../tools/record-gif.sh <pattern-index> [seconds]` |
+| Record a pattern as a video with sound | `../tools/record-video.sh <pattern-index> [seconds] [out.mp4]` |
 | Build the firmware | `pio run -e stopwatch` |
 | Flash over USB | `pio run -e stopwatch -t upload` |
 | Serial log | `pio device monitor` |
@@ -133,6 +134,9 @@ screenshot shows them reacting and does not depend on the room. Set
   Built with `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
   `sim-visualizers`) the app behaves as described below, with only the
   light shows, and `FrameInfo::party` is null.
+  Built with `-DTOTEM_MOLLY` (`stopwatch-molly`, `sim-molly`) it is Molly's
+  edition: the full build plus her shows, colours and living art
+  backgrounds (see the root `CLAUDE.md`).
 - Buttons: a short press of B is the next pattern and of A the previous one.
   Holding B, the top right button, opens the brightness screen; holding it
   again or tapping Done closes it. On that screen a short press of B is
@@ -151,11 +155,21 @@ screenshot shows them reacting and does not depend on the room. Set
   bands. Each of those is worked out only when a pattern asks for it. Don't
   capture or measure sound anywhere else.
 - Beats: `fx::BeatTracker` (`fx/beat.h`) finds the kick drum in the 40 to
-  90 Hz band and follows the tempo. Each beat pattern owns one and updates it
+  90 Hz band and follows the tempo. Settings, Beat (`fx::beatTuning()`)
+  sets the sensitivity and Keep time for every tracker at once, and Deep
+  bass mic (`platform::setDeepBass`) the codec's filter. Each beat pattern owns one and updates it
   from `FrameInfo::audio` once a frame. In this fork every new pattern reacts
   to the beat (see the new-pattern skill). On the watch the microphone takes
   about a second to settle after it starts, so the first beat comes late.
-- Motion works the same way. A pattern that reacts to the watch being tilted,
+- The speaker: `platform::playSound` plays a short sound (signed 8-bit
+  samples) and `soundPlaying` says whether it still is. On the watch the
+  speaker and the microphone share the codec's clock pins, so the
+  microphone pauses while a sound plays and restarts by itself. Make sounds
+  in `lib/` (as `fx/chirp.h` does), not from recordings, and give them a
+  switch in Features. In the simulator they play on the computer's
+  speakers, or with `STOPWATCH_SOUND_OUT=<file.wav>` while saving frames
+  they are written in step with the frames.
+- Motion works the same way as the microphone. A pattern that reacts to the watch being tilted,
   turned or shaken overrides `usesMotion()` and reads `FrameInfo::gravity`:
   which way loose things inside the watch are pulled, in g, along the screen's
   axes (x right, y down the screen, z into it). `App` reads the accelerometer
@@ -201,6 +215,11 @@ A full-screen 16-bit frame is about 434 KB, so the canvas lives in PSRAM.
   watch) and its y to the screen's right (worked out from that, assuming z
   comes out of the screen). `readGravity` turns the reading into the screen's
   axes.
+- M5Unified 0.2.29 sets the ES8311's ADC high-pass (register 0x1C) to 0x64
+  on this watch, cutting below about 200 Hz. Update 36 opened it to 0x6A
+  (DC only) and rewrote the beat tracker; on a real watch the beat got much
+  worse, so update 38 put both back. Leave 0x64 alone unless it is tried on
+  a watch first.
 - Sound is captured through M5Unified's `M5.Mic` at 16 kHz, the rate it sets
   the watch's ES8311 codec up for. That gives patterns frequencies up to 8 kHz.
 - The FFT is our own (`fx::Fft`) so that the watch, the simulator and the unit

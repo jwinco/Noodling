@@ -10,7 +10,8 @@
 // (from the phone page's "If lost" details), the next sunrise or sunset and
 // the moon. Tap it, or press a button, for the menu of apps.
 //
-// Easter eggs: at 14:14 the gate B14 sign lights up; at 11:11 it sparkles
+// Easter eggs: at 14:14 the gate B14 sign lights up (a TAP sign in the TAP
+// build); at 11:11 it sparkles
 // for a wish; turned upside down it says G'day mate (the right way up for
 // whoever is looking); shaken, it tells a fortune; and it knows birthdays
 // (from the phone page) and burn night.

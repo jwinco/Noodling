@@ -6,6 +6,7 @@
 #include <cstdio>
 
 #include "fx/color.h"
+#include "os/Looks.h"
 #include "patterns/PartyInfo.h"
 
 // Totem OS's look: the colours of the clock, the menus and Settings, in a dark
@@ -20,12 +21,55 @@ struct Theme {
   uint16_t dim;       // secondary text
   float accentValue;  // how bright accent colours are drawn
   bool light;
+  // Update 44: Molly's colour (a hue, or < 0 for the classic look), and
+  // whether a living art background is drawn behind (nothing fills it).
+  float tint = -1.0f;
+  float tintSat = 0.0f;
+  bool painted = false;
 };
 
 inline Theme themeFor(bool light) {
   if (light) return {fx::hsv565(0.6f, 0.04f, 0.96f), fx::hsv565(0.6f, 0.06f, 0.86f), fx::hsv565(0.6f, 0.3f, 0.12f),
                      fx::hsv565(0.6f, 0.15f, 0.42f), 0.80f, true};
   return {TFT_BLACK, fx::hsv565(0.65f, 0.35f, 0.14f), TFT_WHITE, fx::hsv565(0.6f, 0.1f, 0.62f), 1.0f, false};
+}
+
+// The theme with the background and colours chosen in Settings.
+inline Theme themeFor(const PartyInfo& info) {
+  const int b = info.backdrop >= 0 && info.backdrop < kBackdropCount ? info.backdrop : 0;
+  const Backdrop& back = kBackdrops[b];
+  // A living art background is dark, so it always takes the dark theme.
+  Theme t = themeFor(info.lightTheme && back.art < 0);
+  if (back.art >= 0) {
+    t.painted = true;
+  } else if (back.sat > 0.0f) {
+    if (t.light) {
+      t.background = fx::hsv565(back.hue, 0.14f, 0.96f);
+      t.card = fx::hsv565(back.hue, 0.2f, 0.86f);
+    } else {
+      t.background = fx::hsv565(back.hue, back.sat, 0.12f);
+      t.card = fx::hsv565(back.hue, back.sat * 0.55f, 0.24f);
+    }
+  }
+  const int p = info.palette >= 0 && info.palette < kPaletteCount ? info.palette : 0;
+  const Palette& pal = kPalettes[p];
+  if (pal.hue >= 0.0f) {
+    t.tint = pal.hue;
+    t.tintSat = pal.sat;
+    if (t.light) {
+      t.dim = fx::hsv565(pal.hue, 0.35f, 0.40f);
+    } else {
+      if (back.sat <= 0.0f) t.card = fx::hsv565(pal.hue, pal.sat * 0.6f, 0.17f);
+      t.dim = fx::hsv565(pal.hue, pal.sat * 0.3f, 0.70f);
+    }
+  }
+  return t;
+}
+
+// Titles and the clock's sweep in Molly's colour; `fallback` otherwise.
+inline uint16_t tintOr(const Theme& theme, uint16_t fallback, float value = 1.0f) {
+  if (theme.tint < 0.0f) return fallback;
+  return fx::hsv565(theme.tint, theme.tintSat * 0.7f, value * (theme.light ? 0.45f : 1.0f));
 }
 
 inline uint16_t accent(const Theme& theme, float hue, float sat = 0.75f) {

@@ -13,7 +13,7 @@ namespace fx {
 
 enum class CritterStage : uint8_t { Egg, Grub, Moth, Elder };
 
-enum class CritterMood : uint8_t { Content, Hungry, Thirsty, Sleepy, Bored, Feral, Asleep };
+enum class CritterMood : uint8_t { Content, Hungry, Thirsty, Sleepy, Bored, Feral, Asleep, Gremlin };
 
 // What it does when cared for, for the app to show.
 enum class CritterReaction : uint8_t {
@@ -28,7 +28,14 @@ enum class CritterReaction : uint8_t {
   Bite,     // bit you
   Snore,    // went to sleep
   Grumpy,   // woken up
+  Giggle,   // tickled
+  Gremlin,  // fed after midnight: it turns into a gremlin (update 34)
+  Multiply, // watered when already full: little copies pop out of it
+  Dazzled,  // a bright light in its face
 };
+
+// How close it is to you, from all the care it remembers (update 32).
+enum class CritterBond : uint8_t { Stranger, Buddy, Friend, Bestie };
 
 struct Critter {
   // Needs, 0 (none) to 1 (full).
@@ -40,7 +47,19 @@ struct Critter {
   bool asleep = false;
   uint32_t seed = 12345;  // for its little choices (what it eats, when it bites)
   int lastFood = 0;       // what it ate last, for critterLastFood
+  // What it remembers of you (update 32): how close you are, 0 to 1, and
+  // how often you have done each thing with it. Kept in the save line.
+  float bond = 0.0f;
+  uint32_t pets = 0, tickles = 0, meals = 0, games = 0, visits = 0;
+  // Seconds left as a gremlin (update 34): fed after midnight. Light,
+  // strokes and time bring it back.
+  float gremlin = 0.0f;
 };
+
+// How long one midnight snack keeps it a gremlin.
+constexpr float kCritterGremlinFor = 45.0f * 60.0f;
+// The hours (local, 0 to 23) when food turns it: midnight until 6 am.
+bool critterAfterMidnight(int hour);
 
 // Taps that hatch the egg.
 constexpr int kCritterHatchTaps = 5;
@@ -60,14 +79,35 @@ bool critterFeral(const Critter& c);
 
 // Care. Each returns what it did.
 CritterReaction critterTapEgg(Critter& c);
-CritterReaction critterFeed(Critter& c);
+// `localHour` (0 to 23, or -1 if the time isn't known): fed after midnight,
+// it eats, then turns into a gremlin (Gremlin), or stays one longer.
+CritterReaction critterFeed(Critter& c, int localHour = -1);
+// Watered when it is already full, little copies of it pop out (Multiply).
 CritterReaction critterWater(Critter& c);
+// A bright light in its face: it hides its eyes. Light drives a gremlin out,
+// a good part of the way.
+CritterReaction critterFlash(Critter& c);
+bool critterIsGremlin(const Critter& c);
 CritterReaction critterPlay(Critter& c);
 CritterReaction critterPet(Critter& c);
 // Puts it to bed, or wakes it.
 CritterReaction critterSleep(Critter& c);
 // A stroke along its fur: it always likes that (no biting), a little.
 CritterReaction critterStroke(Critter& c);
+
+// Fingers rubbed quickly back and forth on it. It giggles (or, feral,
+// may nip); a tickle wakes it up giggling.
+CritterReaction critterTickle(Critter& c);
+
+CritterBond critterBond(const Critter& c);
+// "new here", "buddy", "friend", "bestie".
+const char* critterBondName(CritterBond b);
+// What it likes best, from what you do with it most: "pets", "tickles",
+// "snacks" or "games"; nullptr until you have done anything.
+const char* critterFavourite(const Critter& c);
+// What it says when you come back after `away` seconds; warmer the closer
+// you are. Counts the visit. `n` picks one of several.
+const char* critterGreet(Critter& c, float away, uint32_t n);
 
 // What it ate last (critterFeed picks one): "half a burrito", "a sequin"...
 const char* critterLastFood(const Critter& c);

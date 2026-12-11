@@ -51,9 +51,10 @@ branch, `gpt-party-puck`, with a copy of the update 24 project in
   keep it as its own set: its own menu group, its own preview folder, and
   the originals as received in `m5-stopwatch/art/originals/`.
 - Preserve Justin Belcher's attribution, licence (MIT) and Git history.
-- Keep crew-radio compatibility between the versions where practical: don't
-  change the crew message (`fx/crew.h`, version 4) without a reason, and
-  note any change in the changelog.
+- Crew-radio compatibility with ChatGPT's edition no longer matters (the
+  owner, 11 December 2026: "I don't really care about ChatGPT's edition").
+  Change the crew message or the radio itself if it helps; still note any
+  change in the changelog.
 - Firmware builds, simulators, the web remotes, documentation and version
   histories stay independent.
 - The owner wants us to keep an eye on what ChatGPT is learning: read its
@@ -74,7 +75,7 @@ branch, `gpt-party-puck`, with a copy of the update 24 project in
   editions; each edition's own patterns from 82 up mean different things.
   Ours go out as the nearest shared pattern (`crewPatternId()` in
   `registry.cpp`; add a row there for every new pattern). Never send 82 or
-  up raw. The visualizers build lists its 31 shows by hand in
+  up raw. The visualizers build lists its 21 shows by hand in
   `allPatterns()` so nothing else is linked in; keep new full-build-only
   global objects inside `#ifndef TOTEM_VISUALIZERS_ONLY`.
 
@@ -102,8 +103,9 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   feminine, witchcraft, tantra, chakras, reiki and healing touch, the
   Akashic records. Bardo (79), Faultline (80, update 22) and Living Faultline (81, update 23, the same class with `living` set: the crack grows, swells and heals; its laterals are laid after the main crack so they can't use up its segments) are hers too,
   inspired by her Wild Unknown Archetypes cards: original drawings, not
-  copies of the card art (the repo is public). They are in For Molly in
-  the full build only, not the visualizers build (0 to 30). Design for her with organic, flowing shapes and soft,
+  copies of the card art (the repo is public). Since update 44 they
+  are in **Molly's edition** only (see below), not the friends' full or
+  visualizers builds. Design for her with organic, flowing shapes and soft,
   glowing colour (roses, moons, lotuses, auras, golden spirals), tasteful
   and symbolic. 22 to 25 are yoni symbols (orchid, vesica piscis, nested
   folds, Sri Yantra): suggestive but abstract, like O'Keeffe's flowers. Gentler on the beat than the show patterns, but still
@@ -120,7 +122,11 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   painting, its pixel map, the sparks and the light table are shared by all
   nine (one shows at a time; internal RAM is tight). Each painting costs
   about 90 KB of flash. **ChatGPT's Takes** (82, Bardo Reimagined) is
-  ChatGPT's own procedural Bardo, added unchanged. Keep every version of the
+  ChatGPT's own procedural Bardo, added unchanged. The owner took the group
+  off the menu in update 36 ("it doesn't look that good"); the code and
+  preview stay. App moved the saved "Show in menu" bits down a place
+  ("hideCats" to "hideCats2", `kRemovedCategory`); do the same if another
+  group is ever removed. Keep every version of the
   artwork: `m5-stopwatch/art/originals/` (as received, never edited) and
   `art/updated/` (as used on the watch); previews in `previews/living-art/`,
   `previews/chatgpt/` and `previews/comparisons/`. When a new version replaces a preview or painting, first copy the old one into a version folder (as `previews/living-art/update-25-light-only/`); the owner never wants to lose an original or an earlier version.
@@ -141,10 +147,34 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   finger, stroke (purr), tap (pet, may nip), tilt (walks), shake (dizzy),
   music (dances), quiet (dozes), greeting after an hour away; care buttons
   appear on a tap around it. Simulator: `STOPWATCH_PRESS` `S<x0>/<y0>/<x1>/<y1>`
-  strokes. Not built yet: a "Dusty needs you" pop-up (needs a feature
+  strokes. Update 32 (the owner: "the cuter and more interactive the
+  better", and it must remember, not restart when you navigate away): a
+  bond that grows with care (`critterBond`: new here, buddy, friend,
+  bestie), counts of what you do (`critterFavourite`, it asks for it),
+  tickling (`critterTickle`, quick back-and-forth rubs; `K<x0>/<y0>/<x1>/<y1>`
+  in `STOPWATCH_PRESS`), hearts once it knows you, greetings by bond
+  (`critterGreet`), and `begin()` keeps everything if you're back within 10
+  minutes. `STOPWATCH_DUSTY=<save line>` starts the simulator from a save.
+  Keep new interactions remembered the same way. Not built yet: a "Dusty needs you" pop-up (needs a feature
   switch) and crew pets meeting. Frame time on the watch is unmeasured; if
   it stutters, shrink the fur box or skip every other fur row. Don't call
   it a Tamagotchi in anything shared: that's Bandai's name.
+  **Renamed Gizmoth** in update 34 (the owner chose it; on screen and in
+  docs only: class `DustyPattern`, `critter` and the "dusty" save key stay).
+  Gremlin Easter eggs, the owner's request: fed between midnight and 6 am
+  local time it turns gremlin for 45 min (`critterFeed(c, localHour)`,
+  `Critter::gremlin`), a held finger off the pet is a camera flash
+  (`critterFlash`), watering when full spawns minis (`Multiply`), Santa hat
+  in December, hums of the rules. Test midnight with
+  `STOPWATCH_PHONE="time 1796974200 -420"`. Never write Gizmo, Mogwai,
+  Gremlin(s) as names, or Furby, in anything shared: they are trademarks.
+  **Sounds** (update 35, the owner asked): `fx/chirp.h` makes them from
+  note tables (no recordings); `DustyPattern::chirp` plays them through
+  `platform::playSound` when the "Pet sounds" feature is on and Silent is
+  off. The speaker and microphone share the codec, so the microphone pauses
+  while a sound plays. Hear them: `previews/sounds/gizmoth/`, or record a
+  video with sound, `tools/record-video.sh 92 20 out.mp4` (same STOPWATCH_*
+  settings as record-gif.sh). GIFs have no sound. Untested on a watch.
 - Patterns 26 to 30 are just for fun: The Burn, Banana, Hot Dog, Gate B14 and Eye
   (an inside joke about partying at gate B14 in Boise airport; it plays a
   plane-landing intro each time it is chosen, timed from `begin()`).
@@ -181,7 +211,9 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Apps 37 and 38 are Molly's Breathe and Meditate. **The Clock, Breathe and
   Meditate are deliberately not beat-reactive**, the one exception to the
   beat rule, at the owner's request (and the Flashlight, 51, which they
-  asked for as a plain white or red light). If Lost (39) is not either, so it stays
+  asked for as a plain white or red light, and the **Holiday** group, 94 Holly
+  and 95 Candle, update 42: "doesn't move to the beat - just make it shift
+  enough to make it interesting and maybe slight sway with movement"). If Lost (39) is not either, so it stays
   easy to read; that one was not asked for, so check with the owner if it
   matters.
 - Apps 39 to 47 (December 2026): If Lost, Find (hot/cold and SHOUT),
@@ -261,6 +293,34 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `xmas.h` (drawing helpers). Lump of Coal (75) is `PotatoPattern(true)`. Ho Ho Ho's (76, update 20,
   `RampageShows3.cpp`) is a light show added after the apps; it is first in
   Naughty Lights. Leg Lamp (77, update 21) is in `RampageShows3.cpp` too.
+  **Snowman Globe** (93, update 33, first in Naughty Lights,
+  `src/patterns/SnowmanGlobePattern`) is the owner's idea: a snowman with a
+  scarf, snow that swirls in proportion to the shake, settles slowly and
+  piles up (on the floor, hat, shoulders; slides when tilted). Physics in
+  `fx/snowglobe.h` (tested). Not to be confused with Snow Globe Rave (61),
+  whose snow follows the kick. Crew radio sends it as 7, Tumble. The owner
+  found its physics worse than Snow Globe Rave's; update 42 gave each flake
+  its own weight, flutter and random knocks (no more ribbons along the
+  swirl), 4 px cells with flatter slumping, and a beat knock (`kick`).
+- **Holiday** (update 42, first in the home menu, `src/patterns/holiday/`):
+  Holly (94) and Candle (95), painted per pixel straight into the canvas
+  with ordered dither (no rings in glows), no beat, sway from `fx/sway.h`
+  (tested spring toward a share of the tilt; the flame uses follow -1 to
+  stand up against gravity). Adding the group at the top moved the saved
+  Show in menu bits to "hideCats3" (shifted up one). Paintings for more
+  are coming from ChatGPT into `m5-stopwatch/art/originals/holiday/` (its
+  README holds the prompt). ChatGPT's branch also has 31 photographic
+  pieces in `m5-stopwatch-gpt/artwork/*-atlas.png` (winter: gift, bauble,
+  firewood, globe, peppermint, knit, Santa's belt, reindeer, Santa; plus
+  eye, skull, jellyfish, egg, alien, rose petal, obsidian, serpent,
+  effigy, lighter, bee, disco ball, moon, orchid petal, hot dog, slate):
+  only bring them in when the owner picks them. Update 43: the owner chose
+  the bauble and logs for Holiday (Ornament 108, Fireplace 109, calm) and
+  everything non-holiday as living art: Gallery 96 to 107 (beat), and
+  Moon, Rose Petal, Orchid Petal, Teal Slate 110 to 113 for Molly. Their
+  recipes are `galleryRecipe(i)` in `ArtShows.cpp`, made in PSRAM by the
+  registry (globals cost 4 KB of internal RAM). `ArtRecipe::calm` (no mic)
+  and `pulseEvery` (a timed glow, 1.0 s for Molly's meditation).
 - **New Year's Eve** (update 21): the New Year app (78, Festival,
   `src/patterns/newyear/`) counts down to midnight on 1 January from the
   watch's clock, then celebrates for the first hour (`fx/newyear.h`,
@@ -319,6 +379,67 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   (network first with a 3 s timeout, else the kept copy), plus
   `manifest.webmanifest` and two icons for Add to Home screen. Untested in
   Bluefy. Bump nothing on changes: it refetches whenever online.
+- **Molly's edition** (update 44, the owner: "Take all of the Molly shows
+  to private just for her", a Christmas present she gets early for Santa
+  Rampage): `-DTOTEM_MOLLY` (`stopwatch-molly`, `sim-molly`) is the full
+  build plus her shows (16 to 25, 79 to 81, 110 to 113), For Molly first
+  in her menu, "Molly's Puck" as the home title, Settings, Colours
+  (`os::kPalettes` in `src/os/Looks.h`, teal first: the owner says she
+  likes teal), living art backgrounds (Moon first; `backdropRecipe()`,
+  calm, `gain` dims them; `App::drawBackdrop` behind the clock and menus)
+  and a moon-phase line on her clock. Everyone else's full build keeps her
+  numbers with stand-ins (`MOLLY(hers, standIn)` in `allPatterns()`) so
+  crew numbers and categories stay put; her code isn't linked there. Her
+  install page is `web/molly/` (not linked from the friends' pages; the
+  repo stays public, the owner is fine with that), CI builds her firmware
+  (`manifest-molly.json`), and the third Windows zip is
+  `Molly-Puck-Simulator-Windows.zip`. Every full build has Settings,
+  Background (colours behind the clock and menus; light shows stay black).
+  Saved hidden groups: "hideCats4" (friends) and "hideCatsM" (Molly). New
+  things just for her go behind `TOTEM_MOLLY`. Coming next (update 50):
+  her own Meditate (1 to 60 min, prompt on screen, hold to finish and
+  record, chime and glow, streak and total minutes, 60 bpm living art
+  glow); friends keep the original Meditate. Notes: the owner is still
+  thinking.
+- **Dragon Piggy** (update 45, for the owner's friend Celeste): Dragon
+  Piggy (115) in `src/patterns/celeste/`, last group in the menu, in every
+  B14 and Molly builds (not TAP since update 48). Crew radio 27. Team Celeste (114) and
+  Dance Commander (116, ranks in `fx/badge.h`) were taken out in update 46
+  (drawn code in commit d808738). Since update 47 114 is ChatGPT's Team
+  Celeste picture and 116 its Piggy Badge, plus title-case lettering 121
+  and 122 (crew 12, 27, 12, 27), all living art. Photos and designs use
+  `ArtRecipe::sharp` (every pixel; 4 times the work, untested on a watch:
+  turn it off if Celeste's shows stutter) and photos `calmSkin`.
+  `tools/record-gif.sh` with `STOPWATCH_GIF_PHOTO=1 STOPWATCH_SHOT_EVERY=4`
+  records photo previews at 360 px and 256 colours. Her pictures (`m5-stopwatch/art/originals/celeste/`) are
+  living art 117 to 120 (`celesteRecipe(i)`, crew 2, 10, 14, 9); squares
+  made by `art/updated/celeste/update-45-claude-crops/make_squares.py` (ChatGPT's own crops since update 47); very bright pictures need
+  `gain` about 0.78 or the beat swell whites them out. Add new ones here. **Builds renamed**: the full build is the **B14 friend build**
+  (`PARTY_PUCK_EDITION` in `Version.h`). **TAP** (`-DTOTEM_TAP`,
+  `stopwatch-tap`, `sim-tap`, installer `web/tap/`, manifest
+  `manifest-tap.json`) is for another group: TAP is Team Ass Pop (popping a
+  champagne cork at someone; the owner wants a champagne bottle, not the
+  butt part). Since update 48 it has nothing of Boise, B14, Santa Rampage
+  or Celeste (the owner: "Tap build shouldnt have Celeste, piggy, Boise or
+  b14 stuff"): `NOT_TAP(ours, standIn)` in `allPatterns()` keeps the
+  numbers, its groups are saved as "hideCatsT". Branding is all TAP:
+  `PARTY_PUCK_HOME_TITLE`, `PUCK_WORD` ("watch"), `PUCK_BLUETOOTH_PREFIX`
+  ("TAP "), `PUCK_CREW_CODE` ("TAP") in `Version.h`; its own welcome
+  (popping champagne bottle, `drawTap` in `os/Welcome.cpp`); a TAP clock
+  egg; `phone/?tap` hides the Boise cards. Since update 49 TAP has one
+  **Seasonal** group (71 to 75, Holiday, Snowman Globe, the Christmas
+  lights; 24 rows, a full menu) in place of Holiday, Santa Rampage and
+  Naughty Lights; only the Rampage route app (70) is left out. "Rampage"
+  is never shown in TAP: `PUCK_CUES_WORD` ("Seasonal cues"), TAP's own
+  Spell words in `fx/rampage.cpp`, North Pole card in TAP's words on
+  `phone/?tap`. TAP has its own guide, `m5-stopwatch/TAP-Guide.pdf`,
+  made from `guide.html` by `guide-source/tap-guide.js` (run it after
+  `topdf.js` every update, save a copy in `guide-history/` as
+  `TAP-Guide-update-N.pdf`); its pictures are `guide-source/img/tap/` and
+  `guide-source/phone-tap/` (`node phone.js "$PWD/phone-tap" tap`). Keep new Boise,
+  B14, Rampage and Celeste things out of TAP. Every installer page and the phone remote link their guide; on a phone or any browser without Web Serial the installers show an "Install from a computer" notice instead of the buttons (`web/desktop-only.js`), and the phone remote a Bluefy / Chrome notice without Web Bluetooth. Each installer shows a build box
+  (`web/build-info.js` reading `build-info.json`, which CI writes with the
+  guide copied to `web/guide/`).
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
   `sim-visualizers`) is just patterns 0 to 30 with flat B/A cycling, no
   menus and no `Party` (`FrameInfo::party` is null there, so light shows 0
@@ -340,7 +461,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   has the pretend Molly do things. Screenshot mode runs faster than real
   time, so allow extra seconds for anything timed (lost mode, timers).
 - `previews/` holds a GIF of every pattern: `justin-original/` (0 to 8),
-  `beat-reactive/` (9 to 15), `for-molly/` (16 to 25, 79 to 81), `just-for-fun/` (26 to 30),
+  `beat-reactive/` (9 to 15), `for-molly/` (16 to 25, 79 to 81, 110 to 113, and her edition's clock and settings; record with `STOPWATCH_SIM_ENV=sim-molly`), `just-for-fun/` (26 to 30),
   `party-tools/` (31 to 35) and `totem-os/` (the clock, menus, Settings,
   Breathe, Meditate, apps 39 to 51, Features, help, lost and the Easter eggs). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
@@ -404,10 +525,29 @@ needs to sync to a DJ instead of listening.
   the watch; per-pixel shows work in 2 x 2 squares. The USB log prints each
   show's frames a second every 5 s. `STOPWATCH_WELCOME=1` shows the welcome
   in screenshots and GIFs.
-- Beat detection was tuned on the simulator's drum loop: 40 to 90 Hz catches
-  every kick and skips the bass line (120 Hz let a bass note through). It has
-  not yet been tried in a real club. If it misses or doubles beats there,
-  tune `BeatConfig` in `beat.h`.
+- **Beat detection.** `fx::BeatTracker` finds the kick as a 4 dB jump in
+  the 40 to 90 Hz band over its 0.5 s average, within 6 dB of the loudest
+  recent beats, above -55 dB, at most one per 0.3 s. Update 36 replaced it
+  with a beat clock (onsets across 40-250 Hz less the voice range, adaptive
+  bar, least-squares tempo) and opened the codec's bass filter
+  (`letTheBassIn()`, ES8311 0x1C = 0x6A). It scored far better on a
+  simulated test bench, but on the owner's real watch it "worked horribly"
+  where the old one "worked pretty well", so update 38 put the update 35
+  tracker and M5Unified's codec setting back exactly. Lesson: the bench's
+  speaker and codec models don't match the real watch; never ship a beat
+  change on simulated scores alone. Change one thing at a time (tracker or
+  codec) and have the owner try it. The update 36 code is in git (commit
+  d39755b) if parts are ever wanted. Justin's own firmware has no beat
+  finder: his shows follow loudness and bands. `tools/record-video.sh` puts
+  the drum loop under each frame, so timing can be checked by ear
+  (`previews/beat-timing/`).
+  **Settings, Beat** (update 39) is how the beat gets tuned now, on the
+  watch by the owner: Sensitivity 1 to 5 (`fx::beatTuning()`, read by every
+  tracker; `fx::beatThresholds()`, 3 = the numbers above), Deep bass mic
+  (`platform::setDeepBass`, the codec 0x6A write, off by default) and Keep
+  time (fills missed kicks once steady, off by default). `Party` loads and
+  saves them ("beatSens", "deepBass", "keepTime"). The visualizers build
+  has no Settings and stays on 3 with both off.
 - The screen is OLED, so black is truly off (Justin's first rave test,
   December 2026). A pattern that keeps a pure black background and doesn't
   fill the whole screen makes the round edge vanish: the shapes look like
@@ -468,3 +608,21 @@ needs to sync to a DJ instead of listening.
 | 2026-12-09 | Crew numbers mapped to shared ones; visualizers build trimmed to 43.7% / 12.8% (update 29) | 71.8% | 41.8% |
 | 2026-12-09 | Menus hold 24 rows (Settings back on home), crew reset mapped (update 30); visualizers 43.9% / 12.8% | 72.0% | 41.8% |
 | 2026-12-10 | Welcome screen, patterns and App in PSRAM, fast drawing (update 31); visualizers 12.0% / 12.9% | 28.7% | 41.9% |
+| 2026-12-10 | Dusty remembers you: bond, tickle, hearts, resume (update 32); visualizers 12.0% / 12.9% | 28.7% | 41.9% |
+| 2026-12-10 | Snowman Globe (update 33); visualizers 12.0% / 12.9% | 28.7% | 42.1% |
+| 2026-12-11 | Gizmoth's gremlin rules (update 34); visualizers 12.0% / 12.9% | 28.7% | 42.1% |
+| 2026-12-11 | Gizmoth's voice (update 35); visualizers 12.0% / 12.9% | 28.7% | 42.3% |
+| 2026-12-11 | A steadier beat: beat clock, codec bass filter, ChatGPT's Takes off the menu (update 36); visualizers 12.0% / 13.0% | 29.4% | 42.4% |
+| 2026-12-11 | Crew radio check on the Crew app, crew channel fix (update 37); visualizers 12.0% / 13.0% | 29.4% | 42.4% |
+| 2026-12-11 | Beat put back to update 35, crew radio stays awake (update 38); visualizers 12.0% / 12.9% | 28.7% | 42.4% |
+| 2026-12-11 | Settings, Beat: sensitivity, deep bass mic, keep time (update 39); visualizers 12.1% / 12.9% | 28.7% | 42.4% |
+| 2026-12-11 | Crew receive buffer 64 to 128 bytes, the real crew radio bug (update 40); visualizers 12.1% / 12.9% | 29.0% | 42.4% |
+| 2026-12-11 | Tap to stop a SHOUT (update 41); visualizers 12.1% / 12.9% | 29.0% | 42.4% |
+| 2026-12-11 | Holiday (Holly, Candle), Snowman Globe physics (update 42); visualizers 12.1% / 12.9% | 29.0% | 42.6% |
+| 2026-12-11 | Gallery and 18 living art pieces from ChatGPT's atlases (update 43); visualizers 12.1% / 12.9% | 29.2% | 51.8% |
+| 2026-12-11 | Molly's edition: her shows only in her build, Background setting (update 44); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 51.8% | 26.0% | 49.0% |
+| 2026-12-11 | Dragon Piggy for Celeste, TAP friend build, installer build info (update 45); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.6%; TAP as B14 | 26.0% | 55.8% |
+| 2026-12-11 | Team Celeste and Dance Commander taken out (update 46); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.4%; TAP as B14 | 26.0% | 55.7% |
+| 2026-12-11 | ChatGPT's Celeste badges and lettering, sharp photos (update 47); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP as B14 | 26.0% | 56.2% |
+| 2026-12-11 | TAP all TAP: own startup and name, no Boise, Rampage or Celeste (update 48); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP 25.9% / 48.7% | 26.0% | 56.2% |
+| 2026-12-11 | TAP's Seasonal group and guide, 14:14 sign fix (update 49); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP 25.9% / 48.9% | 26.0% | 56.2% |

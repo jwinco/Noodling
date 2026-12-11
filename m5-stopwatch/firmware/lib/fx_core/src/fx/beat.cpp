@@ -44,7 +44,33 @@ float levelOf(AutoGain& gain, float dt, float db) {
   return clamp01((db - reference + kLevelRangeDb) / kLevelRangeDb);
 }
 
+// Keep time: how many beats in a row must come on time before it fills in
+// missed ones, how many it fills before giving up, how late a filled beat
+// comes (so a real kick that is only a little late wins), and how early a hit
+// may come and still count.
+constexpr int kSteadyBeats = 4;
+constexpr int kMostFills = 4;
+constexpr float kFillLate = 0.06f;    // seconds
+constexpr float kOnTime = 0.15f;      // of the interval, either side
+constexpr float kTooEarly = 0.6f;     // of the interval
+
 }  // namespace
+
+BeatTuning& beatTuning() {
+  static BeatTuning tuning;
+  return tuning;
+}
+
+BeatThresholds beatThresholds(const BeatConfig& config, int sensitivity) {
+  if (sensitivity < 1) sensitivity = 1;
+  if (sensitivity > kBeatSensitivityLevels) sensitivity = kBeatSensitivityLevels;
+  // Level:                            1      2      3     4      5
+  static constexpr float kJump[] = {1.5f, 1.25f, 1.0f, 0.8f, 0.6f};
+  static constexpr float kNear[] = {-2.0f, -1.0f, 0.0f, 1.5f, 3.0f};
+  static constexpr float kQuiet[] = {5.0f, 2.5f, 0.0f, -3.0f, -6.0f};
+  const int i = sensitivity - 1;
+  return {config.jump * kJump[i], config.nearPeak + kNear[i], config.quietest + kQuiet[i]};
+}
 
 BeatTracker::BeatTracker(const BeatConfig& config)
     : config_(config),
@@ -68,6 +94,8 @@ void BeatTracker::reset() {
   sinceBeat_ = kLongestInterval;
   interval_ = kDefaultInterval;
   started_ = false;
+  steady_ = 0;
+  fills_ = 0;
   bassGain_.reset();
   midGain_.reset();
   highGain_.reset();
@@ -93,14 +121,29 @@ void BeatTracker::update(float dt, float bassDb, float midDb, float highDb) {
   sinceBeat_ += dt;
   peakDb_ -= config_.peakFallRate * dt;
 
-  const float above = bassDb - average_.value();
-  if (above < config_.jump * 0.5f) armed_ = true;
+  const BeatTuning& tuning = beatTuning();
+  const BeatThresholds bar = beatThresholds(config_, tuning.sensitivity);
+  const bool keepingTime = tuning.keepTime && steady_ >= kSteadyBeats;
 
-  if (armed_ && above >= config_.jump && bassDb >= config_.quietest &&
-      bassDb >= peakDb_ - config_.nearPeak && sinceBeat_ >= config_.minInterval) {
+  const float above = bassDb - average_.value();
+  if (above < bar.jump * 0.5f) armed_ = true;
+
+  const bool kick = armed_ && above >= bar.jump && bassDb >= bar.quietest &&
+                    bassDb >= peakDb_ - bar.nearPeak && sinceBeat_ >= config_.minInterval;
+  if (kick && keepingTime && fills_ == 0 && sinceBeat_ < interval_ * kTooEarly) {
+    armed_ = false;  // a hit between beats: not a beat while keeping time
+    if (config_.pulseTime > 0.0f) pulse_ *= std::exp(-dt / config_.pulseTime);
+  } else if (kick) {
     beat_ = true;
     armed_ = false;
     ++count_;
+    if (sinceBeat_ < kLongestInterval) {
+      const float off = std::fabs(sinceBeat_ - interval_);
+      steady_ = (off <= interval_ * kOnTime || fills_ > 0) ? steady_ + 1 : 0;
+    } else {
+      steady_ = 0;
+    }
+    fills_ = 0;
     if (sinceBeat_ < kLongestInterval) {
       // Follow the tempo, but not one odd gap: a missed beat looks like a gap
       // twice as long, so it counts as two.
@@ -110,9 +153,18 @@ void BeatTracker::update(float dt, float bassDb, float midDb, float highDb) {
     }
     sinceBeat_ = 0.0f;
     pulse_ = 1.0f;
+  } else if (keepingTime && fills_ < kMostFills && sinceBeat_ >= interval_ + kFillLate &&
+             bassDb >= bar.quietest) {
+    // The kick didn't come: play it anyway, keeping the beats in step.
+    beat_ = true;
+    ++count_;
+    ++fills_;
+    sinceBeat_ -= interval_;
+    pulse_ = 1.0f;
   } else if (config_.pulseTime > 0.0f) {
     pulse_ *= std::exp(-dt / config_.pulseTime);
   }
+  if (fills_ >= kMostFills || sinceBeat_ >= kLongestInterval) steady_ = 0;
   if (bassDb > peakDb_) peakDb_ = bassDb;
   average_.update(dt, bassDb);
 

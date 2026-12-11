@@ -79,7 +79,13 @@ bool ArtPattern::open(int width, int height) {
         kind[i] = 0;
         continue;
       }
-      const int cls = lum < 45 ? 0 : lum < 110 ? 1 : lum < 190 ? 2 : 3;
+      int cls = lum < 45 ? 0 : lum < 110 ? 1 : lum < 190 ? 2 : 3;
+      // Skin (warm, not too saturated) stays in the middle class, so faces
+      // don't flash white on the beat while the bright light around them does.
+      if (recipe_.calmSkin && cls > 1 && red > green && green > blue) {
+        const int sat = (red - blue) * 100 / red;
+        if (sat > 15 && sat < 62 && green * 100 > red * 55) cls = 1;
+      }
       const float dx = x - cx, dy = y - cy;
       const float dist = std::sqrt(dx * dx + dy * dy) / r;
       const float angle = wrap01(std::atan2(dy, dx) / kTwoPi + 0.25f);  // 0 at the top, clockwise
@@ -109,6 +115,8 @@ void ArtPattern::begin(int width, int height) {
   time_ = 0.0f;
   drift_ = 0.0f;
   for (float& w : waves_) w = 9.0f;
+  calmPhase_ = 0.0f;
+  calmCount_ = 0;
   for (int c = 0; c < 3; ++c) tint_[c] = recipe_.tints[0][c];
   for (Spark& s : sparks_) s.life = 0.0f;
   seed_ = 2246822519u;
@@ -161,7 +169,7 @@ void ArtPattern::buildLight(float pulse, float energy) {
     for (int cls = 0; cls < 4; ++cls) {
       float g = kBase[cls] + breath + kBeat[cls] * pulse + kWave[cls] * wave + (cls >= 2 ? flicker : 0.0f);
       for (int c = 0; c < 3; ++c) {
-        float v = g * (cls == 0 ? 1.0f : tint_[c]) * 16.0f;
+        float v = g * (cls == 0 ? 1.0f : tint_[c]) * 16.0f * recipe_.gain;
         v = v < 0.0f ? 0.0f : (v > 40.0f ? 40.0f : v);
         light_[cls << 6 | p][c] = static_cast<uint8_t>(v + 0.5f);
       }
@@ -213,13 +221,14 @@ void ArtPattern::buildWarp(float pulse) {
 }
 
 namespace {
-constexpr int kBlock = 2;  // 1 for every pixel (sharper, about 4 times the work)
+constexpr int kBlock = 2;  // 1 for every pixel: sharper, about 4 times the work (ArtRecipe::sharp)
 
-// Fills the block at x on this row and the one below.
-inline void put(uint16_t* row, uint16_t* below, int x, int w, uint16_t c) {
+// Fills the block at x on this row and the one below (one pixel when sharp).
+inline void put(uint16_t* row, uint16_t* below, int x, int w, uint16_t c, int block) {
   row[x] = c;
-  if (kBlock > 1 && x + 1 < w) row[x + 1] = c;
-  if (kBlock > 1 && below != nullptr) {
+  if (block == 1) return;
+  if (x + 1 < w) row[x + 1] = c;
+  if (below != nullptr) {
     below[x] = c;
     if (x + 1 < w) below[x + 1] = c;
   }
@@ -261,7 +270,8 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
   // Each look-up fills a kBlock x kBlock square: on the watch, working out
   // all 217,000 pixels one by one every frame is too slow to stay smooth
   // (update 31). Justin's Plasma does the same with bigger squares.
-  for (int y = 0; y < h; y += kBlock) {
+  const int block = recipe_.sharp ? 1 : kBlock;
+  for (int y = 0; y < h; y += block) {
     const float dy0 = y - cy - bob, dx0 = -cx;
     float sx = cx + (dx0 * ca + dy0 * sa) / zx;
     float sy = cy + (-dx0 * sa + dy0 * ca) / zy;
@@ -288,8 +298,8 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
     }
     uint16_t* row = out + y * w;
     uint16_t* below = y + 1 < h ? row + w : nullptr;
-    const float blockX = stepX * kBlock, blockY = stepY * kBlock;
-    for (int x = 0; x < w; x += kBlock, sx += blockX, sy += blockY) {
+    const float blockX = stepX * block, blockY = stepY * block;
+    for (int x = 0; x < w; x += block, sx += blockX, sy += blockY) {
       float fx = sx + shift, fy = sy;
       switch (warp) {
         case Warp::Eye: {
@@ -329,13 +339,13 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
       const int px = static_cast<int>(fx), py = static_cast<int>(fy);
       if (static_cast<unsigned>(px) >= static_cast<unsigned>(w) ||
           static_cast<unsigned>(py) >= static_cast<unsigned>(h)) {
-        put(row, below, x, w, 0);
+        put(row, below, x, w, 0, block);
         continue;
       }
       const int i = py * w + px;
       const uint16_t src = pixels[i];
       if (src == 0) {
-        put(row, below, x, w, 0);
+        put(row, below, x, w, 0, block);
         continue;
       }
       const uint8_t* g = light_[kind[i]];
@@ -344,7 +354,7 @@ void ArtPattern::drawPainting(M5Canvas& canvas, float pulse) {
       r = r > 31 ? 31 : r;
       gr = gr > 63 ? 63 : gr;
       b = b > 31 ? 31 : b;
-      put(row, below, x, w, swap16(static_cast<uint16_t>(r << 11 | gr << 5 | b)));
+      put(row, below, x, w, swap16(static_cast<uint16_t>(r << 11 | gr << 5 | b)), block);
     }
   }
 }
@@ -426,7 +436,7 @@ void ArtPattern::drawSparks(M5Canvas& canvas, float pulse) {
     const Spark& s = sparks_[i];
     if (s.life <= 0.0f) continue;
     const float fade = s.life < 0.6f ? s.life / 0.6f : 1.0f;
-    const float v = (0.6f + 0.4f * pulse) * fade;
+    const float v = (0.6f + 0.4f * pulse) * fade * recipe_.gain;
     // The spark's colour, as red, green and blue from 0 to 1.
     const uint16_t c = fx::hsv565(recipe_.sparkHue + 0.04f * std::sin(i * 2.3f), 0.55f, 1.0f);
     const float r = (c >> 11) / 31.0f * v, g = ((c >> 5) & 63) / 63.0f * v, b = (c & 31) / 31.0f * v;
@@ -460,18 +470,39 @@ void ArtPattern::drawSparks(M5Canvas& canvas, float pulse) {
 }
 
 void ArtPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
-  beat_.update(frame.dt, frame.audio);
   const float dt = frame.dt < 0.1f ? frame.dt : 0.1f;
   time_ += dt;
-  drift_ += dt / 7.0f;  // the slow wave, one crossing every seven seconds
+  drift_ += dt / (recipe_.calm ? 11.0f : 7.0f);  // the slow wave
   for (float& w : waves_) w += dt;
-  if (beat_.beat()) {
+  bool beat = false;
+  float pulse = 0.0f, energy = 0.0f;
+  int count = 0;
+  if (recipe_.calm) {
+    calmPhase_ += dt;
+    if (recipe_.pulseEvery > 0.0f && calmPhase_ >= recipe_.pulseEvery) {
+      calmPhase_ -= recipe_.pulseEvery;
+      beat = true;
+      ++calmCount_;
+    }
+    if (recipe_.pulseEvery > 0.0f) {
+      // A breath of light: up quickly, fading over most of the second.
+      const float k = calmPhase_ / recipe_.pulseEvery;
+      pulse = 0.55f * (k < 0.12f ? k / 0.12f : std::exp(-(k - 0.12f) * 3.5f));
+    }
+    energy = 0.15f;
+    count = static_cast<int>(time_ / 20.0f) * 16;  // a new tint every 20 s
+  } else {
+    beat_.update(frame.dt, frame.audio);
+    beat = beat_.beat();
+    pulse = beat_.pulse();
+    energy = beat_.energy();
+    count = static_cast<int>(beat_.count());
+  }
+  if (beat) {
     for (int i = kWaves - 1; i > 0; --i) waves_[i] = waves_[i - 1];
     waves_[0] = 0.0f;
   }
-  const float pulse = beat_.pulse();
-  const float energy = beat_.energy();
-  const float* target = recipe_.tints[(beat_.count() / 16) % 4];
+  const float* target = recipe_.tints[(count / 16) % 4];
   for (int c = 0; c < 3; ++c) easing::toward(tint_[c], target[c], dt, 1.5f);
 
   if (!ready_) {

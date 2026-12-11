@@ -172,6 +172,15 @@ std::string captionTitle;
 std::string captionDetail;
 uint32_t captionUntilMs = 0;
 
+// Frames shown so far, counted in present(), for timing STOPWATCH_SOUND_OUT.
+uint64_t framesShown = 0;
+
+// STOPWATCH_SOUND_OUT also records the demo beat the patterns hear: each
+// frame's share goes under that frame, stretched to fit, so a video plays
+// exactly what each frame heard, in step, even if a little fast or slow.
+std::vector<int16_t> heardThisFrame;
+std::vector<int16_t> heardTrack;
+
 // The frame with the caption drawn over it. A copy, so that patterns which
 // build on the last frame (trails, fades) never see the caption.
 M5Canvas& captionCanvas() {
@@ -224,7 +233,14 @@ void showCaption(const char* title, const char* detail, uint32_t untilMs) {
 
 namespace platform {
 
+namespace {
+const char* soundOutPath();
+void keepHeardFrame();
+}  // namespace
+
 void present(M5Canvas& canvas) {
+  keepHeardFrame();
+  ++framesShown;
   maskToCircle(canvas);
   if (millis() < captionUntilMs) {
     presentWithCaption(canvas);
@@ -244,7 +260,8 @@ lgfx::LGFX_Device& display() { return simDisplay(); }
 // for recording the menus. <what> is B or A (a short press), HB or HA (a
 // hold), AB (both held for the help button), T<x>/<y> (a tap there),
 // L<x>/<y> (a finger held there) or S<x0>/<y0>/<x1>/<y1> (a finger stroking
-// back and forth between two points for 2 seconds, as when petting).
+// back and forth between two points for 2 seconds, as when petting) or
+// K<x0>/<y0>/<x1>/<y1> (quick little rubs for 2 seconds, a tickle).
 struct ScriptedPress {
   float at;
   char what[24];
@@ -274,7 +291,8 @@ void scriptedInput(Input* input) {
     const bool hold = p.what[0] == 'H';
     const bool both = std::strcmp(p.what, "AB") == 0;
     const bool longTouch = p.what[0] == 'L';
-    const bool stroke = p.what[0] == 'S';
+    const bool tickle = p.what[0] == 'K';
+    const bool stroke = p.what[0] == 'S' || tickle;
     const float length = both ? 2.3f : (stroke ? 2.0f : (longTouch ? 1.3f : (hold ? 0.9f : 0.12f)));
     if (now < p.at || now > p.at + length) continue;
     const char key = hold ? p.what[1] : p.what[0];
@@ -282,7 +300,8 @@ void scriptedInput(Input* input) {
     if (key == 'A' || both) input->buttonA = true;
     int x = 0, y = 0, x1 = 0, y1 = 0;
     if (stroke && std::sscanf(p.what + 1, "%d/%d/%d/%d", &x, &y, &x1, &y1) == 4) {
-      const float k = 0.5f - 0.5f * std::cos((now - p.at) * 6.2831853f / 0.8f);  // there and back every 0.8 s
+      const float period = tickle ? 0.22f : 0.8f;  // there and back every 0.8 s, or quick rubs
+      const float k = 0.5f - 0.5f * std::cos((now - p.at) * 6.2831853f / period);
       input->touching = true;
       input->touchX = static_cast<int>(x + (x1 - x) * k);
       input->touchY = static_cast<int>(y + (y1 - y) * k);
@@ -334,6 +353,13 @@ void saveSetting(const char* key, int value) {
 bool loadText(const char* key, char* out, size_t size) {
   if (size == 0) return false;
   out[0] = '\0';
+  // STOPWATCH_DUSTY=<save line>: start Dusty from that save, for screenshots
+  // (e.g. a hatched moth that already knows you).
+  const char* dusty = std::getenv("STOPWATCH_DUSTY");
+  if (dusty != nullptr && std::strcmp(key, "dusty") == 0 && std::strlen(dusty) < size) {
+    std::memcpy(out, dusty, std::strlen(dusty) + 1);
+    return true;
+  }
   if (!settingsInUse()) return false;
 
   const auto settings = readSettings();
@@ -369,6 +395,109 @@ void micStop() {
   demoBeat.reset();
 }
 
+namespace {
+
+// The speaker: the computer's, or a WAV file in step with saved frames.
+SDL_AudioDeviceID speakerDevice = 0;
+std::vector<int16_t> soundTrack;   // STOPWATCH_SOUND_OUT, at kTrackRate
+constexpr uint32_t kTrackRate = 16000;
+constexpr uint32_t kTrackFps = 48;  // record-gif.sh plays one frame as 1/48 s
+
+const char* soundOutPath() {
+  const char* path = std::getenv("STOPWATCH_SOUND_OUT");
+  return path != nullptr && *path != '\0' ? path : nullptr;
+}
+
+long firstSavedFrame() {
+  const char* first = std::getenv("STOPWATCH_SHOT_FRAME");
+  return std::strtol(first != nullptr ? first : "90", nullptr, 10);
+}
+
+void keepHeardFrame() {
+  if (soundOutPath() != nullptr && !heardThisFrame.empty()) {
+    const long frame = static_cast<long>(framesShown) - firstSavedFrame();
+    if (frame >= 0) {
+      const size_t slot = kTrackRate / kTrackFps;
+      const size_t at = static_cast<size_t>(frame) * slot;
+      if (heardTrack.size() < at + slot) heardTrack.resize(at + slot, 0);
+      const size_t n = heardThisFrame.size();
+      for (size_t i = 0; i < slot; ++i) heardTrack[at + i] = heardThisFrame[i * n / slot];
+    }
+  }
+  heardThisFrame.clear();
+}
+
+void writeSoundTrack() {
+  const char* path = soundOutPath();
+  if (path == nullptr) return;
+  // The watch's own sounds over what the patterns heard, a little quieter.
+  if (soundTrack.size() < heardTrack.size()) soundTrack.resize(heardTrack.size(), 0);
+  for (size_t i = 0; i < heardTrack.size(); ++i) {
+    const int mixed = soundTrack[i] + heardTrack[i] * 3 / 4;
+    soundTrack[i] = static_cast<int16_t>(mixed > 32767 ? 32767 : (mixed < -32768 ? -32768 : mixed));
+  }
+  heardTrack.clear();
+  FILE* f = std::fopen(path, "wb");
+  if (f == nullptr) return;
+  const uint32_t rate = kTrackRate, byteRate = rate * 2, data = static_cast<uint32_t>(soundTrack.size() * 2);
+  const uint32_t chunk = 36 + data, fmtSize = 16;
+  const uint16_t pcm = 1, mono = 1, align = 2, bits = 16;
+  std::fwrite("RIFF", 1, 4, f);
+  std::fwrite(&chunk, 4, 1, f);
+  std::fwrite("WAVEfmt ", 1, 8, f);
+  std::fwrite(&fmtSize, 4, 1, f);
+  std::fwrite(&pcm, 2, 1, f);
+  std::fwrite(&mono, 2, 1, f);
+  std::fwrite(&rate, 4, 1, f);
+  std::fwrite(&byteRate, 4, 1, f);
+  std::fwrite(&align, 2, 1, f);
+  std::fwrite(&bits, 2, 1, f);
+  std::fwrite("data", 1, 4, f);
+  std::fwrite(&data, 4, 1, f);
+  std::fwrite(soundTrack.data(), 2, soundTrack.size(), f);
+  std::fclose(f);
+}
+
+}  // namespace
+
+void playSound(const int8_t* samples, size_t count, uint32_t sampleRate, uint8_t volume) {
+  if (samples == nullptr || count == 0 || sampleRate == 0) return;
+  const float gain = 256.0f * volume / 255.0f;
+  if (soundOutPath() != nullptr) {
+    const long frame = static_cast<long>(framesShown) - firstSavedFrame();
+    if (frame < 0) return;  // before the first saved frame
+    const size_t at = static_cast<size_t>(frame) * kTrackRate / kTrackFps;
+    soundTrack.resize(at, 0);  // a new sound replaces the rest of the last one
+    const size_t out = count * kTrackRate / sampleRate;
+    for (size_t i = 0; i < out; ++i) {
+      soundTrack.push_back(static_cast<int16_t>(samples[i * sampleRate / kTrackRate] * gain));
+    }
+    return;
+  }
+  if (speakerDevice == 0) {
+    if (SDL_WasInit(SDL_INIT_AUDIO) == 0 && SDL_InitSubSystem(SDL_INIT_AUDIO) != 0) return;
+    SDL_AudioSpec want;
+    SDL_zero(want);
+    want.freq = static_cast<int>(sampleRate);
+    want.format = AUDIO_S16SYS;
+    want.channels = 1;
+    want.samples = 512;
+    speakerDevice = SDL_OpenAudioDevice(nullptr, SDL_FALSE, &want, nullptr, 0);
+    if (speakerDevice == 0) return;
+    SDL_PauseAudioDevice(speakerDevice, 0);
+  }
+  SDL_ClearQueuedAudio(speakerDevice);
+  std::vector<int16_t> pcm(count);
+  for (size_t i = 0; i < count; ++i) pcm[i] = static_cast<int16_t>(samples[i] * gain * 0.6f);
+  SDL_QueueAudio(speakerDevice, pcm.data(), static_cast<uint32_t>(pcm.size() * sizeof(int16_t)));
+}
+
+void writeSoundTrackNow() { writeSoundTrack(); }
+
+void setDeepBass(bool) {}  // the computer's microphone has no such filter
+
+bool soundPlaying() { return speakerDevice != 0 && SDL_GetQueuedAudioSize(speakerDevice) > 0; }
+
 size_t micRead(int16_t* samples, size_t maxSamples) {
   if (micDevice != 0) {
     if (SDL_GetQueuedAudioSize(micDevice) > backlogLimit() * sizeof(int16_t)) {
@@ -390,6 +519,7 @@ size_t micRead(int16_t* samples, size_t maxSamples) {
     const size_t count = owed < maxSamples ? static_cast<size_t>(owed) : maxSamples;
     for (size_t i = 0; i < count; ++i) samples[i] = demoBeat->next();
     demoSamplesPlayed += count;
+    if (soundOutPath() != nullptr) heardThisFrame.insert(heardThisFrame.end(), samples, samples + count);
     return count;
   }
   return 0;
@@ -553,3 +683,7 @@ void startJob(void (*job)(void*), void* context) { job(context); }
 void waitForJob() {}
 
 }  // namespace platform
+
+namespace sim {
+void saveSoundTrack() { platform::writeSoundTrackNow(); }
+}  // namespace sim

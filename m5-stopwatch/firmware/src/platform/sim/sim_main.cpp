@@ -185,7 +185,10 @@ int runApp(bool* running) {
       char path[512];
       std::snprintf(path, sizeof(path), shotPath, static_cast<int>(i));
       if (!saveBmp(app().canvas(), path)) std::_Exit(1);
-      if (i + 1 >= shotCount) std::_Exit(0);
+      if (i + 1 >= shotCount) {
+        sim::saveSoundTrack();
+        std::_Exit(0);
+      }
       continue;
     }
     if (shotPath != nullptr && static_cast<long>(app().frameCount()) >= shotFrame) {

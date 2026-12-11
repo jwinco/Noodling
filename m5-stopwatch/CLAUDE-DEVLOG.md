@@ -3,7 +3,195 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-11
+- Phones and the installer: ESP Web Tools only shows a small "unsupported"
+  line where the install button goes, so on a phone the page looked broken
+  (the owner checked from theirs). `web/desktop-only.js` now puts a big
+  notice there when `navigator.serial` is missing; the phone remote does
+  the same when `navigator.bluetooth` is (Bluefy on iPhone).
+- Update 49: a second guide made from the first, not copied. The TAP
+  guide is the friends' guide with changes made in the page before it
+  prints, each found by its text and stopping if missing, then a scan
+  for words TAP shouldn't have. Text was easy; pictures were the real
+  work: screenshots (home menu, clock sign, phone cards, a rendering)
+  carry B14 too, and a text scan can't see them. Look at every page.
+- Update 48: a build for another group means more than a title. The
+  Party Puck's Boise identity sits in many places: the welcome, the menu
+  title, Bluetooth name, crew code, clock eggs and fortunes, a word on a
+  light show, phone alerts ("Puck"), the phone page and the installer.
+  `Version.h` now holds the brand words, so a new build only sets them.
+  The visualizers build is Boise-branded too, so TAP's page leaves it out.
+- Update 47: why photos looked grainy. Two causes, measured on a zoomed
+  face: the GIF previews (240 px, 48 colours) and the living art engine's
+  2 x 2 squares. Painted art hides both; photos (hair, skin, sequins) show
+  them. Fixes: `ArtRecipe::sharp`, photo-mode GIFs, and `calmSkin`, because
+  pale skin landed in the brightest class and flashed white on the beat.
+- Update 46: taking shows out without moving the others' numbers: the
+  emptied slots point at a show that stays (as Molly's stand-ins do), and
+  the crew table sends what the slot now shows.
+- Update 45: the Dragon Piggy group was put last in `allCategories()` so the
+  saved Show in menu bits needed no move (a new last bit reads as shown).
+  The installer pages' build details come from CI at publish time, not from
+  the firmware: `build-info.json` (UTC build time, update from `Version.h`,
+  the newest changelog headings); the page shows the time in the viewer's
+  own zone. Fire that fades by darkening goes brown in RGB565; the piggy's
+  puffs keep their brightness and shrink away instead.
+- Update 44: Molly's edition is `TOTEM_MOLLY` on top of the full build.
+  To keep crew radio numbers and categories the same in every full build,
+  the friends' pattern list keeps Molly's slots and points them at an
+  existing show (a `MOLLY(hers, standIn)` macro in `allPatterns()`); her
+  classes, paintings and buffers are then never referenced, so the linker
+  drops them: the friends' build fell from 29.2% to 26.0% RAM (Bardo and
+  Faultline's static buffers) and 51.8% to 49.0% flash. The phone list
+  sends a stand-in's name blank (in no category and the same object as
+  another number). Living art behind the menus shares the one painting
+  buffer with the Living Art shows, so App reopens it (`backdropLoaded_`)
+  after any other pattern is chosen. Scripted presses in the simulator are
+  timed by the wall clock, and with art behind the menu the simulator runs
+  slower, so the same press script lands differently in the two builds.
+- Update 43: ChatGPT's atlases cut into 18 pieces (bounding box of pixels
+  above 18 in each grid cell, scaled so the half-diagonal is 205 px, on
+  black). The winter sheet's cells overlap a little at row edges; the two
+  used (bauble, logs) were clean. 18 ArtPattern globals cost 4.4 KB of
+  internal RAM; made through the registry's `made<>` they live in PSRAM.
+- Update 42: why the Snowman Globe felt wrong next to Snow Globe Rave. In
+  the Snowman's model every flake's speed was eased toward one shared swirl
+  field, so neighbouring flakes travelled together in ribbons along its
+  streamlines, and 6 px sand-like cells made 45-degree dunes. Snow Globe
+  Rave gives each flake its own random knocks and drag. Now each flake has
+  its own weight (follow rate 1.5 to 3.5 a second, sink 0.85 to 1.45 times),
+  a flutter across "down", random knocks scaled by the water's energy, a
+  gentler swirl with a smaller eddy term, 4 px cells and slumping half the
+  time instead of an eighth. Six existing tests still pass unchanged.
+- The first holiday shows (Holly, Candle) use a static 1 KB table at first:
+  +1,064 B of internal RAM for one float array. Moved into the pattern
+  object, which lives in PSRAM. Keep per-pattern tables as members.
+- RGB565 glows ring badly at low levels; a 4 x 4 ordered dither in the
+  pixel writer fixes it for the cost of one table read a pixel.
+- Update 41: the owner confirmed the crew radio works between Molly's and
+  John's watches with Bluetooth left on, so ESP-NOW and BLE coexist well
+  enough here despite Espressif's warnings. First real crew feature tried:
+  SHOUT. The strobe it starts (`PartyInfo::strobe`, 30 s) had no way to
+  stop. Now any touch or button stops it in `App::update`; the button state
+  machines are reset and the touch is ignored until lifted so the same
+  press can't reach the app underneath (a tap on Find's SHOUT pill would
+  otherwise shout straight back).
+- Update 40: the crew radio's real bug. The update 39 radio check read
+  awake, channel 1, sent = out, heard 0 on both watches: transmit
+  confirmed, nothing at all arriving at the counter. The receive callback
+  dropped anything over its 64-byte buffer before counting it, and the crew
+  message is 94 bytes. Lessons: count a packet the moment it arrives,
+  before any check; tie every buffer size to the message size with a
+  static_assert; the simulator's pretend crew skipped the device receive
+  path, so it couldn't catch this.
+- Update 39: Settings, Beat. Rather than tune the beat from here again, the
+  owner gets the knobs: `fx::beatTuning()` (a process-wide `BeatTuning`
+  that every `BeatTracker` reads each update, so no pattern changed),
+  `fx::beatThresholds()` (level 3 returns the update 35 numbers exactly;
+  tested), a simple keep-time mode inside the old tracker, and
+  `platform::setDeepBass()` for the codec filter, writing 0x64 back when
+  turned off. Saved as "beatSens", "deepBass", "keepTime".
+- Update 38: the update 36 beat rolled back. On the owner's watch it worked
+  "horribly" where update 35's "worked pretty well". Put back update 35's
+  `fx/beat.*`, its tests and `platform_device.cpp` (no codec 0x1C write).
+  Justin's upstream has no beat tracker to copy. Lesson: the beat bench's
+  speaker, microphone and codec models were guesses; the real watch's
+  sound differs, and two changes at once leave no way to tell which hurt.
+  Next time change one thing, give the owner a build, and ask.
+- Update 38: the crew radio listens. The update 37 radio check on the
+  owner's two watches (B14, channel 1) read sent 314 / 283, heard nothing,
+  with Bluetooth on or off: transmit fine, receive dead. Cause: Arduino's
+  STA_START event handler (`STA.cpp`) re-applies `esp_wifi_set_ps(WiFi.getSleep())`,
+  which defaults to `WIFI_PS_MIN_MODEM` on the ESP32-S3, overriding the
+  `esp_wifi_set_ps(WIFI_PS_NONE)` we made straight after `WiFi.mode()` (the
+  event comes later, on another task). The sdkconfig has
+  `CONFIG_ESP_WIFI_STA_DISCONNECTED_PM_ENABLE=y`, so the radio dozes even
+  unconnected and ESP-NOW broadcasts arrive while it sleeps. Lesson: on
+  Arduino core 3.x call `WiFi.setSleep(false)` before `WiFi.mode()`, wait
+  for `WiFi.STA.started()`, and check `esp_wifi_get_ps` afterwards; with
+  Bluetooth on, IDF refuses PS_NONE, so use `esp_now_set_wake_window`.
+- Update 37: crew radio check. The owner's two watches with the same crew
+  code didn't find each other. Traced the code from the phone page to the
+  hash (trimmed on the page and on the watch, case folded in `crewHash`):
+  sound. The radio is on whenever Crew messages is on (the default). Found
+  one real radio bug: `wifiStop()` called `radioUpdate()` straight after
+  `WiFi.disconnect()`, while `WiFi.status()` still said connected, so the
+  channel was never set back to 1. Couldn't see more without a watch, so the
+  Crew app now shows a radio check (sent, heard, heard from other codes,
+  unreadable, channel) while no one is found: the next report from the owner
+  says which half is broken.
+- Update 36: a steadier beat. The owner's report: some beats hit, others
+  skipped, and talking flashed the lights. Built a test bench (not in the
+  repo: a C++ program that synthesises a kick sweep, ducked saw bass,
+  claps, hats, chords, a rolling sub, close speech with plosives and a
+  breakdown, then plays it through a model of the speaker and the watch's
+  microphone, in frames of 25 to 42 ms, scoring kicks caught from 30 ms
+  early to 100 ms late, over three runs). What it found:
+  - The codec setting M5Unified uses on this watch (0x1C = 0x64, a 200 Hz
+    high-pass) took a phone speaker and a quiet phone from caught to 0% with
+    the old 40-90 Hz detector. Fix: write 0x6A after each capture start.
+  - The old rule "within 6 dB of a peak that falls 3 dB/s" let one loud kick
+    hide the next; "4 dB over a 0.5 s average" missed kicks on a rolling bass;
+    and nothing remembered the rhythm.
+  - Per-bin rises were too noisy; three bands (40-90, 90-160, 160-250 Hz)
+    averaged worked best. The median or minimum of the three lost kicks
+    when the codec cuts the lowest band.
+  - Talking from silence gave 50 dB rises: capping each band's rise at 15 dB
+    and subtracting the voice-range rise (weight 1.0) took just talking from
+    21 false beats to 1.
+  - A naive phase-locked loop wobbled by 80 ms; a least-squares fit over the
+    last 8 beats (beat number against time) holds steady. Only the kick
+    itself may move a point (a "refine" within 70 ms), or a weaker later
+    rise drags the clock late (that bug cost 12 points on the phone case).
+  - Early rises (a bass note leading in) played beats early: the window is
+    -0.1 to +0.22 of a beat, -0.25 after a missed beat.
+  - A rolling sub dips for a moment between notes; letting go only after
+    0.8 s of quiet kept the lock. A slowly falling "loudest bass" (0.6 dB/s)
+    keeps breakdown hiss from passing as kicks.
+  - White hiss through the analyser gave 15 false beats in 10 s (few FFT
+    bins per band flicker a lot). Tried and dropped: a "stands above the
+    background" rule and a "bass heavier than mids" rule (both cost up to 80%
+    of kicks with the codec cutting the bass). Kept: before the clock locks,
+    only a 7 dB rise flashes. Now 1 or 2 stray flashes in 10 s of loud hiss
+    (the old detector: 0 at low levels, 22 at loud).
+  - `record-video.sh` now mixes the drum loop the patterns heard under each
+    frame; in Warp Tunnel the picture follows the kick by one video frame.
+- Update 35: Gizmoth's voice. Sixteen sounds made from note tables (glides,
+  vibrato, a purr's pulsing, hiss), 16 kHz signed 8-bit, about 13 KB of
+  flash in all; the gremlin version lowers the pitch a quarter and adds a
+  37 Hz growl and hiss. M5Unified 0.2.29 already sets up the StopWatch's
+  speaker (ES8311 codec, I2S port 0, amplifier on the IO expander), but it
+  shares the clock pins with the microphone (port 1), so the speaker and
+  the microphone take turns: `playSound` stops the capture, plays, and
+  `pollInput` starts it again when the sound ends. The beat tracker then
+  waits for the codec to settle, as after any microphone start. Two buffers
+  in the pattern (PSRAM) so a new sound never writes over one playing. The
+  simulator writes sounds in step with saved frames (`STOPWATCH_SOUND_OUT`)
+  and `tools/record-video.sh` puts them in an MP4. Not heard on a watch yet.
+- Update 34: Gizmoth's gremlin rules. Midnight is read from the watch's
+  local clock (`PartyInfo::local`), so it only works once the clock is set
+  from the phone; with no clock, feeding never makes a gremlin. A gremlin
+  is never "full" so a midnight snack always lands. Its time left is kept
+  in the save line and capped on load, so a bad save can't keep it a
+  gremlin for days. Name kept close to, not the same as, the film's
+  creature: no trademarked names in shared material.
+
 ## 2026-12-10
+- Update 33: Snowman Globe. Snow in the water is kept flake by flake;
+  settled snow on a 6 px grid of cells (3 flakes each) that slides like
+  sand, plus a rare sideways slump on heaps so piles spread flatter than
+  sand. Shake lifts cells with a chance proportional to the shake; the
+  swirl's energy grows with it and fades over about 2.6 s. Flakes only
+  stick once the swirl is weak, so they bounce off while it's stirred. A
+  flake buried by a growing pile settles in the cell above or climbs out.
+  Host CPU about the same as Justin's Plasma.
+- Update 32: the owner wants the pet "cuter and more interactive", with a
+  memory so it doesn't restart each time you leave. Pattern objects live as
+  long as the app, so resuming is just not resetting in `begin()` when the
+  last frame was under 10 minutes ago. Long-term memory is in the save line
+  (`c2`: bond and counts; `c1` still loads). A tickle is four quick
+  direction changes of a finger on the fur, each rub 6 px to 1.2 body radii,
+  within half a second of each other.
 - Update 31: the owner's full-build flash showed a black screen. Static
   internal RAM was 72% and Bluetooth (NimBLE, internal RAM only) started
   before anything was drawn. Patterns and the App now live in PSRAM via

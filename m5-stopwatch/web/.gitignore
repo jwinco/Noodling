@@ -1,0 +1,3 @@
+# Written by the website build (CI) when it publishes; not kept in git.
+guide/
+build-info.json

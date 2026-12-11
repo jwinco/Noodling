@@ -87,6 +87,7 @@ class Party {
 
   // Help, as holding both buttons asks for or calls off.
   void toggleHelp();
+  void stopStrobe() { info_.strobe = 0.0f; }  // ends "HERE!" early
   // Someone pressed a button: lost mode ends, unless it is locked.
   void found();
   // A press of A or B on the locked screen, toward the unlock code.
@@ -99,16 +100,23 @@ class Party {
   void setPhoneOn(bool on);
   void setWifiAllowed(bool on);
   void setLightTheme(bool on);
+  // Settings, Background and (Molly's edition) Colours; update 44.
+  void setBackdrop(int backdrop);
+  void setPalette(int palette);
   void setClock24(bool on);
   void setEarAlerts(bool on);
   void setSync(bool on);
   void setFallAlert(bool on);
   void setCrewAlerts(bool on);
   void setBatterySaver(bool on);
+  // Settings, Beat: sensitivity 1 to 5 (3 is normal), deep bass mic, keep time.
+  void setBeatSensitivity(int level);
+  void setDeepBass(bool on);
+  void setKeepTime(bool on);
   // Switches a feature on or off (Settings, Features), and saves it.
   enum class Feature {
     SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
-    RampageCues, Mistletoe, SpicyDares, NewYear
+    RampageCues, Mistletoe, SpicyDares, NewYear, PetSounds
   };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }
@@ -144,6 +152,8 @@ class Party {
 
   fx::Crew crew_;
   bool crewRadio_ = false;
+  uint32_t radioOtherCrews_ = 0;  // messages heard from watches with another crew code
+  uint32_t radioUnreadable_ = 0;  // radio messages that weren't a crew message we read
   bool radiosAllowed_ = false;
   bool phoneStarted_ = false;
   float crewSendIn_ = 0.0f;
@@ -185,6 +195,7 @@ class Party {
   int cueOpen_ = -1;           // an app a cue opens, asked for next frame
   void playCue(int cue, int hue, float age, const char* from);
   void setFeatureField(Feature feature, bool on);
+  void applyBeat(int sensitivity, bool deepBass, bool keepTime);
   void startCue(int cue, int hue);
   void runSwarm(float dt, uint16_t patternIndex);
   void lock();

@@ -287,7 +287,11 @@ void SnowGlobePattern::draw(M5Canvas& c, const FrameInfo& frame) {
   const float baseY = gy + gr * 0.92f;
   c.fillTriangle(px(cx - R * 0.55f), px(baseY + R * 0.25f), px(cx + R * 0.55f), px(baseY + R * 0.25f), px(cx + R * 0.42f), px(baseY), red(0.8f));
   c.fillTriangle(px(cx - R * 0.55f), px(baseY + R * 0.25f), px(cx - R * 0.42f), px(baseY), px(cx + R * 0.42f), px(baseY), red(0.8f));
+#ifdef TOTEM_TAP  // the TAP build has nothing of Boise (update 48)
+  word(c, "TAP", cx, baseY + R * 0.13f, 1.0f, gold(0.7f + 0.3f * p), &fonts::FreeSansBold9pt7b);
+#else
   word(c, "BOISE", cx, baseY + R * 0.13f, 1.0f, gold(0.7f + 0.3f * p), &fonts::FreeSansBold9pt7b);
+#endif
 }
 
 // ------------------------------------------------------- light strand ---

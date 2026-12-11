@@ -1,5 +1,7 @@
 #include "patterns/newyear/NewYearPattern.h"
 
+#include "app/Version.h"
+
 #include <cmath>
 #include <cstdio>
 
@@ -58,7 +60,7 @@ void NewYearPattern::render(M5Canvas& c, const FrameInfo& frame) {
   if (!known) {
     c.fillScreen(TFT_BLACK);
     loudWord(c, "NEW YEAR'S EVE", cx, cy - R * 0.3f, 0.6f * R / 233.0f, gold(), TFT_BLACK);
-    word(c, "The Puck doesn't know the time.", cx, cy + R * 0.05f, 1.0f, white(0.8f), &fonts::FreeSans9pt7b);
+    word(c, "The " PUCK_WORD " doesn't know the time.", cx, cy + R * 0.05f, 1.0f, white(0.8f), &fonts::FreeSans9pt7b);
     word(c, "Open the phone page once to set it.", cx, cy + R * 0.18f, 1.0f, white(0.8f), &fonts::FreeSans9pt7b);
     word(c, "Tap to practise", cx, cy + R * 0.6f, 1.0f, white(0.5f), &fonts::FreeSans9pt7b);
     return;

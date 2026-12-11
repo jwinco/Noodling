@@ -68,11 +68,28 @@ jobs:
           PATH="$tools/venv/bin:$tools/bin:$PATH" PLATFORMIO_CORE_DIR="$tools/platformio" \
             UV_CACHE_DIR="$tools/uv-cache" UV_PYTHON_INSTALL_DIR="$tools/python" UV_NO_CONFIG=1 \
             "$tools/venv/bin/pio" run -e stopwatch-visualizers
-      - name: Gather both firmwares
+      # Molly's own edition (update 44), the same way.
+      - name: Build Molly's edition
         run: |
-          mkdir -p firmware-out/full firmware-out/visualizers
+          tools="$HOME/.stopwatch-flash"
+          PATH="$tools/venv/bin:$tools/bin:$PATH" PLATFORMIO_CORE_DIR="$tools/platformio" \
+            UV_CACHE_DIR="$tools/uv-cache" UV_PYTHON_INSTALL_DIR="$tools/python" UV_NO_CONFIG=1 \
+            "$tools/venv/bin/pio" run -e stopwatch-molly
+      # TAP (update 45; all TAP since 48): the full build without Boise, B14,
+      # Santa Rampage or Celeste, under its own name.
+      - name: Build TAP
+        run: |
+          tools="$HOME/.stopwatch-flash"
+          PATH="$tools/venv/bin:$tools/bin:$PATH" PLATFORMIO_CORE_DIR="$tools/platformio" \
+            UV_CACHE_DIR="$tools/uv-cache" UV_PYTHON_INSTALL_DIR="$tools/python" UV_NO_CONFIG=1 \
+            "$tools/venv/bin/pio" run -e stopwatch-tap
+      - name: Gather the firmwares
+        run: |
+          mkdir -p firmware-out/full firmware-out/visualizers firmware-out/molly firmware-out/tap
           cp .pio/build/stopwatch/{firmware,bootloader,partitions}.bin firmware-out/full/
           cp .pio/build/stopwatch-visualizers/{firmware,bootloader,partitions}.bin firmware-out/visualizers/
+          cp .pio/build/stopwatch-molly/{firmware,bootloader,partitions}.bin firmware-out/molly/
+          cp .pio/build/stopwatch-tap/{firmware,bootloader,partitions}.bin firmware-out/tap/
       - uses: actions/upload-artifact@v4
         with:
           name: firmware
@@ -144,9 +161,15 @@ jobs:
           curl -fsSL -o boot_app0.bin \
             https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.0/tools/partitions/boot_app0.bin
           # One install list for each build: full/ is the Party Puck, visualizers/
-          # the light shows alone.
-          for build in full visualizers; do
-            if [ "$build" = full ]; then title="Party Puck"; else title="Party Puck visualizers"; fi
+          # the light shows alone, molly/ Molly's edition (its page is ../molly/),
+          # tap/ the TAP friend build (its page is ../tap/).
+          for build in full visualizers molly tap; do
+            case "$build" in
+              full) title="Party Puck B14 friend build" ;;
+              tap) title="TAP" ;;
+              visualizers) title="Party Puck visualizers" ;;
+              molly) title="Molly's Party Puck" ;;
+            esac
             cat > "manifest-$build.json" <<JSON
           {
             "name": "$title for M5Stack StopWatch",
@@ -197,6 +220,28 @@ jobs:
           }
           JSON
           ls -laR
+      # Every installer page shows the latest guide and these build details
+      # (update 45): when it was built, the update number, recent updates.
+      - name: Add the guide and the build details
+        working-directory: .  # the repo's top, not firmware/ (the default above)
+        run: |
+          mkdir -p m5-stopwatch/web/guide
+          cp m5-stopwatch/Party-Puck-Guide.pdf m5-stopwatch/TAP-Guide.pdf m5-stopwatch/web/guide/
+          python3 - <<'PY'
+          import datetime, json, os, re
+          version = open('m5-stopwatch/firmware/src/app/Version.h').read()
+          update = int(re.search(r'PARTY_PUCK_UPDATE (\d+)', version).group(1))
+          log = open('m5-stopwatch/CHANGELOG.md').read()
+          heads = re.findall(r'^## Update (\d+) - ([^:]+): (.+)$', log, re.M)
+          info = {
+              'update': update,
+              'built': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+              'commit': os.environ['GITHUB_SHA'][:7],
+              'history': [{'update': int(n), 'date': d, 'title': t} for n, d, t in heads[:6]],
+          }
+          json.dump(info, open('m5-stopwatch/web/build-info.json', 'w'), indent=1)
+          print(info)
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: m5-stopwatch/web

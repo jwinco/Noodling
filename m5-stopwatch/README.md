@@ -27,12 +27,15 @@ and [guide-history/](guide-history/) keeps the guide as it was at each one.
 | You want | Go to | Download for Windows | Put on the watch |
 |---|---|---|---|
 | **Just the visualizers**: beat-reactive light shows, nothing else | [Visualizers only](#visualizers-only) | [Stopwatch-Visualizers-Windows.zip](windows-simulator/Stopwatch-Visualizers-Windows.zip) | Installer, "Install the visualizers" |
-| **The full build**: clock, menus, settings, apps, light shows and party tools | [Party Puck](#party-puck-the-full-build) | [Stopwatch-Simulator-Windows.zip](windows-simulator/Stopwatch-Simulator-Windows.zip) | Installer, "Install Party Puck" |
+| **The B14 friend build** (the full Party Puck): clock, menus, settings, apps, light shows and party tools | [B14 friend build](#b14-friend-build-the-full-party-puck) | [Stopwatch-Simulator-Windows.zip](windows-simulator/Stopwatch-Simulator-Windows.zip) | Installer, "Install the B14 friend build" |
+| **TAP**: the full build for another group of friends, all TAP, without the Boise and Celeste parts | [TAP](#tap) | (none yet) | Its own page, /tap/ on the friends' website |
+| **Molly's own edition**: the full build plus her shows, colours and living art backgrounds | [Molly's edition](#mollys-edition) | [Molly-Puck-Simulator-Windows.zip](windows-simulator/Molly-Puck-Simulator-Windows.zip) | Her own page, /molly/ on the friends' website |
 | **To build or change it** | [For builders](#for-builders) | | `pio run -e stopwatch -t upload` |
 
 The installer is the friends' website (see [the guide for friends](FRIENDS.md)):
 a computer with Chrome or Edge and a USB-C cable, one click. Both versions
-have every light show; the full build adds everything else.
+have every light show below; the full build adds everything else. Molly's
+shows are only in her edition (update 44).
 
 Nothing here has run on a real watch yet, only in the simulator (December 2026).
 
@@ -76,30 +79,6 @@ Gate B14 is the inside joke: partying at gate B14 in Boise airport.
 | 28 | [Hot Dog](previews/just-for-fun/28-hot-dog.gif) | A hot dog hopping inside a ring of picnic checks, with little ones orbiting. Each beat adds topping; every 16 beats a new one: mustard, ketchup, relish, everything. |
 | 29 | [Gate B14](previews/just-for-fun/29-gate-b14.gif) | Every time you pick it, a plane lands in Boise at dusk. Then the gate B14 sign becomes the party: bulbs chase and flash on the beat, B14 glows, lasers sweep, confetti falls. New colours every 16 beats. |
 | 30 | [Eye](previews/just-for-fun/30-eye.gif) | An eye whose iris is a spectrum analyser: fibres light out from the pupil as far as their band of the music is loud, bass to treble and back round the ring. The iris turns slowly and changes colour every 16 beats; the pupil opens wide on each kick, and the eye blinks every 32 beats. |
-
-### For Molly
-
-Nature, the sacred feminine and energy work. These pulse to the music too,
-but more gently, and keep flowing in quiet music.
-
-| # | Pattern | What it does |
-|---|---|---|
-| 16 | [Rose Bloom](previews/for-molly/16-rose-bloom.gif) | A rosebud unfurls into a full rose, rests, lets its petals drift away, and a new bud in another colour begins. Each beat warms it and opens it a little further. |
-| 17 | [Triple Moon](previews/for-molly/17-triple-moon.gif) | The Triple Goddess: waxing, full and waning moons in a starry sky. Ripples of moonlight on the beat; a new tint eases in every 8 beats. |
-| 18 | [Kundalini](previews/for-molly/18-kundalini.gif) | The seven chakras up the spine, with the two serpent channels. Energy rises a chakra each beat and bursts from the crown. |
-| 19 | [Healing Aura](previews/for-molly/19-healing-aura.gif) | A breathing aura in teal, blue, violet and rose. **Touch it** and the light gathers under your finger. |
-| 20 | [Akashic Records](previews/for-molly/20-akashic-records.gif) | Rings of golden runes around a star; on each beat a rune flares and sends its light to the centre. |
-| 21 | [Golden Spiral](previews/for-molly/21-golden-spiral.gif) | Seeds in a sunflower's Fibonacci spiral, with a wave of light on each beat. Fades into lavender, wild rose and meadow every 16 beats. |
-| 22 | [Orchid](previews/for-molly/22-orchid.gif) | An orchid seen face on, its frilled lip and soft inner folds opening on each beat, with a glowing heart. Fades to a new colour every 16 beats. |
-| 23 | [Sacred Yoni](previews/for-molly/23-sacred-yoni.gif) | The vesica piscis: two golden circles, and in their overlap nested folds from deep crimson to glowing pink, resting in a lotus. Each beat sends a wave in through the folds and golden rays out. |
-| 24 | [Inner Portal](previews/for-molly/24-inner-portal.gif) | Endless soft folds flowing inward to a glowing centre, drifting between crimson, rose and violet, framed by two rings of lotus petals turning opposite ways, with golden sparkles drifting in. The folds and petals glow brighter and the heart widens on each beat. |
-| 25 | [Sri Yantra](previews/for-molly/25-sri-yantra.gif) | The Sri Yantra, the tantric emblem of the Goddess: nine interlocking triangles in a ring of lotus petals. A triangle lights on each beat while the lotus turns slowly. |
-| 79 | [Bardo](previews/for-molly/79-bardo.gif) | Inspired by The Bardo card from the Wild Unknown Archetypes deck (an original drawing, not the card's art): a watercolour eye in blue, green and gold round a mirror-black pupil, ringed by turning skulls. Each beat the iris breathes and a light runs round the skulls, lighting their eyes. Full Party Puck build only. |
-| 80 | [Faultline](previews/for-molly/80-faultline.gif) | Inspired by The Faultline card from the same deck: pale stipple stone split by a branching crack. Each beat pours light down the crack, in rose gold, violet, teal and rose. A new crack each time. Full Party Puck build only. |
-| 81 | [Living Faultline](previews/for-molly/81-living-faultline.gif) | The same stone with a crack that lives, spreading side cracks right across the stone: it glows all along, grows a step on each beat, swells wider on the beat and narrows between, rests at the edge, then heals back and a new crack begins. Full Party Puck build only. |
-
-The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
-frame rate. Healing Aura's touch can't show in a preview.
 
 ### Justin's originals
 
@@ -145,7 +124,9 @@ the mic. To check the mic itself, go to VU Meter (press Right 3 times) and
 talk: its bars move with any sound. If they don't, turn on Settings >
 Privacy > Microphone > "Allow desktop apps to access your microphone".
 
-## Party Puck (the full build)
+## B14 friend build (the full Party Puck)
+
+(Called simply the full build until update 45.)
 
 Everything above, organised into menus, plus a clock, settings, Molly's
 breathing and meditation apps, the party tools, crew messages and a help
@@ -170,6 +151,9 @@ Easter eggs.
 | **Lost lock**: locked on the If Lost screen; a wrong code does nothing, ABBA unlocks it. | **Dusty**: hatching, stroking, eyes following a finger, feeding and watering. |
 | ![Dusty grown up](previews/totem-os/92-dusty-dust-moth.gif) | ![Dusty as an Elder](previews/totem-os/92-dusty-elder.gif) |
 | **Dusty as a Dust Moth**: dancing, stroked (it purrs), petted, walking with the tilt, shaken (dizzy). | **Dusty as an Elder**, sulking: silver fur, a third eye on its cheek; stroking brings it round. |
+| ![Dusty tickled](previews/totem-os/92-dusty-tickle.gif) | ![Gizmoth's gremlin rules](previews/totem-os/92-gizmoth-gremlin.gif) |
+| **Gizmoth's voice** (update 35): with sound, [happy](previews/totem-os/92-gizmoth-voice.mp4) (purr, giggles, munch, play, slurp) and [gremlin](previews/totem-os/92-gizmoth-gremlin-sounds.mp4) (growl, cackle, eek, splash). Every sound on its own: [previews/sounds/gizmoth](previews/sounds/gizmoth/). | |
+| **Dusty remembers you** (update 32): tickled (it giggles), hearts for a friend, then off to another app and back: it carries on where it was. | **Gizmoth** (Dusty's new name, update 34) and its three rules: fed after midnight it turns gremlin, a camera flash (hold a finger on the empty space) makes it hide its eyes, watered when full it splits into little fuzzballs. Santa hat in December. |
 | ![Stopwatch](previews/totem-os/stopwatch.gif) | ![Tally](previews/totem-os/tally.gif) |
 | **Stopwatch**, with laps. | **Tally**: water, drinks and gifts. |
 | ![Swarm](previews/totem-os/swarm.gif) | ![Lighter](previews/totem-os/lighter.gif) |
@@ -184,6 +168,25 @@ Easter eggs.
 | **Mood Ring**: Molly's and Justin's moods, blended in the middle. | **Constellation**: friends as stars, nearer when closer. |
 | ![Hot Potato](previews/totem-os/hot-potato.gif) | |
 | **Hot Potato**: Molly starts it, throws it here, and it burns this watch. | |
+
+### Holiday
+
+Quiet, realistic pieces for a work party or a family dinner, first in the
+home menu (update 42). Painted pixel by pixel, like Gizmoth. These don't
+follow the music: they drift slowly on their own and sway a little when you
+move.
+
+| # | Show | What it does |
+|---|---|---|
+| 94 | [Holly](previews/holiday/94-holly.gif) | A sprig of holly: four waxy, spiny leaves and glossy red berries. The light drifts slowly so the shine slides over the leaves, each leaf trembles on its own, the berries swing a touch behind the sprig, and now and then one catches the light. Tilt or move the watch and it sways. |
+| 95 | [Candle](previews/holiday/95-candle.gif) | A cream pillar candle. The flame flickers, stays upright when you tilt the watch and trails when you move; now and then a draught makes it dance. Warm light glows through the wax near the top, the melted pool reflects the flame, and every so often a new drip runs down the side. |
+
+| 108 | [Ornament](previews/holiday/108-ornament.gif) | A red glass ornament on a brass cap and thread, swinging gently, light drifting over it and sparkles twinkling (update 43, from ChatGPT's winter artwork). |
+| 109 | [Fireplace](previews/holiday/109-fireplace.gif) | Two glowing logs; the embers flicker and sparks rise (update 43, from ChatGPT's winter artwork). |
+
+More are on the way from paintings (frosted window, poinsettia, pine and
+snow, an ornament, a wreath, cocoa, gingerbread): see
+[art/originals/holiday/](art/originals/holiday/README.md).
 
 ### Santa Rampage
 
@@ -217,6 +220,7 @@ hits on the kick.
 
 | # | Light show | On the beat |
 |---|---|---|
+| 93 | [Snowman Globe](previews/santa-rampage/93-snowman-globe.gif) | A snowman in a red scarf and top hat inside a glass globe. Shake the watch: the snow flies up and swirls, more the harder you shake, his scarf streaming in the current; then it drifts down slowly and piles up on the floor, his hat and his shoulders. Tilt it and the pile slides; tap the glass to stir it. On the beat the flakes glint, the lights at his feet blink and the snow gets a small knock. Since update 42 each flake moves on its own (its own weight, a flutter as it falls, its own knocks when shaken) and the piles are smoother and flatter, like Snow Globe Rave's snow ([update 33 version](previews/santa-rampage/update-33-snowman-globe/93-snowman-globe.gif)). |
 | 76 | [Ho Ho Ho's](previews/santa-rampage/ho-ho-hos.gif) | "I DO IT FOR MY HO HO HO'S", each HO jumping on its beat, then every four beats it flips to Santa in shades dancing: raise the roof, knee up, hips swaying, "HO!" on the kick. And back. |
 | 77 | [Leg Lamp](previews/santa-rampage/leg-lamp.gif) | A fishnet leg lamp in a black heel under a fringed shade, glowing warm on every kick, its shade swaying in time and the fringe swinging. Every eight beats it becomes a kickline of four lamps doing the can-can, alternate legs on alternate beats. It's a major award. |
 | 58 | [Dick in a Box](previews/santa-rampage/dick-in-a-box.gif) | A red present with a gold bow bouncing on the kick, little presents going round. Every eighth beat the lid blows off and the gift pops out, censored, with "DICK IN A BOX" in lights. |
@@ -277,10 +281,58 @@ every sixteen beats and sparks drift on top. The originals are in
 | ![Painted Burn](previews/living-art/89-painted-burn.gif) | ![Painted Disco Ball](previews/living-art/90-painted-disco-ball.gif) | ![Sacred Lotus](previews/living-art/91-sacred-lotus.gif) |
 | **89 Painted Burn**: the flames waver and lick upward, surging on the beat; embers rise. | **90 Painted Disco Ball**: swings gently from its top as light sweeps round it; star glints twinkle on the beat. | **91 Sacred Lotus**: glows from its heart out, a ripple running through the petals on the beat; motes of light rise. |
 
-### ChatGPT's Takes
+### Gallery
 
-ChatGPT's own code, kept in a group of its own so it can be compared with
-Claude's.
+More living art (update 43): twelve photographic pieces ChatGPT made on its own branch, each cut out, set on black and brought to life by the Living Art engine. They react to the beat.
+
+| # | Show | What it does |
+|---|---|---|
+| 96 | [Iris](previews/gallery/96-iris.gif) | A blue-green iris; it turns slowly and the pupil opens on each beat as a ripple runs out. |
+| 97 | [Skull](previews/gallery/97-skull.gif) | An old bone skull; the jaw sways and light rises through it on the kick. |
+| 98 | [Moon Jelly](previews/gallery/98-moon-jelly.gif) | A glowing moon jellyfish; the bell squeezes on the beat and its frilled edge drifts. |
+| 99 | [Crystal Egg](previews/gallery/99-crystal-egg.gif) | A purple and teal crystal egg; light runs round it and sparkles twinkle. |
+| 100 | [Alien Glow](previews/gallery/100-alien-glow.gif) | A soft, furry glowing dome that breathes on the beat. |
+| 101 | [Obsidian](previews/gallery/101-obsidian.gif) | A rough purple obsidian stone turning slowly, light catching its edges. |
+| 102 | [Serpent](previews/gallery/102-serpent.gif) | A glowing serpent head; waves slither through it. |
+| 103 | [The Man](previews/gallery/103-the-man.gif) | A carved wooden effigy, arms raised; it flickers like flame and embers rise. |
+| 104 | [Flip Lighter](previews/gallery/104-flip-lighter.gif) | An open purple flip lighter; the top flickers and sparks rise. |
+| 105 | [Honeybee](previews/gallery/105-honeybee.gif) | A honeybee hovering and swaying, golden pollen drifting. |
+| 106 | [Mirror Ball](previews/gallery/106-mirror-ball.gif) | A purple and teal mirror ball swinging gently, its tiles twinkling. |
+| 107 | [Grill Dog](previews/gallery/107-grill-dog.gif) | A grilled hot dog in its bun, bobbing, light rippling out on the kick. |
+
+### Dragon Piggy
+
+For our friend Celeste (update 45, redone in 47): the piggy herself, two
+badges, two name signs and four photos as living art, all on the beat, in
+the B14 friend build and Molly's (not TAP). The piggy is an original drawing.
+The rest are pictures: the owner's photos of Celeste and ChatGPT's badges
+and lettering, as received in
+[art/originals/celeste/](art/originals/celeste/) (ChatGPT's round crops of
+the photos are the ones used since update 47). Since update 47 they are
+drawn at full detail ("sharp"), and the photos keep skin tones out of the
+beat's brightest flash. Earlier versions are kept: update 45's crops in
+[art/updated/celeste/update-45-claude-crops/](art/updated/celeste/update-45-claude-crops/),
+their previews in [previews/celeste/update-45/](previews/celeste/update-45/),
+and the first drawn badges (taken out in update 46) in
+[previews/celeste/removed-update-46/](previews/celeste/removed-update-46/).
+
+| # | Pattern | What it does |
+|---|---|---|
+| 115 | [Dragon Piggy](previews/celeste/115-dragon-piggy.gif) | A round pink piglet with little horns, bat wings that flap steadily and a spiky tail that wags. She hops on each kick and snorts puffs of fire, a big burst every fourth beat; the fire changes colour every 16 beats (orange, blue, pink, green). She blinks and looks about, and embers drift in quiet music. |
+| 114 | [Team Celeste](previews/celeste/114-team-celeste.gif) | Living art: ChatGPT's Team Celeste badge, a glowing orb with a star and a crescent moon, swinging gently; light sweeps round it on the beat and stars twinkle. |
+| 116 | [Piggy Badge](previews/celeste/116-piggy-badge.gif) | Living art: ChatGPT's little red dragon piggy over the words "dragon piggy"; light rises through it on the kick, it pops out a little and embers float up. |
+| 121 | [Celeste Letters](previews/celeste/121-celeste-letters.gif) | Living art: "Team Celeste" in cyan to lilac letters that pop on each kick, with light rising through them and twinkles round them. |
+| 122 | [Piggy Letters](previews/celeste/122-piggy-letters.gif) | Living art: "Dragon Piggy" in fire-coloured letters that waver like heat, with embers rising. |
+| 117 | [Laser Piggy](previews/celeste/117-laser-piggy.gif) | Living art: a purple dragon pig shooting rainbow lasers under a disco ball, swaying gently from the ball; light runs out from the middle on each kick and sparkles twinkle. |
+| 118 | [Fight For Love](previews/celeste/118-fight-for-love.gif) | Living art: Celeste dancing in a web of golden light; the light lines ripple out on each kick and gold sparks fly outward. |
+| 119 | [Laser Halo](previews/celeste/119-laser-halo.gif) | Living art: Celeste in shades and a fur coat under a halo of lasers; the rays ripple out on the kick and the sequins sparkle. |
+| 120 | [Shades Duo](previews/celeste/120-shades-duo.gif) | Living art: Celeste and a friend in party shades on a burst of colour rays; light sweeps round the rays with the beat. |
+
+### ChatGPT's Takes (no longer in the menu)
+
+ChatGPT's own code, added so it could be compared with Claude's. The owner
+took the group off the menu in update 36; the pattern stays in the code and
+its preview stays here.
 
 | # | Pattern | What it does |
 |---|---|---|
@@ -308,19 +360,22 @@ clock; Settings can make it start on the last app instead.
 | Group | What's in it |
 |---|---|
 | Clock | Time and date |
+| Holiday | Holly, Candle, Ornament, Fireplace: quiet and realistic, no beat |
 | Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
 | Naughty Lights | The Rampage light shows: Ho Ho Ho's (76), Leg Lamp (77), then 58 to 69 |
 | Beat Shows | Patterns 9 to 15 |
 | Just for Fun | The Burn, Banana, Hot Dog, Eye |
-| For Molly | Patterns 16 to 25 |
+| For Molly | Molly's edition only, first there: patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Rose Petal, Orchid Petal, Teal Slate |
+| Gallery | More living art from ChatGPT's photographic pieces (96 to 107) |
 | Justin's Originals | Patterns 0 to 8 |
 | Crew | Crew (radar and sync), Find, Messages, If Lost |
 | Swarm | Everything the whole crew does together: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
-| Party Games | Fun Meter, Dance Score, Bounce Sesh, Dusty |
+| Party Games | Fun Meter, Dance Score, Bounce Sesh, Gizmoth |
 | Festival | New Year, Set Times, Tally |
 | Utilities | Flashlight, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard |
 | Boise | Boise Arrivals, Gate B14 |
+| Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo (update 45, redone in 47) |
 | Settings | See below |
 
 ### Settings
@@ -328,7 +383,9 @@ clock; Settings can make it start on the last app instead.
 | Setting | What it does |
 |---|---|
 | Brightness | Opens the brightness screen |
+| **Beat** | How the light shows find the kick drum, below |
 | Theme | Dark (the default, kind to the battery) or Light, for the clock and menus. The light shows stay as they are. |
+| Background | Behind the clock and menus: Black (the default), Midnight, Plum, Teal, Wine or Forest, pale versions with the light theme. Tap to step through (update 44). The light shows stay on black. |
 | Silent | No pop-ups over the patterns (crew calls, ear warnings) and no swarm cues |
 | Bluetooth | On so the phone page can connect; off saves battery. Shows whether a phone is connected. |
 | Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
@@ -338,6 +395,20 @@ clock; Settings can make it start on the last app instead.
 | **Show in menu** | Hide any group from the home menu (Beat Shows, Swarm, Boise, ...). Tap a group to switch between Shown and Hidden. |
 | Battery | How full, and whether it's charging (also always in the top row) |
 | About | Party Puck, on Justin Belcher's Stopwatch |
+
+**Beat** (Settings, then Beat, update 39), for when the lights miss kicks or
+flash on the wrong things. Try one change at a time during a song.
+
+| Row | What it does |
+|---|---|
+| Sensitivity | 1 to 5; tap to step through. 3 is normal. Lights missing kicks in a quiet room or from a phone speaker: turn it up. Flashing on talking or on the bass line: turn it down. |
+| Deep bass mic | Off at first. On lets the microphone hear the deep bass under 200 Hz that the watch normally cuts. May help in a club with big subwoofers; may make things worse. |
+| Keep time | Off at first. On: once the kicks come steadily, a kick the watch misses still gets its flash (a moment late, up to four in a row), and a hit between beats is ignored. |
+
+The light shows build (the visualizers) has no Settings, so it always uses
+3, with both switches off.
+
+![Settings, Beat](previews/totem-os/39-settings-beat.gif)
 
 **Features** (Settings, then Features). Each is on to start with; tap one to
 turn it off or on again. All are remembered when the watch turns off.
@@ -361,6 +432,7 @@ turn it off or on again. All are remembered when the watch turns off.
 | Mistletoe | Mistletoe never drops on your watch, whoever comes close |
 | Spicy dares | Naughty Dares deals only the bar-friendly deck |
 | New Year countdown | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
+| Pet sounds | Gizmoth stops chirping through the speaker (Silent mode quiets it too) |
 | Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
 
 The top row of the clock and menus shows Bluetooth, Wi-Fi, how many of the
@@ -379,7 +451,7 @@ music and keep the microphone off. Everything else reacts to the beat.
 | 42 | [Timers](previews/totem-os/timers.gif) | Up to ten named countdowns at once ("John 1:00", "Molly 1:00", "Justin 0:30"). Tap **+**, type a name of up to 10 letters, press B, then tap one of the times round the dial (5, 15, 30, 45 minutes, 1, 1:15, 1:30, 1:45, 2 hours) or turn the dial with a finger for any time up to 12 hours, and tap START. In the list, tap a timer to pause it, hold it to delete it. They keep running in any app (and while the watch is off, once the clock is set), and pop up "Time's up!" when done. Can also be started from the phone page. |
 | 43 | [Fun Meter](previews/totem-os/fun-meter.gif) | How much fun you're having, 1 to 10: tap the middle's left or right side, or put a finger on the dial. Cool blue at 1 to hot red at 10, pulsing on the beat. At 10, dance hard for three seconds and it cracks open to **11**, with sparks and THIS ONE GOES TO 11. The crew sees your level on Find. |
 | 44 | [Bounce Sesh](previews/totem-os/bounce-sesh.gif) | Counts thrusts or bounces from the motion sensor. Tap START, hold the screen (or press a button) to stop. Shows the count, time and pace live, then rates the session out of 10 (from "Just stretching" to "LEGENDARY") with its pace, top pace, power, rhythm and longest run. Tag it with an emoji (heart, fire, star, laugh, wow, sweat, crown, 100); add a comment on the phone page. History keeps the last 40, with the date and time. It only counts while it's on screen. |
-| 92 | [Dusty](previews/totem-os/92-dusty.gif) | A pet that lives on the watch: a fluffy, glowing playa dust moth, painted pixel by pixel for the OLED. Its fur is lit like a real ball of fluff, with glowing tips that shift colour; its eyes are big, deep and glossy, with real highlights. Cute at first glance, then a little off: the eyes don't match and one wanders, now and then it blinks sideways with a milky inner lid, its legs have one joint too many, its wings have eyes on them, and sometimes it smiles with far too many tiny teeth. Tap the egg five times to hatch it; it grows from **Grub** to **Dust Moth** (after 6 hours, with wings and feathery antennae) to **Elder** (after 3 days: silver fur, and a third eye on its cheek). Its eyes follow your finger. **Stroke** it and it purrs, squints and blushes, its fur rippling; **tap** it to pet it (now and then it nips). Tilt the watch and it walks to the low side; shake it and its eyes spin. Music makes it dance: a steady sway and fluttering wings, with its fur tips, antennae and pupils flaring on the beat. In a quiet room it dozes off. Tap the space around it for its care buttons: **Feed** (a sequin, half a burrito, a lost earring), **Water**, **Play**, **Sleep**; the faint arcs at the top are food, water, sleep and fun, and a low one flashes red. It never dies: neglected, it sulks (matted fur, more nipping) until it's looked after. Back after an hour or more away, it hops and greets you. [Dust Moth](previews/totem-os/92-dusty-dust-moth.gif), [Elder](previews/totem-os/92-dusty-elder.gif). The first, cartoon Dusty (update 27) is kept in `previews/totem-os/dusty-update-27-cartoon/`. |
+| 92 | [Gizmoth](previews/totem-os/92-dusty.gif) (called Dusty until update 34) | A pet that lives on the watch: a fluffy, glowing playa dust moth, painted pixel by pixel for the OLED. Its fur is lit like a real ball of fluff, with glowing tips that shift colour; its eyes are big, deep and glossy, with real highlights. Cute at first glance, then a little off: the eyes don't match and one wanders, now and then it blinks sideways with a milky inner lid, its legs have one joint too many, its wings have eyes on them, and sometimes it smiles with far too many tiny teeth. Tap the egg five times to hatch it; it grows from **Grub** to **Dust Moth** (after 6 hours, with wings and feathery antennae) to **Elder** (after 3 days: silver fur, and a third eye on its cheek). Its eyes follow your finger. **Stroke** it and it purrs, squints and blushes, its fur rippling; **tap** it to pet it (now and then it nips). Tilt the watch and it walks to the low side; shake it and its eyes spin. Music makes it dance: a steady sway and fluttering wings, with its fur tips, antennae and pupils flaring on the beat. In a quiet room it dozes off. Tap the space around it for its care buttons: **Feed** (a sequin, half a burrito, a lost earring), **Water**, **Play**, **Sleep**; the faint arcs at the top are food, water, sleep and fun, and a low one flashes red. It never dies: neglected, it sulks (matted fur, more nipping) until it's looked after. Back after an hour or more away, it hops and greets you. [Dust Moth](previews/totem-os/92-dusty-dust-moth.gif), [Elder](previews/totem-os/92-dusty-elder.gif). Since update 34 it has three rules. Fed between midnight and 6 am it turns into a **gremlin** for about 45 minutes (green, spiky, red-eyed, rude, headbanging; strokes and light calm it). Hold a finger on the empty space round it for a **camera flash**: it hides its eyes. **Water** it when it's full and little fuzzballs pop out; tap them to pop them. Santa hat in December. [Gremlin rules](previews/totem-os/92-gizmoth-gremlin.gif). The first, cartoon Dusty (update 27) is kept in `previews/totem-os/dusty-update-27-cartoon/`. |
 | 45 | [Stopwatch](previews/totem-os/stopwatch.gif) | Tap the middle to start and stop, the bottom for a lap or to reset. Keeps running in other apps. The ring pulses on the beat. |
 | 46 | [Tally](previews/totem-os/tally.gif) | Four counters for the night: water, drinks, gifts given, gifts got. Tap to add one, hold to take one off. If no water's been counted for an hour it reminds you to drink some. Resets 12 hours after the last change. |
 | 48 | [Swarm Cues](previews/totem-os/swarm.gif) | Tap a cue and every crew watch in range does it at the same moment: **Pulse** (four flashes together), **Wave** (a flash that goes round the crew three times), **Countdown** (3, 2, 1, then a big flash, for the drop), **Lighters up** (everyone's watch opens the Lighter), **Bees** (everyone's opens the Bees) and **Colour** (every screen glows the colour the button shows when you tap it). It shows who started it. Friends' watches join in while their crew radio is on (Crew messages or Crew sync on in Settings, Features, plus Swarm cues on and Silent off). The radio can't tell where people stand, so the wave goes round in a fixed order rather than across the room. Also on the phone page. |
@@ -405,7 +477,7 @@ through bodies and pockets.
 
 | # | Pattern | What it does |
 |---|---|---|
-| 40 | [Find](previews/totem-os/find.gif) | **Hot and cold** for one crew member: the arc fills and turns from blue to red as you get closer (from their radio signal, so it's rough and can't tell which way). Tap the left or right to choose who. **SHOUT** makes their watch strobe and flash HERE! for 30 seconds. Anyone who has asked for help, or whose watch is lost, comes first. |
+| 40 | [Find](previews/totem-os/find.gif) | **Hot and cold** for one crew member: the arc fills and turns from blue to red as you get closer (from their radio signal, so it's rough and can't tell which way). Tap the left or right to choose who. **SHOUT** makes their watch strobe and flash HERE! for 30 seconds; a tap or either button on their watch stops it ([GIF](previews/totem-os/41-shout-tap-to-stop.gif)). Anyone who has asked for help, or whose watch is lost, comes first. |
 | 41 | [Messages](previews/totem-os/messages.gif) | Ready-made messages to one friend or the whole crew: Where are you?, I'm OK, You OK?, Meet at camp, On my way, Need water, Leaving soon, Come dance!, Love you, Bathroom run. Tap the top to choose who, the arrows for the message, SEND. What comes in pops up on any app and is listed below. |
 | 39 | [If Lost](previews/totem-os/lost.gif) | "If found, please return to": your name, phone, email and camp, typed on the phone page. It also shows by itself if the watch falls off (see the fall alert and Lost screen in Settings, Features), and locks there if you set an unlock code (the lost lock). Not beat-reactive: it should be easy to read. |
 | 31 | [Crew](previews/party-tools/31-crew.gif) | **Find my crew**: a radar showing friends' names, closer to the middle the closer they are (it can tell how near, not which way). Tap **Call crew** at the top and every crew watch flashes "(your name) is looking for the crew!" Tap **Sync** at the bottom to turn **crew sync** on: then when anyone changes pattern, every crew watch with sync on changes too. The rings pulse on the beat. |
@@ -505,6 +577,104 @@ and a click is a tap. In the simulator a pretend crew (Molly and Justin) is
 always near. Press both arrow keys together for two seconds for the help
 button.
 
+## TAP
+
+The full build for another group of friends (update 45, all TAP since
+update 48). TAP stands for Team Ass Pop. It's everything in the B14 friend
+build except the parts that are ours: no Boise group (Boise Arrivals, Gate
+B14), no Rampage route app (Boise's bar crawl), no Dragon Piggy group
+(Celeste), and no B14 Easter eggs (the 14:14 clock sign says TAP, "pop
+o'clock"). Its numbers hold similar shows instead, as Molly's do in the
+friends' builds.
+
+- **Seasonal** (update 49) is TAP's one holiday group, first in its menu,
+  in place of Holiday, Santa Rampage and Naughty Lights: North Pole,
+  Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal, Holly, Candle,
+  Ornament, Fireplace, Snowman Globe and the fourteen Christmas light
+  shows (24 rows, as many as a menu holds). The cues are "Seasonal cues"
+  in Features, and Spell it out spells TAP, POP and CHEERS instead of B14,
+  RAMPAGE and BOISE.
+- **Its own guide**: [TAP-Guide.pdf](TAP-Guide.pdf), made from the
+  friends' guide by `guide-source/tap-guide.js` with TAP's pictures
+  (`guide-source/img/tap/`, `guide-source/phone-tap/`), without Boise,
+  B14, Rampage or Celeste. Copies in `guide-history/`.
+
+- **Startup**: a champagne bottle trembles, its cork pops ("POP!"), foam
+  sprays out and bubbles rise, over a big gold **TAP**
+  ([previews/tap/welcome.gif](previews/tap/welcome.gif)).
+- The home menu is called **TAP** ([previews/tap/home-menu.gif](previews/tap/home-menu.gif)), About
+  says "TAP, on Justin's Stopwatch", the watch calls itself a "watch" (not a
+  Puck) on screen and in phone alerts, and on Bluetooth it shows up as
+  **TAP** and the wearer's name.
+- Its crew code starts as **TAP**, so TAP watches are a crew of their own.
+- Its installer page, `/tap/` on the friends' website (`web/tap/`), has a
+  champagne logo, TAP throughout, only the TAP install button (the
+  visualizers build is Boise-branded), and when it was built. It links the
+  phone remote as `phone/?tap`, which shows "TAP remote" without the Boise
+  flight card, with the North Pole card in TAP's words, and links the TAP
+  guide.
+
+Anything just for TAP goes behind `TOTEM_TAP`. Build it with `pio run -e
+stopwatch-tap` (simulator: `sim-tap`).
+
+Every installer page (B14, TAP, Molly's) and the phone remote links its
+latest guide (TAP's links the TAP guide), and each installer shows
+when its firmware was built, the update number and the last few updates;
+the website's build writes those into `web/build-info.json` as it publishes.
+
+## Molly's edition
+
+The Party Puck began as a Christmas present for Molly. Since update 44 she
+has an edition of her own: everything in the full build, plus
+
+- **For Molly**, first in her menu: the shows below. Nobody else's watch
+  has them; at those numbers the others' builds hold a similar show, so
+  following her watch on the crew radio still works.
+- **Colours** (Settings): Teal to start, Moonlight, Rose, Lavender, Sea
+  Glass or Gold, for the titles, menu highlights and the clock's sweep.
+- **Background** (Settings): living art behind the clock and menus, calm
+  and dimmed: Moon to start, Teal Slate, Orchid Petal or Rose Petal, or the
+  plain colours everyone has.
+- **Her clock** shows tonight's moon and its name under the date.
+- "Molly's Puck" on the home menu, "Molly's edition" on the welcome.
+
+| | |
+|---|---|
+| Watch | `pio run -e stopwatch-molly` |
+| Simulator | `pio run -e sim-molly -t exec` |
+| Install | `/molly/` on the friends' website (`web/molly/`) |
+| Windows | [Molly-Puck-Simulator-Windows.zip](windows-simulator/Molly-Puck-Simulator-Windows.zip) |
+
+![Molly's clock](previews/for-molly/44-molly-clock.gif) ![Her colours and backgrounds](previews/for-molly/44-molly-colours-and-backgrounds.gif)
+
+### For Molly (her shows)
+
+Nature, the sacred feminine and energy work. These pulse to the music too,
+but more gently, and keep flowing in quiet music.
+
+| # | Pattern | What it does |
+|---|---|---|
+| 16 | [Rose Bloom](previews/for-molly/16-rose-bloom.gif) | A rosebud unfurls into a full rose, rests, lets its petals drift away, and a new bud in another colour begins. Each beat warms it and opens it a little further. |
+| 17 | [Triple Moon](previews/for-molly/17-triple-moon.gif) | The Triple Goddess: waxing, full and waning moons in a starry sky. Ripples of moonlight on the beat; a new tint eases in every 8 beats. |
+| 18 | [Kundalini](previews/for-molly/18-kundalini.gif) | The seven chakras up the spine, with the two serpent channels. Energy rises a chakra each beat and bursts from the crown. |
+| 19 | [Healing Aura](previews/for-molly/19-healing-aura.gif) | A breathing aura in teal, blue, violet and rose. **Touch it** and the light gathers under your finger. |
+| 20 | [Akashic Records](previews/for-molly/20-akashic-records.gif) | Rings of golden runes around a star; on each beat a rune flares and sends its light to the centre. |
+| 21 | [Golden Spiral](previews/for-molly/21-golden-spiral.gif) | Seeds in a sunflower's Fibonacci spiral, with a wave of light on each beat. Fades into lavender, wild rose and meadow every 16 beats. |
+| 22 | [Orchid](previews/for-molly/22-orchid.gif) | An orchid seen face on, its frilled lip and soft inner folds opening on each beat, with a glowing heart. Fades to a new colour every 16 beats. |
+| 23 | [Sacred Yoni](previews/for-molly/23-sacred-yoni.gif) | The vesica piscis: two golden circles, and in their overlap nested folds from deep crimson to glowing pink, resting in a lotus. Each beat sends a wave in through the folds and golden rays out. |
+| 24 | [Inner Portal](previews/for-molly/24-inner-portal.gif) | Endless soft folds flowing inward to a glowing centre, drifting between crimson, rose and violet, framed by two rings of lotus petals turning opposite ways, with golden sparkles drifting in. The folds and petals glow brighter and the heart widens on each beat. |
+| 25 | [Sri Yantra](previews/for-molly/25-sri-yantra.gif) | The Sri Yantra, the tantric emblem of the Goddess: nine interlocking triangles in a ring of lotus petals. A triangle lights on each beat while the lotus turns slowly. |
+| 79 | [Bardo](previews/for-molly/79-bardo.gif) | Inspired by The Bardo card from the Wild Unknown Archetypes deck (an original drawing, not the card's art): a watercolour eye in blue, green and gold round a mirror-black pupil, ringed by turning skulls. Each beat the iris breathes and a light runs round the skulls, lighting their eyes. |
+| 80 | [Faultline](previews/for-molly/80-faultline.gif) | Inspired by The Faultline card from the same deck: pale stipple stone split by a branching crack. Each beat pours light down the crack, in rose gold, violet, teal and rose. A new crack each time. |
+| 81 | [Living Faultline](previews/for-molly/81-living-faultline.gif) | The same stone with a crack that lives, spreading side cracks right across the stone: it glows all along, grows a step on each beat, swells wider on the beat and narrows between, rests at the edge, then heals back and a new crack begins. |
+| 110 | [Moon](previews/for-molly/110-moon.gif) | A full moon turning very slowly, stars twinkling round it, light swelling gently on the beat (update 43, from ChatGPT's artwork). |
+| 111 | [Rose Petal](previews/for-molly/111-rose-petal.gif) | A single velvet rose petal floating and swaying, pink sparks drifting (update 43). |
+| 112 | [Orchid Petal](previews/for-molly/112-orchid-petal.gif) | A pink orchid petal floating and swaying (update 43). |
+| 113 | [Teal Slate](previews/for-molly/113-teal-slate.gif) | Teal slate filling the circle, light rippling across it like water (update 43). |
+
+The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
+frame rate. Healing Aura's touch can't show in a preview.
+
 ## For builders
 
 | Folder | What it's for |
@@ -522,15 +692,17 @@ button.
 "Add two marble maze levels". Everything after that is new here, so his
 original code can always be recovered.
 
-### The two builds
+### The builds
 
-| | Party Puck | Visualizers only |
-|---|---|---|
-| Watch | `pio run -e stopwatch` | `pio run -e stopwatch-visualizers` |
-| Simulator | `pio run -e sim -t exec` | `pio run -e sim-visualizers -t exec` |
+| | B14 friend build | TAP | Visualizers only | Molly's edition |
+|---|---|---|---|---|
+| Watch | `pio run -e stopwatch` | `pio run -e stopwatch-tap` | `pio run -e stopwatch-visualizers` | `pio run -e stopwatch-molly` |
+| Simulator | `pio run -e sim -t exec` | `pio run -e sim-tap -t exec` | `pio run -e sim-visualizers -t exec` | `pio run -e sim-molly -t exec` |
 
+Molly's edition is the full build with `TOTEM_MOLLY` set (update 44): her
+shows, colours and backgrounds; everyone else's builds leave her shows out.
 The visualizers build is the same code with `TOTEM_VISUALIZERS_ONLY` set:
-just patterns 0 to 30, no menus, and none of the night-out features. The
+the 21 light shows 0 to 15 and 26 to 30, no menus, and none of the night-out features. The
 menu's groups are in [`registry.cpp`](firmware/src/patterns/registry.cpp);
 the menus themselves in [`src/os/`](firmware/src/os) and `App.cpp`.
 

@@ -19,6 +19,24 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-09 | 29 crew numbers, trimmed visualizers build | 71.8% (235,356 B) | 41.8% (2,740,703 B) | 43.7% (143,324 B) | 12.8% (837,847 B) |
 | 2026-12-09 | 30 menus hold 24 rows, crew reset mapped | 72.0% (236,028 B) | 41.8% (2,740,831 B) | 43.9% (143,996 B) | 12.8% (837,823 B) |
 | 2026-12-10 | 31 welcome, patterns and App in PSRAM, fast drawing | 28.7% (93,940 B) | 41.9% (2,742,767 B) | 12.0% (39,460 B) | 12.9% (845,463 B) |
+| 2026-12-10 | 32 Dusty remembers you (bond, tickle, hearts, resume) | 28.7% (93,972 B) | 41.9% (2,745,875 B) | 12.0% (39,460 B) | 12.9% (845,463 B) |
+| 2026-12-10 | 33 Snowman Globe | 28.7% (93,988 B) | 42.1% (2,756,423 B) | 12.0% (39,460 B) | 12.9% (845,463 B) |
+| 2026-12-11 | 34 Gizmoth gremlin rules | 28.7% (93,988 B) | 42.1% (2,761,515 B) | 12.0% (39,460 B) | 12.9% (845,463 B) |
+| 2026-12-11 | 35 Gizmoth's voice | 28.7% (94,004 B) | 42.3% (2,774,491 B) | 12.0% (39,476 B) | 12.9% (846,011 B) |
+| 2026-12-11 | 36 A steadier beat (+2,312 B static RAM: the bigger beat tracker) | 29.4% (96,316 B) | 42.4% (2,779,271 B) | 12.0% (39,484 B) | 13.0% (849,507 B) |
+| 2026-12-11 | 37 Crew radio check | 29.4% (96,332 B) | 42.4% (2,780,483 B) | 12.0% (39,484 B) | 13.0% (849,507 B) |
+| 2026-12-11 | 38 Beat back to update 35, crew radio stays awake | 28.7% (94,020 B) | 42.4% (2,776,875 B) | 12.0% (39,476 B) | 12.9% (846,011 B) |
+| 2026-12-11 | 39 Settings, Beat | 28.7% (94,100 B) | 42.4% (2,778,559 B) | 12.1% (39,500 B) | 12.9% (846,731 B) |
+| 2026-12-11 | 40 Crew receive buffer fixed (+1,024 B: 16 packets x 64 more bytes) | 29.0% (95,132 B) | 42.4% (2,778,607 B) | 12.1% (39,500 B) | 12.9% (846,731 B) |
+| 2026-12-11 | 41 Tap to stop a SHOUT | 29.0% (95,132 B) | 42.4% (2,778,719 B) | 12.1% (39,500 B) | 12.9% (846,731 B) |
+| 2026-12-11 | 42 Holiday (Holly, Candle), Snowman Globe physics (holly table kept in the pattern, in PSRAM: +32 B internal) | 29.0% (95,164 B) | 42.6% (2,789,943 B) | 12.1% (39,500 B) | 12.9% (846,731 B) |
+| 2026-12-11 | 43 Gallery: 18 living art pieces (~600 KB of JPEGs); patterns made in PSRAM (as globals they cost 4,392 B internal) | 29.2% (95,524 B) | 51.8% (3,392,683 B) | 12.1% (39,500 B) | 12.9% (846,731 B) |
+| 2026-12-11 | 44 Molly's shows only in her edition (her classes and paintings no longer linked here), Background setting. Molly's edition (`stopwatch-molly`): 29.3% (96,012 B) RAM, 51.8% (3,395,171 B) flash | 26.0% (85,052 B) | 49.0% (3,214,535 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
+| 2026-12-11 | 45 Dragon Piggy group (3 drawn shows, 4 of Celeste's pictures, ~430 KB of JPEGs), TAP friend build. Molly's edition: 29.3% (96,124 B) RAM, 58.6% (3,837,783 B) flash; TAP: the same as B14 (85,164 B, 3,657,383 B) | 26.0% (85,164 B) | 55.8% (3,657,319 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
+| 2026-12-11 | 46 Team Celeste and Dance Commander taken out. Molly's edition: 29.3% (96,092 B) RAM, 58.4% (3,829,803 B) flash; TAP as B14 | 26.0% (85,132 B) | 55.7% (3,649,243 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
+| 2026-12-11 | 47 ChatGPT's Celeste pictures (8 pieces, ~456 KB of JPEGs), sharp living art. Molly's edition: 29.3% (96,172 B) RAM, 58.9% (3,860,883 B) flash; TAP as B14 | 26.0% (85,196 B) | 56.2% (3,680,223 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
+| 2026-12-11 | 48 TAP all TAP (no Boise, Rampage or Celeste): TAP 25.9% (84,924 B) RAM, 48.7% (3,194,603 B) flash. Molly's edition: 29.3% (96,172 B), 58.9% (3,860,883 B) | 26.0% (85,196 B) | 56.2% (3,680,207 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
+| 2026-12-11 | 49 TAP's Seasonal group and guide, 14:14 sign fix: TAP 25.9% (85,004 B) RAM, 48.9% (3,203,679 B) flash. Molly's edition: 29.3% (96,172 B), 58.9% (3,860,919 B) | 26.0% (85,196 B) | 56.2% (3,680,243 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

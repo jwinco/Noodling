@@ -61,6 +61,10 @@ void runJobs(void*) {
 }  // namespace
 
 namespace platform {
+namespace {
+void finishSound();
+void applyBassFilter();
+}  // namespace
 
 void begin() {
   auto cfg = M5.config();
@@ -71,6 +75,8 @@ lgfx::LGFX_Device& display() { return M5.Display; }
 
 Input pollInput() {
   M5.update();
+  finishSound();
+  applyBassFilter();
 
   Input input;
   input.buttonA = M5.BtnA.isPressed();  // already debounced by M5Unified
@@ -132,7 +138,71 @@ void saveText(const char* key, const char* text) {
   settings.end();
 }
 
+namespace {
+
+// The microphone and the speaker share the codec's clock pins, so only one
+// runs at a time. While a sound plays the microphone pauses, and it starts
+// again by itself once the sound is over (in pollInput).
+bool micWanted = false;
+uint32_t micRate = 0;
+bool speakerOn = false;
+bool deepBass = false;         // the owner's choice, Settings, Beat
+uint32_t bassFilterDueAt = 0;  // when to write the codec's filter, 0 = done
+constexpr uint32_t kBassFilterDelayMs = 250;
+
+bool startCapture(uint32_t sampleRate);
+void stopCapture();
+void finishSound();
+void applyBassFilter();
+
+}  // namespace
+
 bool micStart(uint32_t sampleRate) {
+  micWanted = true;
+  micRate = sampleRate;
+  if (speakerOn) return M5.Mic.isEnabled();
+  return startCapture(sampleRate);
+}
+
+void micStop() {
+  micWanted = false;
+  stopCapture();
+}
+
+void playSound(const int8_t* samples, size_t count, uint32_t sampleRate, uint8_t volume) {
+  if (samples == nullptr || count == 0 || !M5.Speaker.isEnabled()) return;
+  if (!speakerOn) {
+    stopCapture();
+    if (!M5.Speaker.begin()) {
+      if (micWanted) startCapture(micRate);
+      return;
+    }
+    speakerOn = true;
+  }
+  M5.Speaker.setVolume(volume);
+  M5.Speaker.playRaw(samples, count, sampleRate, false, 1, 0, true);
+}
+
+bool soundPlaying() { return speakerOn && M5.Speaker.isPlaying(); }
+
+void setDeepBass(bool on) {
+  if (on == deepBass) return;
+  deepBass = on;
+  // With the microphone running, change the filter now (soon, if a sound is
+  // playing); otherwise the next capture start does it.
+  bassFilterDueAt = micOn ? M5.millis() : 0;
+}
+
+namespace {
+
+void finishSound() {
+  if (!speakerOn || M5.Speaker.isPlaying()) return;
+  M5.Speaker.end();
+  speakerOn = false;
+  if (micWanted) startCapture(micRate);
+}
+
+bool startCapture(uint32_t sampleRate) {
   if (micOn) return true;
   if (!M5.Mic.isEnabled()) return false;
 
@@ -147,15 +217,41 @@ bool micStart(uint32_t sampleRate) {
     }
   }
   micOn = true;
+  if (deepBass) bassFilterDueAt = M5.millis() + kBassFilterDelayMs;
   return true;
 }
 
-void micStop() {
+// The ES8311's ADC high-pass filter (register 0x1C). M5Unified sets 0x64 on
+// this watch, cutting under about 200 Hz, and rewrites it on every capture
+// start; on its other ES8311 boards it uses 0x6A, which only removes the DC
+// offset. Deep bass mic writes 0x6A 250 ms after each start (after M5Unified's
+// own writes) and turning it off writes 0x64 straight back. Update 36 did
+// this for everyone and the beat got worse on a real watch, so it is a
+// choice now, off at first.
+void writeBassFilter(uint8_t value) {
+  constexpr uint8_t kCodecAddress = 0x18;  // ES8311
+  constexpr uint8_t kAdcFilter = 0x1C;
+  m5gfx::i2c::i2c_temporary_switcher_t pins(1, GPIO_NUM_47, GPIO_NUM_48);
+  const bool ok = M5.In_I2C.writeRegister8(kCodecAddress, kAdcFilter, value, 100000);
+  pins.restore();
+  logf("codec bass filter 0x%02X %s", value, ok ? "written" : "write failed");
+}
+
+void applyBassFilter() {
+  if (bassFilterDueAt == 0 || !micOn || speakerOn) return;
+  if (static_cast<int32_t>(M5.millis() - bassFilterDueAt) < 0) return;
+  bassFilterDueAt = 0;
+  writeBassFilter(deepBass ? 0x6A : 0x64);
+}
+
+void stopCapture() {
   if (!micOn) return;
   // Stops the capture task and I2S, and puts the codec's input back to sleep.
   M5.Mic.end();
   micOn = false;
 }
+
+}  // namespace
 
 size_t micRead(int16_t* samples, size_t maxSamples) {
   return micOn ? micQueue.read(samples, maxSamples) : 0;

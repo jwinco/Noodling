@@ -8,8 +8,753 @@ update.
 The Boise B14 Party Puck (called Totem OS until update 15) is built on Justin Belcher's
 [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch) (MIT).
 
-Nothing here has been tried on a real watch yet (December 2026): everything
-is checked in the simulator and by the automatic tests.
+Up to update 35 nothing had been tried on a real watch: everything was
+checked in the simulator and by the automatic tests. On 11 December 2026
+the owner installed update 35 on their watch and reported everything
+working. Changes since are still checked in the simulator and tests first.
+
+---
+
+## Update 49 - 11 December 2026: TAP's Seasonal group and guide
+
+Guide: [guide-history/Party-Puck-Guide-update-49.pdf](guide-history/Party-Puck-Guide-update-49.pdf)
+· TAP's: [guide-history/TAP-Guide-update-49.pdf](guide-history/TAP-Guide-update-49.pdf)
+
+The owner: "We can remove the rampage heading and anything rampage and
+just have a seasonal section for tap. That way you can use all the
+seasonal work you did for rampage for tap." Molly's Meditate moves to
+update 50.
+
+**New**
+- **TAP: one Seasonal group**, first in its menu, in place of Holiday and
+  Naughty Lights: North Pole, Mistletoe, Naughty-o-meter, Naughty Dares
+  and Lump of Coal (back in TAP), Holly, Candle, Ornament, Fireplace,
+  Snowman Globe and the fourteen Christmas light shows. 24 rows, a full
+  menu. The Rampage route app (Boise's bar crawl) stays out.
+- **The TAP guide** (`TAP-Guide.pdf`): the friends' guide in TAP's words
+  and pictures (its home menu, its 14:14 sign, its phone remote), without
+  Boise, B14, Rampage or Celeste. Made by `guide-source/tap-guide.js`,
+  which stops if a page it changes has moved and lists any word TAP
+  shouldn't have.
+- **Every web page links its guide**: the B14 installer, Molly's page and
+  the phone remote link the Party Puck guide; the TAP page, its build box
+  and `phone/?tap` link the TAP guide. The website's build copies both
+  PDFs to `/guide/`.
+
+- **Phone notices on the web pages** (added the same day, website only,
+  after the owner opened an install page on their phone and saw no
+  buttons): on a phone, tablet, Safari or Firefox, the B14, TAP and
+  Molly install pages show a big "Install from a computer" box in place
+  of the install buttons (Chrome or Edge on a computer, USB-C), with a
+  button to copy or send the link and links to the phone remote and the
+  guide (`web/desktop-only.js`). The phone remote shows "Open this in
+  Bluefy" on an iPhone or iPad (Safari has no Bluetooth), or "Open this
+  in Chrome or Edge" elsewhere, with a Copy this link button. Computers
+  in Chrome or Edge see the pages as before.
+
+**Changed**
+- In TAP, "Rampage cues" is **Seasonal cues** (Features, the North Pole
+  app), the North Pole app says "watches", and Spell it out's words are
+  HOHOHO, POP, NAUGHTY, SANTA, XMAS, SLEIGH, CHEERS and TAP.
+- `phone/?tap` shows the North Pole Control card again, in TAP's words,
+  with TAP's spell words and no Rampage button.
+- `guide-source/phone.js` takes `tap` to photograph the TAP remote.
+
+**Fixed**
+- At 14:14 the clock's sign (GATE B14, or TAP) no longer runs into the
+  "tap for apps" hint for the first seconds.
+- The website's build step that adds the guides and build details (new in
+  update 45) ran in the firmware folder and couldn't find the PDFs, so the
+  site didn't publish; it runs from the top of the project now.
+
+---
+
+## Update 48 - 11 December 2026: TAP is all TAP
+
+Guide: [guide-history/Party-Puck-Guide-update-48.pdf](guide-history/Party-Puck-Guide-update-48.pdf)
+
+The owner: "Tap build shouldnt have Celeste, piggy, Boise or b14 stuff.
+Make startup and branding all tap." TAP stands for Team Ass Pop (a
+champagne cork popped at someone), so a popping champagne bottle, and
+"just capital TAP for the name". Molly's Meditate moves to update 49.
+
+**New**
+- **TAP's own startup**: a champagne bottle trembles, its cork pops with
+  a "POP!" burst, foam sprays out and bubbles rise round the edge, over a
+  big gold **TAP** and the update number.
+- **TAP's installer page** (`web/tap/`) is all TAP: a champagne bottle
+  logo, gold on black, "Install TAP", when the firmware was built, and no
+  Party Puck guide or change list.
+- **The phone remote as TAP**: `phone/?tap` (linked from TAP's page) says
+  "TAP remote" and hides the North Pole Control and Boise flight cards.
+
+**Changed**
+- The TAP build leaves out the Boise group (Boise Arrivals, Gate B14),
+  the Santa Rampage group (Boise's bar crawl: Rampage, North Pole,
+  Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal) and the Dragon
+  Piggy group (Celeste). Their numbers hold similar shows, so the crew
+  radio still lines up.
+- TAP's branding: the home menu is called TAP, About says "TAP, on
+  Justin's Stopwatch", the watch calls itself a "watch" instead of a Puck
+  (on screen and in phone alerts), its Bluetooth name is "TAP" and the
+  wearer's name, and its crew code starts as TAP, so TAP watches are a
+  crew of their own.
+- TAP's clock: the 14:14 sign says TAP, "pop o'clock", and the "Gate B14
+  awaits" fortune is "Pop the cork". The Snow Globe Rave base says TAP,
+  not BOISE.
+- TAP's page no longer offers the visualizers build (its welcome and its
+  Gate B14 show are Boise's).
+- The B14 friend build and Molly's edition are unchanged.
+- Storage: B14 friend build 26.0% RAM (85,196 bytes), 56.2% flash
+  (3,680,207 bytes); TAP 25.9% (84,924 bytes) and 48.7% (3,194,603 bytes),
+  smaller now it leaves Celeste, Boise and Santa Rampage out; visualizers
+  12.0% / 12.6%; Molly's edition 29.3% / 58.9%. 401 of 401 tests passed.
+
+**Fixed**
+- Nothing broken was fixed in this update.
+
+---
+
+## Update 47 - 11 December 2026: Celeste's badges and name signs, sharper photos
+
+Guide: [guide-history/Party-Puck-Guide-update-47.pdf](guide-history/Party-Puck-Guide-update-47.pdf)
+
+The owner found Celeste's photos "a little grainy" and asked to fix them,
+and sent ChatGPT's new pictures (branch `puck-art-handoff-2026-12-11`):
+round crops of the four photos, Team Celeste and Dragon Piggy designs, and
+lettering in two styles (the owner chose title case). Molly's Meditate
+moves to update 48.
+
+**New**
+- In the Dragon Piggy group, all living art on the beat:
+  - **Team Celeste** (114): ChatGPT's badge, a glowing orb with a star and
+    a moon, swinging gently, light sweeping round it, stars twinkling.
+  - **Piggy Badge** (116): ChatGPT's little red dragon piggy over "dragon
+    piggy"; light rises through it on the kick and embers float up.
+  - **Celeste Letters** (121): "Team Celeste" in cyan to lilac letters
+    that pop on each kick.
+  - **Piggy Letters** (122): "Dragon Piggy" in fire-coloured letters that
+    waver like heat, embers rising.
+  - The group's order: Dragon Piggy, Team Celeste, Piggy Badge, the two
+    signs, then the four photos.
+- `ArtRecipe::sharp`: a living art show can draw every pixel instead of 2 x
+  2 squares. All eight of Celeste's pieces use it.
+- `ArtRecipe::calmSkin`: skin tones stay out of the beat's brightest flash,
+  so faces keep their colour while the light round them flashes. Celeste's
+  photos use it.
+- `tools/record-gif.sh` has a photo mode (`STOPWATCH_GIF_PHOTO=1`: 360
+  pixels, 256 colours instead of 240 and 48), used for Celeste's previews.
+
+**Changed**
+- Celeste's four photos (117 to 120) now use ChatGPT's round crops with
+  a soft faded edge. They are smaller, so 4 more pictures cost about 30 KB
+  more than before in all. Update 45's crops and previews are kept
+  (`art/updated/celeste/update-45-claude-crops/`, `previews/celeste/update-45/`).
+- ChatGPT's delivery is kept as received in
+  `art/originals/celeste/chatgpt-2026-12-11/`.
+- Crew radio: 114 and 121 go out as Beat Fireworks, 116 and 122 as Banana.
+- The guide's page 2 shows all nine Dragon Piggy shows.
+- Storage: B14 friend build 26.0% RAM (85,196 bytes), 56.2% flash
+  (3,680,223 bytes); TAP the same; visualizers 12.0% / 12.6% (unchanged);
+  Molly's edition 29.3% / 58.9%. 401 of 401 tests passed.
+
+**Fixed**
+- Grainy photos: they were drawn at half detail (2 x 2 squares) and the
+  previews had only 48 colours at half size; faces also flashed white on
+  the beat. All three are fixed as above. A side-by-side is in
+  `previews/comparisons/fight-for-love-grain-update-46.png`.
+
+---
+
+## Update 46 - 11 December 2026: the two badges come out for now
+
+Guide: [guide-history/Party-Puck-Guide-update-46.pdf](guide-history/Party-Puck-Guide-update-46.pdf)
+
+The owner: "You can remove the dance commander and team Celeste ones - I'll
+have to have gpt do better images for you to work with." Molly's Meditate
+moves to update 47.
+
+**New**
+- Nothing new.
+
+**Changed**
+- **Team Celeste** (114) and **Dance Commander** (116) are out of the
+  Dragon Piggy group and out of the code, with the dance ranks
+  (`fx/badge.h`) and their 5 tests. They're in git (commit d808738) if
+  wanted, and their previews are kept in `previews/celeste/removed-update-46/`.
+  The group is now Dragon Piggy, Laser Piggy, Fight For Love, Laser Halo
+  and Shades Duo.
+- Numbers 114 and 116 now hold Dragon Piggy and Laser Piggy, so 117 to
+  120 keep their numbers; on the crew radio they go out as Banana and
+  Disco Ball.
+- `art/originals/celeste/README.md` asks for the badge pictures.
+- The guide's page 2 and its Dragon Piggy picture match.
+- Storage: B14 friend build 26.0% RAM (85,132 bytes), 55.7% flash
+  (3,649,243 bytes); TAP the same; visualizers 12.0% / 12.6% (unchanged);
+  Molly's edition 29.3% / 58.4%. 401 of 401 tests passed (5 fewer: the
+  rank tests went with Dance Commander).
+
+**Fixed**
+- Nothing broken was fixed in this update.
+
+---
+
+## Update 45 - 11 December 2026: Dragon Piggy, and the installer pages say what they hold
+
+Guide: [guide-history/Party-Puck-Guide-update-45.pdf](guide-history/Party-Puck-Guide-update-45.pdf)
+
+The owner asked for a "dragon piggy" badge series for their friend Celeste,
+build details and the guide on every installer page, the full build to be
+called the B14 friend build, and a copy of it for other folks: the TAP
+friend build. Molly's Meditate moves to update 46.
+
+**New**
+- **Dragon Piggy**, a menu group for Celeste, in every full build (B14, TAP
+  and Molly's), last in the menu so saved choices stay put:
+  - **Dragon Piggy** (115): a pink piglet with horns, bat wings that flap
+    steadily and a wagging spiky tail; she hops on each kick and snorts
+    fire, a big burst every fourth beat, the fire's colour changing every
+    16 beats; she blinks and looks about; embers drift in quiet music.
+  - **Team Celeste** (114): a round embroidered patch, a gold star that
+    swells on the beat with rays bursting behind it, a celeste-blue ribbon
+    reading CELESTE, stitches chasing round the rim and jumping on the kick.
+  - **Dance Commander** (116): a medal on a striped ribbon, swinging gently;
+    a glint runs round its points on each kick, and every 16 beats you are
+    promoted (Cadet, Corporal, Sergeant, Lieutenant, Captain, Major,
+    Colonel, General, Dance Commander), with stars, chevrons and confetti.
+    The ranks are `fx/badge.h`, with 5 new tests.
+  - Four of Celeste's pictures from the owner as living art, on the beat:
+    **Laser Piggy** (117, a purple dragon pig with rainbow lasers, swaying
+    from the disco ball), **Fight For Love** (118, Celeste dancing in
+    golden light that ripples out on the kick), **Laser Halo** (119,
+    Celeste in shades under a laser halo) and **Shades Duo** (120, Celeste
+    and a friend on a burst of rays, light sweeping round). Each is
+    squared on black with soft edges (`art/updated/celeste/`); the two
+    brightest are drawn at 78% so the beat swell doesn't white them out.
+    About 430 KB of flash.
+  - On the crew radio they go out as Beat Fireworks, Banana and Laser Fan,
+    and the pictures as Disco Ball, Mandala, Laser Fan and Warp Tunnel.
+- `art/originals/celeste/` holds Celeste's pictures as received, with how
+  to add more.
+- **The TAP friend build** (`stopwatch-tap`, `sim-tap`, `TOTEM_TAP`): a copy
+  of the B14 friend build under its own name, with its own installer page,
+  `web/tap/` (/tap/ on the friends' website). CI builds it and writes
+  `manifest-tap.json`.
+- **Every installer page** (B14, TAP, Molly's) links the latest guide and
+  shows when its firmware was built (in your own time), the update number,
+  the version (commit), and the last six updates, with links to the full
+  change history and older guides. The website's build copies the guide in
+  and writes `build-info.json`; `web/build-info.js` shows it.
+
+**Changed**
+- The full build is now called the **B14 friend build**: on the welcome
+  ("B14 friend build - Update 45"), in About, on its installer page, in
+  the README, the guide, FRIENDS.md and the Windows simulator's read-me.
+  Its file names (`stopwatch`, `Stopwatch-Simulator-Windows.zip`) stay.
+- The guide's page 2 drops update 43 and 42 for room.
+- Storage: B14 friend build 26.0% RAM (85,164 bytes), 55.8% flash
+  (3,657,319 bytes); TAP the same; visualizers 12.0% / 12.6% (unchanged);
+  Molly's edition 29.3% / 58.6%. 406 of 406 tests passed.
+
+**Fixed**
+- Nothing broken was fixed in this update.
+
+---
+
+## Update 44 - 11 December 2026: Molly's own edition
+
+Guide: [guide-history/Party-Puck-Guide-update-44.pdf](guide-history/Party-Puck-Guide-update-44.pdf)
+
+The owner: "Take all of the Molly shows to private just for her ... She
+likes teal for colors. Give the friends one selectable background colors in
+settings - give Molly selectable colors and living art options." She gets
+it early, for Santa Rampage.
+
+**New**
+- **Molly's edition**, a third build (`stopwatch-molly`, `sim-molly`,
+  `TOTEM_MOLLY`): everything in the full build plus her shows, first in
+  her menu as For Molly (Moon first). "Molly's Puck" on the home menu,
+  "Molly's edition" on the welcome, "Made for Molly" in About.
+- **Her install page**, `web/molly/` (jwinco.github.io/Noodling/molly/
+  once published), in teal with a moon. Not linked from the friends'
+  pages. CI builds her firmware and writes `manifest-molly.json`.
+- **Settings, Colours** (Molly's edition): Teal (the start), Moonlight,
+  Rose, Lavender, Sea Glass or Gold, for the titles, the menu highlight
+  and its edge, the menu rows and the clock's sweep.
+- **Settings, Background** (every full build): Black (the start), Midnight,
+  Plum, Teal, Wine or Forest behind the clock and menus; pale versions with
+  the light theme. The light shows stay on black.
+- **Living art backgrounds** (Molly's edition, in Background): Moon (her
+  start), Teal Slate, Orchid Petal and Rose Petal, calm (no microphone)
+  and dimmed so the text reads, behind the clock and menus.
+- **Molly's clock** shows tonight's moon, drawn in its phase, and its name
+  ("Waxing crescent") under the date, then the sunrise or sunset.
+- A third Windows simulator, `Molly-Puck-Simulator-Windows.zip`.
+- Living Art recipes take a `gain` (how bright the whole picture is).
+
+**Changed**
+- Molly's shows (16 to 25, Bardo 79, Faultline 80, Living Faultline 81,
+  Moon 110, Rose Petal 111, Orchid Petal 112, Teal Slate 113) are only in
+  her edition. Everyone else's full build keeps those numbers with a similar
+  show standing in (Mandala, Star Field, Spiral Vortex, Plasma, Warp Tunnel,
+  Sacred Geometry, Painted Bardo, Painted Faultline, Moon Jelly, Painted
+  Rose, Obsidian), so a friend following her watch on the crew radio sees
+  something like hers. Their menu has no For Molly group.
+- The visualizers build has 21 light shows (Molly's ten left it).
+- The saved Show in menu choices moved to "hideCats4" (everyone else, For
+  Molly's bit taken out) and "hideCatsM" (Molly, her group first); hidden
+  groups stay hidden.
+- The phone remote's pattern list leaves out the stand-ins, so no show is
+  listed twice.
+- The friends' guide no longer lists Molly's shows; page 2 drops updates
+  37 to 41 and the Snowman Globe note for room (they stay here and in
+  guide-history).
+- Storage: full build 26.0% RAM, 49.0% Flash (was 29.2% / 51.8%);
+  visualizers 12.0% / 12.6%; Molly's edition 29.3% / 51.8%.
+
+**Fixed**
+- Nothing broken was fixed in this update.
+
+---
+
+## Update 43 - 11 December 2026: every ChatGPT picture comes to life
+
+Guide: [guide-history/Party-Puck-Guide-update-43.pdf](guide-history/Party-Puck-Guide-update-43.pdf)
+
+The owner liked the photographic pieces ChatGPT made on its own branch and
+asked for the holiday ones suggested and everything else as living art.
+
+**New**
+- **Gallery**, a new menu group after Living Art: twelve pieces brought
+  to life on the beat by the Living Art engine: Iris (96), Skull (97),
+  Moon Jelly (98), Crystal Egg (99), Alien Glow (100), Obsidian (101),
+  Serpent (102), The Man (103), Flip Lighter (104), Honeybee (105),
+  Mirror Ball (106) and Grill Dog (107).
+- **Holiday**: Ornament (108, the red glass ball, given a brass cap and
+  thread, swinging gently) and Fireplace (109, the glowing logs, embers
+  flickering, sparks rising). Calm like Holly and Candle: no beat.
+- **For Molly**: Moon (110), Rose Petal (111), Orchid Petal (112) and
+  Teal Slate (113).
+- The Living Art engine has a calm mode (no microphone, slow light, a new
+  tint every 20 seconds) and an optional steady glow instead of the beat
+  (for Molly's coming meditation, 60 a minute).
+- ChatGPT's five artwork sheets are kept as received in
+  `art/originals/chatgpt-artwork-atlases-2026-12-09/`, the cut-out pieces
+  in `art/updated/gallery/`.
+- On the crew radio the new shows go out as the nearest shared show.
+
+**Changed**
+- Settings, Show in menu: the saved choices also make room for Gallery,
+  so hidden groups stay hidden.
+- The paintings take about 600 KB more of the watch's storage.
+
+**Fixed**
+- Nothing else.
+
+---
+
+## Update 42 - 11 December 2026: Holiday, and a better Snowman Globe
+
+Guide: [guide-history/Party-Puck-Guide-update-42.pdf](guide-history/Party-Puck-Guide-update-42.pdf)
+
+**New**
+- **Holiday**, a new group first in the home menu: quiet, realistic pieces
+  for a work party or a family dinner. At the owner's request these don't
+  follow the beat; they drift slowly on their own and sway a little when
+  the watch moves.
+  - **Holly** (94): a sprig of four waxy, spiny leaves and glossy red
+    berries, painted pixel by pixel. The light drifts so the shine slides
+    over the leaves, each leaf trembles, the berries swing a touch behind,
+    and now and then one sparkles.
+  - **Candle** (95): a cream pillar candle. The flame flickers, stays
+    upright when the watch tilts and trails when it moves, and dances in
+    a draught now and then; warm light glows through the wax, the melted
+    pool reflects the flame, and every so often a new drip runs down.
+- A folder for the coming holiday paintings, with the prompt to give
+  ChatGPT: `art/originals/holiday/`.
+- On the crew radio Holly goes out as Light Strand (62) and Candle as Yule
+  Log Inferno (60).
+
+**Changed**
+- **Snowman Globe**: each flake now moves on its own, with its own weight
+  (big flakes sink faster and follow the water more slowly), a flutter from
+  side to side as it falls, and its own random knocks while the water is
+  stirred, so the snow no longer travels in ribbons. The swirl is gentler,
+  the piles are made of smaller pieces and spread out flatter, and on the
+  beat the snow gets a small knock and a little lifts off the piles, like
+  Snow Globe Rave. The update 33 preview is kept in
+  `previews/santa-rampage/update-33-snowman-globe/`.
+- Settings, Show in menu: the saved choices moved to a new key
+  ("hideCats3") one place up, so any group you hid stays hidden with
+  Holiday added at the top.
+
+**Fixed**
+- Nothing else.
+
+---
+
+## Update 41 - 11 December 2026: tap to stop a SHOUT
+
+Guide: [guide-history/Party-Puck-Guide-update-41.pdf](guide-history/Party-Puck-Guide-update-41.pdf)
+
+The owner, with the crew radio now working between two watches (Bluetooth
+left on): SHOUT in Find made the other watch flash "HERE!", with no way to
+stop it.
+
+**New**
+- **Tap to stop.** While a watch is flashing HERE! (from a SHOUT in Find or
+  Find my watch on the phone page), a tap on the screen or a press of
+  either button stops it. That tap or press does nothing else, so it can't
+  change the app or send a SHOUT back.
+- The flashing screen says "tap to stop" under HERE!.
+
+**Changed**
+- Nothing else. If left alone it still stops by itself after 30 seconds.
+
+**Fixed**
+- The flashing could only be stopped by waiting the full 30 seconds.
+- The records now say the crew radio works between two real watches with
+  Bluetooth on (it was marked untested after update 40).
+
+---
+
+## Update 40 - 11 December 2026: the crew radio's real bug
+
+Guide: [guide-history/Party-Puck-Guide-update-40.pdf](guide-history/Party-Puck-Guide-update-40.pdf)
+
+With update 39 both watches showed "awake" on channel 1 and the radio
+confirmed every message went out, yet neither heard a single message, not
+even one it couldn't read. That pointed past the radio to the code that
+receives.
+
+**Fixed**
+- **Every watch threw away every crew message it heard.** The place a
+  received message is kept for a moment held 64 bytes, but the crew message
+  had grown to 94 bytes as features were added (crew message versions 3
+  and 4). Anything bigger than 64 bytes was dropped before it was even
+  counted, so the crew radio has never worked between real watches. The
+  simulator's pretend crew skipped that step, which is why it never
+  showed. It now holds 128 bytes, and the build refuses to compile if the
+  crew message ever outgrows it again. Something too big is now counted as
+  heard, so the radio check would show it.
+- Updates 37 and 38's fixes (the channel, and the radio dozing) were real
+  too and stay; all three had to be fixed for watches to hear each other.
+  Not tried on watches yet.
+
+---
+
+## Update 39 - 11 December 2026: tune the beat yourself
+
+Guide: [guide-history/Party-Puck-Guide-update-39.pdf](guide-history/Party-Puck-Guide-update-39.pdf)
+
+After update 36's beat finder did worse on a real watch than on simulated
+music, the beat is now tuned on the watch, by the owner, one change at a
+time, instead of guessed from here.
+
+**New**
+- **Settings, Beat**, a page of its own:
+  - **Sensitivity**, 1 to 5 (tap to step through). 3 is normal and is
+    exactly the update 35 beat finder that worked well. Higher catches
+    softer kicks (a quiet room, a phone speaker); lower ignores talking and
+    bass lines. It changes how big a jump in the bass counts as a kick, how
+    close to the loudest recent kicks it must be, and how quiet the room
+    may be.
+  - **Deep bass mic** (off at first): lets the microphone hear the deep
+    bass under 200 Hz that the watch's sound chip normally cuts. This is the
+    sound chip half of update 36, now a choice. Takes effect at once.
+  - **Keep time** (off at first): once four kicks in a row come on time, a
+    kick the watch doesn't hear still gets its flash, a moment late (up to
+    four in a row, then it waits for the music), and a hit well before the
+    next beat is due is ignored. A simpler cousin of update 36's beat clock.
+  - The settings are kept through power cycles, and they apply to every
+    light show at once.
+
+**Changed**
+- The Settings row "Beat" sits under Brightness and shows the current
+  choice (for example "Sensitivity 3 of 5, deep bass").
+- The light shows build (visualizers) has no Settings, so it stays on
+  sensitivity 3 with both switches off, the same as update 38.
+
+---
+
+## Update 38 - 11 December 2026: the beat put back, and the crew radio listens
+
+Guide: [guide-history/Party-Puck-Guide-update-38.pdf](guide-history/Party-Puck-Guide-update-38.pdf)
+
+The radio check from update 37 showed what was wrong: both watches (Molly's
+and John's, crew code B14, channel 1) had sent hundreds of messages and
+heard none, with Bluetooth on or off. So sending worked and listening
+didn't. And on the watch, update 36's new beat finder worked much worse
+than the old one: the owner found it "worked pretty well before the last
+fix and now it's working horribly".
+
+**Fixed**
+- **The beat is back to how it was in update 35.** Update 36 changed two
+  things at once: a new beat finder, and a setting on the watch's sound
+  chip that let more deep bass in. Both scored well on simulated music,
+  but the real watch hears differently, so both are undone: the beat
+  finder and the sound chip setting are exactly as they were in update 35,
+  for every light show. (Justin's original firmware has no beat finder of
+  its own; his shows follow loudness, so update 35 is the version to go
+  back to.) The update 36 code is kept in the project's history. Any
+  future beat change will be one thing at a time, tried on a watch.
+- **The crew radio slept through the other watches.** The Arduino software
+  under the firmware turns on Wi-Fi power saving every time the radio
+  starts, and on this watch's chip power saving applies even when it isn't
+  joined to any network. The radio then dozes most of the time: sending
+  wakes it, so its own messages went out, but it was asleep whenever
+  another watch spoke. The firmware now asks for no power saving before the
+  radio starts, waits for the radio to be ready before setting up the crew
+  link, and checks about once a second that it is still awake. When
+  Bluetooth is on (the phone link), the chip won't switch power saving off
+  completely, so the crew link is then told to stay awake to listen.
+  Not tried on watches yet.
+
+**Changed**
+- The radio check's second line now reads like "Ch 1 - sent 314, out 314 -
+  awake": "out" counts the messages the radio says actually went on the
+  air, and "awake" or "dozing" says whether it is listening all the time.
+  It uses a little more battery while the crew radio is on (Crew sync or
+  Crew messages); turn both off in Settings, Features, to save it.
+
+---
+
+## Update 37 - 11 December 2026: crew radio check
+
+Guide: [guide-history/Party-Puck-Guide-update-37.pdf](guide-history/Party-Puck-Guide-update-37.pdf)
+
+The owner put the same crew code on two watches and they didn't find each
+other. The crew code itself is handled correctly (spaces and upper or lower
+case don't matter), and this is the first time the crew radio has been tried
+on real watches, so this update adds a way to see what the radio is doing,
+and fixes one way it could get stuck.
+
+**New**
+- **Radio check on the Crew app.** While no one has been found, under
+  "Looking for the crew..." it shows the watch's crew code, the radio's
+  channel and how many messages it has sent, and what it has heard:
+  "Heard nothing from any watch yet" (the radios aren't reaching each
+  other), "Heard 12 from a different code" (the codes differ), "Heard 8 it
+  can't read" (another gadget, or a watch on a different version), or
+  "Radio is off" (turn on Crew sync or Crew messages).
+
+**Fixed**
+- After a flight look-up switched Wi-Fi off, the crew radio could stay on
+  the hotspot's Wi-Fi channel for good, so it never heard watches on the
+  crew channel. The watch now checks its channel about once a second and
+  comes back.
+- The watch no longer saves the flight Wi-Fi network in a way that could
+  make it rejoin on its own and pull the crew radio off its channel.
+- Phone page: Timers is under Utilities now (it said Festival), and the Crew
+  card explains that watches find each other by radio with no pairing, and
+  points to the radio check. Every button on the page was checked against
+  this build: the page was run in a browser with a pretend watch, all 61
+  lines it sent were played into the simulator, and the watch took every
+  one with no errors.
+
+---
+
+## Update 36 - 11 December 2026: a steadier beat
+
+Guide: [guide-history/Party-Puck-Guide-update-36.pdf](guide-history/Party-Puck-Guide-update-36.pdf)
+
+The owner found the lights hit some beats and skipped others, and reacted to
+talking. We looked at the whole path from the microphone to the lights and
+found three causes: the watch's sound chip was set to cut out most of the
+kick drum, the beat finder had no sense of rhythm, and its rules for "loud
+enough" let one loud kick hide the next. All three are fixed.
+
+**New**
+- **A beat clock.** Once the watch has heard four or so kicks in a row, it
+  knows the tempo and keeps time on its own, the way a dancer does. A kick
+  it doesn't hear (a quiet one, someone talking over it) still gets its
+  flash, right on time. A hit between the beats (a snare, a bass note, a
+  clap) no longer counts as a beat once it has the rhythm. When the music
+  stops for most of a second it lets go, and picks the new tempo up again
+  when the music comes back.
+- Every light show gets this at once: they all share the one beat finder.
+- For builders: `BeatTracker::locked()` and `confidence()` say whether it has
+  the rhythm. `tools/record-video.sh` now puts the drum loop the patterns
+  hear in the video's sound, under each frame, so beat timing can be checked
+  by eye and ear (`previews/beat-timing/`).
+
+**Changed**
+- **The sound chip lets the bass in.** M5Stack's library sets this watch's
+  ES8311 sound chip to filter out everything under about 200 Hz, which is
+  where kick drums live. The Party Puck now sets it the way M5Stack sets the
+  same chip on its other boards (it then only removes a steady offset), a
+  quarter of a second after the microphone starts. Not yet tried on a
+  watch: the USB log says "codec bass filter opened" when it works.
+- **The beat finder listens wider and smarter.** It now listens from 40 to
+  250 Hz (was 40 to 90 Hz) in three bands, kick thump, body and punch, and
+  looks for a sudden rise in all three, rather than a level.
+- **Talking is pushed aside.** A rise in the voice range (300 to 2000 Hz)
+  counts against a beat, so talking, shouting and singing along rarely flash
+  the lights. In tests, just talking went from 21 false beats in 28 seconds
+  to 1.
+- **Its bar moves with the music.** How big a rise must be to count follows
+  the last few seconds of the song, and a beat must be at least 60% as
+  strong as the strongest one lately, so a quieter kick right after a loud
+  one still counts. Quiet music works too: it listens down to much quieter
+  sound than before, but ignores sound far under the loudest recent bass
+  (hiss and rustle in a breakdown).
+- Before it has the rhythm, only a firm hit flashes, so hiss and crowd noise
+  don't set it off.
+- **ChatGPT's Takes** is gone from the menu, at the owner's request. Bardo
+  Reimagined (82) stays in the code and its preview stays in
+  `previews/chatgpt/`, but no menu shows it. The "Show in menu" choices
+  saved on the watch are moved to match, so the same groups stay hidden.
+
+**Fixed**
+- Lights skipping beats you'd expect to hit. In our test music, a phone
+  speaker and a quiet phone were caught 0% of the time with the chip as it
+  was (the chip took out the kick), and 99 to 100% now; music with talking
+  over it went from 88% to 93% with fewer false flashes; club speakers stay
+  at 100%.
+- Lights flickering to talking with no music on.
+
+| Test music (simulated) | Before | Now, chip as it was | Now, bass let in |
+|---|---|---|---|
+| Club speakers | 99% | 100% | 100% |
+| Phone speaker | 0% | 99% | 100% |
+| Quiet phone | 0% | 100% | 100% |
+| Talking over music | 88%, 5 extra | 93%, 1 extra | 96%, 1 extra |
+| Rolling sub-bass | 92%, 7 extra | - | 95%, 1 extra |
+| Breakdown | 93% | - | 95%, 2 extra |
+| Drum and bass (174 BPM) | 92% | - | 100% |
+| Just talking, 28 s | 21 false beats | 1 | 1 |
+
+"Before" for rolling sub-bass, breakdown and drum and bass is the old beat
+finder with the bass let in; with the chip as it was, those kicks were cut
+too. Each test is a few minutes of made-up music played through a model of
+the phone or speaker and the watch's microphone, over three runs. A beat
+counts as caught if it lands from 30 ms early to 100 ms late; the average
+delay is about 30 ms.
+
+---
+
+## Update 35 - 11 December 2026: Gizmoth's voice
+
+Guide: [guide-history/Party-Puck-Guide-update-35.pdf](guide-history/Party-Puck-Guide-update-35.pdf)
+
+**New**
+- Gizmoth makes sounds through the watch's speaker: a hello chirp when you
+  come back, a purr when stroked, a giggle fit when tickled, munching,
+  slurping, a happy little tune when playing, a yawn at bedtime, a sharp
+  "tik" when it nips, a crack-and-peep when it hatches, and now and then it
+  hums to itself or whimpers when it's been left alone.
+- As a gremlin its voice goes low and raspy: a growl that turns into a
+  cackle when it changes, cackles instead of giggles, "eek!" at the camera
+  flash, a splash and squeaks when it's watered and the fuzzballs pop out,
+  and a pop for each one you tap.
+- All of it is made up on the spot from a few notes, so no recordings are
+  stored: about 13 KB of flash for the lot.
+- A new switch in Settings, Features: **Pet sounds** (on to start with).
+  Silent mode keeps it quiet too.
+- The 16 sounds as files, to listen to: `previews/sounds/gizmoth/`, and two
+  videos with sound in `previews/totem-os/` (92-gizmoth-voice.mp4,
+  92-gizmoth-gremlin-sounds.mp4).
+- For builders: `tools/record-video.sh` records a pattern as a video with its
+  sounds; `platform::playSound` plays a short sound on the watch or the
+  computer.
+
+**Changed**
+- While a sound plays, the microphone pauses for that moment (they share a
+  chip on the watch) and starts again by itself afterwards.
+
+**Fixed**
+- Nothing new to fix.
+
+---
+
+## Update 34 - 11 December 2026: Gizmoth and the three rules
+
+Guide: [guide-history/Party-Puck-Guide-update-34.pdf](guide-history/Party-Puck-Guide-update-34.pdf)
+
+**New**
+- Dusty is now called **Gizmoth**, and it has three rules.
+- **Never feed it after midnight.** Fed between midnight and 6 am (by the
+  watch's clock), it turns into a gremlin in a burst of green sparks:
+  green, spiky fur, red eyes, a wide toothy grin, rude sayings ("I'm in
+  your walls now"), more nipping, and it headbangs to the music. A gremlin
+  is never full; more midnight snacks keep it one longer (up to 90
+  minutes). It wears off after about 45 minutes; each stroke calms it a
+  minute's worth, and a bright light drives it out faster. Its title line
+  says GREMLIN, and the Feed button reads "Feed?!" after midnight.
+- **No bright light.** Hold a finger on the empty space around it for a
+  camera flash: it screws its eyes shut ("BRIGHT LIGHT!"). A flash takes 10
+  minutes off being a gremlin ("AAAH! LIGHT! it BURNS").
+- **Never get it wet.** Water it when it's already full and four little
+  fuzzballs pop out of it and bounce round the screen, rolling with the
+  tilt and hopping. Tap one to pop it; the rest scurry off after about 30
+  seconds. A gremlin's are green with red eyes.
+- A little Santa hat all through December.
+- Just before midnight it warns you ("almost midnight. no more snacks").
+- It hums to itself now and then and reminds you of the rules.
+
+**Changed**
+- Watering it when full no longer just says "no.": see above.
+- Its save line has a new version holding the gremlin time; saves from
+  updates 27 to 33 still load.
+
+**Fixed**
+- Nothing new to fix.
+
+---
+
+## Update 33 - 10 December 2026: Snowman Globe
+
+Guide: [guide-history/Party-Puck-Guide-update-33.pdf](guide-history/Party-Puck-Guide-update-33.pdf)
+
+**New**
+- Snowman Globe (93, first in Naughty Lights): a snowman in a red scarf and
+  top hat inside a glass globe. Shake the watch and the snow flies up and
+  swirls, more the harder you shake; then it drifts down slowly (about 15
+  seconds) and piles up on the floor, on his hat brim and on his
+  shoulders, like a real snow globe. Tilt the watch and the pile slides to
+  the low side. Tap the glass to stir it a little. His scarf streams in the
+  swirl, he blinks and now and then waves. On the beat the falling flakes
+  glint and the string of lights at his feet blinks; the beat never moves
+  the snow. Leave and come back and the snow is just as you left it.
+
+**Changed**
+- On the crew radio Snowman Globe goes out as Justin's Tumble, the
+  nearest shared show.
+
+**Fixed**
+- Nothing new to fix.
+
+---
+
+## Update 32 - 10 December 2026: Dusty remembers you
+
+Guide: [guide-history/Party-Puck-Guide-update-32.pdf](guide-history/Party-Puck-Guide-update-32.pdf)
+
+**New**
+- Dusty remembers you. Petting, stroking, tickling, feeding and playing
+  slowly turn it from "new here" into a buddy, a friend and then your
+  bestie, shown on its title line. It remembers how often you have done
+  each thing, keeps it through restarts, and asks for its favourite ("more
+  tickles?").
+- Tickling: rub a finger quickly back and forth on Dusty and it giggles and
+  wriggles. It wakes up giggling if it was asleep. A friend never nips.
+- Hearts: once Dusty knows you, little pink hearts float up when you're
+  sweet to it.
+- Warmer hellos: how Dusty greets you depends on how close you are and how
+  long you were gone, from "...oh. you." to "MY PERSON". A friend says
+  hello after only a minute and a half away.
+
+**Changed**
+- Leaving Dusty for another app and coming back within 10 minutes no longer
+  starts it over: it carries on exactly where it was, mid-dance, mid-nap or
+  mid-giggle.
+- Dusty's save line has a new version that holds the memories; saves from
+  earlier updates still load (the friendship starts fresh).
+- Left badly looked after, Dusty slowly trusts you less (a bestie lasts
+  about four days of that). It never forgets you completely.
+
+**Fixed**
+- Nothing new to fix.
 
 ---
 

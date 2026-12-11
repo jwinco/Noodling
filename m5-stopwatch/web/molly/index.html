@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Molly's Party Puck</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root { color-scheme: dark; --teal: #3fe0c8; --moon: #dfe8f2; }
+  body { margin: 0 auto; max-width: 640px; padding: 20px; font: 17px/1.55 Georgia, serif; background: #050b0d; color: #e6eef0; }
+  h1 { color: var(--teal); font-weight: normal; letter-spacing: 0.5px; }
+  h2 { color: var(--moon); font-size: 19px; font-weight: normal; margin: 22px 0 6px; }
+  .moon { font-size: 54px; line-height: 1; text-align: center; margin: 10px 0 0; }
+  .pick { border: 1px solid #1d3a3a; border-radius: 16px; padding: 16px 18px; margin: 16px 0; background: #071416; }
+  li { margin: 8px 0; }
+  .note { color: #9fb4b6; font-size: 15px; }
+  esp-web-install-button button { font: 17px Georgia, serif; font-weight: 700; border: 0; border-radius: 22px;
+    padding: 14px 26px; background: var(--teal); color: #032; }
+  .build { border: 1px solid #1d3a3a; border-radius: 16px; padding: 6px 18px; margin: 16px 0; font-size: 15px; color: #b9cccc; }
+  .build ul { padding-left: 20px; } .build li { margin: 4px 0; }
+  .build a, a { color: var(--teal); }
+</style>
+</head>
+<body>
+<p class="moon">&#127769;</p>
+<h1>Molly's Party Puck</h1>
+<p>Your own edition of the Party Puck, made just for you. Everything the others have, plus:</p>
+<ul>
+  <li><b>For Molly</b>, first in the menu: roses, moons, lotuses, Bardo, Faultline, and four living art pieces
+    (Moon, Rose Petal, Orchid Petal, Teal Slate). Nobody else's watch has these.</li>
+  <li>Your colours: teal to start, or Moonlight, Rose, Lavender, Sea Glass or Gold (Settings, Colours).</li>
+  <li>Living art behind the clock and menus: the Moon to start, or Teal Slate, Orchid Petal or Rose Petal, or a
+    plain colour (Settings, Background).</li>
+  <li>A clock that shows tonight's moon and its name.</li>
+</ul>
+<div id="desktoponly" data-phone="../phone/" data-guide="../guide/Party-Puck-Guide.pdf" hidden></div>
+<div class="build"><h2>This version</h2><div id="buildinfo" data-root="../"><p>Loading the build details...</p></div></div>
+<div class="pick">
+  <esp-web-install-button manifest="../install/manifest-molly.json">
+    <button slot="activate">Install Molly's Party Puck</button>
+    <span slot="unsupported">This browser can't do it. Use Chrome or Edge on a computer.</span>
+    <span slot="not-allowed">This page has to be opened over https.</span>
+  </esp-web-install-button>
+</div>
+<h2>How</h2>
+<ol>
+  <li>Use <b>Chrome or Edge on a computer</b>. Phones can't do this step.</li>
+  <li>Plug the watch into the computer with a USB-C cable that carries data.</li>
+  <li>Click the button, pick the watch from the list (it may be called "USB JTAG/serial debug unit"), then
+    <b>Install</b>.</li>
+  <li>Wait about a minute. The watch restarts by itself. Your name, crew and settings stay as they were.</li>
+</ol>
+<p>Then open the <a href="../phone/">phone remote</a> on your phone to set the time, your name and your crew.</p>
+<p>Need help? <a href="../guide/Party-Puck-Guide.pdf">The Party Puck guide (PDF)</a> explains everything, with pictures.</p>
+<p class="note">Built on Justin Belcher's Stopwatch firmware (github.com/jkbelcher/Stopwatch, MIT licence).</p>
+<script src="../build-info.js"></script>
+<script src="../desktop-only.js"></script>
+</body>
+</html>

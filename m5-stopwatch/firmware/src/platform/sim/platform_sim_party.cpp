@@ -7,6 +7,7 @@
 #include <ctime>
 #include <string>
 
+#include "app/Version.h"
 #include "fx/crew.h"
 #include "fx/flight.h"
 #include "platform/Platform.h"
@@ -171,7 +172,10 @@ void crewId(uint8_t id[6]) {
   std::memcpy(id, me, 6);
 }
 
+uint32_t simSent = 0, simHeard = 0;
+
 void crewSend(const uint8_t* data, size_t size) {
+  if (crewOn) ++simSent;
   fx::CrewMessage m;
   if (!fx::decodeCrew(data, size, &m)) return;
   const float t = millis() * 0.001f;
@@ -184,17 +188,29 @@ void crewSend(const uint8_t* data, size_t size) {
   }
 }
 
+CrewRadioStats crewStats() {
+  CrewRadioStats stats;
+  stats.on = crewOn;
+  stats.channel = crewOn ? 1 : 0;
+  stats.sent = simSent;
+  stats.out = simSent;
+  stats.awake = crewOn;
+  stats.heard = simHeard;
+  return stats;
+}
+
 size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
   if (!crewOn || !crewWanted()) return 0;
   const uint32_t now = millis();
   if (now < nextFriendMs) return 0;
   // One message every half second, taking turns.
   nextFriendMs = now + 500;
+  ++simHeard;
   const Friend& f = kFriends[nextFriend];
   nextFriend = (nextFriend + 1) % 2;
   const float t = now * 0.001f;
   fx::CrewMessage m;
-  m.crew = fx::crewHash(fx::kDefaultCrewCode);
+  m.crew = fx::crewHash(PUCK_CREW_CODE);  // the pretend crew shares the build's code
   std::strcpy(m.name, f.name);
   m.calls = (&f == &kFriends[0] && t > 6.0f && !crewEventsAsked()) ? 1 : 0;  // Molly calls once, after 6 seconds
   const int who = &f == &kFriends[0] ? 0 : 1;

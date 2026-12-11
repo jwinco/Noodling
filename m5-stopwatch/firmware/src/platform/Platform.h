@@ -85,6 +85,25 @@ void micStop();
 // dropped rather than piling up.
 size_t micRead(int16_t* samples, size_t maxSamples);
 
+// The speaker. Plays a short sound: signed 8-bit mono `samples` at
+// `sampleRate` Hz, `volume` 0 to 255. The samples must stay unchanged until it
+// has finished. A new sound replaces one still playing. The microphone and the
+// speaker share the codec, so the microphone pauses while a sound plays and
+// starts again by itself afterwards (micRead gives nothing meanwhile).
+//   device: the watch's speaker (behind the grille on the back).
+//   sim:    the computer's speakers. With STOPWATCH_SOUND_OUT=<file.wav> while
+//           saving frames, the sounds are written there instead, in step
+//           with the frames, so a video can be made with sound.
+void playSound(const int8_t* samples, size_t count, uint32_t sampleRate, uint8_t volume);
+
+// Whether a sound is still playing.
+bool soundPlaying();
+
+// Lets the microphone hear deep bass, under about 200 Hz, or puts back the
+// usual setting that cuts it (Settings, Beat, "Deep bass mic"). Off at start.
+// On the watch it changes a filter in the sound chip; the simulator ignores it.
+void setDeepBass(bool on);
+
 // The motion sensor: which way loose things inside the watch are pulled, and
 // how hard, in g. The axes are the screen's: x to the right, y down the
 // screen, z into it. Upright and still it is (0, 1, 0), flat on its back
@@ -150,6 +169,19 @@ void crewStop();
 // This watch's radio address, which tells it apart from the rest of the crew.
 void crewId(uint8_t id[6]);
 void crewSend(const uint8_t* data, size_t size);
+// How the crew radio is doing, for the radio check on the Crew app: whether
+// it is on, its Wi-Fi channel, and messages sent, failed to send and heard
+// (any watch's, whatever its crew) since it started.
+struct CrewRadioStats {
+  bool on = false;
+  int channel = 0;
+  uint32_t sent = 0;
+  uint32_t failed = 0;
+  uint32_t heard = 0;
+  uint32_t out = 0;     // of those sent, how many the radio says went on the air
+  bool awake = false;   // listening all the time, not dozing to save power
+};
+CrewRadioStats crewStats();
 // One message heard since the last call, oldest first: copies up to `size`
 // bytes into `data` and returns how many, or 0 if none is waiting.
 size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi);

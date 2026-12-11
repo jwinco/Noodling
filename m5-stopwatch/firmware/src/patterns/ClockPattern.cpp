@@ -1,4 +1,5 @@
 #include "patterns/ClockPattern.h"
+#include "fx/sky.h"
 
 #include <algorithm>
 #include <cmath>
@@ -18,7 +19,12 @@ const char* const kFortunes[] = {
     "The drop is coming",      "Hydrate or diedrate",    "Your crew is near",
     "Tonight: legendary",      "Trust the bassline",     "Dance like nobody's filming",
     "Leave no trace",          "A hug is in your future","Water. Now.",
-    "Gate B14 awaits",         "Follow the lasers",      "Sunrise set incoming",
+#ifdef TOTEM_TAP  // the TAP build has nothing of Boise (update 48)
+    "Pop the cork",
+#else
+    "Gate B14 awaits",
+#endif
+    "Follow the lasers",      "Sunrise set incoming",
     "You are the vibe",        "Radical self-reliance",  "One more song",
     "Banana for scale",
 };
@@ -55,11 +61,11 @@ void ClockPattern::begin(int width, int height) {
 
 void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const PartyInfo& info = *frame.party;
-  const os::Theme theme = os::themeFor(info.lightTheme);
+  const os::Theme theme = os::themeFor(info);
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;
   const float R = cx < cy ? cx : cy;
-  canvas.fillScreen(theme.background);
+  if (!theme.painted) canvas.fillScreen(theme.background);  // else App drew a living art background
 
   // The Easter eggs, unless switched off in Settings.
   const bool eggs = info.easterEggs;
@@ -78,7 +84,9 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // Sixty ticks round the edge, and a dot sweeping smoothly for the seconds.
   const fx::LocalTime& t = info.local;
   const float seconds = info.timeKnown ? t.second + (frame.timeMs % 1000) * 0.001f : frame.timeMs * 0.001f;
-  const float hue = 0.83f - 0.35f * (t.hour * 60 + t.minute) / 1440.0f;  // the colour drifts through the day
+  // The colour drifts through the day; in Molly's edition it stays near hers.
+  const float hue = theme.tint >= 0.0f ? theme.tint + 0.04f * std::sin(kTwoPi * (t.hour * 60 + t.minute) / 1440.0f)
+                                       : 0.83f - 0.35f * (t.hour * 60 + t.minute) / 1440.0f;
   for (int i = 0; i < 60; ++i) {
     const float a = -kPi * 0.5f + kTwoPi * i / 60.0f;
     const float r0 = R * (i % 5 == 0 ? 0.86f : 0.90f);
@@ -154,8 +162,13 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       fastdraw::circle(canvas, cx - w / 2 + w * (i + 0.5f) / 12.0f, y1 + R * 0.05f - h / 2 - 6, 3.5f,
                               on ? TFT_WHITE : fx::hsv565(0.12f, 0.6f, 0.4f));
     }
+#ifdef TOTEM_TAP
+    os::text(canvas, &fonts::FreeSansBold12pt7b, TFT_BLACK, "TAP", cx, y1 + R * 0.05f);
+    os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "pop o'clock", cx, y2 + R * 0.08f);
+#else
     os::text(canvas, &fonts::FreeSansBold12pt7b, TFT_BLACK, "GATE B14", cx, y1 + R * 0.05f);
     os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "now boarding: the party", cx, y2 + R * 0.08f);
+#endif
   } else if (eggs && hour12 == 11 && t.minute == 11) {
     for (int i = 0; i < 24; ++i) {
       seed_ = seed_ * 1664525u + 1013904223u;
@@ -176,6 +189,26 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
              "BURN NIGHT", cx, y1);
     os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "the Man burns tonight", cx, y2);
   } else {
+#ifdef TOTEM_MOLLY
+    // Molly's clock (update 44): tonight's moon and its name, then the sun.
+    const char* moon = fx::moonName(info.moon);
+    canvas.setFont(&fonts::FreeSans12pt7b);
+    const float tw = canvas.textWidth(moon), mr = R * 0.06f, gap = R * 0.05f;
+    const float x0 = cx - (tw + 2.0f * mr + gap) * 0.5f;
+    drawMoon(canvas, x0 + mr, y1, mr, info.moon, fx::hsv565(0.13f, 0.12f, 0.97f), fx::hsv565(0.6f, 0.25f, 0.22f));
+    os::text(canvas, &fonts::FreeSans12pt7b, os::tintOr(theme, theme.dim), moon, x0 + 2.0f * mr + gap + tw * 0.5f, y1);
+    if (info.sunKnown) {
+      char line[40];
+      const int h = info.sunMinutes / 60, m = info.sunMinutes % 60;
+      if (h > 0) {
+        std::snprintf(line, sizeof(line), "%s in %dh %02dm", info.sunRiseNext ? "Sunrise" : "Sunset", h, m);
+      } else {
+        std::snprintf(line, sizeof(line), "%s in %d min", info.sunRiseNext ? "Sunrise" : "Sunset", m);
+      }
+      os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, line, cx, y2);
+    }
+  }
+#else
     if (info.lostCamp[0] != '\0') {
       os::text(canvas, &fonts::FreeSans9pt7b, fx::hsv565(hue, 0.5f, theme.accentValue), info.lostCamp, cx, y1);
     }
@@ -194,9 +227,11 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       drawMoon(canvas, mx, y, R * 0.05f, info.moon, fx::hsv565(0.13f, 0.15f, 0.95f), fx::hsv565(0.6f, 0.2f, 0.25f));
     }
   }
+#endif
 
   // A hint for the first few seconds.
-  if (frame.timeMs < 6000 && !upsideDown) {
+  // Not under the 14:14 sign, whose second line sits where the hint goes (fixed in update 49).
+  if (frame.timeMs < 6000 && !upsideDown && !(eggs && t.hour == 14 && t.minute == 14)) {
     canvas.setFont(&fonts::FreeSans9pt7b);
     canvas.setTextColor(theme.dim);
     canvas.drawString("tap for apps", static_cast<int>(cx), static_cast<int>(cy + R * 0.78f));

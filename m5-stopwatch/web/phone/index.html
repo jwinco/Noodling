@@ -38,6 +38,34 @@
   <div id="status">Not connected</div>
 </header>
 
+<!-- Update 49: a clear notice where this browser can't use Bluetooth (Safari on iPhone, Firefox). -->
+<div class="card" id="nobt" hidden style="border:2px solid var(--amber)">
+  <h2 style="color:var(--amber)" id="nobtTitle">This browser can't connect</h2>
+  <p id="nobtText"></p>
+  <button class="go" id="nobtSend" style="background:var(--amber)">Copy this link</button> <span class="note" id="nobtNote"></span>
+</div>
+<script>
+if (!navigator.bluetooth) {
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  document.getElementById('nobt').hidden = false;
+  document.getElementById('nobtTitle').textContent = apple ? 'Open this in Bluefy' : 'Open this in Chrome or Edge';
+  document.getElementById('nobtText').innerHTML = apple
+    ? 'Safari on iPhone and iPad can\'t use Bluetooth, so it can\'t reach your watch. Get the free <b>Bluefy</b> app ' +
+      'from the App Store, then open this same page in it.'
+    : 'This browser can\'t use Bluetooth, so it can\'t reach your watch. Open this same page in <b>Chrome</b> or <b>Edge</b>.';
+  const send = document.getElementById('nobtSend');
+  const share = navigator.share && !apple;  // on an iPhone, copy it to paste into Bluefy
+  if (share) send.textContent = 'Send this link';
+  send.addEventListener('click', async () => {
+    const note = document.getElementById('nobtNote');
+    try {
+      if (share) await navigator.share({ title: document.title, url: location.href });
+      else { await navigator.clipboard.writeText(location.href); note.textContent = 'Copied. Paste it into Bluefy.'; }
+    } catch (e) { note.textContent = location.href; }
+  });
+}
+</script>
+
 <div class="card">
   <button class="big" id="connect">Connect to my watch</button>
   <p class="note" id="help">
@@ -59,9 +87,9 @@
   <div id="alerts"></div>
 </div>
 
-<div class="card">
+<div class="card" id="northCard">
   <h2>North Pole Control</h2>
-  <p class="note">The Santa Rampage cues, for the crew or the DJ booth: every crew Puck in range of your watch does it
+  <p class="note" id="northNote">The Santa Rampage cues, for the crew or the DJ booth: every crew Puck in range of your watch does it
     at once. Friends need <b>Rampage cues</b> on (Settings, Features) and Silent off.</p>
   <div class="row">
     <button class="go" data-cue="hohoho">Ho Ho Ho</button>
@@ -84,9 +112,9 @@
     <button class="go" id="spellGo">Spell it out</button>
   </div>
   <p class="note">For Spell it out, line the crew up: each Puck shows one letter, in the same order every time.</p>
-  <p class="note">Open a Santa Rampage app on your watch:</p>
+  <p class="note" id="northOpen">Open a Santa Rampage app on your watch:</p>
   <div class="row">
-    <button class="go" data-open="70">Rampage</button>
+    <button class="go notap" data-open="70">Rampage</button>
     <button class="go" data-open="71">North Pole</button>
   </div>
   <div class="row">
@@ -182,7 +210,7 @@
 <div class="card">
   <h2>Timers</h2>
   <p class="note">Add a countdown with a name, up to ten at once. You can also add them on the watch in
-    <b>Timers</b> (Festival).</p>
+    <b>Timers</b> (Utilities).</p>
   <div class="row">
     <input id="timerName" maxlength="10" placeholder="Name, like John">
     <select id="timerMinutes">
@@ -245,6 +273,9 @@
   <button id="call">Call the crew (their watches flash your name)</button>
   <p class="note">With sync on, when anyone in the crew changes pattern, every crew watch with sync on changes too.
     Sync uses more battery.</p>
+  <p class="note">The watches find each other by themselves, over their own radio: no pairing and no phone needed,
+    just the same crew code and <b>Crew messages</b> or <b>Crew sync</b> on. If friends don't show up, open
+    <b>Crew</b> on the watch: under "Looking for the crew..." it shows your code and what its radio hears.</p>
 </div>
 
 <div class="card">
@@ -256,7 +287,7 @@
   <p class="note">The clock is set by itself each time you connect.</p>
 </div>
 
-<div class="card">
+<div class="card notap">
   <h2>Boise flight</h2>
   <label>Flight number, like <code>WN 1234</code> or <code>Alaska 512</code> (empty for any plane landing in Boise)
     <input id="flight" placeholder="WN 1234"></label>
@@ -290,10 +321,35 @@
 </div>
 
 <div class="card note">
+  Need help? <a id="guideLink" href="../guide/Party-Puck-Guide.pdf">The guide (PDF)</a> explains everything, with pictures.<br>
   Built on Justin Belcher's Stopwatch firmware (github.com/jkbelcher/Stopwatch).
 </div>
 
 <script>
+// TAP (update 48): the TAP install page links here as phone/?tap. The same
+// remote, in TAP's name, without the Santa Rampage and Boise cards.
+if (new URLSearchParams(location.search).has('tap')) {
+  document.title = 'TAP remote';
+  document.querySelector('header h1').textContent = 'TAP remote';
+  // Hidden, not removed: the script below still wires up their buttons.
+  document.querySelectorAll('.notap').forEach((el) => { el.hidden = true; el.style.display = 'none'; });
+  const help = document.getElementById('help');
+  help.innerHTML = help.innerHTML.replace('<b>Puck</b>', '<b>TAP</b>');
+  const camp = document.getElementById('lostCamp').parentElement;
+  camp.firstChild.textContent = 'Camp or address (like ';
+  camp.querySelector('code').textContent = 'Camp TAP, 7:30 & D';
+  document.querySelectorAll('.card .note').forEach((el) => {
+    el.innerHTML = el.innerHTML.replace('worked out for Boise until', 'worked out for a default place until');
+  });
+  // Update 49: TAP has the seasonal cues and apps, without the Rampage name.
+  document.getElementById('northNote').innerHTML = 'The seasonal cues, for the crew or the DJ booth: every crew watch in range ' +
+    'of yours does it at once. Friends need <b>Seasonal cues</b> on (Settings, Features) and Silent off.';
+  document.getElementById('guideLink').href = '../guide/TAP-Guide.pdf';
+  document.getElementById('northOpen').textContent = 'Open a Seasonal app on your watch:';
+  const words = { 1: 'POP', 6: 'CHEERS', 7: 'TAP' };
+  document.querySelectorAll('#spellWord option').forEach((o) => { if (words[o.value]) o.textContent = words[o.value]; });
+  document.querySelectorAll('#northCard .note').forEach((el) => { el.innerHTML = el.innerHTML.replace('each Puck shows', 'each watch shows'); });
+}
 const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';   // the watch reads what we write here
 const TX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';   // the watch writes to us here
@@ -331,7 +387,8 @@ function heard(line) {
     const parts = line.slice(9).split('|');
     const first = parseInt(parts[0], 10);
     parts.slice(1).forEach((name, k) => { patterns[first + k] = name; });
-    $('pattern').innerHTML = patterns.map((n, i) => `<option value="${i}">${i}  ${n}</option>`).join('');
+    // Blank names are numbers this watch doesn't use (Molly's shows on other watches).
+    $('pattern').innerHTML = patterns.map((n, i) => n ? `<option value="${i}">${i}  ${n}</option>` : '').join('');
     $('pattern').value = showing;
   } else if (line.startsWith('alert ')) {
     const div = document.createElement('div');

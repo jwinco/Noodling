@@ -110,6 +110,7 @@ class App {
   void runPower();
   void drawHotDogRain(uint32_t now);
   void drawSwarmCue();
+  void drawBackdrop(const FrameInfo& frame);
   void drawNewYear();
 
   // What is on the screen: the active pattern, or a screen over it.
@@ -159,9 +160,11 @@ class App {
   bool startLast_ = false;     // start on the last app instead of the Clock
   fx::TapDetector clockTap_;   // taps on the Clock
   float bothFor_ = 0.0f;       // seconds A and B have both been held
+  bool ignoreTouch_ = false;   // a touch that stopped the strobe, until lifted
   bool helpToggled_ = false;   // this hold of both has already asked for help
   char presses_[8] = "";       // the latest presses, for the secret code
   bool wasLost_ = false;
+  int backdropLoaded_ = -1;  // which living art background is open, or -1
   bool lowWarned_ = false;     // the 10% battery warning has shown
   fx::Vec3 gravity_ = {0.0f, 1.0f, 0.0f};  // the motion sensor's last reading
   fx::AudioAnalyzer audio_;

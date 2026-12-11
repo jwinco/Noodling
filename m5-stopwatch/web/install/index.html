@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Put the totem on your watch</title>
+<title>Party Puck: B14 friend build</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
   :root { color-scheme: dark; --pink: #ff4fd8; --cyan: #33e1ff; }
@@ -15,18 +15,23 @@
   .note { color: #aab; font-size: 15px; }
   esp-web-install-button button { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 14px 22px;
     background: var(--pink); color: #000; }
+  .build { border: 1px solid #334; border-radius: 14px; padding: 6px 16px; margin: 14px 0; font-size: 15px; color: #ccd; }
+  .build ul { padding-left: 20px; } .build li { margin: 4px 0; }
 </style>
 </head>
 <body>
-<h1>Put the totem on your watch</h1>
+<h1>Party Puck: B14 friend build</h1>
 <p>For the <b>M5Stack StopWatch</b> (model C152). There are two versions; pick one.</p>
+<div id="desktoponly" data-phone="../phone/" data-guide="../guide/Party-Puck-Guide.pdf" hidden></div>
+<div class="build"><h2>This version</h2><div id="buildinfo" data-root="../"><p>Loading the build details...</p></div></div>
+
 <div class="pick">
-  <h2>Party Puck (the full build)</h2>
+  <h2>B14 friend build (the full Party Puck)</h2>
   <p>A watch face with the time and date, menus that group everything, Settings (brightness, light or dark,
-    silent, Bluetooth, Wi-Fi, battery), all the light shows, Molly's Breathe and Meditate, and the party tools:
+    silent, Bluetooth, Wi-Fi, battery), all the light shows, Breathe and Meditate, and the party tools:
     find your crew, ear guard, dance score, set times and the Boise flight tracker.</p>
   <esp-web-install-button manifest="manifest-full.json">
-    <button slot="activate">Install Party Puck</button>
+    <button slot="activate">Install the B14 friend build</button>
     <span slot="unsupported">This browser can't do it. Use Chrome or Edge on a computer.</span>
     <span slot="not-allowed">This page has to be opened over https.</span>
   </esp-web-install-button>
@@ -53,6 +58,9 @@
   M5Burner tool.</p>
 <p>With Party Puck, open the <a href="../phone/">phone remote</a> on your phone to set your name, your crew, set
   times and flights.</p>
+<p>Need help? <a href="../guide/Party-Puck-Guide.pdf">The Party Puck guide (PDF)</a> explains everything, with pictures.</p>
 <p class="note">Built on Justin Belcher's Stopwatch firmware (github.com/jkbelcher/Stopwatch, MIT licence).</p>
+<script src="../build-info.js"></script>
+<script src="../desktop-only.js"></script>
 </body>
 </html>

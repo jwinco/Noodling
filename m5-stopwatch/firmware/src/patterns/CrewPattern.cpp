@@ -109,6 +109,43 @@ void CrewPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     canvas.setFont(&fonts::FreeSans12pt7b);
     canvas.setTextColor(hsv(0.45f, 0.3f, 0.6f + 0.4f * std::sin(frame.timeMs * 0.003f) * 0.5f + 0.2f));
     canvas.drawString("Looking for the crew...", static_cast<int>(cx), static_cast<int>(cy - R * 0.30f));
+
+    // The radio check: says whether the radio hears nothing at all (a radio
+    // problem) or hears watches with another code (the codes differ).
+    char line[64];
+    canvas.setFont(&fonts::FreeSans9pt7b);
+    canvas.setTextColor(hsv(0.45f, 0.2f, 0.75f));
+    std::snprintf(line, sizeof(line), "Crew code: %s", party.crewCode);
+    canvas.drawString(line, static_cast<int>(cx), static_cast<int>(cy + R * 0.25f));
+    if (!party.radioOn) {
+      std::snprintf(line, sizeof(line), "Radio is off");
+    } else if (party.radioFailed > 0) {
+      std::snprintf(line, sizeof(line), "Ch %d - sent %lu, out %lu, %lu failed", party.radioChannel,
+                    static_cast<unsigned long>(party.radioSent), static_cast<unsigned long>(party.radioOut),
+                    static_cast<unsigned long>(party.radioFailed));
+    } else {
+      std::snprintf(line, sizeof(line), "Ch %d - sent %lu, out %lu - %s", party.radioChannel,
+                    static_cast<unsigned long>(party.radioSent), static_cast<unsigned long>(party.radioOut),
+                    party.radioAwake ? "awake" : "dozing");
+    }
+    canvas.drawString(line, static_cast<int>(cx), static_cast<int>(cy + R * 0.34f));
+    uint16_t verdictColor = hsv(0.12f, 0.6f, 0.95f);
+    if (!party.radioOn) {
+      std::snprintf(line, sizeof(line), "Turn on Crew sync or Crew messages");
+    } else if (party.radioHeard == 0) {
+      std::snprintf(line, sizeof(line), "Heard nothing from any watch yet");
+    } else if (party.radioOtherCrews > 0) {
+      std::snprintf(line, sizeof(line), "Heard %lu from a different code",
+                    static_cast<unsigned long>(party.radioOtherCrews));
+    } else if (party.radioUnreadable > 0) {
+      std::snprintf(line, sizeof(line), "Heard %lu it can't read",
+                    static_cast<unsigned long>(party.radioUnreadable));
+    } else {
+      std::snprintf(line, sizeof(line), "Heard %lu", static_cast<unsigned long>(party.radioHeard));
+      verdictColor = hsv(0.45f, 0.5f, 0.9f);
+    }
+    canvas.setTextColor(verdictColor);
+    canvas.drawString(line, static_cast<int>(cx), static_cast<int>(cy + R * 0.43f));
   }
 
   // The two buttons.

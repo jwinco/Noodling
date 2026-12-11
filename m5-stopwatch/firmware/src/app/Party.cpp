@@ -1,12 +1,16 @@
 #include "app/Party.h"
 
+#include "app/Version.h"
+
 #include <cmath>
 #include <cstdio>
 #include <cstring>
 
+#include "fx/beat.h"
 #include "fx/newyear.h"
 #include "fx/color.h"
 #include "fx/sky.h"
+#include "os/Looks.h"
 #include "patterns/Pattern.h"
 #include "fx/rampage.h"
 #include "fx/swarm.h"
@@ -27,15 +31,23 @@ constexpr char kSilentKey[] = "silent";
 constexpr char kPhoneKey[] = "bt";
 constexpr char kWifiOnKey[] = "wifiOn";
 constexpr char kLightKey[] = "light";
+constexpr char kBackdropKey[] = "backdrop";
+constexpr char kPaletteKey[] = "palette";
 constexpr char kClock24Key[] = "clock24";
 constexpr char kFallKey[] = "fallOn";
 constexpr char kCrewAlertsKey[] = "crewAlr";
 constexpr char kSaverKey[] = "saver";
+// Settings, Beat (update 39).
+constexpr const char* kBeatSensKey = "beatSens";
+constexpr const char* kDeepBassKey = "deepBass";
+constexpr const char* kKeepTimeKey = "keepTime";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
-                                        "fRamp", "fMistle", "fSpicy", "fNewYr"};
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1};  // party mode starts off
-constexpr int kFeatureCount = 13;
+                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd"};
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1};  // party mode starts off
+constexpr int kFeatureCount = 14;
+static_assert(sizeof(kFeatureKeys) / sizeof(kFeatureKeys[0]) == kFeatureCount, "one key per feature");
+static_assert(sizeof(kFeatureDefaults) / sizeof(kFeatureDefaults[0]) == kFeatureCount, "one default per feature");
 constexpr char kLockCodeKey[] = "lockCode";
 constexpr char kLockedKey[] = "locked";
 constexpr char kAutoMinKey[] = "autoMin";
@@ -64,7 +76,7 @@ char setsText[kSetsText + 1];
 
 void Party::begin(const char* name, uint16_t pattern) {
   if (!platform::loadText(kCrewKey, crewCode_, sizeof(crewCode_))) {
-    std::strcpy(crewCode_, fx::kDefaultCrewCode);
+    std::strcpy(crewCode_, PUCK_CREW_CODE);  // TAP watches are their own crew
   }
   uint8_t id[6];
   platform::crewId(id);
@@ -86,10 +98,16 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.phoneOn = platform::loadSetting(kPhoneKey, 1) != 0;
   info_.wifiAllowed = platform::loadSetting(kWifiOnKey, 1) != 0;
   info_.lightTheme = platform::loadSetting(kLightKey, 0) != 0;
+  info_.backdrop = platform::loadSetting(kBackdropKey, os::kDefaultBackdrop);
+  if (info_.backdrop < 0 || info_.backdrop >= os::kBackdropCount) info_.backdrop = 0;
+  info_.palette = platform::loadSetting(kPaletteKey, 0);
+  if (info_.palette < 0 || info_.palette >= os::kPaletteCount) info_.palette = 0;
   info_.clock24 = platform::loadSetting(kClock24Key, 0) != 0;
   info_.fallAlert = platform::loadSetting(kFallKey, 1) != 0;
   info_.crewAlerts = platform::loadSetting(kCrewAlertsKey, 1) != 0;
   info_.batterySaver = platform::loadSetting(kSaverKey, 1) != 0;
+  applyBeat(platform::loadSetting(kBeatSensKey, fx::kBeatSensitivityNormal),
+            platform::loadSetting(kDeepBassKey, 0) != 0, platform::loadSetting(kKeepTimeKey, 0) != 0);
   for (int f = 0; f < kFeatureCount; ++f) {
     const bool on = platform::loadSetting(kFeatureKeys[f], kFeatureDefaults[f]) != 0;
     setFeatureField(static_cast<Feature>(f), on);
@@ -138,7 +156,7 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.meet = meet_;
 
   // The phone finds the watch by this name.
-  std::snprintf(deviceName_, sizeof(deviceName_), "Puck %s", name);
+  std::snprintf(deviceName_, sizeof(deviceName_), PUCK_BLUETOOTH_PREFIX "%s", name);
 }
 
 void Party::startPhone() {
@@ -179,6 +197,16 @@ void Party::setWifiAllowed(bool on) {
 void Party::setLightTheme(bool on) {
   info_.lightTheme = on;
   platform::saveSetting(kLightKey, on ? 1 : 0);
+}
+
+void Party::setBackdrop(int backdrop) {
+  info_.backdrop = backdrop >= 0 && backdrop < os::kBackdropCount ? backdrop : 0;
+  platform::saveSetting(kBackdropKey, info_.backdrop);
+}
+
+void Party::setPalette(int palette) {
+  info_.palette = palette >= 0 && palette < os::kPaletteCount ? palette : 0;
+  platform::saveSetting(kPaletteKey, info_.palette);
 }
 
 void Party::setClock24(bool on) {
@@ -223,6 +251,7 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::Mistletoe: info_.mistletoe = on; break;
     case Feature::SpicyDares: info_.spicyDares = on; break;
     case Feature::NewYear: info_.newYearPopUp = on; break;
+    case Feature::PetSounds: info_.petSounds = on; break;
   }
 }
 
@@ -233,6 +262,32 @@ void Party::setFeature(Feature feature, bool on) {
   if (feature == Feature::RampageCues && !on && info_.cue > fx::kBasicCueCount) info_.cue = 0;
   if (feature == Feature::HelpButton && !on && info_.helpOn) toggleHelp();
   if (feature == Feature::LostScreen && !on && info_.lostMode) found();
+}
+
+// Hands the beat settings to every beat tracker and to the microphone.
+void Party::applyBeat(int sensitivity, bool deepBass, bool keepTime) {
+  if (sensitivity < 1 || sensitivity > fx::kBeatSensitivityLevels) sensitivity = fx::kBeatSensitivityNormal;
+  info_.beatSensitivity = sensitivity;
+  info_.deepBass = deepBass;
+  info_.keepTime = keepTime;
+  fx::beatTuning().sensitivity = sensitivity;
+  fx::beatTuning().keepTime = keepTime;
+  platform::setDeepBass(deepBass);
+}
+
+void Party::setBeatSensitivity(int level) {
+  applyBeat(level, info_.deepBass, info_.keepTime);
+  platform::saveSetting(kBeatSensKey, info_.beatSensitivity);
+}
+
+void Party::setDeepBass(bool on) {
+  applyBeat(info_.beatSensitivity, on, info_.keepTime);
+  platform::saveSetting(kDeepBassKey, on ? 1 : 0);
+}
+
+void Party::setKeepTime(bool on) {
+  applyBeat(info_.beatSensitivity, info_.deepBass, on);
+  platform::saveSetting(kKeepTimeKey, on ? 1 : 0);
 }
 
 void Party::setBatterySaver(bool on) {
@@ -321,7 +376,7 @@ void Party::lock() {
   info_.lockPresses = 0;
   platform::saveSetting(kLockedKey, 1);
   platform::logf("locked");
-  phoneAlert("Your Puck locked itself");
+  phoneAlert("Your " PUCK_WORD " locked itself");
 }
 
 void Party::unlock() {
@@ -648,7 +703,7 @@ void Party::runSafety(float dt, const fx::Vec3& gravity) {
     crewSendIn_ = 0.0f;
     sinceFall_ = 0.0f;
     still_.reset();
-    phoneAlert("Your Puck fell!");
+    phoneAlert("Your " PUCK_WORD " fell!");
   }
   still_.update(dt, gravity);
   if (sinceFall_ >= 0.0f) {
@@ -683,9 +738,9 @@ void Party::hearCrew(float dt) {
   while (crew_.nextEvent(&e)) {
     switch (e.kind) {
       case fx::CrewEvent::Kind::Fell:
-        std::snprintf(line, sizeof(line), "%s's Puck", e.name);
+        std::snprintf(line, sizeof(line), "%s's " PUCK_WORD, e.name);
         showAlert(line, "fell! Find shows how close", fx::hsv565(0.08f, 0.9f, 1.0f));
-        std::snprintf(line, sizeof(line), "%s's Puck fell", e.name);
+        std::snprintf(line, sizeof(line), "%s's " PUCK_WORD " fell", e.name);
         phoneAlert(line);
         break;
       case fx::CrewEvent::Kind::Shout:
@@ -815,6 +870,7 @@ void Party::runSky() {
 void Party::startCrewRadio() {
   if (!radiosAllowed_ || crewRadio_) return;
   crewRadio_ = platform::crewStart();
+  radioOtherCrews_ = radioUnreadable_ = 0;
   platform::logf(crewRadio_ ? "crew radio on" : "crew radio would not start");
 }
 
@@ -822,6 +878,7 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
   wanted = wanted && radiosAllowed_;
   if (wanted && !crewRadio_) {
     crewRadio_ = platform::crewStart();
+    radioOtherCrews_ = radioUnreadable_ = 0;
     platform::logf(crewRadio_ ? "crew radio on" : "crew radio would not start");
   } else if (!wanted && crewRadio_) {
     platform::crewStop();
@@ -829,15 +886,30 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
     platform::logf("crew radio off");
   }
   crew_.update(dt);
+  const platform::CrewRadioStats stats = platform::crewStats();
+  info_.crewCode = crewCode_;
+  info_.radioOn = stats.on;
+  info_.radioChannel = stats.channel;
+  info_.radioSent = stats.sent;
+  info_.radioFailed = stats.failed;
+  info_.radioOut = stats.out;
+  info_.radioAwake = stats.awake;
+  info_.radioHeard = stats.heard;
+  info_.radioOtherCrews = radioOtherCrews_;
+  info_.radioUnreadable = radioUnreadable_;
   if (!crewRadio_) return;
 
-  uint8_t data[128], from[6];
+  uint8_t data[fx::kCrewPacketMax], from[6];
   int rssi = 0;
   for (int i = 0; i < 16; ++i) {
     const size_t n = platform::crewReceive(data, sizeof(data), from, &rssi);
     if (n == 0) break;
     fx::CrewMessage message;
-    if (fx::decodeCrew(data, n, &message)) crew_.hear(from, rssi, message);
+    if (!fx::decodeCrew(data, n, &message)) {
+      ++radioUnreadable_;
+    } else if (!crew_.hear(from, rssi, message) && message.crew != fx::crewHash(crewCode_)) {
+      ++radioOtherCrews_;
+    }
   }
   crewSendIn_ -= dt;
   if (crewSendIn_ <= 0.0f) {
@@ -942,7 +1014,7 @@ void Party::obey(const fx::Command& c, const char* name) {
   // Locked: the phone may only unlock it (or set the clock, or ask how it is).
   if (info_.locked && c.type != fx::CommandType::Unlock && c.type != fx::CommandType::Time &&
       c.type != fx::CommandType::Status) {
-    phoneAlert("Your Puck is locked: unlock it first");
+    phoneAlert("Your " PUCK_WORD " is locked: unlock it first");
     return;
   }
   switch (c.type) {
@@ -1116,7 +1188,13 @@ void Party::sendStatus(const char* name) {
   while (i < patterns.size()) {
     int n = std::snprintf(line, sizeof(line), "patterns %u", static_cast<unsigned>(i));
     for (int k = 0; k < 8 && i < patterns.size(); ++k, ++i) {
-      n += std::snprintf(line + n, sizeof(line) - n, "|%s", patterns[i]->name());
+      // A stand-in for one of Molly's shows (the same show again, in no
+      // group; update 44) is sent blank, so the list has no doubles.
+      bool standIn = false;
+      if (categoryOf(i) < 0) {
+        for (size_t j = 0; j < patterns.size(); ++j) standIn = standIn || (j != i && patterns[j] == patterns[i]);
+      }
+      n += std::snprintf(line + n, sizeof(line) - n, "|%s", standIn ? "" : patterns[i]->name());
     }
     platform::phoneWrite(line);
   }
@@ -1145,6 +1223,8 @@ void Party::drawAlerts(M5Canvas& canvas) {
     canvas.setFont(&fonts::FreeSansBold24pt7b);
     canvas.setTextColor(step % 2 == 0 ? TFT_BLACK : TFT_WHITE);
     canvas.drawString("HERE!", w / 2, h / 2);
+    canvas.setFont(&fonts::FreeSansBold12pt7b);
+    canvas.drawString("tap to stop", w / 2, h / 2 + 56);
   }
   // Asking for help: a red ring round everything, and how to call it off.
   if (info_.helpOn) {

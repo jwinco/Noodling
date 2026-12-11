@@ -4,7 +4,8 @@
 
 #include <cstdint>
 
-// The Boise B14 Party Puck welcome, shown each time the watch starts. Under
+// The Boise B14 Party Puck welcome, shown each time the watch starts (the
+// TAP build shows its own: a champagne bottle popping, and TAP). Under
 // it, a few lines say what start-up is doing (and anything that went wrong
 // last time), so a watch that stops part way shows where.
 //
