@@ -6,8 +6,10 @@
 #
 # Run from the m5-stopwatch folder. Needs PlatformIO, SDL2 and ffmpeg. Works
 # like record-gif.sh, and the same STOPWATCH_* settings pass through. The
-# drum loop the sound patterns hear is not in the video, only what the watch's
-# speaker would play.
+# sound is what the watch's speaker would play, over the drum loop the sound
+# patterns hear (since update 36). Each frame gets the part of the loop it
+# heard, so beats line up with the picture; the loop may play a little fast
+# or slow, depending on how fast the simulator drew.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

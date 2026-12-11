@@ -8,8 +8,89 @@ update.
 The Boise B14 Party Puck (called Totem OS until update 15) is built on Justin Belcher's
 [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch) (MIT).
 
-Nothing here has been tried on a real watch yet (December 2026): everything
-is checked in the simulator and by the automatic tests.
+Up to update 35 nothing had been tried on a real watch: everything was
+checked in the simulator and by the automatic tests. On 11 December 2026
+the owner installed update 35 on their watch and reported everything
+working. Changes since are still checked in the simulator and tests first.
+
+---
+
+## Update 36 - 11 December 2026: a steadier beat
+
+Guide: [guide-history/Party-Puck-Guide-update-36.pdf](guide-history/Party-Puck-Guide-update-36.pdf)
+
+The owner found the lights hit some beats and skipped others, and reacted to
+talking. We looked at the whole path from the microphone to the lights and
+found three causes: the watch's sound chip was set to cut out most of the
+kick drum, the beat finder had no sense of rhythm, and its rules for "loud
+enough" let one loud kick hide the next. All three are fixed.
+
+**New**
+- **A beat clock.** Once the watch has heard four or so kicks in a row, it
+  knows the tempo and keeps time on its own, the way a dancer does. A kick
+  it doesn't hear (a quiet one, someone talking over it) still gets its
+  flash, right on time. A hit between the beats (a snare, a bass note, a
+  clap) no longer counts as a beat once it has the rhythm. When the music
+  stops for most of a second it lets go, and picks the new tempo up again
+  when the music comes back.
+- Every light show gets this at once: they all share the one beat finder.
+- For builders: `BeatTracker::locked()` and `confidence()` say whether it has
+  the rhythm. `tools/record-video.sh` now puts the drum loop the patterns
+  hear in the video's sound, under each frame, so beat timing can be checked
+  by eye and ear (`previews/beat-timing/`).
+
+**Changed**
+- **The sound chip lets the bass in.** M5Stack's library sets this watch's
+  ES8311 sound chip to filter out everything under about 200 Hz, which is
+  where kick drums live. The Party Puck now sets it the way M5Stack sets the
+  same chip on its other boards (it then only removes a steady offset), a
+  quarter of a second after the microphone starts. Not yet tried on a
+  watch: the USB log says "codec bass filter opened" when it works.
+- **The beat finder listens wider and smarter.** It now listens from 40 to
+  250 Hz (was 40 to 90 Hz) in three bands, kick thump, body and punch, and
+  looks for a sudden rise in all three, rather than a level.
+- **Talking is pushed aside.** A rise in the voice range (300 to 2000 Hz)
+  counts against a beat, so talking, shouting and singing along rarely flash
+  the lights. In tests, just talking went from 21 false beats in 28 seconds
+  to 1.
+- **Its bar moves with the music.** How big a rise must be to count follows
+  the last few seconds of the song, and a beat must be at least 60% as
+  strong as the strongest one lately, so a quieter kick right after a loud
+  one still counts. Quiet music works too: it listens down to much quieter
+  sound than before, but ignores sound far under the loudest recent bass
+  (hiss and rustle in a breakdown).
+- Before it has the rhythm, only a firm hit flashes, so hiss and crowd noise
+  don't set it off.
+- **ChatGPT's Takes** is gone from the menu, at the owner's request. Bardo
+  Reimagined (82) stays in the code and its preview stays in
+  `previews/chatgpt/`, but no menu shows it. The "Show in menu" choices
+  saved on the watch are moved to match, so the same groups stay hidden.
+
+**Fixed**
+- Lights skipping beats you'd expect to hit. In our test music, a phone
+  speaker and a quiet phone were caught 0% of the time with the chip as it
+  was (the chip took out the kick), and 99 to 100% now; music with talking
+  over it went from 88% to 93% with fewer false flashes; club speakers stay
+  at 100%.
+- Lights flickering to talking with no music on.
+
+| Test music (simulated) | Before | Now, chip as it was | Now, bass let in |
+|---|---|---|---|
+| Club speakers | 99% | 100% | 100% |
+| Phone speaker | 0% | 99% | 100% |
+| Quiet phone | 0% | 100% | 100% |
+| Talking over music | 88%, 5 extra | 93%, 1 extra | 96%, 1 extra |
+| Rolling sub-bass | 92%, 7 extra | - | 95%, 1 extra |
+| Breakdown | 93% | - | 95%, 2 extra |
+| Drum and bass (174 BPM) | 92% | - | 100% |
+| Just talking, 28 s | 21 false beats | 1 | 1 |
+
+"Before" for rolling sub-bass, breakdown and drum and bass is the old beat
+finder with the bass let in; with the chip as it was, those kicks were cut
+too. Each test is a few minutes of made-up music played through a model of
+the phone or speaker and the watch's microphone, over three runs. A beat
+counts as caught if it lands from 30 ms early to 100 ms late; the average
+delay is about 30 ms.
 
 ---
 

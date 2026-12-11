@@ -4,6 +4,42 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 36: a steadier beat. The owner's report: some beats hit, others
+  skipped, and talking flashed the lights. Built a test bench (not in the
+  repo: a C++ program that synthesises a kick sweep, ducked saw bass,
+  claps, hats, chords, a rolling sub, close speech with plosives and a
+  breakdown, then plays it through a model of the speaker and the watch's
+  microphone, in frames of 25 to 42 ms, scoring kicks caught from 30 ms
+  early to 100 ms late, over three runs). What it found:
+  - The codec setting M5Unified uses on this watch (0x1C = 0x64, a 200 Hz
+    high-pass) took a phone speaker and a quiet phone from caught to 0% with
+    the old 40-90 Hz detector. Fix: write 0x6A after each capture start.
+  - The old rule "within 6 dB of a peak that falls 3 dB/s" let one loud kick
+    hide the next; "4 dB over a 0.5 s average" missed kicks on a rolling bass;
+    and nothing remembered the rhythm.
+  - Per-bin rises were too noisy; three bands (40-90, 90-160, 160-250 Hz)
+    averaged worked best. The median or minimum of the three lost kicks
+    when the codec cuts the lowest band.
+  - Talking from silence gave 50 dB rises: capping each band's rise at 15 dB
+    and subtracting the voice-range rise (weight 1.0) took just talking from
+    21 false beats to 1.
+  - A naive phase-locked loop wobbled by 80 ms; a least-squares fit over the
+    last 8 beats (beat number against time) holds steady. Only the kick
+    itself may move a point (a "refine" within 70 ms), or a weaker later
+    rise drags the clock late (that bug cost 12 points on the phone case).
+  - Early rises (a bass note leading in) played beats early: the window is
+    -0.1 to +0.22 of a beat, -0.25 after a missed beat.
+  - A rolling sub dips for a moment between notes; letting go only after
+    0.8 s of quiet kept the lock. A slowly falling "loudest bass" (0.6 dB/s)
+    keeps breakdown hiss from passing as kicks.
+  - White hiss through the analyser gave 15 false beats in 10 s (few FFT
+    bins per band flicker a lot). Tried and dropped: a "stands above the
+    background" rule and a "bass heavier than mids" rule (both cost up to 80%
+    of kicks with the codec cutting the bass). Kept: before the clock locks,
+    only a 7 dB rise flashes. Now 1 or 2 stray flashes in 10 s of loud hiss
+    (the old detector: 0 at low levels, 22 at loud).
+  - `record-video.sh` now mixes the drum loop the patterns heard under each
+    frame; in Warp Tunnel the picture follows the kick by one video frame.
 - Update 35: Gizmoth's voice. Sixteen sounds made from note tables (glides,
   vibrato, a purr's pulsing, hiss), 16 kHz signed 8-bit, about 13 KB of
   flash in all; the gremlin version lowers the pitch a quarter and adds a

@@ -113,7 +113,11 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   painting, its pixel map, the sparks and the light table are shared by all
   nine (one shows at a time; internal RAM is tight). Each painting costs
   about 90 KB of flash. **ChatGPT's Takes** (82, Bardo Reimagined) is
-  ChatGPT's own procedural Bardo, added unchanged. Keep every version of the
+  ChatGPT's own procedural Bardo, added unchanged. The owner took the group
+  off the menu in update 36 ("it doesn't look that good"); the code and
+  preview stay. App moved the saved "Show in menu" bits down a place
+  ("hideCats" to "hideCats2", `kRemovedCategory`); do the same if another
+  group is ever removed. Keep every version of the
   artwork: `m5-stopwatch/art/originals/` (as received, never edited) and
   `art/updated/` (as used on the watch); previews in `previews/living-art/`,
   `previews/chatgpt/` and `previews/comparisons/`. When a new version replaces a preview or painting, first copy the old one into a version folder (as `previews/living-art/update-25-light-only/`); the owner never wants to lose an original or an earlier version.
@@ -427,10 +431,30 @@ needs to sync to a DJ instead of listening.
   the watch; per-pixel shows work in 2 x 2 squares. The USB log prints each
   show's frames a second every 5 s. `STOPWATCH_WELCOME=1` shows the welcome
   in screenshots and GIFs.
-- Beat detection was tuned on the simulator's drum loop: 40 to 90 Hz catches
-  every kick and skips the bass line (120 Hz let a bass note through). It has
-  not yet been tried in a real club. If it misses or doubles beats there,
-  tune `BeatConfig` in `beat.h`.
+- **Beat detection** (rewritten in update 36, when the owner found beats
+  skipped and talking flashing the lights; the earlier note said 40 to 90 Hz
+  had only been tuned on the drum loop). Three causes: (1) M5Unified 0.2.29
+  sets this watch's ES8311 codec register 0x1C to 0x64, a high-pass at about
+  200 Hz that cuts the kick; its other ES8311 boards use 0x6A (DC removal
+  only). `letTheBassIn()` in `platform_device.cpp` writes 0x6A over I2C
+  (address 0x18, pins 47/48 through M5GFX's temporary switcher) 250 ms after
+  each capture start, logging "codec bass filter opened". Untested on a
+  watch. (2) The old tracker had no rhythm memory; (3) its "within 6 dB of the
+  peak" rule let one loud kick mask the next, and its -55 dB gate missed quiet
+  music. The new `fx::BeatTracker`: rises in three low bands (40-90, 90-160,
+  160-250 Hz) less the rise in six voice groups (300-2000 Hz), against an
+  adaptive bar (mean + 1.6 deviations over 2.5 s, at least 4 dB, at least
+  60% of the recent peak), loudness gate -72 dB and within 18 dB of the
+  loudest recent bass; then a beat clock (least-squares fit of the last 8
+  beats) that locks after 4 onsets line up, plays beats on time, fills missed
+  kicks, ignores off-grid hits, and lets go after 0.8 s of quiet. Before it
+  locks only a rise of 7 dB or more flashes (hiss). The test bench that
+  tuned it synthesises club, phone, quiet phone, talking, rolling sub,
+  breakdown and 174 BPM music through speaker and codec filter models; its
+  results are in `CHANGELOG.md` (update 36) and `CLAUDE-DEVLOG.md`. Unit
+  tests in `test/test_beat` run real sound through `AudioAnalyzer`.
+  `tools/record-video.sh` puts the drum loop under each frame, so timing
+  can be checked by ear (`previews/beat-timing/`).
 - The screen is OLED, so black is truly off (Justin's first rave test,
   December 2026). A pattern that keeps a pure black background and doesn't
   fill the whole screen makes the round edge vanish: the shapes look like
@@ -495,3 +519,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-10 | Snowman Globe (update 33); visualizers 12.0% / 12.9% | 28.7% | 42.1% |
 | 2026-12-11 | Gizmoth's gremlin rules (update 34); visualizers 12.0% / 12.9% | 28.7% | 42.1% |
 | 2026-12-11 | Gizmoth's voice (update 35); visualizers 12.0% / 12.9% | 28.7% | 42.3% |
+| 2026-12-11 | A steadier beat: beat clock, codec bass filter, ChatGPT's Takes off the menu (update 36); visualizers 12.0% / 13.0% | 29.4% | 42.4% |

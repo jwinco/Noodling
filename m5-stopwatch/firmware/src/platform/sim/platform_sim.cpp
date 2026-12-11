@@ -175,6 +175,12 @@ uint32_t captionUntilMs = 0;
 // Frames shown so far, counted in present(), for timing STOPWATCH_SOUND_OUT.
 uint64_t framesShown = 0;
 
+// STOPWATCH_SOUND_OUT also records the demo beat the patterns hear: each
+// frame's share goes under that frame, stretched to fit, so a video plays
+// exactly what each frame heard, in step, even if a little fast or slow.
+std::vector<int16_t> heardThisFrame;
+std::vector<int16_t> heardTrack;
+
 // The frame with the caption drawn over it. A copy, so that patterns which
 // build on the last frame (trails, fades) never see the caption.
 M5Canvas& captionCanvas() {
@@ -227,7 +233,13 @@ void showCaption(const char* title, const char* detail, uint32_t untilMs) {
 
 namespace platform {
 
+namespace {
+const char* soundOutPath();
+void keepHeardFrame();
+}  // namespace
+
 void present(M5Canvas& canvas) {
+  keepHeardFrame();
   ++framesShown;
   maskToCircle(canvas);
   if (millis() < captionUntilMs) {
@@ -396,9 +408,35 @@ const char* soundOutPath() {
   return path != nullptr && *path != '\0' ? path : nullptr;
 }
 
+long firstSavedFrame() {
+  const char* first = std::getenv("STOPWATCH_SHOT_FRAME");
+  return std::strtol(first != nullptr ? first : "90", nullptr, 10);
+}
+
+void keepHeardFrame() {
+  if (soundOutPath() != nullptr && !heardThisFrame.empty()) {
+    const long frame = static_cast<long>(framesShown) - firstSavedFrame();
+    if (frame >= 0) {
+      const size_t slot = kTrackRate / kTrackFps;
+      const size_t at = static_cast<size_t>(frame) * slot;
+      if (heardTrack.size() < at + slot) heardTrack.resize(at + slot, 0);
+      const size_t n = heardThisFrame.size();
+      for (size_t i = 0; i < slot; ++i) heardTrack[at + i] = heardThisFrame[i * n / slot];
+    }
+  }
+  heardThisFrame.clear();
+}
+
 void writeSoundTrack() {
   const char* path = soundOutPath();
   if (path == nullptr) return;
+  // The watch's own sounds over what the patterns heard, a little quieter.
+  if (soundTrack.size() < heardTrack.size()) soundTrack.resize(heardTrack.size(), 0);
+  for (size_t i = 0; i < heardTrack.size(); ++i) {
+    const int mixed = soundTrack[i] + heardTrack[i] * 3 / 4;
+    soundTrack[i] = static_cast<int16_t>(mixed > 32767 ? 32767 : (mixed < -32768 ? -32768 : mixed));
+  }
+  heardTrack.clear();
   FILE* f = std::fopen(path, "wb");
   if (f == nullptr) return;
   const uint32_t rate = kTrackRate, byteRate = rate * 2, data = static_cast<uint32_t>(soundTrack.size() * 2);
@@ -426,9 +464,7 @@ void playSound(const int8_t* samples, size_t count, uint32_t sampleRate, uint8_t
   if (samples == nullptr || count == 0 || sampleRate == 0) return;
   const float gain = 256.0f * volume / 255.0f;
   if (soundOutPath() != nullptr) {
-    const long first = std::strtol(std::getenv("STOPWATCH_SHOT_FRAME") ? std::getenv("STOPWATCH_SHOT_FRAME") : "90",
-                                   nullptr, 10);
-    const long frame = static_cast<long>(framesShown) - first;
+    const long frame = static_cast<long>(framesShown) - firstSavedFrame();
     if (frame < 0) return;  // before the first saved frame
     const size_t at = static_cast<size_t>(frame) * kTrackRate / kTrackFps;
     soundTrack.resize(at, 0);  // a new sound replaces the rest of the last one
@@ -481,6 +517,7 @@ size_t micRead(int16_t* samples, size_t maxSamples) {
     const size_t count = owed < maxSamples ? static_cast<size_t>(owed) : maxSamples;
     for (size_t i = 0; i < count; ++i) samples[i] = demoBeat->next();
     demoSamplesPlayed += count;
+    if (soundOutPath() != nullptr) heardThisFrame.insert(heardThisFrame.end(), samples, samples + count);
     return count;
   }
   return 0;

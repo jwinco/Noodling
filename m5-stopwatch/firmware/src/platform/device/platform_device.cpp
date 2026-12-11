@@ -63,6 +63,7 @@ void runJobs(void*) {
 namespace platform {
 namespace {
 void finishSound();
+void letTheBassIn();
 }  // namespace
 
 void begin() {
@@ -75,6 +76,7 @@ lgfx::LGFX_Device& display() { return M5.Display; }
 Input pollInput() {
   M5.update();
   finishSound();
+  letTheBassIn();
 
   Input input;
   input.buttonA = M5.BtnA.isPressed();  // already debounced by M5Unified
@@ -144,10 +146,13 @@ namespace {
 bool micWanted = false;
 uint32_t micRate = 0;
 bool speakerOn = false;
+uint32_t bassFilterDueAt = 0;  // when to open the codec's bass filter, 0 = done
+constexpr uint32_t kBassFilterDelayMs = 250;
 
 bool startCapture(uint32_t sampleRate);
 void stopCapture();
 void finishSound();
+void letTheBassIn();
 
 }  // namespace
 
@@ -203,7 +208,28 @@ bool startCapture(uint32_t sampleRate) {
     }
   }
   micOn = true;
+  bassFilterDueAt = M5.millis() + kBassFilterDelayMs;
   return true;
+}
+
+// M5Unified sets the codec's high-pass filter on this watch to cut
+// everything under about 200 Hz (register 0x1C = 0x64), which takes out the
+// kick drum the beat patterns listen for. Its other boards with the same
+// ES8311 codec use 0x6A: the filter then only removes the DC offset. We
+// write that once the capture has started, after M5Unified's own set-up
+// writes (its post-start callback writes at +30 to +90 ms). It is written
+// again on every start, since starting rewrites 0x64. Untested on a watch.
+void letTheBassIn() {
+  if (bassFilterDueAt == 0 || !micOn || speakerOn) return;
+  if (static_cast<int32_t>(M5.millis() - bassFilterDueAt) < 0) return;
+  bassFilterDueAt = 0;
+  constexpr uint8_t kCodecAddress = 0x18;  // ES8311
+  constexpr uint8_t kAdcFilter = 0x1C;
+  constexpr uint8_t kDcOnly = 0x6A;  // EQ bypassed, high-pass just for DC
+  m5gfx::i2c::i2c_temporary_switcher_t pins(1, GPIO_NUM_47, GPIO_NUM_48);
+  const bool ok = M5.In_I2C.writeRegister8(kCodecAddress, kAdcFilter, kDcOnly, 100000);
+  pins.restore();
+  logf("codec bass filter %s", ok ? "opened" : "write failed");
 }
 
 void stopCapture() {

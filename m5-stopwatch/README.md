@@ -281,10 +281,11 @@ every sixteen beats and sparks drift on top. The originals are in
 | ![Painted Burn](previews/living-art/89-painted-burn.gif) | ![Painted Disco Ball](previews/living-art/90-painted-disco-ball.gif) | ![Sacred Lotus](previews/living-art/91-sacred-lotus.gif) |
 | **89 Painted Burn**: the flames waver and lick upward, surging on the beat; embers rise. | **90 Painted Disco Ball**: swings gently from its top as light sweeps round it; star glints twinkle on the beat. | **91 Sacred Lotus**: glows from its heart out, a ripple running through the petals on the beat; motes of light rise. |
 
-### ChatGPT's Takes
+### ChatGPT's Takes (no longer in the menu)
 
-ChatGPT's own code, kept in a group of its own so it can be compared with
-Claude's.
+ChatGPT's own code, added so it could be compared with Claude's. The owner
+took the group off the menu in update 36; the pattern stays in the code and
+its preview stays here.
 
 | # | Pattern | What it does |
 |---|---|---|

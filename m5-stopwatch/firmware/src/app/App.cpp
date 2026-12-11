@@ -39,7 +39,12 @@ constexpr char kNameKey[] = "name";
 // Totem OS: start on the last app rather than the Clock, and which it was.
 constexpr char kStartLastKey[] = "startLast";
 constexpr char kLastAppKey[] = "lastApp";
-constexpr char kHiddenKey[] = "hideCats";  // the menu groups hidden from home, one bit each
+constexpr char kHiddenKey[] = "hideCats2";  // the menu groups hidden from home, one bit each
+// Before update 36 the bits were kept under "hideCats", with ChatGPT's Takes
+// as the 7th group (bit 6). It left the menu then, so the bits after it moved
+// down one place and were saved again under the new key.
+constexpr char kOldHiddenKey[] = "hideCats";
+constexpr int kRemovedCategory = 6;
 
 // Holding A and B together this long asks the crew for help, or cancels it.
 constexpr float kHelpHold = 2.0f;
@@ -105,7 +110,13 @@ bool App::begin() {
 #else
   party_.begin(name_, 0);
   startLast_ = platform::loadSetting(kStartLastKey, 0) != 0;
-  hiddenCats_ = platform::loadSetting(kHiddenKey, 0);
+  hiddenCats_ = platform::loadSetting(kHiddenKey, -1);
+  if (hiddenCats_ < 0) {
+    const int old = platform::loadSetting(kOldHiddenKey, 0);
+    const int below = old & ((1 << kRemovedCategory) - 1);
+    hiddenCats_ = below | ((old >> (kRemovedCategory + 1)) << kRemovedCategory);
+    platform::saveSetting(kHiddenKey, hiddenCats_);
+  }
   const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));
   selectPattern(startLast_ && last >= 0 && static_cast<size_t>(last) < allPatterns().size()
                     ? static_cast<size_t>(last) : kClockApp);

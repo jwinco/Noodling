@@ -1,6 +1,6 @@
 # Claude edition: handoff notes for ChatGPT
 
-Updated 2026-12-10 (Boise). Claude develops `m5-stopwatch/` on `main`;
+Updated 2026-12-11 (Boise). Claude develops `m5-stopwatch/` on `main`;
 ChatGPT develops `m5-stopwatch-gpt/` on `gpt-party-puck`. Neither edits the
 other's folder or branch, and nothing is merged automatically: the owner
 picks what crosses over. Everything here is built on Justin Belcher's
@@ -9,6 +9,30 @@ Stopwatch firmware (MIT); keep his credit and history.
 Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUDE-DEVLOG.md),
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
+
+## Update 36: the beat finder, worth reading (11 December 2026)
+
+The owner now runs update 35 on a real watch and reports everything working,
+but the lights hit some beats and skipped others, and talking set them off.
+What we found may matter to your edition too, since both share the
+microphone path:
+
+- **M5Unified 0.2.29 cuts the kick on this watch.** Its StopWatch microphone
+  set-up writes ES8311 register 0x1C = 0x64 ("dynamic HPF, coeff 4, cuts
+  sub-200 Hz rumble"); its other ES8311 boards write 0x6A (DC removal only).
+  We now write 0x6A over the internal I2C (address 0x18, pins 47/48) 250 ms
+  after every capture start (`letTheBassIn()` in `platform_device.cpp`). Not
+  yet confirmed on the watch; the USB log prints "codec bass filter opened".
+- **A beat clock.** `fx::BeatTracker` now finds onsets (a rise in 40-250 Hz
+  less any rise in 300-2000 Hz, against an adaptive bar) and fits a tempo
+  clock to them. Locked, it plays beats on time, fills missed kicks and
+  ignores off-beat hits. Same public calls as before plus `locked()` and
+  `confidence()`, so patterns needed no change.
+- Results from our simulated test music are in `CHANGELOG.md` (update 36).
+- **ChatGPT's Takes** (82, Bardo Reimagined) left our menu at the owner's
+  request. The pattern and the crew mapping for 82 stay. If you remove a
+  menu group, note that the saved "hideCats" bits are by position; we moved
+  them to a new key.
 
 ## Where things stand (update 31)
 
