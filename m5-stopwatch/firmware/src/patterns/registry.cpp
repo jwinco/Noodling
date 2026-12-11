@@ -174,14 +174,14 @@ const std::vector<Pattern*>& allPatterns() {
   static BellyPattern& belly = made<BellyPattern>();
   static StampedePattern& stampede = made<StampedePattern>();
   static UnwrapPattern& unwrap = made<UnwrapPattern>();
-#ifndef TOTEM_TAP  // Santa Rampage is Boise's bar crawl
+#ifndef TOTEM_TAP  // the Rampage route app is Boise's bar crawl; TAP has the rest (update 49)
   static RampagePattern& rampage = made<RampagePattern>();
+#endif
   static NorthPolePattern& northPole = made<NorthPolePattern>();
   static MistletoePattern& mistletoe = made<MistletoePattern>();
   static NaughtyMeterPattern& naughtyMeter = made<NaughtyMeterPattern>();
   static DaresPattern& dares = made<DaresPattern>();
   static PotatoPattern& coal = made<PotatoPattern>(true);
-#endif
   static HoHoPattern& hoHo = made<HoHoPattern>();
   static LegLampPattern& legLamp = made<LegLampPattern>();
   static NewYearPattern& newYear = made<NewYearPattern>();
@@ -316,11 +316,11 @@ const std::vector<Pattern*>& allPatterns() {
       &stampede,
       &unwrap,
       NOT_TAP(rampage, swarm),
-      NOT_TAP(northPole, hoHo),
-      NOT_TAP(mistletoe, heartbeat),
-      NOT_TAP(naughtyMeter, funMeter),
-      NOT_TAP(dares, tally),
-      NOT_TAP(coal, potato),
+      &northPole,
+      &mistletoe,
+      &naughtyMeter,
+      &dares,
+      &coal,
       &hoHo,
       &legLamp,
       &newYear,
@@ -382,11 +382,14 @@ const std::vector<Category>& allCategories() {
 #ifdef TOTEM_MOLLY  // her own group comes first in her edition
       {"For Molly", "Roses, moons, lotuses", 0.48f, {110, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81, 111, 112, 113}},
 #endif
+#ifdef TOTEM_TAP  // update 49: one Seasonal group, no Rampage heading (24 rows, the menu's limit)
+      {"Seasonal", "North Pole, mistletoe, holiday lights", 0.02f,
+       {71, 72, 73, 74, 75, 94, 95, 108, 109, 93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
+#else
       {"Holiday", "Quiet and classy, for any party", 0.02f, {94, 95, 108, 109}},
-#ifndef TOTEM_TAP
       {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},
-#endif
       {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
+#endif
       {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
       {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
       {"Living Art", "Paintings that dance", 0.8f, {83, 84, 85, 86, 87, 88, 89, 90, 91}},

@@ -230,7 +230,8 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 #endif
 
   // A hint for the first few seconds.
-  if (frame.timeMs < 6000 && !upsideDown) {
+  // Not under the 14:14 sign, whose second line sits where the hint goes (fixed in update 49).
+  if (frame.timeMs < 6000 && !upsideDown && !(eggs && t.hour == 14 && t.minute == 14)) {
     canvas.setFont(&fonts::FreeSans9pt7b);
     canvas.setTextColor(theme.dim);
     canvas.drawString("tap for apps", static_cast<int>(cx), static_cast<int>(cy + R * 0.78f));

@@ -154,7 +154,7 @@ jobs:
       - name: Add the guide and the build details
         run: |
           mkdir -p m5-stopwatch/web/guide
-          cp m5-stopwatch/Party-Puck-Guide.pdf m5-stopwatch/web/guide/
+          cp m5-stopwatch/Party-Puck-Guide.pdf m5-stopwatch/TAP-Guide.pdf m5-stopwatch/web/guide/
           python3 - <<'PY'
           import datetime, json, os, re
           version = open('m5-stopwatch/firmware/src/app/Version.h').read()

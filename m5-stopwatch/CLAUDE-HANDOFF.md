@@ -10,6 +10,15 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 49: TAP's Seasonal group and guide (11 December 2026)
+
+TAP's seasonal apps and shows (71 to 75, 94, 95, 108, 109, 93, 76, 77,
+58 to 69) are one "Seasonal" group; only the Rampage route app (70) is a
+stand-in. In TAP the Spell words 1, 6 and 7 are POP, CHEERS and TAP
+(same cue numbers, `fx/rampage.cpp`), so a TAP crew spells differently
+from a B14 crew with the same cue. `PUCK_CUES_WORD` names the cues.
+TAP-Guide.pdf is generated from guide.html by `guide-source/tap-guide.js`.
+
 ## Update 48: TAP is all TAP (11 December 2026)
 
 Our TAP build (`TOTEM_TAP`) has no Boise, B14, Santa Rampage or Celeste

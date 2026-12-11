@@ -582,10 +582,22 @@ button.
 The full build for another group of friends (update 45, all TAP since
 update 48). TAP stands for Team Ass Pop. It's everything in the B14 friend
 build except the parts that are ours: no Boise group (Boise Arrivals, Gate
-B14), no Santa Rampage group (Boise's bar crawl), no Dragon Piggy group
+B14), no Rampage route app (Boise's bar crawl), no Dragon Piggy group
 (Celeste), and no B14 Easter eggs (the 14:14 clock sign says TAP, "pop
 o'clock"). Its numbers hold similar shows instead, as Molly's do in the
 friends' builds.
+
+- **Seasonal** (update 49) is TAP's one holiday group, first in its menu,
+  in place of Holiday, Santa Rampage and Naughty Lights: North Pole,
+  Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal, Holly, Candle,
+  Ornament, Fireplace, Snowman Globe and the fourteen Christmas light
+  shows (24 rows, as many as a menu holds). The cues are "Seasonal cues"
+  in Features, and Spell it out spells TAP, POP and CHEERS instead of B14,
+  RAMPAGE and BOISE.
+- **Its own guide**: [TAP-Guide.pdf](TAP-Guide.pdf), made from the
+  friends' guide by `guide-source/tap-guide.js` with TAP's pictures
+  (`guide-source/img/tap/`, `guide-source/phone-tap/`), without Boise,
+  B14, Rampage or Celeste. Copies in `guide-history/`.
 
 - **Startup**: a champagne bottle trembles, its cork pops ("POP!"), foam
   sprays out and bubbles rise, over a big gold **TAP**
@@ -598,13 +610,15 @@ friends' builds.
 - Its installer page, `/tap/` on the friends' website (`web/tap/`), has a
   champagne logo, TAP throughout, only the TAP install button (the
   visualizers build is Boise-branded), and when it was built. It links the
-  phone remote as `phone/?tap`, which shows "TAP remote" without the Santa
-  Rampage and Boise flight cards.
+  phone remote as `phone/?tap`, which shows "TAP remote" without the Boise
+  flight card, with the North Pole card in TAP's words, and links the TAP
+  guide.
 
 Anything just for TAP goes behind `TOTEM_TAP`. Build it with `pio run -e
 stopwatch-tap` (simulator: `sim-tap`).
 
-Every installer page (B14, TAP, Molly's) links the latest guide and shows
+Every installer page (B14, TAP, Molly's) and the phone remote links its
+latest guide (TAP's links the TAP guide), and each installer shows
 when its firmware was built, the update number and the last few updates;
 the website's build writes those into `web/build-info.json` as it publishes.
 

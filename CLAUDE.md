@@ -389,7 +389,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `Molly-Puck-Simulator-Windows.zip`. Every full build has Settings,
   Background (colours behind the clock and menus; light shows stay black).
   Saved hidden groups: "hideCats4" (friends) and "hideCatsM" (Molly). New
-  things just for her go behind `TOTEM_MOLLY`. Coming next (update 49):
+  things just for her go behind `TOTEM_MOLLY`. Coming next (update 50):
   her own Meditate (1 to 60 min, prompt on screen, hold to finish and
   record, chime and glow, streak and total minutes, 60 bpm living art
   glow); friends keep the original Meditate. Notes: the owner is still
@@ -419,8 +419,18 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `PARTY_PUCK_HOME_TITLE`, `PUCK_WORD` ("watch"), `PUCK_BLUETOOTH_PREFIX`
   ("TAP "), `PUCK_CREW_CODE` ("TAP") in `Version.h`; its own welcome
   (popping champagne bottle, `drawTap` in `os/Welcome.cpp`); a TAP clock
-  egg; `phone/?tap` hides the Rampage and Boise cards. Keep new Boise,
-  B14, Rampage and Celeste things out of TAP. Every installer page shows a build box
+  egg; `phone/?tap` hides the Boise cards. Since update 49 TAP has one
+  **Seasonal** group (71 to 75, Holiday, Snowman Globe, the Christmas
+  lights; 24 rows, a full menu) in place of Holiday, Santa Rampage and
+  Naughty Lights; only the Rampage route app (70) is left out. "Rampage"
+  is never shown in TAP: `PUCK_CUES_WORD` ("Seasonal cues"), TAP's own
+  Spell words in `fx/rampage.cpp`, North Pole card in TAP's words on
+  `phone/?tap`. TAP has its own guide, `m5-stopwatch/TAP-Guide.pdf`,
+  made from `guide.html` by `guide-source/tap-guide.js` (run it after
+  `topdf.js` every update, save a copy in `guide-history/` as
+  `TAP-Guide-update-N.pdf`); its pictures are `guide-source/img/tap/` and
+  `guide-source/phone-tap/` (`node phone.js "$PWD/phone-tap" tap`). Keep new Boise,
+  B14, Rampage and Celeste things out of TAP. Every installer page and the phone remote link their guide, and each installer shows a build box
   (`web/build-info.js` reading `build-info.json`, which CI writes with the
   guide copied to `web/guide/`).
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
@@ -608,3 +618,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | Team Celeste and Dance Commander taken out (update 46); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.4%; TAP as B14 | 26.0% | 55.7% |
 | 2026-12-11 | ChatGPT's Celeste badges and lettering, sharp photos (update 47); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP as B14 | 26.0% | 56.2% |
 | 2026-12-11 | TAP all TAP: own startup and name, no Boise, Rampage or Celeste (update 48); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP 25.9% / 48.7% | 26.0% | 56.2% |
+| 2026-12-11 | TAP's Seasonal group and guide, 14:14 sign fix (update 49); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP 25.9% / 48.9% | 26.0% | 56.2% |

@@ -4,6 +4,12 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 49: a second guide made from the first, not copied. The TAP
+  guide is the friends' guide with changes made in the page before it
+  prints, each found by its text and stopping if missing, then a scan
+  for words TAP shouldn't have. Text was easy; pictures were the real
+  work: screenshots (home menu, clock sign, phone cards, a rendering)
+  carry B14 too, and a text scan can't see them. Look at every page.
 - Update 48: a build for another group means more than a title. The
   Party Puck's Boise identity sits in many places: the welcome, the menu
   title, Bluetooth name, crew code, clock eggs and fortunes, a word on a

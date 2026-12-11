@@ -15,6 +15,46 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 49 - 11 December 2026: TAP's Seasonal group and guide
+
+Guide: [guide-history/Party-Puck-Guide-update-49.pdf](guide-history/Party-Puck-Guide-update-49.pdf)
+· TAP's: [guide-history/TAP-Guide-update-49.pdf](guide-history/TAP-Guide-update-49.pdf)
+
+The owner: "We can remove the rampage heading and anything rampage and
+just have a seasonal section for tap. That way you can use all the
+seasonal work you did for rampage for tap." Molly's Meditate moves to
+update 50.
+
+**New**
+- **TAP: one Seasonal group**, first in its menu, in place of Holiday and
+  Naughty Lights: North Pole, Mistletoe, Naughty-o-meter, Naughty Dares
+  and Lump of Coal (back in TAP), Holly, Candle, Ornament, Fireplace,
+  Snowman Globe and the fourteen Christmas light shows. 24 rows, a full
+  menu. The Rampage route app (Boise's bar crawl) stays out.
+- **The TAP guide** (`TAP-Guide.pdf`): the friends' guide in TAP's words
+  and pictures (its home menu, its 14:14 sign, its phone remote), without
+  Boise, B14, Rampage or Celeste. Made by `guide-source/tap-guide.js`,
+  which stops if a page it changes has moved and lists any word TAP
+  shouldn't have.
+- **Every web page links its guide**: the B14 installer, Molly's page and
+  the phone remote link the Party Puck guide; the TAP page, its build box
+  and `phone/?tap` link the TAP guide. The website's build copies both
+  PDFs to `/guide/`.
+
+**Changed**
+- In TAP, "Rampage cues" is **Seasonal cues** (Features, the North Pole
+  app), the North Pole app says "watches", and Spell it out's words are
+  HOHOHO, POP, NAUGHTY, SANTA, XMAS, SLEIGH, CHEERS and TAP.
+- `phone/?tap` shows the North Pole Control card again, in TAP's words,
+  with TAP's spell words and no Rampage button.
+- `guide-source/phone.js` takes `tap` to photograph the TAP remote.
+
+**Fixed**
+- At 14:14 the clock's sign (GATE B14, or TAP) no longer runs into the
+  "tap for apps" hint for the first seconds.
+
+---
+
 ## Update 48 - 11 December 2026: TAP is all TAP
 
 Guide: [guide-history/Party-Puck-Guide-update-48.pdf](guide-history/Party-Puck-Guide-update-48.pdf)

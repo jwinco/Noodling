@@ -59,9 +59,9 @@
   <div id="alerts"></div>
 </div>
 
-<div class="card notap">
+<div class="card" id="northCard">
   <h2>North Pole Control</h2>
-  <p class="note">The Santa Rampage cues, for the crew or the DJ booth: every crew Puck in range of your watch does it
+  <p class="note" id="northNote">The Santa Rampage cues, for the crew or the DJ booth: every crew Puck in range of your watch does it
     at once. Friends need <b>Rampage cues</b> on (Settings, Features) and Silent off.</p>
   <div class="row">
     <button class="go" data-cue="hohoho">Ho Ho Ho</button>
@@ -84,9 +84,9 @@
     <button class="go" id="spellGo">Spell it out</button>
   </div>
   <p class="note">For Spell it out, line the crew up: each Puck shows one letter, in the same order every time.</p>
-  <p class="note">Open a Santa Rampage app on your watch:</p>
+  <p class="note" id="northOpen">Open a Santa Rampage app on your watch:</p>
   <div class="row">
-    <button class="go" data-open="70">Rampage</button>
+    <button class="go notap" data-open="70">Rampage</button>
     <button class="go" data-open="71">North Pole</button>
   </div>
   <div class="row">
@@ -293,6 +293,7 @@
 </div>
 
 <div class="card note">
+  Need help? <a id="guideLink" href="../guide/Party-Puck-Guide.pdf">The guide (PDF)</a> explains everything, with pictures.<br>
   Built on Justin Belcher's Stopwatch firmware (github.com/jkbelcher/Stopwatch).
 </div>
 
@@ -312,6 +313,14 @@ if (new URLSearchParams(location.search).has('tap')) {
   document.querySelectorAll('.card .note').forEach((el) => {
     el.innerHTML = el.innerHTML.replace('worked out for Boise until', 'worked out for a default place until');
   });
+  // Update 49: TAP has the seasonal cues and apps, without the Rampage name.
+  document.getElementById('northNote').innerHTML = 'The seasonal cues, for the crew or the DJ booth: every crew watch in range ' +
+    'of yours does it at once. Friends need <b>Seasonal cues</b> on (Settings, Features) and Silent off.';
+  document.getElementById('guideLink').href = '../guide/TAP-Guide.pdf';
+  document.getElementById('northOpen').textContent = 'Open a Seasonal app on your watch:';
+  const words = { 1: 'POP', 6: 'CHEERS', 7: 'TAP' };
+  document.querySelectorAll('#spellWord option').forEach((o) => { if (words[o.value]) o.textContent = words[o.value]; });
+  document.querySelectorAll('#northCard .note').forEach((el) => { el.innerHTML = el.innerHTML.replace('each Puck shows', 'each watch shows'); });
 }
 const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';   // the watch reads what we write here

@@ -1,5 +1,7 @@
 #include "patterns/rampage/RampageApps.h"
 
+#include "app/Version.h"
+
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -198,11 +200,11 @@ void NorthPolePattern::render(M5Canvas& c, const FrameInfo& frame) {
   char line[40];
   const int size = party.crew != nullptr ? party.crew->size() : 1;
   if (!party.rampageCues) {
-    std::snprintf(line, sizeof(line), "Rampage cues are off in Settings");
+    std::snprintf(line, sizeof(line), "%s cues are off in Settings", PUCK_CUES_WORD);
   } else if (size <= 1) {
     std::snprintf(line, sizeof(line), "No crew in range yet");
   } else {
-    std::snprintf(line, sizeof(line), "Control: %d Pucks", size);
+    std::snprintf(line, sizeof(line), "Control: %d " PUCK_WORDS, size);
   }
   word(c, line, cx, cy - R * 0.53f, 1.0f, white(0.7f), &fonts::FreeSans9pt7b);
   const float hues[kButtons] = {0.99f, 0.58f, 0.36f, 0.12f, 0.0f, 0.9f};
@@ -218,7 +220,7 @@ void NorthPolePattern::render(M5Canvas& c, const FrameInfo& frame) {
     os::pill(c, x, y, w, h, justSent ? green(1.2f) : hsv(hues[i], 0.85f, 0.45f + 0.35f * p), TFT_WHITE,
              justSent ? "SENT" : label, &fonts::FreeSansBold12pt7b);
   }
-  word(c, "Tap one: every crew Puck does it", cx, cy + R * 0.76f, 1.0f, white(0.55f), &fonts::FreeSans9pt7b);
+  word(c, "Tap one: every crew " PUCK_WORD " does it", cx, cy + R * 0.76f, 1.0f, white(0.55f), &fonts::FreeSans9pt7b);
 }
 
 // ----------------------------------------------------------- mistletoe ---
@@ -305,7 +307,7 @@ void MistletoePattern::render(M5Canvas& c, const FrameInfo& frame) {
     word(c, "Waved off. No worries!", cx, cy + R * 0.4f, 1.0f, white(0.85f), &fonts::FreeSansBold12pt7b);
   } else {
     word(c, "Hold it up high", cx, cy + R * 0.38f, 1.0f, white(0.85f), &fonts::FreeSansBold12pt7b);
-    word(c, "If a crew Puck with Mistletoe", cx, cy + R * 0.56f, 1.0f, white(0.55f), &fonts::FreeSans9pt7b);
+    word(c, "If a crew " PUCK_WORD " with Mistletoe", cx, cy + R * 0.56f, 1.0f, white(0.55f), &fonts::FreeSans9pt7b);
     word(c, "comes close, it drops", cx, cy + R * 0.69f, 1.0f, white(0.55f), &fonts::FreeSans9pt7b);
   }
 }

@@ -6,10 +6,12 @@
   const box = document.getElementById('buildinfo');
   if (!box) return;
   const root = box.dataset.root || '../';
-  // data-plain (the TAP page, update 48): just this version, no Party Puck
-  // guide or change list.
+  // data-plain (the TAP page, update 48): just this version and its own
+  // guide, no Party Puck change list. data-guide names the guide's PDF in
+  // guide/ (update 49: TAP-Guide.pdf on the TAP page).
   const plain = 'plain' in box.dataset;
-  const guide = `<a href="${root}guide/Party-Puck-Guide.pdf">the guide (PDF)</a>`;
+  const pdf = box.dataset.guide || 'Party-Puck-Guide.pdf';
+  const guide = `<a href="${root}guide/${pdf}">the guide (PDF)</a>`;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   fetch(`${root}build-info.json`, { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
@@ -21,7 +23,7 @@
         .join('');
       const line = `<p><b>Update ${esc(info.update)}</b>, built ${esc(local)} (your time), version ${esc(info.commit)}.</p>`;
       if (plain) {
-        box.innerHTML = line;
+        box.innerHTML = line + `<p>Everything is explained in ${guide}, always the latest.</p>`;
         return;
       }
       box.innerHTML =
@@ -33,7 +35,7 @@
     })
     .catch(() => {
       if (plain) {
-        box.innerHTML = '<p>Build details show here once the site is published.</p>';
+        box.innerHTML = `<p>Everything is explained in ${guide}. Build details show here once the site is published.</p>`;
         return;
       }
       box.innerHTML = `<p>Everything is explained in ${guide}. Build details show here once the site is published.</p>`;

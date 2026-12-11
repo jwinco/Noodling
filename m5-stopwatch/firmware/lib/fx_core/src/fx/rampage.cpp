@@ -63,7 +63,11 @@ const char* const kSpicy[] = {
 };
 constexpr int kSpicyCount = sizeof(kSpicy) / sizeof(kSpicy[0]);
 
+#ifdef TOTEM_TAP  // the TAP build has nothing of Boise or the Rampage (update 49)
+const char* const kWords[] = {"HOHOHO", "POP", "NAUGHTY", "SANTA", "XMAS", "SLEIGH", "CHEERS", "TAP"};
+#else
 const char* const kWords[] = {"HOHOHO", "RAMPAGE", "NAUGHTY", "SANTA", "XMAS", "SLEIGH", "BOISE", "B14"};
+#endif
 constexpr int kWordCount = sizeof(kWords) / sizeof(kWords[0]);
 
 uint32_t mix(uint32_t h) {
