@@ -4,6 +4,14 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 40: the crew radio's real bug. The update 39 radio check read
+  awake, channel 1, sent = out, heard 0 on both watches: transmit
+  confirmed, nothing at all arriving at the counter. The receive callback
+  dropped anything over its 64-byte buffer before counting it, and the crew
+  message is 94 bytes. Lessons: count a packet the moment it arrives,
+  before any check; tie every buffer size to the message size with a
+  static_assert; the simulator's pretend crew skipped the device receive
+  path, so it couldn't catch this.
 - Update 39: Settings, Beat. Rather than tune the beat from here again, the
   owner gets the knobs: `fx::beatTuning()` (a process-wide `BeatTuning`
   that every `BeatTracker` reads each update, so no pattern changed),

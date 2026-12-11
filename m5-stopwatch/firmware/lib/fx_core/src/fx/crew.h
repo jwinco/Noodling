@@ -86,6 +86,13 @@ struct CrewMessage {
 constexpr size_t kCrewMessageSize =
     2 + 1 + 4 + kCrewNameLength + 2 + 4 + 1 + 4 + 1 + 1 + 2 + 4 + 2 + 4 + 1 + 2 + kMeetLength + 2 + 1 + 1 + 2 + 2 + 1 + 1 + 1 + 2 + 2 + 2 + 4 + 2;
 
+// The biggest radio packet the watch keeps. Every buffer a crew message passes
+// through must hold this much. Until update 40 the watch's receive buffer held
+// 64 bytes while the message had grown to 94, so every watch threw away every
+// message it heard: the crew radio never worked on real watches.
+constexpr size_t kCrewPacketMax = 128;
+static_assert(kCrewMessageSize <= kCrewPacketMax, "a crew message must fit the receive buffers");
+
 // Writes `message` into `out`. Returns the bytes written, or 0 if `size` is too
 // small.
 size_t encodeCrew(const CrewMessage& message, uint8_t* out, size_t size);

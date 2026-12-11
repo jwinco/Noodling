@@ -16,6 +16,7 @@
 #include <cstring>
 #include <ctime>
 
+#include "fx/crew.h"
 #include "platform/Platform.h"
 
 namespace {
@@ -82,7 +83,7 @@ void radioUpdate() {
 
 // ---------------------------------------------------------------- the crew ---
 struct Packet {
-  uint8_t data[64];
+  uint8_t data[fx::kCrewPacketMax];
   size_t size;
   uint8_t from[6];
   int rssi;
@@ -91,6 +92,7 @@ constexpr int kPackets = 16;
 Packet packets[kPackets];
 int packetHead = 0, packetCount = 0;
 uint32_t packetsHeard = 0, packetsSent = 0, sendsFailed = 0;
+uint32_t packetsTooBig = 0;  // heard but bigger than any crew message
 volatile uint32_t packetsOut = 0;  // the radio reports each one it put on the air
 uint32_t lastChannelCheck = 0;
 portMUX_TYPE packetLock = portMUX_INITIALIZER_UNLOCKED;
@@ -98,7 +100,15 @@ const uint8_t kBroadcast[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 
 // Runs on the Wi-Fi task, so it only copies the packet and returns.
 void onCrewPacket(const esp_now_recv_info_t* info, const uint8_t* data, int length) {
-  if (length <= 0 || length > static_cast<int>(sizeof(Packet::data))) return;
+  if (length <= 0) return;
+  if (length > static_cast<int>(sizeof(Packet::data))) {
+    // Counted, so the radio check shows it heard something it can't read.
+    portENTER_CRITICAL(&packetLock);
+    ++packetsHeard;
+    ++packetsTooBig;
+    portEXIT_CRITICAL(&packetLock);
+    return;
+  }
   portENTER_CRITICAL(&packetLock);
   Packet& p = packets[(packetHead + packetCount) % kPackets];
   std::memcpy(p.data, data, length);
@@ -210,7 +220,7 @@ bool crewStart() {
   }
   esp_now_register_recv_cb(onCrewPacket);
   esp_now_register_send_cb(onCrewSent);
-  packetsHeard = packetsSent = sendsFailed = 0;
+  packetsHeard = packetsSent = sendsFailed = packetsTooBig = 0;
   packetsOut = 0;
   keepListening();
   esp_now_peer_info_t peer = {};

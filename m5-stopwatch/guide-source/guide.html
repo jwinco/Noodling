@@ -58,16 +58,21 @@ table.tight td, table.tight th { padding: 2px 6px; }
   </div>
   <p class="sub">For the M5Stack StopWatch. Built on Justin Belcher's open-source Stopwatch firmware
   (github.com/jkbelcher/Stopwatch). Free to install, free to change.</p>
-  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 39 · December 2026</p>
+  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 40 · December 2026</p>
 </div>
 
 <!-- what's new -->
 <div class="page">
-  <h2>What's new in update 39</h2>
+  <h2>What's new in update 40</h2>
   <p class="small">Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder);
   every past copy of this guide is in its <b>guide-history</b> folder.</p>
+  <h3>Fixed: the crew radio's real bug</h3>
+  <p class="small">Watches on the same crew code never found each other because each one threw away every crew message
+  it received: the message had grown too big for the space set aside for it. That space is bigger now, and the watch
+  can't be built if the message outgrows it again. Open the Crew app on two watches with the same code to see them
+  find each other.</p>
   <img src="img/beat-settings.png" style="float:right;width:26%;margin:0 0 8px 12px;border-radius:50%">
-  <h3>New: tune the beat yourself</h3>
+  <h3>Update 39: tune the beat yourself</h3>
   <p class="small" style="width:70%">Every room sounds different, so the watch now lets you adjust how it finds the kick
   drum, right on the watch. Open <b>Settings</b>, then <b>Beat</b>. Try one change at a time during a song.</p>
   <table class="tight" style="width:70%">

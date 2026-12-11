@@ -10,6 +10,13 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 40: the crew receive buffer (11 December 2026)
+
+Our device receive buffer was 64 bytes and the crew message 94, so every
+message was dropped before it was counted. If your edition's
+`onCrewPacket` has the same `Packet::data[64]` (it came from the shared
+base), it has the same bug.
+
 ## Update 39: beat settings on the watch (11 December 2026)
 
 Settings, Beat: Sensitivity 1 to 5 (3 = the update 35 tracker unchanged),

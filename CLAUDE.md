@@ -523,3 +523,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | Crew radio check on the Crew app, crew channel fix (update 37); visualizers 12.0% / 13.0% | 29.4% | 42.4% |
 | 2026-12-11 | Beat put back to update 35, crew radio stays awake (update 38); visualizers 12.0% / 12.9% | 28.7% | 42.4% |
 | 2026-12-11 | Settings, Beat: sensitivity, deep bass mic, keep time (update 39); visualizers 12.1% / 12.9% | 28.7% | 42.4% |
+| 2026-12-11 | Crew receive buffer 64 to 128 bytes, the real crew radio bug (update 40); visualizers 12.1% / 12.9% | 29.0% | 42.4% |

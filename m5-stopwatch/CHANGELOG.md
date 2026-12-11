@@ -15,6 +15,31 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 40 - 11 December 2026: the crew radio's real bug
+
+Guide: [guide-history/Party-Puck-Guide-update-40.pdf](guide-history/Party-Puck-Guide-update-40.pdf)
+
+With update 39 both watches showed "awake" on channel 1 and the radio
+confirmed every message went out, yet neither heard a single message, not
+even one it couldn't read. That pointed past the radio to the code that
+receives.
+
+**Fixed**
+- **Every watch threw away every crew message it heard.** The place a
+  received message is kept for a moment held 64 bytes, but the crew message
+  had grown to 94 bytes as features were added (crew message versions 3
+  and 4). Anything bigger than 64 bytes was dropped before it was even
+  counted, so the crew radio has never worked between real watches. The
+  simulator's pretend crew skipped that step, which is why it never
+  showed. It now holds 128 bytes, and the build refuses to compile if the
+  crew message ever outgrows it again. Something too big is now counted as
+  heard, so the radio check would show it.
+- Updates 37 and 38's fixes (the channel, and the radio dozing) were real
+  too and stay; all three had to be fixed for watches to hear each other.
+  Not tried on watches yet.
+
+---
+
 ## Update 39 - 11 December 2026: tune the beat yourself
 
 Guide: [guide-history/Party-Puck-Guide-update-39.pdf](guide-history/Party-Puck-Guide-update-39.pdf)

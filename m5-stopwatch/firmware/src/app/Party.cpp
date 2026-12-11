@@ -880,7 +880,7 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
   info_.radioUnreadable = radioUnreadable_;
   if (!crewRadio_) return;
 
-  uint8_t data[128], from[6];
+  uint8_t data[fx::kCrewPacketMax], from[6];
   int rssi = 0;
   for (int i = 0; i < 16; ++i) {
     const size_t n = platform::crewReceive(data, sizeof(data), from, &rssi);
