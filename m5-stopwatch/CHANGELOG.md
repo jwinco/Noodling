@@ -52,6 +52,9 @@ update 50.
 **Fixed**
 - At 14:14 the clock's sign (GATE B14, or TAP) no longer runs into the
   "tap for apps" hint for the first seconds.
+- The website's build step that adds the guides and build details (new in
+  update 45) ran in the firmware folder and couldn't find the PDFs, so the
+  site didn't publish; it runs from the top of the project now.
 
 ---
 

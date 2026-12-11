@@ -152,6 +152,7 @@ jobs:
       # Every installer page shows the latest guide and these build details
       # (update 45): when it was built, the update number, recent updates.
       - name: Add the guide and the build details
+        working-directory: .  # the repo's top, not firmware/ (the default above)
         run: |
           mkdir -p m5-stopwatch/web/guide
           cp m5-stopwatch/Party-Puck-Guide.pdf m5-stopwatch/TAP-Guide.pdf m5-stopwatch/web/guide/
