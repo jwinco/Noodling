@@ -15,6 +15,42 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 43 - 11 December 2026: every ChatGPT picture comes to life
+
+Guide: [guide-history/Party-Puck-Guide-update-43.pdf](guide-history/Party-Puck-Guide-update-43.pdf)
+
+The owner liked the photographic pieces ChatGPT made on its own branch and
+asked for the holiday ones suggested and everything else as living art.
+
+**New**
+- **Gallery**, a new menu group after Living Art: twelve pieces brought
+  to life on the beat by the Living Art engine: Iris (96), Skull (97),
+  Moon Jelly (98), Crystal Egg (99), Alien Glow (100), Obsidian (101),
+  Serpent (102), The Man (103), Flip Lighter (104), Honeybee (105),
+  Mirror Ball (106) and Grill Dog (107).
+- **Holiday**: Ornament (108, the red glass ball, given a brass cap and
+  thread, swinging gently) and Fireplace (109, the glowing logs, embers
+  flickering, sparks rising). Calm like Holly and Candle: no beat.
+- **For Molly**: Moon (110), Rose Petal (111), Orchid Petal (112) and
+  Teal Slate (113).
+- The Living Art engine has a calm mode (no microphone, slow light, a new
+  tint every 20 seconds) and an optional steady glow instead of the beat
+  (for Molly's coming meditation, 60 a minute).
+- ChatGPT's five artwork sheets are kept as received in
+  `art/originals/chatgpt-artwork-atlases-2026-12-09/`, the cut-out pieces
+  in `art/updated/gallery/`.
+- On the crew radio the new shows go out as the nearest shared show.
+
+**Changed**
+- Settings, Show in menu: the saved choices also make room for Gallery,
+  so hidden groups stay hidden.
+- The paintings take about 600 KB more of the watch's storage.
+
+**Fixed**
+- Nothing else.
+
+---
+
 ## Update 42 - 11 December 2026: Holiday, and a better Snowman Globe
 
 Guide: [guide-history/Party-Puck-Guide-update-42.pdf](guide-history/Party-Puck-Guide-update-42.pdf)

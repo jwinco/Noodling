@@ -9,6 +9,24 @@
 #include "patterns/art/assets/rose_bloom.h"
 #include "patterns/art/assets/sacred_lotus.h"
 #include "patterns/art/assets/the_burn.h"
+#include "patterns/art/assets/iris.h"
+#include "patterns/art/assets/skull.h"
+#include "patterns/art/assets/moon_jelly.h"
+#include "patterns/art/assets/crystal_egg.h"
+#include "patterns/art/assets/alien_glow.h"
+#include "patterns/art/assets/obsidian.h"
+#include "patterns/art/assets/serpent.h"
+#include "patterns/art/assets/the_man.h"
+#include "patterns/art/assets/flip_lighter.h"
+#include "patterns/art/assets/honeybee.h"
+#include "patterns/art/assets/mirror_ball.h"
+#include "patterns/art/assets/grill_dog.h"
+#include "patterns/art/assets/ornament.h"
+#include "patterns/art/assets/fireplace.h"
+#include "patterns/art/assets/moon.h"
+#include "patterns/art/assets/rose_petal.h"
+#include "patterns/art/assets/orchid_petal.h"
+#include "patterns/art/assets/teal_slate.h"
 
 namespace {
 
@@ -51,6 +69,63 @@ const ArtRecipe kLotus = {
     "Sacred Lotus", kArtSacredLotus, kArtSacredLotusSize, Flow::Outward, Sparks::Rise, 0.12f, 0.0f, 0.0f, 0.02f, 0.0f,
     0.0f, {AS_PAINTED, {1.1f, 0.9f, 1.12f}, {0.9f, 1.0f, 1.18f}, {1.15f, 1.0f, 0.88f}}, Warp::Ripple, 0.06f, 0.0f, 0.0f};
 
+// Update 43: pieces ChatGPT made on its own branch (artwork atlases, 9 December),
+// each cut out and set on black. The Holiday two are calm (no beat).
+const ArtRecipe kIris = {
+    "Iris", kArtIris, kArtIrisSize, Flow::Outward, Sparks::Radiate, 0.5f, 0.03f, 0.0f, 0.012f, 0.0f, 0.0f,
+    {AS_PAINTED, {0.88f, 1.02f, 1.2f}, {1.1f, 0.88f, 1.15f}, {0.9f, 1.1f, 1.05f}}, Warp::Ripple, 0.07f, 0.0f, 0.0f};
+const ArtRecipe kSkull = {
+    "Skull", kArtSkull, kArtSkullSize, Flow::Outward, Sparks::Drift, 0.1f, 0.0f, 0.0f, 0.015f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.15f, 0.95f, 0.85f}, {1.08f, 0.88f, 1.15f}, {1.15f, 1.02f, 0.85f}}, Warp::Roots, 4.0f, 0.0f, 0.0f};
+const ArtRecipe kMoonJelly = {
+    "Moon Jelly", kArtMoonJelly, kArtMoonJellySize, Flow::Downward, Sparks::Drift, 0.55f, 0.0f, 6.0f, 0.0f, 0.05f, 0.0f,
+    {AS_PAINTED, {0.88f, 1.02f, 1.2f}, {1.1f, 0.88f, 1.15f}, {0.9f, 1.1f, 1.05f}}, Warp::Tentacles, 10.0f, 0.0f, 0.0f};
+const ArtRecipe kCrystalEgg = {
+    "Crystal Egg", kArtCrystalEgg, kArtCrystalEggSize, Flow::Around, Sparks::Twinkle, 0.78f, 0.0f, 4.0f, 0.02f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.1f, 0.88f, 1.18f}, {0.88f, 1.02f, 1.2f}, {1.18f, 0.98f, 0.86f}}, Warp::Ripple, 0.03f, 0.0f, 0.0f};
+const ArtRecipe kAlienGlow = {
+    "Alien Glow", kArtAlienGlow, kArtAlienGlowSize, Flow::Outward, Sparks::Drift, 0.47f, 0.0f, 0.0f, 0.0f, 0.035f, 0.0f,
+    {AS_PAINTED, {0.88f, 1.02f, 1.2f}, {1.1f, 0.88f, 1.15f}, {0.9f, 1.1f, 1.05f}}, Warp::Ripple, 0.05f, 0.0f, 0.0f};
+const ArtRecipe kObsidian = {
+    "Obsidian", kArtObsidian, kArtObsidianSize, Flow::Around, Sparks::Twinkle, 0.75f, 0.04f, 0.0f, 0.015f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.1f, 0.88f, 1.18f}, {0.88f, 1.02f, 1.2f}, {1.18f, 0.98f, 0.86f}}, Warp::Ripple, 0.025f, 0.0f, 0.0f};
+const ArtRecipe kSerpent = {
+    "Serpent", kArtSerpent, kArtSerpentSize, Flow::Upward, Sparks::Drift, 0.5f, 0.0f, 0.0f, 0.01f, 0.0f, 0.0f,
+    {AS_PAINTED, {0.9f, 1.06f, 1.08f}, {0.86f, 1.02f, 1.18f}, {1.0f, 1.08f, 0.96f}}, Warp::Slither, 6.0f, 0.0f, 0.0f};
+const ArtRecipe kTheMan = {
+    "The Man", kArtTheMan, kArtTheManSize, Flow::Upward, Sparks::Rise, 0.07f, 0.0f, 0.0f, 0.01f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.15f, 0.95f, 0.85f}, {1.08f, 0.88f, 1.15f}, {1.15f, 1.02f, 0.85f}}, Warp::Flame, 4.0f, 0.0f, 0.2f};
+const ArtRecipe kFlipLighter = {
+    "Flip Lighter", kArtFlipLighter, kArtFlipLighterSize, Flow::Upward, Sparks::Rise, 0.08f, 0.0f, 0.0f, 0.01f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.1f, 0.88f, 1.18f}, {0.88f, 1.02f, 1.2f}, {1.18f, 0.98f, 0.86f}}, Warp::Flame, 3.0f, 0.0f, 0.15f};
+const ArtRecipe kHoneybee = {
+    "Honeybee", kArtHoneybee, kArtHoneybeeSize, Flow::Around, Sparks::Drift, 0.12f, 0.0f, 6.0f, 0.012f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.15f, 0.95f, 0.85f}, {1.08f, 0.88f, 1.15f}, {1.15f, 1.02f, 0.85f}}, Warp::Swing, 0.06f, 0.0f, 0.0f};
+const ArtRecipe kMirrorBall = {
+    "Mirror Ball", kArtMirrorBall, kArtMirrorBallSize, Flow::Around, Sparks::Twinkle, 0.83f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    {AS_PAINTED, {0.88f, 1.02f, 1.2f}, {1.1f, 0.88f, 1.15f}, {0.9f, 1.1f, 1.05f}}, Warp::Swing, 0.09f, 0.0f, 0.0f};
+const ArtRecipe kGrillDog = {
+    "Grill Dog", kArtGrillDog, kArtGrillDogSize, Flow::Outward, Sparks::Rise, 0.06f, 0.0f, 5.0f, 0.02f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.15f, 0.95f, 0.85f}, {1.08f, 0.88f, 1.15f}, {1.15f, 1.02f, 0.85f}}, Warp::Ripple, 0.03f, 0.0f, 0.0f};
+const ArtRecipe kOrnament = {
+    "Ornament", kArtOrnament, kArtOrnamentSize, Flow::Around, Sparks::Twinkle, 0.12f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.06f, 0.96f, 1.0f}, {0.96f, 1.0f, 1.08f}, {1.04f, 1.02f, 0.94f}}, Warp::Swing, 0.07f, 0.0f, 0.0f, true};
+const ArtRecipe kFireplace = {
+    "Fireplace", kArtFireplace, kArtFireplaceSize, Flow::Upward, Sparks::Rise, 0.07f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.15f, 0.95f, 0.85f}, {1.08f, 0.88f, 1.15f}, {1.15f, 1.02f, 0.85f}}, Warp::Flame, 3.0f, 0.0f, 0.3f, true};
+const ArtRecipe kMoon = {
+    "Moon", kArtMoon, kArtMoonSize, Flow::Around, Sparks::Twinkle, 0.6f, 0.015f, 0.0f, 0.012f, 0.0f, 0.0f,
+    {AS_PAINTED, {0.88f, 1.02f, 1.2f}, {1.1f, 0.88f, 1.15f}, {0.9f, 1.1f, 1.05f}}, Warp::Ripple, 0.02f, 0.0f, 0.0f};
+const ArtRecipe kRosePetal = {
+    "Rose Petal", kArtRosePetal, kArtRosePetalSize, Flow::Outward, Sparks::Drift, 0.95f, 0.0f, 6.0f, 0.012f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.06f, 0.96f, 1.0f}, {0.96f, 1.0f, 1.08f}, {1.04f, 1.02f, 0.94f}}, Warp::Swing, 0.08f, 0.0f, 0.0f};
+const ArtRecipe kOrchidPetal = {
+    "Orchid Petal", kArtOrchidPetal, kArtOrchidPetalSize, Flow::Outward, Sparks::Drift, 0.85f, 0.0f, 6.0f, 0.012f, 0.0f, 0.0f,
+    {AS_PAINTED, {1.06f, 0.96f, 1.0f}, {0.96f, 1.0f, 1.08f}, {1.04f, 1.02f, 0.94f}}, Warp::Swing, 0.08f, 0.0f, 0.0f};
+const ArtRecipe kTealSlate = {
+    "Teal Slate", kArtTealSlate, kArtTealSlateSize, Flow::Downward, Sparks::Drift, 0.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    {AS_PAINTED, {0.9f, 1.06f, 1.08f}, {0.86f, 1.02f, 1.18f}, {1.0f, 1.08f, 0.96f}}, Warp::Ripple, 0.04f, 0.0f, 0.0f};
+
 }  // namespace
 
 #ifndef TOTEM_VISUALIZERS_ONLY  // the paintings are only in the full build
@@ -64,3 +139,9 @@ ArtPattern paintedBurn(kBurn);
 ArtPattern paintedDiscoBall(kDiscoBall);
 ArtPattern sacredLotusArt(kLotus);
 #endif
+
+// Update 43's pieces, made in PSRAM by the registry (allPatterns()).
+const ArtRecipe& galleryRecipe(int i) {
+  static const ArtRecipe* const kAll[kGalleryPieces] = {&kIris, &kSkull, &kMoonJelly, &kCrystalEgg, &kAlienGlow, &kObsidian, &kSerpent, &kTheMan, &kFlipLighter, &kHoneybee, &kMirrorBall, &kGrillDog, &kOrnament, &kFireplace, &kMoon, &kRosePetal, &kOrchidPetal, &kTealSlate};
+  return *kAll[i];
+}

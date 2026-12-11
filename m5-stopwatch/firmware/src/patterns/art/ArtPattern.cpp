@@ -109,6 +109,8 @@ void ArtPattern::begin(int width, int height) {
   time_ = 0.0f;
   drift_ = 0.0f;
   for (float& w : waves_) w = 9.0f;
+  calmPhase_ = 0.0f;
+  calmCount_ = 0;
   for (int c = 0; c < 3; ++c) tint_[c] = recipe_.tints[0][c];
   for (Spark& s : sparks_) s.life = 0.0f;
   seed_ = 2246822519u;
@@ -460,18 +462,39 @@ void ArtPattern::drawSparks(M5Canvas& canvas, float pulse) {
 }
 
 void ArtPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
-  beat_.update(frame.dt, frame.audio);
   const float dt = frame.dt < 0.1f ? frame.dt : 0.1f;
   time_ += dt;
-  drift_ += dt / 7.0f;  // the slow wave, one crossing every seven seconds
+  drift_ += dt / (recipe_.calm ? 11.0f : 7.0f);  // the slow wave
   for (float& w : waves_) w += dt;
-  if (beat_.beat()) {
+  bool beat = false;
+  float pulse = 0.0f, energy = 0.0f;
+  int count = 0;
+  if (recipe_.calm) {
+    calmPhase_ += dt;
+    if (recipe_.pulseEvery > 0.0f && calmPhase_ >= recipe_.pulseEvery) {
+      calmPhase_ -= recipe_.pulseEvery;
+      beat = true;
+      ++calmCount_;
+    }
+    if (recipe_.pulseEvery > 0.0f) {
+      // A breath of light: up quickly, fading over most of the second.
+      const float k = calmPhase_ / recipe_.pulseEvery;
+      pulse = 0.55f * (k < 0.12f ? k / 0.12f : std::exp(-(k - 0.12f) * 3.5f));
+    }
+    energy = 0.15f;
+    count = static_cast<int>(time_ / 20.0f) * 16;  // a new tint every 20 s
+  } else {
+    beat_.update(frame.dt, frame.audio);
+    beat = beat_.beat();
+    pulse = beat_.pulse();
+    energy = beat_.energy();
+    count = static_cast<int>(beat_.count());
+  }
+  if (beat) {
     for (int i = kWaves - 1; i > 0; --i) waves_[i] = waves_[i - 1];
     waves_[0] = 0.0f;
   }
-  const float pulse = beat_.pulse();
-  const float energy = beat_.energy();
-  const float* target = recipe_.tints[(beat_.count() / 16) % 4];
+  const float* target = recipe_.tints[(count / 16) % 4];
   for (int c = 0; c < 3; ++c) easing::toward(tint_[c], target[c], dt, 1.5f);
 
   if (!ready_) {

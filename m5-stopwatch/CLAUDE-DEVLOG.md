@@ -4,6 +4,11 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 43: ChatGPT's atlases cut into 18 pieces (bounding box of pixels
+  above 18 in each grid cell, scaled so the half-diagonal is 205 px, on
+  black). The winter sheet's cells overlap a little at row edges; the two
+  used (bauble, logs) were clean. 18 ArtPattern globals cost 4.4 KB of
+  internal RAM; made through the registry's `made<>` they live in PSRAM.
 - Update 42: why the Snowman Globe felt wrong next to Snow Globe Rave. In
   the Snowman's model every flake's speed was eased toward one shared swirl
   field, so neighbouring flakes travelled together in ribbons along its

@@ -43,12 +43,13 @@ constexpr char kStartLastKey[] = "startLast";
 constexpr char kLastAppKey[] = "lastApp";
 constexpr char kHiddenKey[] = "hideCats3";  // the menu groups hidden from home, one bit each
 // Update 42 put Holiday first, so the bits saved under "hideCats2" all move
-// up one place. Before update 36 they were kept under "hideCats", with
+// up one place, and update 43 added Gallery after Living Art. Before update 36 they were kept under "hideCats", with
 // ChatGPT's Takes as the 7th group (bit 6); it left the menu then, so the
 // bits after it moved down one place.
 constexpr char kPreviousHiddenKey[] = "hideCats2";
 constexpr char kOldHiddenKey[] = "hideCats";
 constexpr int kRemovedCategory = 6;
+constexpr int kGalleryCategory = 7;  // update 43, after Living Art
 
 // Holding A and B together this long asks the crew for help, or cancels it.
 constexpr float kHelpHold = 2.0f;
@@ -125,6 +126,8 @@ bool App::begin() {
       previous = below | ((old >> (kRemovedCategory + 1)) << kRemovedCategory);
     }
     hiddenCats_ = previous << 1;  // Holiday, now first, starts shown
+    // Gallery (update 43) came in as the 8th group, after Living Art.
+    hiddenCats_ = (hiddenCats_ & ((1 << kGalleryCategory) - 1)) | ((hiddenCats_ >> kGalleryCategory) << (kGalleryCategory + 1));
     platform::saveSetting(kHiddenKey, hiddenCats_);
   }
   const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));

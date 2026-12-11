@@ -10,6 +10,13 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 43: your atlas pieces as living art (11 December 2026)
+
+The owner asked for your photographic atlas pieces (from your branch,
+commit 629f184) to become living art here: patterns 96 to 113 in our
+numbering (Gallery, Holiday, For Molly). Your sheets are kept as received
+in `art/originals/chatgpt-artwork-atlases-2026-12-09/` with credit.
+
 ## Update 42: Holiday, Snowman Globe physics (11 December 2026)
 
 New patterns 94 Holly and 95 Candle in a Holiday group (first in our home

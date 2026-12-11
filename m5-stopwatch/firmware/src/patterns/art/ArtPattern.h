@@ -55,13 +55,19 @@ struct ArtRecipe {
   float warpAmount;    // how far: pixels for sways, a share for Ripple, radians for Swing
   float centerY;       // height of the eye's centre, as a share of the screen
   float flicker;       // a fire's flicker in the bright parts (0 = none)
+  // Calm (update 42): no microphone, no beat. The light drifts slowly and
+  // the tints change every 20 seconds, for the Holiday paintings. With
+  // `pulseEvery` set, a soft glow comes on that often instead of on the
+  // beat (Molly's meditation: 1.0 s, 60 a minute).
+  bool calm = false;
+  float pulseEvery = 0.0f;
 };
 
 class ArtPattern : public Pattern {
  public:
   explicit ArtPattern(const ArtRecipe& recipe) : recipe_(recipe) {}
   const char* name() const override { return recipe_.name; }
-  bool usesAudio() const override { return true; }
+  bool usesAudio() const override { return !recipe_.calm; }
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 
@@ -86,6 +92,8 @@ class ArtPattern : public Pattern {
   float waves_[kWaves] = {9.0f, 9.0f, 9.0f, 9.0f};  // seconds since each recent beat
   float drift_ = 0.0f;                               // the slow wave in quiet music
   float tint_[3] = {1.0f, 1.0f, 1.0f};
+  float calmPhase_ = 0.0f;  // seconds since the last calm glow
+  int calmCount_ = 0;
   // Shared by every Living Art show (only one shows at a time): internal
   // memory on the watch is tight.
   static Spark sparks_[kSparks];

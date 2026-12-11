@@ -14,3 +14,7 @@ extern ArtPattern paintedKundalini;
 extern ArtPattern paintedBurn;
 extern ArtPattern paintedDiscoBall;
 extern ArtPattern sacredLotusArt;
+// Update 43: ChatGPT's artwork atlases, each piece on its own, in pattern
+// order 96 to 113. The registry makes their patterns in PSRAM.
+constexpr int kGalleryPieces = 18;
+const ArtRecipe& galleryRecipe(int i);

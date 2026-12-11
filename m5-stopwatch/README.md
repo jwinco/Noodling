@@ -97,6 +97,10 @@ but more gently, and keep flowing in quiet music.
 | 79 | [Bardo](previews/for-molly/79-bardo.gif) | Inspired by The Bardo card from the Wild Unknown Archetypes deck (an original drawing, not the card's art): a watercolour eye in blue, green and gold round a mirror-black pupil, ringed by turning skulls. Each beat the iris breathes and a light runs round the skulls, lighting their eyes. Full Party Puck build only. |
 | 80 | [Faultline](previews/for-molly/80-faultline.gif) | Inspired by The Faultline card from the same deck: pale stipple stone split by a branching crack. Each beat pours light down the crack, in rose gold, violet, teal and rose. A new crack each time. Full Party Puck build only. |
 | 81 | [Living Faultline](previews/for-molly/81-living-faultline.gif) | The same stone with a crack that lives, spreading side cracks right across the stone: it glows all along, grows a step on each beat, swells wider on the beat and narrows between, rests at the edge, then heals back and a new crack begins. Full Party Puck build only. |
+| 110 | [Moon](previews/for-molly/110-moon.gif) | A full moon turning very slowly, stars twinkling round it, light swelling gently on the beat (update 43, from ChatGPT's artwork). |
+| 111 | [Rose Petal](previews/for-molly/111-rose-petal.gif) | A single velvet rose petal floating and swaying, pink sparks drifting (update 43). |
+| 112 | [Orchid Petal](previews/for-molly/112-orchid-petal.gif) | A pink orchid petal floating and swaying (update 43). |
+| 113 | [Teal Slate](previews/for-molly/113-teal-slate.gif) | Teal slate filling the circle, light rippling across it like water (update 43). |
 
 The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
 frame rate. Healing Aura's touch can't show in a preview.
@@ -200,6 +204,9 @@ move.
 | 94 | [Holly](previews/holiday/94-holly.gif) | A sprig of holly: four waxy, spiny leaves and glossy red berries. The light drifts slowly so the shine slides over the leaves, each leaf trembles on its own, the berries swing a touch behind the sprig, and now and then one catches the light. Tilt or move the watch and it sways. |
 | 95 | [Candle](previews/holiday/95-candle.gif) | A cream pillar candle. The flame flickers, stays upright when you tilt the watch and trails when you move; now and then a draught makes it dance. Warm light glows through the wax near the top, the melted pool reflects the flame, and every so often a new drip runs down the side. |
 
+| 108 | [Ornament](previews/holiday/108-ornament.gif) | A red glass ornament on a brass cap and thread, swinging gently, light drifting over it and sparkles twinkling (update 43, from ChatGPT's winter artwork). |
+| 109 | [Fireplace](previews/holiday/109-fireplace.gif) | Two glowing logs; the embers flicker and sparks rise (update 43, from ChatGPT's winter artwork). |
+
 More are on the way from paintings (frosted window, poinsettia, pine and
 snow, an ornament, a wreath, cocoa, gingerbread): see
 [art/originals/holiday/](art/originals/holiday/README.md).
@@ -297,6 +304,25 @@ every sixteen beats and sparks drift on top. The originals are in
 | ![Painted Burn](previews/living-art/89-painted-burn.gif) | ![Painted Disco Ball](previews/living-art/90-painted-disco-ball.gif) | ![Sacred Lotus](previews/living-art/91-sacred-lotus.gif) |
 | **89 Painted Burn**: the flames waver and lick upward, surging on the beat; embers rise. | **90 Painted Disco Ball**: swings gently from its top as light sweeps round it; star glints twinkle on the beat. | **91 Sacred Lotus**: glows from its heart out, a ripple running through the petals on the beat; motes of light rise. |
 
+### Gallery
+
+More living art (update 43): twelve photographic pieces ChatGPT made on its own branch, each cut out, set on black and brought to life by the Living Art engine. They react to the beat.
+
+| # | Show | What it does |
+|---|---|---|
+| 96 | [Iris](previews/gallery/96-iris.gif) | A blue-green iris; it turns slowly and the pupil opens on each beat as a ripple runs out. |
+| 97 | [Skull](previews/gallery/97-skull.gif) | An old bone skull; the jaw sways and light rises through it on the kick. |
+| 98 | [Moon Jelly](previews/gallery/98-moon-jelly.gif) | A glowing moon jellyfish; the bell squeezes on the beat and its frilled edge drifts. |
+| 99 | [Crystal Egg](previews/gallery/99-crystal-egg.gif) | A purple and teal crystal egg; light runs round it and sparkles twinkle. |
+| 100 | [Alien Glow](previews/gallery/100-alien-glow.gif) | A soft, furry glowing dome that breathes on the beat. |
+| 101 | [Obsidian](previews/gallery/101-obsidian.gif) | A rough purple obsidian stone turning slowly, light catching its edges. |
+| 102 | [Serpent](previews/gallery/102-serpent.gif) | A glowing serpent head; waves slither through it. |
+| 103 | [The Man](previews/gallery/103-the-man.gif) | A carved wooden effigy, arms raised; it flickers like flame and embers rise. |
+| 104 | [Flip Lighter](previews/gallery/104-flip-lighter.gif) | An open purple flip lighter; the top flickers and sparks rise. |
+| 105 | [Honeybee](previews/gallery/105-honeybee.gif) | A honeybee hovering and swaying, golden pollen drifting. |
+| 106 | [Mirror Ball](previews/gallery/106-mirror-ball.gif) | A purple and teal mirror ball swinging gently, its tiles twinkling. |
+| 107 | [Grill Dog](previews/gallery/107-grill-dog.gif) | A grilled hot dog in its bun, bobbing, light rippling out on the kick. |
+
 ### ChatGPT's Takes (no longer in the menu)
 
 ChatGPT's own code, added so it could be compared with Claude's. The owner
@@ -329,12 +355,13 @@ clock; Settings can make it start on the last app instead.
 | Group | What's in it |
 |---|---|
 | Clock | Time and date |
-| Holiday | Holly, Candle: quiet and realistic, no beat |
+| Holiday | Holly, Candle, Ornament, Fireplace: quiet and realistic, no beat |
 | Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
 | Naughty Lights | The Rampage light shows: Ho Ho Ho's (76), Leg Lamp (77), then 58 to 69 |
 | Beat Shows | Patterns 9 to 15 |
 | Just for Fun | The Burn, Banana, Hot Dog, Eye |
-| For Molly | Patterns 16 to 25 |
+| For Molly | Patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Rose Petal, Orchid Petal, Teal Slate |
+| Gallery | More living art from ChatGPT's photographic pieces (96 to 107) |
 | Justin's Originals | Patterns 0 to 8 |
 | Crew | Crew (radar and sync), Find, Messages, If Lost |
 | Swarm | Everything the whole crew does together: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |

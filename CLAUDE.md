@@ -306,7 +306,13 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   firewood, globe, peppermint, knit, Santa's belt, reindeer, Santa; plus
   eye, skull, jellyfish, egg, alien, rose petal, obsidian, serpent,
   effigy, lighter, bee, disco ball, moon, orchid petal, hot dog, slate):
-  only bring them in when the owner picks them.
+  only bring them in when the owner picks them. Update 43: the owner chose
+  the bauble and logs for Holiday (Ornament 108, Fireplace 109, calm) and
+  everything non-holiday as living art: Gallery 96 to 107 (beat), and
+  Moon, Rose Petal, Orchid Petal, Teal Slate 110 to 113 for Molly. Their
+  recipes are `galleryRecipe(i)` in `ArtShows.cpp`, made in PSRAM by the
+  registry (globals cost 4 KB of internal RAM). `ArtRecipe::calm` (no mic)
+  and `pulseEvery` (a timed glow, 1.0 s for Molly's meditation).
 - **New Year's Eve** (update 21): the New Year app (78, Festival,
   `src/patterns/newyear/`) counts down to midnight on 1 January from the
   watch's clock, then celebrates for the first hour (`fx/newyear.h`,
@@ -544,3 +550,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | Crew receive buffer 64 to 128 bytes, the real crew radio bug (update 40); visualizers 12.1% / 12.9% | 29.0% | 42.4% |
 | 2026-12-11 | Tap to stop a SHOUT (update 41); visualizers 12.1% / 12.9% | 29.0% | 42.4% |
 | 2026-12-11 | Holiday (Holly, Candle), Snowman Globe physics (update 42); visualizers 12.1% / 12.9% | 29.0% | 42.6% |
+| 2026-12-11 | Gallery and 18 living art pieces from ChatGPT's atlases (update 43); visualizers 12.1% / 12.9% | 29.2% | 51.8% |

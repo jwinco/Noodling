@@ -108,7 +108,7 @@ Under **Wellness**. They're calm on purpose and ignore the music.
 
 ## Holiday
 
-First in the home menu: **Holly** and **Candle**, quiet, realistic pieces
+First in the home menu: **Holly**, **Candle**, **Ornament** and **Fireplace**, quiet, realistic pieces
 for a work party or a family dinner. They don't follow the music; they drift
 slowly and sway a little when you move.
 

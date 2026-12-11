@@ -185,6 +185,24 @@ const std::vector<Pattern*>& allPatterns() {
   static SnowmanGlobePattern& snowmanGlobe = made<SnowmanGlobePattern>();
   static HollyPattern& holly = made<HollyPattern>();
   static CandlePattern& candle = made<CandlePattern>();
+  static ArtPattern& irisArt = made<ArtPattern>(galleryRecipe(0));
+  static ArtPattern& skullArt = made<ArtPattern>(galleryRecipe(1));
+  static ArtPattern& moonJellyArt = made<ArtPattern>(galleryRecipe(2));
+  static ArtPattern& crystalEggArt = made<ArtPattern>(galleryRecipe(3));
+  static ArtPattern& alienGlowArt = made<ArtPattern>(galleryRecipe(4));
+  static ArtPattern& obsidianArt = made<ArtPattern>(galleryRecipe(5));
+  static ArtPattern& serpentArt = made<ArtPattern>(galleryRecipe(6));
+  static ArtPattern& theManArt = made<ArtPattern>(galleryRecipe(7));
+  static ArtPattern& flipLighterArt = made<ArtPattern>(galleryRecipe(8));
+  static ArtPattern& honeybeeArt = made<ArtPattern>(galleryRecipe(9));
+  static ArtPattern& mirrorBallArt = made<ArtPattern>(galleryRecipe(10));
+  static ArtPattern& grillDogArt = made<ArtPattern>(galleryRecipe(11));
+  static ArtPattern& ornamentArt = made<ArtPattern>(galleryRecipe(12));
+  static ArtPattern& fireplaceArt = made<ArtPattern>(galleryRecipe(13));
+  static ArtPattern& moonArt = made<ArtPattern>(galleryRecipe(14));
+  static ArtPattern& rosePetalArt = made<ArtPattern>(galleryRecipe(15));
+  static ArtPattern& orchidPetalArt = made<ArtPattern>(galleryRecipe(16));
+  static ArtPattern& tealSlateArt = made<ArtPattern>(galleryRecipe(17));
 
   static const std::vector<Pattern*> patterns = {
       &orbits,
@@ -283,6 +301,24 @@ const std::vector<Pattern*>& allPatterns() {
       &snowmanGlobe,
       &holly,
       &candle,
+      &irisArt,
+      &skullArt,
+      &moonJellyArt,
+      &crystalEggArt,
+      &alienGlowArt,
+      &obsidianArt,
+      &serpentArt,
+      &theManArt,
+      &flipLighterArt,
+      &honeybeeArt,
+      &mirrorBallArt,
+      &grillDogArt,
+      &ornamentArt,
+      &fireplaceArt,
+      &moonArt,
+      &rosePetalArt,
+      &orchidPetalArt,
+      &tealSlateArt,
   };
   return patterns;
 #endif
@@ -292,13 +328,14 @@ const std::vector<Pattern*>& allPatterns() {
 // below MenuScreen::kMaxItems - 2 (22); the longest category must fit too.
 const std::vector<Category>& allCategories() {
   static const std::vector<Category> categories = {
-      {"Holiday", "Quiet and classy, for any party", 0.02f, {94, 95}},
+      {"Holiday", "Quiet and classy, for any party", 0.02f, {94, 95, 108, 109}},
       {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},
       {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
       {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
       {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
-      {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81}},
+      {"For Molly", "Roses, moons, lotuses", 0.93f, {16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81, 110, 111, 112, 113}},
       {"Living Art", "Paintings that dance", 0.8f, {83, 84, 85, 86, 87, 88, 89, 90, 91}},
+      {"Gallery", "More living art: eye, jelly, bee...", 0.58f, {96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107}},
       // ChatGPT's Takes (82, Bardo Reimagined) left the menu in update 36, at
       // the owner's request; its code stays. App moves the saved "Show in
       // menu" bits to match (kRemovedCategory).
@@ -317,8 +354,11 @@ const std::vector<Category>& allCategories() {
 size_t crewPatternId(size_t local) {
   // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Gizmoth (was Dusty), 93 Snowman Globe (as
   // Justin's Tumble, whose squares swirl like snow when shaken), 94 Holly (as Light Strand),
-  // 95 Candle (as Yule Log Inferno).
-  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7, 62, 60};
+  // 95 Candle (as Yule Log Inferno), then update 43's living art: 96 to 107 the
+  // Gallery, 108 Ornament, 109 Fireplace, 110 to 113 Molly's (Moon, Rose Petal,
+  // Orchid Petal, Teal Slate).
+  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7, 62, 60,
+                                        10, 30, 13, 12, 5, 11, 9, 26, 26, 0, 2, 28, 59, 60, 17, 18, 22, 19};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;
