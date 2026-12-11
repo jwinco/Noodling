@@ -192,6 +192,8 @@ CrewRadioStats crewStats() {
   stats.on = crewOn;
   stats.channel = crewOn ? 1 : 0;
   stats.sent = simSent;
+  stats.out = simSent;
+  stats.awake = crewOn;
   stats.heard = simHeard;
   return stats;
 }

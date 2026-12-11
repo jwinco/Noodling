@@ -521,3 +521,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | Gizmoth's voice (update 35); visualizers 12.0% / 12.9% | 28.7% | 42.3% |
 | 2026-12-11 | A steadier beat: beat clock, codec bass filter, ChatGPT's Takes off the menu (update 36); visualizers 12.0% / 13.0% | 29.4% | 42.4% |
 | 2026-12-11 | Crew radio check on the Crew app, crew channel fix (update 37); visualizers 12.0% / 13.0% | 29.4% | 42.4% |
+| 2026-12-11 | Crew radio stays awake: no Wi-Fi power saving (update 38); visualizers 12.0% / 13.0% | 29.4% | 42.4% |

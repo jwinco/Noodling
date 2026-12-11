@@ -173,6 +173,8 @@ struct CrewRadioStats {
   uint32_t sent = 0;
   uint32_t failed = 0;
   uint32_t heard = 0;
+  uint32_t out = 0;     // of those sent, how many the radio says went on the air
+  bool awake = false;   // listening all the time, not dozing to save power
 };
 CrewRadioStats crewStats();
 // One message heard since the last call, oldest first: copies up to `size`

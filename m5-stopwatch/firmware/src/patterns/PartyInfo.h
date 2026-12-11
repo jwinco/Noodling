@@ -41,6 +41,8 @@ struct PartyInfo {
   int radioChannel = 0;
   uint32_t radioSent = 0;
   uint32_t radioFailed = 0;
+  uint32_t radioOut = 0;     // sent messages the radio put on the air
+  bool radioAwake = false;   // listening all the time (not dozing)
   uint32_t radioHeard = 0;
   uint32_t radioOtherCrews = 0;
   uint32_t radioUnreadable = 0;

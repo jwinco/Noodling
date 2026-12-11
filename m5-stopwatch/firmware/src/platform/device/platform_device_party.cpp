@@ -41,18 +41,42 @@ void keepCrewChannel() {
   esp_wifi_set_channel(kCrewChannel, WIFI_SECOND_CHAN_NONE);
 }
 
+// Keeps the radio listening. Arduino switches Wi-Fi power saving on each time
+// the radio starts (WiFi.getSleep() is on by default), and on this chip power
+// saving goes on even with no network joined, so the radio dozes and misses
+// the crew's messages while still sending its own: update 37 found both
+// watches sending hundreds of messages and hearing none. With Bluetooth on the
+// chip refuses "never doze", so ESP-NOW is then told to stay awake for its
+// whole wake window instead.
+bool awake = false;
+void keepListening() {
+  if (!WiFi.STA.started()) return;
+  wifi_ps_type_t ps = WIFI_PS_MIN_MODEM;
+  if (esp_wifi_get_ps(&ps) == ESP_OK && ps == WIFI_PS_NONE) {
+    awake = true;
+    return;
+  }
+  awake = esp_wifi_set_ps(WIFI_PS_NONE) == ESP_OK;
+  if (!awake && crewOn) {
+    esp_wifi_connectionless_module_set_wake_interval(100);
+    esp_now_set_wake_window(65535);
+  }
+}
+
 void radioUpdate() {
   if (crewOn || wifiWanted) {
     if (WiFi.getMode() != WIFI_STA) {
       WiFi.persistent(false);  // never keep a network in flash to rejoin later
+      WiFi.setSleep(false);    // so Arduino doesn't turn power saving on at start
       WiFi.mode(WIFI_STA);
-      // Hear the crew between beacons. With Bluetooth on the chip insists on
-      // its modem sleep, and this is refused; the crew still gets through.
-      esp_wifi_set_ps(WIFI_PS_NONE);
+      // ESP-NOW and the channel need the radio started; it takes a moment.
+      for (int i = 0; i < 50 && !WiFi.STA.started(); ++i) delay(10);
     }
+    keepListening();
     keepCrewChannel();
   } else if (WiFi.getMode() != WIFI_OFF) {
     WiFi.mode(WIFI_OFF);
+    awake = false;
   }
 }
 
@@ -67,6 +91,7 @@ constexpr int kPackets = 16;
 Packet packets[kPackets];
 int packetHead = 0, packetCount = 0;
 uint32_t packetsHeard = 0, packetsSent = 0, sendsFailed = 0;
+volatile uint32_t packetsOut = 0;  // the radio reports each one it put on the air
 uint32_t lastChannelCheck = 0;
 portMUX_TYPE packetLock = portMUX_INITIALIZER_UNLOCKED;
 const uint8_t kBroadcast[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
@@ -87,6 +112,11 @@ void onCrewPacket(const esp_now_recv_info_t* info, const uint8_t* data, int leng
     packetHead = (packetHead + 1) % kPackets;  // the oldest makes way
   }
   portEXIT_CRITICAL(&packetLock);
+}
+
+// Runs on the Wi-Fi task once the radio has sent (or failed to send) a message.
+void onCrewSent(const esp_now_send_info_t*, esp_now_send_status_t status) {
+  if (status == ESP_NOW_SEND_SUCCESS) packetsOut = packetsOut + 1;
 }
 
 // ------------------------------------------------------------ phone link ---
@@ -179,7 +209,10 @@ bool crewStart() {
     return false;
   }
   esp_now_register_recv_cb(onCrewPacket);
+  esp_now_register_send_cb(onCrewSent);
   packetsHeard = packetsSent = sendsFailed = 0;
+  packetsOut = 0;
+  keepListening();
   esp_now_peer_info_t peer = {};
   std::memcpy(peer.peer_addr, kBroadcast, 6);
   peer.channel = 0;  // whatever channel the radio is on
@@ -202,6 +235,7 @@ void crewSend(const uint8_t* data, size_t size) {
   // About once a second: check nothing has moved the radio off the channel.
   if (millis() - lastChannelCheck >= 1000) {
     lastChannelCheck = millis();
+    keepListening();
     keepCrewChannel();
   }
   if (esp_now_send(kBroadcast, data, size) == ESP_OK) {
@@ -221,6 +255,8 @@ CrewRadioStats crewStats() {
   }
   stats.sent = packetsSent;
   stats.failed = sendsFailed;
+  stats.out = packetsOut;
+  stats.awake = awake;
   portENTER_CRITICAL(&packetLock);
   stats.heard = packetsHeard;
   portEXIT_CRITICAL(&packetLock);

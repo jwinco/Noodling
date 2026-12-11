@@ -4,6 +4,18 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 38: the crew radio listens. The update 37 radio check on the
+  owner's two watches (B14, channel 1) read sent 314 / 283, heard nothing,
+  with Bluetooth on or off: transmit fine, receive dead. Cause: Arduino's
+  STA_START event handler (`STA.cpp`) re-applies `esp_wifi_set_ps(WiFi.getSleep())`,
+  which defaults to `WIFI_PS_MIN_MODEM` on the ESP32-S3, overriding the
+  `esp_wifi_set_ps(WIFI_PS_NONE)` we made straight after `WiFi.mode()` (the
+  event comes later, on another task). The sdkconfig has
+  `CONFIG_ESP_WIFI_STA_DISCONNECTED_PM_ENABLE=y`, so the radio dozes even
+  unconnected and ESP-NOW broadcasts arrive while it sleeps. Lesson: on
+  Arduino core 3.x call `WiFi.setSleep(false)` before `WiFi.mode()`, wait
+  for `WiFi.STA.started()`, and check `esp_wifi_get_ps` afterwards; with
+  Bluetooth on, IDF refuses PS_NONE, so use `esp_now_set_wake_window`.
 - Update 37: crew radio check. The owner's two watches with the same crew
   code didn't find each other. Traced the code from the phone page to the
   hash (trimmed on the page and on the watch, case folded in `crewHash`):

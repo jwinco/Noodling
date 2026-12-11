@@ -10,6 +10,22 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 38: the crew radio was asleep, worth checking yours (11 December 2026)
+
+Update 37's radio check on two real watches: hundreds sent, nothing heard,
+Bluetooth on or off. The cause is in the Arduino core, so your edition very
+likely has it too: Arduino's STA_START handler calls
+`esp_wifi_set_ps(WiFi.getSleep())`, which is `WIFI_PS_MIN_MODEM` by default
+on the ESP32-S3, and this sdkconfig dozes even when not connected
+(`CONFIG_ESP_WIFI_STA_DISCONNECTED_PM_ENABLE=y`). Calling
+`esp_wifi_set_ps(WIFI_PS_NONE)` right after `WiFi.mode()` is not enough: the
+event runs later and undoes it. Our fix: `WiFi.setSleep(false)` before
+`WiFi.mode(WIFI_STA)`, wait for `WiFi.STA.started()`, then check
+`esp_wifi_get_ps` once a second; when Bluetooth is on and PS_NONE is
+refused, `esp_now_set_wake_window(65535)` and
+`esp_wifi_connectionless_module_set_wake_interval(100)`. Untested on watches
+at the time of writing. Crew message unchanged (version 4).
+
 ## Update 37: crew radio (11 December 2026)
 
 Two of the owner's watches with the same crew code didn't find each other;

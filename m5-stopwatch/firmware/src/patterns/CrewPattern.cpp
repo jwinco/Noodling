@@ -120,11 +120,13 @@ void CrewPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     if (!party.radioOn) {
       std::snprintf(line, sizeof(line), "Radio is off");
     } else if (party.radioFailed > 0) {
-      std::snprintf(line, sizeof(line), "Radio ch %d: sent %lu, %lu failed", party.radioChannel,
-                    static_cast<unsigned long>(party.radioSent), static_cast<unsigned long>(party.radioFailed));
+      std::snprintf(line, sizeof(line), "Ch %d - sent %lu, out %lu, %lu failed", party.radioChannel,
+                    static_cast<unsigned long>(party.radioSent), static_cast<unsigned long>(party.radioOut),
+                    static_cast<unsigned long>(party.radioFailed));
     } else {
-      std::snprintf(line, sizeof(line), "Radio ch %d: sent %lu", party.radioChannel,
-                    static_cast<unsigned long>(party.radioSent));
+      std::snprintf(line, sizeof(line), "Ch %d - sent %lu, out %lu - %s", party.radioChannel,
+                    static_cast<unsigned long>(party.radioSent), static_cast<unsigned long>(party.radioOut),
+                    party.radioAwake ? "awake" : "dozing");
     }
     canvas.drawString(line, static_cast<int>(cx), static_cast<int>(cy + R * 0.34f));
     uint16_t verdictColor = hsv(0.12f, 0.6f, 0.95f);

@@ -840,6 +840,8 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
   info_.radioChannel = stats.channel;
   info_.radioSent = stats.sent;
   info_.radioFailed = stats.failed;
+  info_.radioOut = stats.out;
+  info_.radioAwake = stats.awake;
   info_.radioHeard = stats.heard;
   info_.radioOtherCrews = radioOtherCrews_;
   info_.radioUnreadable = radioUnreadable_;

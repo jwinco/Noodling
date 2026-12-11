@@ -15,6 +15,37 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 38 - 11 December 2026: the crew radio listens
+
+Guide: [guide-history/Party-Puck-Guide-update-38.pdf](guide-history/Party-Puck-Guide-update-38.pdf)
+
+The radio check from update 37 showed what was wrong: both watches (Molly's
+and John's, crew code B14, channel 1) had sent hundreds of messages and
+heard none, with Bluetooth on or off. So sending worked and listening
+didn't.
+
+**Fixed**
+- **The crew radio slept through the other watches.** The Arduino software
+  under the firmware turns on Wi-Fi power saving every time the radio
+  starts, and on this watch's chip power saving applies even when it isn't
+  joined to any network. The radio then dozes most of the time: sending
+  wakes it, so its own messages went out, but it was asleep whenever
+  another watch spoke. The firmware now asks for no power saving before the
+  radio starts, waits for the radio to be ready before setting up the crew
+  link, and checks about once a second that it is still awake. When
+  Bluetooth is on (the phone link), the chip won't switch power saving off
+  completely, so the crew link is then told to stay awake to listen.
+  Not tried on watches yet.
+
+**Changed**
+- The radio check's second line now reads like "Ch 1 - sent 314, out 314 -
+  awake": "out" counts the messages the radio says actually went on the
+  air, and "awake" or "dozing" says whether it is listening all the time.
+  It uses a little more battery while the crew radio is on (Crew sync or
+  Crew messages); turn both off in Settings, Features, to save it.
+
+---
+
 ## Update 37 - 11 December 2026: crew radio check
 
 Guide: [guide-history/Party-Puck-Guide-update-37.pdf](guide-history/Party-Puck-Guide-update-37.pdf)
