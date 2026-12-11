@@ -494,6 +494,8 @@ void playSound(const int8_t* samples, size_t count, uint32_t sampleRate, uint8_t
 
 void writeSoundTrackNow() { writeSoundTrack(); }
 
+void setDeepBass(bool) {}  // the computer's microphone has no such filter
+
 bool soundPlaying() { return speakerDevice != 0 && SDL_GetQueuedAudioSize(speakerDevice) > 0; }
 
 size_t micRead(int16_t* samples, size_t maxSamples) {

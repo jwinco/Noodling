@@ -447,6 +447,13 @@ needs to sync to a DJ instead of listening.
   finder: his shows follow loudness and bands. `tools/record-video.sh` puts
   the drum loop under each frame, so timing can be checked by ear
   (`previews/beat-timing/`).
+  **Settings, Beat** (update 39) is how the beat gets tuned now, on the
+  watch by the owner: Sensitivity 1 to 5 (`fx::beatTuning()`, read by every
+  tracker; `fx::beatThresholds()`, 3 = the numbers above), Deep bass mic
+  (`platform::setDeepBass`, the codec 0x6A write, off by default) and Keep
+  time (fills missed kicks once steady, off by default). `Party` loads and
+  saves them ("beatSens", "deepBass", "keepTime"). The visualizers build
+  has no Settings and stays on 3 with both off.
 - The screen is OLED, so black is truly off (Justin's first rave test,
   December 2026). A pattern that keeps a pure black background and doesn't
   fill the whole screen makes the round edge vanish: the shapes look like
@@ -514,3 +521,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | A steadier beat: beat clock, codec bass filter, ChatGPT's Takes off the menu (update 36); visualizers 12.0% / 13.0% | 29.4% | 42.4% |
 | 2026-12-11 | Crew radio check on the Crew app, crew channel fix (update 37); visualizers 12.0% / 13.0% | 29.4% | 42.4% |
 | 2026-12-11 | Beat put back to update 35, crew radio stays awake (update 38); visualizers 12.0% / 12.9% | 28.7% | 42.4% |
+| 2026-12-11 | Settings, Beat: sensitivity, deep bass mic, keep time (update 39); visualizers 12.1% / 12.9% | 28.7% | 42.4% |

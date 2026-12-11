@@ -1,5 +1,7 @@
 #include "app/App.h"
 
+#include "fx/beat.h"
+
 #include <cstdarg>
 
 #include "app/Version.h"
@@ -54,9 +56,9 @@ constexpr int kSaverBrightness = 30;
 constexpr int kLowBattery = 20;
 
 // The menu's lists, and the rows of Settings.
-enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu };
+enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu, kBeatMenu };
 enum SettingRow {
-  kRowBrightness, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
+  kRowBrightness, kRowBeat, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
   kRowFeatures, kRowShowMenu, kRowBattery, kRowAbout, kSettingRows
 };
 // Settings, Features: everything that can be switched off, in case someone
@@ -65,6 +67,8 @@ enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
   kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatPetSounds, kFeatEggs, kFeatureRows
 };
+// Settings, Beat: how the light shows find the kick drum (update 39).
+enum BeatRow { kBeatSensitivity, kBeatDeepBass, kBeatKeepTime, kBeatRows };
 static_assert(kFeatureRows <= MenuScreen::kMaxItems, "Features has more rows than a menu can show");
 static_assert(kSettingRows <= MenuScreen::kMaxItems, "Settings has more rows than a menu can show");
 }  // namespace
@@ -354,6 +358,9 @@ void App::openMenu(int kind, int highlight) {
   } else if (kind == kFeatures) {
     menu_.open("Features", kFeatureRows, highlight);
     fillSettings();
+  } else if (kind == kBeatMenu) {
+    menu_.open("Beat", kBeatRows, highlight);
+    fillSettings();
   } else if (kind == kShowMenu) {
     menu_.open("Show in menu", static_cast<int>(categories.size()), highlight);
     fillSettings();
@@ -406,6 +413,15 @@ void App::fillSettings() {
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
   }
+  if (menuKind_ == kBeatMenu) {
+    static constexpr const char* kLevelWords[] = {"", "fewest flashes", "fewer flashes", "normal", "more flashes",
+                                                  "most flashes"};
+    std::snprintf(text, sizeof(text), "%d of 5 - %s", info.beatSensitivity, kLevelWords[info.beatSensitivity]);
+    menu_.setItem(kBeatSensitivity, "Sensitivity", text, 0.92f);
+    menu_.setItem(kBeatDeepBass, "Deep bass mic", info.deepBass ? "On - hears under 200 Hz" : "Off - normal", 0.70f);
+    menu_.setItem(kBeatKeepTime, "Keep time", info.keepTime ? "On - fills missed kicks" : "Off - normal", 0.50f);
+    return;
+  }
   if (menuKind_ == kShowMenu) {
     const auto& categories = allCategories();
     for (size_t i = 0; i < categories.size(); ++i) {
@@ -416,6 +432,9 @@ void App::fillSettings() {
   }
   std::snprintf(text, sizeof(text), "%d%% - tap to change", savedBrightness_);
   menu_.setItem(kRowBrightness, "Brightness", text, 0.14f);
+  std::snprintf(text, sizeof(text), "Sensitivity %d of 5%s%s", info.beatSensitivity, info.deepBass ? ", deep bass" : "",
+                info.keepTime ? ", keep time" : "");
+  menu_.setItem(kRowBeat, "Beat", text, 0.92f);
   menu_.setItem(kRowTheme, "Theme", info.lightTheme ? "Light" : "Dark", 0.70f);
   menu_.setItem(kRowSilent, "Silent", info.silent ? "On - no pop-ups or cues" : "Off - crew calls pop up", 0.95f);
   menu_.setItem(kRowBluetooth, "Bluetooth",
@@ -517,6 +536,15 @@ void App::menuPicked(int row) {
       default: break;
     }
     fillSettings();
+  } else if (menuKind_ == kBeatMenu) {
+    PartyInfo& info = party_.info();
+    switch (row) {
+      case kBeatSensitivity: party_.setBeatSensitivity(info.beatSensitivity % fx::kBeatSensitivityLevels + 1); break;
+      case kBeatDeepBass: party_.setDeepBass(!info.deepBass); break;
+      case kBeatKeepTime: party_.setKeepTime(!info.keepTime); break;
+      default: break;
+    }
+    fillSettings();
   } else if (menuKind_ == kShowMenu) {
     hiddenCats_ ^= 1 << row;
     platform::saveSetting(kHiddenKey, hiddenCats_);
@@ -535,6 +563,7 @@ void App::menuPicked(int row) {
       case kRowWifi: party_.setWifiAllowed(!info.wifiAllowed); break;
       case kRowClock: party_.setClock24(!info.clock24); break;
       case kRowFeatures: openMenu(kFeatures, 0); return;
+      case kRowBeat: openMenu(kBeatMenu, 0); return;
       case kRowShowMenu: openMenu(kShowMenu, 0); return;
       case kRowStart:
         startLast_ = !startLast_;
@@ -558,6 +587,8 @@ void App::menuBack() {
     openMenu(kSettings, kRowFeatures);
   } else if (menuKind_ == kShowMenu) {
     openMenu(kSettings, kRowShowMenu);
+  } else if (menuKind_ == kBeatMenu) {
+    openMenu(kSettings, kRowBeat);
   } else {
     openMenu(kHome, homeRowOf(category_));
   }

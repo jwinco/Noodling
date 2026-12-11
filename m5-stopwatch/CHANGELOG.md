@@ -15,6 +15,40 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 39 - 11 December 2026: tune the beat yourself
+
+Guide: [guide-history/Party-Puck-Guide-update-39.pdf](guide-history/Party-Puck-Guide-update-39.pdf)
+
+After update 36's beat finder did worse on a real watch than on simulated
+music, the beat is now tuned on the watch, by the owner, one change at a
+time, instead of guessed from here.
+
+**New**
+- **Settings, Beat**, a page of its own:
+  - **Sensitivity**, 1 to 5 (tap to step through). 3 is normal and is
+    exactly the update 35 beat finder that worked well. Higher catches
+    softer kicks (a quiet room, a phone speaker); lower ignores talking and
+    bass lines. It changes how big a jump in the bass counts as a kick, how
+    close to the loudest recent kicks it must be, and how quiet the room
+    may be.
+  - **Deep bass mic** (off at first): lets the microphone hear the deep
+    bass under 200 Hz that the watch's sound chip normally cuts. This is the
+    sound chip half of update 36, now a choice. Takes effect at once.
+  - **Keep time** (off at first): once four kicks in a row come on time, a
+    kick the watch doesn't hear still gets its flash, a moment late (up to
+    four in a row, then it waits for the music), and a hit well before the
+    next beat is due is ignored. A simpler cousin of update 36's beat clock.
+  - The settings are kept through power cycles, and they apply to every
+    light show at once.
+
+**Changed**
+- The Settings row "Beat" sits under Brightness and shows the current
+  choice (for example "Sensitivity 3 of 5, deep bass").
+- The light shows build (visualizers) has no Settings, so it stays on
+  sensitivity 3 with both switches off, the same as update 38.
+
+---
+
 ## Update 38 - 11 December 2026: the beat put back, and the crew radio listens
 
 Guide: [guide-history/Party-Puck-Guide-update-38.pdf](guide-history/Party-Puck-Guide-update-38.pdf)

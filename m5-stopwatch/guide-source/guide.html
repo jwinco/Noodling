@@ -58,30 +58,36 @@ table.tight td, table.tight th { padding: 2px 6px; }
   </div>
   <p class="sub">For the M5Stack StopWatch. Built on Justin Belcher's open-source Stopwatch firmware
   (github.com/jkbelcher/Stopwatch). Free to install, free to change.</p>
-  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 38 · December 2026</p>
+  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 39 · December 2026</p>
 </div>
 
 <!-- what's new -->
 <div class="page">
-  <h2>What's new in update 38</h2>
+  <h2>What's new in update 39</h2>
   <p class="small">Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder);
-  every past copy of this guide is in its <b>guide-history</b> folder. Just before this: a crew radio check (37) and
-  Gizmoth's voice (35).</p>
-  <img src="img/crew-radio-awake.png" style="float:right;width:24%;margin:0 0 8px 12px;border-radius:50%">
-  <h3>Fixed: watches now hear each other</h3>
-  <p class="small" style="width:72%">Two watches on the same crew code sent hundreds of messages and heard none. The
-  radio was saving power by dozing, and missed the other watch every time it spoke. It now stays awake while the crew
-  radio is on. The radio check shows <b>awake</b> when it is listening, and <b>out</b> counts the messages that really
-  went on the air.</p>
-  <h3>From update 37: a crew radio check</h3>
-  <p class="small">Crew app not finding your friends? Under "Looking for the crew..." it now shows your
-  crew code and what the radio hears. <b>Heard nothing</b>: the watches aren't reaching each other. <b>Heard from a
-  different code</b>: check the codes match. <b>Radio is off</b>: turn on Crew sync or Crew messages. Also fixed: after
-  a flight look-up the crew radio could stay on the hotspot's channel.</p>
-  <h3>Fixed: the beat is back to how it was</h3>
-  <p class="small">Update 36's new beat finder looked great on simulated music but worked much worse on a real watch.
-  The beat finder and the sound chip setting are back exactly as they were in update 35, the version that worked
-  well, for every light show. ChatGPT's Takes stays off the menu.</p>
+  every past copy of this guide is in its <b>guide-history</b> folder.</p>
+  <img src="img/beat-settings.png" style="float:right;width:26%;margin:0 0 8px 12px;border-radius:50%">
+  <h3>New: tune the beat yourself</h3>
+  <p class="small" style="width:70%">Every room sounds different, so the watch now lets you adjust how it finds the kick
+  drum, right on the watch. Open <b>Settings</b>, then <b>Beat</b>. Try one change at a time during a song.</p>
+  <table class="tight" style="width:70%">
+    <tr><td style="width:30%"><b>Sensitivity</b></td><td>1 to 5, tap to step. 3 is normal. Missing kicks (quiet room, phone
+      speaker)? Turn it up. Flashing on talking or the bass line? Turn it down</td></tr>
+    <tr><td><b>Deep bass mic</b></td><td>Off at first. Lets the microphone hear the deep bass the watch normally cuts. Might
+      help with big club subwoofers, might not</td></tr>
+    <tr><td><b>Keep time</b></td><td>Off at first. Once the kicks come steadily, a missed kick still gets its flash and a hit
+      between beats is ignored</td></tr>
+  </table>
+  <p class="small">With sensitivity on 3 and both switches off the beat is exactly as in update 38 (and 35), the version
+  that worked well. The light shows build has no Settings, so it stays that way.</p>
+  <h3>Update 38: the beat put back, and the crew radio listens</h3>
+  <p class="small">Update 36's new beat finder worked much worse on a real watch, so update 38 put the old one back. It also
+  stopped the crew radio dozing to save power, which made it miss the other watches. The Crew app's radio check now shows
+  <b>awake</b> when it is listening.</p>
+  <h3>Update 37: a crew radio check</h3>
+  <p class="small">Under "Looking for the crew..." the Crew app shows your crew code and what the radio hears:
+  <b>Heard nothing</b> (the watches aren't reaching each other), <b>Heard from a different code</b> (check the codes) or
+  <b>Radio is off</b> (turn on Crew sync or Crew messages).</p>
   <div class="foot"><span>Party Puck</span><span>2</span></div>
 </div>
 
@@ -323,7 +329,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td><b>Boise</b></td><td>Boise Arrivals (live flight tracker) and Gate B14</td></tr>
   </table>
   <h3>Settings</h3>
-  <p class="small">Brightness, dark or light theme, Silent (no pop-ups or cues), Bluetooth, Wi-Fi, 12 or 24 hour clock,
+  <p class="small">Brightness, <b>Beat</b> (how easily the lights hit the kick), dark or light theme, Silent (no pop-ups or cues), Bluetooth, Wi-Fi, 12 or 24 hour clock,
   start on the clock or the last app, <b>Features</b> (an on/off switch for each feature), <b>Show in menu</b> (hide groups),
   battery level, and About.</p>
   <div class="foot"><span>Party Puck</span><span>10</span></div>
@@ -753,6 +759,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <table class="tight">
     <tr><th style="width:19%">Row</th><th>What it does</th></tr>
     <tr><td>Brightness</td><td>Screen brightness (hold B anywhere for the same)</td></tr>
+    <tr><td>Beat</td><td>Sensitivity 1 to 5 (3 is normal), Deep bass mic, Keep time</td></tr>
     <tr><td>Theme</td><td>Dark or Light menus</td></tr>
     <tr><td>Silent</td><td>On: crew calls, messages and swarm cues don't pop up</td></tr>
     <tr><td>Bluetooth</td><td>Lets the phone remote connect</td></tr>

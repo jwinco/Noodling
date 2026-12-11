@@ -39,8 +39,28 @@ int play(fx::BeatTracker& tracker, const Track& track, float seconds, float star
 
 }  // namespace
 
-void setUp() {}
-void tearDown() {}
+// Every test starts from the default tuning, as a new watch does.
+void setUp() { fx::beatTuning() = fx::BeatTuning(); }
+void tearDown() { fx::beatTuning() = fx::BeatTuning(); }
+
+// Plays the track with some kicks missing (every `missEvery`th, from the
+// `startMissing`th second on) and counts beats, and beats near a missing kick.
+int playWithGaps(fx::BeatTracker& tracker, const Track& track, float seconds, int missEvery, float startMissing,
+                 int* filled = nullptr) {
+  int beats = 0;
+  const int frames = static_cast<int>(std::lround(seconds / kDt));
+  for (int i = 0; i < frames; ++i) {
+    const float t = i * kDt;
+    const int kickNo = static_cast<int>(t / track.interval);
+    const bool missing = t >= startMissing && kickNo % missEvery == 0;
+    tracker.update(kDt, missing ? track.restDb : track.levelAt(t), -30.0f, -40.0f);
+    if (tracker.beat()) {
+      ++beats;
+      if (missing && filled) ++*filled;
+    }
+  }
+  return beats;
+}
 
 static void test_finds_each_kick() {
   fx::BeatTracker tracker;
@@ -157,6 +177,109 @@ static void test_reset_forgets_everything() {
   TEST_ASSERT_EQUAL_FLOAT(0.5f, tracker.interval());
 }
 
+static void test_normal_sensitivity_is_the_old_tracker() {
+  const fx::BeatConfig config;
+  const fx::BeatThresholds bar = fx::beatThresholds(config, fx::kBeatSensitivityNormal);
+  TEST_ASSERT_EQUAL_FLOAT(config.jump, bar.jump);
+  TEST_ASSERT_EQUAL_FLOAT(config.nearPeak, bar.nearPeak);
+  TEST_ASSERT_EQUAL_FLOAT(config.quietest, bar.quietest);
+}
+
+static void test_sensitivity_steps_go_one_way() {
+  const fx::BeatConfig config;
+  for (int s = 1; s < fx::kBeatSensitivityLevels; ++s) {
+    const fx::BeatThresholds a = fx::beatThresholds(config, s), b = fx::beatThresholds(config, s + 1);
+    TEST_ASSERT_TRUE(b.jump < a.jump);
+    TEST_ASSERT_TRUE(b.nearPeak > a.nearPeak);
+    TEST_ASSERT_TRUE(b.quietest < a.quietest);
+  }
+  // Out of range is clamped, never wild.
+  TEST_ASSERT_EQUAL_FLOAT(fx::beatThresholds(config, 1).jump, fx::beatThresholds(config, -4).jump);
+  TEST_ASSERT_EQUAL_FLOAT(fx::beatThresholds(config, 5).jump, fx::beatThresholds(config, 99).jump);
+}
+
+static void test_high_sensitivity_hears_a_soft_kick() {
+  Track track;
+  track.kickDb = -37.0f;  // a 3 dB kick over the bass: too small at normal
+  track.restDb = -40.0f;
+  fx::BeatTracker normal;
+  const int atNormal = play(normal, track, 8.0f);
+  fx::beatTuning().sensitivity = 5;
+  fx::BeatTracker high;
+  const int atHigh = play(high, track, 8.0f);
+  TEST_ASSERT_TRUE(atNormal <= 2);
+  TEST_ASSERT_TRUE(atHigh >= 12);  // most of the 16
+}
+
+static void test_low_sensitivity_ignores_a_bass_line() {
+  Track track;
+  track.noteDb = -26.0f;  // a loud bass note between the kicks
+  fx::beatTuning().sensitivity = 1;
+  fx::BeatTracker low;
+  TEST_ASSERT_INT_WITHIN(1, 16, play(low, track, 8.0f));
+}
+
+static void test_every_sensitivity_finds_a_clear_kick() {
+  for (int s = 1; s <= fx::kBeatSensitivityLevels; ++s) {
+    fx::beatTuning().sensitivity = s;
+    fx::BeatTracker tracker;
+    Track track;
+    TEST_ASSERT_INT_WITHIN(1, 16, play(tracker, track, 8.0f));
+  }
+}
+
+static void test_without_keep_time_a_missed_kick_has_no_beat() {
+  fx::BeatTracker tracker;
+  Track track;
+  int filled = 0;
+  playWithGaps(tracker, track, 8.0f, 4, 3.0f, &filled);
+  TEST_ASSERT_EQUAL_INT(0, filled);
+}
+
+static void test_keep_time_fills_a_missed_kick() {
+  fx::beatTuning().keepTime = true;
+  fx::BeatTracker tracker;
+  Track track;
+  int filled = 0;
+  // Kicks 8, 12 are missing (from 3 s at a kick every 0.5 s).
+  const int beats = playWithGaps(tracker, track, 8.0f, 4, 3.0f, &filled);
+  TEST_ASSERT_INT_WITHIN(1, 16, beats);
+  TEST_ASSERT_TRUE(filled >= 2);
+}
+
+static void test_keep_time_ignores_a_hit_between_beats() {
+  fx::beatTuning().keepTime = true;
+  fx::BeatTracker tracker;
+  Track track;
+  play(tracker, track, 4.0f);  // learns the tempo
+  // One loud hit a quarter of the way to the next kick.
+  int beats = 0;
+  for (int i = 0; i < 60; ++i) {
+    const float t = 4.0f + i * kDt;
+    float level = track.levelAt(t);
+    const float sinceKick = std::fmod(t, track.interval);
+    if (t >= 4.5f && t < 5.0f && sinceKick >= 0.12f && sinceKick < 0.17f) level = -18.0f;
+    tracker.update(kDt, level, -30.0f, -40.0f);
+    if (tracker.beat()) ++beats;
+  }
+  // 2 s of kicks every 0.5 s: 4 beats, not 5.
+  TEST_ASSERT_INT_WITHIN(1, 4, beats);
+  TEST_ASSERT_TRUE(beats <= 4);
+}
+
+static void test_keep_time_stops_when_the_music_stops() {
+  fx::beatTuning().keepTime = true;
+  fx::BeatTracker tracker;
+  Track track;
+  play(tracker, track, 4.0f);
+  int beats = 0;
+  for (int i = 0; i < 300; ++i) {
+    tracker.update(kDt, -45.0f, -50.0f, -60.0f);  // the bass holds, no kicks
+    if (tracker.beat()) ++beats;
+  }
+  TEST_ASSERT_TRUE(beats <= 4);
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_finds_each_kick);
@@ -170,5 +293,14 @@ int main(int, char**) {
   RUN_TEST(test_levels_stay_between_0_and_1);
   RUN_TEST(test_a_long_hitch_or_bad_input_does_no_harm);
   RUN_TEST(test_reset_forgets_everything);
+  RUN_TEST(test_normal_sensitivity_is_the_old_tracker);
+  RUN_TEST(test_sensitivity_steps_go_one_way);
+  RUN_TEST(test_high_sensitivity_hears_a_soft_kick);
+  RUN_TEST(test_low_sensitivity_ignores_a_bass_line);
+  RUN_TEST(test_every_sensitivity_finds_a_clear_kick);
+  RUN_TEST(test_without_keep_time_a_missed_kick_has_no_beat);
+  RUN_TEST(test_keep_time_fills_a_missed_kick);
+  RUN_TEST(test_keep_time_ignores_a_hit_between_beats);
+  RUN_TEST(test_keep_time_stops_when_the_music_stops);
   return UNITY_END();
 }

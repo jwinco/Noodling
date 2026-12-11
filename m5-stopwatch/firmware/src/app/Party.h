@@ -105,6 +105,10 @@ class Party {
   void setFallAlert(bool on);
   void setCrewAlerts(bool on);
   void setBatterySaver(bool on);
+  // Settings, Beat: sensitivity 1 to 5 (3 is normal), deep bass mic, keep time.
+  void setBeatSensitivity(int level);
+  void setDeepBass(bool on);
+  void setKeepTime(bool on);
   // Switches a feature on or off (Settings, Features), and saves it.
   enum class Feature {
     SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
@@ -187,6 +191,7 @@ class Party {
   int cueOpen_ = -1;           // an app a cue opens, asked for next frame
   void playCue(int cue, int hue, float age, const char* from);
   void setFeatureField(Feature feature, bool on);
+  void applyBeat(int sensitivity, bool deepBass, bool keepTime);
   void startCue(int cue, int hue);
   void runSwarm(float dt, uint16_t patternIndex);
   void lock();

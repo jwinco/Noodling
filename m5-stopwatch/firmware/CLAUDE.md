@@ -152,7 +152,9 @@ screenshot shows them reacting and does not depend on the room. Set
   bands. Each of those is worked out only when a pattern asks for it. Don't
   capture or measure sound anywhere else.
 - Beats: `fx::BeatTracker` (`fx/beat.h`) finds the kick drum in the 40 to
-  90 Hz band and follows the tempo. Each beat pattern owns one and updates it
+  90 Hz band and follows the tempo. Settings, Beat (`fx::beatTuning()`)
+  sets the sensitivity and Keep time for every tracker at once, and Deep
+  bass mic (`platform::setDeepBass`) the codec's filter. Each beat pattern owns one and updates it
   from `FrameInfo::audio` once a frame. In this fork every new pattern reacts
   to the beat (see the new-pattern skill). On the watch the microphone takes
   about a second to settle after it starts, so the first beat comes late.

@@ -99,6 +99,11 @@ void playSound(const int8_t* samples, size_t count, uint32_t sampleRate, uint8_t
 // Whether a sound is still playing.
 bool soundPlaying();
 
+// Lets the microphone hear deep bass, under about 200 Hz, or puts back the
+// usual setting that cuts it (Settings, Beat, "Deep bass mic"). Off at start.
+// On the watch it changes a filter in the sound chip; the simulator ignores it.
+void setDeepBass(bool on);
+
 // The motion sensor: which way loose things inside the watch are pulled, and
 // how hard, in g. The axes are the screen's: x to the right, y down the
 // screen, z into it. Upright and still it is (0, 1, 0), flat on its back

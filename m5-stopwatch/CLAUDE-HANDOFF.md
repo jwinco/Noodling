@@ -10,6 +10,13 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 39: beat settings on the watch (11 December 2026)
+
+Settings, Beat: Sensitivity 1 to 5 (3 = the update 35 tracker unchanged),
+Deep bass mic (ES8311 0x1C = 0x6A, off by default) and Keep time (fills
+missed kicks once steady, off by default). Lesson worth sharing: tune beat
+detection on the real watch with the owner, not on simulated music.
+
 ## Update 38: update 36's beat finder rolled back (11 December 2026)
 
 On a real watch the update 36 beat finder (beat clock, 40-250 Hz less the

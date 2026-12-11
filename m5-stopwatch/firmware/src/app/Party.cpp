@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <cstring>
 
+#include "fx/beat.h"
 #include "fx/newyear.h"
 #include "fx/color.h"
 #include "fx/sky.h"
@@ -31,6 +32,10 @@ constexpr char kClock24Key[] = "clock24";
 constexpr char kFallKey[] = "fallOn";
 constexpr char kCrewAlertsKey[] = "crewAlr";
 constexpr char kSaverKey[] = "saver";
+// Settings, Beat (update 39).
+constexpr const char* kBeatSensKey = "beatSens";
+constexpr const char* kDeepBassKey = "deepBass";
+constexpr const char* kKeepTimeKey = "keepTime";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
                                         "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd"};
@@ -92,6 +97,8 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.fallAlert = platform::loadSetting(kFallKey, 1) != 0;
   info_.crewAlerts = platform::loadSetting(kCrewAlertsKey, 1) != 0;
   info_.batterySaver = platform::loadSetting(kSaverKey, 1) != 0;
+  applyBeat(platform::loadSetting(kBeatSensKey, fx::kBeatSensitivityNormal),
+            platform::loadSetting(kDeepBassKey, 0) != 0, platform::loadSetting(kKeepTimeKey, 0) != 0);
   for (int f = 0; f < kFeatureCount; ++f) {
     const bool on = platform::loadSetting(kFeatureKeys[f], kFeatureDefaults[f]) != 0;
     setFeatureField(static_cast<Feature>(f), on);
@@ -236,6 +243,32 @@ void Party::setFeature(Feature feature, bool on) {
   if (feature == Feature::RampageCues && !on && info_.cue > fx::kBasicCueCount) info_.cue = 0;
   if (feature == Feature::HelpButton && !on && info_.helpOn) toggleHelp();
   if (feature == Feature::LostScreen && !on && info_.lostMode) found();
+}
+
+// Hands the beat settings to every beat tracker and to the microphone.
+void Party::applyBeat(int sensitivity, bool deepBass, bool keepTime) {
+  if (sensitivity < 1 || sensitivity > fx::kBeatSensitivityLevels) sensitivity = fx::kBeatSensitivityNormal;
+  info_.beatSensitivity = sensitivity;
+  info_.deepBass = deepBass;
+  info_.keepTime = keepTime;
+  fx::beatTuning().sensitivity = sensitivity;
+  fx::beatTuning().keepTime = keepTime;
+  platform::setDeepBass(deepBass);
+}
+
+void Party::setBeatSensitivity(int level) {
+  applyBeat(level, info_.deepBass, info_.keepTime);
+  platform::saveSetting(kBeatSensKey, info_.beatSensitivity);
+}
+
+void Party::setDeepBass(bool on) {
+  applyBeat(info_.beatSensitivity, on, info_.keepTime);
+  platform::saveSetting(kDeepBassKey, on ? 1 : 0);
+}
+
+void Party::setKeepTime(bool on) {
+  applyBeat(info_.beatSensitivity, info_.deepBass, on);
+  platform::saveSetting(kKeepTimeKey, on ? 1 : 0);
 }
 
 void Party::setBatterySaver(bool on) {

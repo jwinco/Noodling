@@ -75,7 +75,9 @@ It starts on the **clock**. Tap it, or press a button, for the menu.
 - **In a light show or app:** **B** and **A** flip through the others in
   its group. **Hold A** goes back to the menu. **Hold B** is brightness.
 - **On the clock, hold A** for the **Flashlight**.
-- **Settings** (at the bottom of the menu): brightness, dark or light look,
+- **Settings** (at the bottom of the menu): brightness, **Beat** (how
+  easily the lights flash on the kick drum, 1 to 5, plus two switches to
+  try), dark or light look,
   silent (no pop-ups), Bluetooth, Wi-Fi, 12 or 24 hour clock, whether to
   start on the clock or the last app, **Features** (an on/off switch for
   each feature) and **Show in menu** (hide groups you don't use), and the

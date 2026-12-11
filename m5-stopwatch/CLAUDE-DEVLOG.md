@@ -4,6 +4,13 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 39: Settings, Beat. Rather than tune the beat from here again, the
+  owner gets the knobs: `fx::beatTuning()` (a process-wide `BeatTuning`
+  that every `BeatTracker` reads each update, so no pattern changed),
+  `fx::beatThresholds()` (level 3 returns the update 35 numbers exactly;
+  tested), a simple keep-time mode inside the old tracker, and
+  `platform::setDeepBass()` for the codec filter, writing 0x64 back when
+  turned off. Saved as "beatSens", "deepBass", "keepTime".
 - Update 38: the update 36 beat rolled back. On the owner's watch it worked
   "horribly" where update 35's "worked pretty well". Put back update 35's
   `fx/beat.*`, its tests and `platform_device.cpp` (no codec 0x1C write).

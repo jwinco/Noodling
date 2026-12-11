@@ -333,6 +333,7 @@ clock; Settings can make it start on the last app instead.
 | Setting | What it does |
 |---|---|
 | Brightness | Opens the brightness screen |
+| **Beat** | How the light shows find the kick drum, below |
 | Theme | Dark (the default, kind to the battery) or Light, for the clock and menus. The light shows stay as they are. |
 | Silent | No pop-ups over the patterns (crew calls, ear warnings) and no swarm cues |
 | Bluetooth | On so the phone page can connect; off saves battery. Shows whether a phone is connected. |
@@ -343,6 +344,20 @@ clock; Settings can make it start on the last app instead.
 | **Show in menu** | Hide any group from the home menu (Beat Shows, Swarm, Boise, ...). Tap a group to switch between Shown and Hidden. |
 | Battery | How full, and whether it's charging (also always in the top row) |
 | About | Party Puck, on Justin Belcher's Stopwatch |
+
+**Beat** (Settings, then Beat, update 39), for when the lights miss kicks or
+flash on the wrong things. Try one change at a time during a song.
+
+| Row | What it does |
+|---|---|
+| Sensitivity | 1 to 5; tap to step through. 3 is normal. Lights missing kicks in a quiet room or from a phone speaker: turn it up. Flashing on talking or on the bass line: turn it down. |
+| Deep bass mic | Off at first. On lets the microphone hear the deep bass under 200 Hz that the watch normally cuts. May help in a club with big subwoofers; may make things worse. |
+| Keep time | Off at first. On: once the kicks come steadily, a kick the watch misses still gets its flash (a moment late, up to four in a row), and a hit between beats is ignored. |
+
+The light shows build (the visualizers) has no Settings, so it always uses
+3, with both switches off.
+
+![Settings, Beat](previews/totem-os/39-settings-beat.gif)
 
 **Features** (Settings, then Features). Each is on to start with; tap one to
 turn it off or on again. All are remembered when the watch turns off.

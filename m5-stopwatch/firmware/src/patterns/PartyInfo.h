@@ -120,6 +120,10 @@ struct PartyInfo {
   bool burnNight = false;
   bool july4 = false;
   bool batterySaver = true;        // dim when low (Settings)
+  // Settings, Beat.
+  int beatSensitivity = 3;         // 1 to 5, fx::kBeatSensitivityNormal is 3
+  bool deepBass = false;           // the microphone hears under 200 Hz
+  bool keepTime = false;           // fill missed kicks once the tempo is steady
   // Features that can be switched off (Settings, Features).
   bool swarmCues = true;           // play the crew's swarm cues
   bool helpButton = true;          // holding A and B asks for help
