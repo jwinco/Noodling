@@ -25,7 +25,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-11 | 35 Gizmoth's voice | 28.7% (94,004 B) | 42.3% (2,774,491 B) | 12.0% (39,476 B) | 12.9% (846,011 B) |
 | 2026-12-11 | 36 A steadier beat (+2,312 B static RAM: the bigger beat tracker) | 29.4% (96,316 B) | 42.4% (2,779,271 B) | 12.0% (39,484 B) | 13.0% (849,507 B) |
 | 2026-12-11 | 37 Crew radio check | 29.4% (96,332 B) | 42.4% (2,780,483 B) | 12.0% (39,484 B) | 13.0% (849,507 B) |
-| 2026-12-11 | 38 Crew radio stays awake | 29.4% (96,332 B) | 42.4% (2,781,611 B) | 12.0% (39,484 B) | 13.0% (849,507 B) |
+| 2026-12-11 | 38 Beat back to update 35, crew radio stays awake | 28.7% (94,020 B) | 42.4% (2,776,875 B) | 12.0% (39,476 B) | 12.9% (846,011 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

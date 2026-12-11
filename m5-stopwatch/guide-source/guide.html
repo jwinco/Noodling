@@ -65,8 +65,8 @@ table.tight td, table.tight th { padding: 2px 6px; }
 <div class="page">
   <h2>What's new in update 38</h2>
   <p class="small">Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder);
-  every past copy of this guide is in its <b>guide-history</b> folder. Just before this: a steadier beat (36) and Gizmoth's
-  voice (35).</p>
+  every past copy of this guide is in its <b>guide-history</b> folder. Just before this: a crew radio check (37) and
+  Gizmoth's voice (35).</p>
   <img src="img/crew-radio-awake.png" style="float:right;width:24%;margin:0 0 8px 12px;border-radius:50%">
   <h3>Fixed: watches now hear each other</h3>
   <p class="small" style="width:72%">Two watches on the same crew code sent hundreds of messages and heard none. The
@@ -78,30 +78,10 @@ table.tight td, table.tight th { padding: 2px 6px; }
   crew code and what the radio hears. <b>Heard nothing</b>: the watches aren't reaching each other. <b>Heard from a
   different code</b>: check the codes match. <b>Radio is off</b>: turn on Crew sync or Crew messages. Also fixed: after
   a flight look-up the crew radio could stay on the hotspot's channel.</p>
-  <h3>From update 36: a steadier beat</h3>
-  <p class="small" style="width:70%">The lights used to hit some beats and skip others, and flicker when people talked.
-  Three things were behind it, and all three are fixed for every light show at once.</p>
-  <table class="tight" style="width:70%">
-    <tr><td style="width:30%"><b>It keeps time</b></td><td>After a few kicks it knows the tempo, like a dancer. A kick it
-      can't hear still gets its flash, on time; a snare or bass note between beats doesn't</td></tr>
-    <tr><td><b>It hears the kick</b></td><td>The watch's sound chip was set to cut the deep bass where kick drums live.
-      It now lets it through, as M5Stack does on its other boards</td></tr>
-    <tr><td><b>Talking is ignored</b></td><td>A rise in the voice range counts against a beat. Talking alone: 21 false
-      flashes in 28 seconds before, 1 now</td></tr>
-    <tr><td><b>Quiet music works</b></td><td>The bar for a beat follows the song, so a phone speaker or a quieter kick
-      after a loud one still counts</td></tr>
-  </table>
-  <h3>Kicks caught, in simulated test music</h3>
-  <table class="tight">
-    <tr><th>Music</th><th>Before</th><th>Now</th></tr>
-    <tr><td>Club speakers</td><td>99%</td><td>100%</td></tr>
-    <tr><td>Phone speaker / quiet phone</td><td>0% (the chip cut the kick)</td><td>99 to 100%</td></tr>
-    <tr><td>People talking over the music</td><td>88%, 5 false</td><td>93 to 96%, 1 false</td></tr>
-    <tr><td>Drum and bass, 174 BPM</td><td>92%</td><td>100%</td></tr>
-  </table>
-  <h3>Also</h3>
-  <p class="small"><b>ChatGPT's Takes</b> has left the menu. The bass setting for the sound chip hasn't been tried on a
-  watch yet: if beats get worse rather than better, tell us.</p>
+  <h3>Fixed: the beat is back to how it was</h3>
+  <p class="small">Update 36's new beat finder looked great on simulated music but worked much worse on a real watch.
+  The beat finder and the sound chip setting are back exactly as they were in update 35, the version that worked
+  well, for every light show. ChatGPT's Takes stays off the menu.</p>
   <div class="foot"><span>Party Puck</span><span>2</span></div>
 </div>
 

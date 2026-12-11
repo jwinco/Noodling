@@ -151,10 +151,8 @@ screenshot shows them reacting and does not depend on the room. Set
   `usesAudio()` and reads `FrameInfo::audio`: loudness, spectrum, frequency
   bands. Each of those is worked out only when a pattern asks for it. Don't
   capture or measure sound anywhere else.
-- Beats: `fx::BeatTracker` (`fx/beat.h`) finds the kick drum as a sudden
-  rise across 40 to 250 Hz, less any rise in the voice range, and keeps a
-  beat clock: once locked (`locked()`) it plays beats on time, fills in a
-  kick it missed and ignores hits between beats. Each beat pattern owns one and updates it
+- Beats: `fx::BeatTracker` (`fx/beat.h`) finds the kick drum in the 40 to
+  90 Hz band and follows the tempo. Each beat pattern owns one and updates it
   from `FrameInfo::audio` once a frame. In this fork every new pattern reacts
   to the beat (see the new-pattern skill). On the watch the microphone takes
   about a second to settle after it starts, so the first beat comes late.
@@ -213,10 +211,10 @@ A full-screen 16-bit frame is about 434 KB, so the canvas lives in PSRAM.
   comes out of the screen). `readGravity` turns the reading into the screen's
   axes.
 - M5Unified 0.2.29 sets the ES8311's ADC high-pass (register 0x1C) to 0x64
-  on this watch, cutting below about 200 Hz, the kick drum. `letTheBassIn()`
-  in `platform_device.cpp` sets 0x6A, as M5Unified does for its other ES8311
-  boards, 250 ms after each capture start (each start rewrites 0x64).
-  Untested on a watch; the USB log says "codec bass filter opened".
+  on this watch, cutting below about 200 Hz. Update 36 opened it to 0x6A
+  (DC only) and rewrote the beat tracker; on a real watch the beat got much
+  worse, so update 38 put both back. Leave 0x64 alone unless it is tried on
+  a watch first.
 - Sound is captured through M5Unified's `M5.Mic` at 16 kHz, the rate it sets
   the watch's ES8311 codec up for. That gives patterns frequencies up to 8 kHz.
 - The FFT is our own (`fx::Fft`) so that the watch, the simulator and the unit

@@ -10,6 +10,14 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 38: update 36's beat finder rolled back (11 December 2026)
+
+On a real watch the update 36 beat finder (beat clock, 40-250 Hz less the
+voice range) plus the codec bass setting (ES8311 0x1C = 0x6A) worked much
+worse than the old tracker. Both are back exactly as in update 35. If you
+picked up anything from the "beat finder, worth reading" section below,
+treat it as untested and probably harmful on hardware.
+
 ## Update 38: the crew radio was asleep, worth checking yours (11 December 2026)
 
 Update 37's radio check on two real watches: hundreds sent, nothing heard,

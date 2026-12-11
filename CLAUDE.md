@@ -431,30 +431,22 @@ needs to sync to a DJ instead of listening.
   the watch; per-pixel shows work in 2 x 2 squares. The USB log prints each
   show's frames a second every 5 s. `STOPWATCH_WELCOME=1` shows the welcome
   in screenshots and GIFs.
-- **Beat detection** (rewritten in update 36, when the owner found beats
-  skipped and talking flashing the lights; the earlier note said 40 to 90 Hz
-  had only been tuned on the drum loop). Three causes: (1) M5Unified 0.2.29
-  sets this watch's ES8311 codec register 0x1C to 0x64, a high-pass at about
-  200 Hz that cuts the kick; its other ES8311 boards use 0x6A (DC removal
-  only). `letTheBassIn()` in `platform_device.cpp` writes 0x6A over I2C
-  (address 0x18, pins 47/48 through M5GFX's temporary switcher) 250 ms after
-  each capture start, logging "codec bass filter opened". Untested on a
-  watch. (2) The old tracker had no rhythm memory; (3) its "within 6 dB of the
-  peak" rule let one loud kick mask the next, and its -55 dB gate missed quiet
-  music. The new `fx::BeatTracker`: rises in three low bands (40-90, 90-160,
-  160-250 Hz) less the rise in six voice groups (300-2000 Hz), against an
-  adaptive bar (mean + 1.6 deviations over 2.5 s, at least 4 dB, at least
-  60% of the recent peak), loudness gate -72 dB and within 18 dB of the
-  loudest recent bass; then a beat clock (least-squares fit of the last 8
-  beats) that locks after 4 onsets line up, plays beats on time, fills missed
-  kicks, ignores off-grid hits, and lets go after 0.8 s of quiet. Before it
-  locks only a rise of 7 dB or more flashes (hiss). The test bench that
-  tuned it synthesises club, phone, quiet phone, talking, rolling sub,
-  breakdown and 174 BPM music through speaker and codec filter models; its
-  results are in `CHANGELOG.md` (update 36) and `CLAUDE-DEVLOG.md`. Unit
-  tests in `test/test_beat` run real sound through `AudioAnalyzer`.
-  `tools/record-video.sh` puts the drum loop under each frame, so timing
-  can be checked by ear (`previews/beat-timing/`).
+- **Beat detection.** `fx::BeatTracker` finds the kick as a 4 dB jump in
+  the 40 to 90 Hz band over its 0.5 s average, within 6 dB of the loudest
+  recent beats, above -55 dB, at most one per 0.3 s. Update 36 replaced it
+  with a beat clock (onsets across 40-250 Hz less the voice range, adaptive
+  bar, least-squares tempo) and opened the codec's bass filter
+  (`letTheBassIn()`, ES8311 0x1C = 0x6A). It scored far better on a
+  simulated test bench, but on the owner's real watch it "worked horribly"
+  where the old one "worked pretty well", so update 38 put the update 35
+  tracker and M5Unified's codec setting back exactly. Lesson: the bench's
+  speaker and codec models don't match the real watch; never ship a beat
+  change on simulated scores alone. Change one thing at a time (tracker or
+  codec) and have the owner try it. The update 36 code is in git (commit
+  d39755b) if parts are ever wanted. Justin's own firmware has no beat
+  finder: his shows follow loudness and bands. `tools/record-video.sh` puts
+  the drum loop under each frame, so timing can be checked by ear
+  (`previews/beat-timing/`).
 - The screen is OLED, so black is truly off (Justin's first rave test,
   December 2026). A pattern that keeps a pure black background and doesn't
   fill the whole screen makes the round edge vanish: the shapes look like
@@ -521,4 +513,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | Gizmoth's voice (update 35); visualizers 12.0% / 12.9% | 28.7% | 42.3% |
 | 2026-12-11 | A steadier beat: beat clock, codec bass filter, ChatGPT's Takes off the menu (update 36); visualizers 12.0% / 13.0% | 29.4% | 42.4% |
 | 2026-12-11 | Crew radio check on the Crew app, crew channel fix (update 37); visualizers 12.0% / 13.0% | 29.4% | 42.4% |
-| 2026-12-11 | Crew radio stays awake: no Wi-Fi power saving (update 38); visualizers 12.0% / 13.0% | 29.4% | 42.4% |
+| 2026-12-11 | Beat put back to update 35, crew radio stays awake (update 38); visualizers 12.0% / 12.9% | 28.7% | 42.4% |

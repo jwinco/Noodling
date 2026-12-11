@@ -147,8 +147,7 @@ as a totem pin at EDM shows. Give the pattern an `fx::BeatTracker` member
 (`fx/beat.h`), reset it in `begin()`, and call `beat_.update(frame.dt,
 frame.audio)` first thing in `render()`. It gives `beat()` (true on the frame
 a kick lands), `pulse()` (1 on a beat, dying away), `count()` (for changes
-every 4, 8 or 16 beats), `interval()` and `phase()` (the tempo), `locked()`
-(it has the rhythm and keeps time on its own), and `bass()`,
+every 4, 8 or 16 beats), `interval()` and `phase()` (the tempo), and `bass()`,
 `mid()`, `high()` and `energy()` (0 to 1, whatever the room's volume). Make
 the kick visible: a flash, surge, burst or colour step. Keep the pattern
 moving on `energy()` and time as well, since a breakdown has no beats.

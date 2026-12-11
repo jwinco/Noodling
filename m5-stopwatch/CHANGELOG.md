@@ -15,16 +15,27 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
-## Update 38 - 11 December 2026: the crew radio listens
+## Update 38 - 11 December 2026: the beat put back, and the crew radio listens
 
 Guide: [guide-history/Party-Puck-Guide-update-38.pdf](guide-history/Party-Puck-Guide-update-38.pdf)
 
 The radio check from update 37 showed what was wrong: both watches (Molly's
 and John's, crew code B14, channel 1) had sent hundreds of messages and
 heard none, with Bluetooth on or off. So sending worked and listening
-didn't.
+didn't. And on the watch, update 36's new beat finder worked much worse
+than the old one: the owner found it "worked pretty well before the last
+fix and now it's working horribly".
 
 **Fixed**
+- **The beat is back to how it was in update 35.** Update 36 changed two
+  things at once: a new beat finder, and a setting on the watch's sound
+  chip that let more deep bass in. Both scored well on simulated music,
+  but the real watch hears differently, so both are undone: the beat
+  finder and the sound chip setting are exactly as they were in update 35,
+  for every light show. (Justin's original firmware has no beat finder of
+  its own; his shows follow loudness, so update 35 is the version to go
+  back to.) The update 36 code is kept in the project's history. Any
+  future beat change will be one thing at a time, tried on a watch.
 - **The crew radio slept through the other watches.** The Arduino software
   under the firmware turns on Wi-Fi power saving every time the radio
   starts, and on this watch's chip power saving applies even when it isn't

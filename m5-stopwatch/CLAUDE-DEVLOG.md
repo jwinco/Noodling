@@ -4,6 +4,13 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 38: the update 36 beat rolled back. On the owner's watch it worked
+  "horribly" where update 35's "worked pretty well". Put back update 35's
+  `fx/beat.*`, its tests and `platform_device.cpp` (no codec 0x1C write).
+  Justin's upstream has no beat tracker to copy. Lesson: the beat bench's
+  speaker, microphone and codec models were guesses; the real watch's
+  sound differs, and two changes at once leave no way to tell which hurt.
+  Next time change one thing, give the owner a build, and ask.
 - Update 38: the crew radio listens. The update 37 radio check on the
   owner's two watches (B14, channel 1) read sent 314 / 283, heard nothing,
   with Bluetooth on or off: transmit fine, receive dead. Cause: Arduino's
