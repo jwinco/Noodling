@@ -155,6 +155,13 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   in December, hums of the rules. Test midnight with
   `STOPWATCH_PHONE="time 1796974200 -420"`. Never write Gizmo, Mogwai,
   Gremlin(s) as names, or Furby, in anything shared: they are trademarks.
+  **Sounds** (update 35, the owner asked): `fx/chirp.h` makes them from
+  note tables (no recordings); `DustyPattern::chirp` plays them through
+  `platform::playSound` when the "Pet sounds" feature is on and Silent is
+  off. The speaker and microphone share the codec, so the microphone pauses
+  while a sound plays. Hear them: `previews/sounds/gizmoth/`, or record a
+  video with sound, `tools/record-video.sh 92 20 out.mp4` (same STOPWATCH_*
+  settings as record-gif.sh). GIFs have no sound. Untested on a watch.
 - Patterns 26 to 30 are just for fun: The Burn, Banana, Hot Dog, Gate B14 and Eye
   (an inside joke about partying at gate B14 in Boise airport; it plays a
   plane-landing intro each time it is chosen, timed from `begin()`).
@@ -487,3 +494,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-10 | Dusty remembers you: bond, tickle, hearts, resume (update 32); visualizers 12.0% / 12.9% | 28.7% | 41.9% |
 | 2026-12-10 | Snowman Globe (update 33); visualizers 12.0% / 12.9% | 28.7% | 42.1% |
 | 2026-12-11 | Gizmoth's gremlin rules (update 34); visualizers 12.0% / 12.9% | 28.7% | 42.1% |
+| 2026-12-11 | Gizmoth's voice (update 35); visualizers 12.0% / 12.9% | 28.7% | 42.3% |

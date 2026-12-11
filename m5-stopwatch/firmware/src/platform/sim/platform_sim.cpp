@@ -172,6 +172,9 @@ std::string captionTitle;
 std::string captionDetail;
 uint32_t captionUntilMs = 0;
 
+// Frames shown so far, counted in present(), for timing STOPWATCH_SOUND_OUT.
+uint64_t framesShown = 0;
+
 // The frame with the caption drawn over it. A copy, so that patterns which
 // build on the last frame (trails, fades) never see the caption.
 M5Canvas& captionCanvas() {
@@ -225,6 +228,7 @@ void showCaption(const char* title, const char* detail, uint32_t untilMs) {
 namespace platform {
 
 void present(M5Canvas& canvas) {
+  ++framesShown;
   maskToCircle(canvas);
   if (millis() < captionUntilMs) {
     presentWithCaption(canvas);
@@ -378,6 +382,83 @@ void micStop() {
   }
   demoBeat.reset();
 }
+
+namespace {
+
+// The speaker: the computer's, or a WAV file in step with saved frames.
+SDL_AudioDeviceID speakerDevice = 0;
+std::vector<int16_t> soundTrack;   // STOPWATCH_SOUND_OUT, at kTrackRate
+constexpr uint32_t kTrackRate = 16000;
+constexpr uint32_t kTrackFps = 48;  // record-gif.sh plays one frame as 1/48 s
+
+const char* soundOutPath() {
+  const char* path = std::getenv("STOPWATCH_SOUND_OUT");
+  return path != nullptr && *path != '\0' ? path : nullptr;
+}
+
+void writeSoundTrack() {
+  const char* path = soundOutPath();
+  if (path == nullptr) return;
+  FILE* f = std::fopen(path, "wb");
+  if (f == nullptr) return;
+  const uint32_t rate = kTrackRate, byteRate = rate * 2, data = static_cast<uint32_t>(soundTrack.size() * 2);
+  const uint32_t chunk = 36 + data, fmtSize = 16;
+  const uint16_t pcm = 1, mono = 1, align = 2, bits = 16;
+  std::fwrite("RIFF", 1, 4, f);
+  std::fwrite(&chunk, 4, 1, f);
+  std::fwrite("WAVEfmt ", 1, 8, f);
+  std::fwrite(&fmtSize, 4, 1, f);
+  std::fwrite(&pcm, 2, 1, f);
+  std::fwrite(&mono, 2, 1, f);
+  std::fwrite(&rate, 4, 1, f);
+  std::fwrite(&byteRate, 4, 1, f);
+  std::fwrite(&align, 2, 1, f);
+  std::fwrite(&bits, 2, 1, f);
+  std::fwrite("data", 1, 4, f);
+  std::fwrite(&data, 4, 1, f);
+  std::fwrite(soundTrack.data(), 2, soundTrack.size(), f);
+  std::fclose(f);
+}
+
+}  // namespace
+
+void playSound(const int8_t* samples, size_t count, uint32_t sampleRate, uint8_t volume) {
+  if (samples == nullptr || count == 0 || sampleRate == 0) return;
+  const float gain = 256.0f * volume / 255.0f;
+  if (soundOutPath() != nullptr) {
+    const long first = std::strtol(std::getenv("STOPWATCH_SHOT_FRAME") ? std::getenv("STOPWATCH_SHOT_FRAME") : "90",
+                                   nullptr, 10);
+    const long frame = static_cast<long>(framesShown) - first;
+    if (frame < 0) return;  // before the first saved frame
+    const size_t at = static_cast<size_t>(frame) * kTrackRate / kTrackFps;
+    soundTrack.resize(at, 0);  // a new sound replaces the rest of the last one
+    const size_t out = count * kTrackRate / sampleRate;
+    for (size_t i = 0; i < out; ++i) {
+      soundTrack.push_back(static_cast<int16_t>(samples[i * sampleRate / kTrackRate] * gain));
+    }
+    return;
+  }
+  if (speakerDevice == 0) {
+    if (SDL_WasInit(SDL_INIT_AUDIO) == 0 && SDL_InitSubSystem(SDL_INIT_AUDIO) != 0) return;
+    SDL_AudioSpec want;
+    SDL_zero(want);
+    want.freq = static_cast<int>(sampleRate);
+    want.format = AUDIO_S16SYS;
+    want.channels = 1;
+    want.samples = 512;
+    speakerDevice = SDL_OpenAudioDevice(nullptr, SDL_FALSE, &want, nullptr, 0);
+    if (speakerDevice == 0) return;
+    SDL_PauseAudioDevice(speakerDevice, 0);
+  }
+  SDL_ClearQueuedAudio(speakerDevice);
+  std::vector<int16_t> pcm(count);
+  for (size_t i = 0; i < count; ++i) pcm[i] = static_cast<int16_t>(samples[i] * gain * 0.6f);
+  SDL_QueueAudio(speakerDevice, pcm.data(), static_cast<uint32_t>(pcm.size() * sizeof(int16_t)));
+}
+
+void writeSoundTrackNow() { writeSoundTrack(); }
+
+bool soundPlaying() { return speakerDevice != 0 && SDL_GetQueuedAudioSize(speakerDevice) > 0; }
 
 size_t micRead(int16_t* samples, size_t maxSamples) {
   if (micDevice != 0) {
@@ -563,3 +644,7 @@ void startJob(void (*job)(void*), void* context) { job(context); }
 void waitForJob() {}
 
 }  // namespace platform
+
+namespace sim {
+void saveSoundTrack() { platform::writeSoundTrackNow(); }
+}  // namespace sim

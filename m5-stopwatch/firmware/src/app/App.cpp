@@ -58,7 +58,7 @@ enum SettingRow {
 // doesn't like it or it misbehaves.
 enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
-  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatEggs, kFeatureRows
+  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatPetSounds, kFeatEggs, kFeatureRows
 };
 static_assert(kFeatureRows <= MenuScreen::kMaxItems, "Features has more rows than a menu can show");
 static_assert(kSettingRows <= MenuScreen::kMaxItems, "Settings has more rows than a menu can show");
@@ -391,6 +391,7 @@ void App::fillSettings() {
     menu_.setItem(kFeatMistletoe, "Mistletoe", onOff(info.mistletoe, "On - drops on two close Pucks"), 0.36f);
     menu_.setItem(kFeatSpicy, "Spicy dares", info.spicyDares ? "On - naughty deck in" : "Off - mild dares only", 0.94f);
     menu_.setItem(kFeatNewYear, "New Year countdown", onOff(info.newYearPopUp, "On - every Puck at midnight"), 0.13f);
+    menu_.setItem(kFeatPetSounds, "Pet sounds", onOff(info.petSounds, "On - Gizmoth chirps (not when Silent)"), 0.30f);
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
   }
@@ -500,6 +501,7 @@ void App::menuPicked(int row) {
       case kFeatMistletoe: party_.setFeature(Party::Feature::Mistletoe, !info.mistletoe); break;
       case kFeatSpicy: party_.setFeature(Party::Feature::SpicyDares, !info.spicyDares); break;
       case kFeatNewYear: party_.setFeature(Party::Feature::NewYear, !info.newYearPopUp); break;
+      case kFeatPetSounds: party_.setFeature(Party::Feature::PetSounds, !info.petSounds); break;
       case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
       default: break;
     }

@@ -4,6 +4,18 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 35: Gizmoth's voice. Sixteen sounds made from note tables (glides,
+  vibrato, a purr's pulsing, hiss), 16 kHz signed 8-bit, about 13 KB of
+  flash in all; the gremlin version lowers the pitch a quarter and adds a
+  37 Hz growl and hiss. M5Unified 0.2.29 already sets up the StopWatch's
+  speaker (ES8311 codec, I2S port 0, amplifier on the IO expander), but it
+  shares the clock pins with the microphone (port 1), so the speaker and
+  the microphone take turns: `playSound` stops the capture, plays, and
+  `pollInput` starts it again when the sound ends. The beat tracker then
+  waits for the codec to settle, as after any microphone start. Two buffers
+  in the pattern (PSRAM) so a new sound never writes over one playing. The
+  simulator writes sounds in step with saved frames (`STOPWATCH_SOUND_OUT`)
+  and `tools/record-video.sh` puts them in an MP4. Not heard on a watch yet.
 - Update 34: Gizmoth's gremlin rules. Midnight is read from the watch's
   local clock (`PartyInfo::local`), so it only works once the clock is set
   from the phone; with no clock, feeding never makes a gremlin. A gremlin

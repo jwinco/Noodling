@@ -1,6 +1,7 @@
 #pragma once
 
 #include "fx/beat.h"
+#include "fx/chirp.h"
 #include "fx/critter.h"
 #include "fx/shake.h"
 #include "os/AppKit.h"
@@ -32,6 +33,11 @@ class DustyPattern : public Pattern {
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 
  private:
+  // Plays one of its sounds, if pet sounds are on and the watch isn't Silent.
+  void chirp(fx::PetSound sound);
+  bool soundOn_ = false;
+  int soundBuf_ = 0;
+  int8_t sound_[2][fx::kChirpMaxSamples];  // two, so a new sound never overwrites one playing
   void catchUp(const FrameInfo& frame);
   void save();
   void react(fx::CritterReaction r);

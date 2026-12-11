@@ -15,6 +15,7 @@ with PlatformIO. The same app also runs in a desktop simulator.
 | Save the brightness screen as an image | `tools/shot.sh brightness` |
 | Save the name screen as an image | `tools/shot.sh name` |
 | Record a pattern as a GIF | `../tools/record-gif.sh <pattern-index> [seconds]` |
+| Record a pattern as a video with sound | `../tools/record-video.sh <pattern-index> [seconds] [out.mp4]` |
 | Build the firmware | `pio run -e stopwatch` |
 | Flash over USB | `pio run -e stopwatch -t upload` |
 | Serial log | `pio device monitor` |
@@ -155,7 +156,15 @@ screenshot shows them reacting and does not depend on the room. Set
   from `FrameInfo::audio` once a frame. In this fork every new pattern reacts
   to the beat (see the new-pattern skill). On the watch the microphone takes
   about a second to settle after it starts, so the first beat comes late.
-- Motion works the same way. A pattern that reacts to the watch being tilted,
+- The speaker: `platform::playSound` plays a short sound (signed 8-bit
+  samples) and `soundPlaying` says whether it still is. On the watch the
+  speaker and the microphone share the codec's clock pins, so the
+  microphone pauses while a sound plays and restarts by itself. Make sounds
+  in `lib/` (as `fx/chirp.h` does), not from recordings, and give them a
+  switch in Features. In the simulator they play on the computer's
+  speakers, or with `STOPWATCH_SOUND_OUT=<file.wav>` while saving frames
+  they are written in step with the frames.
+- Motion works the same way as the microphone. A pattern that reacts to the watch being tilted,
   turned or shaken overrides `usesMotion()` and reads `FrameInfo::gravity`:
   which way loose things inside the watch are pulled, in g, along the screen's
   axes (x right, y down the screen, z into it). `App` reads the accelerometer

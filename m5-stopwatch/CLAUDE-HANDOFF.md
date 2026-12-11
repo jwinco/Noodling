@@ -39,6 +39,11 @@ the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
   finger off the pet) dazzles it and shortens a gremlin; watering when full
   spawns minis. Save line `c3` adds the gremlin time; `c2` and `c1` load.
   No crew-radio change.
+- Update 35: Gizmoth's sounds (`fx/chirp.h`, synthesized, tested), played
+  with the new `platform::playSound`. The microphone pauses while the
+  speaker plays (shared codec pins on the StopWatch). Feature switch
+  "Pet sounds" (key `fPetSnd`, Features row before Easter eggs). No
+  crew-radio change.
 
 ## Pattern numbers and the crew radio (important)
 

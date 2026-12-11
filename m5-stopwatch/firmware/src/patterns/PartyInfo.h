@@ -119,6 +119,7 @@ struct PartyInfo {
   bool mistletoe = true;           // the Mistletoe app may drop mistletoe on two close Pucks
   bool spicyDares = true;          // Naughty Dares deals the spicy deck too
   bool newYearPopUp = true;        // the New Year countdown and cheer over every screen
+  bool petSounds = true;           // Gizmoth chirps through the speaker (not while Silent)
 
   // New Year's Eve (fx/newyear.h), once the time is known.
   int newYearYear = 0;             // the year coming, or just come

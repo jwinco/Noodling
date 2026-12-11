@@ -11,4 +11,8 @@ namespace sim {
 // Shows the two lines until `untilMs` (in platform::millis() time).
 void showCaption(const char* title, const char* detail, uint32_t untilMs);
 
+// Writes the sounds played so far to STOPWATCH_SOUND_OUT, if it is set. Call
+// before the simulator exits after saving frames.
+void saveSoundTrack();
+
 }  // namespace sim

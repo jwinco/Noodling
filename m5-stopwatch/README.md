@@ -171,6 +171,7 @@ Easter eggs.
 | ![Dusty grown up](previews/totem-os/92-dusty-dust-moth.gif) | ![Dusty as an Elder](previews/totem-os/92-dusty-elder.gif) |
 | **Dusty as a Dust Moth**: dancing, stroked (it purrs), petted, walking with the tilt, shaken (dizzy). | **Dusty as an Elder**, sulking: silver fur, a third eye on its cheek; stroking brings it round. |
 | ![Dusty tickled](previews/totem-os/92-dusty-tickle.gif) | ![Gizmoth's gremlin rules](previews/totem-os/92-gizmoth-gremlin.gif) |
+| **Gizmoth's voice** (update 35): with sound, [happy](previews/totem-os/92-gizmoth-voice.mp4) (purr, giggles, munch, play, slurp) and [gremlin](previews/totem-os/92-gizmoth-gremlin-sounds.mp4) (growl, cackle, eek, splash). Every sound on its own: [previews/sounds/gizmoth](previews/sounds/gizmoth/). | |
 | **Dusty remembers you** (update 32): tickled (it giggles), hearts for a friend, then off to another app and back: it carries on where it was. | **Gizmoth** (Dusty's new name, update 34) and its three rules: fed after midnight it turns gremlin, a camera flash (hold a finger on the empty space) makes it hide its eyes, watered when full it splits into little fuzzballs. Santa hat in December. |
 | ![Stopwatch](previews/totem-os/stopwatch.gif) | ![Tally](previews/totem-os/tally.gif) |
 | **Stopwatch**, with laps. | **Tally**: water, drinks and gifts. |
@@ -364,6 +365,7 @@ turn it off or on again. All are remembered when the watch turns off.
 | Mistletoe | Mistletoe never drops on your watch, whoever comes close |
 | Spicy dares | Naughty Dares deals only the bar-friendly deck |
 | New Year countdown | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
+| Pet sounds | Gizmoth stops chirping through the speaker (Silent mode quiets it too) |
 | Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
 
 The top row of the clock and menus shows Bluetooth, Wi-Fi, how many of the

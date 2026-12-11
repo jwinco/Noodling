@@ -13,6 +13,40 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 35 - 11 December 2026: Gizmoth's voice
+
+Guide: [guide-history/Party-Puck-Guide-update-35.pdf](guide-history/Party-Puck-Guide-update-35.pdf)
+
+**New**
+- Gizmoth makes sounds through the watch's speaker: a hello chirp when you
+  come back, a purr when stroked, a giggle fit when tickled, munching,
+  slurping, a happy little tune when playing, a yawn at bedtime, a sharp
+  "tik" when it nips, a crack-and-peep when it hatches, and now and then it
+  hums to itself or whimpers when it's been left alone.
+- As a gremlin its voice goes low and raspy: a growl that turns into a
+  cackle when it changes, cackles instead of giggles, "eek!" at the camera
+  flash, a splash and squeaks when it's watered and the fuzzballs pop out,
+  and a pop for each one you tap.
+- All of it is made up on the spot from a few notes, so no recordings are
+  stored: about 13 KB of flash for the lot.
+- A new switch in Settings, Features: **Pet sounds** (on to start with).
+  Silent mode keeps it quiet too.
+- The 16 sounds as files, to listen to: `previews/sounds/gizmoth/`, and two
+  videos with sound in `previews/totem-os/` (92-gizmoth-voice.mp4,
+  92-gizmoth-gremlin-sounds.mp4).
+- For builders: `tools/record-video.sh` records a pattern as a video with its
+  sounds; `platform::playSound` plays a short sound on the watch or the
+  computer.
+
+**Changed**
+- While a sound plays, the microphone pauses for that moment (they share a
+  chip on the watch) and starts again by itself afterwards.
+
+**Fixed**
+- Nothing new to fix.
+
+---
+
 ## Update 34 - 11 December 2026: Gizmoth and the three rules
 
 Guide: [guide-history/Party-Puck-Guide-update-34.pdf](guide-history/Party-Puck-Guide-update-34.pdf)

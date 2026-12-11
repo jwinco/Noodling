@@ -33,9 +33,11 @@ constexpr char kCrewAlertsKey[] = "crewAlr";
 constexpr char kSaverKey[] = "saver";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
-                                        "fRamp", "fMistle", "fSpicy", "fNewYr"};
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1};  // party mode starts off
-constexpr int kFeatureCount = 13;
+                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd"};
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1};  // party mode starts off
+constexpr int kFeatureCount = 14;
+static_assert(sizeof(kFeatureKeys) / sizeof(kFeatureKeys[0]) == kFeatureCount, "one key per feature");
+static_assert(sizeof(kFeatureDefaults) / sizeof(kFeatureDefaults[0]) == kFeatureCount, "one default per feature");
 constexpr char kLockCodeKey[] = "lockCode";
 constexpr char kLockedKey[] = "locked";
 constexpr char kAutoMinKey[] = "autoMin";
@@ -223,6 +225,7 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::Mistletoe: info_.mistletoe = on; break;
     case Feature::SpicyDares: info_.spicyDares = on; break;
     case Feature::NewYear: info_.newYearPopUp = on; break;
+    case Feature::PetSounds: info_.petSounds = on; break;
   }
 }
 

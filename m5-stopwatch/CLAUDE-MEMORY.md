@@ -22,6 +22,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-10 | 32 Dusty remembers you (bond, tickle, hearts, resume) | 28.7% (93,972 B) | 41.9% (2,745,875 B) | 12.0% (39,460 B) | 12.9% (845,463 B) |
 | 2026-12-10 | 33 Snowman Globe | 28.7% (93,988 B) | 42.1% (2,756,423 B) | 12.0% (39,460 B) | 12.9% (845,463 B) |
 | 2026-12-11 | 34 Gizmoth gremlin rules | 28.7% (93,988 B) | 42.1% (2,761,515 B) | 12.0% (39,460 B) | 12.9% (845,463 B) |
+| 2026-12-11 | 35 Gizmoth's voice | 28.7% (94,004 B) | 42.3% (2,774,491 B) | 12.0% (39,476 B) | 12.9% (846,011 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

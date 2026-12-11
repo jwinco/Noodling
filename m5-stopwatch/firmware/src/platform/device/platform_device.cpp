@@ -61,6 +61,9 @@ void runJobs(void*) {
 }  // namespace
 
 namespace platform {
+namespace {
+void finishSound();
+}  // namespace
 
 void begin() {
   auto cfg = M5.config();
@@ -71,6 +74,7 @@ lgfx::LGFX_Device& display() { return M5.Display; }
 
 Input pollInput() {
   M5.update();
+  finishSound();
 
   Input input;
   input.buttonA = M5.BtnA.isPressed();  // already debounced by M5Unified
@@ -132,7 +136,59 @@ void saveText(const char* key, const char* text) {
   settings.end();
 }
 
+namespace {
+
+// The microphone and the speaker share the codec's clock pins, so only one
+// runs at a time. While a sound plays the microphone pauses, and it starts
+// again by itself once the sound is over (in pollInput).
+bool micWanted = false;
+uint32_t micRate = 0;
+bool speakerOn = false;
+
+bool startCapture(uint32_t sampleRate);
+void stopCapture();
+void finishSound();
+
+}  // namespace
+
 bool micStart(uint32_t sampleRate) {
+  micWanted = true;
+  micRate = sampleRate;
+  if (speakerOn) return M5.Mic.isEnabled();
+  return startCapture(sampleRate);
+}
+
+void micStop() {
+  micWanted = false;
+  stopCapture();
+}
+
+void playSound(const int8_t* samples, size_t count, uint32_t sampleRate, uint8_t volume) {
+  if (samples == nullptr || count == 0 || !M5.Speaker.isEnabled()) return;
+  if (!speakerOn) {
+    stopCapture();
+    if (!M5.Speaker.begin()) {
+      if (micWanted) startCapture(micRate);
+      return;
+    }
+    speakerOn = true;
+  }
+  M5.Speaker.setVolume(volume);
+  M5.Speaker.playRaw(samples, count, sampleRate, false, 1, 0, true);
+}
+
+bool soundPlaying() { return speakerOn && M5.Speaker.isPlaying(); }
+
+namespace {
+
+void finishSound() {
+  if (!speakerOn || M5.Speaker.isPlaying()) return;
+  M5.Speaker.end();
+  speakerOn = false;
+  if (micWanted) startCapture(micRate);
+}
+
+bool startCapture(uint32_t sampleRate) {
   if (micOn) return true;
   if (!M5.Mic.isEnabled()) return false;
 
@@ -150,12 +206,14 @@ bool micStart(uint32_t sampleRate) {
   return true;
 }
 
-void micStop() {
+void stopCapture() {
   if (!micOn) return;
   // Stops the capture task and I2S, and puts the codec's input back to sleep.
   M5.Mic.end();
   micOn = false;
 }
+
+}  // namespace
 
 size_t micRead(int16_t* samples, size_t maxSamples) {
   return micOn ? micQueue.read(samples, maxSamples) : 0;

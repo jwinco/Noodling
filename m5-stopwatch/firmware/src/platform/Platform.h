@@ -85,6 +85,20 @@ void micStop();
 // dropped rather than piling up.
 size_t micRead(int16_t* samples, size_t maxSamples);
 
+// The speaker. Plays a short sound: signed 8-bit mono `samples` at
+// `sampleRate` Hz, `volume` 0 to 255. The samples must stay unchanged until it
+// has finished. A new sound replaces one still playing. The microphone and the
+// speaker share the codec, so the microphone pauses while a sound plays and
+// starts again by itself afterwards (micRead gives nothing meanwhile).
+//   device: the watch's speaker (behind the grille on the back).
+//   sim:    the computer's speakers. With STOPWATCH_SOUND_OUT=<file.wav> while
+//           saving frames, the sounds are written there instead, in step
+//           with the frames, so a video can be made with sound.
+void playSound(const int8_t* samples, size_t count, uint32_t sampleRate, uint8_t volume);
+
+// Whether a sound is still playing.
+bool soundPlaying();
+
 // The motion sensor: which way loose things inside the watch are pulled, and
 // how hard, in g. The axes are the screen's: x to the right, y down the
 // screen, z into it. Upright and still it is (0, 1, 0), flat on its back

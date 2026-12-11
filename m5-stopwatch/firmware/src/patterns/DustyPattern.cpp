@@ -14,6 +14,7 @@ constexpr float kTwoPi = 6.2831853f;
 constexpr char kSaveKey[] = "dusty";
 constexpr float kSaveEvery = 300.0f;  // seconds, while it is showing
 constexpr float kReactFor = 2.6f;     // seconds a reaction shows
+constexpr uint8_t kSoundVolume = 150;  // of 255: M5Unified starts at 64, which is hard to hear
 constexpr float kAwayToGreet = 3600.0f;
 // Back within this long, it carries on exactly where it was (update 32).
 constexpr uint32_t kResumeMs = 10u * 60u * 1000u;
@@ -223,10 +224,23 @@ void DustyPattern::catchUp(const FrameInfo& frame) {
     std::snprintf(reactText, sizeof(reactText), "%s",
                   fx::critterGreet(critter, away, hash(static_cast<uint32_t>(away) + critter.seed)));
     if (friendly) heartsFrom_ = 1.5f;
+    chirp(fx::critterIsGremlin(critter) ? fx::PetSound::Cackle : fx::PetSound::Hello);
     save();
     reaction_ = kReactFor + 1.0f;
     last_ = fx::CritterReaction::None;
   }
+}
+
+void DustyPattern::chirp(fx::PetSound sound) {
+  if (!soundOn_) return;
+  // A purr carries on rather than starting over each time it's stroked.
+  if (sound == fx::PetSound::Purr && platform::soundPlaying()) return;
+  soundBuf_ ^= 1;
+  int8_t* buf = sound_[soundBuf_];
+  const float growl = fx::critterIsGremlin(critter) ? 1.0f : 0.0f;
+  const size_t n = fx::renderPetSound(sound, buf, fx::kChirpMaxSamples,
+                                      hash(static_cast<uint32_t>(time_ * 1000.0f)), growl);
+  platform::playSound(buf, n, fx::kChirpRate, kSoundVolume);
 }
 
 void DustyPattern::react(fx::CritterReaction r) {
@@ -276,6 +290,25 @@ void DustyPattern::react(fx::CritterReaction r) {
       happy_ = 1.0f;
       break;
     }
+    case R::None: break;
+  }
+  using S = fx::PetSound;
+  const bool gremlin = fx::critterIsGremlin(critter);
+  switch (r) {
+    case R::Crack: chirp(S::Nip); break;
+    case R::Hatch: chirp(S::Hatch); break;
+    case R::Yum: chirp(S::Munch); break;
+    case R::Gulp: chirp(S::Slurp); break;
+    case R::Full: chirp(S::Sulk); break;
+    case R::Play: chirp(gremlin ? S::Cackle : S::Yay); break;
+    case R::Purr: chirp(S::Purr); break;
+    case R::Bite: chirp(S::Nip); break;
+    case R::Snore: chirp(S::Yawn); break;
+    case R::Grumpy: chirp(S::Sulk); break;
+    case R::Gremlin: chirp(S::Transform); break;
+    case R::Multiply: chirp(S::Splash); break;
+    case R::Dazzled: chirp(S::Ouch); break;
+    case R::Giggle: chirp(gremlin ? S::Cackle : S::Giggle); break;
     case R::None: break;
   }
   // Once it trusts you, hearts float up when you're sweet to it.
@@ -347,6 +380,7 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
     if (m.life > 0.0f && std::hypot(tx - m.x, ty - m.y) < rb * 0.35f) {
       m.life = 0.0f;
       m.pop = 0.35f;
+      chirp(fx::PetSound::Pop);
       return;
     }
   }
@@ -374,6 +408,7 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
 }
 
 void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
+  soundOn_ = frame.party != nullptr && frame.party->petSounds && !frame.party->silent;
   if (!everShown) {
     catchUp(frame);
     everShown = true;
@@ -516,6 +551,18 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (time_ >= mutterAt_) {
     mutter_ = hash(static_cast<uint32_t>(time_ * 1000.0f) + critter.seed);
     mutterAt_ = time_ + 12.0f;
+    // Now and then a mutter comes with a sound: a hum, a cackle, a whimper.
+    const fx::CritterMood m = fx::critterMood(critter);
+    if (critter.hatched && doze_ <= 0.5f && reaction_ <= 0.0f) {
+      const bool asksFav = fx::critterFavourite(critter) != nullptr && mutter_ % 4 == 0;
+      if (m == fx::CritterMood::Content && mutter_ % 5 == 0 && !asksFav && stage != fx::CritterStage::Grub) {
+        chirp(fx::PetSound::Hum);
+      } else if (m == fx::CritterMood::Gremlin && mutter_ % 3 == 0) {
+        chirp(fx::PetSound::Cackle);
+      } else if (m == fx::CritterMood::Feral && mutter_ % 3 == 0) {
+        chirp(fx::PetSound::Sulk);
+      }
+    }
   }
 
   canvas.fillScreen(TFT_BLACK);
