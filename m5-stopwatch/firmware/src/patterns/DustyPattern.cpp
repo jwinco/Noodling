@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdio>
 
+#include "patterns/PartyInfo.h"
 #include "platform/Platform.h"
 #include "patterns/fastdraw.h"
 
@@ -191,7 +192,7 @@ void DustyPattern::begin(int width, int height) {
 void DustyPattern::save() {
   int64_t now = 0;
   if (!platform::clockNow(&now)) now = 0;
-  char text[160];
+  char text[200];
   fx::critterEncode(critter, now, text, sizeof(text));
   platform::saveText(kSaveKey, text);
   sinceSave_ = 0.0f;
@@ -203,7 +204,7 @@ void DustyPattern::catchUp(const FrameInfo& frame) {
   float away = 0.0f;
   if (!loaded) {
     loaded = true;
-    char text[160];
+    char text[200];
     int64_t savedAt = 0;
     if (platform::loadText(kSaveKey, text, sizeof(text)) && fx::critterDecode(text, critter, &savedAt)) {
       if (clock && savedAt > 0 && now > savedAt) away = static_cast<float>(now - savedAt);
@@ -254,6 +255,20 @@ void DustyPattern::react(fx::CritterReaction r) {
       break;
     case R::Snore: std::snprintf(reactText, sizeof(reactText), "fine. night."); break;
     case R::Grumpy: std::snprintf(reactText, sizeof(reactText), "WHAT. I was asleep"); break;
+    case R::Gremlin:
+      std::snprintf(reactText, sizeof(reactText), "%s", n % 2 ? "uh oh. it's after midnight" : "you fed me after MIDNIGHT");
+      changeT_ = 0.001f;
+      grin_ = 2.0f;
+      break;
+    case R::Multiply:
+      std::snprintf(reactText, sizeof(reactText), "%s", n % 2 ? "I SAID KEEP ME DRY" : "uh oh.");
+      spawnMinis();
+      break;
+    case R::Dazzled:
+      std::snprintf(reactText, sizeof(reactText), "%s", fx::critterIsGremlin(critter) ? "AAAH! LIGHT! it BURNS" : "BRIGHT LIGHT!");
+      dazzle_ = 2.6f;
+      flash_ = 0.45f;
+      break;
     case R::Giggle: {
       static const char* const kSay[] = {"hee hee hee", "STOP. no. more.", "*squeak*", "hehehe not there"};
       std::snprintf(reactText, sizeof(reactText), "%s", kSay[n % 4]);
@@ -320,8 +335,21 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
     tickleFor_ -= dt_;
     if (tickleFor_ <= 0.0f) tickleFlips_ = 0;
   }
+  // Hold a finger on the empty space round it: a camera flash.
+  if (touches_.hold() && critter.hatched && std::hypot(touches_.x() - bx, touches_.y() - by) > rb * 1.3f) {
+    react(fx::critterFlash(critter));
+    return;
+  }
   if (!touches_.tap()) return;
   const float tx = touches_.x(), ty = touches_.y();
+  // A tap on one of its little copies pops it.
+  for (Mini& m : minis_) {
+    if (m.life > 0.0f && std::hypot(tx - m.x, ty - m.y) < rb * 0.35f) {
+      m.life = 0.0f;
+      m.pop = 0.35f;
+      return;
+    }
+  }
   if (!critter.hatched) {
     react(fx::critterTapEgg(critter));
     return;
@@ -332,7 +360,7 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
       if (std::fabs(tx - (cx + btnX[i] * R)) < std::fabs(tx - (cx + btnX[best] * R))) best = i;
     }
     switch (best) {
-      case 0: react(fx::critterFeed(critter)); break;
+      case 0: react(fx::critterFeed(critter, localHour_)); break;
       case 1: react(fx::critterWater(critter)); break;
       case 2: react(fx::critterPlay(critter)); break;
       default: react(fx::critterSleep(critter)); break;
@@ -360,6 +388,9 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float pulse = beat_.pulse();
 
   fx::critterPass(critter, dt, music ? 1.0f : 0.0f);
+  localHour_ = frame.party != nullptr && frame.party->timeKnown ? frame.party->local.hour : -1;
+  localMinute_ = localHour_ >= 0 ? frame.party->local.minute : 0;
+  december_ = frame.party != nullptr && frame.party->timeKnown && frame.party->local.month == 12;
   int64_t now = 0;
   lastEpoch = platform::clockNow(&now) ? now : 0;
   lastMs = frame.timeMs;
@@ -382,6 +413,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   stride_ += std::fabs(velX_) * dt * 0.05f;
 
   float bx = cx + posX_, by = cy + R * 0.08f;
+  lastBx_ = bx, lastBy_ = by;
   handleTouch(frame, cx, cy, R, bx, by, rb);
 
   // Shaken: dizzy for a bit.
@@ -407,6 +439,10 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   down(greet_);
   down(grin_);
   down(giggle_);
+  down(dazzle_);
+  down(flash_);
+  if (changeT_ > 0.0f) changeT_ = changeT_ < 1.6f ? changeT_ + dt : 0.0f;
+  updateMinis(dt, frame, cx, cy, R);
   // Hearts rise one at a time while there are some to send.
   if (heartsFrom_ > 0.0f) {
     heartsFrom_ -= dt;
@@ -494,6 +530,8 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     if (music && !asleep) bx += std::sin(time_ * 2.2f) * rb * 0.1f;
     bx += std::sin(time_ * 31.0f) * rb * 0.05f * wobble_;
     // Giggling: a fast wriggle that settles.
+    // A gremlin headbangs to the music.
+    if (fx::critterIsGremlin(critter) && music && !asleep) by += std::fabs(std::sin(time_ * 6.0f)) * rb * 0.12f;
     if (giggle_ > 0.0f) {
       const float g = std::fmin(1.0f, giggle_);
       bx += std::sin(time_ * 24.0f) * rb * 0.09f * g;
@@ -507,6 +545,18 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     drawFur(canvas, bx, by, rb, pulse);
     drawFace(canvas, bx, by, rb, pulse);
     drawAntennae(canvas, bx, by, rb, pulse);
+    if (december_) drawSantaHat(canvas, bx, by, rb);
+    if (changeT_ > 0.0f) {
+      // Turning gremlin: a burst of green sparks.
+      Pixels px = pixelsOf(canvas);
+      for (int i = 0; i < 16; ++i) {
+        const float a = i * kTwoPi / 16.0f + changeT_ * 2.0f;
+        const float d = rb * (0.4f + 1.6f * changeT_);
+        const float fade = 1.0f - changeT_ / 1.6f;
+        px.glow(bx + std::cos(a) * d, by + std::sin(a) * d, 8.0f, {0.15f * fade, 0.9f * fade, 0.2f * fade});
+      }
+    }
+    drawMinis(canvas, rb, pulse);
     if (hatchBurst_ > 0.0f) {
       Pixels px = pixelsOf(canvas);
       for (int i = 0; i < 12; ++i) {
@@ -534,6 +584,8 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const char* fav = fx::critterFavourite(critter);
     if (doze_ > 0.5f) {
       says = "zzz";
+    } else if (localHour_ == 23 && localMinute_ >= 45 && !fx::critterIsGremlin(critter)) {
+      says = mutter_ % 2 ? "almost midnight. no more snacks" : "it's nearly midnight...";
     } else if (fav != nullptr && mood == fx::CritterMood::Content && mutter_ % 4 == 0) {
       // It remembers what you do together and asks for it.
       std::snprintf(favText_, sizeof(favText_), "%s %s?", mutter_ % 8 == 0 ? "more" : "um. any", fav);
@@ -550,10 +602,102 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
   if (hud_ > 0.0f && critter.hatched) {
     char title[40];
-    std::snprintf(title, sizeof(title), "Dusty  -  %s  -  %s%s", fx::critterStageName(stage),
+    std::snprintf(title, sizeof(title), "Gizmoth  -  %s  -  %s%s",
+                  fx::critterIsGremlin(critter) ? "GREMLIN" : fx::critterStageName(stage),
                   fx::critterBondName(fx::critterBond(critter)), fx::critterFeral(critter) ? " (sulking)" : "");
     os::text(canvas, &fonts::Font2, os::hsv(0.75f, 0.2f, 0.55f), title, cx, cy - R * 0.74f);
   }
+  // A camera flash: the whole screen white, fading fast.
+  if (flash_ > 0.0f) {
+    const uint8_t v = static_cast<uint8_t>(255.0f * std::fmin(1.0f, flash_ / 0.3f));
+    canvas.fillCircle(I(cx), I(cy), I(R), canvas.color565(v, v, v));
+  }
+}
+
+// Its little copies, after it got wet: they bounce about the screen, roll
+// with the tilt, and pop when tapped; after a while they scurry off.
+void DustyPattern::spawnMinis() {
+  int made = 0;
+  for (Mini& m : minis_) {
+    if (m.life > 0.0f || made >= 4) continue;
+    const float a = (hash(static_cast<uint32_t>(time_ * 1000.0f) + made * 77) % 628) / 100.0f;
+    m.x = lastBx_ + std::cos(a) * 20.0f, m.y = lastBy_ + std::sin(a) * 20.0f;
+    m.vx = std::cos(a) * 160.0f, m.vy = std::sin(a) * 160.0f - 80.0f;
+    m.life = 28.0f + made * 3.0f;
+    m.phase = a;
+    m.pop = 0.0f;
+    ++made;
+  }
+}
+
+void DustyPattern::updateMinis(float dt, const FrameInfo& frame, float cx, float cy, float R) {
+  for (Mini& m : minis_) {
+    if (m.pop > 0.0f) m.pop -= dt;
+    if (m.life <= 0.0f) continue;
+    m.life -= dt;
+    m.phase += dt * 9.0f;
+    m.vx += frame.gravity.x * 260.0f * dt;
+    m.vy += frame.gravity.y * 260.0f * dt;
+    m.vx *= 1.0f - 0.6f * dt, m.vy *= 1.0f - 0.6f * dt;
+    m.x += m.vx * dt, m.y += m.vy * dt;
+    const float dx = m.x - cx, dy = m.y - cy, d = std::sqrt(dx * dx + dy * dy), lim = R * 0.82f;
+    if (d > lim && d > 0.0f) {
+      const float ux = dx / d, uy = dy / d;
+      m.x = cx + ux * lim, m.y = cy + uy * lim;
+      const float dot = m.vx * ux + m.vy * uy;
+      if (dot > 0.0f) m.vx -= 1.7f * dot * ux, m.vy -= 1.7f * dot * uy;
+      // A little hop off the floor now and then.
+      if (uy > 0.6f && std::fabs(m.vy) < 40.0f) m.vy -= 120.0f + 60.0f * std::sin(m.phase);
+    }
+  }
+}
+
+void DustyPattern::drawMinis(M5Canvas& c, float rb, float pulse) {
+  const bool gremlin = fx::critterIsGremlin(critter);
+  for (const Mini& m : minis_) {
+    if (m.pop > 0.0f) {
+      // Pop: a puff of fluff.
+      const float k = 1.0f - m.pop / 0.35f;
+      for (int i = 0; i < 8; ++i) {
+        const float a = i * kTwoPi / 8.0f;
+        fastdraw::circle(c, m.x + std::cos(a) * rb * 0.4f * k, m.y + std::sin(a) * rb * 0.4f * k, 2.5f * (1.0f - k) + 1.0f,
+                         os::hsv(gremlin ? 0.3f : 0.8f, 0.4f, 1.0f - k));
+      }
+    }
+    if (m.life <= 0.0f) continue;
+    const float shrink = m.life < 2.0f ? m.life / 2.0f : 1.0f;
+    const float r = rb * 0.24f * shrink * (1.0f + 0.08f * pulse);
+    const float hue = gremlin ? 0.3f : 0.82f;
+    // Fuzzy body: a dark ball with lighter tufts round it.
+    fastdraw::circle(c, m.x, m.y, r, os::hsv(hue, 0.55f, 0.45f));
+    for (int t = 0; t < 10; ++t) {
+      const float a = t * kTwoPi / 10.0f + std::sin(m.phase + t) * 0.2f;
+      fastdraw::circle(c, m.x + std::cos(a) * r * 0.95f, m.y + std::sin(a) * r * 0.95f, r * 0.28f,
+                       os::hsv(hue + 0.04f, 0.45f, 0.75f + 0.25f * pulse));
+    }
+    // Two big eyes.
+    for (int e = -1; e <= 1; e += 2) {
+      const float ex = m.x + e * r * 0.38f, ey = m.y - r * 0.15f;
+      fastdraw::circle(c, ex, ey, r * 0.32f, gremlin ? os::hsv(0.0f, 0.9f, 0.9f) : os::hsv(0.0f, 0.0f, 0.95f));
+      fastdraw::circle(c, ex + m.vx * 0.004f, ey + m.vy * 0.004f, r * 0.15f, TFT_BLACK);
+    }
+    // Tiny feet, scurrying.
+    for (int f = -1; f <= 1; f += 2) {
+      const float fy = m.y + r * 1.05f + std::sin(m.phase + f) * 2.0f;
+      c.drawFastHLine(I(m.x + f * r * 0.35f - 3), I(fy), 6, os::hsv(hue, 0.4f, 0.6f));
+    }
+  }
+}
+
+// In December, a little Santa hat, cocked to one side.
+void DustyPattern::drawSantaHat(M5Canvas& c, float x, float y, float rb) {
+  const float bx = x + rb * 0.15f, by = y - rb * 0.86f;
+  const uint16_t red = c.color565(205, 25, 45), white = c.color565(240, 240, 248);
+  const float droop = std::sin(time_ * 1.4f) * rb * 0.04f;
+  c.fillTriangle(I(bx - rb * 0.32f), I(by), I(bx + rb * 0.3f), I(by - rb * 0.05f), I(bx + rb * 0.42f + droop),
+                 I(by - rb * 0.52f), red);
+  c.fillRoundRect(I(bx - rb * 0.38f), I(by - rb * 0.06f), I(rb * 0.76f), I(rb * 0.13f), I(rb * 0.06f), white);
+  fastdraw::circle(c, bx + rb * 0.44f + droop, by - rb * 0.54f, rb * 0.08f, white);
 }
 
 // Little pink hearts floating up from its head, brighter on the beat.
@@ -593,7 +737,9 @@ void DustyPattern::drawMeters(M5Canvas& c, float cx, float cy, float R) {
 void DustyPattern::drawButtons(M5Canvas& c, float cx, float cy, float R, float pulse) {
   const float rowY = cy + R * 0.68f;
   const float btnX[4] = {-0.47f, -0.16f, 0.16f, 0.47f};
-  const char* labels[4] = {"Feed", "Water", "Play", critter.asleep ? "Wake" : "Sleep"};
+  // After midnight the Feed button dares you.
+  const bool midnight = fx::critterAfterMidnight(localHour_);
+  const char* labels[4] = {midnight ? "Feed?!" : "Feed", "Water", "Play", critter.asleep ? "Wake" : "Sleep"};
   const float hues[4] = {0.07f, 0.55f, 0.9f, 0.75f};
   const float fade = clamp01(hud_ / 0.6f);
   for (int i = 0; i < 4; ++i) {
@@ -716,14 +862,16 @@ void DustyPattern::drawLegs(M5Canvas& c, float x, float y, float rb) {
 void DustyPattern::drawFur(M5Canvas& c, float x, float y, float rb, float pulse) {
   Pixels px = pixelsOf(c);
   const fx::CritterStage stage = fx::critterStage(critter);
-  const bool feral = fx::critterFeral(critter);
-  const bool elder = stage == fx::CritterStage::Elder;
+  const bool gremlin = fx::critterIsGremlin(critter);
+  const bool feral = fx::critterFeral(critter) || gremlin;
+  const bool elder = stage == fx::CritterStage::Elder && !gremlin;
   const float sx = rb * (1.0f + 0.06f * pulse) * (1.0f + 0.02f * std::sin(time_ * 1.9f));
   const float sy = rb * (1.0f - 0.05f * pulse) * (1.0f - 0.02f * std::sin(time_ * 1.9f)) *
                    (critter.asleep || doze_ > 0.5f ? 0.9f : 1.0f);
-  const float shaggy = feral ? 0.3f : 0.17f;
+  const float shaggy = gremlin ? 0.38f : (feral ? 0.3f : 0.17f);
   const float dim = critter.asleep ? 0.65f : 1.0f - 0.25f * doze_;
-  const float tipHue = 0.78f + 0.06f * std::sin(time_ * 0.07f);
+  // A gremlin goes green and spiky.
+  const float tipHue = gremlin ? 1.3f + 0.03f * std::sin(time_ * 0.3f) : 0.78f + 0.06f * std::sin(time_ * 0.07f);
   const float reach = 1.35f;
   const int x0 = I(x - sx * reach), x1 = I(x + sx * reach), y0 = I(y - sy * reach), y1 = I(y + sy * reach);
   const float invSx = 1.0f / sx, invSy = 1.0f / sy;
@@ -764,7 +912,7 @@ void DustyPattern::drawFur(M5Canvas& c, float x, float y, float rb, float pulse)
       const float diff = clamp01(-0.42f * u - 0.55f * v + 0.72f * w);
       // Warm amber at the heart of the fur, violet towards the tips.
       const float outer = smooth(0.15f, 0.95f, nr);
-      const float hue = 0.06f + (tipHue - 1.0f - 0.06f) * outer;
+      const float hue = gremlin ? 0.27f + 0.06f * outer : 0.06f + (tipHue - 1.0f - 0.06f) * outer;
       const float sat = elder ? 0.4f - 0.25f * outer : 0.62f;
       const float val = (0.16f + 0.72f * diff) * (0.6f + 0.4f * tex) * dim * (feral ? 0.85f : 1.0f);
       Rgb col = hsvf(hue, sat, val);
@@ -860,14 +1008,17 @@ void DustyPattern::drawFace(M5Canvas& c, float x, float y, float rb, float pulse
   float lid = std::fmax(blink, doze_);
   if (asleep) lid = 1.0f;
   if (happy_ > 0.2f) lid = std::fmax(lid, 0.35f * happy_ + 0.1f);
-  if (feral) lid = std::fmax(lid, 0.28f);
+  const bool gremlin = fx::critterIsGremlin(critter);
+  if (feral || gremlin) lid = std::fmax(lid, 0.28f);
+  if (dazzle_ > 0.0f) lid = 1.0f;  // BRIGHT LIGHT: eyes screwed shut
   if (mood == fx::CritterMood::Sleepy) lid = std::fmax(lid, 0.4f);
   const float membrane = membraneT_ >= 0.0f ? std::sin(membraneT_ / 0.7f * kPi) : 0.0f;
   // Its eyes don't quite match, and the right one wanders off now and then.
   const float erL = rb * (grub ? 0.42f : 0.36f), erR = rb * (grub ? 0.38f : 0.31f);
   const float drift = lazy_ > 0.0f ? std::sin(std::fmin(lazy_, 1.0f) * kPi * 0.5f) * (lazy_ < 1.4f ? 1.0f : (1.6f - lazy_) / 0.2f) : 0.0f;
-  drawEye(c, x - rb * 0.4f, y - rb * 0.06f, erL, pulse, 0.5f, gazeX_, gazeY_, lid, membrane, true);
-  drawEye(c, x + rb * 0.4f, y - rb * 0.02f, erR, pulse, 0.08f, gazeX_ + 0.9f * drift, gazeY_ - 0.4f * drift,
+  // A gremlin's eyes go red, both of them.
+  drawEye(c, x - rb * 0.4f, y - rb * 0.06f, erL, pulse, gremlin ? 0.99f : 0.5f, gazeX_, gazeY_, lid, membrane, true);
+  drawEye(c, x + rb * 0.4f, y - rb * 0.02f, erR, pulse, gremlin ? 0.01f : 0.08f, gazeX_ + 0.9f * drift, gazeY_ - 0.4f * drift,
           lid, membrane, false);
   if (stage == fx::CritterStage::Elder) {
     // A third eye opened on its cheek, of course.
@@ -894,9 +1045,10 @@ void DustyPattern::drawFace(M5Canvas& c, float x, float y, float rb, float pulse
   Pixels px = pixelsOf(c);
   const float my = y + rb * 0.4f;
   const uint16_t ink = to565({0.06f, 0.02f, 0.05f});
-  const bool grinning = grin_ > 0.0f && !asleep;
+  const bool grinning = (grin_ > 0.0f || gremlin) && !asleep && dazzle_ <= 0.0f;
   if (grinning) {
-    const float w = rb * 0.5f, depth = rb * 0.17f * std::fmin(1.0f, grin_ * 3.0f);
+    const float w = rb * (gremlin ? 0.62f : 0.5f);
+    const float depth = rb * (gremlin ? 0.2f : 0.17f * std::fmin(1.0f, grin_ * 3.0f));
     for (int k = 0; k <= 40; ++k) {
       const float t = k / 40.0f * 2.0f - 1.0f;
       const float mx = x + t * w * 0.5f;

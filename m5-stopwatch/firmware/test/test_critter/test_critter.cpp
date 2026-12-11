@@ -238,6 +238,65 @@ static void test_memories_are_saved_and_old_saves_still_load() {
   TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.0f, e.bond);
 }
 
+static void test_a_midnight_snack_makes_a_gremlin() {
+  Critter c = hatched();
+  c.food = 0.3f;
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Yum), static_cast<int>(critterFeed(c, 20)));
+  TEST_ASSERT_FALSE(critterIsGremlin(c));
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Yum), static_cast<int>(critterFeed(c, -1)));  // time unknown
+  c.food = 0.3f;
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Gremlin), static_cast<int>(critterFeed(c, 1)));
+  TEST_ASSERT_TRUE(critterIsGremlin(c));
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterMood::Gremlin), static_cast<int>(critterMood(c)));
+  // A gremlin is never full, and more snacks keep it one longer (up to a limit).
+  const float left = c.gremlin;
+  c.food = 1.0f;
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Yum), static_cast<int>(critterFeed(c, 2)));
+  TEST_ASSERT_TRUE(c.gremlin > left);
+  for (int i = 0; i < 10; ++i) critterFeed(c, 3);
+  TEST_ASSERT_TRUE(c.gremlin <= 2.0f * kCritterGremlinFor);
+  // Six in the morning is safe again.
+  TEST_ASSERT_FALSE(critterAfterMidnight(6));
+  TEST_ASSERT_TRUE(critterAfterMidnight(0));
+}
+
+static void test_light_strokes_and_time_bring_it_back() {
+  Critter c = hatched();
+  c.gremlin = kCritterGremlinFor;
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Dazzled), static_cast<int>(critterFlash(c)));
+  TEST_ASSERT_FLOAT_WITHIN(1.0f, kCritterGremlinFor - 600.0f, c.gremlin);
+  critterStroke(c);
+  TEST_ASSERT_FLOAT_WITHIN(1.0f, kCritterGremlinFor - 660.0f, c.gremlin);
+  critterPass(c, kCritterGremlinFor);
+  TEST_ASSERT_FALSE(critterIsGremlin(c));
+}
+
+static void test_never_get_it_wet() {
+  Critter c = hatched();
+  c.water = 0.5f;
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Gulp), static_cast<int>(critterWater(c)));
+  c.water = 1.0f;
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Multiply), static_cast<int>(critterWater(c)));
+}
+
+static void test_a_gremlin_is_saved_too() {
+  Critter c = hatched();
+  c.gremlin = 1234.0f;
+  c.bond = 0.5f;
+  char text[200];
+  critterEncode(c, 0, text, sizeof(text));
+  Critter d;
+  int64_t when = 0;
+  TEST_ASSERT_TRUE(critterDecode(text, d, &when));
+  TEST_ASSERT_FLOAT_WITHIN(1.0f, 1234.0f, d.gremlin);
+  TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.5f, d.bond);
+  // An update 32 or 33 save still loads, not a gremlin.
+  Critter e;
+  TEST_ASSERT_TRUE(critterDecode("c2,1,5,0,0.8,0.8,0.9,0.7,30000,0,777,1,0,0.7,30,12,6,4,3", e, &when));
+  TEST_ASSERT_FALSE(critterIsGremlin(e));
+  TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.7f, e.bond);
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_the_egg_hatches_after_five_taps);
@@ -258,5 +317,9 @@ int main(int, char**) {
   RUN_TEST(test_tickling_giggles_and_wakes_it);
   RUN_TEST(test_greetings_warm_up_and_count_visits);
   RUN_TEST(test_memories_are_saved_and_old_saves_still_load);
+  RUN_TEST(test_a_midnight_snack_makes_a_gremlin);
+  RUN_TEST(test_light_strokes_and_time_bring_it_back);
+  RUN_TEST(test_never_get_it_wet);
+  RUN_TEST(test_a_gremlin_is_saved_too);
   return UNITY_END();
 }

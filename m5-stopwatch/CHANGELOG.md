@@ -13,6 +13,41 @@ is checked in the simulator and by the automatic tests.
 
 ---
 
+## Update 34 - 11 December 2026: Gizmoth and the three rules
+
+Guide: [guide-history/Party-Puck-Guide-update-34.pdf](guide-history/Party-Puck-Guide-update-34.pdf)
+
+**New**
+- Dusty is now called **Gizmoth**, and it has three rules.
+- **Never feed it after midnight.** Fed between midnight and 6 am (by the
+  watch's clock), it turns into a gremlin in a burst of green sparks:
+  green, spiky fur, red eyes, a wide toothy grin, rude sayings ("I'm in
+  your walls now"), more nipping, and it headbangs to the music. A gremlin
+  is never full; more midnight snacks keep it one longer (up to 90
+  minutes). It wears off after about 45 minutes; each stroke calms it a
+  minute's worth, and a bright light drives it out faster. Its title line
+  says GREMLIN, and the Feed button reads "Feed?!" after midnight.
+- **No bright light.** Hold a finger on the empty space around it for a
+  camera flash: it screws its eyes shut ("BRIGHT LIGHT!"). A flash takes 10
+  minutes off being a gremlin ("AAAH! LIGHT! it BURNS").
+- **Never get it wet.** Water it when it's already full and four little
+  fuzzballs pop out of it and bounce round the screen, rolling with the
+  tilt and hopping. Tap one to pop it; the rest scurry off after about 30
+  seconds. A gremlin's are green with red eyes.
+- A little Santa hat all through December.
+- Just before midnight it warns you ("almost midnight. no more snacks").
+- It hums to itself now and then and reminds you of the rules.
+
+**Changed**
+- Watering it when full no longer just says "no.": see above.
+- Its save line has a new version holding the gremlin time; saves from
+  updates 27 to 33 still load.
+
+**Fixed**
+- Nothing new to fix.
+
+---
+
 ## Update 33 - 10 December 2026: Snowman Globe
 
 Guide: [guide-history/Party-Puck-Guide-update-33.pdf](guide-history/Party-Puck-Guide-update-33.pdf)

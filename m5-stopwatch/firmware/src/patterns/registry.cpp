@@ -297,7 +297,7 @@ const std::vector<Category>& allCategories() {
       {"Justin's Originals", "Where it all started", 0.55f, {0, 1, 2, 3, 4, 5, 6, 7, 8}},
       {"Crew", "Find, message, help", 0.45f, {31, 40, 41, 39}},
       {"Swarm", "All the crew at once", 0.13f, {48, 52, 53, 54, 55, 56, 57, 49, 50}},
-      {"Party Games", "Fun meter, dance, bounce, Dusty", 0.30f, {43, 33, 44, 92}},
+      {"Party Games", "Fun meter, dance, bounce, Gizmoth", 0.30f, {43, 33, 44, 92}},
       {"Festival", "New Year, set times, tally", 0.75f, {78, 34, 46}},
       {"Utilities", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
       {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
@@ -307,7 +307,7 @@ const std::vector<Category>& allCategories() {
 }
 
 size_t crewPatternId(size_t local) {
-  // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Dusty, 93 Snowman Globe (as
+  // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Gizmoth (was Dusty), 93 Snowman Globe (as
   // Justin's Tumble, whose squares swirl like snow when shaken).
   static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7};
   if (local <= kLastSharedPattern) return local;

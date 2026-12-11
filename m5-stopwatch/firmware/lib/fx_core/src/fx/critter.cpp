@@ -57,6 +57,7 @@ void critterPass(Critter& c, float seconds, float music) {
     const float dt = seconds < 60.0f ? seconds : 60.0f;
     seconds -= dt;
     c.age += dt;
+    c.gremlin = c.gremlin > dt ? c.gremlin - dt : 0.0f;
     const float slow = c.asleep ? 0.5f : 1.0f;
     c.water = clamp01(c.water - slow * dt / kWaterLasts);
     c.food = clamp01(c.food - slow * dt / kFoodLasts);
@@ -95,6 +96,7 @@ bool critterFeral(const Critter& c) { return c.hatched && c.neglect >= kCritterF
 CritterMood critterMood(const Critter& c) {
   if (!c.hatched) return CritterMood::Content;
   if (c.asleep) return CritterMood::Asleep;
+  if (c.gremlin > 0.0f) return CritterMood::Gremlin;
   if (critterFeral(c)) return CritterMood::Feral;
   // The most urgent need wins.
   float worst = 0.25f;
@@ -131,22 +133,34 @@ namespace {
 void befriend(Critter& c, float amount) { c.bond = clamp01(c.bond + amount * (1.0f - c.bond)); }
 }  // namespace
 
-CritterReaction critterFeed(Critter& c) {
+bool critterAfterMidnight(int hour) { return hour >= 0 && hour < 6; }
+
+bool critterIsGremlin(const Critter& c) { return c.hatched && c.gremlin > 0.0f; }
+
+CritterReaction critterFeed(Critter& c, int localHour) {
   if (!c.hatched) return CritterReaction::None;
   if (wokenBy(c)) return CritterReaction::Grumpy;
-  if (c.food > 0.92f) return CritterReaction::Full;
+  // A gremlin is never full, especially after midnight.
+  const bool midnight = critterAfterMidnight(localHour);
+  if (c.food > 0.92f && !midnight && c.gremlin <= 0.0f) return CritterReaction::Full;
   c.food = clamp01(c.food + 0.35f);
   c.lastFood = static_cast<int>(next(c) % kFoodCount);
   careHelps(c);
   ++c.meals;
   befriend(c, 0.03f);
+  if (midnight) {
+    const bool already = c.gremlin > 0.0f;
+    c.gremlin = c.gremlin + kCritterGremlinFor > 2.0f * kCritterGremlinFor ? 2.0f * kCritterGremlinFor
+                                                                           : c.gremlin + kCritterGremlinFor;
+    if (!already) return CritterReaction::Gremlin;
+  }
   return CritterReaction::Yum;
 }
 
 CritterReaction critterWater(Critter& c) {
   if (!c.hatched) return CritterReaction::None;
   if (wokenBy(c)) return CritterReaction::Grumpy;
-  if (c.water > 0.95f) return CritterReaction::Full;
+  if (c.water > 0.95f) return CritterReaction::Multiply;  // never get it wet
   c.water = clamp01(c.water + 0.4f);
   careHelps(c);
   befriend(c, 0.02f);
@@ -168,7 +182,7 @@ CritterReaction critterPet(Critter& c) {
   if (!c.hatched) return critterTapEgg(c);
   if (c.asleep) return CritterReaction::Purr;
   // Out of every 100 pets, how many get bitten.
-  const uint32_t odds = critterFeral(c) ? 50 : (c.fun < 0.2f ? 25 : 6);
+  const uint32_t odds = c.gremlin > 0.0f ? 45 : (critterFeral(c) ? 50 : (c.fun < 0.2f ? 25 : 6));
   if (next(c) % 100 < odds) return CritterReaction::Bite;
   c.fun = clamp01(c.fun + 0.08f);
   c.neglect -= 0.05f * kHour;
@@ -185,14 +199,24 @@ CritterReaction critterStroke(Critter& c) {
   if (c.neglect < 0.0f) c.neglect = 0.0f;
   ++c.pets;
   befriend(c, 0.01f);
+  c.gremlin = c.gremlin > 60.0f ? c.gremlin - 60.0f : 0.0f;  // each stroke calms a gremlin a minute's worth
   return CritterReaction::Purr;
+}
+
+CritterReaction critterFlash(Critter& c) {
+  if (!c.hatched) return CritterReaction::None;
+  c.asleep = false;
+  c.gremlin = c.gremlin > 10.0f * 60.0f ? c.gremlin - 10.0f * 60.0f : 0.0f;
+  return CritterReaction::Dazzled;
 }
 
 CritterReaction critterTickle(Critter& c) {
   if (!c.hatched) return CritterReaction::None;
   c.asleep = false;
   // A sulking one may nip; a friend never does.
-  if (critterFeral(c) && c.bond < 0.45f && next(c) % 100 < 30) return CritterReaction::Bite;
+  if ((critterFeral(c) && c.bond < 0.45f) || c.gremlin > 0.0f) {
+    if (next(c) % 100 < 30) return CritterReaction::Bite;
+  }
   c.fun = clamp01(c.fun + 0.1f);
   c.energy = clamp01(c.energy - 0.02f);
   c.neglect -= 0.04f * kHour;
@@ -312,6 +336,28 @@ constexpr const char* kBored[] = {
     "do something weird",
     "I've counted every dust grain",
 };
+constexpr const char* kGremlin[] = {
+    "SNACK TIME",
+    "who made the rules anyway",
+    "I'm in your walls now",
+    "feed me again. I dare you",
+    "midnight was a mistake",
+    "hehehehehe",
+    "no light. NO LIGHT.",
+    "I'm going to the pool",
+    "stroke me. if you dare",
+    "this is my watch now",
+};
+
+constexpr const char* kHum[] = {
+    "hmm hmm hmmmm",
+    "hm hm hmm hmmmm",
+    "never feed me after midnight",
+    "keep me dry. please",
+    "bright light bad",
+    "hmmmmm",
+};
+
 constexpr const char* kFeral[] = {
     "I'm fine. I'm FINE.",
     "I live under the porta-potties now",
@@ -343,10 +389,13 @@ const char* critterSays(CritterMood mood, CritterStage stage, uint32_t n) {
     case CritterMood::Bored: return pick(kBored, n);
     case CritterMood::Feral: return pick(kFeral, n);
     case CritterMood::Asleep: return pick(kAsleep, n);
+    case CritterMood::Gremlin: return pick(kGremlin, n);
     case CritterMood::Content: break;
   }
   if (stage == CritterStage::Egg) return "...";
   if (stage == CritterStage::Grub) return pick(kGrub, n);
+  // Now and then it hums to itself, and reminds you of the rules.
+  if (n % 5 == 0) return pick(kHum, n / 5);
   return pick(kContent, n);
 }
 
@@ -361,13 +410,14 @@ const char* critterStageName(CritterStage s) {
 }
 
 void critterEncode(const Critter& c, int64_t now, char* out, size_t size) {
-  // c2 (update 32) adds what it remembers of you; c1 lines still load.
-  std::snprintf(out, size, "c2,%d,%d,%d,%.4f,%.4f,%.4f,%.4f,%.0f,%.0f,%lu,%d,%lld,%.4f,%lu,%lu,%lu,%lu,%lu",
+  // c2 (update 32) adds what it remembers of you, c3 (update 34) the
+  // gremlin time; c1 and c2 lines still load.
+  std::snprintf(out, size, "c3,%d,%d,%d,%.4f,%.4f,%.4f,%.4f,%.0f,%.0f,%lu,%d,%lld,%.4f,%lu,%lu,%lu,%lu,%lu,%.0f",
                 c.hatched ? 1 : 0, c.cracks, c.asleep ? 1 : 0, c.food, c.water, c.energy, c.fun, c.age, c.neglect,
                 static_cast<unsigned long>(c.seed), c.lastFood, static_cast<long long>(now), c.bond,
                 static_cast<unsigned long>(c.pets), static_cast<unsigned long>(c.tickles),
                 static_cast<unsigned long>(c.meals), static_cast<unsigned long>(c.games),
-                static_cast<unsigned long>(c.visits));
+                static_cast<unsigned long>(c.visits), c.gremlin);
 }
 
 bool critterDecode(const char* text, Critter& c, int64_t* savedAt) {
@@ -378,7 +428,14 @@ bool critterDecode(const char* text, Critter& c, int64_t* savedAt) {
   long long when = 0;
   float bond = 0;
   unsigned long pets = 0, tickles = 0, meals = 0, games = 0, visits = 0;
-  if (std::strncmp(text, "c2,", 3) == 0) {
+  float gremlin = 0;
+  if (std::strncmp(text, "c3,", 3) == 0) {
+    if (std::sscanf(text, "c3,%d,%d,%d,%f,%f,%f,%f,%f,%f,%lu,%d,%lld,%f,%lu,%lu,%lu,%lu,%lu,%f", &hatched, &cracks,
+                    &asleep, &f, &w, &e, &fun, &age, &neglect, &seed, &food, &when, &bond, &pets, &tickles, &meals,
+                    &games, &visits, &gremlin) != 19) {
+      return false;
+    }
+  } else if (std::strncmp(text, "c2,", 3) == 0) {
     if (std::sscanf(text, "c2,%d,%d,%d,%f,%f,%f,%f,%f,%f,%lu,%d,%lld,%f,%lu,%lu,%lu,%lu,%lu", &hatched, &cracks,
                     &asleep, &f, &w, &e, &fun, &age, &neglect, &seed, &food, &when, &bond, &pets, &tickles, &meals,
                     &games, &visits) != 18) {
@@ -393,6 +450,7 @@ bool critterDecode(const char* text, Critter& c, int64_t* savedAt) {
   n.pets = static_cast<uint32_t>(pets), n.tickles = static_cast<uint32_t>(tickles);
   n.meals = static_cast<uint32_t>(meals), n.games = static_cast<uint32_t>(games);
   n.visits = static_cast<uint32_t>(visits);
+  n.gremlin = gremlin > 0.0f ? (gremlin < 2.0f * kCritterGremlinFor ? gremlin : 2.0f * kCritterGremlinFor) : 0.0f;
   n.hatched = hatched != 0;
   n.cracks = cracks;
   n.asleep = asleep != 0;

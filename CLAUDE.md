@@ -146,6 +146,15 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   switch) and crew pets meeting. Frame time on the watch is unmeasured; if
   it stutters, shrink the fur box or skip every other fur row. Don't call
   it a Tamagotchi in anything shared: that's Bandai's name.
+  **Renamed Gizmoth** in update 34 (the owner chose it; on screen and in
+  docs only: class `DustyPattern`, `critter` and the "dusty" save key stay).
+  Gremlin Easter eggs, the owner's request: fed between midnight and 6 am
+  local time it turns gremlin for 45 min (`critterFeed(c, localHour)`,
+  `Critter::gremlin`), a held finger off the pet is a camera flash
+  (`critterFlash`), watering when full spawns minis (`Multiply`), Santa hat
+  in December, hums of the rules. Test midnight with
+  `STOPWATCH_PHONE="time 1796974200 -420"`. Never write Gizmo, Mogwai,
+  Gremlin(s) as names, or Furby, in anything shared: they are trademarks.
 - Patterns 26 to 30 are just for fun: The Burn, Banana, Hot Dog, Gate B14 and Eye
   (an inside joke about partying at gate B14 in Boise airport; it plays a
   plane-landing intro each time it is chosen, timed from `begin()`).
@@ -477,3 +486,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-10 | Welcome screen, patterns and App in PSRAM, fast drawing (update 31); visualizers 12.0% / 12.9% | 28.7% | 41.9% |
 | 2026-12-10 | Dusty remembers you: bond, tickle, hearts, resume (update 32); visualizers 12.0% / 12.9% | 28.7% | 41.9% |
 | 2026-12-10 | Snowman Globe (update 33); visualizers 12.0% / 12.9% | 28.7% | 42.1% |
+| 2026-12-11 | Gizmoth's gremlin rules (update 34); visualizers 12.0% / 12.9% | 28.7% | 42.1% |

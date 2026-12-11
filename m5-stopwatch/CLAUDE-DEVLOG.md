@@ -3,6 +3,15 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-11
+- Update 34: Gizmoth's gremlin rules. Midnight is read from the watch's
+  local clock (`PartyInfo::local`), so it only works once the clock is set
+  from the phone; with no clock, feeding never makes a gremlin. A gremlin
+  is never "full" so a midnight snack always lands. Its time left is kept
+  in the save line and capped on load, so a bad save can't keep it a
+  gremlin for days. Name kept close to, not the same as, the film's
+  creature: no trademarked names in shared material.
+
 ## 2026-12-10
 - Update 33: Snowman Globe. Snow in the water is kept flake by flake;
   settled snow on a 6 px grid of cells (3 flakes each) that slides like

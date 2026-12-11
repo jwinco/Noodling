@@ -33,6 +33,12 @@ the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 - Update 33: Snowman Globe (93), sent on the crew radio as 7 (Tumble).
   Snow physics in `fx/snowglobe.h` (tested). Not the same as the shared
   Snow Globe Rave (61).
+- Update 34: Dusty (92) is renamed Gizmoth on screen and in the docs (class,
+  files and the "dusty" save key unchanged). Three rules: fed after midnight
+  local time (0 to 5 h) it turns gremlin for 45 min; a camera flash (held
+  finger off the pet) dazzles it and shortens a gremlin; watering when full
+  spawns minis. Save line `c3` adds the gremlin time; `c2` and `c1` load.
+  No crew-radio change.
 
 ## Pattern numbers and the crew radio (important)
 
