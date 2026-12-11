@@ -78,6 +78,13 @@ branch, `gpt-party-puck`, with a copy of the update 24 project in
   `allPatterns()` so nothing else is linked in; keep new full-build-only
   global objects inside `#ifndef TOTEM_VISUALIZERS_ONLY`.
 
+## kids-puck (December 2026)
+
+The Kids Puck, a Christmas present for the owner's children Bjorn (4) and
+Artemis (7): a copy of the Party Puck (update 31) made for kids, with sound
+and a kid-friendly Dusty. Its rules and notes are in `kids-puck/CLAUDE.md`;
+read that before working there. Never change `m5-stopwatch/` for it.
+
 ## m5-stopwatch
 
 Light patterns for the M5Stack StopWatch (ESP32-S3, 466 x 466 round AMOLED,

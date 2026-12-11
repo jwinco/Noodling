@@ -1,0 +1,159 @@
+#include "patterns/registry.h"
+
+#include <new>
+#include <utility>
+
+#include "platform/Platform.h"
+
+#include "patterns/AcidRingsPattern.h"
+#include "patterns/AnalogVuPattern.h"
+#include "patterns/BreathePattern.h"
+#include "patterns/ClockPattern.h"
+#include "patterns/DanceScorePattern.h"
+#include "patterns/BananaPattern.h"
+#include "patterns/DiscoBallPattern.h"
+#include "patterns/FireworksPattern.h"
+#include "patterns/GoldenSpiralPattern.h"
+#include "patterns/HealingAuraPattern.h"
+#include "patterns/HotDogPattern.h"
+#include "patterns/LaserFanPattern.h"
+#include "patterns/MandalaPattern.h"
+#include "patterns/MarbleMazePattern.h"
+#include "patterns/NamePlinkoPattern.h"
+#include "patterns/OrbitsPattern.h"
+#include "patterns/PlasmaPattern.h"
+#include "patterns/RoseBloomPattern.h"
+#include "patterns/SacredGeometryPattern.h"
+#include "patterns/SpiralVortexPattern.h"
+#include "patterns/StarFieldPattern.h"
+#include "patterns/TripleMoonPattern.h"
+#include "patterns/TumblePattern.h"
+#include "patterns/VuMeterPattern.h"
+#include "patterns/WarpTunnelPattern.h"
+#include "patterns/LostPattern.h"
+#include "patterns/TimersPattern.h"
+#include "patterns/BounceSeshPattern.h"
+#include "patterns/StopwatchPattern.h"
+#include "patterns/MegaBananaPattern.h"
+#include "patterns/BeesPattern.h"
+#include "patterns/FlashlightPattern.h"
+#include "patterns/FirefliesPattern.h"
+#include "patterns/MoodRingPattern.h"
+#include "patterns/PotatoPattern.h"
+#include "patterns/rampage/RampageShows.h"
+#include "patterns/newyear/NewYearPattern.h"
+#include "patterns/DustyPattern.h"
+
+
+// Every pattern lives in PSRAM, made once the first time the list is asked
+// for: together they would otherwise take over 100 KB of the internal RAM the
+// radios need (Tumble alone is 36 KB). Their code is unchanged.
+template <typename T, typename... Args>
+T& made(Args&&... args) {
+  void* memory = platform::allocLarge(sizeof(T), alignof(T));
+  return *new (memory) T(std::forward<Args>(args)...);
+}
+
+// Kids Puck: the same numbering as the Party Puck, so the crew radio's
+// pattern numbers mean the same on both, but only what suits Bjorn (4) and
+// Artemis (7) is on this watch. Every other number shows Orbits instead, and
+// is in no menu, so it can only be reached by a number from the radio.
+const std::vector<Pattern*>& allPatterns() {
+  static OrbitsPattern& orbits = made<OrbitsPattern>();
+  static PlasmaPattern& plasma = made<PlasmaPattern>();
+  static DiscoBallPattern& discoBall = made<DiscoBallPattern>();
+  static VuMeterPattern& vuMeter = made<VuMeterPattern>();
+  static AnalogVuPattern& analogVu = made<AnalogVuPattern>();
+  static StarFieldPattern& starField = made<StarFieldPattern>();
+  static NamePlinkoPattern& namePlinko = made<NamePlinkoPattern>();
+  static TumblePattern& tumble = made<TumblePattern>();
+  static MarbleMazePattern& marbleMaze = made<MarbleMazePattern>();
+  static WarpTunnelPattern& warpTunnel = made<WarpTunnelPattern>();
+  static MandalaPattern& mandala = made<MandalaPattern>();
+  static AcidRingsPattern& rainbowRings = made<AcidRingsPattern>();
+  static FireworksPattern& fireworks = made<FireworksPattern>();
+  static SpiralVortexPattern& spiralVortex = made<SpiralVortexPattern>();
+  static LaserFanPattern& laserFan = made<LaserFanPattern>();
+  static SacredGeometryPattern& sacredGeometry = made<SacredGeometryPattern>();
+  static RoseBloomPattern& roseBloom = made<RoseBloomPattern>();
+  static TripleMoonPattern& tripleMoon = made<TripleMoonPattern>();
+  static HealingAuraPattern& healingAura = made<HealingAuraPattern>();
+  static GoldenSpiralPattern& goldenSpiral = made<GoldenSpiralPattern>();
+  static BananaPattern& banana = made<BananaPattern>();
+  static HotDogPattern& hotDog = made<HotDogPattern>();
+  static DanceScorePattern& danceScore = made<DanceScorePattern>();
+  static ClockPattern& clock = made<ClockPattern>();
+  static BreathePattern& breathe = made<BreathePattern>();
+  static LostPattern& lost = made<LostPattern>();
+  static TimersPattern& timers = made<TimersPattern>();
+  static BounceSeshPattern& bounceSesh = made<BounceSeshPattern>();
+  static StopwatchPattern& stopwatch = made<StopwatchPattern>();
+  static MegaBananaPattern& megaBanana = made<MegaBananaPattern>();
+  static BeesPattern& bees = made<BeesPattern>();
+  static FlashlightPattern& flashlight = made<FlashlightPattern>();
+  static FirefliesPattern& fireflies = made<FirefliesPattern>();
+  static MoodRingPattern& moodRing = made<MoodRingPattern>();
+  static PotatoPattern& potato = made<PotatoPattern>();
+  static OrnamentPattern& ornament = made<OrnamentPattern>();
+  static YuleLogPattern& yuleLog = made<YuleLogPattern>();
+  static SnowGlobePattern& snowGlobe = made<SnowGlobePattern>();
+  static LightStrandPattern& lightStrand = made<LightStrandPattern>();
+  static CandyCanePattern& candyCane = made<CandyCanePattern>();
+  static SweaterPattern& sweater = made<SweaterPattern>();
+  static BellyPattern& belly = made<BellyPattern>();
+  static StampedePattern& stampede = made<StampedePattern>();
+  static UnwrapPattern& unwrap = made<UnwrapPattern>();
+  static NewYearPattern& newYear = made<NewYearPattern>();
+  static DustyPattern& dusty = made<DustyPattern>();
+  Pattern* const none = &orbits;  // a number not on this watch
+
+  static const std::vector<Pattern*> patterns = {
+      &orbits, &plasma, &discoBall, &vuMeter, &analogVu, &starField, &namePlinko, &tumble, &marbleMaze,  // 0-8
+      &warpTunnel, &mandala, &rainbowRings, &fireworks, &spiralVortex, &laserFan, &sacredGeometry,     // 9-15
+      &roseBloom, &tripleMoon, none, &healingAura, none, &goldenSpiral, none, none, none, none,        // 16-25
+      none, &banana, &hotDog, none, none,                                                              // 26-30
+      none, none, &danceScore, none, none,                                                             // 31-35
+      &clock, &breathe, none, &lost, none, none, &timers, none, &bounceSesh, &stopwatch, none,         // 36-46
+      &megaBanana, none, none, &bees, &flashlight, none, &fireflies, none, &moodRing, none, &potato,  // 47-57
+      none, &ornament, &yuleLog, &snowGlobe, &lightStrand, &candyCane, none, none, &sweater, &belly,  // 58-67
+      &stampede, &unwrap,                                                                              // 68-69
+      none, none, none, none, none, none, none, none, &newYear,                                        // 70-78
+      none, none, none, none, none, none, none, none, none, none, none, none, none,                    // 79-91
+      &dusty,                                                                                          // 92
+  };
+  return patterns;
+}
+
+// The home menu lists the Clock, these and Settings, so keep the count at or
+// below MenuScreen::kMaxItems - 2 (22); the longest category must fit too.
+const std::vector<Category>& allCategories() {
+  static const std::vector<Category> categories = {
+      {"Dusty", "Your pet moth", 0.80f, {92}},
+      {"Games", "Tilt, bounce, dance, catch", 0.30f, {8, 7, 44, 33, 57, 6}},
+      {"Christmas", "Snow, lights, reindeer", 0.99f, {61, 62, 59, 63, 60, 66, 67, 68, 69, 78}},
+      {"Dance Party", "Lights that dance to music", 0.83f, {9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5}},
+      {"Pretty Lights", "Roses, moons, fireflies", 0.93f, {16, 17, 19, 21, 53, 50, 55}},
+      {"Silly", "Banana and hot dog", 0.12f, {27, 28}},
+      {"Bedtime", "Night light, breathing", 0.62f, {51, 37}},
+      {"Grown-ups", "Timers, stopwatch, if lost", 0.45f, {42, 45, 39}},
+  };
+  return categories;
+}
+
+size_t crewPatternId(size_t local) {
+  // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Dusty.
+  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43};
+  if (local <= kLastSharedPattern) return local;
+  const size_t i = local - (kLastSharedPattern + 1);
+  return i < sizeof(kShared) ? kShared[i] : local;
+}
+
+int categoryOf(size_t app) {
+  const auto& categories = allCategories();
+  for (size_t c = 0; c < categories.size(); ++c) {
+    for (size_t a : categories[c].apps) {
+      if (a == app) return static_cast<int>(c);
+    }
+  }
+  return -1;
+}
