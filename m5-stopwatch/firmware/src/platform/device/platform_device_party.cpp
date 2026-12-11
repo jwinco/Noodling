@@ -26,15 +26,31 @@ bool crewOn = false;
 bool wifiWanted = false;
 constexpr uint8_t kCrewChannel = 1;
 
+// Puts the crew radio on the crew's channel, unless Wi-Fi is wanted for
+// flights (then the crew follows the network's channel).
+void keepCrewChannel() {
+  if (!crewOn || wifiWanted) return;
+  uint8_t primary = 0;
+  wifi_second_chan_t second = WIFI_SECOND_CHAN_NONE;
+  if (esp_wifi_get_channel(&primary, &second) == ESP_OK && primary == kCrewChannel) return;
+  // Left on another channel by a network: let it go and come back. (Before
+  // update 37 this was only checked as Wi-Fi was switched off, while the
+  // disconnect was still under way, so the crew radio could stay on the
+  // hotspot's channel for good.)
+  if (WiFi.status() == WL_CONNECTED) WiFi.disconnect();
+  esp_wifi_set_channel(kCrewChannel, WIFI_SECOND_CHAN_NONE);
+}
+
 void radioUpdate() {
   if (crewOn || wifiWanted) {
     if (WiFi.getMode() != WIFI_STA) {
+      WiFi.persistent(false);  // never keep a network in flash to rejoin later
       WiFi.mode(WIFI_STA);
-      esp_wifi_set_ps(WIFI_PS_NONE);  // hear the crew between beacons
+      // Hear the crew between beacons. With Bluetooth on the chip insists on
+      // its modem sleep, and this is refused; the crew still gets through.
+      esp_wifi_set_ps(WIFI_PS_NONE);
     }
-    if (!wifiWanted && WiFi.status() != WL_CONNECTED) {
-      esp_wifi_set_channel(kCrewChannel, WIFI_SECOND_CHAN_NONE);
-    }
+    keepCrewChannel();
   } else if (WiFi.getMode() != WIFI_OFF) {
     WiFi.mode(WIFI_OFF);
   }
@@ -50,6 +66,8 @@ struct Packet {
 constexpr int kPackets = 16;
 Packet packets[kPackets];
 int packetHead = 0, packetCount = 0;
+uint32_t packetsHeard = 0, packetsSent = 0, sendsFailed = 0;
+uint32_t lastChannelCheck = 0;
 portMUX_TYPE packetLock = portMUX_INITIALIZER_UNLOCKED;
 const uint8_t kBroadcast[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 
@@ -62,6 +80,7 @@ void onCrewPacket(const esp_now_recv_info_t* info, const uint8_t* data, int leng
   p.size = static_cast<size_t>(length);
   std::memcpy(p.from, info->src_addr, 6);
   p.rssi = info->rx_ctrl != nullptr ? info->rx_ctrl->rssi : -100;
+  ++packetsHeard;
   if (packetCount < kPackets) {
     ++packetCount;
   } else {
@@ -160,6 +179,7 @@ bool crewStart() {
     return false;
   }
   esp_now_register_recv_cb(onCrewPacket);
+  packetsHeard = packetsSent = sendsFailed = 0;
   esp_now_peer_info_t peer = {};
   std::memcpy(peer.peer_addr, kBroadcast, 6);
   peer.channel = 0;  // whatever channel the radio is on
@@ -178,7 +198,33 @@ void crewStop() {
 void crewId(uint8_t id[6]) { esp_read_mac(id, ESP_MAC_WIFI_STA); }
 
 void crewSend(const uint8_t* data, size_t size) {
-  if (crewOn) esp_now_send(kBroadcast, data, size);
+  if (!crewOn) return;
+  // About once a second: check nothing has moved the radio off the channel.
+  if (millis() - lastChannelCheck >= 1000) {
+    lastChannelCheck = millis();
+    keepCrewChannel();
+  }
+  if (esp_now_send(kBroadcast, data, size) == ESP_OK) {
+    ++packetsSent;
+  } else {
+    ++sendsFailed;
+  }
+}
+
+CrewRadioStats crewStats() {
+  CrewRadioStats stats;
+  stats.on = crewOn;
+  if (crewOn) {
+    uint8_t primary = 0;
+    wifi_second_chan_t second = WIFI_SECOND_CHAN_NONE;
+    if (esp_wifi_get_channel(&primary, &second) == ESP_OK) stats.channel = primary;
+  }
+  stats.sent = packetsSent;
+  stats.failed = sendsFailed;
+  portENTER_CRITICAL(&packetLock);
+  stats.heard = packetsHeard;
+  portEXIT_CRITICAL(&packetLock);
+  return stats;
 }
 
 size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
@@ -252,14 +298,16 @@ void wifiStart(const char* ssid, const char* password) {
   if (wifiWanted) return;
   wifiWanted = true;
   radioUpdate();
+  WiFi.setAutoReconnect(true);
   WiFi.begin(ssid, password);
 }
 
 void wifiStop() {
   if (!wifiWanted) return;
   wifiWanted = false;
+  WiFi.setAutoReconnect(false);
   WiFi.disconnect();
-  radioUpdate();
+  radioUpdate();  // and crewSend keeps checking until the channel is back
 }
 
 bool wifiConnected() { return wifiWanted && WiFi.status() == WL_CONNECTED; }

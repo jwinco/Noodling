@@ -31,6 +31,19 @@ struct PartyInfo {
   // The crew (fx/crew.h). The radio is on while sync is on or a pattern that
   // uses it is showing.
   const fx::Crew* crew = nullptr;
+  // The radio check the Crew app shows while no one is found (update 37):
+  // the crew code, and what the radio has sent and heard since it started.
+  // Heard from other crews: watches nearby with a different code. Unreadable:
+  // radio messages that aren't a crew message this watch understands (other
+  // gadgets, or a watch on a different crew-message version).
+  const char* crewCode = "";
+  bool radioOn = false;
+  int radioChannel = 0;
+  uint32_t radioSent = 0;
+  uint32_t radioFailed = 0;
+  uint32_t radioHeard = 0;
+  uint32_t radioOtherCrews = 0;
+  uint32_t radioUnreadable = 0;
   // Everyone in the crew seen tonight, kept when they wander off (fx/rampage.h).
   const fx::Roster* roster = nullptr;
 

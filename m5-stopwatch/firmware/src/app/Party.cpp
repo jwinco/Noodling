@@ -818,6 +818,7 @@ void Party::runSky() {
 void Party::startCrewRadio() {
   if (!radiosAllowed_ || crewRadio_) return;
   crewRadio_ = platform::crewStart();
+  radioOtherCrews_ = radioUnreadable_ = 0;
   platform::logf(crewRadio_ ? "crew radio on" : "crew radio would not start");
 }
 
@@ -825,6 +826,7 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
   wanted = wanted && radiosAllowed_;
   if (wanted && !crewRadio_) {
     crewRadio_ = platform::crewStart();
+    radioOtherCrews_ = radioUnreadable_ = 0;
     platform::logf(crewRadio_ ? "crew radio on" : "crew radio would not start");
   } else if (!wanted && crewRadio_) {
     platform::crewStop();
@@ -832,6 +834,15 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
     platform::logf("crew radio off");
   }
   crew_.update(dt);
+  const platform::CrewRadioStats stats = platform::crewStats();
+  info_.crewCode = crewCode_;
+  info_.radioOn = stats.on;
+  info_.radioChannel = stats.channel;
+  info_.radioSent = stats.sent;
+  info_.radioFailed = stats.failed;
+  info_.radioHeard = stats.heard;
+  info_.radioOtherCrews = radioOtherCrews_;
+  info_.radioUnreadable = radioUnreadable_;
   if (!crewRadio_) return;
 
   uint8_t data[128], from[6];
@@ -840,7 +851,11 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
     const size_t n = platform::crewReceive(data, sizeof(data), from, &rssi);
     if (n == 0) break;
     fx::CrewMessage message;
-    if (fx::decodeCrew(data, n, &message)) crew_.hear(from, rssi, message);
+    if (!fx::decodeCrew(data, n, &message)) {
+      ++radioUnreadable_;
+    } else if (!crew_.hear(from, rssi, message) && message.crew != fx::crewHash(crewCode_)) {
+      ++radioOtherCrews_;
+    }
   }
   crewSendIn_ -= dt;
   if (crewSendIn_ <= 0.0f) {

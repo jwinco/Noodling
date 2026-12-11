@@ -164,6 +164,17 @@ void crewStop();
 // This watch's radio address, which tells it apart from the rest of the crew.
 void crewId(uint8_t id[6]);
 void crewSend(const uint8_t* data, size_t size);
+// How the crew radio is doing, for the radio check on the Crew app: whether
+// it is on, its Wi-Fi channel, and messages sent, failed to send and heard
+// (any watch's, whatever its crew) since it started.
+struct CrewRadioStats {
+  bool on = false;
+  int channel = 0;
+  uint32_t sent = 0;
+  uint32_t failed = 0;
+  uint32_t heard = 0;
+};
+CrewRadioStats crewStats();
 // One message heard since the last call, oldest first: copies up to `size`
 // bytes into `data` and returns how many, or 0 if none is waiting.
 size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi);

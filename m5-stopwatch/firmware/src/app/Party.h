@@ -144,6 +144,8 @@ class Party {
 
   fx::Crew crew_;
   bool crewRadio_ = false;
+  uint32_t radioOtherCrews_ = 0;  // messages heard from watches with another crew code
+  uint32_t radioUnreadable_ = 0;  // radio messages that weren't a crew message we read
   bool radiosAllowed_ = false;
   bool phoneStarted_ = false;
   float crewSendIn_ = 0.0f;

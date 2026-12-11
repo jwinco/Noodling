@@ -4,6 +4,16 @@ Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
 ## 2026-12-11
+- Update 37: crew radio check. The owner's two watches with the same crew
+  code didn't find each other. Traced the code from the phone page to the
+  hash (trimmed on the page and on the watch, case folded in `crewHash`):
+  sound. The radio is on whenever Crew messages is on (the default). Found
+  one real radio bug: `wifiStop()` called `radioUpdate()` straight after
+  `WiFi.disconnect()`, while `WiFi.status()` still said connected, so the
+  channel was never set back to 1. Couldn't see more without a watch, so the
+  Crew app now shows a radio check (sent, heard, heard from other codes,
+  unreadable, channel) while no one is found: the next report from the owner
+  says which half is broken.
 - Update 36: a steadier beat. The owner's report: some beats hit, others
   skipped, and talking flashed the lights. Built a test bench (not in the
   repo: a C++ program that synthesises a kick sweep, ducked saw bass,

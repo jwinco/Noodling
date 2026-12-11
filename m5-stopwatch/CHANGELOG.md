@@ -15,6 +15,35 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 37 - 11 December 2026: crew radio check
+
+Guide: [guide-history/Party-Puck-Guide-update-37.pdf](guide-history/Party-Puck-Guide-update-37.pdf)
+
+The owner put the same crew code on two watches and they didn't find each
+other. The crew code itself is handled correctly (spaces and upper or lower
+case don't matter), and this is the first time the crew radio has been tried
+on real watches, so this update adds a way to see what the radio is doing,
+and fixes one way it could get stuck.
+
+**New**
+- **Radio check on the Crew app.** While no one has been found, under
+  "Looking for the crew..." it shows the watch's crew code, the radio's
+  channel and how many messages it has sent, and what it has heard:
+  "Heard nothing from any watch yet" (the radios aren't reaching each
+  other), "Heard 12 from a different code" (the codes differ), "Heard 8 it
+  can't read" (another gadget, or a watch on a different version), or
+  "Radio is off" (turn on Crew sync or Crew messages).
+
+**Fixed**
+- After a flight look-up switched Wi-Fi off, the crew radio could stay on
+  the hotspot's Wi-Fi channel for good, so it never heard watches on the
+  crew channel. The watch now checks its channel about once a second and
+  comes back.
+- The watch no longer saves the flight Wi-Fi network in a way that could
+  make it rejoin on its own and pull the crew radio off its channel.
+
+---
+
 ## Update 36 - 11 December 2026: a steadier beat
 
 Guide: [guide-history/Party-Puck-Guide-update-36.pdf](guide-history/Party-Puck-Guide-update-36.pdf)

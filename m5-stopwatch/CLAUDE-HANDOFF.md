@@ -10,6 +10,16 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 37: crew radio (11 December 2026)
+
+Two of the owner's watches with the same crew code didn't find each other;
+the first real test of ESP-NOW. The Crew app now shows a radio check while
+no one is found (crew code, channel, sent, heard, heard from other codes,
+unreadable). One bug fixed: after Wi-Fi was used for flights, the crew radio
+could stay on the hotspot's channel. If your edition has the same
+`wifiStop()` (it came from the shared base), it has the same bug. Crew
+message unchanged (version 4).
+
 ## Update 36: the beat finder, worth reading (11 December 2026)
 
 The owner now runs update 35 on a real watch and reports everything working,
