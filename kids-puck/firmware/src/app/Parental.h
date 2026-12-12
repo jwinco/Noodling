@@ -24,6 +24,9 @@ struct PartyInfo;
 //   free [30]           stop resting; in quiet hours, play for 30 minutes
 //   reset               start today's count again
 //   status              how it is set up (every command answers with this)
+//   dusty               Dusty's status ("dusty ..." line); "dusty age 3"
+//                       sets its age in days, "dusty fill" fills its needs,
+//                       "dusty egg" starts again from an egg (update 5)
 class Parental {
  public:
   void begin();

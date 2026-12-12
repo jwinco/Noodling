@@ -63,6 +63,20 @@
 </div>
 
 <div class="card">
+  <h2>Dusty the moth</h2>
+  <p id="dusty">-</p>
+  <p>Age <input id="dustyAge" type="number" min="0" max="365" step="0.5"> days <button id="saveAge">Set age</button></p>
+  <p><button id="ageBaby">Baby (half a day)</button> <button id="ageMoth">Moth (4 days)</button>
+    <button id="ageBig">Big moth (14 days)</button></p>
+  <p><button id="dustyFill" class="green">Fill up food, water, fun and sleep</button>
+    <button id="dustyEgg" class="amber">Start again from an egg</button></p>
+  <p class="note">Dusty is a baby for its first 3 days (bottle and diapers), a moth from 3 days old and a big moth from 2 weeks old.
+    It learns a new trick every day or two (the star button) and new games (the green play button). Setting its age puts
+    back the tricks, games and book pages for that age without a party for each. Use this if the watch was wiped, or to
+    move it along. <b>Start again</b> clears its book too.</p>
+</div>
+
+<div class="card">
   <h2>Screen time</h2>
   <p><input id="daily" type="number" min="0" max="1440" step="5"> minutes a day <button id="saveDaily">Save</button></p>
   <p class="note">0 means no limit. The clock, the rest screen and the "still works" apps don't count. The count starts again
@@ -85,6 +99,7 @@
 </div>
 </div>
 
+<p class="note">Everything the watch does, with pictures: the <a href="../Kids-Puck-Guide.pdf" style="color: var(--blue)">Kids Puck guide (PDF)</a>.</p>
 <p class="note">Kids Puck, built on Justin Belcher's Stopwatch firmware (github.com/jkbelcher/Stopwatch, MIT licence),
   by way of the Boise B14 Party Puck. Not yet tried on a real watch (December 2026).</p>
 
@@ -124,7 +139,7 @@ function heard(line) {
   } else if (line.startsWith('parental ')) {
     state = Object.fromEntries(line.slice(9).split('|').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
     groups = [];
-    const rest = { none: 'playing', time: 'resting: time is up for today', quiet: 'resting: quiet hours',
+    const rest = { none: 'playing', timeup: 'resting: time is up for today', quiet: 'resting: quiet hours',
                    locked: 'resting: you said rest' }[state.rest] || state.rest;
     const left = state.left === '-1' ? 'no limit' : state.left + ' min left';
     $('today').textContent = `Played ${state.used} min today, ${left}` + (state.bonus !== '0' ? ` (with ${state.bonus} bonus)` : '') +
@@ -136,6 +151,15 @@ function heard(line) {
       $('quietTo').value = toInput(b);
     }
     say(state.pin === '1' ? 'Connected. Your PIN is set.' : 'Connected. No PIN yet: set one below.');
+  } else if (line.startsWith('dusty ')) {
+    const d = Object.fromEntries(line.slice(6).split('|').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
+    const stage = { Egg: 'still an egg', Baby: 'a baby', Moth: 'a moth', 'Big Moth': 'a big moth' }[d.stage] || d.stage;
+    const pct = (v) => v + '%';
+    $('dusty').textContent = `Dusty is ${stage}` + (d.stage === 'Egg' ? '' : `, ${d.days} days old`) +
+        `. Food ${pct(d.food)}, water ${pct(d.water)}, fun ${pct(d.fun)}, sleep ${pct(d.energy)}, clean ${pct(d.clean)}.` +
+        (d.asleep === '1' ? ' Asleep.' : '') + ` Knows ${d.tricks} tricks; ${d.book} pages in its book.` +
+        (d.lonely === '1' ? ' It misses them: it has been left a while.' : '');
+    if (d.stage !== 'Egg') $('dustyAge').value = d.days;
   } else if (line.startsWith('kidapps ')) {
     const parts = line.slice(8).split('|');
     groups.push({ name: parts[0], apps: parts.slice(1).map((p) => p.split(':')) });
@@ -192,13 +216,14 @@ async function connect() {
     const now = new Date();
     send(`time ${Math.floor(now.getTime() / 1000)} ${-now.getTimezoneOffset()}`);
     parent('status');
+    parent('dusty');
   } catch (e) {
     say('Could not connect: ' + e.message);
   }
 }
 
 $('connect').onclick = connect;
-$('usePin').onclick = () => { localStorage.setItem('kidsPin', $('pin').value.trim()); parent('status'); };
+$('usePin').onclick = () => { localStorage.setItem('kidsPin', $('pin').value.trim()); parent('status'); parent('dusty'); };
 $('setPin').onclick = () => {
   const fresh = $('newPin').value.trim();
   if (!/^\d{4,8}$/.test(fresh)) { say('The PIN must be 4 to 8 digits.'); return; }
@@ -218,6 +243,19 @@ $('saveQuiet').onclick = () => {
   parent('quiet ' + $('quietFrom').value + ' ' + $('quietTo').value);
 };
 $('quietOff').onclick = () => parent('quiet off');
+const dustyAge = (d) => parent('dusty age ' + d);
+$('saveAge').onclick = () => {
+  const d = parseFloat($('dustyAge').value);
+  if (!(d >= 0 && d <= 365)) { say('Age in days, 0 to 365.'); return; }
+  dustyAge(d);
+};
+$('ageBaby').onclick = () => dustyAge(0.5);
+$('ageMoth').onclick = () => dustyAge(4);
+$('ageBig').onclick = () => dustyAge(14);
+$('dustyFill').onclick = () => parent('dusty fill');
+$('dustyEgg').onclick = () => {
+  if (confirm('Start Dusty again from an egg? Its age and its book are cleared.')) parent('dusty egg');
+};
 $('saveApps').onclick = () => {
   const ok = [...document.querySelectorAll('[data-ok]:checked')].map((c) => c.dataset.ok);
   const no = [...document.querySelectorAll('[data-no]:checked')].map((c) => c.dataset.no);

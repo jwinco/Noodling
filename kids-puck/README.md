@@ -13,6 +13,9 @@ own page for loading it onto their watch.
 
 None of it has run on a real watch yet: the watches are on the way.
 
+The **[Kids Puck guide](Kids-Puck-Guide.pdf)** (PDF, 7 pages, with pictures)
+explains everything; it is also on the loading page.
+
 ## Put it on a watch
 
 1. On a computer, open **Chrome or Edge** and go to
@@ -43,6 +46,10 @@ watch** and pick it (its name starts with "Puck"). Then:
   them play for half an hour during quiet hours.
 - **Apps**: tick what **still works** while resting (the flashlight is
   ticked to start with; the clock always works) and what **never** works.
+- **Dusty the moth**: see how it is (age, food, water, fun, sleep, how many
+  tricks it knows and pages in its book), **set its age** in days (or tap
+  **Baby**, **Moth** or **Big moth**), **Fill up** its needs, or **Start
+  again from an egg** (it asks first), for Christmas morning.
 
 The watch keeps the rules itself: the phone only needs to be near it while
 you change something. Connecting also sets the watch's clock.
@@ -67,6 +74,10 @@ With Dusty:
 | As a baby, click the red bottle | It drinks a bottle of milk from the teat (food and drink at once) |
 | As a baby, click the blue diaper | A fresh diaper flies onto its bottom with sparkles: "all clean! ahhh" |
 | Click the green music note | It sings Jingle Bells or Twinkle Twinkle and dances, bouncing a ball on its head |
+| Click the yellow star (top right) | It shows off a trick it has learned: wiggle, a big jump, bubbles, a loop, a dance, juggling stars, magic (it shrinks away and pops back), a rainbow |
+| Click the green note a second time | Every other time it plays a game instead of singing (see below) |
+| Click the present (once a day) | It opens a surprise: a picture and a little story ("I found a shiny star!"). On Christmas Day it's a tree |
+| Click the book (top left) | Its book: a page for every first time and every trick, with the day it happened. Click the left or right half to turn the pages, the red X to close |
 | Click the purple moon | It hums a lullaby, a quilt pulls up to its chin, the moon and stars come out, and it snores; the moon button turns into a sun to wake it, and a sun rises |
 | Press S (shake) | It gets dizzy: swirly eyes, "whoa! wheee!" |
 | Play music near it | It dances |
@@ -82,9 +93,29 @@ out loud in its own babble.
 | Stage | When | What changes |
 |---|---|---|
 | Egg | Until it's tapped five times | Cracks a little more with each tap |
-| Baby | Its first 6 hours | Small and round, big eyes, short antennae, no wings or legs yet, a high little voice. Drinks from a bottle and wears a diaper (about three hours each; "uh oh! stinky!") |
-| Moth | From 6 hours to 3 days | Bigger, with wings (round eyespots), legs and longer feathery antennae |
-| Big Moth | From 3 days on | A bit bigger again, its fur turning silvery white, long antennae, a lower voice |
+| Baby | Its first 3 days | Small and round, big eyes, short antennae, no wings or legs yet, a high little voice. Drinks from a bottle and wears a diaper (about three hours each; "uh oh! stinky!") |
+| Moth | From 3 days old to 2 weeks old | Bigger, with wings (round eyespots), legs and longer feathery antennae |
+| Big Moth | From 2 weeks old | A bit bigger again, its fur turning silvery white, long antennae, a lower voice |
+
+It grows up over two weeks, and keeps learning:
+
+| Day | It learns |
+|---|---|
+| 1 (the day it hatches) | Peekaboo: it hides its eyes behind its paws, then "peekaboo!" (tap to make it peek) |
+| 2 | To wiggle |
+| 3 | Catch the bubbles: tap the bubbles it blows to pop them, for 12 seconds; it counts them. And to do a big jump |
+| 5 | To blow bubbles |
+| 6 | To fly a loop |
+| 7 | Hide and seek: it counts, hides behind one of three bushes (its antennae peek out), and you tap the bush; three rounds |
+| 8 | To dance, and a "one week old!" party |
+| 10 | To juggle stars |
+| 12 | To do magic |
+| 15 | To make a rainbow |
+
+Each first time (hatching, first bottle, first diaper, first song, first
+game, first surprise, wings, one week old, big moth, Christmas together,
+each trick) gets a party with confetti and a page in its book. From its
+second day there's a present to open each day.
 
 It never dies. Left alone a long time it gets lonely ("I missed you!") and
 comes back with care. Time keeps counting while the watch is off.
@@ -92,10 +123,11 @@ comes back with care. Time keeps counting while the watch is off.
 ## If the watch gets wiped
 
 Updating from the loading page keeps Dusty (say no if it asks about
-erasing). If Dusty is ever lost anyway, open **Settings** (the gear),
-answer the sum, then **Grown-ups**, and set its **Stage** and **A day older**
-until it's back as it was. **Fill up** tops up everything, and **New egg**
-(tap it twice) starts again from an egg, for Christmas morning.
+erasing). If Dusty is ever lost anyway, open the grown-ups' page on your
+phone and set its age in days: its tricks, games and book pages come back
+for that age (without a party for each). **Fill up** tops up everything,
+and **Start again from an egg** is for Christmas morning. (Up to update 4
+this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
@@ -107,6 +139,10 @@ until it's back as it was. **Fill up** tops up everything, and **New egg**
   [update-2/](previews/dusty/update-2/).
 - [Growing up](previews/dusty/growing-up.png): baby, moth and big moth.
   [Every food](previews/dusty/foods.png) and the glass.
+- New in update 5, with sound: [Dusty's tricks](previews/dusty/tricks.mp4),
+  [its games](previews/dusty/games.mp4) (peekaboo, catch the bubbles, hide
+  and seek) and [a surprise and its book](previews/dusty/surprise-and-book.mp4)
+  (GIFs beside them).
 - [Baby Dusty's bottle and diaper, with sound](previews/dusty/baby-bottle-diaper.mp4)
   ([GIF](previews/dusty/baby-bottle-diaper.gif)).
 - The learning games, with sound: [Picture Words](previews/learn/picture-words.mp4),
@@ -114,8 +150,9 @@ until it's back as it was. **Fill up** tops up everything, and **New egg**
   (GIFs beside them).
 - [The picture menu](previews/menus/picture-home.gif), [the clock](previews/menus/kids-clock.gif)
   and [the resting screen](previews/menus/resting.gif).
-- [The grown-ups check](previews/menus/update-3/grown-ups-check.png) and
-  [the Grown-ups page](previews/menus/grown-ups-page.png).
+- [The grown-ups check](previews/menus/update-3/grown-ups-check.png), and
+  the old [Grown-ups page](previews/menus/update-4/grown-ups-page.png)
+  (on the phone since update 5).
 - [Every sound](previews/sounds/): each sound and song as an MP3, and
   [all of them in a row](previews/sounds/every-sound-in-a-row.mp3).
   [Babble](previews/sounds/babble-hello-bjorn-hello-artemis.mp3) is it
@@ -142,7 +179,7 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 | Banana | **Silly** | Banana and Hot Dog |
 | Moon | **Bedtime** | Flashlight (a night light) and Breathe |
 | Stopwatch | **Grown-ups** | Timers, Stopwatch, If Lost |
-| Gear | **Settings** | Behind a grown-ups' sum. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); **Grown-ups**, for Dusty's age |
+| Gear | **Settings** | Behind a grown-ups' sum. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud) |
 
 The learning games, the clock and the resting screen don't follow the
 music's beat (everything else does): they're for thinking, and they make
@@ -193,6 +230,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 2 (11 December 2026) | 22.9% | 27.7% |
 | 3 (11 December 2026) | 22.9% | 28.1% |
 | 4 (11 December 2026) | 22.9% | 28.6% |
+| 5 (12 December 2026) | 22.9% | 28.8% |
 
 ## For builders
 

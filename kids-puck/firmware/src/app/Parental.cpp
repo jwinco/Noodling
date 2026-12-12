@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "patterns/DustyPattern.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/registry.h"
 #include "platform/Platform.h"
@@ -154,6 +155,34 @@ void Parental::obey(char* text, const PartyInfo& info) {
     day_.usedSeconds = 0.0f;
     day_.bonusMinutes = 0;
     dayChanged = true;
+  } else if (std::strcmp(what, "dusty") == 0) {
+    // Update 5: Dusty's grown-ups controls, moved here from the watch.
+    const char* sub = word(&p);
+    if (std::strcmp(sub, "age") == 0) {
+      const char* days = word(&p);
+      char* end = nullptr;
+      const float d = static_cast<float>(std::strtod(days, &end));
+      if (days[0] != '\0' && *end == '\0' && d >= 0.0f && d <= 365.0f) {
+        DustyPattern::setAgeDays(d);
+      } else {
+        error = "Age in days, 0 to 365";
+      }
+    } else if (std::strcmp(sub, "fill") == 0) {
+      DustyPattern::fillUp();
+    } else if (std::strcmp(sub, "egg") == 0) {
+      DustyPattern::newEgg();
+    } else if (sub[0] != '\0') {
+      error = "Unknown Dusty command";
+    }
+    if (error) {
+      char line[80];
+      std::snprintf(line, sizeof(line), "parental error=%s", error);
+      platform::phoneWrite(line);
+    }
+    char line[240];
+    DustyPattern::phoneStatus(line, sizeof(line));
+    platform::phoneWrite(line);
+    return;
   } else if (what[0] != '\0' && std::strcmp(what, "status") != 0) {
     error = "Unknown parent command";
   }

@@ -83,13 +83,16 @@ the ball bounces while `singing_`, the quilt and night sky follow
 numbers are the order of `kFoods` in `fx/critter.cpp`; add a drawing in
 `paintFood` for any new food. Any care but Play and Purr ends `singing_`.
 
-## Grown-ups page (update 3)
+## Grown-ups page (update 3; Dusty's part moved to the phone in update 5)
 
-Settings, Grown-ups (`kGate` then `kGrownUps` in `App.cpp`): a random sum
-of 6 to 9 times 6 to 9 with four answers, then `DustyPattern::describe`,
-`nextStage`, `addDay`, `fillUp`, `newEgg`, which load the pet if Dusty
-hasn't shown yet and save at once. For restoring the pet after a wipe.
-Installing from the loading page keeps settings (NVS is not erased).
+Settings sits behind a random sum of 6 to 9 times 6 to 9 with four answers
+(`kGate` in `App.cpp`). Dusty's controls are on the phone page since update
+5: `parent <PIN> dusty [age <days>|fill|egg]` in `Parental::obey` calls
+`DustyPattern::setAgeDays`, `fillUp`, `newEgg` and answers with
+`phoneStatus` ("dusty stage=...|days=...|..."). They load the pet if Dusty
+hasn't shown yet, save at once, and set `phoneChanged` so a showing Dusty
+drops its act. Installing from the loading page keeps settings (NVS is not
+erased).
 
 ## Update 4: grown-ups' controls, picture menu, learning games
 
@@ -124,6 +127,30 @@ Installing from the loading page keeps settings (NVS is not erased).
   with `a = -tilt` since update 4: positive tilt brings the rim left, to
   the mouth (update 3 had it pouring away).
 
+## Update 5: two weeks to grow up, tricks, games, surprises, book
+
+- Growth: baby (Grub) under 3 days, Moth to 14 days, then Elder
+  (`kGrubUntil`, `kMothUntil` in `fx/critter.cpp`).
+- `fx/dustylife.h` (tested): tricks by age (`kTrickDays`, days 1 to 14 of
+  age), games (`kGameDays` 0, 2, 6), milestones (a bit each in
+  `DustyLife::reached` and `celebrated`, the day of its life and the date
+  in `ageDay`/`date`; `reachOn` backdates pages reached late), parties
+  (`lifeNextParty`, oldest first; `lifeQuiet` marks all celebrated after
+  the phone sets the age), a surprise a day (`surpriseReady`,
+  `surpriseOpen`, 14 plus Christmas), save line "dustyLife".
+- `DustyPattern`: `Act` (Trick, Game, Party, Surprise, Book), `startAct`,
+  `runLife` (starts parties when idle), `lifeTouch` (book, star, present,
+  game taps; runs before the care buttons), `runAct` (moves and sizes the
+  body), `drawActBehind/Front`, `drawLifeButtons`, `drawBook`, `drawDusty`.
+  Star (top right, 0.6 R, -0.55 R), book (top left), present (0.5 R,
+  0.1 R). Play alternates song and game (`songNext_`), games in turn
+  (`nextGame_`). Hide-and-seek bushes at x -0.52, 0, +0.52 R, y +0.02 R.
+- In the simulator: star (373, 105), book (93, 105), present (350, 256),
+  book's close X (233, 401), bushes (112, 238), (233, 238), (354, 238).
+  `STOPWATCH_PHONE="parent 1 dusty age 9;parent 1 dusty fill"` sets it up.
+  Press times are in the simulator's own seconds, like the frame times in
+  `STOPWATCH_SHOT_TIMES`.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -145,6 +172,11 @@ With each update: a new entry at the top of `CHANGELOG.md` (New, Changed,
 Fixed; leave nothing out), bump `firmware/src/app/Version.h`, rebuild the
 Windows zip (`tools/build-windows-sim.sh`) and the previews, and add a row
 to the storage table in `README.md`.
+Since update 5, also refresh the guide (`guide-source/`, see its README:
+the "What's new" page, the cover's update number, `shoot-all.sh` and
+`phone.js` for pictures if they changed) and save `Kids-Puck-Guide.pdf`
+plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
+`kids/Kids-Puck-Guide.pdf`.
 
 ## Storage log (`pio run -e stopwatch` in `firmware/`)
 
@@ -154,3 +186,4 @@ to the storage table in `README.md`.
 | 2026-12-11 | Update 2: bigger Dusty, always-on colour buttons, loading page | 22.9% | 27.7% |
 | 2026-12-11 | Update 3: pictures for food, water, play, bed; Grown-ups page | 22.9% | 28.1% |
 | 2026-12-11 | Update 4: parental controls, picture menu, Learn games, kids' clock, bottle and diaper | 22.9% | 28.6% |
+| 2026-12-12 | Update 5: two weeks to grow, tricks, games, surprises, book, Dusty on the phone | 22.9% | 28.8% |

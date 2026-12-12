@@ -39,15 +39,21 @@ static void test_it_gets_thirsty_first() {
   critterPass(c, 3 * 3600.0f, 1.0f);  // music keeps it amused
   TEST_ASSERT_TRUE(c.water < c.food);
   critterPass(c, 3 * 3600.0f, 1.0f);
+  c.clean = 1.0f;  // a fresh diaper, so thirst shows
   TEST_ASSERT_EQUAL(static_cast<int>(CritterMood::Thirsty), static_cast<int>(critterMood(c)));
   TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Gulp), static_cast<int>(critterWater(c)));
 }
 
 static void test_it_grows_up() {
   Critter c = hatched();
-  critterPass(c, 7 * 3600.0f);
+  critterPass(c, 70 * 3600.0f);
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterStage::Grub), static_cast<int>(critterStage(c)));
+  critterPass(c, 3 * 3600.0f);  // three days old
   TEST_ASSERT_EQUAL(static_cast<int>(CritterStage::Moth), static_cast<int>(critterStage(c)));
-  critterPass(c, 72 * 3600.0f);
+  critterPass(c, 5 * 24 * 3600.0f);  // (a week at most at once)
+  critterPass(c, 5 * 24 * 3600.0f);
+  TEST_ASSERT_EQUAL(static_cast<int>(CritterStage::Moth), static_cast<int>(critterStage(c)));
+  critterPass(c, 24 * 3600.0f);  // fourteen days
   TEST_ASSERT_EQUAL(static_cast<int>(CritterStage::Elder), static_cast<int>(critterStage(c)));
 }
 
@@ -176,7 +182,7 @@ void test_a_baby_has_a_bottle_and_a_diaper() {
   TEST_ASSERT_EQUAL_FLOAT(1.0f, c.clean);
   TEST_ASSERT_EQUAL(static_cast<int>(CritterReaction::Full), static_cast<int>(critterChange(c)));
   // Grown up, no more diapers.
-  critterPass(c, 7.0f * 3600.0f);
+  critterPass(c, 3.0f * 24.0f * 3600.0f);
   TEST_ASSERT_FALSE(critterBaby(c));
   TEST_ASSERT_EQUAL_FLOAT(1.0f, c.clean);
   // The diaper is saved, and an older save line (no diaper) still loads.

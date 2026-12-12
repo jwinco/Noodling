@@ -157,7 +157,6 @@ class App {
 #endif
   MenuScreen menu_;
   PictureHome home_;           // the Kids Puck's home: bubbles with pictures
-  int gateTo_ = 0;             // what the grown-ups check opens (a MenuKind)
   int menuKind_ = 0;           // which list the menu shows (App.cpp)
   int category_ = -1;          // the category the app showing was opened from
   int hiddenCats_ = 0;         // menu groups hidden from home (Settings, Show in menu), a bit each
@@ -165,7 +164,6 @@ class App {
   int homeCount_ = 0;
   // The grown-ups check (update 3): a sum, and which row holds its answer.
   int gateA_ = 7, gateB_ = 8, gateRow_ = 0;
-  bool eggArmed_ = false;  // "New egg" tapped once, waiting for the second tap
   bool hidden(int category) const;
   int homeRowOf(int category) const;
   bool brightnessFromMenu_ = false;

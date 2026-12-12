@@ -4,6 +4,60 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 5 - 12 December 2026: Dusty grows up over two weeks, with tricks, games, surprises and a book
+
+**New**
+- **Dusty learns tricks** as it grows, one every day or two: wiggle (day
+  2), a big jump (3), blowing bubbles (5), flying a loop (6), a dance (8),
+  juggling stars (10), magic, shrinking away and popping back (12), and a
+  rainbow (15). A **yellow star** button (top right) shows them off in
+  turn, each with its own sound and "watch me ...!".
+- **Games with Dusty**, on the green play button every other press (it
+  sings in between):
+  - **Peekaboo** (from hatching): paws over its eyes, then "peekaboo!"
+    with a giggle; a tap makes it peek sooner. Three rounds.
+  - **Catch the bubbles** (from day 3): it blows bubbles for 12 seconds;
+    tap them to pop them, and it counts ("you popped 12 bubbles!").
+  - **Hide and seek** (from day 7): it counts "one... two... three...",
+    shrinks away and hides behind one of three bushes with its antennae
+    peeking out. Tap the right bush ("you found me!"); a wrong one shakes
+    ("not there!"). Three rounds.
+- **A surprise every day** from its second day: a present (bottom right)
+  that opens with sparkles to a picture and a little story (14 of them,
+  "I found a shiny star!", "I saw a frog jump!"...). On Christmas Day it's
+  a tree and "Merry Christmas! I love you!".
+- **Parties for its firsts**: confetti, a fanfare or Happy Birthday, and
+  words, for hatching, its first bottle, diaper, song, game and surprise,
+  getting its wings, one week old, becoming a big moth, Christmas
+  together, and every trick learned.
+- **Dusty's book** (top left): a page for each of those, with a picture,
+  the words, the day of its life and the date. Tap the left or right half
+  to turn pages, the red X to close; it closes itself after 40 seconds.
+- **Dusty on the grown-ups' phone page**: how it is (age, needs, asleep,
+  tricks and book pages), **set its age** in days with Baby, Moth and Big
+  moth shortcuts (tricks, games and pages come back for that age, without
+  a party each), **Fill up**, and **Start again from an egg** (asks
+  first). Phone commands `parent <PIN> dusty`, `dusty age <days>`, `dusty
+  fill`, `dusty egg`.
+- Previews with sound: `previews/dusty/tricks`, `games` and
+  `surprise-and-book` (MP4 and GIF).
+
+**Changed**
+- **Dusty grows up over two weeks** instead of three days: a baby for 3
+  days (was 6 hours), a moth until 2 weeks old (was 3 days), then a big
+  moth.
+- Dusty's grown-ups controls moved from the watch to the phone page: the
+  Grown-ups page is gone from Settings, and the sum now opens Settings
+  straight away. The old page's picture is in `previews/menus/update-4/`.
+- Its progress (tricks, firsts, the book and the day's surprise) is saved
+  as "dustyLife" next to "dusty".
+
+**Fixed**
+- The phone page said "resting: timeup" instead of "resting: time is up
+  for today" when the day's screen time ran out.
+- If the phone changes Dusty's age or starts a new egg while Dusty is on
+  screen, whatever it was doing stops, so nothing from before carries on.
+
 ## Update 4 - 11 December 2026: grown-ups' controls, learning games, a clock to learn on
 
 **New**

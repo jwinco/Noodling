@@ -20,8 +20,9 @@ constexpr float kMusicFills = 1.0f * kHour;
 
 // A baby's diaper lasts about three hours, less after a bottle.
 constexpr float kCleanLasts = 3.0f * kHour;
-constexpr float kGrubUntil = 6.0f * kHour;
-constexpr float kMothUntil = 72.0f * kHour;
+// Update 5: two weeks to grow up. A baby for 3 days, a moth until day 14.
+constexpr float kGrubUntil = 3.0f * 24.0f * kHour;
+constexpr float kMothUntil = 14.0f * 24.0f * kHour;
 
 float clamp01(float v) { return v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v); }
 

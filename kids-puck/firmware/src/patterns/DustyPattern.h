@@ -2,6 +2,7 @@
 
 #include "fx/beat.h"
 #include "fx/critter.h"
+#include "fx/dustylife.h"
 #include "fx/shake.h"
 #include "os/AppKit.h"
 #include "patterns/Pattern.h"
@@ -42,18 +43,17 @@ class DustyPattern : public Pattern {
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 
-  // For the grown-ups page in Settings (update 3): put Dusty back as it was
-  // after the watch has been wiped, or get it ready for Christmas morning.
-  // Each saves at once.
-  // Its stage and age, as words: "Moth, 2 days old".
-  static void describe(char* out, size_t size);
-  // Baby, Moth, Big Moth in turn (an egg hatches as a baby).
-  static void nextStage();
-  // A day older.
-  static void addDay();
-  // Food, water, fun and rest all full, and not lonely.
+  // For the grown-ups' phone page (update 5; on the watch's Settings in
+  // update 3): put Dusty back as it was after the watch has been wiped, or
+  // get it ready for Christmas morning. Each saves at once.
+  // One line for the phone: "dusty stage=Moth|days=5.2|food=80|...".
+  static void phoneStatus(char* out, size_t size);
+  // Hatched and `days` old; the tricks and milestones up to then go
+  // quietly into its book.
+  static void setAgeDays(float days);
+  // Food, water, fun, rest and a clean diaper, and not lonely.
   static void fillUp();
-  // A new egg, to hatch again.
+  // A new egg, to hatch again, with an empty book.
   static void newEgg();
 
  private:
@@ -73,6 +73,44 @@ class DustyPattern : public Pattern {
   void drawAntennae(M5Canvas& c, float x, float y, float rb, float pulse);
   void drawMotes(M5Canvas& c, float x, float y, float rb, float pulse);
   void runProp(float cx, float cy, float R, float bx, float by, float rb);
+
+  // Update 5: growing up over two weeks (fx/dustylife.h). What it's doing
+  // besides being looked after: a trick (the star button), a game (the play
+  // button, taking turns with songs), a party for a milestone, opening the
+  // day's surprise (the present), or showing its book (the book button).
+  enum class Act : uint8_t { None, Trick, Game, Party, Surprise, Book };
+  void startAct(Act a, int which);
+  void runLife(const FrameInfo& frame);
+  bool lifeTouch(float tx, float ty, float cx, float cy, float R, float bx, float by, float rb);
+  void runAct(float cx, float cy, float R, float* bx, float* by, float* rb);
+  void drawActBehind(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb);
+  void drawActFront(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb);
+  void drawLifeButtons(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb);
+  void drawBook(M5Canvas& c, float cx, float cy, float R);
+  void drawDusty(M5Canvas& c, float x, float y, float rb, float pulse);
+  Act act_ = Act::None;
+  float actT_ = 0.0f;       // seconds into it
+  int actWhich_ = 0;        // which trick, game, milestone or surprise
+  int nextTrick_ = 0, nextGame_ = 0;
+  bool songNext_ = true;    // the play button: a song, then a game, in turn
+  int page_ = 0;            // the book's page
+  float bookIdle_ = 0.0f;
+  // The games' own state.
+  struct Bubble {
+    float x, y, r, born;
+    bool live;
+  };
+  static constexpr int kBubbles = 10;
+  Bubble bubbles_[kBubbles] = {};
+  float spawnAt_ = 0.0f;
+  int popped_ = 0;
+  int round_ = 0;           // peekaboo or hide and seek
+  float roundT_ = 0.0f;
+  int hideAt_ = 0;          // the bush it hides behind
+  int shook_ = -1;          // a bush tapped wrongly, shaking
+  float shakeT_ = 0.0f;
+  bool found_ = false;
+  float lifeSaveIn_ = 0.0f;
   void drawProps(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb);
 
   // What it was just given, shown as a picture (update 3): food eaten bite

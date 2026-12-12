@@ -73,7 +73,8 @@ CritterReaction critterPet(Critter& c);
 // the diaper a little messier; changing it makes it fresh.
 CritterReaction critterBottle(Critter& c);
 CritterReaction critterChange(Critter& c);
-// Whether it's a baby: bottle and diaper rather than food and water.
+// Whether it's a baby (its first 3 days): bottle and diaper rather than
+// food and water. It's a moth from day 3 and a big moth from day 14.
 bool critterBaby(const Critter& c);
 // Puts it to bed, or wakes it.
 CritterReaction critterSleep(Critter& c);
