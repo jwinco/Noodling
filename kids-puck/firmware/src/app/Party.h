@@ -1,5 +1,7 @@
 #pragma once
 
+#include "app/Parental.h"
+
 #include <M5GFX.h>
 
 #include <cstddef>
@@ -40,6 +42,8 @@ class Pattern;
 //   bsn, bs0 to bs39  Bounce Sesh: how many sessions ever, and the last 40
 class Party {
  public:
+  // The Kids Puck's parental controls (update 4).
+  Parental& parental() { return parental_; }
   // What the phone asked the app to do, read after update().
   struct Asks {
     int pattern = -1;        // select this pattern
@@ -172,6 +176,7 @@ class Party {
   fx::LineReader phone_;
   Asks asks_;
   PartyInfo info_;
+  Parental parental_;  // Kids Puck parental controls
   uint16_t statusPattern_ = 0;
   int statusBrightness_ = 0;
 

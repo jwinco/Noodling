@@ -1,0 +1,278 @@
+#include "os/PictureHome.h"
+
+#include <cmath>
+#include <cstdio>
+
+#include "fx/color.h"
+#include "patterns/fastdraw.h"
+
+namespace {
+
+constexpr float kPi = 3.14159265f;
+constexpr float kRing = 0.70f;     // the ring's radius, of the screen's
+constexpr float kMiddle = 0.25f;   // the big bubble in the middle
+constexpr float kDrag = 14.0f;     // pixels a finger moves before it isn't a tap
+
+uint16_t bubbleColour(float hue, bool grey, float value = 0.62f) {
+  if (grey) return fx::hsv565(0.0f, 0.0f, 0.28f);
+  hue -= std::floor(hue);
+  // Dim yellows go muddy on the OLED: those become a bright orange.
+  if (hue > 0.09f && hue < 0.2f) return fx::hsv565(0.07f, 0.8f, value + 0.2f);
+  return fx::hsv565(hue, 0.72f, value);
+}
+
+}  // namespace
+
+void PictureHome::open(int count, int highlight) {
+  count_ = count < kMaxItems ? count : kMaxItems;
+  highlight_ = highlight < 0 || highlight >= count_ ? 0 : highlight;
+  down_ = true;
+  tracking_ = false;
+  pop_ = 1.0f;
+}
+
+void PictureHome::setItem(int i, const char* name, float hue, Icon icon, bool locked) {
+  if (i < 0 || i >= kMaxItems) return;
+  std::snprintf(items_[i].name, sizeof(items_[i].name), "%s", name);
+  items_[i].hue = hue;
+  items_[i].icon = icon;
+  items_[i].locked = locked;
+}
+
+float PictureHome::bubbleRadius(float R) const {
+  // As big as fits round the ring, up to a fifth of the screen's radius.
+  const float fit = kPi * kRing * R / (count_ > 0 ? count_ : 1) * 0.88f;
+  return fit < R * 0.19f ? fit : R * 0.19f;
+}
+
+void PictureHome::layout(float R, int i, float* x, float* y) const {
+  const float a = -kPi * 0.5f + 2.0f * kPi * i / (count_ > 0 ? count_ : 1);
+  *x = R + std::cos(a) * kRing * R;
+  *y = R + std::sin(a) * kRing * R;
+}
+
+int PictureHome::update(float dt, const TouchInfo& touch, int step, bool select) {
+  time_ += dt;
+  pop_ *= std::exp(-dt / 0.12f);
+  if (count_ == 0) return -1;
+  const float R = size_ * 0.5f;
+  int picked = -1;
+
+  if (touch.down && !down_) {
+    tracking_ = true;
+    startX_ = touch.x;
+    startY_ = touch.y;
+  }
+  if (touch.down && tracking_ &&
+      (std::abs(touch.x - startX_) > kDrag || std::abs(touch.y - startY_) > kDrag)) {
+    tracking_ = false;  // a slide, not a tap
+  }
+  if (!touch.down && down_ && tracking_) {
+    tracking_ = false;
+    const float dx = startX_ - R, dy = startY_ - R;
+    if (dx * dx + dy * dy < (kMiddle * R * 1.3f) * (kMiddle * R * 1.3f)) {
+      picked = highlight_;
+    } else {
+      // The nearest bubble, if the finger was anywhere near it: small
+      // fingers miss, so the reach is generous.
+      const float reach = bubbleRadius(R) * 1.5f;
+      float best = reach * reach;
+      for (int i = 0; i < count_; ++i) {
+        float x, y;
+        layout(R, i, &x, &y);
+        const float d = (x - startX_) * (x - startX_) + (y - startY_) * (y - startY_);
+        if (d < best) {
+          best = d;
+          picked = i;
+        }
+      }
+      if (picked >= 0) highlight_ = picked;
+    }
+  }
+  down_ = touch.down;
+
+  if (step != 0) {
+    highlight_ = (highlight_ + step + count_) % count_;
+    pop_ = 1.0f;
+  }
+  if (select) picked = highlight_;
+  return picked;
+}
+
+void PictureHome::render(M5Canvas& canvas, const os::Theme& theme, const PartyInfo& info) const {
+  (void)info;
+  size_ = canvas.height();
+  const float R = canvas.height() * 0.5f;
+  canvas.fillScreen(theme.background);
+  const float br = bubbleRadius(R);
+
+  for (int i = 0; i < count_; ++i) {
+    float x, y;
+    layout(R, i, &x, &y);
+    const Item& it = items_[i];
+    const bool lit = i == highlight_;
+    // The chosen bubble bobs gently and has a white ring.
+    const float bob = lit ? std::sin(time_ * 4.0f) * R * 0.012f : 0.0f;
+    const float r = lit ? br * 1.08f : br;
+    if (lit) fastdraw::circle(canvas, x, y + bob, r + 4.0f, theme.light ? TFT_BLACK : TFT_WHITE);
+    fastdraw::circle(canvas, x, y + bob, r, bubbleColour(it.hue, it.locked));
+    drawIcon(canvas, it.icon, x, y + bob, r * 0.72f, it.hue, it.locked);
+    if (it.locked) {
+      // A little padlock at the bubble's lower right.
+      const float lx = x + r * 0.55f, ly = y + bob + r * 0.55f, s = r * 0.32f;
+      canvas.fillArc(static_cast<int>(lx), static_cast<int>(ly - s * 0.3f), static_cast<int>(s * 0.62f),
+                     static_cast<int>(s * 0.38f), 180, 360, TFT_WHITE);
+      canvas.fillRoundRect(static_cast<int>(lx - s * 0.8f), static_cast<int>(ly - s * 0.35f),
+                           static_cast<int>(s * 1.6f), static_cast<int>(s * 1.25f), 3, TFT_WHITE);
+      fastdraw::circle(canvas, lx, ly + s * 0.25f, s * 0.2f, fx::hsv565(0.0f, 0.0f, 0.25f));
+    }
+  }
+
+  // The chosen one, big in the middle, and its name under it.
+  if (count_ > 0) {
+    const Item& it = items_[highlight_];
+    const float r = kMiddle * R * (1.0f + 0.12f * pop_);
+    const float cy = R - R * 0.07f;
+    fastdraw::circle(canvas, R, cy, r, bubbleColour(it.hue, it.locked, 0.75f));
+    drawIcon(canvas, it.icon, R, cy, r * 0.72f, it.hue, it.locked);
+    canvas.setTextDatum(textdatum_t::middle_center);
+    canvas.setFont(&fonts::FreeSansBold12pt7b);
+    canvas.setTextColor(it.locked ? fx::hsv565(0.0f, 0.0f, 0.55f) : theme.text);
+    canvas.drawString(it.name, static_cast<int>(R), static_cast<int>(cy + r + R * 0.10f));
+  }
+}
+
+void PictureHome::drawIcon(M5Canvas& c, Icon icon, float x, float y, float s, float hue, bool grey) {
+  const uint16_t white = grey ? fx::hsv565(0.0f, 0.0f, 0.72f) : TFT_WHITE;
+  const uint16_t back = bubbleColour(hue, grey);
+  auto tint = [&](float h, float sat, float val) { return grey ? fx::hsv565(0.0f, 0.0f, val * 0.7f) : fx::hsv565(h, sat, val); };
+  switch (icon) {
+    case Clock: {
+      fastdraw::circle(c, x, y, s * 0.82f, white);
+      fastdraw::circle(c, x, y, s * 0.68f, tint(0.58f, 0.35f, 0.35f));
+      for (int k = 0; k < 12; k += 3) {
+        const float a = k * kPi / 6.0f;
+        fastdraw::circle(c, x + std::sin(a) * s * 0.55f, y - std::cos(a) * s * 0.55f, s * 0.06f, white);
+      }
+      fastdraw::wideLine(c, x, y, x, y - s * 0.45f, s * 0.12f, white);
+      fastdraw::wideLine(c, x, y, x + s * 0.32f, y + s * 0.1f, s * 0.14f, white);
+      fastdraw::circle(c, x, y, s * 0.1f, white);
+      break;
+    }
+    case Moth: {
+      // Dusty: soft wings, a fluffy body, two big eyes.
+      const uint16_t wing = tint(0.08f, 0.35f, 0.95f);
+      fastdraw::circle(c, x - s * 0.5f, y - s * 0.12f, s * 0.42f, wing);
+      fastdraw::circle(c, x + s * 0.5f, y - s * 0.12f, s * 0.42f, wing);
+      fastdraw::circle(c, x - s * 0.38f, y + s * 0.32f, s * 0.26f, wing);
+      fastdraw::circle(c, x + s * 0.38f, y + s * 0.32f, s * 0.26f, wing);
+      fastdraw::wideLine(c, x - s * 0.1f, y - s * 0.4f, x - s * 0.32f, y - s * 0.85f, s * 0.06f, white);
+      fastdraw::wideLine(c, x + s * 0.1f, y - s * 0.4f, x + s * 0.32f, y - s * 0.85f, s * 0.06f, white);
+      fastdraw::circle(c, x, y + s * 0.08f, s * 0.42f, tint(0.1f, 0.25f, 0.85f));
+      fastdraw::circle(c, x - s * 0.16f, y - s * 0.02f, s * 0.12f, TFT_BLACK);
+      fastdraw::circle(c, x + s * 0.16f, y - s * 0.02f, s * 0.12f, TFT_BLACK);
+      fastdraw::circle(c, x - s * 0.13f, y - s * 0.06f, s * 0.04f, TFT_WHITE);
+      fastdraw::circle(c, x + s * 0.19f, y - s * 0.06f, s * 0.04f, TFT_WHITE);
+      break;
+    }
+    case Learn: {
+      // "abc" over "123": the one picture made of letters.
+      c.setTextDatum(textdatum_t::middle_center);
+      c.setTextColor(white);
+      c.setFont(&fonts::FreeSansBold12pt7b);
+      const float k = s / 34.0f;
+      c.setTextSize(k > 0.6f ? k : 0.6f);
+      c.drawString("abc", static_cast<int>(x), static_cast<int>(y - s * 0.3f));
+      c.setTextColor(tint(0.15f, 0.6f, 1.0f));
+      c.drawString("123", static_cast<int>(x), static_cast<int>(y + s * 0.38f));
+      c.setTextSize(1);
+      break;
+    }
+    case Games: {
+      // A game pad.
+      c.fillRoundRect(static_cast<int>(x - s * 0.85f), static_cast<int>(y - s * 0.38f), static_cast<int>(s * 1.7f),
+                      static_cast<int>(s * 0.8f), static_cast<int>(s * 0.38f), white);
+      c.fillRect(static_cast<int>(x - s * 0.6f), static_cast<int>(y - s * 0.07f), static_cast<int>(s * 0.38f),
+                 static_cast<int>(s * 0.14f), back);
+      c.fillRect(static_cast<int>(x - s * 0.48f), static_cast<int>(y - s * 0.19f), static_cast<int>(s * 0.14f),
+                 static_cast<int>(s * 0.38f), back);
+      fastdraw::circle(c, x + s * 0.36f, y - s * 0.1f, s * 0.1f, tint(0.0f, 0.8f, 0.9f));
+      fastdraw::circle(c, x + s * 0.56f, y + s * 0.1f, s * 0.1f, tint(0.6f, 0.8f, 0.9f));
+      break;
+    }
+    case Tree: {
+      const uint16_t green = tint(0.36f, 0.75f, 0.7f);
+      c.fillRect(static_cast<int>(x - s * 0.1f), static_cast<int>(y + s * 0.55f), static_cast<int>(s * 0.2f),
+                 static_cast<int>(s * 0.3f), tint(0.07f, 0.6f, 0.5f));
+      for (int k = 0; k < 3; ++k) {
+        const float top = y - s * 0.6f + k * s * 0.35f;
+        const float w = s * (0.38f + 0.2f * k);
+        c.fillTriangle(static_cast<int>(x), static_cast<int>(top), static_cast<int>(x - w),
+                       static_cast<int>(top + s * 0.55f), static_cast<int>(x + w), static_cast<int>(top + s * 0.55f),
+                       green);
+      }
+      fastdraw::circle(c, x, y - s * 0.68f, s * 0.14f, tint(0.14f, 0.8f, 1.0f));
+      fastdraw::circle(c, x - s * 0.2f, y + s * 0.05f, s * 0.07f, white);
+      fastdraw::circle(c, x + s * 0.25f, y + s * 0.35f, s * 0.07f, white);
+      break;
+    }
+    case Note: {
+      fastdraw::circle(c, x - s * 0.38f, y + s * 0.45f, s * 0.24f, white);
+      fastdraw::circle(c, x + s * 0.38f, y + s * 0.3f, s * 0.24f, white);
+      fastdraw::wideLine(c, x - s * 0.17f, y + s * 0.45f, x - s * 0.17f, y - s * 0.55f, s * 0.12f, white);
+      fastdraw::wideLine(c, x + s * 0.59f, y + s * 0.3f, x + s * 0.59f, y - s * 0.7f, s * 0.12f, white);
+      fastdraw::wideLine(c, x - s * 0.17f, y - s * 0.55f, x + s * 0.59f, y - s * 0.7f, s * 0.22f, white);
+      break;
+    }
+    case Flower: {
+      const uint16_t petal = tint(0.92f, 0.45f, 1.0f);
+      for (int k = 0; k < 5; ++k) {
+        const float a = k * 2.0f * kPi / 5.0f;
+        fastdraw::circle(c, x + std::sin(a) * s * 0.45f, y - std::cos(a) * s * 0.45f, s * 0.32f, petal);
+      }
+      fastdraw::circle(c, x, y, s * 0.28f, tint(0.13f, 0.85f, 1.0f));
+      break;
+    }
+    case Banana: {
+      // A fat yellow smile of a banana.
+      const uint16_t yellow = tint(0.14f, 0.85f, 1.0f);
+      for (int k = 0; k <= 12; ++k) {
+        const float t = k / 12.0f;
+        const float a = kPi * (0.15f + 0.7f * t);
+        const float w = s * (0.1f + 0.2f * std::sin(t * kPi));
+        fastdraw::circle(c, x - std::cos(a) * s * 0.65f, y - s * 0.35f + std::sin(a) * s * 0.75f, w, yellow);
+      }
+      fastdraw::circle(c, x - std::cos(kPi * 0.15f) * s * 0.65f, y - s * 0.35f + std::sin(kPi * 0.15f) * s * 0.75f,
+                       s * 0.08f, tint(0.08f, 0.8f, 0.4f));
+      break;
+    }
+    case Moon: {
+      fastdraw::circle(c, x - s * 0.05f, y, s * 0.7f, tint(0.14f, 0.35f, 1.0f));
+      fastdraw::circle(c, x + s * 0.3f, y - s * 0.2f, s * 0.58f, back);
+      fastdraw::circle(c, x + s * 0.62f, y + s * 0.45f, s * 0.07f, white);
+      fastdraw::circle(c, x + s * 0.45f, y - s * 0.7f, s * 0.05f, white);
+      break;
+    }
+    case Timer: {
+      // A stopwatch, for the grown-ups' tools.
+      c.fillRect(static_cast<int>(x - s * 0.12f), static_cast<int>(y - s * 0.88f), static_cast<int>(s * 0.24f),
+                 static_cast<int>(s * 0.2f), white);
+      fastdraw::circle(c, x, y + s * 0.08f, s * 0.7f, white);
+      fastdraw::circle(c, x, y + s * 0.08f, s * 0.56f, back);
+      fastdraw::wideLine(c, x, y + s * 0.08f, x + s * 0.25f, y - s * 0.25f, s * 0.12f, white);
+      fastdraw::circle(c, x, y + s * 0.08f, s * 0.08f, white);
+      break;
+    }
+    case Gear: {
+      for (int k = 0; k < 8; ++k) {
+        const float a = k * kPi / 4.0f;
+        fastdraw::circle(c, x + std::sin(a) * s * 0.62f, y - std::cos(a) * s * 0.62f, s * 0.17f, white);
+      }
+      fastdraw::circle(c, x, y, s * 0.6f, white);
+      fastdraw::circle(c, x, y, s * 0.24f, back);
+      break;
+    }
+    default:
+      break;
+  }
+}

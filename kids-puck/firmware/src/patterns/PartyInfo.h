@@ -5,6 +5,7 @@
 #include "fx/bounce.h"
 #include "fx/crew.h"
 #include "fx/flight.h"
+#include "fx/parental.h"
 #include "fx/party.h"
 #include "fx/rampage.h"
 #include "fx/timers.h"
@@ -28,6 +29,15 @@ struct InboxNote {
 // It is also where the system settings and status live (battery, Bluetooth,
 // Wi-Fi, silent, theme), which the clock, the menus and Settings show.
 struct PartyInfo {
+  // Kids Puck parental controls (update 4, app/Parental.h): why the watch is
+  // resting (fx::RestReason as a number, 0 not resting), play minutes left
+  // today (-1 no limit), when quiet hours end (minutes after midnight, -1
+  // not in them), and the rules.
+  uint8_t rest = 0;
+  int playLeft = -1;
+  int wakeAt = -1;
+  const fx::ParentalRules* parental = nullptr;
+
   // The crew (fx/crew.h). The radio is on while sync is on or a pattern that
   // uses it is showing.
   const fx::Crew* crew = nullptr;

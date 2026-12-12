@@ -4,6 +4,182 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 5 - 12 December 2026: Dusty grows up over two weeks, with tricks, games, surprises and a book
+
+**New**
+- **Dusty learns tricks** as it grows, one every day or two: wiggle (day
+  2), a big jump (3), blowing bubbles (5), flying a loop (6), a dance (8),
+  juggling stars (10), magic, shrinking away and popping back (12), and a
+  rainbow (15). A **yellow star** button (top right) shows them off in
+  turn, each with its own sound and "watch me ...!".
+- **Games with Dusty**, on the green play button every other press (it
+  sings in between):
+  - **Peekaboo** (from hatching): paws over its eyes, then "peekaboo!"
+    with a giggle; a tap makes it peek sooner. Three rounds.
+  - **Catch the bubbles** (from day 3): it blows bubbles for 12 seconds;
+    tap them to pop them, and it counts ("you popped 12 bubbles!").
+  - **Hide and seek** (from day 7): it counts "one... two... three...",
+    shrinks away and hides behind one of three bushes with its antennae
+    peeking out. Tap the right bush ("you found me!"); a wrong one shakes
+    ("not there!"). Three rounds.
+- **A surprise every day** from its second day: a present (bottom right)
+  that opens with sparkles to a picture and a little story (14 of them,
+  "I found a shiny star!", "I saw a frog jump!"...). On Christmas Day it's
+  a tree and "Merry Christmas! I love you!".
+- **Parties for its firsts**: confetti, a fanfare or Happy Birthday, and
+  words, for hatching, its first bottle, diaper, song, game and surprise,
+  getting its wings, one week old, becoming a big moth, Christmas
+  together, and every trick learned.
+- **Dusty's book** (top left): a page for each of those, with a picture,
+  the words, the day of its life and the date. Tap the left or right half
+  to turn pages, the red X to close; it closes itself after 40 seconds.
+- **Dusty on the grown-ups' phone page**: how it is (age, needs, asleep,
+  tricks and book pages), **set its age** in days with Baby, Moth and Big
+  moth shortcuts (tricks, games and pages come back for that age, without
+  a party each), **Fill up**, and **Start again from an egg** (asks
+  first). Phone commands `parent <PIN> dusty`, `dusty age <days>`, `dusty
+  fill`, `dusty egg`.
+- Previews with sound: `previews/dusty/tricks`, `games` and
+  `surprise-and-book` (MP4 and GIF).
+
+**Changed**
+- **Dusty grows up over two weeks** instead of three days: a baby for 3
+  days (was 6 hours), a moth until 2 weeks old (was 3 days), then a big
+  moth.
+- Dusty's grown-ups controls moved from the watch to the phone page: the
+  Grown-ups page is gone from Settings, and the sum now opens Settings
+  straight away. The old page's picture is in `previews/menus/update-4/`.
+- Its progress (tricks, firsts, the book and the day's surprise) is saved
+  as "dustyLife" next to "dusty".
+
+**Fixed**
+- The phone page said "resting: timeup" instead of "resting: time is up
+  for today" when the day's screen time ran out.
+- If the phone changes Dusty's age or starts a new egg while Dusty is on
+  screen, whatever it was doing stops, so nothing from before carries on.
+
+## Update 4 - 11 December 2026: grown-ups' controls, learning games, a clock to learn on
+
+**New**
+- **Grown-ups' controls from your phone**, on a new page,
+  jwinco.github.io/Noodling/kids/phone/ (Bluefy on iPhone, Chrome on
+  Android), linked from the loading page. The watch keeps the rules itself,
+  so the phone doesn't have to stay nearby:
+  - **Screen time**: minutes of play a day; when they're used up the watch
+    rests until midnight. The clock, the rest screen and the apps allowed
+    while resting don't count.
+  - **Quiet hours**, for example 7:30 pm to 7:00 am.
+  - **Rest now** (stays on until **Let them play**), **+15 minutes**,
+    **Play 30 min in quiet hours**, and **Start today's count again**.
+  - **Apps**: tick what **still works** while resting (the clock always
+    does; the flashlight is ticked to start with) and what **never**
+    works.
+  - A **PIN** (4 to 8 digits) for every change, so the kids can't change
+    it from another phone. The phone remembers it.
+  - Every change shows today's play time and minutes left.
+- **Resting screen**: a sleepy moon in a nightcap with stars and z's, and
+  why ("All done for today!", "Sleepy time, back at 7:00 am", "Resting for
+  now"). A tap opens the flashlight when it is allowed, and a button opens
+  the picture menu, where only what's allowed is unlocked.
+- **A picture menu** instead of the list: a ring of coloured bubbles, each
+  with a picture (clock, Dusty, abc 123, game pad, Christmas tree, music
+  note, flower, banana, moon, stopwatch, gear), the chosen one big in the
+  middle with its name. Tap a bubble to open it. Locked ones are grey with
+  a padlock and say "uh oh" when tapped.
+- **Learn** group (abc 123 bubble), three games with no reading needed to
+  play, a "ta-da" for right and a gentle "uh oh" for wrong, sparkles, a
+  row of stars, and a level that goes up after five right in a row (tap
+  the dots at the top to pick a level; each game remembers it):
+  - **Picture Words**: a picture (cat, dog, sun, bee, hat, car, cup, egg,
+    fish, star, moon, cake, duck, frog, tree, ball, apple, carrot, cookie,
+    grapes, cheese, honey) and three words; tap the right one. Level 1
+    has three-letter words, level 3 longer ones.
+  - **Numbers**: count the pictures up to 5, then 10, then adding (to 5,
+    then 10), then taking away (the ones taken away are crossed out), with
+    the sum written underneath; tap the right number.
+  - **Copy Me**: four coloured pads play a tune; copy it. One note longer
+    each time; the best is remembered.
+- **The clock is for learning to tell the time**: a round face with big
+  rainbow numbers 1 to 12, the minutes (5, 10, 15...) round the edge, a
+  short red hour hand, a long blue minute hand, a green dot for the
+  seconds, the time in words ("quarter past three", "ten minutes to
+  four"), the time in numbers with a sun by day or a moon by night. If it
+  doesn't know the time: "Ask a grown-up to set the time".
+- **Baby Dusty has a bottle and a diaper.** While it's a baby (its first
+  6 hours), the red button is a **bottle of milk** (it drinks from the
+  teat, which fills its food and drink at once) and the blue button is a
+  **diaper**: a fresh one flies onto its bottom with sparkles ("all clean!
+  ahhh"). The diaper runs out in about three hours, sooner after a
+  bottle; it says "uh oh! stinky!" or "change me please!" when it needs
+  changing. Grown up, it's food and water again.
+- Previews: `previews/learn/` (each game, with sound),
+  `previews/menus/picture-home`, `kids-clock`, `resting`, and
+  `previews/dusty/baby-bottle-diaper` (with sound).
+
+**Changed**
+- **Easier buttons in the apps**: A (pressed or held) always goes back to
+  the picture menu; B is the next app in the group (skipping any that are
+  switched off); holding B is still brightness.
+- Opening a group goes straight into its first app (or the one last shown
+  there), instead of a list of names to read.
+- **Settings** is behind the grown-ups' sum now, so little fingers stay
+  out. Grown-ups, inside Settings, no longer asks again.
+- The clock no longer shows the camp, sunrise, burn night or gate B14
+  egg; birthdays, fortunes (shake it), 11:11 and upside down stay.
+- Dusty's save line has the diaper on the end; older saves still load.
+- Loading page: how to get around, the grown-ups' page, Settings' sum.
+- Update number 4 on the welcome screen.
+
+**Fixed**
+- The water glass (and now the bottle) tipped away from Dusty's mouth;
+  it tips towards it now, the stream of drops running in, and sits a
+  little lower so it doesn't cover an eye.
+
+## Update 3 - 11 December 2026: you can see what it eats and drinks
+
+**New**
+- Pictures for every kind of care, so a child can follow it without reading:
+  - **Food**: the food flies up from the apple button to Dusty's mouth and
+    is eaten in three bites, with a crunch and crumbs flying at each bite,
+    until it's gone. Fifteen foods, each drawn: strawberry, cookie,
+    blueberry, pancakes, carrot (crunched from the point), moonbeam,
+    snowflake, gingerbread man, honey pot, candy cane, noodle, grapes,
+    cheese, star and sugar plum.
+  - **Water**: a glass slides up from the water button, tips towards its
+    mouth and drains, the water staying level as the glass tilts and a
+    trickle of drops running in, with a gulp, then a second gulp, then the
+    empty glass stands up again and fades.
+  - **Full**: when it won't eat or drink any more it holds the food or the
+    full glass up beside it and shakes it, "no thank you".
+  - **Play**: a striped beach ball bounces on its head in time with the
+    song, and music notes float up round it.
+  - **Bedtime**: a patchwork quilt pulls up to its chin, and a moon and
+    twinkling stars come out round the top of the screen.
+  - **Waking up**: a smiling sun rises for a few seconds.
+  - **Petting**: hearts float up.
+  - Dusty watches the food and the glass arrive.
+- A **Grown-ups** page in Settings, behind a quick sum (like "7 x 8?",
+  four answers to pick from, so small children don't wander in): set
+  Dusty's **stage** (egg, baby, moth, big moth), make it **a day older**,
+  **fill up** all its needs, or start a **new egg** (tap twice). For
+  putting Dusty back after the watch has been wiped, or getting a new egg
+  ready for Christmas morning.
+- Pictures: `previews/dusty/growing-up.png` (baby, moth, big moth),
+  `previews/dusty/foods.png` (every food and the glass),
+  `previews/menus/grown-ups-check.png` and `grown-ups-page.png`.
+
+**Changed**
+- The munches and gulps now come with the bites and sips instead of all at
+  once.
+- Dusty's mouth chews while it eats and opens to sip while it drinks.
+- The welcome says "Kids Puck 3".
+- The update 2 video and GIF are kept in `previews/dusty/update-2/`.
+
+**Fixed**
+- Pressing another button while Dusty sang cut the song off but the
+  dancing carried on (it would have kept the ball bouncing into bedtime).
+  Now any other care stops the song and its dance.
+
 ## Update 2 - 11 December 2026: bigger Dusty, easy buttons, a loading page
 
 **New**

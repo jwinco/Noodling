@@ -71,9 +71,95 @@ middle. Four buttons always showing, in an arc at `0.70 R` from the middle
 food, blue water, green play, purple sleep (`kButtonHue`), each with a ring
 showing its need. Any other tap pets it; any tap cracks the egg.
 
+## What it's given (update 3, the owner: "feed a carrot, have a carrot appear and crunch down")
+
+`src/patterns/DustyProps.*` paints the props per pixel with signed
+distances and keeps no state; `DustyPattern::runProp` and `drawProps` time
+them (`prop_`, `propT_`): food bitten at 0.7, 1.3 and 1.9 s (a Munch each),
+the glass drained with gulps at 1.0 and 1.7 s (its water level is found by
+sampling, so the surface stays flat on the screen), "full" shakes the item,
+the ball bounces while `singing_`, the quilt and night sky follow
+`blanket_`, the sun `sunT_` after waking, hearts on Purr and Giggle. Food
+numbers are the order of `kFoods` in `fx/critter.cpp`; add a drawing in
+`paintFood` for any new food. Any care but Play and Purr ends `singing_`.
+
+## Grown-ups page (update 3; Dusty's part moved to the phone in update 5)
+
+Settings sits behind a random sum of 6 to 9 times 6 to 9 with four answers
+(`kGate` in `App.cpp`). Dusty's controls are on the phone page since update
+5: `parent <PIN> dusty [age <days>|fill|egg]` in `Parental::obey` calls
+`DustyPattern::setAgeDays`, `fillUp`, `newEgg` and answers with
+`phoneStatus` ("dusty stage=...|days=...|..."). They load the pet if Dusty
+hasn't shown yet, save at once, and set `phoneChanged` so a showing Dusty
+drops its act. Installing from the loading page keeps settings (NVS is not
+erased).
+
+## Update 4: grown-ups' controls, picture menu, learning games
+
+- **Parental controls**: `fx/parental.h` (tested: rules, today's count,
+  quiet hours across midnight, save lines "parRules" and "parDay") and
+  `src/app/Parental` (Party owns one; phone commands `parent <PIN> ...`,
+  listed at the top of `Parental.h`; every reply is a `parental ...` line
+  plus `kidapps <group>|n:name|...`). App: `selectPattern` refuses what
+  isn't allowed (rest screen while resting, "uh oh" otherwise),
+  `runParty` switches to Rest (93) or back to the Clock, `stepApp` skips.
+  The Clock (36) and Rest (93) are always allowed. The parents' page is
+  `web/phone/index.html`, published at `kids/phone/` by the workflow.
+  Simulator: `STOPWATCH_PHONE="parent 1 lock"` (any PIN until one is set),
+  `"parent 1 daily 1"` rests after a minute of play.
+- **Picture menu**: `os/PictureHome` replaces the home list (bubbles with
+  drawn icons; `homeIcon()` in `App.cpp` maps group names to pictures; add
+  one for a new group). Groups open straight into their first allowed app
+  (`App::openCategory`); A goes home from any app; Settings is behind the
+  sum gate (`gateTo_`). Its bubbles in the simulator: centre (233, 233),
+  ring radius 163 px from the top, clockwise, 11 bubbles.
+- **Learn** (94 Picture Words, 95 Numbers, 96 Copy Me) in
+  `src/patterns/learn/LearnGames`, questions in `fx/learn.h` (tested),
+  pictures in `dustyprops::picture`. Not beat-reactive on purpose (told
+  the owner), nor is Rest (93). Crew radio sends all four as the Clock.
+- **Clock face**: `ClockPattern.cpp`, numbers 1-12 at 0.72 R, minutes at
+  0.885 R, words at -0.2 R (clear of the 10 and the 2), digits at
+  +0.33 R, status or hint at +0.52 R.
+- **Baby care**: `Critter::clean`, `critterBottle`, `critterChange`,
+  `critterBaby`, `CritterMood::Messy` (tested); the save line has `clean`
+  on the end (old lines load with 1). Props `Prop::Bottle` (`glass(...,
+  bottle)`) and `Prop::Diaper` (`dustyprops::diaper`). `glass()` tips
+  with `a = -tilt` since update 4: positive tilt brings the rim left, to
+  the mouth (update 3 had it pouring away).
+
+## Update 5: two weeks to grow up, tricks, games, surprises, book
+
+- Growth: baby (Grub) under 3 days, Moth to 14 days, then Elder
+  (`kGrubUntil`, `kMothUntil` in `fx/critter.cpp`).
+- `fx/dustylife.h` (tested): tricks by age (`kTrickDays`, days 1 to 14 of
+  age), games (`kGameDays` 0, 2, 6), milestones (a bit each in
+  `DustyLife::reached` and `celebrated`, the day of its life and the date
+  in `ageDay`/`date`; `reachOn` backdates pages reached late), parties
+  (`lifeNextParty`, oldest first; `lifeQuiet` marks all celebrated after
+  the phone sets the age), a surprise a day (`surpriseReady`,
+  `surpriseOpen`, 14 plus Christmas), save line "dustyLife".
+- `DustyPattern`: `Act` (Trick, Game, Party, Surprise, Book), `startAct`,
+  `runLife` (starts parties when idle), `lifeTouch` (book, star, present,
+  game taps; runs before the care buttons), `runAct` (moves and sizes the
+  body), `drawActBehind/Front`, `drawLifeButtons`, `drawBook`, `drawDusty`.
+  Star (top right, 0.6 R, -0.55 R), book (top left), present (0.5 R,
+  0.1 R). Play alternates song and game (`songNext_`), games in turn
+  (`nextGame_`). Hide-and-seek bushes at x -0.52, 0, +0.52 R, y +0.02 R.
+- In the simulator: star (373, 105), book (93, 105), present (350, 256),
+  book's close X (233, 401), bushes (112, 238), (233, 238), (354, 238).
+  `STOPWATCH_PHONE="parent 1 dusty age 9;parent 1 dusty fill"` sets it up.
+  Press times are in the simulator's own seconds, like the frame times in
+  `STOPWATCH_SHOT_TIMES`.
+
 ## Recording Dusty
 
-Any tap cracks the egg. The buttons' middles are about (101, 329) food,
+The simulator very rarely (about one run in twenty) crashes as it quits
+after a recording; the recording is already written. Not seen on the
+watch, which never quits. Unexplained so far.
+
+Any tap cracks the egg. The learning games' answers are at about
+(96, 329), (231, 329), (373, 329) for words and (109, 342), (233, 342),
+(354, 342) for numbers. The buttons' middles are about (101, 329) food,
 (183, 388) water, (283, 388) play and (365, 329) sleep.
 `STOPWATCH_CREW=off` keeps the pretend crew's pop-ups out of the picture,
 and `STOPWATCH_NAME=Artemis` sets the name it greets. Screenshot mode runs
@@ -86,6 +172,11 @@ With each update: a new entry at the top of `CHANGELOG.md` (New, Changed,
 Fixed; leave nothing out), bump `firmware/src/app/Version.h`, rebuild the
 Windows zip (`tools/build-windows-sim.sh`) and the previews, and add a row
 to the storage table in `README.md`.
+Since update 5, also refresh the guide (`guide-source/`, see its README:
+the "What's new" page, the cover's update number, `shoot-all.sh` and
+`phone.js` for pictures if they changed) and save `Kids-Puck-Guide.pdf`
+plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
+`kids/Kids-Puck-Guide.pdf`.
 
 ## Storage log (`pio run -e stopwatch` in `firmware/`)
 
@@ -93,3 +184,6 @@ to the storage table in `README.md`.
 |---|---|---|---|
 | 2026-12-11 | Update 1: the Kids Puck begins, sound, kids' Dusty | 22.9% | 27.8% |
 | 2026-12-11 | Update 2: bigger Dusty, always-on colour buttons, loading page | 22.9% | 27.7% |
+| 2026-12-11 | Update 3: pictures for food, water, play, bed; Grown-ups page | 22.9% | 28.1% |
+| 2026-12-11 | Update 4: parental controls, picture menu, Learn games, kids' clock, bottle and diaper | 22.9% | 28.6% |
+| 2026-12-12 | Update 5: two weeks to grow, tricks, games, surprises, book, Dusty on the phone | 22.9% | 28.8% |

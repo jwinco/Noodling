@@ -1,0 +1,224 @@
+#include "app/Parental.h"
+
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+
+#include "patterns/DustyPattern.h"
+#include "patterns/PartyInfo.h"
+#include "patterns/registry.h"
+#include "platform/Platform.h"
+
+namespace {
+constexpr char kRulesKey[] = "parRules";
+constexpr char kDayKey[] = "parDay";
+constexpr float kSaveEvery = 120.0f;  // seconds of play between saves
+
+const char* reasonName(fx::RestReason r) {
+  switch (r) {
+    case fx::RestReason::TimeUp: return "timeup";
+    case fx::RestReason::Quiet: return "quiet";
+    case fx::RestReason::Parent: return "locked";
+    case fx::RestReason::None: break;
+  }
+  return "none";
+}
+
+// The next word of `*p`, ended with a zero; *p moves past it.
+char* word(char** p) {
+  while (**p == ' ') ++*p;
+  char* w = *p;
+  while (**p && **p != ' ') ++*p;
+  if (**p) *(*p)++ = '\0';
+  return w;
+}
+}  // namespace
+
+void Parental::begin() {
+  fx::parentalDefaults(rules_);
+  char text[160];
+  if (platform::loadText(kRulesKey, text, sizeof(text))) fx::parentalDecodeRules(text, rules_);
+  if (platform::loadText(kDayKey, text, sizeof(text))) fx::parentalDecodeDay(text, day_);
+}
+
+void Parental::saveRules() {
+  char text[160];
+  fx::parentalEncodeRules(rules_, text, sizeof(text));
+  platform::saveText(kRulesKey, text);
+}
+
+void Parental::saveDay() {
+  char text[80];
+  fx::parentalEncodeDay(day_, text, sizeof(text));
+  platform::saveText(kDayKey, text);
+  unsaved_ = 0.0f;
+}
+
+void Parental::update(float dt, int app, bool counts, PartyInfo& info) {
+  timeKnown_ = info.timeKnown;
+  minuteOfDay_ = info.hour * 60 + info.minute;
+  if (info.timeKnown) {
+    const int today = static_cast<int>(info.localSeconds / 86400);
+    if (today != day_.day) {
+      fx::parentalNewDay(day_, today);
+      saveDay();
+    }
+  }
+  // Play time: not the Clock, the rest screen, or what still works while
+  // resting (the Flashlight).
+  if (counts && app != static_cast<int>(kClockApp) && app != static_cast<int>(kRestApp) && !fx::parentalBit(rules_.restOk, app) &&
+      rules_.dailyMinutes > 0) {
+    fx::parentalCount(day_, dt);
+    unsaved_ += dt;
+  }
+  const fx::RestReason was = rest_;
+  rest_ = fx::parentalRest(rules_, day_, timeKnown_, minuteOfDay_);
+  if (unsaved_ > kSaveEvery || (rest_ != was && unsaved_ > 0.0f)) saveDay();
+  info.rest = static_cast<uint8_t>(rest_);
+  info.playLeft = fx::parentalMinutesLeft(rules_, day_);
+  info.wakeAt = rest_ == fx::RestReason::Quiet ? rules_.quietTo : -1;
+  info.parental = &rules_;
+}
+
+bool Parental::allows(int app) const {
+  if (app == static_cast<int>(kClockApp) || app == static_cast<int>(kRestApp)) return true;
+  return fx::parentalAllows(rules_, rest_, app);
+}
+
+void Parental::obey(char* text, const PartyInfo& info) {
+  (void)info;
+  char* p = text;
+  const char* pin = word(&p);
+  if (!fx::parentalPinOk(rules_, pin)) {
+    platform::phoneWrite("parental error=Wrong PIN");
+    return;
+  }
+  const char* what = word(&p);
+  bool rulesChanged = false, dayChanged = false;
+  const char* error = nullptr;
+  if (std::strcmp(what, "pin") == 0) {
+    const char* fresh = word(&p);
+    const size_t n = std::strlen(fresh);
+    bool digits = n >= 4 && n <= static_cast<size_t>(fx::kParentalPinMax);
+    for (size_t i = 0; i < n; ++i) digits = digits && fresh[i] >= '0' && fresh[i] <= '9';
+    if (digits) {
+      std::snprintf(rules_.pin, sizeof(rules_.pin), "%s", fresh);
+      rulesChanged = true;
+    } else {
+      error = "The PIN must be 4 to 8 digits";
+    }
+  } else if (std::strcmp(what, "daily") == 0) {
+    const int m = std::atoi(word(&p));
+    if (m >= 0 && m <= 24 * 60) {
+      rules_.dailyMinutes = m;
+      rulesChanged = true;
+    } else {
+      error = "Minutes from 0 to 1440";
+    }
+  } else if (std::strcmp(what, "quiet") == 0) {
+    const char* from = word(&p);
+    const char* to = word(&p);
+    int a = 0, b = 0;
+    if (std::strcmp(from, "off") == 0) {
+      rules_.quietFrom = rules_.quietTo = -1;
+      rulesChanged = true;
+    } else if (fx::parentalParseClock(from, &a) && fx::parentalParseClock(to, &b) && a != b) {
+      rules_.quietFrom = a, rules_.quietTo = b;
+      rulesChanged = true;
+    } else {
+      error = "Quiet hours look like 19:30 7:00";
+    }
+  } else if (std::strcmp(what, "restok") == 0 || std::strcmp(what, "block") == 0) {
+    uint8_t* bits = what[0] == 'r' ? rules_.restOk : rules_.blocked;
+    if (fx::parentalParseApps(p, bits)) {
+      rulesChanged = true;
+    } else {
+      error = "App numbers, separated by commas";
+    }
+  } else if (std::strcmp(what, "bonus") == 0) {
+    const int m = std::atoi(word(&p));
+    if (m > 0 && m <= 600) {
+      day_.bonusMinutes += m;
+      dayChanged = true;
+    } else {
+      error = "Bonus minutes from 1 to 600";
+    }
+  } else if (std::strcmp(what, "lock") == 0) {
+    day_.parentLock = true;
+    dayChanged = true;
+  } else if (std::strcmp(what, "free") == 0) {
+    day_.parentLock = false;
+    const int m = std::atoi(word(&p));
+    if (m > 0 && timeKnown_) fx::parentalFree(day_, minuteOfDay_, m);
+    dayChanged = true;
+  } else if (std::strcmp(what, "reset") == 0) {
+    day_.usedSeconds = 0.0f;
+    day_.bonusMinutes = 0;
+    dayChanged = true;
+  } else if (std::strcmp(what, "dusty") == 0) {
+    // Update 5: Dusty's grown-ups controls, moved here from the watch.
+    const char* sub = word(&p);
+    if (std::strcmp(sub, "age") == 0) {
+      const char* days = word(&p);
+      char* end = nullptr;
+      const float d = static_cast<float>(std::strtod(days, &end));
+      if (days[0] != '\0' && *end == '\0' && d >= 0.0f && d <= 365.0f) {
+        DustyPattern::setAgeDays(d);
+      } else {
+        error = "Age in days, 0 to 365";
+      }
+    } else if (std::strcmp(sub, "fill") == 0) {
+      DustyPattern::fillUp();
+    } else if (std::strcmp(sub, "egg") == 0) {
+      DustyPattern::newEgg();
+    } else if (sub[0] != '\0') {
+      error = "Unknown Dusty command";
+    }
+    if (error) {
+      char line[80];
+      std::snprintf(line, sizeof(line), "parental error=%s", error);
+      platform::phoneWrite(line);
+    }
+    char line[240];
+    DustyPattern::phoneStatus(line, sizeof(line));
+    platform::phoneWrite(line);
+    return;
+  } else if (what[0] != '\0' && std::strcmp(what, "status") != 0) {
+    error = "Unknown parent command";
+  }
+  if (rulesChanged) saveRules();
+  if (dayChanged) saveDay();
+  rest_ = fx::parentalRest(rules_, day_, timeKnown_, minuteOfDay_);
+  if (error) {
+    char line[80];
+    std::snprintf(line, sizeof(line), "parental error=%s", error);
+    platform::phoneWrite(line);
+  }
+  sendStatus();
+}
+
+void Parental::sendStatus() {
+  char restOk[120], blocked[120], line[400];
+  fx::parentalFormatApps(rules_.restOk, restOk, sizeof(restOk));
+  fx::parentalFormatApps(rules_.blocked, blocked, sizeof(blocked));
+  char quiet[16] = "off";
+  if (rules_.quietFrom >= 0) {
+    std::snprintf(quiet, sizeof(quiet), "%d:%02d-%d:%02d", rules_.quietFrom / 60, rules_.quietFrom % 60,
+                  rules_.quietTo / 60, rules_.quietTo % 60);
+  }
+  std::snprintf(line, sizeof(line),
+                "parental pin=%d|daily=%d|used=%d|bonus=%d|left=%d|quiet=%s|restok=%s|block=%s|rest=%s|clock=%d",
+                rules_.pin[0] ? 1 : 0, rules_.dailyMinutes, static_cast<int>(day_.usedSeconds / 60.0f),
+                day_.bonusMinutes, fx::parentalMinutesLeft(rules_, day_), quiet, restOk, blocked, reasonName(rest_),
+                timeKnown_ ? 1 : 0);
+  platform::phoneWrite(line);
+  // The apps, group by group, for the page's lists.
+  for (const Category& c : allCategories()) {
+    int n = std::snprintf(line, sizeof(line), "kidapps %s", c.name);
+    for (size_t app : c.apps) {
+      n += std::snprintf(line + n, sizeof(line) - n, "|%u:%s", static_cast<unsigned>(app), allPatterns()[app]->name());
+      if (n > static_cast<int>(sizeof(line)) - 40) break;
+    }
+    platform::phoneWrite(line);
+  }
+}

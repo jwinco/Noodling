@@ -42,6 +42,7 @@
 //   autolock 30             party mode: lock after this many minutes still
 //                           with no phone; 0 for never
 //   status                  ask the watch how it is set up
+//   parent 2468 daily 60    Kids Puck parental controls, after the PIN (app/Parental.h)
 #pragma once
 
 #include <cstddef>
@@ -76,6 +77,7 @@ enum class CommandType {
   LockCode,
   Unlock,
   AutoLock,
+  Parent,  // Kids Puck: "parent <PIN> ...", the parental controls (app/Parental.h)
 };
 
 struct Command {

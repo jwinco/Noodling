@@ -199,6 +199,9 @@ jobs:
         working-directory: m5-stopwatch/web/kids
         run: |
           cp ../../../kids-puck/web/install/index.html .
+          mkdir -p phone
+          cp ../../../kids-puck/web/phone/index.html phone/
+          cp ../../../kids-puck/Kids-Puck-Guide.pdf .
           cp ../install/boot_app0.bin .
           version="$(sed -n 's/.*PARTY_PUCK_UPDATE_TEXT "\(.*\)"/\1/p' ../../../kids-puck/firmware/src/app/Version.h)"
           cat > manifest-kids.json <<JSON

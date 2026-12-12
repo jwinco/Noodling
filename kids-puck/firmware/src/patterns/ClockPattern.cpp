@@ -9,6 +9,7 @@
 #include "patterns/PartyInfo.h"
 #include "patterns/shapes.h"
 #include "patterns/fastdraw.h"
+#include "fx/learn.h"
 
 namespace {
 using shapes::kPi;
@@ -24,24 +25,15 @@ const char* const kFortunes[] = {
 };
 constexpr int kFortuneCount = sizeof(kFortunes) / sizeof(kFortunes[0]);
 
-// The moon as it looks: lit on the right while waxing, on the left waning.
-void drawMoon(M5Canvas& c, float x, float y, float r, float phase, uint16_t lit, uint16_t dark) {
-  fastdraw::circle(c, x, y, r, dark);
-  // Each row: the lit part runs from one limb to the terminator, whose
-  // distance across is cos(2 pi phase) of the radius.
-  const float k = std::cos(kTwoPi * phase);
-  for (int dy = static_cast<int>(-r); dy <= static_cast<int>(r); ++dy) {
-    const float half = std::sqrt(std::max(0.0f, r * r - dy * dy));
-    float x0, x1;
-    if (phase < 0.5f) {  // waxing: lit on the right
-      x0 = x + k * half;
-      x1 = x + half;
-    } else {
-      x0 = x - half;
-      x1 = x - k * half;
-    }
-    if (x1 > x0) c.drawFastHLine(static_cast<int>(x0), static_cast<int>(y + dy), static_cast<int>(x1 - x0 + 1), lit);
-  }
+// The time in words, in the bigger writing if it fits in `width`.
+void timeInWordsLine(M5Canvas& c, const os::Theme& theme, int hour, int minute, float x, float y, float width) {
+  char words[48];
+  fx::timeInWords(hour, minute, words, sizeof(words));
+  c.setTextDatum(textdatum_t::middle_center);
+  c.setTextColor(theme.text);
+  c.setFont(&fonts::FreeSansBold12pt7b);
+  if (c.textWidth(words) > width) c.setFont(&fonts::FreeSansBold9pt7b);
+  c.drawString(words, static_cast<int>(x), static_cast<int>(y));
 }
 }  // namespace
 
@@ -75,131 +67,106 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (fortuneFor_ > 0.0f) fortuneFor_ -= frame.dt;
   const bool upsideDown = eggs && frame.gravity.y < -0.6f;
 
-  // Sixty ticks round the edge, and a dot sweeping smoothly for the seconds.
+  // Kids Puck (update 4): a clock face to learn on. Big rainbow numbers 1
+  // to 12, the minutes in small numbers round the edge, a short red hour
+  // hand and a long blue minute hand, the time in words at the top and in
+  // numbers below the middle.
   const fx::LocalTime& t = info.local;
   const float seconds = info.timeKnown ? t.second + (frame.timeMs % 1000) * 0.001f : frame.timeMs * 0.001f;
-  const float hue = 0.83f - 0.35f * (t.hour * 60 + t.minute) / 1440.0f;  // the colour drifts through the day
+  const float now = frame.timeMs * 0.001f;
   for (int i = 0; i < 60; ++i) {
     const float a = -kPi * 0.5f + kTwoPi * i / 60.0f;
-    const float r0 = R * (i % 5 == 0 ? 0.86f : 0.90f);
-    fastdraw::wideLine(canvas, cx + r0 * std::cos(a), cy + r0 * std::sin(a), cx + R * 0.94f * std::cos(a),
-                        cy + R * 0.94f * std::sin(a), i % 5 == 0 ? 3.0f : 1.5f, i % 5 == 0 ? theme.text : theme.dim);
+    fastdraw::circle(canvas, cx + R * 0.965f * std::cos(a), cy + R * 0.965f * std::sin(a), i % 5 == 0 ? 3.0f : 1.5f,
+                     i % 5 == 0 ? theme.text : theme.dim);
   }
-  const float sa = -kPi * 0.5f + kTwoPi * seconds / 60.0f;
-  for (int k = 0; k < 10; ++k) {  // a short comet tail
-    const float a = sa - k * 0.025f;
-    fastdraw::circle(canvas, cx + R * 0.90f * std::cos(a), cy + R * 0.90f * std::sin(a), 6.0f - 0.5f * k,
-                            fx::hsv565(hue, 0.7f, theme.accentValue * (1.0f - k * 0.09f)));
-  }
-
-  os::drawStatus(canvas, theme, info, static_cast<int>(cy - R * 0.62f));
-
   canvas.setTextDatum(textdatum_t::middle_center);
   canvas.setTextSize(1);
-  char text[40];
-  if (!info.timeKnown) {
-    canvas.setFont(&fonts::FreeSansBold24pt7b);
-    canvas.setTextSize(2.0f);
-    canvas.setTextColor(theme.text);
-    canvas.drawString("--:--", static_cast<int>(cx), static_cast<int>(cy - R * 0.08f));
-    canvas.setTextSize(1);
-    canvas.setFont(&fonts::FreeSans12pt7b);
-    canvas.setTextColor(theme.dim);
-    canvas.drawString("Connect the phone page", static_cast<int>(cx), static_cast<int>(cy + R * 0.25f));
-    canvas.drawString("to set the time", static_cast<int>(cx), static_cast<int>(cy + R * 0.36f));
-    return;
-  }
-
-  // The time, big.
-  const int hour = info.clock24 ? t.hour : (t.hour % 12 == 0 ? 12 : t.hour % 12);
-  std::snprintf(text, sizeof(text), info.clock24 ? "%02d:%02d" : "%d:%02d", hour, t.minute);
-  canvas.setFont(&fonts::FreeSansBold24pt7b);
-  canvas.setTextSize(2.2f);
-  canvas.setTextColor(theme.text);
-  canvas.drawString(text, static_cast<int>(cx), static_cast<int>(cy - R * 0.12f));
-  canvas.setTextSize(1);
-  if (!info.clock24) {
-    canvas.setFont(&fonts::FreeSansBold12pt7b);
-    canvas.setTextColor(fx::hsv565(hue, 0.7f, theme.accentValue));
-    canvas.drawString(t.hour < 12 ? "AM" : "PM", static_cast<int>(cx), static_cast<int>(cy + R * 0.16f));
-  }
-
-  // The date.
-  std::snprintf(text, sizeof(text), "%s, %s %d", fx::weekdayName(t.weekday), fx::monthName(t.month), t.day);
-  canvas.setFont(&fonts::FreeSans12pt7b);
+  char text[48];
+  canvas.setFont(&fonts::FreeSans9pt7b);
   canvas.setTextColor(theme.dim);
-  canvas.drawString(text, static_cast<int>(cx), static_cast<int>(cy + R * 0.34f));
-
-  // Under the date: an Easter egg, a birthday or burn night if there is one,
-  // otherwise the camp, the sun and the moon.
-  const float y1 = cy + R * 0.50f, y2 = cy + R * 0.64f;
-  const float now = frame.timeMs * 0.001f;
-  const int hour12 = t.hour % 12 == 0 ? 12 : t.hour % 12;
-  if (upsideDown) {
-    os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565(0.12f, 0.9f, 1.0f), "G'day mate!", cx, y1);
-    os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "(greetings from down under)", cx, y2);
-  } else if (fortuneFor_ > 0.0f) {
-    const float w = R * 1.5f, h = R * 0.36f;
-    canvas.fillRoundRect(static_cast<int>(cx - w / 2), static_cast<int>(y1 + R * 0.06f - h / 2), static_cast<int>(w),
-                         static_cast<int>(h), static_cast<int>(h / 2), fx::hsv565(0.78f, 0.7f, 0.45f));
-    os::text(canvas, &fonts::FreeSans9pt7b, fx::hsv565(0.14f, 0.5f, 1.0f), "Your fortune:", cx, y1 - R * 0.03f);
-    os::text(canvas, &fonts::FreeSansBold9pt7b, TFT_WHITE, kFortunes[fortune_], cx, y1 + R * 0.13f);
-  } else if (eggs && t.hour == 14 && t.minute == 14) {
-    // The gate sign, its bulbs chasing.
-    const float w = R * 0.9f, h = R * 0.26f;
-    canvas.fillRoundRect(static_cast<int>(cx - w / 2), static_cast<int>(y1 + R * 0.05f - h / 2), static_cast<int>(w),
-                         static_cast<int>(h), 8, fx::hsv565(0.10f, 1.0f, 0.95f));
-    for (int i = 0; i < 12; ++i) {
-      const bool on = (i + static_cast<int>(now * 8.0f)) % 3 == 0;
-      fastdraw::circle(canvas, cx - w / 2 + w * (i + 0.5f) / 12.0f, y1 + R * 0.05f - h / 2 - 6, 3.5f,
-                              on ? TFT_WHITE : fx::hsv565(0.12f, 0.6f, 0.4f));
-    }
-    os::text(canvas, &fonts::FreeSansBold12pt7b, TFT_BLACK, "GATE B14", cx, y1 + R * 0.05f);
-    os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "now boarding: the party", cx, y2 + R * 0.08f);
-  } else if (eggs && hour12 == 11 && t.minute == 11) {
-    for (int i = 0; i < 24; ++i) {
-      seed_ = seed_ * 1664525u + 1013904223u;
-      const float a = kTwoPi * static_cast<float>(seed_ >> 8) / 16777216.0f;
-      const float r = R * (0.3f + 0.5f * static_cast<float>(seed_ % 1000) / 1000.0f);
-      const float tw = 0.5f + 0.5f * std::sin(now * 5.0f + i * 1.7f);
-      fastdraw::circle(canvas, cx + r * std::cos(a), cy + r * std::sin(a), 1.5f + 2.5f * tw,
-                              fx::hsv565(0.12f + 0.05f * (i % 3), 0.3f, tw));
-    }
-    seed_ = 12345;  // the same sparkles each frame, twinkling in place
-    os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565(0.13f, 0.5f, 1.0f), "11:11 make a wish", cx, y1);
-  } else if (info.birthday[0] != '\0') {
-    char line[48];
-    std::snprintf(line, sizeof(line), "Happy birthday %s!", info.birthday);
-    os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565(std::fmod(now * 0.2f, 1.0f), 0.7f, 1.0f), line, cx, y1);
-  } else if (info.burnNight) {
-    os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565(0.05f + 0.03f * std::sin(now * 9.0f), 1.0f, 1.0f),
-             "BURN NIGHT", cx, y1);
-    os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "the Man burns tonight", cx, y2);
-  } else {
-    if (info.lostCamp[0] != '\0') {
-      os::text(canvas, &fonts::FreeSans9pt7b, fx::hsv565(hue, 0.5f, theme.accentValue), info.lostCamp, cx, y1);
-    }
-    if (info.sunKnown) {
-      char line[40];
-      const int h = info.sunMinutes / 60, m = info.sunMinutes % 60;
-      if (h > 0) {
-        std::snprintf(line, sizeof(line), "%s in %dh %02dm", info.sunRiseNext ? "Sunrise" : "Sunset", h, m);
-      } else {
-        std::snprintf(line, sizeof(line), "%s in %d min", info.sunRiseNext ? "Sunrise" : "Sunset", m);
-      }
-      const float y = info.lostCamp[0] != '\0' ? y2 : y1;
-      os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, line, cx - R * 0.06f, y);
-      canvas.setFont(&fonts::FreeSans9pt7b);
-      const float mx = cx - R * 0.06f + canvas.textWidth(line) * 0.5f + R * 0.10f;
-      drawMoon(canvas, mx, y, R * 0.05f, info.moon, fx::hsv565(0.13f, 0.15f, 0.95f), fx::hsv565(0.6f, 0.2f, 0.25f));
-    }
+  for (int m = 5; m < 60; m += 5) {
+    const float a = -kPi * 0.5f + kTwoPi * m / 60.0f;
+    std::snprintf(text, sizeof(text), "%d", m);
+    canvas.drawString(text, static_cast<int>(cx + R * 0.885f * std::cos(a)), static_cast<int>(cy + R * 0.885f * std::sin(a)));
+  }
+  canvas.setFont(&fonts::FreeSansBold18pt7b);
+  for (int h = 1; h <= 12; ++h) {
+    const float a = -kPi * 0.5f + kTwoPi * h / 12.0f;
+    canvas.setTextColor(fx::hsv565((h - 1) / 12.0f, 0.65f, 1.0f));
+    std::snprintf(text, sizeof(text), "%d", h);
+    canvas.drawString(text, static_cast<int>(cx + R * 0.72f * std::cos(a)), static_cast<int>(cy + R * 0.72f * std::sin(a)));
   }
 
-  // A hint for the first few seconds.
-  if (frame.timeMs < 6000 && !upsideDown) {
-    canvas.setFont(&fonts::FreeSans9pt7b);
-    canvas.setTextColor(theme.dim);
-    canvas.drawString("tap for apps", static_cast<int>(cx), static_cast<int>(cy + R * 0.78f));
+  if (!info.timeKnown) {
+    os::text(canvas, &fonts::FreeSansBold12pt7b, theme.text, "Ask a grown-up", cx, cy - R * 0.08f);
+    os::text(canvas, &fonts::FreeSansBold12pt7b, theme.text, "to set the time", cx, cy + R * 0.08f);
+  } else {
+    // The time in words, at the top: the smaller writing if it is long.
+    timeInWordsLine(canvas, theme, t.hour, t.minute, cx, cy - R * 0.2f, R * 1.1f);
+
+    // The time in numbers, with a sun by day and a moon at night.
+    const int hour12 = t.hour % 12 == 0 ? 12 : t.hour % 12;
+    const int hour = info.clock24 ? t.hour : hour12;
+    std::snprintf(text, sizeof(text), info.clock24 ? "%02d:%02d" : "%d:%02d", hour, t.minute);
+    canvas.setFont(&fonts::FreeSansBold24pt7b);
+    canvas.setTextColor(theme.text);
+    const float ty = cy + R * 0.33f;
+    canvas.drawString(text, static_cast<int>(cx), static_cast<int>(ty));
+    const float tw = canvas.textWidth(text) * 0.5f;
+    if (!info.clock24) {
+      canvas.setFont(&fonts::FreeSansBold9pt7b);
+      canvas.setTextColor(theme.dim);
+      canvas.drawString(t.hour < 12 ? "am" : "pm", static_cast<int>(cx + tw + R * 0.09f), static_cast<int>(ty + R * 0.03f));
+    }
+    const bool day = t.hour >= 7 && t.hour < 19;
+    const float ix = cx - tw - R * 0.12f, ir = R * 0.06f;
+    if (day) {
+      for (int k = 0; k < 8; ++k) {
+        const float a = k * kPi / 4.0f + now * 0.3f;
+        fastdraw::wideLine(canvas, ix + std::cos(a) * ir * 1.3f, ty + std::sin(a) * ir * 1.3f,
+                           ix + std::cos(a) * ir * 1.8f, ty + std::sin(a) * ir * 1.8f, 2.5f, fx::hsv565(0.1f, 0.9f, 1.0f));
+      }
+      fastdraw::circle(canvas, ix, ty, ir, fx::hsv565(0.12f, 0.85f, 1.0f));
+    } else {
+      fastdraw::circle(canvas, ix, ty, ir * 1.2f, fx::hsv565(0.13f, 0.3f, 1.0f));
+      fastdraw::circle(canvas, ix + ir * 0.6f, ty - ir * 0.4f, ir * 1.0f, theme.background);
+    }
+
+    // Under it, a birthday, an Easter egg or a fortune.
+    const float y1 = cy + R * 0.52f;
+    if (upsideDown) {
+      os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565(0.12f, 0.9f, 1.0f), "Upside down!", cx, y1);
+    } else if (fortuneFor_ > 0.0f) {
+      const float w = R * 1.1f, h = R * 0.2f;
+      canvas.fillRoundRect(static_cast<int>(cx - w / 2), static_cast<int>(y1 - h / 2), static_cast<int>(w),
+                           static_cast<int>(h), static_cast<int>(h / 2), fx::hsv565(0.78f, 0.7f, 0.45f));
+      os::text(canvas, &fonts::FreeSansBold9pt7b, TFT_WHITE, kFortunes[fortune_], cx, y1);
+    } else if (eggs && hour12 == 11 && t.minute == 11) {
+      os::text(canvas, &fonts::FreeSansBold9pt7b, fx::hsv565(0.13f, 0.5f, 1.0f), "11:11 make a wish", cx, y1);
+    } else if (info.birthday[0] != '\0') {
+      std::snprintf(text, sizeof(text), "Happy birthday %s!", info.birthday);
+      os::text(canvas, &fonts::FreeSansBold9pt7b, fx::hsv565(std::fmod(now * 0.2f, 1.0f), 0.7f, 1.0f), text, cx, y1);
+    } else if (frame.timeMs < 6000) {  // a hint for the first few seconds
+      os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "tap for games", cx, y1);
+    } else {
+      os::drawStatus(canvas, theme, info, static_cast<int>(y1));
+    }
+
+    // The hands, over everything, edged in black so they stand out.
+    const float ma = -kPi * 0.5f + kTwoPi * (t.minute + seconds / 60.0f) / 60.0f;
+    const float ha = -kPi * 0.5f + kTwoPi * ((t.hour % 12) + t.minute / 60.0f) / 12.0f;
+    auto hand = [&](float a, float len, float width, uint16_t colour) {
+      const float x1 = cx + std::cos(a) * len, y1h = cy + std::sin(a) * len;
+      fastdraw::wideLine(canvas, cx, cy, x1, y1h, width + 5.0f, TFT_BLACK);
+      fastdraw::wideLine(canvas, cx, cy, x1, y1h, width, colour);
+    };
+    hand(ha, R * 0.42f, 14.0f, fx::hsv565(0.0f, 0.8f, 1.0f));
+    hand(ma, R * 0.64f, 9.0f, fx::hsv565(0.58f, 0.8f, 1.0f));
+    fastdraw::circle(canvas, cx, cy, 10.0f, theme.text);
+    // The seconds: a little dot running round the edge.
+    const float sa = -kPi * 0.5f + kTwoPi * seconds / 60.0f;
+    fastdraw::circle(canvas, cx + R * 0.965f * std::cos(sa), cy + R * 0.965f * std::sin(sa), 6.0f,
+                     fx::hsv565(0.33f, 0.8f, 1.0f));
   }
 
   // Upside down, the whole face turns over, so it reads the right way up.
