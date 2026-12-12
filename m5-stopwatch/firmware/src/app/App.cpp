@@ -1,4 +1,5 @@
 #include "app/App.h"
+#include "patterns/DustyPattern.h"
 
 #include "fx/beat.h"
 
@@ -71,15 +72,18 @@ constexpr int kSaverBrightness = 30;
 constexpr int kLowBattery = 20;
 
 // The menu's lists, and the rows of Settings.
-enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu, kBeatMenu };
+enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu, kBeatMenu, kPetMenu };
 enum SettingRow {
   kRowBrightness, kRowBeat, kRowTheme, kRowBackdrop,
 #ifdef TOTEM_MOLLY
   kRowPalette,
 #endif
   kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
-  kRowFeatures, kRowShowMenu, kRowBattery, kRowAbout, kSettingRows
+  kRowFeatures, kRowShowMenu, kRowPet, kRowBattery, kRowAbout, kRowTurnOff, kSettingRows
 };
+// Settings, Gizmoth (update 50): its stage, a fill-up and a new egg, for
+// after the watch has been wiped or to skip ahead.
+enum PetRow { kPetStage, kPetFill, kPetEgg, kPetRows };
 // Settings, Features: everything that can be switched off, in case someone
 // doesn't like it or it misbehaves.
 enum FeatureRow {
@@ -408,10 +412,15 @@ void App::openMenu(int kind, int highlight) {
   } else if (kind == kBeatMenu) {
     menu_.open("Beat", kBeatRows, highlight);
     fillSettings();
+  } else if (kind == kPetMenu) {
+    eggArmed_ = false;
+    menu_.open("Gizmoth", kPetRows, highlight);
+    fillSettings();
   } else if (kind == kShowMenu) {
     menu_.open("Show in menu", static_cast<int>(categories.size()), highlight);
     fillSettings();
   } else {
+    offArmed_ = false;
     menu_.open("Settings", kSettingRows, highlight);
     fillSettings();
   }
@@ -469,6 +478,13 @@ void App::fillSettings() {
     menu_.setItem(kBeatKeepTime, "Keep time", info.keepTime ? "On - fills missed kicks" : "Off - normal", 0.50f);
     return;
   }
+  if (menuKind_ == kPetMenu) {
+    DustyPattern::describe(text, sizeof(text));
+    menu_.setItem(kPetStage, "Stage", text, 0.80f);
+    menu_.setItem(kPetFill, "Fill up", "Food, water, fun and rest all full", 0.33f);
+    menu_.setItem(kPetEgg, "New egg", eggArmed_ ? "Tap again to start over" : "Start again from an egg", 0.0f);
+    return;
+  }
   if (menuKind_ == kShowMenu) {
     const auto& categories = allCategories();
     for (size_t i = 0; i < categories.size(); ++i) {
@@ -493,8 +509,13 @@ void App::fillSettings() {
   menu_.setItem(kRowPalette, "Colours", text, os::kPalettes[info.palette].hue);
 #endif
   menu_.setItem(kRowSilent, "Silent", info.silent ? "On - no pop-ups or cues" : "Off - crew calls pop up", 0.95f);
-  menu_.setItem(kRowBluetooth, "Bluetooth",
-                !info.phoneOn ? "Off" : (info.phoneConnected ? "On - phone connected" : "On - waiting for phone"), 0.60f);
+  if (!info.phoneOn) {
+    std::snprintf(text, sizeof(text), "Off");
+  } else {
+    // Its name, so you know which one to pick on the phone (update 50).
+    std::snprintf(text, sizeof(text), "%s - %s", party_.bluetoothName(), info.phoneConnected ? "connected" : "on");
+  }
+  menu_.setItem(kRowBluetooth, "Bluetooth", text, 0.60f);
   char network[40];
   party_.wifiName(network, sizeof(network));
   if (!info.wifiAllowed) {
@@ -512,6 +533,9 @@ void App::fillSettings() {
   for (size_t i = 0; i < allCategories().size(); ++i) shown += hidden(static_cast<int>(i)) ? 0 : 1;
   std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, static_cast<int>(allCategories().size()));
   menu_.setItem(kRowShowMenu, "Show in menu", text, 0.75f);
+  menu_.setItem(kRowPet, "Gizmoth", "Its stage, fill up, a new egg", 0.82f);
+  menu_.setItem(kRowTurnOff, "Turn off", offArmed_ ? "Tap again to turn off" : "Tap twice to turn off",
+                0.02f);
   if (info.battery < 0) {
     std::snprintf(text, sizeof(text), "Unknown");
   } else {
@@ -605,12 +629,29 @@ void App::menuPicked(int row) {
       default: break;
     }
     fillSettings();
+  } else if (menuKind_ == kPetMenu) {
+    switch (row) {
+      case kPetStage: DustyPattern::nextStage(); break;
+      case kPetFill: DustyPattern::fillUp(); break;
+      case kPetEgg:
+        if (eggArmed_) {
+          DustyPattern::newEgg();
+          eggArmed_ = false;
+        } else {
+          eggArmed_ = true;
+        }
+        break;
+      default: break;
+    }
+    if (row != kPetEgg) eggArmed_ = false;
+    fillSettings();
   } else if (menuKind_ == kShowMenu) {
     hiddenCats_ ^= 1 << row;
     platform::saveSetting(kHiddenKey, hiddenCats_);
     fillSettings();
   } else {
     PartyInfo& info = party_.info();
+    if (row != kRowTurnOff) offArmed_ = false;
     switch (row) {
       case kRowBrightness:
         brightnessFromMenu_ = true;
@@ -629,6 +670,16 @@ void App::menuPicked(int row) {
       case kRowFeatures: openMenu(kFeatures, 0); return;
       case kRowBeat: openMenu(kBeatMenu, 0); return;
       case kRowShowMenu: openMenu(kShowMenu, 0); return;
+      case kRowPet: openMenu(kPetMenu, 0); return;
+      case kRowTurnOff:
+        if (offArmed_) {
+          // Saved settings are already saved; the pet saves itself now.
+          platform::logf("turning off");
+          platform::powerOff();
+        }
+        offArmed_ = true;
+        fillSettings();
+        return;
       case kRowStart:
         startLast_ = !startLast_;
         platform::saveSetting(kStartLastKey, startLast_ ? 1 : 0);
@@ -653,6 +704,8 @@ void App::menuBack() {
     openMenu(kSettings, kRowShowMenu);
   } else if (menuKind_ == kBeatMenu) {
     openMenu(kSettings, kRowBeat);
+  } else if (menuKind_ == kPetMenu) {
+    openMenu(kSettings, kRowPet);
   } else {
     openMenu(kHome, homeRowOf(category_));
   }
@@ -791,6 +844,9 @@ void App::setName(const char* name) {
   std::memcpy(name_, cleaned, sizeof(name_));
   platform::saveText(kNameKey, name_);
   platform::logf("name saved: %s", name_);
+#ifndef TOTEM_VISUALIZERS_ONLY
+  party_.nameChanged(name_);  // the Bluetooth name may follow it
+#endif
 
   // A Name pattern starts again, to show the new name from the beginning.
   if (pattern_ != nullptr && pattern_->usesName()) pattern_->begin(canvas_.width(), canvas_.height());

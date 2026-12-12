@@ -21,9 +21,12 @@
 // walks to the low side; shake it and it gets dizzy. Music makes it dance:
 // a steady sway and fluttering wings, with its fur tips, antennae and pupils
 // flaring on the beat. Left in quiet it dozes off. Coming back after a while
-// away, it greets you. Tap the space around it for its care buttons (feed,
-// water, play, sleep). Its life is in fx/critter.h; it saves itself on the
-// watch and catches up the time away from the clock.
+// away, it greets you. Its care buttons (feed, water, play, sleep) are always
+// there in an arc round the bottom, each a picture in its own colour with a
+// ring showing how full that need is (update 50, from the Kids Puck); a tap
+// anywhere else pets it. You see it eat, drink, play with a ball and get
+// tucked in. Its life is in fx/critter.h; it saves itself on the watch and
+// catches up the time away from the clock.
 class DustyPattern : public Pattern {
  public:
   const char* name() const override { return "Gizmoth"; }
@@ -31,6 +34,17 @@ class DustyPattern : public Pattern {
   bool usesMotion() const override { return true; }
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
+
+  // For the Gizmoth page in Settings (update 50): put it back as it was
+  // after the watch has been wiped, or skip ahead. Each saves at once.
+  // Its stage, age and bond, as words: "Dust Moth, 2 days, bestie".
+  static void describe(char* out, size_t size);
+  // Grub, Dust Moth, Elder in turn (an egg hatches as a grub).
+  static void nextStage();
+  // Food, water, fun and rest all full, and not sulking.
+  static void fillUp();
+  // A new egg, to hatch again. Its bond and memories go with the old one.
+  static void newEgg();
 
  private:
   // Plays one of its sounds, if pet sounds are on and the watch isn't Silent.
@@ -47,8 +61,10 @@ class DustyPattern : public Pattern {
   void updateMinis(float dt, const FrameInfo& frame, float cx, float cy, float R);
   void drawMinis(M5Canvas& c, float rb, float pulse);
   void drawSantaHat(M5Canvas& c, float x, float y, float rb);
-  void drawMeters(M5Canvas& c, float cx, float cy, float R);
   void drawButtons(M5Canvas& c, float cx, float cy, float R, float pulse);
+  void drawIcon(M5Canvas& c, int which, float x, float y, float r, float k);
+  void runProp();
+  void drawProps(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb);
   void drawEgg(M5Canvas& c, float x, float y, float r, float pulse);
   void drawWings(M5Canvas& c, float x, float y, float rb, float pulse);
   void drawLegs(M5Canvas& c, float x, float y, float rb);
@@ -73,7 +89,20 @@ class DustyPattern : public Pattern {
   float mutterAt_ = 0.0f;
   uint32_t mutter_ = 0;
   float wobble_ = 0.0f;     // a jolt from a tap, dying away
-  float hud_ = 0.0f;        // seconds left of showing the care buttons
+  float hud_ = 0.0f;        // seconds left of the care buttons at full brightness
+  float pressed_[4] = {};   // seconds left of each button's press bounce
+  // What it was just given, shown as a picture (update 50): food eaten bite
+  // by bite, a glass tipped up and drained, or either turned down when full.
+  enum class Prop : uint8_t { None, Food, FoodNo, Glass, GlassNo };
+  Prop prop_ = Prop::None;
+  float propT_ = 0.0f;      // seconds since it was given
+  int propFood_ = 0;        // which food
+  int propSounds_ = 0;      // munches or slurps played so far
+  int lastCare_ = -1;       // the button last pressed, for "no thank you"
+  float play_ = 0.0f;       // seconds left of bouncing the ball
+  float blanket_ = 0.0f;    // 0 off to 1 tucked in
+  float sunT_ = 0.0f;       // seconds left of the morning sun
+  bool wasAsleep_ = false;
   float posX_ = 0.0f, velX_ = 0.0f;  // walking to the low side, pixels from the middle
   float stride_ = 0.0f;     // walking phase
   float gazeX_ = 0.0f, gazeY_ = 0.0f;  // where it looks, -1 to 1

@@ -58,34 +58,37 @@ table.tight td, table.tight th { padding: 2px 6px; }
   </div>
   <p class="sub">For the M5Stack StopWatch. Built on Justin Belcher's open-source Stopwatch firmware
   (github.com/jkbelcher/Stopwatch). Free to install, free to change.</p>
-  <p class="sub" style="margin-top:14px;color:#ffb6f0">Update 49 · December 2026</p>
+  <p class="sub" style="margin-top:10px;color:#9ff0ff"><b>To turn it off: double-click the power button.</b> Don't hold it:
+  holding it makes the green light blink (download mode) and the battery keeps draining.</p>
+  <p class="sub" style="margin-top:10px;color:#ffb6f0">Update 50 · December 2026</p>
 </div>
 
 <!-- what's new -->
 <div class="page">
-  <h2>What's new in update 49</h2>
+  <h2>What's new in update 50</h2>
   <p class="small">Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder);
   every past copy of this guide is in its <b>guide-history</b> folder.</p>
-  <h3>Fixed: the 14:14 sign</h3>
-  <p class="small">At 14:14 the clock's GATE B14 sign no longer runs into the "tap for apps" hint under it. TAP's build
-  also gets one Seasonal group in place of the Rampage ones, and its own guide.</p>
+  <h3>New: Gizmoth's bigger buttons, and you see it eat</h3>
+  <img src="img/gizmoth50.png" style="width:46%;float:right;margin:0 0 4px 10px">
+  <p class="small">Ideas borrowed from the Kids Puck's moth. The four care buttons are always there now, round pictures in
+  an arc at the bottom: a burrito (feed), a water drop, a beach ball (play) and a moon (sleep, a sun to wake it). The ring
+  round each shows how full that need is, and a button bounces and flashes when it's needed. They're easier to hit than
+  they look, and a tap anywhere else pets it. Gizmoth is bigger and sits higher. Its snack flies up and gets eaten in three
+  bites with crumbs flying; the glass tips up and drains; it shakes "no" when full; a ball bounces on its head when you play;
+  a quilt, moon and stars at bedtime, the sun when it wakes; hearts when you pet it. The midnight rules still apply.
+  <b>Settings, Gizmoth</b> sets its stage, fills it up or starts a new egg.</p>
+  <h3>New: tell the watches apart on Bluetooth</h3>
+  <p class="small">Each watch now has its own Bluetooth name: <b>Puck</b> and a code like <b>3F7A</b>, or your name if you
+  typed one on the watch. Rename it on the phone remote's <b>Bluetooth name</b> card; it changes straight away. Your phone may
+  remember the old name until you turn its Bluetooth off and on. Settings, Bluetooth shows the name.</p>
+  <h3>New: Turn off</h3>
+  <p class="small"><b>Settings, Turn off</b> (tap twice), or double-click the power button. Holding the power button puts the
+  watch in download mode (blinking green light) and drains the battery. Not yet tried on a watch.</p>
+  <h3>Update 49: the 14:14 sign</h3>
+  <p class="small">At 14:14 the clock's GATE B14 sign no longer runs into the "tap for apps" hint.</p>
   <h3>Update 48: TAP is all TAP</h3>
   <p class="small">The TAP build, for another group of friends, now has its own startup (a champagne bottle popping its cork)
   and its own name everywhere, and leaves out our Boise, B14, Santa Rampage and Celeste parts. Your B14 watch is unchanged.</p>
-  <h3>Update 47: Celeste's badges and name signs, and sharper photos</h3>
-  <img src="img/celeste.png" style="width:100%;margin:2px 0 6px 0">
-  <p class="small">The Dragon Piggy group gets ChatGPT's <b>Team Celeste</b> and <b>Piggy Badge</b> designs and two name signs,
-  <b>Celeste Letters</b> and <b>Piggy Letters</b>, all on the beat. Celeste's four photos now use ChatGPT's round crops and are
-  drawn at full detail, so hair and sequins stay sharp, and faces keep their colour when the beat flashes.
-  (Update 46 had taken out the first, drawn badges.)</p>
-  <h3>Update 45: Dragon Piggy, for Celeste</h3>
-  <p class="small">A new group at the bottom of the menu: <b>Dragon Piggy</b> (a pink piglet with bat wings who snorts fire on
-  the kick) and four of Celeste's pictures as living art: <b>Laser Piggy</b>, <b>Fight For Love</b>, <b>Laser Halo</b> and
-  <b>Shades Duo</b>.</p>
-  <h3>Update 45: the installer page shows what you're getting</h3>
-  <p class="small">Each installer page now links this guide and says when its version was built, its update number, and the
-  last few updates. The full build is now called the <b>B14 friend build</b>; a build for another group, <b>TAP</b>,
-  has its own page.</p>
   <div class="foot"><span>Party Puck</span><span>2</span></div>
 </div>
 
@@ -330,7 +333,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <h3>Settings</h3>
   <p class="small">Brightness, <b>Beat</b> (how easily the lights hit the kick), dark or light theme, <b>Background</b> (a colour behind the clock and menus), Silent (no pop-ups or cues), Bluetooth, Wi-Fi, 12 or 24 hour clock,
   start on the clock or the last app, <b>Features</b> (an on/off switch for each feature), <b>Show in menu</b> (hide groups),
-  battery level, and About.</p>
+  <b>Gizmoth</b> (its stage, fill up, a new egg), battery level, About and <b>Turn off</b>.</p>
   <div class="foot"><span>Party Puck</span><span>10</span></div>
 </div>
 
@@ -607,8 +610,9 @@ table.tight td, table.tight th { padding: 2px 6px; }
       <li>Turn on Bluetooth on your phone, and keep the watch close.</li>
       <li>Open <span class="link">jwinco.github.io/Noodling/phone/</span> in Bluefy (or Chrome). Add it to your
         bookmarks or home screen so it's one tap next time.</li>
-      <li>Tap <b>Connect to my watch</b>. A list pops up: pick <b>Puck</b> followed by your name (a new watch shows
-        <b>Puck Name</b>).</li>
+      <li>Tap <b>Connect to my watch</b>. A list pops up: pick <b>Puck</b> followed by your watch's name or code (a new
+        watch shows something like <b>Puck 3F7A</b>; Settings, Bluetooth on the watch says which). Rename it on the
+        <b>Bluetooth name</b> card so friends' watches are easy to tell apart.</li>
       <li>The line under the title changes to <b>Connected</b>. The watch's clock is set from your phone right away.</li>
     </ol>
     <h3>Good to know</h3>
@@ -763,7 +767,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Background</td><td>Black, Midnight, Plum, Teal, Wine or Forest behind the clock and menus</td></tr>
     <tr><td>Theme</td><td>Dark or Light menus</td></tr>
     <tr><td>Silent</td><td>On: crew calls, messages and swarm cues don't pop up</td></tr>
-    <tr><td>Bluetooth</td><td>Lets the phone remote connect</td></tr>
+    <tr><td>Bluetooth</td><td>Lets the phone remote connect; shows the name your phone lists</td></tr>
     <tr><td>Wi-Fi</td><td>Allows Wi-Fi (only Boise Arrivals uses it)</td></tr>
     <tr><td>Clock</td><td>12-hour or 24-hour</td></tr>
     <tr><td>Start with</td><td>Turn on to the Clock, or to the last app you used</td></tr>
@@ -772,7 +776,9 @@ table.tight td, table.tight th { padding: 2px 6px; }
       Rampage cues, mistletoe, spicy dares, Easter eggs</td></tr>
     <tr><td>Show in menu</td><td>Hide or show each menu group</td></tr>
     <tr><td>Battery</td><td>Battery level, and whether it's charging</td></tr>
+    <tr><td>Gizmoth</td><td>Its stage (tap for the next), fill up all its needs, or a new egg (tap twice)</td></tr>
     <tr><td>About</td><td>Party Puck, on Justin Belcher's Stopwatch</td></tr>
+    <tr><td>Turn off</td><td>Tap twice to turn the watch off (or double-click the power button)</td></tr>
   </table>
   <div class="foot"><span>Party Puck</span><span>25</span></div>
 </div>

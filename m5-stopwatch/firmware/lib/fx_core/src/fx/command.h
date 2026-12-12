@@ -76,6 +76,7 @@ enum class CommandType {
   LockCode,
   Unlock,
   AutoLock,
+  BtName,
 };
 
 struct Command {
@@ -84,7 +85,7 @@ struct Command {
                           // (minutes), Where (latitude in millionths of a degree), Swarm (the hue),
                           // AutoLock (minutes)
   long long number2 = 0;  // Time: minutes ahead of UTC; Where: longitude in millionths
-  const char* text = "";  // what follows the word, for those that take words
+  const char* text = "";  // what follows the word, for those that take words (BtName: "" for the default)
   const char* text2 = ""; // Wifi: the password
 };
 

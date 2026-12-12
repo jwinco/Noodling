@@ -195,6 +195,13 @@ size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi);
 void phoneStart(const char* deviceName);
 // Turns Bluetooth off until the next phoneStart().
 void phoneStop();
+// Changes the name it advertises while Bluetooth is on, without a restart
+// (update 50). A phone that already knows the watch may show the old name
+// until its own Bluetooth is turned off and on.
+void phoneRename(const char* deviceName);
+// Turns the watch off (update 50), as a double-click of the power button
+// does. The simulator closes its window.
+void powerOff();
 bool phoneConnected();
 // Text received since the last call: copies up to `size` bytes and returns
 // how many.

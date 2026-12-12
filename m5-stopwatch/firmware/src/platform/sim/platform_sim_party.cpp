@@ -286,6 +286,13 @@ void phoneStart(const char*) {
 
 void phoneStop() {}
 
+void phoneRename(const char* deviceName) { std::printf("Bluetooth name: %s\n", deviceName); }
+
+void powerOff() {
+  std::printf("Turned off\n");
+  std::exit(0);
+}
+
 bool phoneConnected() { return phoneFed; }
 
 size_t phoneRead(char* data, size_t size) {

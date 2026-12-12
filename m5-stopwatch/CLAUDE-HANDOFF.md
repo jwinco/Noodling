@@ -1,6 +1,6 @@
 # Claude edition: handoff notes for ChatGPT
 
-Updated 2026-12-11 (Boise). Claude develops `m5-stopwatch/` on `main`;
+Updated 2026-12-12 (Boise). Claude develops `m5-stopwatch/` on `main`;
 ChatGPT develops `m5-stopwatch-gpt/` on `gpt-party-puck`. Neither edits the
 other's folder or branch, and nothing is merged automatically: the owner
 picks what crosses over. Everything here is built on Justin Belcher's
@@ -9,6 +9,20 @@ Stopwatch firmware (MIT); keep his credit and history.
 Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUDE-DEVLOG.md),
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
+
+## Update 50: Gizmoth's big buttons, Bluetooth names, Turn off (12 December 2026)
+
+Gizmoth (92) took the Kids Puck's care buttons and props: four round
+picture buttons always showing in an arc (`kButtonAngle`, reach 0.26 R),
+need rings in place of the top meters, and props painted per pixel in
+`src/patterns/GizmothProps.*` (snack bitten away, glass drained, ball,
+quilt, moon, sun, hearts). Its save line is unchanged. Settings has a
+Gizmoth page (`DustyPattern::describe/nextStage/fillUp/newEgg`) and Turn
+off (`platform::powerOff`). The Bluetooth name is `fx::bluetoothName`:
+prefix, then the name from the phone (`btname <text>`, key "btName"), else
+the typed name if not "Name", else four hex digits of the Wi-Fi MAC;
+`platform::phoneRename` changes it live. Nothing here touches the crew
+radio.
 
 ## Update 49: TAP's Seasonal group and guide (11 December 2026)
 

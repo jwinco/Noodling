@@ -15,6 +15,75 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 50 - 12 December 2026: Gizmoth's big buttons, Bluetooth names, Turn off
+
+Guide: [guide-history/Party-Puck-Guide-update-50.pdf](guide-history/Party-Puck-Guide-update-50.pdf)
+· TAP's: [guide-history/TAP-Guide-update-50.pdf](guide-history/TAP-Guide-update-50.pdf)
+
+The owner asked what from the Kids Puck's moth (kids-puck/, its updates 3
+and 4) was worth bringing to the grown-up Gizmoth ("bigger touch areas and
+stuff like that ... since the screen is just so small"), and for a way to
+tell several watches apart on Bluetooth. Their watches also kept blinking
+green with the screen off until the battery died: that is download mode,
+from holding the power button. Molly's Meditate moves to update 51.
+
+**New**
+- **Gizmoth's care buttons are always there**: four round picture buttons
+  in an arc round the bottom, each its own colour: a burrito (feed), a
+  water drop, a beach ball (play), a moon on the night (sleep), or a sun to
+  wake it. A ring round each shows how full that need is (in place of the
+  thin meters round the top); a button that's needed bounces and its ring
+  flashes. After midnight the feed button turns red with "?!".
+- **Easier to hit**: a tap counts for a button anywhere within a quarter of
+  the screen's radius of it, the button grows a little when pressed, and a
+  tap anywhere else pets it.
+- **You see it cared for**: its snack (from its 15 party snacks, now each
+  drawn: burrito, Clif bar, bacon, sequin, pickle, cold ramen, glow stick,
+  grilled cheese, electrolyte tab, playa dust, pierogi, lost earring,
+  frozen grape, jerky, mystery gummy) flies up from the button and is
+  eaten in three bites with crumbs flying, with the munch on the first
+  bite; the glass of water slides up, tips to its mouth and drains with a
+  slurp; when full it shakes the food or glass "no"; a beach ball bounces
+  on its head for 3 seconds when you play; a patchwork quilt, moon and
+  stars at bedtime; the sun comes up when it wakes; three hearts float up
+  when you pet it, however new you are. Fed after midnight it still turns
+  gremlin, and eats the snack in one go. The props are painted per pixel
+  (`src/patterns/GizmothProps.*`, from the Kids Puck's `DustyProps`, with
+  our own snacks).
+- **Settings, Gizmoth**: its stage (tap for the next: egg, Grub, Dust Moth,
+  Elder, back to Grub), Fill up (all needs full, not sulking) and New egg
+  (tap twice). For after a wipe, or to skip ahead.
+- **Bluetooth names**: each watch advertises as `Puck` (TAP: `TAP`) and
+  either the name chosen on the phone page, the name typed on the watch if
+  it isn't the default, or a code from its radio address, like
+  `Puck 3F7A`, so no two are alike. `fx/btname.h` (tested). The phone
+  remote has a **Bluetooth name** card (up to 16 letters, or Use the
+  default) that renames it at once, no restart (`btname <text>`, saved as
+  "btName"); `platform::phoneRename`. Phones may cache the old name until
+  their Bluetooth is turned off and on; the card says so. Settings,
+  Bluetooth shows the name. The status line sends `btname` and `bt`.
+- **Settings, Turn off** (tap twice): `platform::powerOff`, M5Unified's
+  power off, then the deepest sleep if the watch is still on (a press of
+  the power button starts it again). Not yet tried on a watch.
+- **How to turn it off**, on the cover of both guides and every install
+  page: double-click the power button; holding it puts the watch in
+  download mode (blinking green light) and the battery keeps draining.
+
+**Changed**
+- Gizmoth is bigger (0.35 of the screen's radius, was 0.3) and sits higher,
+  above the buttons. What it says moved up to the top edge; its stage and
+  bond show there just after a touch when it has nothing to say.
+- Phone remote: the connect note says the watch shows as Puck and its own
+  code or name.
+
+**Fixed**
+- Playing stops when another button is pressed: the ball goes away (the
+  Kids Puck's fix for its song, brought over).
+- Watches all showed as "Puck Name" on Bluetooth until a name was typed,
+  and a new name only showed after a restart.
+
+---
+
 ## Update 49 - 11 December 2026: TAP's Seasonal group and guide
 
 Guide: [guide-history/Party-Puck-Guide-update-49.pdf](guide-history/Party-Puck-Guide-update-49.pdf)

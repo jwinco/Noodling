@@ -98,6 +98,11 @@ class Party {
   // The system settings, which Settings changes. Each is saved.
   void setSilent(bool on);
   void setPhoneOn(bool on);
+  // The Bluetooth name (update 50): `chosen` from the phone page ("" for the
+  // default), and the name typed on the watch, which it falls back on.
+  void setBluetoothName(const char* chosen);
+  void nameChanged(const char* name);
+  const char* bluetoothName() const { return deviceName_; }
   void setWifiAllowed(bool on);
   void setLightTheme(bool on);
   // Settings, Background and (Molly's edition) Colours; update 44.
@@ -177,6 +182,9 @@ class Party {
   bool answerRead_ = true;      // the last answer has been read
   float phonePlaneAge_ = 1e9f;  // seconds since the phone last sent a position
   char deviceName_[32] = "";
+  char btChosen_[24] = "";
+  char lastName_[24] = "";  // the name typed on the watch  // the Bluetooth name chosen on the phone page, "" if none
+  void makeDeviceName(const char* name);
   fx::FlightWatch flightWatch_;
 
   fx::LineReader phone_;

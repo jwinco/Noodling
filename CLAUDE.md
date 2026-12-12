@@ -175,6 +175,17 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   while a sound plays. Hear them: `previews/sounds/gizmoth/`, or record a
   video with sound, `tools/record-video.sh 92 20 out.mp4` (same STOPWATCH_*
   settings as record-gif.sh). GIFs have no sound. Untested on a watch.
+  **Update 50** (from the Kids Puck's Dusty, the owner asked what was
+  worth borrowing): four round picture care buttons always showing in an
+  arc at the bottom (`kButtonAngle`, `buttonAt`, reach 0.26 R, bigger than
+  drawn), need rings on them in place of the top meters, a tap anywhere
+  else pets, bigger and higher pet (rb 0.35 R, by cy - 0.08 R), and props
+  painted per pixel in `src/patterns/GizmothProps.*` (its 15 party snacks
+  in `fx/critter.cpp`'s order, glass, ball, quilt, moon, sun, hearts).
+  Settings, Gizmoth (stage, fill up, new egg) calls `DustyPattern`'s
+  static functions. Kids Puck code is copied, never shared: kids-puck/
+  stays untouched. Record a scripted care run: taps at feed 101/329,
+  water 183/388, play 283/388, sleep 365/329 (`previews/totem-os/92-gizmoth-care.gif`).
 - Patterns 26 to 30 are just for fun: The Burn, Banana, Hot Dog, Gate B14 and Eye
   (an inside joke about partying at gate B14 in Boise airport; it plays a
   plane-landing intro each time it is chosen, timed from `begin()`).
@@ -263,7 +274,10 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
 - **Name:** the owner calls the whole thing the **Boise B14 Party Puck**
   ("Party Puck" for short; December 2026). It replaced "Totem OS" in
   everything people read: docs, guide, phone page, installer, the home
-  menu title, About, and the Bluetooth name ("Puck <name>"). Code still says
+  menu title, About, and the Bluetooth name ("Puck <name>"; since update 50
+  `fx::bluetoothName`: the name set on the phone's Bluetooth name card,
+  else the typed name, else a code like "Puck 3F7A", renamed live by
+  `platform::phoneRename`). Code still says
   Totem in places (`TOTEM_VISUALIZERS_ONLY`, comments); leave those.
 - **Hardware** (updates 16 and 17): `m5-stopwatch/hardware/` holds the
   magnet base the owner will wear it with: since update 17 one N45 disc
@@ -396,7 +410,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `Molly-Puck-Simulator-Windows.zip`. Every full build has Settings,
   Background (colours behind the clock and menus; light shows stay black).
   Saved hidden groups: "hideCats4" (friends) and "hideCatsM" (Molly). New
-  things just for her go behind `TOTEM_MOLLY`. Coming next (update 50):
+  things just for her go behind `TOTEM_MOLLY`. Coming next (update 51):
   her own Meditate (1 to 60 min, prompt on screen, hold to finish and
   record, chime and glow, streak and total minutes, 60 bpm living art
   glow); friends keep the original Meditate. Notes: the owner is still
@@ -626,3 +640,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | ChatGPT's Celeste badges and lettering, sharp photos (update 47); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP as B14 | 26.0% | 56.2% |
 | 2026-12-11 | TAP all TAP: own startup and name, no Boise, Rampage or Celeste (update 48); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP 25.9% / 48.7% | 26.0% | 56.2% |
 | 2026-12-11 | TAP's Seasonal group and guide, 14:14 sign fix (update 49); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP 25.9% / 48.9% | 26.0% | 56.2% |
+| 2026-12-12 | Gizmoth's care buttons and props, Bluetooth names, Turn off (update 50); visualizers 12.0% / 12.6%; Molly's edition 29.4% / 59.4%; TAP 26.0% / 49.4% | 26.0% | 56.7% |

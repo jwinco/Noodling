@@ -1,4 +1,4 @@
-// The TAP guide (update 49): guide.html, retold for the TAP build. TAP has
+// The TAP guide (update 49; update 50's news): guide.html, retold for the TAP build. TAP has
 // nothing of Boise, B14, Santa Rampage or Celeste, and its seasonal shows and
 // apps sit in one Seasonal group. This loads guide.html, makes those changes
 // in the page, then prints the PDF, so the two guides never drift apart.
@@ -43,21 +43,29 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 49</h2>
+  <h2>What's new in update 50</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
-  <h3>New: one Seasonal group</h3>
-  <p class="small">All the holiday shows and apps are in one group, <b>Seasonal</b>, at the top of the menu: North Pole,
-  Mistletoe, Naughty-o-meter, Naughty Dares and Lump of Coal, the four quiet Holiday pieces (Holly, Candle, Ornament,
-  Fireplace) and fifteen Christmas light shows, Snowman Globe first. The cues are called <b>Seasonal cues</b> in
-  Settings, Features, and Spell it out can spell TAP, POP and CHEERS.</p>
+  <h3>New: Gizmoth's bigger buttons, and you see it eat</h3>
+  <img src="img/gizmoth50.png" style="width:42%;float:right;margin:0 0 4px 10px">
+  <p class="small">The four care buttons are always there now, round pictures in an arc at the bottom: a burrito (feed),
+  a water drop, a beach ball (play) and a moon (sleep, a sun to wake it). The ring round each shows how full that need is,
+  and a button bounces and flashes when it's needed. They're easy to hit, and a tap anywhere else pets it. Gizmoth is
+  bigger; you see its snack eaten in three bites, the glass drained, a ball bounce on its head, a quilt at bedtime and the
+  sun when it wakes. <b>Settings, Gizmoth</b> sets its stage, fills it up or starts a new egg.</p>
+  <h3>New: tell the watches apart on Bluetooth</h3>
+  <p class="small">Each watch has its own Bluetooth name: <b>TAP</b> and a code like <b>3F7A</b>, or your name if you typed one
+  on the watch. Rename it on the phone remote's <b>Bluetooth name</b> card; it changes straight away (your phone may remember
+  the old name until you turn its Bluetooth off and on). Settings, Bluetooth shows the name.</p>
+  <h3>New: Turn off</h3>
+  <p class="small"><b>Settings, Turn off</b> (tap twice), or double-click the power button. Don't hold the power button: that
+  puts the watch in download mode (blinking green light) and drains the battery.</p>
+  <h3>Update 49: one Seasonal group</h3>
+  <p class="small">All the holiday shows and apps are in one group, <b>Seasonal</b>, at the top of the menu, with
+  <b>Seasonal cues</b> in Settings, Features; Spell it out can spell TAP, POP and CHEERS.</p>
   <h3>Update 48: TAP is all TAP</h3>
   <p class="small">TAP has its own startup, a champagne bottle popping its cork, and its own name everywhere: on the
-  menu, on the phone remote (<b>TAP</b> followed by your name in the Bluetooth list) and as the starting crew code.</p>
-  <h3>Update 44: pick a background colour</h3>
-  <p class="small">The clock and the menus can sit on a colour instead of black: <b>Settings</b>, <b>Background</b>, then tap
-  to go through Black, Midnight, Plum, Teal, Wine and Forest. Works with the light theme too (pale versions). The light
-  shows always stay on black.</p>
+  menu, on the phone remote (<b>TAP</b> in the Bluetooth list) and as the starting crew code.</p>
   <div class="foot"><span>TAP</span><span>2</span></div>`);
 
     // What it is.
@@ -159,7 +167,8 @@ const { chromium } = require('playwright');
 
     // Words, everywhere else: the watch is just "the watch", the name is TAP.
     const swaps = [
-      [/Boise B14 Party Puck/g, 'TAP'], [/Party Puck/g, 'TAP'], [/Pucks/g, 'watches'], [/Puck/g, 'watch'],
+      [/Boise B14 Party Puck/g, 'TAP'], [/Party Puck/g, 'TAP'], [/^Puck$/, 'TAP'], [/Puck (?=[0-9A-F]{4})/g, 'TAP '],
+      [/Pucks/g, 'watches'], [/Puck/g, 'watch'],
       [/\bB14\b/g, 'TAP'], [/Rampage cues/g, 'Seasonal cues'],
     ];
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

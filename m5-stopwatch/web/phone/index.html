@@ -69,7 +69,7 @@ if (!navigator.bluetooth) {
 <div class="card">
   <button class="big" id="connect">Connect to my watch</button>
   <p class="note" id="help">
-    Turn on Bluetooth and keep the watch close. Your watch shows up as <b>Puck</b> and your name.<br>
+    Turn on Bluetooth and keep the watch close. Your watch shows up as <b>Puck</b> and its own code or name (it's in Settings, Bluetooth on the watch).<br>
     <b>iPhone:</b> Safari can't use Bluetooth. Open this page in the free <b>Bluefy</b> app instead.<br>
     <b>Android, Windows, Mac:</b> use Chrome or Edge.
   </p>
@@ -262,6 +262,21 @@ if (!navigator.bluetooth) {
 </div>
 
 <div class="card">
+  <h2>Bluetooth name</h2>
+  <p class="note" id="btNote">What your phone lists when it looks for watches, so you can tell yours apart when
+    several are on. Each one starts as <b>Puck</b> and a code of its own, such as <b>Puck 3F7A</b>, or <b>Puck</b>
+    and the name typed on the watch.</p>
+  <label>New name (up to 16 letters)<input id="btname" maxlength="16" placeholder="e.g. Jake"></label>
+  <div class="row">
+    <button class="go" id="saveBt">Rename</button>
+    <button id="clearBt">Use the default</button>
+  </div>
+  <p class="note">Now: <b id="btNow">connect to see</b>. It changes straight away, no restart. Your phone may keep
+    showing the old name for a while: turn the phone's Bluetooth off and on again to refresh it.
+    The watch shows its name in Settings, Bluetooth.</p>
+</div>
+
+<div class="card">
   <h2>Crew</h2>
   <label>Your name (friends see it on their watches)<input id="name" maxlength="12"></label>
   <label>Crew code (everyone in your crew types the same one)<input id="crew" maxlength="12"></label>
@@ -335,6 +350,8 @@ if (new URLSearchParams(location.search).has('tap')) {
   document.querySelectorAll('.notap').forEach((el) => { el.hidden = true; el.style.display = 'none'; });
   const help = document.getElementById('help');
   help.innerHTML = help.innerHTML.replace('<b>Puck</b>', '<b>TAP</b>');
+  const btNote = document.getElementById('btNote');
+  btNote.innerHTML = btNote.innerHTML.replaceAll('Puck', 'TAP');
   const camp = document.getElementById('lostCamp').parentElement;
   camp.firstChild.textContent = 'Camp or address (like ';
   camp.querySelector('code').textContent = 'Camp TAP, 7:30 & D';
@@ -371,6 +388,8 @@ function heard(line) {
   if (line.startsWith('status ')) {
     const s = Object.fromEntries(line.slice(7).split('|').map((kv) => kv.split('=')));
     $('name').value = s.name || '';
+    if (s.bt !== undefined) $('btNow').textContent = s.bt;
+    if (s.btname !== undefined && document.activeElement !== $('btname')) $('btname').value = s.btname;
     $('crew').value = s.crew || '';
     $('bright').value = s.bright || 70;
     if (s.flight !== undefined) $('flight').value = $('flight').value || s.flight;
@@ -457,6 +476,15 @@ $('bright').onchange = () => send('bright ' + $('bright').value);
 $('saveCrew').onclick = () => {
   if ($('name').value.trim()) send('name ' + $('name').value.trim());
   if ($('crew').value.trim()) send('crew ' + $('crew').value.trim());
+};
+$('saveBt').onclick = () => {
+  send('btname ' + $('btname').value.trim());
+  setTimeout(() => send('status'), 400);
+};
+$('clearBt').onclick = () => {
+  $('btname').value = '';
+  send('btname');
+  setTimeout(() => send('status'), 400);
 };
 $('syncOn').onclick = () => send('sync on');
 $('syncOff').onclick = () => send('sync off');

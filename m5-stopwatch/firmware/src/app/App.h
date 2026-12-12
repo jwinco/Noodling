@@ -150,6 +150,8 @@ class App {
 #endif
   MenuScreen menu_;
   int menuKind_ = 0;           // which list the menu shows (App.cpp)
+  bool eggArmed_ = false;      // Settings, Gizmoth: New egg tapped once
+  bool offArmed_ = false;      // Settings: Turn off tapped once
   int category_ = -1;          // the category the app showing was opened from
   int hiddenCats_ = 0;         // menu groups hidden from home (Settings, Show in menu), a bit each
   int homeCats_[32] = {};      // the categories home lists, in order

@@ -3,6 +3,23 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-12
+- Update 50: the Kids Puck session had already solved small-screen care
+  buttons for children (bigger tap areas than the drawing, always shown,
+  pictures not words). Lifting it was mostly copying and swapping the
+  kids' foods for Gizmoth's party snacks; the props file has no state, so
+  it dropped in. The timing in screenshot frames is about 55 a second, not
+  48, so pick frames by 55 when checking a scripted run.
+- Bluetooth names: NimBLE 2.6 puts the advertised name in the scan
+  response when that is on, so names up to about 29 bytes fit beside the
+  128-bit UART service. Phones cache names by address, so a rename can
+  look like it didn't work until the phone's Bluetooth is toggled.
+- The green blinking the owner saw with the screen off is the ESP32's
+  download mode, entered by holding the power button (M5Stack's StopWatch
+  docs: one press resets or turns on, a double-click turns off). Nothing
+  in our firmware turned it off before; Settings, Turn off now tries
+  M5Unified's power off, then deep sleep. Untried on a watch.
+
 ## 2026-12-11
 - Phones and the installer: ESP Web Tools only shows a small "unsupported"
   line where the install button goes, so on a phone the page looked broken

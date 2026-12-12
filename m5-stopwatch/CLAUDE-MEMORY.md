@@ -37,6 +37,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-11 | 47 ChatGPT's Celeste pictures (8 pieces, ~456 KB of JPEGs), sharp living art. Molly's edition: 29.3% (96,172 B) RAM, 58.9% (3,860,883 B) flash; TAP as B14 | 26.0% (85,196 B) | 56.2% (3,680,223 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
 | 2026-12-11 | 48 TAP all TAP (no Boise, Rampage or Celeste): TAP 25.9% (84,924 B) RAM, 48.7% (3,194,603 B) flash. Molly's edition: 29.3% (96,172 B), 58.9% (3,860,883 B) | 26.0% (85,196 B) | 56.2% (3,680,207 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
 | 2026-12-11 | 49 TAP's Seasonal group and guide, 14:14 sign fix: TAP 25.9% (85,004 B) RAM, 48.9% (3,203,679 B) flash. Molly's edition: 29.3% (96,172 B), 58.9% (3,860,919 B) | 26.0% (85,196 B) | 56.2% (3,680,243 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
+| 2026-12-12 | 50 Gizmoth's care buttons and props, Bluetooth names, Turn off: TAP 26.0% (85,140 B) RAM, 49.4% (3,236,115 B) flash. Molly's edition: 29.4% (96,308 B), 59.4% (3,894,083 B) | 26.0% (85,332 B) | 56.7% (3,712,963 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

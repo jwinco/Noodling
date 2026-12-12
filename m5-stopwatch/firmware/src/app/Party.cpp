@@ -7,6 +7,8 @@
 #include <cstring>
 
 #include "fx/beat.h"
+#include "fx/btname.h"
+#include "fx/name.h"
 #include "fx/newyear.h"
 #include "fx/color.h"
 #include "fx/sky.h"
@@ -23,6 +25,7 @@ constexpr char kCrewKey[] = "crew";
 constexpr char kSyncKey[] = "sync";
 constexpr char kFlightKey[] = "flight";
 constexpr char kWifiKey[] = "wifi";
+constexpr char kBtNameKey[] = "btName";
 constexpr char kSetsKey[] = "sets";
 constexpr char kUtcKey[] = "utcOff";
 constexpr char kEarsKey[] = "ears";
@@ -156,7 +159,30 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.meet = meet_;
 
   // The phone finds the watch by this name.
-  std::snprintf(deviceName_, sizeof(deviceName_), PUCK_BLUETOOTH_PREFIX "%s", name);
+  platform::loadText(kBtNameKey, btChosen_, sizeof(btChosen_));
+  std::snprintf(lastName_, sizeof(lastName_), "%s", name);
+  makeDeviceName(lastName_);
+}
+
+void Party::makeDeviceName(const char* name) {
+  uint8_t id[6];
+  platform::crewId(id);
+  fx::bluetoothName(PUCK_BLUETOOTH_PREFIX, btChosen_, name, fx::kDefaultName, id, deviceName_, sizeof(deviceName_));
+}
+
+void Party::setBluetoothName(const char* chosen) {
+  fx::cleanBluetoothName(chosen, btChosen_, sizeof(btChosen_));
+  platform::saveText(kBtNameKey, btChosen_);
+  makeDeviceName(lastName_);
+  if (phoneStarted_) platform::phoneRename(deviceName_);
+}
+
+void Party::nameChanged(const char* name) {
+  std::snprintf(lastName_, sizeof(lastName_), "%s", name);
+  char before[sizeof(deviceName_)];
+  std::memcpy(before, deviceName_, sizeof(before));
+  makeDeviceName(lastName_);
+  if (phoneStarted_ && std::strcmp(before, deviceName_) != 0) platform::phoneRename(deviceName_);
 }
 
 void Party::startPhone() {
@@ -1166,6 +1192,13 @@ void Party::obey(const fx::Command& c, const char* name) {
       }
       return;
     }
+    case fx::CommandType::BtName: {
+      setBluetoothName(c.text);
+      char said[64];
+      std::snprintf(said, sizeof(said), "Bluetooth name: %s", deviceName_);
+      phoneAlert(said);
+      break;
+    }
     case fx::CommandType::Status: break;
     case fx::CommandType::Unknown:
       platform::phoneWrite("error unknown command");
@@ -1176,9 +1209,9 @@ void Party::obey(const fx::Command& c, const char* name) {
 
 // Tells the phone page how the watch is set up, a line for each part.
 void Party::sendStatus(const char* name) {
-  char line[256];
-  std::snprintf(line, sizeof(line), "status name=%s|crew=%s|sync=%d|pattern=%u|bright=%d|flight=%s|wifi=%d|sets=%d|lockcode=%d|locked=%d|autolock=%d",
-                name, crewCode_, crew_.sync() ? 1 : 0, static_cast<unsigned>(statusPattern_), statusBrightness_,
+  char line[320];
+  std::snprintf(line, sizeof(line), "status name=%s|btname=%s|bt=%s|crew=%s|sync=%d|pattern=%u|bright=%d|flight=%s|wifi=%d|sets=%d|lockcode=%d|locked=%d|autolock=%d",
+                name, btChosen_, deviceName_, crewCode_, crew_.sync() ? 1 : 0, static_cast<unsigned>(statusPattern_), statusBrightness_,
                 flight_, wifi_[0] != '\0' ? 1 : 0, sets_.count(), info_.lockCodeSet ? 1 : 0, info_.locked ? 1 : 0,
                 info_.autoLock ? info_.autoLockMinutes : 0);
   platform::phoneWrite(line);
