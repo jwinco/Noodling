@@ -58,14 +58,17 @@ class Touches {
     }
     if (t.down && tracking_) {
       downFor_ += dt;
-      if (std::abs(t.x - startX_) + std::abs(t.y - startY_) > 24) moved_ = true;
+      // Update 6: 48 (was 24), so a wobble near the edge is still a tap.
+      if (std::abs(t.x - startX_) + std::abs(t.y - startY_) > 48) moved_ = true;
       if (!held_ && !moved_ && downFor_ >= holdTime) {
         held_ = true;
         hold_ = true;
       }
     }
     if (!t.down && wasDown_ && tracking_) {
-      tap_ = !held_ && !moved_;
+      // A long press is a tap too, unless the app uses holds (small
+      // fingers press slowly).
+      tap_ = !moved_ && (!held_ || longPressIsTap);
       tracking_ = false;
     }
     if (!t.down) downFor_ = 0.0f;
@@ -81,6 +84,7 @@ class Touches {
   bool down() const { return tracking_; }
 
   float holdTime = 0.8f;
+  bool longPressIsTap = true;  // false for apps that use hold()
 
  private:
   bool wasDown_ = true;

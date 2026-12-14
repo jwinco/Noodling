@@ -1,5 +1,7 @@
 #include "app/App.h"
 
+#include "app/TouchFix.h"
+
 #include <cstdarg>
 
 #include "app/Version.h"
@@ -58,7 +60,7 @@ PictureHome::Icon homeIcon(const char* name) {
       {"Dusty", PictureHome::Moth},        {"Learn", PictureHome::Learn},
       {"Games", PictureHome::Games},       {"Christmas", PictureHome::Tree},
       {"Dance Party", PictureHome::Note},  {"Pretty Lights", PictureHome::Flower},
-      {"Silly", PictureHome::Banana},      {"Bedtime", PictureHome::Moon},
+      {"Silly", PictureHome::HotDog},      {"Bedtime", PictureHome::Moon},
       {"Grown-ups", PictureHome::Timer},
   };
   for (const Pair& p : kIcons) {
@@ -68,7 +70,7 @@ PictureHome::Icon homeIcon(const char* name) {
 }
 enum SettingRow {
   kRowBrightness, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
-  kRowFeatures, kRowShowMenu, kRowBattery, kRowAbout, kSettingRows
+  kRowFeatures, kRowShowMenu, kRowTouch, kRowBattery, kRowAbout, kSettingRows
 };
 // Settings, Features: everything that can be switched off, in case someone
 // doesn't like it or it misbehaves.
@@ -536,6 +538,11 @@ void App::fillSettings() {
   } else {
     std::snprintf(text, sizeof(text), "%d%%%s", info.battery, info.charging ? " - charging" : "");
   }
+  {
+    const fx::TouchCal& cal = touchfix::current();
+    const bool fixed = cal.sx != 1.0f || cal.sy != 1.0f || cal.ox != 0.0f || cal.oy != 0.0f;
+    menu_.setItem(kRowTouch, "Touch check", fixed ? "Fixed - tap to check again" : "Tap the dots to fix taps", 0.50f);
+  }
   menu_.setItem(kRowBattery, "Battery", text, 0.33f);
   menu_.setItem(kRowAbout, "About", "Kids Puck, from the Party Puck and Justin's Stopwatch", 0.83f);
 }
@@ -640,6 +647,10 @@ void App::menuPicked(int row) {
       case kRowClock: party_.setClock24(!info.clock24); break;
       case kRowFeatures: openMenu(kFeatures, 0); return;
       case kRowShowMenu: openMenu(kShowMenu, 0); return;
+      case kRowTouch:
+        category_ = -1;
+        selectPattern(kTouchCheckApp, true);
+        return;
       case kRowStart:
         startLast_ = !startLast_;
         platform::saveSetting(kStartLastKey, startLast_ ? 1 : 0);
@@ -978,7 +989,12 @@ void App::update() {
   }
   fx::ButtonEvent a = buttonA_.update(dt, input.buttonA);
   fx::ButtonEvent b = buttonB_.update(dt, input.buttonB);
-  const TouchInfo touch = {input.touching, input.touchX, input.touchY};
+  // Update 6: one press stays one press when the chip loses the finger for a
+  // moment (it does near the bottom edge), a wobble isn't a drag, and the
+  // grown-ups' Touch check correction moves the point where it belongs.
+  touchSmooth_.update(dt, input.touching, input.touchX, input.touchY);
+  TouchInfo touch = {touchSmooth_.down(), touchSmooth_.x(), touchSmooth_.y()};
+  fx::touchCalApply(touchfix::current(), canvas_.width(), &touch.x, &touch.y);
   int captured = 0;  // a press handed to an app that takes them: 1 for B, -1 for A
 
 #ifndef TOTEM_VISUALIZERS_ONLY
@@ -1006,7 +1022,8 @@ void App::update() {
     const size_t at = std::strlen(presses_);
     presses_[at] = a == fx::ButtonEvent::Click ? 'A' : 'B';
     presses_[at + 1] = '\0';
-    if (party_.info().easterEggs && fx::secretCode(presses_)) {
+    // Update 6: off on the Kids Puck, with the Banana show (the owner: "a bit too much").
+    if (false && party_.info().easterEggs && fx::secretCode(presses_)) {
       presses_[0] = '\0';
       category_ = -1;
       selectPattern(kMegaBanana, true);

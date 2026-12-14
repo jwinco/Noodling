@@ -4,6 +4,41 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 6 - 14 December 2026: easier taps near the bottom, a Touch check, the Banana off
+
+From the owner's first try on a real watch.
+
+**New**
+- **Touch check** in Settings (near the bottom of the list): tap five dots
+  as they appear (middle, top, right, bottom, left). The watch works out
+  how far off its touch is and fixes it, says which dot was furthest off
+  ("bottom was 40 px off"), then shows four bubbles where Dusty's buttons
+  are to try it, with **again** and **undo**. The fix is saved.
+- **Undo the touch fix** on the grown-ups' phone page (phone command
+  `parent <PIN> touchreset`), in case the fix ever makes things worse.
+- A hot dog picture for the Silly bubble.
+
+**Changed**
+- **Taps are more forgiving everywhere**, for the bottom edge most of all:
+  - a press stays one press when the touch drops out for a moment;
+  - a finger that wobbles or slides a little (up to about 48 pixels, was
+    24) still taps, and the point stays where it landed;
+  - a long press counts as a tap (except in Timers and Bounce Sesh, which
+    use holds);
+  - the picture menu and the lists don't take a small slide for a drag;
+  - in Picture Words and Numbers, anything below the answers counts for
+    the answer above it;
+  - Dusty's buttons can be tapped from further away (anywhere off Dusty
+    within about a third of the radius).
+- **The Banana show is gone** (the owner: "a bit too much"), and with it
+  the secret Mega Banana (B B A A B A). Silly now holds the Hot Dog.
+- The pages and the guide say it has been tried on a real watch now.
+
+**Fixed**
+- Taps near the bottom of the screen (Dusty's care buttons, the word and
+  number answers) often didn't register on the real watch. The exact cause
+  isn't measured yet; the Touch check will show how far off it is.
+
 ## Update 5 - 12 December 2026: Dusty grows up over two weeks, with tricks, games, surprises and a book
 
 **New**

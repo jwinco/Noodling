@@ -2,7 +2,8 @@
 
 A Christmas present the owner is making for their children, **Bjorn (4)**
 and **Artemis (7)**: the Boise B14 Party Puck made for kids, one M5Stack
-StopWatch each (ordered, not yet arrived, December 2026). `README.md` is the
+StopWatch each (December 2026; the first watch arrived by 14 December and
+the owner is trying the build on it). `README.md` is the
 owner's guide; `CHANGELOG.md` lists every update.
 
 The root `CLAUDE.md` rules all apply (plain English, no em dashes, GIFs for
@@ -67,7 +68,7 @@ after every firmware change). On top of them:
 
 Body radius `0.37 R` (baby `0.88` of that), centred `0.1 R` above the
 middle. Four buttons always showing, in an arc at `0.70 R` from the middle
-(`kButtonAngle`), drawn `0.15 R` across, tappable to `0.26 R`; colours red
+(`kButtonAngle`), drawn `0.15 R` across, tappable to `0.26 R` (`0.32 R` off the pet since update 6); colours red
 food, blue water, green play, purple sleep (`kButtonHue`), each with a ring
 showing its need. Any other tap pets it; any tap cracks the egg.
 
@@ -151,6 +152,31 @@ erased).
   Press times are in the simulator's own seconds, like the frame times in
   `STOPWATCH_SHOT_TIMES`.
 
+## Update 6: touch on the real watch, Banana off
+
+- The owner, first try on a real watch: taps near the bottom (Dusty's
+  buttons, the word answers) were hard to land. Cause not measured. What
+  changed, all in one place where it could be: `App` runs every touch
+  through `fx::TouchSmoother` (`fx/touchfix.h`, tested: bridges drop-outs
+  up to 0.07 s, keeps the landing point until the finger moves 18 px) and
+  then `touchfix::current()` (`src/app/TouchFix`, saved as "touchCal").
+  `os::Touches` takes moves up to 48 px (was 24) and counts a long press
+  as a tap unless `longPressIsTap` is false (Timers, Bounce Sesh);
+  PictureHome's drag limit 40 px (was 14), MenuScreen's 20 (was 10); the
+  quiz takes anything below its answer row; Dusty's buttons reach 0.32 R
+  off the pet.
+- **Touch check** (97, `TouchCheckPattern`, in no menu): Settings, Touch
+  check. Five dots (middle, top, right, bottom, left at 0.7 R), each press
+  averaged; `touchCalFit` (least squares per axis, refuses stretches past a
+  third or shifts past 0.6 R) is chained onto the current fix
+  (`touchCalThen`). Then a try-out with Dusty's four button spots, "again"
+  and "undo". Phone: `parent <PIN> touchreset` ("Undo the touch fix").
+  Crew radio sends it as the Clock. Ask the owner what "... was N px off"
+  it says: that is the first measurement of the real touch.
+- Banana (27) and Mega Banana (47) are gone (sources deleted, numbers point
+  at Orbits, the secret code is `if (false &&`); Silly is Hot Dog with a
+  hot dog bubble (`PictureHome::HotDog`).
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -187,3 +213,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-11 | Update 3: pictures for food, water, play, bed; Grown-ups page | 22.9% | 28.1% |
 | 2026-12-11 | Update 4: parental controls, picture menu, Learn games, kids' clock, bottle and diaper | 22.9% | 28.6% |
 | 2026-12-12 | Update 5: two weeks to grow, tricks, games, surprises, book, Dusty on the phone | 22.9% | 28.8% |
+| 2026-12-14 | Update 6: easier taps, Touch check, Banana off | 22.9% | 28.8% |

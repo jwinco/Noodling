@@ -102,6 +102,7 @@ void BounceSeshPattern::drawEmoji(M5Canvas& c, int emoji, float x, float y, floa
 }
 
 void BounceSeshPattern::begin(int width, int height) {
+  touches_.longPressIsTap = false;  // a hold does something here
   (void)width;
   (void)height;
   beat_.reset();

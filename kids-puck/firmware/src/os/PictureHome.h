@@ -17,7 +17,7 @@
 // still reported, and the app says no with a sound.
 class PictureHome {
  public:
-  enum Icon : uint8_t { Clock, Moth, Learn, Games, Tree, Note, Flower, Banana, Moon, Timer, Gear, kIconCount };
+  enum Icon : uint8_t { Clock, Moth, Learn, Games, Tree, Note, Flower, HotDog, Moon, Timer, Gear, kIconCount };
   static constexpr int kMaxItems = 14;
 
   void open(int count, int highlight);

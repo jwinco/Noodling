@@ -28,6 +28,7 @@ constexpr size_t kRestApp = 93;      // Kids Puck: the resting screen (parental 
 constexpr size_t kWordsApp = 94;
 constexpr size_t kNumbersApp = 95;
 constexpr size_t kCopyMeApp = 96;
+constexpr size_t kTouchCheckApp = 97;  // update 6: Settings, Touch check
 constexpr size_t kLeaderApp = 52;
 constexpr size_t kFirefliesApp = 53;
 constexpr size_t kHeartbeatApp = 54;

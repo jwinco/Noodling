@@ -111,7 +111,9 @@ void QuizGame::render(M5Canvas& canvas, const FrameInfo& frame) {
     for (int i = 0; i < 3; ++i) {
       float x, y, w, h;
       answerAt(i, cx, cy, R, &x, &y, &w, &h);
-      if (wrong_[i] || std::fabs(tx - x) > w * 0.55f || std::fabs(ty - y) > h * 0.75f) continue;
+      // Update 6: anything below the row counts too, right to the edge.
+      const float below = ty > y ? R : h * 0.75f;
+      if (wrong_[i] || std::fabs(tx - x) > w * 0.55f || std::fabs(ty - y) > below) continue;
       if (i == rightAnswer()) {
         cheer_ = kCheerFor;
         sound::play(fx::Sound::Tada);

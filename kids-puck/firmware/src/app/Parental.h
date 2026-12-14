@@ -27,6 +27,7 @@ struct PartyInfo;
 //   dusty               Dusty's status ("dusty ..." line); "dusty age 3"
 //                       sets its age in days, "dusty fill" fills its needs,
 //                       "dusty egg" starts again from an egg (update 5)
+//   touchreset          undo the Touch check's correction (update 6)
 class Parental {
  public:
   void begin();

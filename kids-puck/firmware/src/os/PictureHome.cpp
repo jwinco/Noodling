@@ -11,7 +11,7 @@ namespace {
 constexpr float kPi = 3.14159265f;
 constexpr float kRing = 0.70f;     // the ring's radius, of the screen's
 constexpr float kMiddle = 0.25f;   // the big bubble in the middle
-constexpr float kDrag = 14.0f;     // pixels a finger moves before it isn't a tap
+constexpr float kDrag = 40.0f;     // pixels a finger moves before it isn't a tap (update 6: was 14, too strict near the edge)
 
 uint16_t bubbleColour(float hue, bool grey, float value = 0.62f) {
   if (grey) return fx::hsv565(0.0f, 0.0f, 0.28f);
@@ -233,17 +233,26 @@ void PictureHome::drawIcon(M5Canvas& c, Icon icon, float x, float y, float s, fl
       fastdraw::circle(c, x, y, s * 0.28f, tint(0.13f, 0.85f, 1.0f));
       break;
     }
-    case Banana: {
-      // A fat yellow smile of a banana.
-      const uint16_t yellow = tint(0.14f, 0.85f, 1.0f);
-      for (int k = 0; k <= 12; ++k) {
-        const float t = k / 12.0f;
-        const float a = kPi * (0.15f + 0.7f * t);
-        const float w = s * (0.1f + 0.2f * std::sin(t * kPi));
-        fastdraw::circle(c, x - std::cos(a) * s * 0.65f, y - s * 0.35f + std::sin(a) * s * 0.75f, w, yellow);
+    case HotDog: {
+      // A hot dog in its bun, with a squiggle of mustard (update 6; the
+      // banana went with the Banana show).
+      const uint16_t bun = tint(0.08f, 0.6f, 0.95f), sausage = tint(0.02f, 0.75f, 0.8f);
+      const float a = -0.35f, ca = std::cos(a), sa = std::sin(a);
+      for (int k = -6; k <= 6; ++k) {
+        const float u = k / 6.0f;
+        fastdraw::circle(c, x + ca * u * s * 0.62f, y + sa * u * s * 0.62f + s * 0.12f, s * 0.26f, bun);
       }
-      fastdraw::circle(c, x - std::cos(kPi * 0.15f) * s * 0.65f, y - s * 0.35f + std::sin(kPi * 0.15f) * s * 0.75f,
-                       s * 0.08f, tint(0.08f, 0.8f, 0.4f));
+      for (int k = -7; k <= 7; ++k) {
+        const float u = k / 7.0f;
+        fastdraw::circle(c, x + ca * u * s * 0.78f, y + sa * u * s * 0.78f - s * 0.04f, s * 0.15f, sausage);
+      }
+      const uint16_t mustard = tint(0.14f, 0.9f, 1.0f);
+      for (int k = -5; k <= 5; ++k) {
+        const float u = k / 5.0f;
+        const float w = std::sin(u * 9.0f) * s * 0.07f;
+        fastdraw::circle(c, x + ca * u * s * 0.6f - sa * w, y + sa * u * s * 0.6f + ca * w - s * 0.08f, s * 0.045f,
+                         mustard);
+      }
       break;
     }
     case Moon: {

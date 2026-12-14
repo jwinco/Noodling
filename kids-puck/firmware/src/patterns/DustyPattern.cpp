@@ -57,7 +57,7 @@ constexpr int kButtons = 4;
 constexpr float kButtonAngle[kButtons] = {0.94f, 0.31f, -0.31f, -0.94f};  // from straight down, radians
 constexpr float kButtonFrom = 0.70f;   // of the radius, from the middle
 constexpr float kButtonSize = 0.15f;   // as drawn, of the radius
-constexpr float kButtonReach = 0.26f;  // a tap this close counts: kids' fingers miss
+constexpr float kButtonReach = 0.32f;  // update 6: was 0.26;  // a tap this close counts: kids' fingers miss
 constexpr float kButtonHue[kButtons] = {0.0f, 0.58f, 0.33f, 0.76f};  // red, blue, green, purple
 
 void buttonAt(int i, float cx, float cy, float R, float* x, float* y) {
@@ -466,8 +466,10 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
     return;
   }
   // The nearest button, if the tap is anywhere near it.
+  // Off the pet the reach is wider (taps near the bottom edge land loosely);
+  // on its fur a tap is a pet unless it is right by a button.
   int best = -1;
-  float bestD = R * kButtonReach;
+  float bestD = R * (std::hypot(tx - bx, ty - by) > rb ? kButtonReach : 0.26f);
   for (int i = 0; i < kButtons; ++i) {
     float x, y;
     buttonAt(i, cx, cy, R, &x, &y);

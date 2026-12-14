@@ -77,6 +77,14 @@
 </div>
 
 <div class="card">
+  <h2>Touch</h2>
+  <p class="note">If taps miss (near the bottom edge, say), open <b>Settings</b> on the watch, then <b>Touch check</b>,
+    and tap the five dots: the watch works out how far off its touch is and fixes it. If that ever makes things
+    worse, undo it here.</p>
+  <button id="touchReset">Undo the touch fix</button>
+</div>
+
+<div class="card">
   <h2>Screen time</h2>
   <p><input id="daily" type="number" min="0" max="1440" step="5"> minutes a day <button id="saveDaily">Save</button></p>
   <p class="note">0 means no limit. The clock, the rest screen and the "still works" apps don't count. The count starts again
@@ -101,7 +109,7 @@
 
 <p class="note">Everything the watch does, with pictures: the <a href="../Kids-Puck-Guide.pdf" style="color: var(--blue)">Kids Puck guide (PDF)</a>.</p>
 <p class="note">Kids Puck, built on Justin Belcher's Stopwatch firmware (github.com/jkbelcher/Stopwatch, MIT licence),
-  by way of the Boise B14 Party Puck. Not yet tried on a real watch (December 2026).</p>
+  by way of the Boise B14 Party Puck. First tried on a real watch in December 2026.</p>
 
 <script>
 const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
@@ -134,7 +142,9 @@ const toInput = (text) => {
 };
 
 function heard(line) {
-  if (line.startsWith('parental error=')) {
+  if (line === 'parental touch=reset') {
+    say('Touch is back to how it came.');
+  } else if (line.startsWith('parental error=')) {
     say('The watch said: ' + line.slice(15));
   } else if (line.startsWith('parental ')) {
     state = Object.fromEntries(line.slice(9).split('|').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
@@ -256,6 +266,7 @@ $('dustyFill').onclick = () => parent('dusty fill');
 $('dustyEgg').onclick = () => {
   if (confirm('Start Dusty again from an egg? Its age and its book are cleared.')) parent('dusty egg');
 };
+$('touchReset').onclick = () => parent('touchreset');
 $('saveApps').onclick = () => {
   const ok = [...document.querySelectorAll('[data-ok]:checked')].map((c) => c.dataset.ok);
   const no = [...document.querySelectorAll('[data-no]:checked')].map((c) => c.dataset.no);

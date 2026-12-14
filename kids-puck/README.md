@@ -11,7 +11,8 @@ Dusty is how you want it, each child gets a creature of their own in a
 folder of their own (`bjorn/` and `artemis/`, coming next), each with its
 own page for loading it onto their watch.
 
-None of it has run on a real watch yet: the watches are on the way.
+It was built on a computer simulator; the first real watch arrived in
+December 2026 (update 6 fixed taps near the bottom edge from that first try).
 
 The **[Kids Puck guide](Kids-Puck-Guide.pdf)** (PDF, 7 pages, with pictures)
 explains everything; it is also on the loading page.
@@ -148,7 +149,8 @@ this was a Grown-ups page in the watch's Settings.)
 - The learning games, with sound: [Picture Words](previews/learn/picture-words.mp4),
   [Numbers](previews/learn/numbers.mp4) and [Copy Me](previews/learn/copy-me.mp4)
   (GIFs beside them).
-- [The picture menu](previews/menus/picture-home.gif), [the clock](previews/menus/kids-clock.gif)
+- [The Touch check](previews/menus/touch-check.gif) (update 6).
+- [The picture menu](previews/menus/picture-home.gif) (the [update 5 one](previews/menus/update-5/picture-home.gif) had the banana), [the clock](previews/menus/kids-clock.gif)
   and [the resting screen](previews/menus/resting.gif).
 - [The grown-ups check](previews/menus/update-3/grown-ups-check.png), and
   the old [Grown-ups page](previews/menus/update-4/grown-ups-page.png)
@@ -176,16 +178,30 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 | Tree | **Christmas** | Snow Globe, Light Strand, Disco Ornament, Candy Cane, Yule Log, Ugly Sweater, Santa's Belly, Reindeer Stampede, Unwrap, New Year countdown |
 | Music note | **Dance Party** | The light shows that dance to music, and Justin's originals |
 | Flower | **Pretty Lights** | Rose Bloom, Triple Moon, Healing Aura, Golden Spiral, Fireflies, Bees, Mood Ring |
-| Banana | **Silly** | Banana and Hot Dog |
+| Hot dog | **Silly** | Hot Dog (the peeling Banana was taken off in update 6) |
 | Moon | **Bedtime** | Flashlight (a night light) and Breathe |
 | Stopwatch | **Grown-ups** | Timers, Stopwatch, If Lost |
-| Gear | **Settings** | Behind a grown-ups' sum. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud) |
+| Gear | **Settings** | Behind a grown-ups' sum. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); **Touch check** (see below) |
 
 The learning games, the clock and the resting screen don't follow the
 music's beat (everything else does): they're for thinking, and they make
 their own sounds.
 
-The secret Mega Banana is still there (B B A A B A on the clock).
+The secret Mega Banana (B B A A B A on the clock) is off since update 6,
+with the Banana show.
+
+## If taps miss
+
+Since update 6 the watch is more forgiving: a press counts even if the
+finger wobbles, slides a little, stays down a while, or the touch drops out
+for a moment (all of which happen near the bottom edge), and the buttons at
+the bottom reach further. If taps still miss, open **Settings** (the gear;
+answer the sum), choose **Touch check** (near the bottom of the list) and
+tap the five dots as they appear: middle, top, right, bottom, left. The
+watch works out how far off its touch is, fixes it, and says which dot was
+furthest off ("bottom was 40 px off"). Then tap the four bubbles to try
+it: **again** checks again, **undo** goes back to how it came. The phone
+page has **Undo the touch fix** too.
 
 Left out, because they are for grown-ups: the Santa Rampage apps and the
 naughtier Christmas shows, Mistletoe, the dares, Molly's shows, Living Art,
@@ -231,6 +247,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 3 (11 December 2026) | 22.9% | 28.1% |
 | 4 (11 December 2026) | 22.9% | 28.6% |
 | 5 (12 December 2026) | 22.9% | 28.8% |
+| 6 (14 December 2026) | 22.9% | 28.8% |
 
 ## For builders
 

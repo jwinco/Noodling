@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "app/TouchFix.h"
 #include "patterns/DustyPattern.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/registry.h"
@@ -155,6 +156,10 @@ void Parental::obey(char* text, const PartyInfo& info) {
     day_.usedSeconds = 0.0f;
     day_.bonusMinutes = 0;
     dayChanged = true;
+  } else if (std::strcmp(what, "touchreset") == 0) {
+    // Update 6: undo the Touch check's correction from the phone.
+    touchfix::reset();
+    platform::phoneWrite("parental touch=reset");
   } else if (std::strcmp(what, "dusty") == 0) {
     // Update 5: Dusty's grown-ups controls, moved here from the watch.
     const char* sub = word(&p);

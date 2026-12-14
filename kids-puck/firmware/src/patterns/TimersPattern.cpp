@@ -31,6 +31,7 @@ void label(int minutes, char* out, size_t size) {
 
 void TimersPattern::begin(int width, int height) {
   width_ = width;
+  touches_.longPressIsTap = false;  // a hold does something here
   height_ = height;
   beat_.reset();
   touches_.reset();
