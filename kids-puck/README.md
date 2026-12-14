@@ -149,6 +149,7 @@ this was a Grown-ups page in the watch's Settings.)
 - The learning games, with sound: [Picture Words](previews/learn/picture-words.mp4),
   [Numbers](previews/learn/numbers.mp4) and [Copy Me](previews/learn/copy-me.mp4)
   (GIFs beside them).
+- Pet visits (update 8), with sound: [going visiting](previews/visits/dusty-visits.mp4), [a guest comes over](previews/visits/a-guest-comes.mp4) and [a bump](previews/visits/bump.mp4) (GIFs beside them).
 - [The Touch check](previews/menus/touch-check.gif) (update 6).
 - [Sleepy Sheep](previews/bedtime/sleepy-sheep.gif) (update 7; [with its lullaby](previews/bedtime/sleepy-sheep.mp4)) and [typing the code 1983](previews/menus/code-1983.gif).
 - [The picture menu](previews/menus/picture-home.gif) (the [update 6 one](previews/menus/update-6/picture-home.gif) had the hot dog, the [update 5 one](previews/menus/update-5/picture-home.gif) the banana), [the clock](previews/menus/kids-clock.gif)
@@ -200,6 +201,32 @@ with it).
 The secret Mega Banana (B B A A B A on the clock) is off since update 6,
 with the Banana show.
 
+## Pet visits (update 8)
+
+When the two watches are close together (a few steps, in the same room)
+and both show their pet, a **friend bubble** appears on the left: the
+other pet, waving, with best-friend hearts under it.
+
+- **Go visit**: tap the friend bubble, then the green button at the top.
+  Your pet flies off the top of your screen and lands on the other watch.
+  Yours shows an empty nest; **tap the nest** to call it home.
+- **Bump to visit**: bump the watches together, or shake both at the same
+  moment. The pet whose turn it is goes; bump again to bring it home.
+- **Stickers**: tap the friend bubble, then a heart, star, flower or
+  rainbow. It floats down on the other watch.
+- **A guest**: both pets side by side. Food, water and play feed both,
+  tapping the guest pats it, and its own watch counts all of it.
+- It always comes home: after three minutes, or as soon as the watches
+  lose each other (too far apart, one switched off). Each visit adds a
+  best-friend heart.
+
+How close counts is judged from the radio signal, which bodies and pockets
+weaken, so it's rough; the bump is the sure way. Both watches need the same
+crew code (they have it unless you change it). This update also brings over
+the Party Puck's three radio fixes, without which the two watches would
+never have heard each other. None of it has been tried on two real Kids
+Pucks yet: if the friend bubble never shows, tell me.
+
 ## If taps miss
 
 Since update 6 the watch is more forgiving: a press counts even if the
@@ -239,7 +266,6 @@ your phone and send them over.
 - Bjorn's and Artemis's own creatures, each in its own folder with its own
   loading page. Tell me what each of them loves right now.
 - Messages from you that play on Christmas morning, and a surprise a day.
-- The two pets visiting each other when the watches are close.
 - More learning games: popping bubbles of one colour or shape, matching
   pairs, tracing letters and numbers with a finger, "which one is
   different?", first sounds (tap the picture that starts with "b"), and
@@ -259,6 +285,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 5 (12 December 2026) | 22.9% | 28.8% |
 | 6 (14 December 2026) | 22.9% | 28.8% |
 | 7 (14 December 2026) | 22.9% | 28.9% |
+| 8 (14 December 2026) | 23.2% | 29.1% |
 
 ## For builders
 

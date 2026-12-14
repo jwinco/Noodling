@@ -16,6 +16,7 @@
 #include <cstring>
 #include <ctime>
 
+#include "fx/crew.h"
 #include "platform/Platform.h"
 
 namespace {
@@ -26,23 +27,62 @@ bool crewOn = false;
 bool wifiWanted = false;
 constexpr uint8_t kCrewChannel = 1;
 
+// The radio fixes below are the Party Puck's updates 37, 38 and 40, brought
+// over in Kids Puck update 8. With all three, two Party Pucks hear each
+// other (confirmed on real watches); without them the kids' watches never
+// would have.
+
+// Puts the crew radio on the crew's channel, unless Wi-Fi is wanted for
+// flights (then the crew follows the network's channel).
+void keepCrewChannel() {
+  if (!crewOn || wifiWanted) return;
+  uint8_t primary = 0;
+  wifi_second_chan_t second = WIFI_SECOND_CHAN_NONE;
+  if (esp_wifi_get_channel(&primary, &second) == ESP_OK && primary == kCrewChannel) return;
+  if (WiFi.status() == WL_CONNECTED) WiFi.disconnect();
+  esp_wifi_set_channel(kCrewChannel, WIFI_SECOND_CHAN_NONE);
+}
+
+// Keeps the radio listening. Arduino switches Wi-Fi power saving on each time
+// the radio starts, and on this chip power saving goes on even with no
+// network joined, so the radio dozes and misses the other watches while
+// still sending its own messages. With Bluetooth on the chip refuses "never
+// doze", so ESP-NOW is then told to stay awake for its whole wake window.
+bool awake = false;
+void keepListening() {
+  if (!WiFi.STA.started()) return;
+  wifi_ps_type_t ps = WIFI_PS_MIN_MODEM;
+  if (esp_wifi_get_ps(&ps) == ESP_OK && ps == WIFI_PS_NONE) {
+    awake = true;
+    return;
+  }
+  awake = esp_wifi_set_ps(WIFI_PS_NONE) == ESP_OK;
+  if (!awake && crewOn) {
+    esp_wifi_connectionless_module_set_wake_interval(100);
+    esp_now_set_wake_window(65535);
+  }
+}
+
 void radioUpdate() {
   if (crewOn || wifiWanted) {
     if (WiFi.getMode() != WIFI_STA) {
+      WiFi.persistent(false);  // never keep a network in flash to rejoin later
+      WiFi.setSleep(false);    // so Arduino doesn't turn power saving on at start
       WiFi.mode(WIFI_STA);
-      esp_wifi_set_ps(WIFI_PS_NONE);  // hear the crew between beacons
+      // ESP-NOW and the channel need the radio started; it takes a moment.
+      for (int i = 0; i < 50 && !WiFi.STA.started(); ++i) delay(10);
     }
-    if (!wifiWanted && WiFi.status() != WL_CONNECTED) {
-      esp_wifi_set_channel(kCrewChannel, WIFI_SECOND_CHAN_NONE);
-    }
+    keepListening();
+    keepCrewChannel();
   } else if (WiFi.getMode() != WIFI_OFF) {
     WiFi.mode(WIFI_OFF);
+    awake = false;
   }
 }
 
 // ---------------------------------------------------------------- the crew ---
 struct Packet {
-  uint8_t data[64];
+  uint8_t data[fx::kCrewPacketMax];
   size_t size;
   uint8_t from[6];
   int rssi;
@@ -52,6 +92,7 @@ Packet packets[kPackets];
 int packetHead = 0, packetCount = 0;
 portMUX_TYPE packetLock = portMUX_INITIALIZER_UNLOCKED;
 const uint8_t kBroadcast[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
+uint32_t lastChannelCheck = 0;
 
 // Runs on the Wi-Fi task, so it only copies the packet and returns.
 void onCrewPacket(const esp_now_recv_info_t* info, const uint8_t* data, int length) {
@@ -160,6 +201,7 @@ bool crewStart() {
     return false;
   }
   esp_now_register_recv_cb(onCrewPacket);
+  keepListening();
   esp_now_peer_info_t peer = {};
   std::memcpy(peer.peer_addr, kBroadcast, 6);
   peer.channel = 0;  // whatever channel the radio is on
@@ -178,7 +220,15 @@ void crewStop() {
 void crewId(uint8_t id[6]) { esp_read_mac(id, ESP_MAC_WIFI_STA); }
 
 void crewSend(const uint8_t* data, size_t size) {
-  if (crewOn) esp_now_send(kBroadcast, data, size);
+  if (!crewOn) return;
+  // About once a second: check nothing has moved the radio off the channel
+  // or let it doze.
+  if (millis() - lastChannelCheck >= 1000) {
+    lastChannelCheck = millis();
+    keepListening();
+    keepCrewChannel();
+  }
+  esp_now_send(kBroadcast, data, size);
 }
 
 size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
@@ -252,14 +302,16 @@ void wifiStart(const char* ssid, const char* password) {
   if (wifiWanted) return;
   wifiWanted = true;
   radioUpdate();
+  WiFi.setAutoReconnect(true);
   WiFi.begin(ssid, password);
 }
 
 void wifiStop() {
   if (!wifiWanted) return;
   wifiWanted = false;
+  WiFi.setAutoReconnect(false);
   WiFi.disconnect();
-  radioUpdate();
+  radioUpdate();  // and crewSend keeps checking until the channel is back
 }
 
 bool wifiConnected() { return wifiWanted && WiFi.status() == WL_CONNECTED; }

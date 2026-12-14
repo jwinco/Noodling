@@ -442,7 +442,7 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
     // strokes it.
     const float d = std::hypot(t.x - bx, t.y - by);
     const bool busy = act_ == Act::Book || act_ == Act::Game;
-    if (prevX_ >= 0 && d < rb * 1.7f && critter.hatched && !busy) {
+    if (prevX_ >= 0 && d < rb * 1.7f && critter.hatched && !busy && !petAway()) {
       strokeLen_ += std::hypot(static_cast<float>(t.x - prevX_), static_cast<float>(t.y - prevY_));
       rippleAt_ = fastAtan2(t.y - by, t.x - bx);
       if (strokeLen_ > 70.0f) {
@@ -459,7 +459,8 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
   }
   if (!touches_.tap()) return;
   const float tx = touches_.x(), ty = touches_.y();
-  if (critter.hatched && lifeTouch(tx, ty, cx, cy, R, bx, by, rb)) return;
+  if (visitTouch(tx, ty, cx, cy, R, bx, by, rb)) return;
+  if (critter.hatched && !hosting() && lifeTouch(tx, ty, cx, cy, R, bx, by, rb)) return;
   // The egg: a tap anywhere counts.
   if (!critter.hatched) {
     react(fx::critterTapEgg(critter));
@@ -484,7 +485,7 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
     case 1: react(fx::critterBaby(critter) ? fx::critterChange(critter) : fx::critterWater(critter)); break;
     case 2:
       // Play: a song, then a game, in turn (once it knows a game).
-      if (!critter.asleep && !songNext_ && fx::petGamesKnown(critter.age) > 0) {
+      if (!critter.asleep && !songNext_ && !hosting() && fx::petGamesKnown(critter.age) > 0) {
         fx::critterPlay(critter);
         startAct(Act::Game, nextGame_++ % fx::petGamesKnown(critter.age));
       } else {
@@ -495,6 +496,8 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
     case 3: react(fx::critterSleep(critter)); break;
     default: react(fx::critterPet(critter)); break;  // a tap anywhere else pets it
   }
+  // A guest gets what the host's pet gets, and its own watch hears of it.
+  if (hosting() && best >= 0 && best <= 2) pets_->careForGuest(best);
 }
 
 void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
@@ -522,6 +525,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     reaction_ = 0.0f;
   }
   runLife(frame);
+  runVisits(frame);
   int64_t now = 0;
   lastEpoch = platform::clockNow(&now) ? now : 0;
   lastMs = frame.timeMs;
@@ -664,10 +668,14 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       return;
     }
     runAct(cx, cy, R, &bx, &by, &rb);
+    const float baseY = by;
+    const bool here = placeForVisit(cx, cy, R, &bx, &by, &rb);
+    if (!here) drawNest(canvas, cx, cy, R, pulse);
     drawActBehind(canvas, cx, cy, R, bx, by, rb);
-    if (rb > 2.0f) drawDusty(canvas, bx, by, rb, pulse);
-    drawProps(canvas, cx, cy, R, bx, by, rb);
+    if (here && rb > 2.0f) drawDusty(canvas, bx, by, rb, pulse);
+    if (here) drawProps(canvas, cx, cy, R, bx, by, rb);
     drawActFront(canvas, cx, cy, R, bx, by, rb);
+    lastGuestY_ = baseY;
     if (hatchBurst_ > 0.0f) {
       Pixels px = pixelsOf(canvas);
       for (int i = 0; i < 12; ++i) {
@@ -678,9 +686,12 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
         px.glow(x, y, 7.0f, {0.6f * fade, 0.55f * fade, 0.8f * fade});
       }
     }
-    drawButtons(canvas, cx, cy, R, pulse);
-    drawLifeButtons(canvas, cx, cy, R, bx, by, rb);
+    if (!petAway()) {
+      drawButtons(canvas, cx, cy, R, pulse);
+      if (!hosting()) drawLifeButtons(canvas, cx, cy, R, bx, by, rb);
+    }
   }
+  drawVisitFront(canvas, cx, cy, R, pulse, critter.hatched ? lastGuestY_ : cy - R * 0.1f);
 
   // What it says, quietly at the top: a reaction, or a mutter for a few
   // seconds after each new one.
@@ -958,7 +969,10 @@ void DustyPattern::drawFur(M5Canvas& c, float x, float y, float rb, float pulse)
       const float diff = clamp01(-0.42f * u - 0.55f * v + 0.72f * w);
       // Warm amber at the heart of the fur, violet towards the tips.
       const float outer = smooth(0.15f, 0.95f, nr);
-      const float hue = 0.06f + (tipHue - 1.0f - 0.06f) * outer;
+      // (heartHue_: Dusty's amber, or a visiting pet's own colour.)
+      float toTip = tipHue - heartHue_;
+      toTip -= std::floor(toTip + 0.5f);
+      const float hue = heartHue_ + toTip * outer;  // the short way round to the tips' violet
       const float sat = elder ? 0.4f - 0.25f * outer : 0.62f;
       const float val = (0.16f + 0.72f * diff) * (0.6f + 0.4f * tex) * dim * (feral ? 0.85f : 1.0f);
       Rgb col = hsvf(hue, sat, val);
@@ -1447,6 +1461,7 @@ void DustyPattern::runLife(const FrameInfo& frame) {
   lifeSaveIn_ -= dt_;
   // A party for anything new, when it isn't busy.
   if (act_ == Act::None && critter.hatched && !critter.asleep && reaction_ <= 0.0f && prop_ == Prop::None &&
+      !petAway() && !hosting() &&
       hatchBurst_ <= 0.0f && greet_ <= 0.0f && time_ > 1.5f) {
     int m = fx::lifeNextParty(life);
     if (m == static_cast<int>(fx::Milestone::Hatched)) m = fx::lifeNextParty(life);  // hatching was its party
@@ -1945,4 +1960,404 @@ void DustyPattern::drawBook(M5Canvas& c, float cx, float cy, float R) {
   fastdraw::circle(c, xx, xy, xr, os::hsv(0.0f, 0.75f, 0.85f));
   fastdraw::wideLine(c, xx - xr * 0.45f, xy - xr * 0.45f, xx + xr * 0.45f, xy + xr * 0.45f, 5.0f, TFT_WHITE);
   fastdraw::wideLine(c, xx - xr * 0.45f, xy + xr * 0.45f, xx + xr * 0.45f, xy - xr * 0.45f, 5.0f, TFT_WHITE);
+}
+
+// ------------------------------------------------------------ visits ---
+// Update 8: Dusty visits the other kid's watch, and has visitors. The
+// radio and the rules are fx::PetLink, run by Party; this is what the
+// children see and tap.
+namespace {
+
+constexpr float kFriendX = -0.78f, kFriendY = -0.06f, kFriendR = 0.15f;  // the friend bubble, of R
+constexpr float kPickerGoY = -0.28f;                                    // the picker's "go visit" button
+constexpr float kStickerY = 0.24f, kStickerGap = 0.31f, kStickerR = 0.13f;
+constexpr float kNestY = 0.2f;
+
+float easeInOut(float t) {
+  t = clamp01(t);
+  return t * t * (3.0f - 2.0f * t);
+}
+
+// A visiting pet's age, for its size and stage: a stand-in critter.
+float ageOfStage(uint8_t stage) {
+  constexpr float kDay = 24.0f * 3600.0f;
+  switch (static_cast<fx::CritterStage>(stage)) {
+    case fx::CritterStage::Grub: return 1.0f * kDay;
+    case fx::CritterStage::Elder: return 20.0f * kDay;
+    default: return 6.0f * kDay;
+  }
+}
+
+}  // namespace
+
+bool DustyPattern::petAway() const {
+  return pets_ != nullptr && pets_->mine() == fx::PetLink::Mine::Away;
+}
+
+bool DustyPattern::hosting() const {
+  return pets_ != nullptr && pets_->guest() != fx::PetLink::Guest::None;
+}
+
+void DustyPattern::runVisits(const FrameInfo& frame) {
+  pets_ = frame.party != nullptr ? frame.party->pets : nullptr;
+  if (pets_ == nullptr) return;
+  using Mine = fx::PetLink::Mine;
+  using Guest = fx::PetLink::Guest;
+  const fx::CritterStage stage = fx::critterStage(critter);
+  pets_->me.stage = static_cast<uint8_t>(stage);
+  pets_->me.hue = 0;
+  pets_->me.asleep = critter.asleep;
+  pets_->me.canVisit = critter.hatched && !critter.asleep;
+  const float voice = voiceOf(stage);
+  const fx::PetLink::Friend& f = pets_->friendWatch();
+  const char* friendName = f.last.owner[0] != '\0' ? f.last.owner : "your friend";
+
+  // My pet setting off, and coming back.
+  const Mine mine = pets_->mine();
+  if (mine != lastMine_) {
+    if (mine == Mine::Leaving) {
+      act_ = Act::None;
+      prop_ = Prop::None;
+      singing_ = 0.0f;
+      picker_ = false;
+      std::snprintf(reactText, sizeof(reactText), "bye! off to see %s", friendName);
+      reaction_ = kReactFor;
+      last_ = fx::CritterReaction::None;
+      sound::play(fx::Sound::Hello, voice);
+    } else if (mine == Mine::Returning) {
+      std::snprintf(reactText, sizeof(reactText), "%s", pets_->nobodyHome() ? "nobody home!" : "I'm home!");
+      reaction_ = kReactFor;
+      last_ = fx::CritterReaction::None;
+      sound::play(pets_->nobodyHome() ? fx::Sound::UhOh : fx::Sound::Tada, voice);
+      greet_ = 1.6f;
+    }
+    lastMine_ = mine;
+  }
+  // A guest arriving, and going.
+  const Guest guest = pets_->guest();
+  if (guest != lastGuest_) {
+    const fx::PetBeacon& g = pets_->guestInfo();
+    if (guest == Guest::Arriving) {
+      act_ = Act::None;
+      picker_ = false;
+      std::snprintf(reactText, sizeof(reactText), "%s's pet is here!", g.owner[0] != '\0' ? g.owner : "a friend");
+      reaction_ = kReactFor;
+      last_ = fx::CritterReaction::None;
+      sound::play(fx::Sound::Hello, voice * 1.15f);
+      greet_ = 1.6f;
+    } else if (guest == Guest::Leaving) {
+      std::snprintf(reactText, sizeof(reactText), "bye bye!");
+      reaction_ = kReactFor;
+      last_ = fx::CritterReaction::None;
+      sound::play(fx::Sound::Chirp, voice);
+    }
+    lastGuest_ = guest;
+  }
+
+  // Care it got over there counts here too (no pictures: it's away).
+  int kind = -1;
+  while (pets_->caredFor(&kind)) {
+    const bool baby = fx::critterBaby(critter);
+    switch (kind) {
+      case 0: baby ? fx::critterBottle(critter) : fx::critterFeed(critter); break;
+      case 1: baby ? fx::critterChange(critter) : fx::critterWater(critter); break;
+      case 2: fx::critterPlay(critter); break;
+      default: fx::critterPet(critter); break;
+    }
+  }
+  int which = -1;
+  if (pets_->stickerArrived(&which)) {
+    stickerIn_ = which;
+    stickerInT_ = 0.0f;
+    std::snprintf(stickerFrom_, sizeof(stickerFrom_), "%s", friendName);
+    sound::play(fx::Sound::Sparkle, 1.0f);
+  }
+  if (pets_->bumped()) wobble_ = 1.0f;
+
+  // The friend's watch has come close: a little hello.
+  const bool friendHere = pets_->friendHere() && critter.hatched;
+  if (friendHere && !friendWasHere_ && mine == Mine::Home && guest == Guest::None && !sound::busy()) {
+    sound::play(fx::Sound::Chirp, voice * 1.1f);
+  }
+  friendWasHere_ = friendHere;
+
+  pickerT_ += dt_;
+  if (picker_ && (pickerT_ > 10.0f || !friendHere || mine != Mine::Home)) picker_ = false;
+  if (stickerIn_ >= 0 && (stickerInT_ += dt_) > 3.4f) stickerIn_ = -1;
+  if (stickerOut_ >= 0 && (stickerOutT_ += dt_) > 1.3f) stickerOut_ = -1;
+  guestHearts_ = guestHearts_ > 0.0f ? guestHearts_ - dt_ : 0.0f;
+  const float wantShift = guest == Guest::None ? 0.0f : 1.0f;
+  hostShift_ += (wantShift - hostShift_) * std::fmin(1.0f, dt_ * 2.5f);
+  // Flying: wings wide and fast.
+  if (mine == Mine::Leaving || mine == Mine::Returning) {
+    wingsOpen_ = 1.0f;
+    flutter_ += dt_ * 14.0f;
+  }
+}
+
+bool DustyPattern::placeForVisit(float cx, float cy, float R, float* bx, float* by, float* rb) {
+  (void)cy;
+  if (pets_ == nullptr) return true;
+  using Mine = fx::PetLink::Mine;
+  const Mine mine = pets_->mine();
+  const float t = pets_->mineFor() / fx::PetLink::kFly;
+  if (mine == Mine::Away) return false;
+  if (mine == Mine::Leaving) {
+    // Up and away off the top, with a little swerve.
+    const float k = easeInOut(t);
+    *by -= R * 1.6f * k * k;
+    *bx += std::sin(t * 6.0f) * R * 0.08f;
+  } else if (mine == Mine::Returning) {
+    const float k = easeInOut(t);
+    *by -= R * 1.6f * (1.0f - k) * (1.0f - k);
+    *bx -= std::sin(t * 6.0f) * R * 0.08f;
+  }
+  // Moved over to the left, a little smaller, to make room for a guest.
+  if (hostShift_ > 0.001f) {
+    *bx += (cx - R * 0.34f - *bx) * hostShift_;
+    *rb *= 1.0f - 0.31f * hostShift_;
+  }
+  return true;
+}
+
+void DustyPattern::guestAt(float cx, float cy, float R, float by, float* x, float* y, float* rb) const {
+  (void)cy;
+  const fx::PetBeacon& g = pets_->guestInfo();
+  const auto st = static_cast<fx::CritterStage>(g.stage);
+  const float scale = st == fx::CritterStage::Grub ? 0.88f : (st == fx::CritterStage::Elder ? 1.05f : 1.0f);
+  *rb = R * 0.37f * 0.69f * scale;
+  *x = cx + R * 0.36f;
+  *y = by + std::sin(time_ * 1.5f + 1.0f) * *rb * 0.04f;
+  const float t = pets_->guestFor() / fx::PetLink::kFly;
+  if (pets_->guest() == fx::PetLink::Guest::Arriving) {
+    const float k = easeInOut(t);
+    *y -= R * 1.6f * (1.0f - k) * (1.0f - k);
+    *x += std::sin(t * 6.0f) * R * 0.08f;
+  } else if (pets_->guest() == fx::PetLink::Guest::Leaving) {
+    const float k = easeInOut(t);
+    *y -= R * 1.6f * k * k;
+  }
+}
+
+// Another watch's pet, drawn with the same painting as Dusty: a stand-in
+// critter of its stage and its own fur colour, looking at `lookX` (-1 to 1).
+void DustyPattern::drawOtherPet(M5Canvas& c, float x, float y, float rb, float pulse, const fx::PetBeacon& who,
+                                float lookX) {
+  const fx::Critter saved = critter;
+  const float savedHue = heartHue_, savedGaze = gazeX_, savedDoze = doze_, savedWings = wingsOpen_;
+  const float savedBlanket = blanket_;
+  fx::Critter g;
+  g.hatched = true;
+  g.age = ageOfStage(who.stage);
+  g.asleep = who.asleep;
+  g.food = g.water = g.energy = g.fun = g.clean = 1.0f;
+  g.seed = 777;
+  critter = g;
+  // Its own colour; one that matches this watch's pet is drawn rose, so two
+  // Dustys can be told apart.
+  heartHue_ = who.hue == 0 ? 0.93f : who.hue / 255.0f;
+  gazeX_ = lookX;
+  doze_ = 0.0f;
+  blanket_ = 0.0f;
+  wingsOpen_ = who.asleep ? 0.0f : 0.8f;
+  drawDusty(c, x, y, rb, pulse);
+  critter = saved;
+  heartHue_ = savedHue, gazeX_ = savedGaze, doze_ = savedDoze, wingsOpen_ = savedWings, blanket_ = savedBlanket;
+}
+
+void DustyPattern::drawSticker(M5Canvas& c, int which, float x, float y, float r, float k) {
+  switch (which) {
+    case 0: dustyprops::heart(c, x, y, r, 0.97f, k); break;
+    case 1: dustyprops::picture(c, fx::Picture::Star, x, y, r * k); break;
+    case 2: {
+      // A flower: five pink petals round a yellow middle.
+      for (int i = 0; i < 5; ++i) {
+        const float a = i * kTwoPi / 5.0f - kPi * 0.5f;
+        fastdraw::circle(c, x + std::cos(a) * r * 0.5f * k, y + std::sin(a) * r * 0.5f * k, r * 0.38f * k,
+                         os::hsv(0.9f, 0.55f, k));
+      }
+      fastdraw::circle(c, x, y, r * 0.3f * k, os::hsv(0.13f, 0.85f, k));
+      break;
+    }
+    default: {
+      // A rainbow: bands from red outside to violet inside, and a cloud each end.
+      static constexpr float kBands[6] = {0.0f, 0.08f, 0.15f, 0.33f, 0.58f, 0.78f};
+      const float r0 = r * k, band = r0 * 0.11f;
+      for (int i = 0; i < 6; ++i) {
+        c.fillArc(I(x), I(y + r0 * 0.35f), I(r0 - band * i), I(r0 - band * (i + 1)), 180.0f, 360.0f,
+                  os::hsv(kBands[i], 0.8f, k));
+      }
+      for (int s = -1; s <= 1; s += 2) {
+        fastdraw::circle(c, x + s * r0 * 0.72f, y + r0 * 0.38f, r0 * 0.2f, os::hsv(0.6f, 0.05f, k));
+        fastdraw::circle(c, x + s * r0 * 0.9f, y + r0 * 0.42f, r0 * 0.15f, os::hsv(0.6f, 0.05f, k));
+      }
+      break;
+    }
+  }
+}
+
+void DustyPattern::drawNest(M5Canvas& c, float cx, float cy, float R, float pulse) {
+  // An empty nest where it sits, woven and soft, gently glowing to be tapped,
+  // and a thought bubble with both pets together: where it's gone.
+  const float nx = cx, ny = cy + R * kNestY;
+  const float glow = 0.75f + 0.25f * std::sin(time_ * 3.0f);
+  c.fillEllipse(I(nx), I(ny), I(R * 0.34f), I(R * 0.13f), os::hsv(0.07f, 0.6f, 0.38f * glow));
+  c.fillEllipse(I(nx), I(ny - R * 0.04f), I(R * 0.27f), I(R * 0.07f), os::hsv(0.07f, 0.5f, 0.12f));
+  for (int i = 0; i < 9; ++i) {
+    const float u = -0.3f + i * 0.075f;
+    c.drawArc(I(nx + u * R), I(ny - R * 0.02f), I(R * 0.09f), I(R * 0.09f) - 3, 20.0f, 160.0f,
+              os::hsv(0.08f, 0.55f, 0.6f * glow));
+  }
+  // The thought bubble.
+  const float bx = cx, by = cy - R * 0.28f, br = R * 0.36f;
+  fastdraw::circle(c, cx - R * 0.08f, ny - R * 0.2f, R * 0.025f, os::hsv(0.6f, 0.15f, 0.5f));
+  fastdraw::circle(c, cx - R * 0.03f, by + br + R * 0.03f, R * 0.04f, os::hsv(0.6f, 0.15f, 0.5f));
+  fastdraw::circle(c, bx, by, br, os::hsv(0.6f, 0.25f, 0.22f));
+  const fx::PetLink::Friend& f = pets_->friendWatch();
+  const float hop = std::fabs(std::sin(time_ * 3.0f)) * R * 0.03f;
+  drawOtherPet(c, bx + R * 0.15f, by + R * 0.04f - hop, R * 0.12f, pulse, f.last, -0.8f);
+  // This watch's own pet, in its own colours.
+  const float savedGaze = gazeX_;
+  gazeX_ = 0.8f;
+  drawDusty(c, bx - R * 0.15f, by + R * 0.04f - (R * 0.03f - hop), R * 0.12f, pulse);
+  gazeX_ = savedGaze;
+  dustyprops::heart(c, bx, by - R * 0.18f, R * 0.06f, 0.97f, 0.6f + 0.4f * std::sin(time_ * 4.0f));
+  char line[40];
+  std::snprintf(line, sizeof(line), "at %s's", f.last.owner[0] != '\0' ? f.last.owner : "a friend's");
+  os::text(c, &fonts::FreeSansBold9pt7b, os::hsv(0.75f, 0.2f, 0.95f), line, cx, ny + R * 0.24f);
+  os::text(c, &fonts::FreeSans9pt7b, os::hsv(0.75f, 0.15f, 0.7f), "tap the nest to call it home", cx,
+           ny + R * 0.38f);
+}
+
+void DustyPattern::drawVisitFront(M5Canvas& c, float cx, float cy, float R, float pulse, float by) {
+  if (pets_ == nullptr) return;
+  using Guest = fx::PetLink::Guest;
+  // The guest, next to this watch's pet, looking at it.
+  if (pets_->guest() != Guest::None) {
+    float gx, gy, grb;
+    guestAt(cx, cy, R, by, &gx, &gy, &grb);
+    const fx::PetBeacon& g = pets_->guestInfo();
+    drawOtherPet(c, gx, gy, grb, pulse, g, -0.7f);
+    if (g.owner[0] != '\0' && pets_->guest() == Guest::Here) {
+      char line[24];
+      std::snprintf(line, sizeof(line), "%s's", g.owner);
+      os::text(c, &fonts::FreeSans9pt7b, os::hsv(0.93f, 0.3f, 0.85f), line, gx, gy - grb * 1.75f);
+    }
+    // Now and then a heart floats up between them, and after a pat.
+    const float cycle = std::fmod(time_, 4.0f);
+    if (pets_->guest() == Guest::Here && (cycle < 1.5f || guestHearts_ > 0.0f)) {
+      const float k = guestHearts_ > 0.0f ? guestHearts_ / 1.5f : cycle / 1.5f;
+      dustyprops::heart(c, (cx - R * 0.34f + gx) * 0.5f, gy - grb - k * R * 0.25f, R * 0.06f, 0.97f, 1.0f - k * 0.7f);
+    }
+  }
+  // The friend bubble: their pet waving from the left, and best-friend hearts.
+  const bool home = pets_->mine() == fx::PetLink::Mine::Home;
+  if (pets_->friendHere() && critter.hatched && home && pets_->guest() == Guest::None) {
+    const float fx0 = cx + R * kFriendX, fy0 = cy + R * kFriendY, fr = R * kFriendR;
+    const float bounce = 1.0f + 0.05f * std::sin(time_ * 4.0f);
+    fastdraw::circle(c, fx0, fy0, fr * bounce + 3.0f, os::hsv(0.93f, 0.5f, 0.75f));
+    fastdraw::circle(c, fx0, fy0, fr * bounce, os::hsv(0.62f, 0.45f, 0.25f));
+    drawOtherPet(c, fx0, fy0 + fr * 0.05f, fr * 0.48f, pulse, pets_->friendWatch().last, 0.6f);
+    const int hearts = pets_->hearts() < 5 ? pets_->hearts() : 5;
+    for (int i = 0; i < hearts; ++i) {
+      dustyprops::heart(c, fx0 + (i - (hearts - 1) * 0.5f) * R * 0.065f, fy0 + fr + R * 0.07f, R * 0.035f, 0.97f, 1.0f);
+    }
+  }
+  // The picker: go visit, or send a sticker.
+  if (picker_) {
+    fastdraw::circle(c, cx, cy, R * 0.72f, os::hsv(0.62f, 0.4f, 0.1f));
+    c.drawCircle(I(cx), I(cy), I(R * 0.72f), os::hsv(0.62f, 0.4f, 0.4f));
+    const float gx = cx, gy = cy + R * kPickerGoY;
+    fastdraw::circle(c, gx, gy, R * 0.22f, os::hsv(0.33f, 0.55f, 0.35f));
+    const float fly = std::fmod(time_ * 0.6f, 1.0f);
+    // This pet flying over to the friend's: a dotted arc, and both pets.
+    for (int i = 0; i < 5; ++i) {
+      const float u = (i + fly) / 5.0f;
+      fastdraw::circle(c, gx - R * 0.1f + u * R * 0.2f, gy - R * 0.06f - std::sin(u * kPi) * R * 0.08f, 2.5f,
+                       os::hsv(0.15f, 0.3f, 1.0f));
+    }
+    const float savedGaze = gazeX_;
+    gazeX_ = 0.8f;
+    drawDusty(c, gx - R * 0.11f, gy + R * 0.05f, R * 0.07f, pulse);
+    gazeX_ = savedGaze;
+    drawOtherPet(c, gx + R * 0.11f, gy + R * 0.05f, R * 0.07f, pulse, pets_->friendWatch().last, -0.8f);
+    for (int i = 0; i < fx::kPetStickers; ++i) {
+      const float sx = cx + (i - 1.5f) * R * kStickerGap, sy = cy + R * kStickerY;
+      fastdraw::circle(c, sx, sy, R * kStickerR, os::hsv(0.62f, 0.3f, 0.22f));
+      drawSticker(c, i, sx, sy, R * kStickerR * 0.72f, 1.0f);
+    }
+  }
+  // A sticker just sent floats up and away; one arriving floats down, big.
+  if (stickerOut_ >= 0) {
+    const float k = stickerOutT_ / 1.3f;
+    drawSticker(c, stickerOut_, cx + (stickerOut_ - 1.5f) * R * kStickerGap * (1.0f - k),
+                cy + R * kStickerY - k * R * 1.3f, R * 0.1f, 1.0f - 0.3f * k);
+  }
+  if (stickerIn_ >= 0) {
+    const float fall = easeInOut(stickerInT_ / 0.8f);
+    const float fade = clamp01((3.4f - stickerInT_) / 0.5f);
+    const float y = cy - R * 1.2f + fall * R * 1.15f + std::sin(time_ * 3.0f) * R * 0.02f;
+    Pixels px = pixelsOf(c);
+    for (int i = 0; i < 8; ++i) {
+      const float a = i * kTwoPi / 8.0f + time_;
+      px.glow(cx + std::cos(a) * R * 0.3f, y + std::sin(a) * R * 0.3f, 6.0f, {0.6f * fade, 0.55f * fade, 0.3f * fade});
+    }
+    drawSticker(c, stickerIn_, cx, y, R * 0.24f, fade);
+    char line[40];
+    std::snprintf(line, sizeof(line), "from %s", stickerFrom_);
+    os::text(c, &fonts::FreeSansBold9pt7b, os::hsv(0.93f, 0.35f, fade), line, cx, y + R * 0.33f);
+  }
+}
+
+bool DustyPattern::visitTouch(float tx, float ty, float cx, float cy, float R, float bx, float by, float rb) {
+  (void)bx;
+  (void)rb;
+  if (pets_ == nullptr) return false;
+  using Mine = fx::PetLink::Mine;
+  const Mine mine = pets_->mine();
+  if (mine != Mine::Home) {
+    // Away (or flying): the only thing to tap is the nest, to call it home.
+    if (mine == Mine::Away && std::hypot(tx - cx, ty - (cy + R * kNestY)) < R * 0.5f) {
+      pets_->callHome();
+    }
+    return true;
+  }
+  if (picker_) {
+    picker_ = false;
+    if (std::hypot(tx - cx, ty - (cy + R * kPickerGoY)) < R * 0.27f) {
+      if (!pets_->visit()) sound::play(fx::Sound::UhOh, 1.0f);
+      return true;
+    }
+    for (int i = 0; i < fx::kPetStickers; ++i) {
+      const float sx = cx + (i - 1.5f) * R * kStickerGap, sy = cy + R * kStickerY;
+      if (std::hypot(tx - sx, ty - sy) < R * (kStickerGap * 0.5f)) {
+        if (pets_->sendSticker(i)) {
+          stickerOut_ = i;
+          stickerOutT_ = 0.0f;
+          sound::play(fx::Sound::Pop, 1.0f);
+        }
+        return true;
+      }
+    }
+    return true;  // a tap anywhere else just closes it
+  }
+  if (pets_->friendHere() && critter.hatched && pets_->guest() == fx::PetLink::Guest::None &&
+      std::hypot(tx - (cx + R * kFriendX), ty - (cy + R * kFriendY)) < R * (kFriendR + 0.08f)) {
+    picker_ = true;
+    pickerT_ = 0.0f;
+    sound::play(fx::Sound::Tick, 1.0f);
+    return true;
+  }
+  // A pat for the guest.
+  if (pets_->guest() == fx::PetLink::Guest::Here) {
+    float gx, gy, grb;
+    guestAt(cx, cy, R, by, &gx, &gy, &grb);
+    if (std::hypot(tx - gx, ty - gy) < grb * 1.3f) {
+      pets_->careForGuest(3);
+      guestHearts_ = 1.5f;
+      sound::play(fx::Sound::Purr, 1.15f);
+      return true;
+    }
+  }
+  return false;
 }

@@ -4,6 +4,71 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 8 - 14 December 2026: pet visits, and the radio between watches fixed
+
+From the owner: "when linked and within a distance an interact button to
+sync... Can one disappear from a screen and appear on the other?"
+
+**New**
+- **Pet visits** between the two kids' watches, while both show their pet:
+  - A **friend bubble** on the left of Dusty's screen when the other watch
+    is close (judged from the radio signal) and on its pet screen too: the
+    other pet waving, with best-friend hearts under it. A chirp when it
+    appears.
+  - Tap it for a **picker**: a green button (your pet flying over) to go
+    visit, and four **stickers** (heart, star, flower, rainbow) to send.
+  - **Going visiting**: the pet waves "bye! off to see Artemis", flies off
+    the top of the screen, and lands on the other watch a moment later.
+    At home there's an **empty nest** with a thought bubble of both pets
+    together ("at Artemis's"); tap the nest to call it home.
+  - **Bump to visit**: bump the two watches together, or shake both at the
+    same moment (within about a second). The pet that has visited less
+    goes; bump again while it's over there to bring it home.
+  - **A guest**: it flies in next to your pet ("Artemis's pet is here!"),
+    both a little smaller, hearts floating between them, the guest's
+    owner's name over it. The food, water and play buttons feed both, and
+    tapping the guest pats it (it purrs); the guest's own watch counts all
+    of it for its pet. The star, book, present and games wait until the
+    guest has gone.
+  - **Always comes home**: after three minutes, when called, or as soon as
+    the watches lose each other for eight seconds (too far apart, or one
+    switched off). If nobody takes it in within six seconds it comes back
+    ("nobody home!").
+  - **Best-friend hearts**: each visit of 20 seconds or more adds one, kept
+    through power cycles (up to five show under the friend bubble).
+  - **Stickers** float down big on the other watch with sparkles and "from
+    Bjorn".
+  - A visiting pet is drawn with the same painting as Dusty, in its own
+    colour: two Dustys from watches with the same colour show the guest
+    in rose, so they can be told apart.
+  - An egg or a sleeping pet stays home.
+- The tested part is `fx/petlink.h` (11 tests): its own small radio
+  message (a "pet beacon"), sent alongside the crew message, which is
+  unchanged. Both watches must share the crew code (the default unless
+  changed).
+- Simulator: a pretend sibling watch (`STOPWATCH_SIBLING=Artemis`, with
+  `STOPWATCH_SIBLING_EVENTS` for its visits, bumps, stickers and care).
+- A guide page about visits (page 7).
+
+**Fixed**
+- **The radio between watches**, brought over from the Party Puck
+  (its updates 37, 38 and 40), where two watches now hear each other on
+  real watches:
+  - every watch threw away every crew message it heard (the receive
+    buffer held 64 bytes, the message is 94): now 128, and the build
+    refuses to compile if a message outgrows it;
+  - the radio dozed to save power and slept through the other watch:
+    power saving is now kept off, and checked about once a second;
+  - it could be left on another Wi-Fi channel: it now goes back to the
+    crew's channel.
+  This should also make Hot Potato between the kids' watches work. None of
+  it has been tried on two Kids Pucks yet.
+
+**Changed**
+- Previews: `previews/visits/` (`dusty-visits`, `a-guest-comes`, `bump`,
+  each an MP4 with sound and a GIF).
+- RAM 23.2% (was 22.9%): the bigger radio buffers.
+
 ## Update 7 - 14 December 2026: Settings code 1983, Sleepy Sheep, a flashlight bubble, no hot dog
 
 From the owner: "Just make the settings code 1983. I think no to hot dog as

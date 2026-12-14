@@ -94,6 +94,13 @@ size_t encodeCrew(const CrewMessage& message, uint8_t* out, size_t size);
 // other ESP-NOW traffic, a newer version, or a damaged packet.
 bool decodeCrew(const uint8_t* data, size_t size, CrewMessage* message);
 
+// The biggest radio packet the watch keeps. Every buffer a crew message passes
+// through must hold this much. Until Kids Puck update 8 (Party Puck update
+// 40) the watch's receive buffer held 64 bytes while the message had grown
+// to 94, so every watch threw away every message it heard.
+constexpr size_t kCrewPacketMax = 128;
+static_assert(kCrewMessageSize <= kCrewPacketMax, "a crew message must fit the receive buffers");
+
 // How close a crew member's watch is, from its signal strength. Walls, bodies
 // and pockets weaken the signal too, so this is rough, and the radio says
 // nothing about which way they are.

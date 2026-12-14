@@ -5,6 +5,7 @@
 #include <cstring>
 
 #include "fx/newyear.h"
+#include "fx/petlink.h"
 #include "fx/color.h"
 #include "fx/sky.h"
 #include "patterns/Pattern.h"
@@ -57,6 +58,8 @@ constexpr float kRadioAfterNews = 20.0f;   // seconds the radio stays on to deli
 constexpr float kHelpEvery = 20.0f;        // seconds between help pop-ups
 constexpr float kStrobeSeconds = 30.0f;
 
+constexpr char kPetHeartsKey[] = "petHearts";
+constexpr float kPetSendEvery = 0.3f;     // seconds between pet beacons, while wanted
 constexpr float kCrewSendEvery = 1.0f;     // seconds between messages to the crew
 constexpr float kLookUpEvery = 10.0f;      // seconds between flight look-ups
 constexpr float kAlertSeconds = 5.0f;
@@ -74,6 +77,9 @@ void Party::begin(const char* name, uint16_t pattern) {
   platform::crewId(id);
   crew_.reset(id, crewCode_, pattern);
   crew_.setSync(platform::loadSetting(kSyncKey, 0) != 0);
+  pets_.reset(id, fx::crewHash(crewCode_));
+  pets_.setHearts(static_cast<uint8_t>(platform::loadSetting(kPetHeartsKey, 0)));
+  info_.pets = &pets_;
   std::memcpy(ownId_, id, 6);
   firefly_.setPhase(static_cast<float>(fx::idHash(id) % 1000) / 1000.0f);  // each starts out of step
   info_.mood = platform::loadSetting(kMoodKey, 0);
@@ -370,9 +376,22 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   listenToPhone(name);
   runSafety(dt, gravity);
   radioFor_ -= dt;
+  // Pet visits (update 8): a hard bump or shake on the pet screen counts,
+  // once, until it settles.
+  const bool onPet = patternIndex == kDustyApp;
+  pets_.update(dt, onPet);
+  if (onPet) {
+    const float s = petShake_.update(dt, gravity);
+    if (s > 1.3f && !petShook_) pets_.bump();
+    petShook_ = s > 1.3f || (petShook_ && s > 0.6f);
+  } else {
+    petShake_.reset();
+    petShook_ = false;
+  }
+  if (pets_.heartsChanged()) platform::saveSetting(kPetHeartsKey, pets_.hearts());
   runCrew(dt,
           crew_.sync() || showing.usesCrew() || info_.crewAlerts || info_.helpOn || info_.lostMode ||
-              crew_.leading() || crew_.potato().playing() || radioFor_ > 0.0f,
+              crew_.leading() || crew_.potato().playing() || radioFor_ > 0.0f || pets_.active(),
           name);
   hearCrew(dt);
   runSwarm(dt, patternIndex);
@@ -837,13 +856,28 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
   crew_.update(dt);
   if (!crewRadio_) return;
 
-  uint8_t data[128], from[6];
+  uint8_t data[fx::kCrewPacketMax], from[6];
   int rssi = 0;
   for (int i = 0; i < 16; ++i) {
     const size_t n = platform::crewReceive(data, sizeof(data), from, &rssi);
     if (n == 0) break;
     fx::CrewMessage message;
-    if (fx::decodeCrew(data, n, &message)) crew_.hear(from, rssi, message);
+    fx::PetBeacon pet;
+    if (fx::decodeCrew(data, n, &message)) {
+      crew_.hear(from, rssi, message);
+    } else if (fx::decodePet(data, n, &pet)) {
+      pets_.hear(from, rssi, pet);
+    }
+  }
+  // The pet beacon: a few times a second while the pet screen shows or a
+  // visit is on, and at once when something changes.
+  petSendIn_ -= dt;
+  const bool petNow = pets_.sendNow();
+  if (pets_.active() && (petNow || petSendIn_ <= 0.0f)) {
+    petSendIn_ = kPetSendEvery;
+    const fx::PetBeacon b = pets_.beacon(name, pets_.me.stage, pets_.me.hue, pets_.me.asleep);
+    const size_t n = fx::encodePet(b, data, sizeof(data));
+    platform::crewSend(data, n);
   }
   crewSendIn_ -= dt;
   if (crewSendIn_ <= 0.0f) {
@@ -1000,6 +1034,11 @@ void Party::obey(const fx::Command& c, const char* name) {
       const bool sync = crew_.sync();
       crew_.reset(id, crewCode_, static_cast<uint16_t>(crewPatternId(statusPattern_)));
       crew_.setSync(sync);
+      const uint8_t hearts = pets_.hearts();
+      const fx::PetLink::Me me = pets_.me;
+      pets_.reset(id, fx::crewHash(crewCode_));
+      pets_.setHearts(hearts);
+      pets_.me = me;
       break;
     }
     case fx::CommandType::Sync:

@@ -9,6 +9,7 @@
 
 #include "fx/crew.h"
 #include "fx/flight.h"
+#include "fx/petlink.h"
 #include "platform/Platform.h"
 
 namespace {
@@ -112,6 +113,77 @@ void mollyEvents(float t, fx::CrewMessage* m) {
   }
 }
 
+// ------------------------------------------------------- the sibling ---
+// STOPWATCH_SIBLING=<name> puts the other kid's watch right next to this one
+// (Kids Puck update 8), on its pet screen, with a pet of its own; it takes
+// this watch's pet in when it visits. STOPWATCH_SIBLING_EVENTS="visit@5,
+// home@40,bump@12,sticker:2@20,care:0@25,away@50" has it, at those seconds:
+// send its pet over, call it home, feel a bump (shake this watch at the same
+// time with STOPWATCH_SHAKE=12-12.5 to match it), send a sticker (0 heart,
+// 1 star, 2 flower, 3 rainbow), feed (0), water (1), play with (2) or pat
+// (3) this watch's pet while it visits, and walk out of range.
+// STOPWATCH_SIBLING_HUE=<0-255> colours its pet.
+const uint8_t kSiblingId[6] = {0x02, 0, 0, 0, 0, 0x42};
+const uint8_t kSimMe[6] = {0x02, 0, 0, 0, 0, 0x99};
+fx::PetLink sibling;
+bool siblingReady = false;
+uint32_t siblingLastMs = 0, siblingNextMs = 0;
+bool siblingAway = false;
+std::string siblingDone;  // the events already done, by index
+
+const char* siblingName() { return std::getenv("STOPWATCH_SIBLING"); }
+
+void siblingEvents(float t) {
+  const char* p = std::getenv("STOPWATCH_SIBLING_EVENTS");
+  int index = 0;
+  while (p != nullptr && *p != '\0') {
+    char kind[16] = "";
+    int value = 0;
+    float at = 0.0f;
+    if (std::sscanf(p, "%15[a-z]:%d@%f", kind, &value, &at) != 3) {
+      value = 0;
+      std::sscanf(p, "%15[a-z]@%f", kind, &at);
+    }
+    if (static_cast<int>(siblingDone.size()) <= index) siblingDone.resize(index + 1, '0');
+    if (t >= at && siblingDone[index] == '0') {
+      siblingDone[index] = '1';
+      if (std::strcmp(kind, "visit") == 0) sibling.visit(true);
+      if (std::strcmp(kind, "home") == 0) sibling.callHome();
+      if (std::strcmp(kind, "bump") == 0) sibling.bump();
+      if (std::strcmp(kind, "sticker") == 0) sibling.sendSticker(value);
+      if (std::strcmp(kind, "care") == 0) sibling.careForGuest(value);
+      if (std::strcmp(kind, "away") == 0) siblingAway = true;
+    }
+    p = std::strchr(p, ',');
+    if (p != nullptr) ++p;
+    ++index;
+  }
+}
+
+// One beacon from the sibling's watch, if one is due.
+size_t siblingBeacon(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
+  const char* name = siblingName();
+  if (name == nullptr) return 0;
+  const uint32_t now = platform::millis();
+  if (!siblingReady) {
+    sibling.reset(kSiblingId, fx::crewHash(fx::kDefaultCrewCode));
+    const char* hue = std::getenv("STOPWATCH_SIBLING_HUE");
+    sibling.me.hue = static_cast<uint8_t>(hue != nullptr ? std::atoi(hue) : 150);
+    siblingReady = true;
+    siblingLastMs = now;
+  }
+  sibling.update((now - siblingLastMs) * 0.001f, true);
+  siblingLastMs = now;
+  siblingEvents(now * 0.001f);
+  if (siblingAway) return 0;
+  if (now < siblingNextMs && !sibling.sendNow()) return 0;
+  siblingNextMs = now + 300;
+  const fx::PetBeacon b = sibling.beacon(name, sibling.me.stage, sibling.me.hue, false);
+  std::memcpy(from, kSiblingId, 6);
+  *rssi = -48;
+  return fx::encodePet(b, data, size);
+}
+
 bool crewWanted() {
   const char* v = std::getenv("STOPWATCH_CREW");
   return v == nullptr || std::strcmp(v, "off") != 0;
@@ -172,6 +244,11 @@ void crewId(uint8_t id[6]) {
 }
 
 void crewSend(const uint8_t* data, size_t size) {
+  fx::PetBeacon pet;
+  if (fx::decodePet(data, size, &pet)) {
+    if (siblingReady && !siblingAway) sibling.hear(kSimMe, -48, pet);
+    return;
+  }
   fx::CrewMessage m;
   if (!fx::decodeCrew(data, size, &m)) return;
   const float t = millis() * 0.001f;
@@ -185,7 +262,10 @@ void crewSend(const uint8_t* data, size_t size) {
 }
 
 size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
-  if (!crewOn || !crewWanted()) return 0;
+  if (!crewOn) return 0;
+  const size_t pet = siblingBeacon(data, size, from, rssi);
+  if (pet > 0) return pet;
+  if (!crewWanted()) return 0;
   const uint32_t now = millis();
   if (now < nextFriendMs) return 0;
   // One message every half second, taking turns.

@@ -14,6 +14,8 @@
 #include "fx/flight.h"
 #include "fx/lock.h"
 #include "fx/party.h"
+#include "fx/petlink.h"
+#include "fx/shake.h"
 #include "fx/rampage.h"
 #include "fx/timers.h"
 #include "patterns/PartyInfo.h"
@@ -147,6 +149,10 @@ class Party {
   void phoneAlert(const char* text);
 
   fx::Crew crew_;
+  fx::PetLink pets_;          // pet visits (update 8)
+  fx::ShakeMeter petShake_;   // a bump or shake, on the pet screen
+  bool petShook_ = false;
+  float petSendIn_ = 0.0f;
   bool crewRadio_ = false;
   bool radiosAllowed_ = false;
   bool phoneStarted_ = false;

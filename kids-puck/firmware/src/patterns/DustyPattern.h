@@ -3,6 +3,7 @@
 #include "fx/beat.h"
 #include "fx/critter.h"
 #include "fx/dustylife.h"
+#include "fx/petlink.h"
 #include "fx/shake.h"
 #include "os/AppKit.h"
 #include "patterns/Pattern.h"
@@ -165,4 +166,33 @@ class DustyPattern : public Pattern {
   float flutter_ = 0.0f;    // wing phase
   float wingsOpen_ = 0.0f;  // 0 folded to 1 open
   int prevX_ = -1, prevY_ = -1;
+
+  // Update 8: visits with the other kid's watch (fx/petlink.h, run by
+  // Party). A friend bubble on the left when their watch is close and on
+  // its pet screen; tapped, a picker: go visit, or send one of four
+  // stickers. Away, an empty nest (tap it to call it home); hosting, both
+  // pets side by side, and care for the guest goes back to its own watch.
+  void runVisits(const FrameInfo& frame);
+  bool visitTouch(float tx, float ty, float cx, float cy, float R, float bx, float by, float rb);
+  bool placeForVisit(float cx, float cy, float R, float* bx, float* by, float* rb);  // false: it's away
+  void drawNest(M5Canvas& c, float cx, float cy, float R, float pulse);
+  void drawVisitFront(M5Canvas& c, float cx, float cy, float R, float pulse, float by);
+  void drawOtherPet(M5Canvas& c, float x, float y, float rb, float pulse, const fx::PetBeacon& who, float lookX);
+  void drawSticker(M5Canvas& c, int which, float x, float y, float r, float k);
+  void guestAt(float cx, float cy, float R, float by, float* x, float* y, float* rb) const;
+  bool petAway() const;
+  bool hosting() const;
+  fx::PetLink* pets_ = nullptr;
+  float heartHue_ = 0.06f;  // the fur's warm heart colour (a guest has its own)
+  float hostShift_ = 0.0f;  // 0 alone to 1 moved over for a guest
+  bool picker_ = false;
+  float pickerT_ = 0.0f;
+  int stickerIn_ = -1, stickerOut_ = -1;  // a sticker arriving, or just sent
+  float stickerInT_ = 0.0f, stickerOutT_ = 0.0f;
+  char stickerFrom_[fx::kCrewNameLength + 1] = "";
+  bool friendWasHere_ = false;
+  fx::PetLink::Mine lastMine_ = fx::PetLink::Mine::Home;
+  fx::PetLink::Guest lastGuest_ = fx::PetLink::Guest::None;
+  float guestHearts_ = 0.0f;  // seconds left of hearts over a patted guest
+  float lastGuestY_ = 0.0f;
 };

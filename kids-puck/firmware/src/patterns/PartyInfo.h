@@ -6,11 +6,16 @@
 #include "fx/crew.h"
 #include "fx/flight.h"
 #include "fx/parental.h"
+#include "fx/petlink.h"
 #include "fx/party.h"
 #include "fx/rampage.h"
 #include "fx/timers.h"
 
 // Water, drinks and gifts, counted on the Tally app.
+namespace fx {
+class PetLink;
+}
+
 struct Tally {
   int water = 0, drinks = 0, given = 0, got = 0;
 };
@@ -29,6 +34,9 @@ struct InboxNote {
 // It is also where the system settings and status live (battery, Bluetooth,
 // Wi-Fi, silent, theme), which the clock, the menus and Settings show.
 struct PartyInfo {
+  // Pet visits with the other kid's watch (Kids Puck update 8): the pet
+  // screen reads it and asks it for visits, stickers and care.
+  fx::PetLink* pets = nullptr;
   // Kids Puck parental controls (update 4, app/Parental.h): why the watch is
   // resting (fx::RestReason as a number, 0 not resting), play minutes left
   // today (-1 no limit), when quiet hours end (minutes after midnight, -1

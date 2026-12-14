@@ -48,7 +48,7 @@ th { background: #fbe7f3; }
     <img src="img/baby.png"><img src="img/bubbles.png"><img src="img/words.png"><img src="img/hide.png">
     <img src="img/egg.png"><img src="img/book.png"><img src="img/numbers.png"><img src="img/sleep.png">
   </div>
-  <p class="sub">Made for Bjorn and Artemis, Christmas 2026. Update 7.<br><br>
+  <p class="sub">Made for Bjorn and Artemis, Christmas 2026. Update 8.<br><br>
   For the M5Stack StopWatch. Built on Justin Belcher's open-source Stopwatch firmware
   (github.com/jkbelcher/Stopwatch, MIT licence), by way of the Boise B14 Party Puck.</p>
 </div>
@@ -227,9 +227,48 @@ th { background: #fbe7f3; }
   <div class="foot"><span>Kids Puck guide</span><span>6</span></div>
 </div>
 
-<!-- 7 new and credits -->
+<!-- 7 visits -->
 <div class="page">
-  <h2>What's new in update 7</h2>
+  <h2>Visits between the two watches</h2>
+  <p>When the two watches are close together and both show their pet, the pets can visit each other. One flies off
+    the top of one screen and lands on the other.</p>
+  <div class="grid4">
+    <div><img class="watch" src="img/visit-friend.png"><div class="cap">The friend bubble: the other pet waving</div></div>
+    <div><img class="watch" src="img/visit-picker.png"><div class="cap">Tap it: go visit, or send a sticker</div></div>
+    <div><img class="watch" src="img/visit-guest.png"><div class="cap">A guest: both pets together</div></div>
+    <div><img class="watch" src="img/visit-nest.png"><div class="cap">Away: tap the nest to call it home</div></div>
+  </div>
+  <table style="margin-top:10px">
+    <tr><th>To do this</th><th>Do this</th></tr>
+    <tr><td>Go visit</td><td>Tap the friend bubble on the left, then the green button at the top (your pet flying over).</td></tr>
+    <tr><td>Bump to visit</td><td>Bump the two watches together, or shake both at the same moment. The pet whose turn it
+      is goes. Bump again to bring it home.</td></tr>
+    <tr><td>Send a sticker</td><td>Tap the friend bubble, then a heart, star, flower or rainbow. It floats down on the
+      other watch.</td></tr>
+    <tr><td>Look after a guest</td><td>The food, water and play buttons feed both pets, and tapping the guest pats it.
+      The guest's own watch counts all of it.</td></tr>
+    <tr><td>Call it home</td><td>Tap the empty nest.</td></tr>
+  </table>
+  <div class="box blue">A pet can never get stuck on the wrong watch. It comes home by itself after three minutes, or
+    as soon as the watches lose each other (too far apart, or one switched off). Each visit adds a best-friend heart
+    under the friend bubble.</div>
+  <p class="small">How close is close: the watches judge it from the radio signal, which bodies and pockets weaken, so it
+    is rough (a few steps apart, in the same room). The bump is the sure way. Both watches must have the same crew code
+    (they do unless you change it), and an egg or a sleeping pet stays home.</p>
+  <div class="foot"><span>Kids Puck guide</span><span>7</span></div>
+</div>
+
+<!-- 8 new and credits -->
+<div class="page">
+  <h2>What's new in update 8</h2>
+  <ul>
+    <li><b>Pet visits</b> between the two watches (page 7): a friend bubble when they're close, flying over, bump to
+      visit, looking after a guest, stickers, best-friend hearts, and always coming home.</li>
+    <li><b>The radio between watches fixed.</b> Three fixes from the Party Puck, where two watches now hear each other:
+      the watches had been throwing away every message they heard, the radio dozed, and it could wander off its
+      channel. This should also make Hot Potato between the kids' watches work.</li>
+  </ul>
+  <h3>Update 7</h3>
   <ul>
     <li><b>Settings code 1983.</b> The gear asks for the code on a number pad instead of a sum. A wrong code shakes and
       clears.</li>
@@ -238,16 +277,7 @@ th { background: #fbe7f3; }
     <li><b>A flashlight bubble</b> of its own, where the hot dog was. The hot dog is gone (and the July 4th hot dog rain
       on the clock).</li>
   </ul>
-  <h3>Update 6</h3>
-  <ul>
-    <li><b>Easier taps</b>, from the first try on a real watch, where taps near the bottom (Dusty's buttons, the word
-      answers) were hard to land. A press now counts even if the finger wobbles or slides a little, stays down a while,
-      or the touch drops out for a moment, and the bottom buttons and answers reach further.</li>
-    <li><b>Touch check</b> in Settings: tap five dots and the watch fixes how far off its touch is, then tap four
-      bubbles to try it. <b>Undo the touch fix</b> on the phone page puts it back.</li>
-    <li><b>The Banana show is gone</b> (and the secret Mega Banana with it). The Silly bubble is a hot dog now.</li>
-  </ul>
-  <p class="small">Update 5 brought Dusty's two weeks of growing up: tricks, games, a surprise a day, parties, its book,
+  <p class="small">Update 6 made taps easier near the bottom edge and added the Touch check. Update 5 brought Dusty's two weeks of growing up: tricks, games, a surprise a day, parties, its book,
     and Dusty on the phone page.</p>
   <p class="small">Every update is listed in <span class="link">kids-puck/CHANGELOG.md</span> on GitHub
     (github.com/jwinco/Noodling).</p>
@@ -264,14 +294,15 @@ th { background: #fbe7f3; }
   <h3>On a real watch</h3>
   <p>Everything here was built and tested on a computer simulator; the first real watch arrived in December 2026, and
     the touch near the bottom edge was the first thing it showed up. If something else seems off on the watch, say
-    what happened and it can be fixed the same way.</p>
+    what happened and it can be fixed the same way. Pet visits need two watches and haven't been tried on real ones
+    yet.</p>
 
   <h3>Thanks</h3>
   <p>The Kids Puck is built on <b>Justin Belcher</b>'s Stopwatch firmware (github.com/jkbelcher/Stopwatch, MIT licence):
     the app, the simulator, the drawing, the motion and sound handling, and his original light shows (Analog VU, Star
     Field, Name Plinko, Tumble, Marble Maze and more). It comes by way of the Boise B14 Party Puck, with the grown-up parts
     taken out and Dusty, sound and learning added for Bjorn and Artemis.</p>
-  <div class="foot"><span>Kids Puck guide</span><span>7</span></div>
+  <div class="foot"><span>Kids Puck guide</span><span>8</span></div>
 </div>
 
 </body></html>

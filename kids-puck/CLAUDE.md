@@ -190,6 +190,41 @@ erased).
   tap is a shooting star, dims to 45% and slows over 180 s. Not
   beat-reactive on purpose (told the owner). Crew radio sends it as 36.
 
+## Update 8: pet visits, radio fixes
+
+- The Party Puck's radio fixes (its updates 37, 38, 40) are in
+  `platform_device_party.cpp` (`keepListening`, `keepCrewChannel`, the
+  receive buffer `fx::kCrewPacketMax` = 128). Before them the kids'
+  watches could never hear each other.
+- `fx/petlink.h` (tested, `test_petlink`): `PetBeacon` (magic 'K','P',
+  its own packet next to the crew message, which is unchanged), and
+  `PetLink`: friend close by smoothed RSSI (-72 in, -80 out) and on its
+  pet screen; `visit()`, `callHome()`, `bump()` (two within 1.2 s match;
+  the pet with fewer visits goes, lower id on a tie, and never both),
+  `sendSticker`, `careForGuest`; states `Mine` (Home, Leaving, Away,
+  Returning) and `Guest` (None, Arriving, Here, Leaving), 1.6 s flights,
+  6 s for the host to take it in, 180 s visits, 8 s unheard ends one,
+  a heart per visit of 20 s ("petHearts"). `me` is this watch's pet
+  (stage, hue, asleep, canVisit), set by DustyPattern.
+- `Party` owns it (`PartyInfo::pets`), runs it every frame, sends beacons
+  every 0.3 s while active (and at once on changes), keeps the crew radio
+  on while active, and turns a shake over 1.3 g on the pet screen into
+  `bump()`.
+- `DustyPattern` (bottom of the .cpp, "visits"): `runVisits`,
+  `visitTouch`, `placeForVisit`, `drawNest`, `drawVisitFront`,
+  `drawOtherPet` (swaps in a stand-in critter and `heartHue_`; hue 0 =
+  Dusty's amber, a guest with the same hue is drawn rose). Friend bubble
+  at (-0.78 R, -0.06 R), simulator (51, 219); picker's go button
+  (233, 168), stickers at y +0.24 R; nest (233, 280); guest at +0.36 R
+  (about (316, 215)).
+- Simulator: `STOPWATCH_SIBLING=Artemis` (a second `PetLink` in
+  `platform_sim_party.cpp`), `STOPWATCH_SIBLING_EVENTS="visit@3,home@20,
+  bump@5,sticker:2@9,care:0@12,away@30"`, `STOPWATCH_SIBLING_HUE`;
+  `STOPWATCH_SHAKE=5-5.5` is this watch's bump. Works with
+  `STOPWATCH_CREW=off`.
+- Untested on two real watches: the bump threshold, the RSSI distances and
+  the frame time with two pets drawn.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -228,3 +263,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-12 | Update 5: two weeks to grow, tricks, games, surprises, book, Dusty on the phone | 22.9% | 28.8% |
 | 2026-12-14 | Update 6: easier taps, Touch check, Banana off | 22.9% | 28.8% |
 | 2026-12-14 | Update 7: code 1983, Sleepy Sheep, flashlight bubble, no hot dog | 22.9% | 28.9% |
+| 2026-12-14 | Update 8: pet visits, the Party Puck's radio fixes | 23.2% | 29.1% |
