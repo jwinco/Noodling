@@ -27,8 +27,8 @@ struct Pair {
       a.update(0.1f, aOn);
       b.update(0.1f, bOn);
       if (!radio) continue;
-      const PetBeacon ba = a.beacon("Bjorn", 2, 0, false);
-      const PetBeacon bb = b.beacon("Artemis", 2, 0, false);
+      const PetBeacon ba = a.beacon("Bjorn", 2, 0, a.me.asleep);
+      const PetBeacon bb = b.beacon("Artemis", 2, 0, b.me.asleep);
       b.hear(kA, rssi, ba);
       a.hear(kB, rssi, bb);
     }
@@ -229,6 +229,69 @@ static void test_other_families_are_ignored() {
   TEST_ASSERT_FALSE(a.friendHere());
 }
 
+// Update 9: goodnight together.
+static void test_goodnight_together() {
+  Pair p;
+  p.run(1.0f);
+  TEST_ASSERT_FALSE(p.b.friendFellAsleep());
+  p.a.me.asleep = true;
+  p.run(0.3f);
+  TEST_ASSERT_TRUE(p.b.friendFellAsleep());
+  TEST_ASSERT_FALSE(p.b.friendFellAsleep());  // once
+  p.run(2.0f);
+  TEST_ASSERT_FALSE(p.b.friendFellAsleep());
+  // Not when the other watch isn't showing its pet.
+  p.a.me.asleep = false;
+  p.run(0.3f);
+  p.bOn = false;
+  p.a.me.asleep = true;
+  p.run(0.3f);
+  TEST_ASSERT_FALSE(p.b.friendFellAsleep());
+}
+
+static void test_dance_follows_the_lower_id() {
+  Pair p;
+  p.a.me.dancing = p.b.me.dancing = true;
+  p.a.me.dancePhase = 0.25f;
+  p.b.me.dancePhase = 0.75f;
+  p.run(1.0f);
+  float ph = -1.0f;
+  const bool aLeads = idHash(kA) < idHash(kB);
+  PetLink& follower = aLeads ? p.b : p.a;
+  PetLink& leader = aLeads ? p.a : p.b;
+  TEST_ASSERT_FALSE(leader.danceLead(&ph));
+  TEST_ASSERT_TRUE(follower.danceLead(&ph));
+  TEST_ASSERT_FLOAT_WITHIN(0.05f, aLeads ? 0.25f : 0.75f, ph);
+  // Not when only one dances.
+  leader.me.dancing = false;
+  p.run(0.5f);
+  TEST_ASSERT_FALSE(follower.danceLead(&ph));
+}
+
+static void test_sheep_follow_whoever_counted_more() {
+  Pair p;
+  p.a.me.onSheep = p.b.me.onSheep = true;
+  p.a.me.sheep = 7;
+  p.a.me.sheepPhase = 0.5f;
+  p.a.me.sheepSettle = 0.4f;
+  p.b.me.sheep = 2;
+  p.run(1.0f);
+  uint16_t n = 0;
+  float ph = 0.0f, settle = 0.0f;
+  TEST_ASSERT_FALSE(p.a.sheepLead(&n, &ph, &settle));
+  TEST_ASSERT_TRUE(p.b.sheepLead(&n, &ph, &settle));
+  TEST_ASSERT_EQUAL(7, n);
+  TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.5f, ph);
+  TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.4f, settle);
+  // Sheep work across the house: no need to be close.
+  p.rssi = -88;
+  p.run(1.0f);
+  TEST_ASSERT_TRUE(p.b.sheepLead(&n, &ph, &settle));
+  p.a.me.onSheep = false;
+  p.run(0.5f);
+  TEST_ASSERT_FALSE(p.b.sheepLead(&n, &ph, &settle));
+}
+
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_beacon_round_trip);
@@ -242,5 +305,8 @@ int main() {
   RUN_TEST(test_bumps_far_apart_in_time_do_nothing);
   RUN_TEST(test_stickers_arrive_once_and_only_new_ones);
   RUN_TEST(test_other_families_are_ignored);
+  RUN_TEST(test_goodnight_together);
+  RUN_TEST(test_dance_follows_the_lower_id);
+  RUN_TEST(test_sheep_follow_whoever_counted_more);
   return UNITY_END();
 }

@@ -225,6 +225,22 @@ erased).
 - Untested on two real watches: the bump threshold, the RSSI distances and
   the frame time with two pets drawn.
 
+## Update 9: together
+
+- Pet beacon version 2 (`dancing`, `dancePhase`, `onSheep`, `sheep`,
+  `sheepPhase`, `sheepSettle`); `PetLink::me` gains the same, set by
+  DustyPattern (dancing) and SleepySheepPattern (sheep); Party clears them
+  when those aren't showing. `active()` includes `me.onSheep`.
+- `friendFellAsleep()` (both on pet screens): DustyPattern puts its pet to
+  bed. `danceLead()` (both dancing, close; the lower id leads, period
+  `kDancePeriod` 2.856 s): DustyPattern's sway clock `danceT_` eases onto
+  it; `together_` widens the sway, notes by the friend bubble.
+  `sheepLead()` (both on Sleepy Sheep, any range; more counted leads, lower
+  id on a tie): the follower copies count, phase (jumps if over 0.3 off)
+  and settling.
+- `critterSleep` caps energy at 0.9: a nap of about 12 minutes at least.
+- Simulator sibling events `sleep`, `wake`, `dance`, `still`, `sheep:N`.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -264,3 +280,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-14 | Update 6: easier taps, Touch check, Banana off | 22.9% | 28.8% |
 | 2026-12-14 | Update 7: code 1983, Sleepy Sheep, flashlight bubble, no hot dog | 22.9% | 28.9% |
 | 2026-12-14 | Update 8: pet visits, the Party Puck's radio fixes | 23.2% | 29.1% |
+| 2026-12-14 | Update 9: dance, goodnight and sheep together; rested pets nap | 23.2% | 29.1% |

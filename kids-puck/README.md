@@ -149,6 +149,7 @@ this was a Grown-ups page in the watch's Settings.)
 - The learning games, with sound: [Picture Words](previews/learn/picture-words.mp4),
   [Numbers](previews/learn/numbers.mp4) and [Copy Me](previews/learn/copy-me.mp4)
   (GIFs beside them).
+- Doing things together (update 9), with sound: [dancing, then goodnight](previews/together/dance-then-goodnight.mp4) and [the sheep counted together](previews/together/sheep-together.mp4) (GIFs beside them).
 - Pet visits (update 8), with sound: [going visiting](previews/visits/dusty-visits.mp4), [a guest comes over](previews/visits/a-guest-comes.mp4) and [a bump](previews/visits/bump.mp4) (GIFs beside them).
 - [The Touch check](previews/menus/touch-check.gif) (update 6).
 - [Sleepy Sheep](previews/bedtime/sleepy-sheep.gif) (update 7; [with its lullaby](previews/bedtime/sleepy-sheep.mp4)) and [typing the code 1983](previews/menus/code-1983.gif).
@@ -220,6 +221,15 @@ other pet, waving, with best-friend hearts under it.
   lose each other (too far apart, one switched off). Each visit adds a
   best-friend heart.
 
+**Together** (update 9):
+
+- **Dance together**: play music near both watches and the two pets sway
+  in step, the friend's pet dancing along in its bubble.
+- **Goodnight together**: put one pet to bed and the other goes to bed
+  too.
+- **Sleepy Sheep together**: with both watches on Sleepy Sheep, even in
+  different rooms, they count the same sheep.
+
 How close counts is judged from the radio signal, which bodies and pockets
 weaken, so it's rough; the bump is the sure way. Both watches need the same
 crew code (they have it unless you change it). This update also brings over
@@ -286,6 +296,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 6 (14 December 2026) | 22.9% | 28.8% |
 | 7 (14 December 2026) | 22.9% | 28.9% |
 | 8 (14 December 2026) | 23.2% | 29.1% |
+| 9 (14 December 2026) | 23.2% | 29.1% |
 
 ## For builders
 

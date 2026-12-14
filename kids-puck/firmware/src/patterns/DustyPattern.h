@@ -195,4 +195,9 @@ class DustyPattern : public Pattern {
   fx::PetLink::Guest lastGuest_ = fx::PetLink::Guest::None;
   float guestHearts_ = 0.0f;  // seconds left of hearts over a patted guest
   float lastGuestY_ = 0.0f;
+  // Update 9: dancing in step with the friend's pet (a shared sway clock,
+  // radians), and whether both are dancing together just now.
+  float danceT_ = 0.0f;
+  bool music_ = false;
+  bool together_ = false;
 };

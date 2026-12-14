@@ -379,6 +379,8 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   // Pet visits (update 8): a hard bump or shake on the pet screen counts,
   // once, until it settles.
   const bool onPet = patternIndex == kDustyApp;
+  if (!onPet) pets_.me.dancing = false;
+  if (patternIndex != kSleepySheepApp) pets_.me.onSheep = false;
   pets_.update(dt, onPet);
   if (onPet) {
     const float s = petShake_.update(dt, gravity);

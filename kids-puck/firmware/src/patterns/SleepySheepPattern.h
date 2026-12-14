@@ -29,4 +29,6 @@ class SleepySheepPattern : public Pattern {
   float shootT_ = -1.0f;  // seconds into a shooting star, or below 0
   float shootX_ = 0.0f, shootY_ = 0.0f;
   bool wasDown_ = true;
+  bool together_ = false;  // the other kid's watch is counting too (update 9)
+  char friendName_[16] = "";
 };

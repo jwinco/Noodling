@@ -525,6 +525,8 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     reaction_ = 0.0f;
   }
   runLife(frame);
+  music_ = music;
+  danceT_ += dt * 2.2f;
   runVisits(frame);
   int64_t now = 0;
   lastEpoch = platform::clockNow(&now) ? now : 0;
@@ -659,7 +661,8 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     // A steady sway while there's music, a hop while greeting; the beat
     // squashes it and lifts its light.
     const bool asleep = critter.asleep;
-    if (music && !asleep) bx += std::sin(time_ * 2.2f) * rb * 0.1f;
+    // (danceT_: a sway clock kept in step with the friend's pet, update 9.)
+    if (music && !asleep) bx += std::sin(danceT_) * rb * (together_ ? 0.14f : 0.1f);
     bx += std::sin(time_ * 31.0f) * rb * 0.05f * wobble_;
     if (greet_ > 0.0f) by -= std::fabs(std::sin(time_ * 7.0f)) * rb * 0.25f;
     by += rb * (asleep || doze_ > 0.5f ? 0.12f : 0.0f) + std::sin(time_ * 1.7f) * rb * 0.02f;
@@ -2074,6 +2077,33 @@ void DustyPattern::runVisits(const FrameInfo& frame) {
   }
   if (pets_->bumped()) wobble_ = 1.0f;
 
+  // Goodnight together (update 9): the friend's pet went to bed, so this one
+  // yawns and goes too.
+  if (pets_->friendFellAsleep() && critter.hatched && !critter.asleep && mine == Mine::Home) {
+    act_ = Act::None;
+    prop_ = Prop::None;
+    react(fx::critterSleep(critter));
+    std::snprintf(reactText, sizeof(reactText), "night night, %s!", friendName);
+  }
+  // Dancing in step (update 9): both dancing, close by; the watch with the
+  // lower id keeps time and the other eases its sway onto it.
+  const bool dancing = music_ && critter.hatched && !critter.asleep && doze_ < 0.5f && mine == Mine::Home;
+  pets_->me.dancing = dancing;
+  pets_->me.dancePhase = danceT_ / kTwoPi;
+  float lead = 0.0f;
+  if (pets_->danceLead(&lead)) {
+    float d = lead - danceT_ / kTwoPi;
+    d -= std::floor(d + 0.5f);
+    danceT_ += d * kTwoPi * std::fmin(1.0f, dt_ * 3.0f);
+  }
+  const bool together = dancing && pets_->friendHere() && pets_->friendWatch().last.dancing;
+  if (together && !together_) {
+    std::snprintf(reactText, sizeof(reactText), "dancing with %s!", friendName);
+    reaction_ = kReactFor;
+    last_ = fx::CritterReaction::None;
+  }
+  together_ = together;
+
   // The friend's watch has come close: a little hello.
   const bool friendHere = pets_->friendHere() && critter.hatched;
   if (friendHere && !friendWasHere_ && mine == Mine::Home && guest == Guest::None && !sound::busy()) {
@@ -2237,6 +2267,7 @@ void DustyPattern::drawVisitFront(M5Canvas& c, float cx, float cy, float R, floa
     float gx, gy, grb;
     guestAt(cx, cy, R, by, &gx, &gy, &grb);
     const fx::PetBeacon& g = pets_->guestInfo();
+    if (g.dancing && pets_->guest() == Guest::Here) gx += std::sin(danceT_) * grb * 0.12f;  // in step with its host
     drawOtherPet(c, gx, gy, grb, pulse, g, -0.7f);
     if (g.owner[0] != '\0' && pets_->guest() == Guest::Here) {
       char line[24];
@@ -2257,7 +2288,14 @@ void DustyPattern::drawVisitFront(M5Canvas& c, float cx, float cy, float R, floa
     const float bounce = 1.0f + 0.05f * std::sin(time_ * 4.0f);
     fastdraw::circle(c, fx0, fy0, fr * bounce + 3.0f, os::hsv(0.93f, 0.5f, 0.75f));
     fastdraw::circle(c, fx0, fy0, fr * bounce, os::hsv(0.62f, 0.45f, 0.25f));
-    drawOtherPet(c, fx0, fy0 + fr * 0.05f, fr * 0.48f, pulse, pets_->friendWatch().last, 0.6f);
+    const fx::PetBeacon& fw = pets_->friendWatch().last;
+    const float sway = fw.dancing ? std::sin(together_ ? danceT_ : (fw.dancePhase / 256.0f) * kTwoPi) * fr * 0.12f : 0.0f;
+    drawOtherPet(c, fx0 + sway, fy0 + fr * 0.05f, fr * 0.48f, pulse, fw, 0.6f);
+    if (together_) {
+      // Notes floating up between the two dancers.
+      const float k = std::fmod(time_ * 0.7f, 1.0f);
+      dustyprops::note(c, fx0 + fr * 1.1f, fy0 - fr * (0.2f + k * 1.4f), R * 0.05f, 0.33f, 1.0f - k);
+    }
     const int hearts = pets_->hearts() < 5 ? pets_->hearts() : 5;
     for (int i = 0; i < hearts; ++i) {
       dustyprops::heart(c, fx0 + (i - (hearts - 1) * 0.5f) * R * 0.065f, fy0 + fr + R * 0.07f, R * 0.035f, 0.97f, 1.0f);

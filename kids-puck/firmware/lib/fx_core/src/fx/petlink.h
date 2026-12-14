@@ -53,10 +53,17 @@ struct PetBeacon {
   uint8_t gift = 0;                     // the last one
   uint32_t giftTo = 0;
   uint8_t hearts = 0;                   // best-friend hearts
+  // Update 9: doing things together.
+  bool dancing = false;                 // its pet is dancing
+  uint8_t dancePhase = 0;               // where in its sway, 0 to 255 for 0 to 1
+  bool onSheep = false;                 // Sleepy Sheep is showing
+  uint16_t sheep = 0;                   // sheep counted
+  uint8_t sheepPhase = 0;               // the sheep crossing now, 0 to 255
+  uint8_t sheepSettle = 0;              // how far it has settled (dimmed), 0 to 255
 };
 
 constexpr size_t kPetBeaconSize = 2 + 1 + 4 + kCrewNameLength + 1 + 1 + 1 + 1 + 4 + 2 + 4 + 2 + kPetCareKinds + 2 +
-                                  2 + 2 + 1 + 4 + 1;
+                                  2 + 2 + 1 + 4 + 1 + 1 + 2 + 1 + 1;
 static_assert(kPetBeaconSize <= kCrewPacketMax, "a pet beacon must fit the receive buffers");
 
 // Writes `b` into `out`; returns the bytes written, or 0 if `size` is too small.
@@ -79,6 +86,7 @@ class PetLink {
   static constexpr float kHeartAfter = 20.0f;  // a visit at least this long earns a heart
   static constexpr float kBumpWindow = 1.2f;   // two bumps this close together are one
   static constexpr float kBumpRest = 2.0f;     // no new bump for this long after one
+  static constexpr float kDancePeriod = 2.856f;  // seconds per sway (Dusty's 2.2 radians a second)
 
   enum class Mine : uint8_t { Home, Leaving, Away, Returning };
   enum class Guest : uint8_t { None, Arriving, Here, Leaving };
@@ -101,6 +109,15 @@ class PetLink {
     uint8_t hue = 0;
     bool asleep = false;
     bool canVisit = true;  // hatched and awake: an egg or a sleeper stays home
+    // Update 9. Dancing, and where in its sway (0 to 1), set by the pet
+    // screen; Sleepy Sheep's count, the sheep crossing (0 to 1) and how far
+    // it has settled (0 to 1), set by Sleepy Sheep. The app clears what isn't
+    // showing.
+    bool dancing = false;
+    float dancePhase = 0.0f;
+    bool onSheep = false;
+    uint16_t sheep = 0;
+    float sheepPhase = 0.0f, sheepSettle = 0.0f;
   } me;
 
   // Each frame. `onPet`: the pet screen is showing.
@@ -146,6 +163,16 @@ class PetLink {
   // One-shot news, each true once: a sticker arrived (which), the friend
   // cared for my pet at their place (what kind), two bumps matched.
   bool stickerArrived(int* which);
+  // Goodnight together (update 9): the friend's pet was just put to bed.
+  // Only while both watches show their pets.
+  bool friendFellAsleep();
+  // The sway to dance in step with (update 9): true, with the friend's phase
+  // (0 to 1), while both dance close by and the friend leads (lower id).
+  bool danceLead(float* phase) const;
+  // Sleepy Sheep in step (update 9): true, with the friend's count, sheep
+  // phase and settling, while both show it and the friend leads (more
+  // sheep counted, or the lower id on a tie). Anywhere in radio range.
+  bool sheepLead(uint16_t* sheep, float* phase, float* settle) const;
   bool caredFor(int* kind);
   bool bumped();
 
@@ -198,6 +225,7 @@ class PetLink {
   bool giftsKnown_ = false;
   int arrived_ = -1;
   int cared_ = -1;
+  bool fellAsleep_ = false;
   bool sendNow_ = false;
 };
 

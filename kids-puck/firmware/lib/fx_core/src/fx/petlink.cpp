@@ -11,7 +11,7 @@ namespace {
 // other's packets away.
 constexpr uint8_t kMagic0 = 'K';
 constexpr uint8_t kMagic1 = 'P';
-constexpr uint8_t kVersion = 1;
+constexpr uint8_t kVersion = 2;  // 2: update 9's dancing and sheep
 
 void put16(uint8_t*& p, uint16_t v) {
   *p++ = static_cast<uint8_t>(v);
@@ -44,7 +44,7 @@ size_t encodePet(const PetBeacon& b, uint8_t* out, size_t size) {
   *p++ = b.kind;
   *p++ = b.stage;
   *p++ = b.hue;
-  *p++ = static_cast<uint8_t>((b.onPet ? 1 : 0) | (b.asleep ? 2 : 0));
+  *p++ = static_cast<uint8_t>((b.onPet ? 1 : 0) | (b.asleep ? 2 : 0) | (b.dancing ? 4 : 0) | (b.onSheep ? 8 : 0));
   put32(p, b.visitTo);
   put16(p, b.visits);
   put32(p, b.hosting);
@@ -56,6 +56,10 @@ size_t encodePet(const PetBeacon& b, uint8_t* out, size_t size) {
   *p++ = b.gift;
   put32(p, b.giftTo);
   *p++ = b.hearts;
+  *p++ = b.dancePhase;
+  put16(p, b.sheep);
+  *p++ = b.sheepPhase;
+  *p++ = b.sheepSettle;
   return static_cast<size_t>(p - out);
 }
 
@@ -75,6 +79,8 @@ bool decodePet(const uint8_t* data, size_t size, PetBeacon* b) {
   const uint8_t flags = *p++;
   r.onPet = (flags & 1) != 0;
   r.asleep = (flags & 2) != 0;
+  r.dancing = (flags & 4) != 0;
+  r.onSheep = (flags & 8) != 0;
   r.visitTo = get32(p);
   r.visits = get16(p);
   r.hosting = get32(p);
@@ -86,6 +92,10 @@ bool decodePet(const uint8_t* data, size_t size, PetBeacon* b) {
   r.gift = *p++;
   r.giftTo = get32(p);
   r.hearts = *p++;
+  r.dancePhase = *p++;
+  r.sheep = get16(p);
+  r.sheepPhase = *p++;
+  r.sheepSettle = *p++;
   *b = r;
   return true;
 }
@@ -195,6 +205,8 @@ void PetLink::hear(const uint8_t from[6], int rssi, const PetBeacon& b) {
     friend_.rssi += (static_cast<float>(rssi) - friend_.rssi) * 0.3f;
   }
   friend_.close = friend_.close ? friend_.rssi > kFar : friend_.rssi > kNear;
+  // Goodnight together: its pet just went to bed, and both pets are showing.
+  if (same && !friend_.last.asleep && b.asleep && b.onPet && onPet_) fellAsleep_ = true;
   friend_.sinceHeard = 0.0f;
   friend_.last = b;
 
@@ -350,6 +362,17 @@ PetBeacon PetLink::beacon(const char* owner, uint8_t stage, uint8_t hue, bool as
   b.gift = gift_;
   b.giftTo = friend_.hash;
   b.hearts = hearts_;
+  const auto byte = [](float v) {
+    v -= std::floor(v);
+    return static_cast<uint8_t>(static_cast<int>(v * 256.0f) & 255);
+  };
+  b.dancing = onPet_ && me.dancing;
+  b.dancePhase = byte(me.dancePhase);
+  b.onSheep = me.onSheep;
+  b.sheep = me.sheep;
+  b.sheepPhase = byte(me.sheepPhase);
+  const float settle = me.sheepSettle < 0.0f ? 0.0f : (me.sheepSettle > 1.0f ? 1.0f : me.sheepSettle);
+  b.sheepSettle = static_cast<uint8_t>(settle * 255.0f);
   return b;
 }
 
@@ -359,7 +382,31 @@ bool PetLink::sendNow() {
   return s;
 }
 
-bool PetLink::active() const { return onPet_ || mine_ != Mine::Home || guest_ != Guest::None; }
+bool PetLink::active() const { return onPet_ || me.onSheep || mine_ != Mine::Home || guest_ != Guest::None; }
+
+bool PetLink::friendFellAsleep() {
+  const bool f = fellAsleep_;
+  fellAsleep_ = false;
+  return f;
+}
+
+bool PetLink::danceLead(float* phase) const {
+  if (!friendHere() || !friend_.last.dancing || !me.dancing || friend_.sinceHeard > 1.0f) return false;
+  if (friend_.hash > myHash_) return false;  // this watch leads
+  *phase = friend_.last.dancePhase / 256.0f + friend_.sinceHeard / kDancePeriod;
+  *phase -= std::floor(*phase);
+  return true;
+}
+
+bool PetLink::sheepLead(uint16_t* sheep, float* phase, float* settle) const {
+  if (!friend_.known || friend_.sinceHeard > 1.5f || !friend_.last.onSheep || !me.onSheep) return false;
+  const PetBeacon& f = friend_.last;
+  if (f.sheep < me.sheep || (f.sheep == me.sheep && friend_.hash > myHash_)) return false;  // this watch leads
+  *sheep = f.sheep;
+  *phase = f.sheepPhase / 256.0f;
+  *settle = f.sheepSettle / 255.0f;
+  return true;
+}
 
 bool PetLink::heartsChanged() {
   const bool c = heartsChanged_;

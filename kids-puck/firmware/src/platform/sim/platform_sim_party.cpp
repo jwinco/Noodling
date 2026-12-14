@@ -121,7 +121,10 @@ void mollyEvents(float t, fx::CrewMessage* m) {
 // send its pet over, call it home, feel a bump (shake this watch at the same
 // time with STOPWATCH_SHAKE=12-12.5 to match it), send a sticker (0 heart,
 // 1 star, 2 flower, 3 rainbow), feed (0), water (1), play with (2) or pat
-// (3) this watch's pet while it visits, and walk out of range.
+// (3) this watch's pet while it visits, and walk out of range. Update 9:
+// "sleep@t" puts its pet to bed ("wake@t" wakes it), "dance@t" has it
+// dance ("still@t" stops), "sheep:12@t" has it on Sleepy Sheep with 12
+// counted, a sheep every 5 seconds.
 // STOPWATCH_SIBLING_HUE=<0-255> colours its pet.
 const uint8_t kSiblingId[6] = {0x02, 0, 0, 0, 0, 0x42};
 const uint8_t kSimMe[6] = {0x02, 0, 0, 0, 0, 0x99};
@@ -153,6 +156,14 @@ void siblingEvents(float t) {
       if (std::strcmp(kind, "sticker") == 0) sibling.sendSticker(value);
       if (std::strcmp(kind, "care") == 0) sibling.careForGuest(value);
       if (std::strcmp(kind, "away") == 0) siblingAway = true;
+      if (std::strcmp(kind, "sleep") == 0) sibling.me.asleep = true;
+      if (std::strcmp(kind, "wake") == 0) sibling.me.asleep = false;
+      if (std::strcmp(kind, "dance") == 0) sibling.me.dancing = true;
+      if (std::strcmp(kind, "still") == 0) sibling.me.dancing = false;
+      if (std::strcmp(kind, "sheep") == 0) {
+        sibling.me.onSheep = true;
+        sibling.me.sheep = static_cast<uint16_t>(value);
+      }
     }
     p = std::strchr(p, ',');
     if (p != nullptr) ++p;
@@ -172,13 +183,24 @@ size_t siblingBeacon(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
     siblingReady = true;
     siblingLastMs = now;
   }
-  sibling.update((now - siblingLastMs) * 0.001f, true);
+  const float dt = (now - siblingLastMs) * 0.001f;
+  sibling.update(dt, true);
   siblingLastMs = now;
+  if (sibling.me.dancing) sibling.me.dancePhase = std::fmod(sibling.me.dancePhase + dt / fx::PetLink::kDancePeriod, 1.0f);
+  if (sibling.me.onSheep) {
+    sibling.me.sheepPhase += dt / 5.0f;
+    if (sibling.me.sheepPhase >= 1.0f) sibling.me.sheepPhase -= 1.0f;
+    const bool past = sibling.me.sheepPhase > 0.67f;
+    static bool wasPast = false;
+    if (past && !wasPast) ++sibling.me.sheep;
+    wasPast = past;
+    sibling.me.sheepSettle = std::fmin(1.0f, sibling.me.sheepSettle + dt / 180.0f);
+  }
   siblingEvents(now * 0.001f);
   if (siblingAway) return 0;
   if (now < siblingNextMs && !sibling.sendNow()) return 0;
   siblingNextMs = now + 300;
-  const fx::PetBeacon b = sibling.beacon(name, sibling.me.stage, sibling.me.hue, false);
+  const fx::PetBeacon b = sibling.beacon(name, sibling.me.stage, sibling.me.hue, sibling.me.asleep);
   std::memcpy(from, kSiblingId, 6);
   *rssi = -48;
   return fx::encodePet(b, data, size);

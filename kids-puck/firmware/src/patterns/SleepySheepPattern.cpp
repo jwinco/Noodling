@@ -4,6 +4,8 @@
 #include <cstdio>
 
 #include "app/Sound.h"
+#include "fx/petlink.h"
+#include "patterns/PartyInfo.h"
 #include "os/AppKit.h"
 #include "patterns/DustyProps.h"
 #include "patterns/fastdraw.h"
@@ -72,6 +74,30 @@ void SleepySheepPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   time_ += dt;
   const float cx = canvas.width() * 0.5f, cy = canvas.height() * 0.5f;
   const float R = cx < cy ? cx : cy;
+  // Counting in step with the other kid's watch (update 9): whichever has
+  // counted more keeps the count, and the other follows its sheep.
+  fx::PetLink* pets = frame.party != nullptr ? frame.party->pets : nullptr;
+  together_ = false;
+  if (pets != nullptr) {
+    uint16_t n = 0;
+    float phase = 0.0f, settle = 0.0f;
+    if (pets->sheepLead(&n, &phase, &settle)) {
+      count_ = n;
+      float d = phase - sheepT_;
+      d -= std::floor(d + 0.5f);
+      if (std::fabs(d) > 0.3f) {
+        sheepT_ = phase;  // far off (just opened): jump to it
+      } else {
+        sheepT_ += d * std::fmin(1.0f, dt * 3.0f);
+      }
+      if (sheepT_ < 0.0f) sheepT_ += 1.0f;
+      counted_ = sheepT_ > 0.67f;  // already past the fence: counted on the leading watch
+      if (settle * kDimOver > time_) time_ = settle * kDimOver;
+    }
+    const fx::PetLink::Friend& f = pets->friendWatch();
+    together_ = f.known && f.sinceHeard < 1.5f && f.last.onSheep;
+    if (together_) std::snprintf(friendName_, sizeof(friendName_), "%s", f.last.owner);
+  }
   // Settling down: dimmer and slower over the first three minutes.
   const float settle = std::fmin(1.0f, time_ / kDimOver);
   const float dim = 1.0f - 0.55f * settle;
@@ -158,5 +184,16 @@ void SleepySheepPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (!counted_ && x > cx + jumpHalf) {
     counted_ = true;
     ++count_;
+  }
+  if (pets != nullptr) {
+    pets->me.onSheep = true;
+    pets->me.sheep = static_cast<uint16_t>(count_);
+    pets->me.sheepPhase = sheepT_;
+    pets->me.sheepSettle = settle;
+  }
+  if (together_) {
+    char line[40];
+    std::snprintf(line, sizeof(line), "counting with %s", friendName_[0] != '\0' ? friendName_ : "a friend");
+    os::text(canvas, &fonts::FreeSans9pt7b, hsvDim(0.6f, 0.3f, 0.75f, dim), line, cx, cy + R * 0.68f);
   }
 }

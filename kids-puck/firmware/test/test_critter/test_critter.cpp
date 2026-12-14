@@ -101,6 +101,18 @@ static void test_sleep_restores_it_and_it_wakes_itself() {
   TEST_ASSERT_TRUE(c.energy > 0.95f);
 }
 
+// Update 9: put to bed fully rested, it still naps a while (it used to wake
+// the same moment).
+static void test_a_rested_pet_still_naps() {
+  Critter c = hatched();
+  c.energy = 1.0f;
+  critterSleep(c);
+  critterPass(c, 60.0f);
+  TEST_ASSERT_TRUE(c.asleep);
+  critterPass(c, 3600.0f);
+  TEST_ASSERT_FALSE(c.asleep);
+}
+
 static void test_feeding_it_asleep_wakes_it_cross() {
   Critter c = hatched();
   critterSleep(c);
@@ -206,6 +218,7 @@ int main(int, char**) {
   RUN_TEST(test_stroking_never_bites);
   RUN_TEST(test_it_never_dies);
   RUN_TEST(test_sleep_restores_it_and_it_wakes_itself);
+  RUN_TEST(test_a_rested_pet_still_naps);
   RUN_TEST(test_feeding_it_asleep_wakes_it_cross);
   RUN_TEST(test_it_refuses_food_when_full);
   RUN_TEST(test_it_never_bites_and_sometimes_giggles);

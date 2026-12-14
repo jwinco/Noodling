@@ -4,6 +4,39 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 9 - 14 December 2026: dancing together, goodnight together, sheep counted together
+
+From the owner, who picked the ideas: "The sleep, the dance, the gifts"
+(the gifts, the stickers, came in update 8).
+
+**New**
+- **Dancing together.** When both pets dance to music with the watches
+  close by, they sway in step: one watch keeps time and the other eases
+  onto it. They sway a little wider together, the friend's pet in the
+  friend bubble dances along with music notes floating up, and Dusty says
+  "dancing with Artemis!". A visiting guest dances in step with its host.
+- **Goodnight together.** Put one pet to bed while both watches show their
+  pets, and the other one yawns and goes to bed too: "night night,
+  Artemis!", the lullaby, the quilt and the stars.
+- **Sleepy Sheep counted together.** With both watches on Sleepy Sheep
+  (anywhere in radio range, other rooms too), they count the same sheep:
+  whichever has counted more keeps the count, and the other follows its
+  sheep, the dimming and the slowing down. "counting with Artemis" shows
+  at the bottom of the hill.
+- The pet beacon carries the dance and the sheep (its version 2, so both
+  watches need update 9 to visit). Tested (3 more tests); the simulator's
+  pretend sibling can now `sleep`, `wake`, `dance`, `still` and `sheep:N`.
+
+**Fixed**
+- A pet put to bed with full energy woke the same moment (with the moon
+  button too). Going to bed now always means a nap of at least about 12
+  minutes. Tested.
+
+**Changed**
+- Previews: `previews/together/dance-then-goodnight` and
+  `sheep-together` (MP4 with sound, and GIF).
+- The guide's visits page has a "Together" part.
+
 ## Update 8 - 14 December 2026: pet visits, and the radio between watches fixed
 
 From the owner: "when linked and within a distance an interact button to

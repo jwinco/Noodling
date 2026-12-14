@@ -207,6 +207,9 @@ CritterReaction critterSleep(Critter& c) {
     return CritterReaction::Grumpy;
   }
   c.asleep = true;
+  // Kids Puck update 9: rested or not, it naps at least a little (about 12
+  // minutes). Before, a pet put to bed with full energy woke the same moment.
+  if (c.energy > 0.9f) c.energy = 0.9f;
   return CritterReaction::Snore;
 }
 
