@@ -3,6 +3,18 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-14
+- Magnet holder from the owner's wrist case (`hardware/wristcase-magnet/`).
+  manifold3d said the solid was fine, yet the STL came back leaky: where a
+  trim cylinder grazes the case's rounded top edge, vertices a few microns
+  apart get welded on reload. Trimming only where the lugs were (|y| > 17,
+  below z 10) fixed it. Always reload the STL and check watertight. Also
+  caught a paper-thin floor left inside the ring by a bore that stopped at
+  z 0: probe solid/empty at points, don't trust pictures alone.
+- Two 1.26 in (32 mm) magnets don't fit side by side under a 52 mm watch;
+  stacking two is the stronger option. Small magnets lose pull across a
+  cloth gap faster than one big one.
+
 ## 2026-12-12
 - Update 50: the Kids Puck session had already solved small-screen care
   buttons for children (bigger tap areas than the drawing, always shown,

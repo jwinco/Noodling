@@ -19,6 +19,13 @@ photos: nobody has the watch in hand yet. The watch is drawn to M5Stack's
 own measurements, and the base and backer are the real print files in this
 folder.
 
+**New (December 2026): a snap-in holder.** [wristcase-magnet/](wristcase-magnet/)
+turns the "M5Stack StopWatch wrist watch case" from Printables into a magnet
+holder the watch clicks into, with versions for these 2 in magnets and for
+cheaper 1.26 in x 1/8 in ones (about $2.50 a Puck instead of $22). The
+smaller magnets are the kind Justin found too weak, so try them on the
+clothes you'll wear before relying on them.
+
 ## The watch
 
 **M5Stack StopWatch, SKU C152**, about US$45 (December 2026).

@@ -293,6 +293,16 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   M5Stack's own product photos are linked, not copied. M5Stack's docs need
   `docs.m5stack.com` and `m5stack-doc.oss-cn-shenzhen.aliyuncs.com`, allowed
   on the "Noodling (M5Stack docs)" cloud environment.
+  `hardware/wristcase-magnet/` (December 2026, the owner's upload): the
+  "M5Stack StopWatch wrist watch case" from Printables (model 1931426, its
+  maker credited; licence unchecked, printables.com is blocked here, and
+  its original STL is not in the repo) turned into a snap-in magnet holder:
+  lugs cut off, speaker vent at +x (the watch's top in that file), cups to
+  match. Versions for 2 in magnets and for 1.26 in x 1/8 in N52 (32 mm,
+  the owner bought the BY JMY 20-pack on Amazon), one or two stacked.
+  Two 32 mm discs don't fit side by side under the watch. Scripts write the
+  STLs from the original case file; check watertight after export (the
+  case's rounded top edge leaves slivers if trimmed all round).
 - **Santa Rampage** (update 19, December 2026): Boise's costumed bar crawl
   the owner's crew puts on each December, ending at the Hot Santa Rave they
   host (Shrine Social Club basement; a fundraiser for the Idaho Burners

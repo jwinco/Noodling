@@ -14,7 +14,9 @@ Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stop
 thick, 39 g) in a 3D-printed base with a 2 inch neodymium magnet under it; a
 second magnet inside your shirt or jacket holds it on through the cloth. [hardware/](hardware/) has the links to buy
 the watch, M5Stack's photos and size drawing, renderings of the finished
-Puck, and the print files for the base.
+Puck, and the print files for the base, plus a snap-in magnet holder made
+from a wrist case on Printables, for 2 in or cheaper 1.26 in magnets
+([hardware/wristcase-magnet/](hardware/wristcase-magnet/)).
 
 **For friends:** the illustrated guide, [Party-Puck-Guide.pdf](Party-Puck-Guide.pdf),
 covers every feature with screenshots and how to set it up.
