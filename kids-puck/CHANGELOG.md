@@ -4,6 +4,40 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 7 - 14 December 2026: Settings code 1983, Sleepy Sheep, a flashlight bubble, no hot dog
+
+From the owner: "Just make the settings code 1983. I think no to hot dog as
+well. And bedtime just goes to flashlights - just do a flashlight button and
+make the bedtime something more bedtime ish."
+
+**New**
+- **Settings code 1983.** The gear opens a number pad (1 to 9, rub out, 0)
+  with four dots; 1983 opens Settings, a wrong code shakes and clears. A
+  goes back to the pictures.
+- **Sleepy Sheep** (pattern 98), first in Bedtime: a night sky with the
+  moon and twinkling stars over a dark blue hill and a little fence. One
+  fluffy sheep at a time trots up and hops the fence, and a big number
+  counts them. A lullaby plays when it opens, a tap sends a shooting star,
+  and over three minutes it slowly dims and the sheep slow down. It does
+  not follow the music's beat, on purpose (it's for going to sleep).
+- **A Flashlight bubble** with a flashlight picture, opening the night
+  light straight away.
+
+**Changed**
+- Bedtime is Sleepy Sheep and Breathe (the flashlight moved to its own
+  bubble).
+- The install page says Settings asks for the grown-ups' code.
+- The guide: update 7 page, the picture table, the code.
+- Previews: `previews/bedtime/sleepy-sheep` (MP4 with the lullaby, GIF),
+  `previews/menus/code-1983`, a new `picture-home` (the update 6 one is in
+  `previews/menus/update-6/`).
+
+**Fixed**
+- Nothing broken this time; the hot dog is gone by request: the Hot Dog
+  show (28), its Silly bubble (the Flashlight bubble sits in its place so
+  saved menu choices still line up) and the July 4th hot dog rain on the
+  clock.
+
 ## Update 6 - 14 December 2026: easier taps near the bottom, a Touch check, the Banana off
 
 From the owner's first try on a real watch.

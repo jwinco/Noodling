@@ -14,6 +14,7 @@
 #include "fx/name.h"
 #include "fx/tap.h"
 #include "fx/touchfix.h"
+#include "os/CodePad.h"
 #include "os/MenuScreen.h"
 #include "os/PictureHome.h"
 #include "os/Welcome.h"
@@ -165,7 +166,7 @@ class App {
   int homeCats_[32] = {};      // the categories home lists, in order
   int homeCount_ = 0;
   // The grown-ups check (update 3): a sum, and which row holds its answer.
-  int gateA_ = 7, gateB_ = 8, gateRow_ = 0;
+  CodePad codePad_;  // update 7: the grown-ups' code before Settings
   bool hidden(int category) const;
   int homeRowOf(int category) const;
   bool brightnessFromMenu_ = false;

@@ -150,7 +150,8 @@ this was a Grown-ups page in the watch's Settings.)
   [Numbers](previews/learn/numbers.mp4) and [Copy Me](previews/learn/copy-me.mp4)
   (GIFs beside them).
 - [The Touch check](previews/menus/touch-check.gif) (update 6).
-- [The picture menu](previews/menus/picture-home.gif) (the [update 5 one](previews/menus/update-5/picture-home.gif) had the banana), [the clock](previews/menus/kids-clock.gif)
+- [Sleepy Sheep](previews/bedtime/sleepy-sheep.gif) (update 7; [with its lullaby](previews/bedtime/sleepy-sheep.mp4)) and [typing the code 1983](previews/menus/code-1983.gif).
+- [The picture menu](previews/menus/picture-home.gif) (the [update 6 one](previews/menus/update-6/picture-home.gif) had the hot dog, the [update 5 one](previews/menus/update-5/picture-home.gif) the banana), [the clock](previews/menus/kids-clock.gif)
   and [the resting screen](previews/menus/resting.gif).
 - [The grown-ups check](previews/menus/update-3/grown-ups-check.png), and
   the old [Grown-ups page](previews/menus/update-4/grown-ups-page.png)
@@ -178,14 +179,23 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 | Tree | **Christmas** | Snow Globe, Light Strand, Disco Ornament, Candy Cane, Yule Log, Ugly Sweater, Santa's Belly, Reindeer Stampede, Unwrap, New Year countdown |
 | Music note | **Dance Party** | The light shows that dance to music, and Justin's originals |
 | Flower | **Pretty Lights** | Rose Bloom, Triple Moon, Healing Aura, Golden Spiral, Fireflies, Bees, Mood Ring |
-| Hot dog | **Silly** | Hot Dog (the peeling Banana was taken off in update 6) |
-| Moon | **Bedtime** | Flashlight (a night light) and Breathe |
+| Flashlight | **Flashlight** | A night light (white or red); since update 7 it has a bubble of its own |
+| Moon | **Bedtime** | Sleepy Sheep (counting sheep to a lullaby) and Breathe |
 | Stopwatch | **Grown-ups** | Timers, Stopwatch, If Lost |
-| Gear | **Settings** | Behind a grown-ups' sum. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); **Touch check** (see below) |
+| Gear | **Settings** | Behind the grown-ups' code, **1983**. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); **Touch check** (see below) |
 
-The learning games, the clock and the resting screen don't follow the
-music's beat (everything else does): they're for thinking, and they make
-their own sounds.
+The learning games, the clock, the resting screen and Sleepy Sheep don't
+follow the music's beat (everything else does): they're for thinking or
+sleeping, and they make their own sounds.
+
+**Sleepy Sheep** (update 7): a calm night sky with the moon and twinkling
+stars. One fluffy sheep at a time trots up and hops a little fence, and a
+big number counts them. A lullaby plays when it opens, a tap sends a
+shooting star, and over three minutes it slowly gets dimmer and the sheep
+slow down.
+
+The hot dog is gone since update 7 (the July 4th hot dog rain on the clock
+with it).
 
 The secret Mega Banana (B B A A B A on the clock) is off since update 6,
 with the Banana show.
@@ -196,7 +206,7 @@ Since update 6 the watch is more forgiving: a press counts even if the
 finger wobbles, slides a little, stays down a while, or the touch drops out
 for a moment (all of which happen near the bottom edge), and the buttons at
 the bottom reach further. If taps still miss, open **Settings** (the gear;
-answer the sum), choose **Touch check** (near the bottom of the list) and
+type 1983), choose **Touch check** (near the bottom of the list) and
 tap the five dots as they appear: middle, top, right, bottom, left. The
 watch works out how far off its touch is, fixes it, and says which dot was
 furthest off ("bottom was 40 px off"). Then tap the four bubbles to try
@@ -248,6 +258,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 4 (11 December 2026) | 22.9% | 28.6% |
 | 5 (12 December 2026) | 22.9% | 28.8% |
 | 6 (14 December 2026) | 22.9% | 28.8% |
+| 7 (14 December 2026) | 22.9% | 28.9% |
 
 ## For builders
 

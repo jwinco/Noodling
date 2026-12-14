@@ -60,7 +60,7 @@ PictureHome::Icon homeIcon(const char* name) {
       {"Dusty", PictureHome::Moth},        {"Learn", PictureHome::Learn},
       {"Games", PictureHome::Games},       {"Christmas", PictureHome::Tree},
       {"Dance Party", PictureHome::Note},  {"Pretty Lights", PictureHome::Flower},
-      {"Silly", PictureHome::HotDog},      {"Bedtime", PictureHome::Moon},
+      {"Flashlight", PictureHome::Torch}, {"Bedtime", PictureHome::Moon},
       {"Grown-ups", PictureHome::Timer},
   };
   for (const Pair& p : kIcons) {
@@ -79,7 +79,6 @@ enum FeatureRow {
   kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatSounds, kFeatLoud, kFeatNewYear, kFeatEggs, kFeatureRows
 };
 // (Update 5: Dusty's grown-ups page moved to the phone page.)
-constexpr int kGateRows = 4;
 // Kids Puck: sound on or off, and three loudnesses.
 constexpr char kSoundsKey[] = "sounds";
 constexpr char kLoudKey[] = "loud";
@@ -440,21 +439,8 @@ void App::openMenu(int kind, int highlight) {
     menu_.open("Show in menu", static_cast<int>(categories.size()), highlight);
     fillSettings();
   } else if (kind == kGate) {
-    // A sum a grown-up knows and a small child doesn't, with four answers.
-    const uint32_t r = platform::millis() * 2654435761u;
-    gateA_ = 6 + static_cast<int>((r >> 8) % 4);
-    gateB_ = 6 + static_cast<int>((r >> 16) % 4);
-    gateRow_ = static_cast<int>((r >> 24) % kGateRows);
-    char title[32];
-    std::snprintf(title, sizeof(title), "Grown-ups: %d x %d?", gateA_, gateB_);
-    menu_.open(title, kGateRows, gateRow_ == 0 ? 1 : 0);
-    const int answer = gateA_ * gateB_;
-    static constexpr int kWrong[3] = {-6, 7, 12};
-    for (int i = 0, w = 0; i < kGateRows; ++i) {
-      char n[8];
-      std::snprintf(n, sizeof(n), "%d", i == gateRow_ ? answer : answer + kWrong[w++]);
-      menu_.setItem(i, n, "", 0.08f + 0.2f * i);
-    }
+    // Update 7: a code, 1983, on a number pad (it was a times sum).
+    codePad_.open();
   } else {
     menu_.open("Settings", kSettingRows, highlight);
     fillSettings();
@@ -621,13 +607,6 @@ void App::menuPicked(int row) {
       default: break;
     }
     fillSettings();
-  } else if (menuKind_ == kGate) {
-    if (row == gateRow_) {
-      openMenu(kSettings, 0);
-    } else {
-      sound::play(fx::Sound::UhOh);
-      openMenu(kHome, homeCount_ + 1);
-    }
   } else if (menuKind_ == kShowMenu) {
     hiddenCats_ ^= 1 << row;
     platform::saveSetting(kHiddenKey, hiddenCats_);
@@ -865,6 +844,7 @@ void App::runPower() {
 // The Fourth of July: for ten seconds at the top of each hour, hot dogs rain
 // down over whatever is showing.
 void App::drawHotDogRain(uint32_t now) {
+  if (true) return;  // update 7: no hot dogs on the Kids Puck (the owner)
   const PartyInfo& info = party_.info();
   if (!info.july4 || !info.timeKnown || info.minute != 0 || info.local.second >= 10) return;
   const float t = (now - startMs_) * 0.001f;
@@ -1072,6 +1052,16 @@ void App::update() {
     case Screen::Menu: {
       if (party_.info().lostMode) break;
       const int step = (b == fx::ButtonEvent::Click ? 1 : 0) - (a == fx::ButtonEvent::Click ? 1 : 0);
+      if (menuKind_ == kGate) {
+        // The grown-ups' code: right opens Settings, A goes home.
+        const int code = codePad_.update(dt, touch);
+        if (code == 1) {
+          openMenu(kSettings, 0);
+        } else if (a != fx::ButtonEvent::None) {
+          openMenu(kHome, homeCount_ + 1);
+        }
+        break;
+      }
       const int picked = menuKind_ == kHome ? home_.update(dt, touch, step, b == fx::ButtonEvent::Hold)
                                             : menu_.update(dt, touch, step, b == fx::ButtonEvent::Hold);
       if (a == fx::ButtonEvent::Hold) {
@@ -1165,7 +1155,9 @@ void App::update() {
         const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
         allPatterns()[kLostApp]->render(canvas_, info);
       } else {
-        if (menuKind_ == kHome) {
+        if (menuKind_ == kGate) {
+          codePad_.render(canvas_, os::themeFor(party_.info().lightTheme));
+        } else if (menuKind_ == kHome) {
           home_.render(canvas_, os::themeFor(party_.info().lightTheme), party_.info());
         } else {
           menu_.render(canvas_, os::themeFor(party_.info().lightTheme), party_.info());

@@ -233,26 +233,33 @@ void PictureHome::drawIcon(M5Canvas& c, Icon icon, float x, float y, float s, fl
       fastdraw::circle(c, x, y, s * 0.28f, tint(0.13f, 0.85f, 1.0f));
       break;
     }
-    case HotDog: {
-      // A hot dog in its bun, with a squiggle of mustard (update 6; the
-      // banana went with the Banana show).
-      const uint16_t bun = tint(0.08f, 0.6f, 0.95f), sausage = tint(0.02f, 0.75f, 0.8f);
-      const float a = -0.35f, ca = std::cos(a), sa = std::sin(a);
-      for (int k = -6; k <= 6; ++k) {
-        const float u = k / 6.0f;
-        fastdraw::circle(c, x + ca * u * s * 0.62f, y + sa * u * s * 0.62f + s * 0.12f, s * 0.26f, bun);
-      }
-      for (int k = -7; k <= 7; ++k) {
-        const float u = k / 7.0f;
-        fastdraw::circle(c, x + ca * u * s * 0.78f, y + sa * u * s * 0.78f - s * 0.04f, s * 0.15f, sausage);
-      }
-      const uint16_t mustard = tint(0.14f, 0.9f, 1.0f);
-      for (int k = -5; k <= 5; ++k) {
-        const float u = k / 5.0f;
-        const float w = std::sin(u * 9.0f) * s * 0.07f;
-        fastdraw::circle(c, x + ca * u * s * 0.6f - sa * w, y + sa * u * s * 0.6f + ca * w - s * 0.08f, s * 0.045f,
-                         mustard);
-      }
+    case Torch: {
+      // A flashlight shining a cone of light up and to the right (update 7).
+      const float a = -0.8f, ca = std::cos(a), sa = std::sin(a);
+      auto at = [&](float u, float v, float* px, float* py) {  // u along it, v across
+        *px = x + ca * u * s - sa * v * s;
+        *py = y + sa * u * s + ca * v * s;
+      };
+      float p0x, p0y, p1x, p1y, p2x, p2y;
+      at(0.15f, -0.2f, &p0x, &p0y);
+      at(0.95f, -0.55f, &p1x, &p1y);
+      at(0.95f, 0.55f, &p2x, &p2y);
+      c.fillTriangle(p0x, p0y, p1x, p1y, p2x, p2y, tint(0.14f, 0.45f, 0.75f));
+      at(0.15f, 0.2f, &p1x, &p1y);
+      c.fillTriangle(p0x, p0y, p1x, p1y, p2x, p2y, tint(0.14f, 0.45f, 0.75f));
+      at(0.6f, 0.0f, &p0x, &p0y);
+      fastdraw::circle(c, p0x, p0y, s * 0.2f, tint(0.14f, 0.25f, 1.0f));
+      // The handle, the wider head and its bright glass.
+      at(-0.7f, 0.0f, &p0x, &p0y);
+      at(-0.05f, 0.0f, &p1x, &p1y);
+      fastdraw::wideLine(c, p0x, p0y, p1x, p1y, s * 0.3f, tint(0.6f, 0.55f, 0.8f));
+      at(-0.05f, 0.0f, &p0x, &p0y);
+      at(0.12f, 0.0f, &p1x, &p1y);
+      fastdraw::wideLine(c, p0x, p0y, p1x, p1y, s * 0.46f, tint(0.6f, 0.6f, 0.9f));
+      at(0.15f, 0.0f, &p0x, &p0y);
+      fastdraw::circle(c, p0x, p0y, s * 0.17f, tint(0.14f, 0.15f, 1.0f));
+      at(-0.4f, 0.0f, &p0x, &p0y);
+      fastdraw::circle(c, p0x, p0y, s * 0.07f, tint(0.0f, 0.7f, 0.95f));  // the switch
       break;
     }
     case Moon: {

@@ -86,8 +86,8 @@ numbers are the order of `kFoods` in `fx/critter.cpp`; add a drawing in
 
 ## Grown-ups page (update 3; Dusty's part moved to the phone in update 5)
 
-Settings sits behind a random sum of 6 to 9 times 6 to 9 with four answers
-(`kGate` in `App.cpp`). Dusty's controls are on the phone page since update
+Settings sat behind a random sum (update 3); since update 7 it is the code
+**1983** on a number pad (`os/CodePad`, `kCode`; `kGate` in `App.cpp`). Dusty's controls are on the phone page since update
 5: `parent <PIN> dusty [age <days>|fill|egg]` in `Parental::obey` calls
 `DustyPattern::setAgeDays`, `fillUp`, `newEgg` and answers with
 `phoneStatus` ("dusty stage=...|days=...|..."). They load the pet if Dusty
@@ -174,8 +174,21 @@ erased).
   Crew radio sends it as the Clock. Ask the owner what "... was N px off"
   it says: that is the first measurement of the real touch.
 - Banana (27) and Mega Banana (47) are gone (sources deleted, numbers point
-  at Orbits, the secret code is `if (false &&`); Silly is Hot Dog with a
-  hot dog bubble (`PictureHome::HotDog`).
+  at Orbits, the secret code is `if (false &&`).
+
+## Update 7: code 1983, Sleepy Sheep, flashlight bubble, no hot dog
+
+- Settings code 1983 (`os/CodePad`: phone-style pad, keys 1-9, rub out,
+  0; four dots; wrong shakes and clears). In the simulator, after the gear
+  (128, 93): 1 (149, 163), 9 (317, 289), 8 (233, 289), 3 (317, 163).
+- Hot Dog (28) gone (sources deleted, number points at Orbits);
+  `drawHotDogRain` returns at once. Its group, at the same place in
+  `allCategories()` so the saved "hideCats" bits line up, is now
+  **Flashlight** ({51}, `PictureHome::Torch`).
+- **Sleepy Sheep** (98, `SleepySheepPattern`, `kSleepySheepApp`), first in
+  Bedtime (98, 37): sheep hop a fence and are counted, lullaby on open, a
+  tap is a shooting star, dims to 45% and slows over 180 s. Not
+  beat-reactive on purpose (told the owner). Crew radio sends it as 36.
 
 ## Recording Dusty
 
@@ -214,3 +227,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-11 | Update 4: parental controls, picture menu, Learn games, kids' clock, bottle and diaper | 22.9% | 28.6% |
 | 2026-12-12 | Update 5: two weeks to grow, tricks, games, surprises, book, Dusty on the phone | 22.9% | 28.8% |
 | 2026-12-14 | Update 6: easier taps, Touch check, Banana off | 22.9% | 28.8% |
+| 2026-12-14 | Update 7: code 1983, Sleepy Sheep, flashlight bubble, no hot dog | 22.9% | 28.9% |
