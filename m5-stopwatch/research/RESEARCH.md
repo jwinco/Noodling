@@ -38,6 +38,11 @@ Latest version: https://github.com/jwinco/Noodling/blob/main/m5-stopwatch/resear
   aren't published. Our magnet holders put the big magnet 2 mm under the
   back, so glue it the way that pulls the watch down (hold a loose magnet to
   the watch's back first and see which face it clicks to).
+  *Update (Claude, 2026-12-16):* M5Stack's own size drawing
+  ([C152-StopWatch-model-size.pdf](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1242/C152-StopWatch-model-size.pdf))
+  shows four 5 mm circles on a 25.46 mm square on the back. That matches
+  ToiCamera's 5 mm figure (below), not the 6 mm community estimate. The
+  drawing doesn't label them as magnets, and gives no thickness or strength.
 - **Strap holes.** The back has holes for a strap; M5Stack sells no strap.
 - **A lanyard hole.**
 - **Grove port (PORT.A):** HY2.0-4P with GND, 5V, G10, G11. Its 5 V is
@@ -48,6 +53,12 @@ Latest version: https://github.com/jwinco/Noodling/blob/main/m5-stopwatch/resear
   full pin table is on M5Stack's StopWatch page. One pin is labelled 5V on
   the first hardware version but is the battery pin on v1.0.1: check which
   revision you have before connecting power there.
+  *Correction (Claude, 2026-12-16), from the
+  [official page](https://docs.m5stack.com/en/core/StopWatch):* the pin is
+  number 14. On v1.0 it is a **5V IN** (external power input), but some
+  v1.0 stickers wrongly print **BAT** on it. On v1.0.1 (released 27 August
+  2026) it really is **BAT**. So the sticker alone can't tell you which you
+  have. M5Stack: "Never connect a battery to it" on v1.0.
 - In the box: only the watch. No strap, cable or stand.
 
 ## Battery: what the watch actually draws
@@ -89,6 +100,7 @@ and a lower brightness stretch it most.
 | Wrist-watch mount and protector (kawacci) | Uses the watch's own back magnets and strap holes; STL and STEP; README in Japanese | [kawacci/m5-stopwatch-watch-case](https://github.com/kawacci/m5-stopwatch-watch-case) |
 | Our magnet holders | Made from the "elegant" case: for one 2 in x 1/8 in magnet, or 1.26 in x 1/8 in N52 (one or two stacked), each with a cup worn inside clothing | [hardware/wristcase-magnet](../hardware/wristcase-magnet/) |
 | Wristwatch kit (take20m) | Band adapter for standard 22 mm straps, charging stand at 25 degrees | [take20m/M5StopWatch-Watch](https://github.com/take20m/M5StopWatch-Watch) (`3d-print/`, per its listing; the repo now shows power tests) |
+| Official StopWatch outer model (M5Stack) | STL only (no STEP), 51.95 mm across, 15.0 mm body; four 5 mm pockets on the back about 3.3 mm deep; repo licence MIT. Best base for our own cases. Checked 2026-12-16 | [M5_Hardware C152 Structures](https://github.com/m5stack/M5_Hardware/tree/master/Products/C152_StopWatch/Structures) |
 | More | Search pages that collect StopWatch models | [yeggi](https://www.yeggi.com/q/m5stack+stopwatch/), [MakerWorld M5Stack](https://makerworld.com/en/more-models/m5stack-3d-print-model-download) |
 
 Check each one's licence before sharing changed versions.
@@ -308,6 +320,174 @@ Unresolved: Grove max current, screw depth, magnet size/polarity/force, exposed 
 ### Additional recurring search sources and terms
 [Espressif component registry](https://components.espressif.com/), [PlatformIO registry](https://registry.platformio.org/), [Gitee](https://gitee.com/), [GitLab](https://gitlab.com/), [Codeberg](https://codeberg.org/), [GrabCAD](https://grabcad.com/library), [MyMiniFactory](https://www.myminifactory.com/), [Bilibili](https://www.bilibili.com/), [r/functionalprint](https://www.reddit.com/r/functionalprint/), [r/embedded](https://www.reddit.com/r/embedded/), [r/arduino](https://www.reddit.com/r/arduino/), [r/BurningMan](https://www.reddit.com/r/BurningMan/). Bookmarks for future scouting, not all individually searched this pass. Search exact SKU C152, CO5300, CST820, M5PM1, M5IOE1, EXT_5V_EN, ESP32-S3 466x466, festival badge ESP-NOW sync, round AMOLED LVGL, wearable LED pendant, 52 mm ring, quarter-turn cradle, PCB STEP, firmware forks and issues. Korean M5Stack StopWatch 케이스 / 충전 거치대; German M5Stack StopWatch Gehäuse / Ladestation / 3D Druck; Japanese 改造 / 磁石 / 充電スタンド; Chinese 配件 / 磁吸 / 外壳. Follow creators and repository licenses, record actual evidence and date. No recurring automation created.
 
+## Primary-source hardware check and new leads (Claude, 2026-12-16)
+
+Read from M5Stack's own files on 16 December 2026, not from search
+summaries: the [StopWatch page](https://docs.m5stack.com/en/core/StopWatch),
+its [schematic](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1242/C152-SCH_Stopwatch_PRJ_Main_VA_20251201_2026_04_24_17_46_22.pdf),
+the [size drawing](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1242/C152-StopWatch-model-size.pdf),
+the [M5PM1 power chip manual](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1207/M5PM1_Datasheet_EN.pdf)
+and the [official 3D model](https://github.com/m5stack/M5_Hardware/tree/master/Products/C152_StopWatch/Structures).
+Nothing was built, flashed or measured on a real watch.
+
+### Confirmed by M5Stack's own documents
+
+- **Size and weight:** 52.0 x 52.0 x 15.5 mm, 39.0 g (spec table);
+  51.95 mm across on the drawing. The official STL body is 51.95 mm across
+  and 15.0 mm thick (the 15.5 probably includes a raised part; unchecked).
+- **Back:** four 5 mm circles on a 25.46 mm square; two 2.2 mm screw holes
+  with 4 mm counterbores, 40 mm apart. In the official STL the four circles
+  are pockets about 3.3 mm deep (surface at 0.2 mm, floor at 3.5 mm). That
+  fits 5 mm magnets of up to about 3 mm, but the drawing doesn't say
+  "magnet", and their grade, thickness and poles are still unknown.
+- **Hardware versions:** v1.0 released 2026-05-22; sticker fix 2026-08-10;
+  v1.0.1 released 2026-08-27 (rear pin 14 changed from 5V IN to BAT). See
+  the correction under "The watch".
+- **Grove 5 V path (from the schematic):** battery, then an SY7088 boost
+  converter, then a TPS22916 load switch, then the Grove red wire. The
+  power chip's `PM_EXT_5V_EN` / `BOOST5V_EN_PP` lines switch it.
+  - TI's [TPS22916 datasheet](https://www.ti.com/lit/pdf/SLVSDO5) rates
+    that switch at 2 A continuous, with reverse-current blocking and **no
+    current limit**.
+  - Silergy's application note calls the SY7088 a "3A peak current"
+    boost, marked preliminary (search summary only; not read in full).
+  - So nothing on the board is designed to stop a short or an overload
+    except the boost's own limit. The safe continuous current, how hard
+    the battery may be pulled and the heat are still unknown.
+  - **Cannot confirm compatibility** for powering LEDs from the Grove
+    port. Keep the earlier advice: separate LED power, Grove red not
+    connected.
+- **What the power chip can do with that 5 V (manual, register PWR_CFG
+  0x06 bit 3, HOLD_CFG 0x07 bit 6, ADC 0x26-0x27):**
+  - The 5 V output can be switched off so the pin takes 5 V in.
+  - Plugging power in can wake the watch.
+  - The output can be kept on after power-off.
+  - The chip can read the 5 V out voltage, so a sagging rail could be
+    watched during a bench test.
+  - Unchecked: whether M5Unified exposes these, and how the StopWatch
+    board actually uses them.
+- **Charge current** 185 mA default, 425 mA selectable: already logged
+  above; re-confirmed on the official page.
+- **Not on any official page found:** IP or water rating, sweat
+  resistance, glass size, battery replacement steps, battery part number,
+  screw length. Treat the watch as not water resistant until told
+  otherwise.
+
+### Community reports (not confirmed by M5Stack)
+
+- [jacobe603/m5stack-stopwatch-reference](https://github.com/jacobe603/m5stack-stopwatch-reference)
+  (MIT, Jacob Erbele), [lessons-learned](https://github.com/jacobe603/m5stack-stopwatch-reference/blob/main/lessons-learned.md):
+  - Reports the Grove 5 V is **already on** after `M5.begin()`
+    (`getExtOutput()` = 1). Its own hardware page says the opposite, and
+    [kairos-remote issue 20](https://github.com/anyulled/kairos-remote/issues/20)
+    says off at boot. Check on our watch before plugging anything in.
+  - Reports the screen buffer is **468 x 468** (centre 234, 234) in all
+    four rotations, not 466. LegendaryLionMan's repos also say 468.
+    Worth checking against how our firmware centres things.
+  - Reports `isCharging()` flickers.
+- [Espressif ESP-BSP for the StopWatch](https://github.com/espressif/esp-bsp/tree/master/bsp/m5stack_stopwatch):
+  Espressif's own board package (ESP-IDF, LVGL, CO5300, audio, IMU). It
+  names the touch chip **cst816s**; M5Stack says CST820. Probably the same
+  family; unchecked. Battery support is marked not available. It is a
+  different framework from ours (Arduino / M5Unified); for reference only.
+
+### Licence check (GitHub's licence field, 2026-12-16)
+
+GitHub reads a repo's LICENSE file. "None" means no licence file was found:
+by default nobody else may copy or share the code or files, even though
+they are public. Public availability is not permission to redistribute.
+
+| Project | Licence GitHub found | Note |
+|---|---|---|
+| [M5_Hardware](https://github.com/m5stack/M5_Hardware) (official STL) | MIT (repo-wide, 2021) | No per-file licence; keep M5Stack's copyright notice with anything derived |
+| [kawacci wrist case](https://github.com/kawacci/m5-stopwatch-watch-case) | None found | Earlier note: README says MIT. A README line without a LICENSE file is weaker; ask the maker before sharing changed files |
+| [CrowdClock](https://github.com/Inclusive-Bytes/CrowdClock) | None found | Study the idea only; don't copy code |
+| [Medaka](https://github.com/KeijiTokunaga/m5stack-stopwatch-medaka) | None found | Idea only |
+| [CodexWatch](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152) | None found | Idea only |
+| [StopWatch Hub](https://github.com/wujin941005/stopwatch-hub) | Mixed (NOASSERTION) | As noted above: MIT plus a noncommercial part |
+| [Hermes Gadget SDK](https://github.com/Adolanium/hermes-gadget-sdk) | MIT | 637 stars, updated 2026-12-16 |
+| [vibewatch](https://github.com/GOROman/vibewatch), [Flux](https://github.com/robustonian/M5StopWatch-Flux), [FluidBox](https://github.com/omiya-bonsai/STOPWATCH-FluidBox), [screensaver](https://github.com/rodbegbie/stopwatch-screensaver), [TokenGochi](https://github.com/hugo-alves/TokenGochi), [jacobe603 reference](https://github.com/jacobe603/m5stack-stopwatch-reference) | MIT | Keep each copyright notice if anything is reused |
+| [agentlink](https://github.com/mrg327/agentlink) | Apache-2.0 | Keep notices; mark changed files |
+| [take20m](https://github.com/take20m/M5StopWatch-Watch) | Not returned by search | Earlier note said MIT for code; unchecked today |
+
+### New project leads (December 2026)
+
+From a GitHub search for StopWatch repos created since 1 December 2026
+(23 found; ones already listed above are left out).
+
+- **AI wearables:**
+  - [mrg327/agentlink](https://github.com/mrg327/agentlink) (Apache-2.0,
+    created 2026-11-06): the watch shows Claude Code and Copilot sessions,
+    vibrates when one needs you, approve or deny on the watch, over USB and
+    Bluetooth. A companion repo, m5-agent-link, was named in search
+    results but didn't come up in GitHub's search.
+  - [FeWirth/eps32_ai_agent_m5_stack_stopwatch](https://github.com/FeWirth/eps32_ai_agent_m5_stack_stopwatch)
+    (no licence, German, November 2026): Hermes Agent on the StopWatch.
+  - [souten-yd/ControlDeckWatchCompanion](https://github.com/souten-yd/ControlDeckWatchCompanion)
+    (no licence, Japanese): the watch as an AI assistant terminal.
+  - [PicoMLX/PicoStopWatch](https://github.com/PicoMLX/PicoStopWatch)
+    (MIT): status screen for a local model server.
+  - [hueyluox/oscar-orbit](https://github.com/hueyluox/oscar-orbit) (MIT):
+    pixel-art desk companion.
+  - [TANTANG on note.com](https://note.com/vast_viola153/n/n34d3e4ced4ec):
+    Japanese overview of 10 uses and AI hookups (relay over MQTT).
+- **Light, motion and art ideas:**
+  - [Tr2e/M5StopWatch-Koi-Pond](https://github.com/Tr2e/M5StopWatch-Koi-Pond)
+    (MIT): koi pond with touch feeding.
+  - [m-tkg/M5StopwatchEarth](https://github.com/m-tkg/M5StopwatchEarth)
+    (MIT): globe with live day and night.
+  - [wzc-ok gravity maze](https://github.com/wzc-ok/m5stopwatch_gravity_maze_demo)
+    (MIT): tilt maze.
+  - [areimel/tea-pet-gadget](https://github.com/areimel/tea-pet-gadget)
+    (MIT): pet plus timers.
+- **Tools and controls:**
+  - [hawkymisc/m5watch-trackpad](https://github.com/hawkymisc/m5watch-trackpad)
+    (MIT): Bluetooth and USB trackpad; could become a DJ or slide remote.
+  - [Dmian0/stopwatch-now-playing](https://github.com/Dmian0/stopwatch-now-playing):
+    album art "now playing" screen.
+  - [Arjex07/AmaneSer](https://github.com/Arjex07/AmaneSer) (no licence):
+    "calm, phone-free" OS that claims idle radio at 0 mA; a battery-saving
+    idea, claim unchecked.
+  - [HaroldGin931/SaveAttention](https://github.com/HaroldGin931/SaveAttention):
+    iPhone notification filter.
+- **OpenClaw:** no source found showing it on the StopWatch. One blog
+  claims OpenClaw added a wearable runtime for Apple Watch; single
+  secondary source, unchecked.
+- **Spencer Ryan:** still no public repo found for his JARVIS build.
+- **Music visualizers:** still none found for the StopWatch besides ours.
+  Nearest: [Dave Plummer's M5StickC spectrum analyser](https://www.hackster.io/news/dave-plummer-s-m5stickc-audio-spectrum-analyzer-runs-at-a-smooth-30-frames-per-second-c3f4dc0bda18)
+  (30 frames a second) and
+  [atomic14's Core2 audio monitor](https://github.com/atomic14/m5stack-core2-audio-monitor).
+  Both are other hardware.
+- **Grove lighting:**
+  - No StopWatch build with LEDs on the Grove port was found.
+  - M5Stack's [Unit Neco](https://docs.m5stack.com/en/unit/Neco%20Unit)
+    (35 WS2812C LEDs in cat ears, Grove) is a fun hat or pin add-on lead.
+  - The [RGB LED strip units](https://docs.m5stack.com/en/unit/neopixel)
+    say long strips need outside power.
+  - Their wiring examples are for other M5 boards (GPIO21/22); on the
+    StopWatch the signal would be G10 or G11.
+
+### Searches that found nothing new
+
+- English: Grove current limit; waterproof, IP rating, sweat, screen
+  protector; StopWatch with NeoPixel or LED strip; StopWatch music
+  visualizer; OpenClaw StopWatch; thespenceryan JARVIS GitHub.
+- Japanese: 分解 バッテリー交換 ケース.
+- Chinese: 外壳 3D打印 表带 磁吸.
+- German: Gehäuse, Armband, 3D Druck.
+- Korean: 케이스, 스트랩, 후기.
+- The Korean and German searches returned only official pages and shop
+  listings.
+
+### Not reachable from this session
+
+- printables.com and components.espressif.com are blocked here.
+- The GitHub API refused direct reads of several repos; their licences
+  came from GitHub search instead.
+- The Mouser StopWatch PDF was not opened.
+- No private Discord, Facebook or social accounts were read.
+
 ## Log
 
 - 2026-12-07: first search, firmware projects ([other-builds.md](other-builds.md)).
@@ -323,3 +503,5 @@ Unresolved: Grove max current, screw depth, magnet size/polarity/force, exposed 
 - 2026-12-16: GPT reconciled latest chat findings with the shared file and added remaining generic retail mounting leads, fit checks and direct marketplace search bookmarks. No new fit or license verification.
 
 - 2026-12-16: Comprehensive GPT follow-up logged official bidirectional Grove and charge-current documentation, corrected Halo dimensions, small RGB module, CrowdClock, StopWatch Hub, TokenGochi, Muse, ESP-DSP and adjacent projects, branch-specific priorities and expanded scouting terms. No firmware/CAD changes; no physical or exhaustive marketplace verification.
+
+- 2026-12-16: Claude read M5Stack's own schematic, size drawing, power chip manual and official STL. Added: the Grove 5 V path (SY7088 boost, then a TPS22916 switch rated 2 A with no current limit), the power chip's 5 V options, the 5 mm magnet pockets on a 25.46 mm square (settles the 5 vs 6 mm conflict in favour of 5), the pin 14 sticker correction by hardware version, the official MIT STL, the 468 x 468 buffer report, the Espressif board package, a licence table from GitHub's licence field, 15 new December projects, and the searches that found nothing. Marked two older lines with corrections instead of deleting them. No hardware, firmware or CAD changes; nothing measured on a watch.
