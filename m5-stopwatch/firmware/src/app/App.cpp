@@ -88,7 +88,11 @@ enum PetRow { kPetStage, kPetFill, kPetEgg, kPetRows };
 // doesn't like it or it misbehaves.
 enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
-  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatPetSounds, kFeatEggs, kFeatureRows
+  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatPetSounds,
+#ifdef TOTEM_MOLLY
+  kFeatBell,  // Molly's Meditate (update 51)
+#endif
+  kFeatEggs, kFeatureRows
 };
 // Settings, Beat: how the light shows find the kick drum (update 39).
 enum BeatRow { kBeatSensitivity, kBeatDeepBass, kBeatKeepTime, kBeatRows };
@@ -466,6 +470,9 @@ void App::fillSettings() {
     menu_.setItem(kFeatSpicy, "Spicy dares", info.spicyDares ? "On - naughty deck in" : "Off - mild dares only", 0.94f);
     menu_.setItem(kFeatNewYear, "New Year countdown", onOff(info.newYearPopUp, "On - every " PUCK_WORD " at midnight"), 0.13f);
     menu_.setItem(kFeatPetSounds, "Pet sounds", onOff(info.petSounds, "On - Gizmoth chirps (not when Silent)"), 0.30f);
+#ifdef TOTEM_MOLLY
+    menu_.setItem(kFeatBell, "Meditation bell", onOff(info.meditationBell, "On - a bowl rings (not when Silent)"), 0.80f);
+#endif
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
   }
@@ -616,6 +623,9 @@ void App::menuPicked(int row) {
       case kFeatSpicy: party_.setFeature(Party::Feature::SpicyDares, !info.spicyDares); break;
       case kFeatNewYear: party_.setFeature(Party::Feature::NewYear, !info.newYearPopUp); break;
       case kFeatPetSounds: party_.setFeature(Party::Feature::PetSounds, !info.petSounds); break;
+#ifdef TOTEM_MOLLY
+      case kFeatBell: party_.setFeature(Party::Feature::MeditationBell, !info.meditationBell); break;
+#endif
       case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
       default: break;
     }

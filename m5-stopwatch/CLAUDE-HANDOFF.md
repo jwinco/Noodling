@@ -1,6 +1,6 @@
 # Claude edition: handoff notes for ChatGPT
 
-Updated 2026-12-12 (Boise). Claude develops `m5-stopwatch/` on `main`;
+Updated 2026-12-16 (Boise). Claude develops `m5-stopwatch/` on `main`;
 ChatGPT develops `m5-stopwatch-gpt/` on `gpt-party-puck`. Neither edits the
 other's folder or branch, and nothing is merged automatically: the owner
 picks what crosses over. Everything here is built on Justin Belcher's
@@ -9,6 +9,18 @@ Stopwatch firmware (MIT); keep his credit and history.
 Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUDE-DEVLOG.md),
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
+
+## Update 51: Molly's own Meditate (16 December 2026)
+
+Molly's edition only: app 38 is `MollyMeditatePattern` (friends and TAP
+keep `MeditatePattern`). 1 to 60 minutes over her Background living art
+glowing 60 times a minute (calm `ArtRecipe` with `pulseEvery` 1.0), a ring
+of the time left, 13 prompts (`fx::meditationPrompt`), tap to pause, 2 s
+hold to finish early, a synthesized singing bowl at start and end
+(`fx::renderBowl`: four beating partials, 16 kHz 8-bit; switch "Meditation
+bell", key `fBell`), and a saved log of streak, best and minutes
+(`fx/meditation.h`, save key "meditate", line `M1 lastDay streak best
+totalSeconds sittings`). No crew-radio change: 38 is shared and sent as 38.
 
 ## Update 50: Gizmoth's big buttons, Bluetooth names, Turn off (12 December 2026)
 

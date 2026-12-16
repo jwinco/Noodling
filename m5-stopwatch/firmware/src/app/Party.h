@@ -121,7 +121,7 @@ class Party {
   // Switches a feature on or off (Settings, Features), and saves it.
   enum class Feature {
     SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
-    RampageCues, Mistletoe, SpicyDares, NewYear, PetSounds
+    RampageCues, Mistletoe, SpicyDares, NewYear, PetSounds, MeditationBell
   };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }

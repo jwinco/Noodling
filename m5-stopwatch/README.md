@@ -450,7 +450,7 @@ music and keep the microphone off. Everything else reacts to the beat.
 |---|---|---|
 | 36 | [Clock](previews/totem-os/clock.gif) | The time and date, with a dot sweeping round for the seconds. Under the date: your camp (from "If lost" on the phone page), how long to the next sunrise or sunset, and the moon's phase. It gets the time from the phone page each time the phone connects. |
 | 37 | [Breathe](previews/totem-os/breathe.gif) | For Molly: a lotus opens as you breathe in and closes as you breathe out, with the words and a countdown. Tap to change the rhythm: Calm (in 4, out 6), Box (4, hold 4, out 4, hold 4) or 4-7-8. |
-| 38 | [Meditate](previews/totem-os/meditate.gif) | For Molly: a meditation timer. Tap the left or right to choose 1 to 30 minutes, the middle to begin or pause. A ring of light empties round a softly breathing glow; at the end a lotus blooms and the screen gently brightens, a bell for the eyes. |
+| 38 | [Meditate](previews/totem-os/meditate.gif) | A meditation timer (Molly's edition has her own, below). Tap the left or right to choose 1 to 30 minutes, the middle to begin or pause. A ring of light empties round a softly breathing glow; at the end a lotus blooms and the screen gently brightens, a bell for the eyes. |
 | 42 | [Timers](previews/totem-os/timers.gif) | Up to ten named countdowns at once ("John 1:00", "Molly 1:00", "Justin 0:30"). Tap **+**, type a name of up to 10 letters, press B, then tap one of the times round the dial (5, 15, 30, 45 minutes, 1, 1:15, 1:30, 1:45, 2 hours) or turn the dial with a finger for any time up to 12 hours, and tap START. In the list, tap a timer to pause it, hold it to delete it. They keep running in any app (and while the watch is off, once the clock is set), and pop up "Time's up!" when done. Can also be started from the phone page. |
 | 43 | [Fun Meter](previews/totem-os/fun-meter.gif) | How much fun you're having, 1 to 10: tap the middle's left or right side, or put a finger on the dial. Cool blue at 1 to hot red at 10, pulsing on the beat. At 10, dance hard for three seconds and it cracks open to **11**, with sparks and THIS ONE GOES TO 11. The crew sees your level on Find. |
 | 44 | [Bounce Sesh](previews/totem-os/bounce-sesh.gif) | Counts thrusts or bounces from the motion sensor. Tap START, hold the screen (or press a button) to stop. Shows the count, time and pace live, then rates the session out of 10 (from "Just stretching" to "LEGENDARY") with its pace, top pace, power, rhythm and longest run. Tag it with an emoji (heart, fire, star, laugh, wow, sweat, crown, 100); add a comment on the phone page. History keeps the last 40, with the date and time. It only counts while it's on screen. |
@@ -639,6 +639,14 @@ has an edition of her own: everything in the full build, plus
   and dimmed: Moon to start, Teal Slate, Orchid Petal or Rose Petal, or the
   plain colours everyone has.
 - **Her clock** shows tonight's moon and its name under the date.
+- **Her own Meditate** (app 38, Wellness; update 51): 1 to 60 minutes over
+  her Background painting, which glows softly once a second; a ring of the
+  time left; a gentle prompt every 45 seconds; tap to pause, hold 2 seconds
+  to finish early; a singing bowl at the start and end (Settings, Features,
+  Meditation bell; hear it in [previews/sounds/meditate/](previews/sounds/meditate/));
+  and her streak (days in a row), best run and minutes in all, saved.
+  [Preview](previews/for-molly/38-molly-meditate.gif). Calm on purpose: no
+  beat, no microphone.
 - "Molly's Puck" on the home menu, "Molly's edition" on the welcome.
 
 | | |

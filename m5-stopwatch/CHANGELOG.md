@@ -15,6 +15,51 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 51 - 16 December 2026: Molly's own Meditate
+
+Guide: [guide-history/Party-Puck-Guide-update-51.pdf](guide-history/Party-Puck-Guide-update-51.pdf)
+· TAP's: [guide-history/TAP-Guide-update-51.pdf](guide-history/TAP-Guide-update-51.pdf)
+
+The Meditate that was planned for Molly since update 45. It is in Molly's
+edition only; the B14 friend build and TAP keep the original Meditate.
+
+**New**
+- **Molly's Meditate** (app 38 in her edition, Wellness): tap the left or
+  right to choose from 1 to 60 minutes (every minute up to 10, then every
+  5; it remembers the last length), the middle to begin.
+- **Living art that glows 60 times a minute** while she sits: her chosen
+  Background painting (the Moon if she picked a plain colour), calm, with
+  a soft breath of light every second. A ring round the edge shows the
+  time left, lit teal to lilac, and fades as the time goes.
+- **A prompt on screen**: after the first few seconds a gentle line fades
+  in at the bottom, a new one every 45 seconds ("Breathe in light", "Feel
+  the earth hold you", "Open like a lotus", "Moonlight on still water", 13
+  in all).
+- **Tap to pause, hold to finish**: a tap pauses and another goes on;
+  holding a finger down for 2 seconds (a gold ring fills as you hold)
+  finishes early and still records the time sat.
+- **A singing bowl**: a soft bell at the start and a full one at the end,
+  made from four slowly beating tones (no recordings). Hear them in
+  `previews/sounds/meditate/`. A new **Meditation bell** switch in
+  Settings, Features (her edition) turns them off; Silent stops them too.
+- **The end**: the ring swells with light and settles, a lotus opens over
+  the painting, and it says Namaste with how long she sat.
+- **Streak and minutes**: sittings of 30 seconds or more are saved: days in
+  a row, her best run, and minutes in all, shown on the choosing screen
+  ("3 days in a row", "145 min in all") and at the end. A day missed
+  starts the streak again. With the watch's date unknown, minutes still
+  count but the streak waits. Tested in `fx/meditation.h`.
+- **The timer keeps going** if she leaves for the menus mid-sitting and
+  comes back.
+
+**Changed**
+- The welcome screen says Update 51.
+
+**Fixed**
+- Nothing this time.
+
+---
+
 ## Update 50 - 12 December 2026: Gizmoth's big buttons, Bluetooth names, Turn off
 
 Guide: [guide-history/Party-Puck-Guide-update-50.pdf](guide-history/Party-Puck-Guide-update-50.pdf)

@@ -420,11 +420,16 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `Molly-Puck-Simulator-Windows.zip`. Every full build has Settings,
   Background (colours behind the clock and menus; light shows stay black).
   Saved hidden groups: "hideCats4" (friends) and "hideCatsM" (Molly). New
-  things just for her go behind `TOTEM_MOLLY`. Coming next (update 51):
-  her own Meditate (1 to 60 min, prompt on screen, hold to finish and
-  record, chime and glow, streak and total minutes, 60 bpm living art
-  glow); friends keep the original Meditate. Notes: the owner is still
-  thinking.
+  things just for her go behind `TOTEM_MOLLY`. **Her Meditate** (update
+  51, `MollyMeditatePattern`, `MOLLY(mollyMeditate, meditate)` at 38):
+  1 to 60 min, her Background piece glowing 60 a minute
+  (`meditationArt()`, `meditationRecipe()`), prompts, tap pauses, a 2 s
+  hold finishes and records, a singing bowl (`fx::renderBowl`, switch
+  "Meditation bell", `fBell`, Molly's Features only), streak, best and
+  minutes saved as "meditate" (`fx/meditation.h`, tested; days from
+  `daysFromCivil`). The timer runs on `FrameInfo::timeMs`, so it keeps
+  going while she is in the menus. Friends keep the original Meditate.
+  Notes: the owner is still thinking.
 - **Dragon Piggy** (update 45, for the owner's friend Celeste): Dragon
   Piggy (115) in `src/patterns/celeste/`, last group in the menu, in every
   B14 and Molly builds (not TAP since update 48). Crew radio 27. Team Celeste (114) and
@@ -654,3 +659,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | TAP all TAP: own startup and name, no Boise, Rampage or Celeste (update 48); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP 25.9% / 48.7% | 26.0% | 56.2% |
 | 2026-12-11 | TAP's Seasonal group and guide, 14:14 sign fix (update 49); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP 25.9% / 48.9% | 26.0% | 56.2% |
 | 2026-12-12 | Gizmoth's care buttons and props, Bluetooth names, Turn off (update 50); visualizers 12.0% / 12.6%; Molly's edition 29.4% / 59.4%; TAP 26.0% / 49.4% | 26.0% | 56.7% |
+| 2026-12-16 | Molly's own Meditate (update 51); visualizers 12.0% / 12.6%; Molly's edition 29.5% / 59.5%; TAP 26.0% / 49.4% | 26.0% | 56.7% |

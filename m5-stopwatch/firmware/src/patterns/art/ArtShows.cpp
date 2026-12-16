@@ -221,4 +221,18 @@ const ArtRecipe& backdropRecipe(int i) {
                                                   calmBackdrop(kOrchidPetal, 0.45f), calmBackdrop(kRosePetal, 0.45f)};
   return kAll[i];
 }
+
+namespace {
+ArtRecipe glowing(ArtRecipe r, float gain) {
+  r = calmBackdrop(r, gain);
+  r.pulseEvery = 1.0f;
+  return r;
+}
+}  // namespace
+
+const ArtRecipe& meditationRecipe(int i) {
+  static const ArtRecipe kAll[kBackdropPieces] = {glowing(kMoon, 0.62f), glowing(kTealSlate, 0.58f),
+                                                  glowing(kOrchidPetal, 0.6f), glowing(kRosePetal, 0.6f)};
+  return kAll[i];
+}
 #endif
