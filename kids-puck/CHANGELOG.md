@@ -28,12 +28,11 @@ From the owner, who picked the ideas: "The sleep, the dance, the gifts"
   pretend sibling can now `sleep`, `wake`, `dance`, `still` and `sheep:N`.
 
 **Guide (16 December 2026)**
-- New page 9, "A case to print": the link and a QR code to the Party
-  Puck's 3D print files (`m5-stopwatch/hardware/`), a measured drawing of
-  the base and the magnet cup (from `make_base.py`, drawn by
-  `tools/case_drawing.py`), printing tips, and for the kids: print the
-  base only, no magnets, with a cord through its cord slot. Page 2 points
-  to it.
+- New page 9, "A case to print": the link and a QR code to the M5Stack
+  StopWatch Magnetic Grip Case on Printables (model 1747065), the one the
+  owner uses, with how to get the files and a magnet safety note for the
+  kids. Page 2 points to it. (A first try showed the Party Puck's own
+  base by mistake; replaced the same day.)
 
 **Fixed**
 - A pet put to bed with full energy woke the same moment (with the moon
