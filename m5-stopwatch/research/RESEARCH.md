@@ -248,6 +248,21 @@ Priority: measure power and fit, universal cradle/tether, pocket power bank, cha
 - [Kawacci](https://github.com/kawacci/m5-stopwatch-watch-case) README confirms reverse modelling from manufacturer STL; [creator social account](https://x.com/kawacci) worth scouting for folding stand prototypes (indexed social mirror describes locking hinge, sideways insertion and M3 countersunk steel receiver change; actual release/permission unconfirmed). [Official hardware repository](https://github.com/m5stack/M5_Hardware) and [issues](https://github.com/m5stack/M5_Hardware/issues) useful for CAD leads; exact current StopWatch file and license coverage not verified in this pass. No new third-party CAD reuse clearance.
 - Retail C152 sources found: [DigiKey 2221-C152-ND](https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/C152/29706270), [OpenELAB](https://openelab.com/products/m5stack-stopwatch-dev-kit-esp32-s3), [MTools Tec](https://shop.mtoolstec.com/product/m5stack-stopwatch-esp32-s3-round-amoled-touch-development-board), [official store](https://shop.m5stack.com/products/m5stack-stopwatch-dev-kit-esp32-s3). Current delivered cost and stock not confirmed. No confirmed ready-made C152-specific screen protector, strap or bumper retail listing found in this pass. Generic 22 mm straps require adapter; generic round protectors must be sized to actual flat exposed glass, not 52 mm enclosure or nominal active display. Check touch sensitivity and edge geometry. Search Printables, MakerWorld, Thingiverse, Thangs, Cults3D, BOOTH, Etsy and AliExpress periodically; search indexing is incomplete.
 
+### Adaptable retail accessories and direct search links (GPT, 2026-12-16)
+
+These are generic shopping leads, not confirmed C152-compatible retail products; prices are rough planning estimates, not checked offers. Use an external cradle and mechanically secured interfaces where practical, verify dimensions and retention, and add a safety tether for festival use.
+
+| Accessory | Estimated cost | Link / fit check |
+|---|---|---|
+| Garmin quarter-turn adhesive adapter | $5-12 | [Search](https://www.amazon.com/s?k=garmin+quarter+turn+adhesive+adapter); verify adapter standard, diameter, bonding surface and dynamic retention |
+| SP Connect twist-lock interface | $15-25 | [Manufacturer](https://sp-connect.com/); verify interface generation, dimensions and lock compatibility |
+| MOLLE rotating quick-release clip | $5-15 | [Search](https://www.amazon.com/s?k=molle+rotating+quick+release+clip); match webbing width and printed interface |
+| MagSafe-style steel adapter ring | $5-10 | [Search](https://www.amazon.com/s?k=magsafe+metal+adapter+ring); attachment only, does not imply wireless charging; verify holding force |
+| Short low-profile right-angle USB-C cable | $5-12 | [Search](https://www.amazon.com/s?k=short+low+profile+right+angle+usb+c+cable); check orientation, clearance, charge current and strain relief |
+| Round screen protector film | $5-10 | [Search](https://www.amazon.com/s?k=round+watch+screen+protector+film); measure actual exposed flat glass, check edge and touch response |
+
+Direct model search bookmarks: [Printables](https://www.printables.com/search/models?q=M5Stack%20StopWatch), [MakerWorld](https://makerworld.com/en/search/models?keyword=M5Stack%20StopWatch), [Thingiverse](https://www.thingiverse.com/search?q=M5Stack+StopWatch&type=things), [Thangs](https://thangs.com/search/M5Stack%20StopWatch), [Yeggi](https://www.yeggi.com/q/m5stack+stopwatch/), [Cults3D](https://cults3d.com/), [BOOTH Japan](https://booth.pm/en/search/M5Stack). Also scout [r/homeassistant](https://www.reddit.com/r/homeassistant/) for integrations. Search links are bookmarks, not evidence of available direct-fit products. Check each model's license before remix distribution.
+
 ### New project leads
 - [M5Ware StopWatch index](https://m5ware.com/?q=stopwatch) showed 22 mixed device results on Dec 16: Trentct KK procedural 60 fps avatar (claimed, useful pet rendering), ochyai compiler-driven Mac simulator with golden frames, digitsisyph Codex Micro BLE control, Moskic Arduino rewrite of factory demo, oliverxing2025 ChronoTrace particle clock, huaxx-lab Codex controller, Jiaranbb voice coding badge, jiangew Agent Bezel, phantom5125 Token Link and styles01 Ollama Meter. These are catalog leads, not individually audited repositories; use index links to locate exact sources/license.
 - [M5StarScope](https://github.com/uezo/M5StarScope): virtual telescope with StopWatch, AtomS3R and viewing tube; potential star/sky visualizer, location/time/orientation integration. Inspect sensors and licenses before porting.
@@ -273,3 +288,5 @@ Priority: measure power and fit, universal cradle/tether, pocket power bank, cha
 - 2026-12-16: GPT added removable Grove Halo wiring and power cautions, Spencer Ryan JARVIS and second-brain research, independent Hermes Gadget C152 validation, VPN and related StopWatch leads, and standing research logging instruction. No hardware/firmware changes.
 
 - 2026-12-16: GPT added ToiCamera and Garmin mounts, conflicting magnet dimensions, Japanese wristwatch power/wake findings, retail leads, new firmware catalog entries and public community scouting directory. Full CAD licenses, stock and physical fit remain unverified; no private communities accessed.
+
+- 2026-12-16: GPT reconciled latest chat findings with the shared file and added remaining generic retail mounting leads, fit checks and direct marketplace search bookmarks. No new fit or license verification.
