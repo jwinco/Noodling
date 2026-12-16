@@ -1,5 +1,7 @@
 #pragma once
 
+#include <vector>
+
 #include <M5GFX.h>
 
 #include <cstddef>
@@ -156,8 +158,18 @@ class App {
   int hiddenCats_ = 0;         // menu groups hidden from home (Settings, Show in menu), a bit each
   int homeCats_[32] = {};      // the categories home lists, in order
   int homeCount_ = 0;
+  int folder_ = -1;            // the folder open (Light Shows), update 52
+  int folderCats_[32] = {};    // the groups that folder lists, in order
+  int folderCount_ = 0;
+  int showCats_[32] = {};      // Show in menu's rows: the groups and folders
+  int showCount_ = 0;
+  std::vector<size_t> allShown_;  // All Light Shows less the hidden groups
   bool hidden(int category) const;
   int homeRowOf(int category) const;
+  int folderRowOf(int category) const;
+  const std::vector<size_t>& appsOf(int category) const;
+  void rebuildAllShown();
+  void openGroup(int category);
   bool brightnessFromMenu_ = false;
   bool startLast_ = false;     // start on the last app instead of the Clock
   fx::TapDetector clockTap_;   // taps on the Clock

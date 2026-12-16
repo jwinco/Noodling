@@ -3,6 +3,15 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-16 (update 52)
+- "Settings isn't last" was really the wrap-round: pressing A at the top
+  of a menu jumped to the bottom row. Lists now stop at the ends.
+- GIF frames can't prove where a menu went (shows animate, and press times
+  drift from frame times), so `openMenu` logs "menu N, row N". Run
+  `.pio/build/sim/program` with `STOPWATCH_PRESS` and grep the log.
+- The home menu opens on row 1, not row 0: in press scripts the first B
+  moves past the row you meant.
+
 ## 2026-12-16
 - In the simulator, `FrameInfo::touch.x` isn't kept once the finger lifts,
   so a tap read on its release frame lands at x 0 (the far left). Molly's

@@ -376,11 +376,24 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   (`autolock <min>`, switch "Party mode auto-lock", off by default) locks
   after that long still with no phone connected, showing "Lost?". The
   simulator: `STOPWATCH_PHONE="lockcode ABBA" STOPWATCH_DROP=2` then presses.
-- Menu (December 2026): Swarm holds every crew-together app; **Utilities**
-  (Flashlight, Timers, Stopwatch) holds the tools; Festival is Set Times and
-  Tally; Wellness is Breathe, Meditate, Ear Guard. Holding A on the Clock
-  opens the Flashlight (the "Flashlight shortcut" feature switch). Adding a
-  category shifts the "hideCats" bits, which is fine until watches are out.
+- Menu (update 52, the owner: menus "a bit annoying", "visuals are spread
+  too far out", Settings should be last): `Category` has `parent`,
+  `folder` and `all`. Home lists entries with no parent (Clock, For Molly
+  in her build, Light Shows, Crew, Party, Santa Rampage or TAP's Seasonal,
+  Tools, Wellness) and Settings always last. **Light Shows** is a folder:
+  All Light Shows (`all`, built by `App::rebuildAllShown` from its sibling
+  groups, minus hidden ones; Molly's shows first in her build), Beat Shows
+  (with Justin's 0 to 8), Living Art (with Gallery), Holiday Lights (TAP:
+  Seasonal Lights; Holiday plus Naughty Lights), Just for Fun (with Gate
+  B14), Dragon Piggy. Crew holds the Swarm apps; Party is Party Games plus
+  Festival; Tools is Boise Arrivals, Flashlight, Timers, Stopwatch.
+  Menus don't wrap round (`MenuScreen`). Hold A goes back one level
+  (show, group, folder, home). Single-app groups and All open a show
+  directly. `openMenu` logs "menu N, row N" for checking. Holding A on the
+  Clock opens the Flashlight (the "Flashlight shortcut" feature switch).
+  Saved hidden groups since update 52: "hideCats5" (friends), "hideCatsM2"
+  (Molly), "hideCatsT2" (TAP); change the key again if groups change
+  order, which is fine until watches are out.
 - Justin develops his firmware in parallel (MIT, both ways): features get
   pulled back and forth between his repo and this one. Keep each feature
   self-contained (its own `fx/` file, its own pattern, a small hook in
@@ -390,13 +403,14 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   screen, ear warnings, water reminder, battery saver, flashlight shortcut, lost
   lock, party mode auto-lock, Easter eggs; the new
   ones are `Party::setFeature` and `PartyInfo::swarmCues` and friends) and
-  **Show in menu** (`hiddenCats_`, a bit per category, saved as "hideCats";
+  **Show in menu** (`hiddenCats_`, a bit per category; keys in the Menu note above;
   `homeCats_` maps home rows to categories). The owner wants every feature
   switchable, in case people dislike one or it glitches: give new features
-  a switch there. Flashlight (51, Utilities) forces 100% brightness through
+  a switch there. Flashlight (51, Tools) forces 100% brightness through
   `Pattern::wantsFullBrightness()`.
   A menu holds at most `MenuScreen::kMaxItems` (24) rows: the home menu is
-  the Clock, every category and Settings, so 22 categories at most. Update
+  the Clock, every top-level group and Settings; a folder or group holds
+  24 rows too (All Light Shows is a pattern list, not a menu). Update
   25 pushed it to 17 with a 16-row limit and Settings silently vanished
   (fixed in update 30); check the bottom of every list after adding rows.
 - The phone page saves itself for use with no signal: `web/phone/sw.js`
@@ -660,3 +674,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | TAP's Seasonal group and guide, 14:14 sign fix (update 49); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP 25.9% / 48.9% | 26.0% | 56.2% |
 | 2026-12-12 | Gizmoth's care buttons and props, Bluetooth names, Turn off (update 50); visualizers 12.0% / 12.6%; Molly's edition 29.4% / 59.4%; TAP 26.0% / 49.4% | 26.0% | 56.7% |
 | 2026-12-16 | Molly's own Meditate (update 51); visualizers 12.0% / 12.6%; Molly's edition 29.5% / 59.5%; TAP 26.0% / 49.4% | 26.0% | 56.7% |
+| 2026-12-16 | Simpler menus: Light Shows folder, merged groups, Settings last (update 52); visualizers 12.0% / 12.6%; Molly's edition 29.5% / 59.5%; TAP 26.0% / 49.4% | 26.0% | 56.7% |

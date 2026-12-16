@@ -139,6 +139,8 @@ Easter eggs.
 |---|---|
 | ![The clock](previews/totem-os/clock.gif) | ![The menus](previews/totem-os/menus.gif) |
 | **The clock** is home: time, date, battery and what's connected. Tap it for the menu. | **The menus**: the home menu, a category, an app, then back out. |
+| ![The update 52 menus: home, Light Shows, back](previews/totem-os/menus-update-52/walk-sim.gif) | ![Molly's update 52 menus](previews/totem-os/menus-update-52/walk-sim-molly.gif) |
+| **Update 52 menus**: home, into the Light Shows folder, a show, then back out one level at a time. | **Molly's update 52 menus**: For Molly first, then Light Shows. |
 | ![Settings](previews/totem-os/settings.gif) | ![Breathe](previews/totem-os/breathe.gif) |
 | **Settings**, switching to the light theme and turning on Silent. | **Breathe**, for Molly. |
 | ![Timers](previews/totem-os/timers.gif) | ![Bounce Sesh](previews/totem-os/bounce-sesh.gif) |
@@ -197,8 +199,8 @@ For **Boise Santa Rampage** on **Saturday, December 19th, 2026**: the
 costumed bar crawl (Pengilly's Saloon at 7:30, Neurolux at 9:00) that ends at
 the **Hot Santa Rave** in the Shrine Social Club basement (10:30 to 2:30: N2N,
 Leo Summers, LEGZ b2b SISO, DEEVEAUX b2b Chad Clubb; a fundraiser for the
-Idaho Burners Alliance). Two groups sit at the top of the home menu: **Santa
-Rampage** (the tools) and **Naughty Lights** (fourteen light shows). Everything
+Idaho Burners Alliance). **Santa Rampage** holds the tools, and the fourteen Rampage light
+shows are in **Light Shows, Holiday Lights**. Everything
 hits on the kick.
 
 | | |
@@ -258,7 +260,7 @@ connects).
 
 | # | App | What it does |
 |---|---|---|
-| 78 | [New Year](previews/new-year/new-year.gif) | In the Festival group. Counts down to midnight on the 1st of January from the time now ("2:17:57", or "23d 04:05:06" earlier in the month), sparkling on the beat. The last minute is just the seconds, getting hotter; the last ten are huge, a ring of lights running out each second. At midnight: a white flash, fireworks, HAPPY NEW YEAR and 2027, and every few seconds big red lips for the midnight kiss ("MWAH!", "ask first") with hearts floating up. It keeps celebrating for the first hour of the year. Tap for a practice run. |
+| 78 | [New Year](previews/new-year/new-year.gif) | In the Party group. Counts down to midnight on the 1st of January from the time now ("2:17:57", or "23d 04:05:06" earlier in the month), sparkling on the beat. The last minute is just the seconds, getting hotter; the last ten are huge, a ring of lights running out each second. At midnight: a white flash, fireworks, HAPPY NEW YEAR and 2027, and every few seconds big red lips for the midnight kiss ("MWAH!", "ask first") with hearts floating up. It keeps celebrating for the first hour of the year. Tap for a practice run. |
 
 **Every Puck at once:** for the last ten seconds and the first minute of the
 year, every Puck with its clock set shows the countdown and the fireworks
@@ -360,26 +362,27 @@ clock; Settings can make it start on the last app instead.
 
 ### The menu
 
+Update 52 tidied the home menu: all the light shows live in one **Light
+Shows** folder, similar groups were merged, the lists no longer wrap round,
+and **Settings is always the last row**. Holding A goes back one level.
+
 | Group | What's in it |
 |---|---|
 | Clock | Time and date |
-| Holiday | Holly, Candle, Ornament, Fireplace: quiet and realistic, no beat |
-| Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
-| Naughty Lights | The Rampage light shows: Ho Ho Ho's (76), Leg Lamp (77), then 58 to 69 |
-| Beat Shows | Patterns 9 to 15 |
-| Just for Fun | The Burn, Banana, Hot Dog, Eye |
 | For Molly | Molly's edition only, first there: patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Rose Petal, Orchid Petal, Teal Slate |
-| Gallery | More living art from ChatGPT's photographic pieces (96 to 107) |
-| Justin's Originals | Patterns 0 to 8 |
-| Crew | Crew (radar and sync), Find, Messages, If Lost |
-| Swarm | Everything the whole crew does together: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
-| Party Games | Fun Meter, Dance Score, Bounce Sesh, Gizmoth |
-| Festival | New Year, Set Times, Tally |
-| Utilities | Flashlight, Timers, Stopwatch |
+| **Light Shows** (folder) | Opens a smaller list of the groups below |
+| - All Light Shows | Every light show in one long list (minus any group hidden in Show in menu) |
+| - Beat Shows | Patterns 9 to 15, then Justin's originals 0 to 8 |
+| - Living Art | Living art 83 to 91 and the photographic pieces 96 to 107 |
+| - Holiday Lights | Holly, Candle, Ornament, Fireplace, Snowman Globe, then the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69) |
+| - Just for Fun | The Burn, Banana, Hot Dog, Eye, Gate B14 |
+| - Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo |
+| Crew | Crew (radar and sync), Find, Messages, If Lost, and the Swarm apps: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
+| Party | Fun Meter, Dance Score, Bounce Sesh, Gizmoth, New Year, Set Times, Tally |
+| Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
+| Tools | Boise Arrivals, Flashlight, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard |
-| Boise | Boise Arrivals, Gate B14 |
-| Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo (update 45, redone in 47) |
-| Settings | See below |
+| Settings | Always the last row. See below |
 
 ### Settings
 
@@ -395,7 +398,7 @@ clock; Settings can make it start on the last app instead.
 | Clock | 12-hour or 24-hour |
 | Start with | The clock, or the last app |
 | **Features** | A page of on/off switches, below, for anything someone doesn't like or that misbehaves |
-| **Show in menu** | Hide any group from the home menu (Beat Shows, Swarm, Boise, ...). Tap a group to switch between Shown and Hidden. |
+| **Show in menu** | Hide any group (Beat Shows, Crew, Holiday Lights, ...). Tap a group to switch between Shown and Hidden. A hidden light show group also leaves All Light Shows. Update 52 reset everyone's choices to all shown. |
 | Battery | How full, and whether it's charging (also always in the top row) |
 | About | Party Puck, on Justin Belcher's Stopwatch |
 
@@ -460,7 +463,7 @@ music and keep the microphone off. Everything else reacts to the beat.
 | 48 | [Swarm Cues](previews/totem-os/swarm.gif) | Tap a cue and every crew watch in range does it at the same moment: **Pulse** (four flashes together), **Wave** (a flash that goes round the crew three times), **Countdown** (3, 2, 1, then a big flash, for the drop), **Lighters up** (everyone's watch opens the Lighter), **Bees** (everyone's opens the Bees) and **Colour** (every screen glows the colour the button shows when you tap it). It shows who started it. Friends' watches join in while their crew radio is on (Crew messages or Crew sync on in Settings, Features, plus Swarm cues on and Silent off). The radio can't tell where people stand, so the wave goes round in a fixed order rather than across the room. Also on the phone page. |
 | 49 | [Lighter](previews/totem-os/lighter.gif) | Hold it up. The flame always burns upward whichever way the watch is tilted, and trails behind and swings back when you wave it. It flares and throws sparks on the beat, gutters when shaken, and a tap snaps it off and on. Each crew member with their Lighter up makes yours burn taller ("+2 lighters"). |
 | 50 | [Bees](previews/totem-os/bees.gif) | A swarm over a honeycomb: a dozen bees of your own and five more for each crew member in range, with each friend as a big bee carrying their name. The swarm bursts out and the comb glows on every beat; a shake scatters them, a finger leads them, and tilting the watch sideways drifts them. |
-| 51 | [Flashlight](previews/totem-os/flashlight.gif) | The whole screen white at full brightness, whatever the brightness setting; tap for red (easier on eyes used to the dark) and back. Brightness goes back to normal when you leave. Steady on purpose, not beat-reactive: a light to see by. In Utilities, and **holding A on the clock** opens it straight away. Full white is the biggest battery drain there is. |
+| 51 | [Flashlight](previews/totem-os/flashlight.gif) | The whole screen white at full brightness, whatever the brightness setting; tap for red (easier on eyes used to the dark) and back. Brightness goes back to normal when you leave. Steady on purpose, not beat-reactive: a light to see by. In Tools, and **holding A on the clock** opens it straight away. Full white is the biggest battery drain there is. |
 | 52 | [Follow the Leader](previews/totem-os/follow-the-leader.gif) | Tap **LEAD** and every crew watch in range switches to whatever you pick, as you pick it, until you tap **STOP**. Followers see "Following (name)". Someone who changes pattern by hand stops following until the leader leads again, or until they tap **FOLLOW** here. Rings pulse and names bob on the beat. Needs "Follow the leader" and "Swarm cues" on in Features. |
 | 53 | [Fireflies](previews/totem-os/fireflies.gif) | A meadow at night. Your firefly blinks in the middle on its own clock; each friend on Fireflies blinks around it on theirs. Every watch nudges its clock toward the blinks it hears, so within half a minute the whole crew blinks as one, the way real fireflies do. A bar shows how in sync you are; the grass sways and little fireflies spark on the beat. |
 | 54 | [Heartbeat](previews/totem-os/heartbeat.gif) | Finds the music's tempo (BPM) and shares it. The big heart beats at the average of everyone on Heartbeat, with each friend's tempo in a small heart below, and jumps on every kick. |
@@ -590,13 +593,13 @@ B14), no Rampage route app (Boise's bar crawl), no Dragon Piggy group
 o'clock"). Its numbers hold similar shows instead, as Molly's do in the
 friends' builds.
 
-- **Seasonal** (update 49) is TAP's one holiday group, first in its menu,
-  in place of Holiday, Santa Rampage and Naughty Lights: North Pole,
-  Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal, Holly, Candle,
-  Ornament, Fireplace, Snowman Globe and the fourteen Christmas light
-  shows (24 rows, as many as a menu holds). The cues are "Seasonal cues"
-  in Features, and Spell it out spells TAP, POP and CHEERS instead of B14,
-  RAMPAGE and BOISE.
+- **Seasonal** (update 49) is TAP's holiday group, in place of Holiday,
+  Santa Rampage and Naughty Lights. Since update 52 it holds the apps
+  (North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal),
+  and Holly, Candle, Ornament, Fireplace, Snowman Globe and the fourteen
+  Christmas light shows are in Light Shows, **Seasonal Lights**. The cues
+  are "Seasonal cues" in Features, and Spell it out spells TAP, POP and
+  CHEERS instead of B14, RAMPAGE and BOISE.
 - **Its own guide**: [TAP-Guide.pdf](TAP-Guide.pdf), made from the
   friends' guide by `guide-source/tap-guide.js` with TAP's pictures
   (`guide-source/img/tap/`, `guide-source/phone-tap/`), without Boise,

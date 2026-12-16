@@ -10,6 +10,19 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 52: simpler menus (16 December 2026)
+
+Menus only; no pattern or crew-radio change. `Category` (registry.h) has
+`parent`, `folder` and `all`. The home menu lists entries with no parent,
+Settings always last. "Light Shows" is a folder; inside it "All Light
+Shows" (`all`, filled from its sibling groups, minus hidden ones) and the
+merged groups: Beat Shows (9 to 15, 0 to 8), Living Art (83 to 91, 96 to
+107), Holiday Lights (TAP: Seasonal Lights), Just for Fun (plus Gate B14),
+Dragon Piggy. Other merges: Swarm into Crew, Party Games and Festival into
+Party, Utilities into Tools (with Boise Arrivals). Menus no longer wrap.
+Hidden groups are saved under new keys ("hideCats5", "hideCatsM2",
+"hideCatsT2"), so everyone starts with all shown.
+
 ## Update 51: Molly's own Meditate (16 December 2026)
 
 Molly's edition only: app 38 is `MollyMeditatePattern` (friends and TAP

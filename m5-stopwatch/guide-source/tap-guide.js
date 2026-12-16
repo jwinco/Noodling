@@ -1,4 +1,4 @@
-// The TAP guide (update 49; update 51's news): guide.html, retold for the TAP build. TAP has
+// The TAP guide (update 49; update 52's news): guide.html, retold for the TAP build. TAP has
 // nothing of Boise, B14, Santa Rampage or Celeste, and its seasonal shows and
 // apps sit in one Seasonal group. This loads guide.html, makes those changes
 // in the page, then prints the PDF, so the two guides never drift apart.
@@ -43,11 +43,21 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 51</h2>
+  <h2>What's new in update 52</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
-  <h3>Update 51</h3>
-  <p class="small">Nothing new on TAP watches this time: the startup screen just says Update 51.</p>
+  <h3>Update 52: simpler menus</h3>
+  <img src="img/tap/home52.png" style="width:30%;float:right;margin:0 0 4px 10px">
+  <p class="small">The home menu is short now: <b>Clock, Light Shows, Crew, Party, Seasonal, Tools, Wellness</b>, and
+  <b>Settings</b> always last. Every light show lives in the <b>Light Shows</b> folder. Its first row, <b>All Light Shows</b>,
+  starts a show and then B and A step through every one of them, group after group. Below it are the groups: Beat Shows
+  (with Justin's originals), Living Art (with the old Gallery), Seasonal Lights (the quiet holiday pieces, Snowman Globe and
+  the Christmas rave shows) and Just for Fun. Swarm moved into <b>Crew</b>; Party Games and Festival became <b>Party</b>;
+  Utilities became <b>Tools</b>. The <b>Seasonal</b> group keeps its apps. Menus no longer wrap round, so A at the top stays
+  at the top. Hold A goes back one step at a time: show, group, Light Shows, home. Groups you'd hidden in <b>Show in
+  menu</b> are all shown again; hiding a group also takes it out of All Light Shows.</p>
+  <h3 style="clear:both">Update 51</h3>
+  <p class="small">Nothing new on TAP watches: the startup screen just said Update 51.</p>
   <h3>Update 50: Gizmoth's bigger buttons, and you see it eat</h3>
   <img src="img/gizmoth50.png" style="width:42%;float:right;margin:0 0 4px 10px">
   <p class="small">The four care buttons are always there now, round pictures in an arc at the bottom: a burrito (feed),
@@ -59,18 +69,12 @@ const { chromium } = require('playwright');
   <p class="small">Each watch has its own Bluetooth name: <b>TAP</b> and a code like <b>3F7A</b>, or your name if you typed one
   on the watch. Rename it on the phone remote's <b>Bluetooth name</b> card; it changes straight away (your phone may remember
   the old name until you turn its Bluetooth off and on). Settings, Bluetooth shows the name.</p>
-  <h3>Update 50: Turn off</h3>
-  <p class="small"><b>Settings, Turn off</b> (tap twice), or double-click the power button. Don't hold the power button: that
-  puts the watch in download mode (blinking green light) and drains the battery.</p>
-  <h3>Update 49: one Seasonal group</h3>
-  <p class="small">All the holiday shows and apps are in one group, <b>Seasonal</b>, at the top of the menu, with
-  <b>Seasonal cues</b> in Settings, Features; Spell it out can spell TAP, POP and CHEERS.</p>
   <div class="foot"><span>TAP</span><span>2</span></div>`);
 
     // What it is.
     find('th', 'B14 friend build').textContent = 'TAP build (full)';
-    set('.hl div', 'Santa Rampage.', '<b>Seasonal.</b> North Pole cues for the whole crew, mistletoe, dares, a lump of ' +
-      'coal, quiet holiday pieces and fifteen Christmas light shows.');
+    set('.hl div', 'Santa Rampage.', '<b>Seasonal.</b> North Pole cues for the whole crew, mistletoe, dares and a lump of ' +
+      'coal; in Light Shows, quiet holiday pieces and fifteen Christmas light shows.');
 
     // The Rampage night is Boise's: gone. The apps, cues and shows stay, renamed.
     page('Santa Rampage: Saturday').remove();
@@ -92,21 +96,21 @@ const { chromium } = require('playwright');
       'same fixed order on every watch: shuffle people until the word reads right, then keep that order.</p>';
     const cap9 = find('.cap', "Sleigh's leaving");
     cap9.innerHTML = "<b>Sleigh's leaving</b>: red and green, time to move on";
-    find('h2', 'Naughty Lights: fourteen').textContent = 'Seasonal light shows';
+    find('h2', 'Christmas rave: fourteen').textContent = 'Seasonal light shows';
     page('Seasonal light shows').querySelector('p').textContent =
-      'Christmas, but make it a rave: fourteen of them, after Snowman Globe in the Seasonal group. Each one hits on the ' +
-      'kick; in a quiet room they tick along on their own.';
+      'Christmas, but make it a rave: fourteen of them, after Snowman Globe in Light Shows, Seasonal Lights. Each one hits ' +
+      'on the kick; in a quiet room they tick along on their own.';
 
     // The menu.
     find('tr', 'The Rampage\'s tools').innerHTML = '<td style="width:24%"><b>Seasonal</b></td><td>North Pole, Mistletoe, ' +
-      'Naughty-o-meter, Naughty Dares, Lump of Coal, Holly, Candle, Ornament, Fireplace and fifteen Christmas light shows</td>';
+      'Naughty-o-meter, Naughty Dares, Lump of Coal (the holiday light shows are in Light Shows, Seasonal Lights)</td>';
     drop('tr', 'For Celeste');
     drop('tr', 'Boise Arrivals (live flight tracker)');
 
     // The light shows page.
     find('.grid4 div', 'Gate B14').remove();
-    find('li', 'Holiday:').innerHTML = '<b>Seasonal:</b> Holly, Candle, Ornament and Fireplace are quiet and realistic, ' +
-      'with no beat; they sway when you move. The Christmas light shows hit on the kick.';
+    find('li', 'Holiday Lights:').innerHTML = '<b>Seasonal Lights:</b> Holly, Candle, Ornament and Fireplace, quiet and ' +
+      'realistic with no beat (they sway when you move); then Snowman Globe and the fifteen Christmas light shows, on the kick.';
     find('li', 'Just for Fun:').innerHTML = '<b>Just for Fun:</b> The Burn (the fire builds on every beat until it blows), ' +
       'Banana (peels itself on the beat), Hot Dog and Eye.';
 
@@ -124,9 +128,11 @@ const { chromium } = require('playwright');
       'doesn\'t need the phone at the show. Only Find my watch and alerts need the page open.';
 
     // At a glance.
-    find('tr', 'Lump of Coal, and fourteen').innerHTML = '<td><b>Seasonal</b></td><td>North Pole · Mistletoe · ' +
-      'Naughty-o-meter · Naughty Dares · Lump of Coal · Holly · Candle · Ornament · Fireplace, and fifteen Christmas light ' +
-      'shows</td>';
+    find('tr', 'Naughty Dares · Lump of Coal (pages').innerHTML = '<td><b>Seasonal</b></td><td>North Pole · Mistletoe · ' +
+      'Naughty-o-meter · Naughty Dares · Lump of Coal</td>';
+    find('tr', 'fourteen Christmas rave shows (pages').innerHTML = '<td>&nbsp;&nbsp;<b>Seasonal Lights</b></td><td>Holly · ' +
+      'Candle · Ornament · Fireplace: quiet, realistic, no beat, sway when you move; then Snowman Globe and fifteen ' +
+      'Christmas light shows</td>';
     drop('tr', 'an arrivals board that follows');
     drop('tr', 'Laser Piggy');
     find('tr', 'only Boise Arrivals uses it').innerHTML = '<td>Wi-Fi</td><td>Allows Wi-Fi (nothing in TAP needs it; leave it off)</td>';
@@ -168,7 +174,7 @@ const { chromium } = require('playwright');
     const swaps = [
       [/Boise B14 Party Puck/g, 'TAP'], [/Party Puck/g, 'TAP'], [/^Puck$/, 'TAP'], [/Puck (?=[0-9A-F]{4})/g, 'TAP '],
       [/Pucks/g, 'watches'], [/Puck/g, 'watch'],
-      [/\bB14\b/g, 'TAP'], [/Rampage cues/g, 'Seasonal cues'],
+      [/\bB14\b/g, 'TAP'], [/Rampage cues/g, 'Seasonal cues'], [/Holiday Lights/g, 'Seasonal Lights'],
     ];
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {

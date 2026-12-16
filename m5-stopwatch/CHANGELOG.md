@@ -15,6 +15,56 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 52 - 16 December 2026: simpler menus
+
+Guide: [guide-history/Party-Puck-Guide-update-52.pdf](guide-history/Party-Puck-Guide-update-52.pdf)
+· TAP's: [guide-history/TAP-Guide-update-52.pdf](guide-history/TAP-Guide-update-52.pdf)
+
+The owner found the menus on every adult Puck annoying: light shows spread
+over too many groups and Settings not at the end. The home menu is now
+short, the light shows live in one folder, and similar groups are merged.
+Same in the B14 friend build, Molly's edition and TAP.
+
+**New**
+- **Light Shows folder** on the home menu. Inside: All Light Shows, Beat
+  Shows, Living Art, Holiday Lights (TAP: Seasonal Lights), Just for Fun
+  and Dragon Piggy (not in TAP).
+- **All Light Shows**: every light show in one long list, so B and A just
+  scroll through them all. Groups hidden in Show in menu are left out of
+  it too. In Molly's edition her shows come first.
+- A "menu N, row N" line in the USB log each time a menu opens, for
+  checking menus.
+
+**Changed**
+- Groups merged: Beat Shows now includes Justin's originals (0 to 8);
+  Living Art includes the Gallery pieces; Holiday and Naughty Lights are
+  one group, Holiday Lights; Swarm joined Crew; Party Games and Festival are
+  one group, Party; Utilities is now Tools and has Boise Arrivals; Gate
+  B14 is in Just for Fun. The Boise group is gone.
+- Home menu (B14 friend build): Clock, Light Shows, Crew, Party, Santa
+  Rampage, Tools, Wellness, Settings. Molly's edition has For Molly first.
+  TAP has its Seasonal apps group in place of Santa Rampage.
+- **Settings is always the last row**, and lists no longer wrap round from
+  the top to the bottom.
+- Holding A goes back one level: from a show to its group, from a group
+  to the Light Shows folder, then to home.
+- Show in menu lists every group and says which are inside Light Shows.
+  Everyone's hidden groups are reset to all shown, because the groups
+  changed (saved as "hideCats5", "hideCatsM2" and "hideCatsT2").
+- The guides (both) describe the new menus, with new pictures; the old
+  pictures are kept in guide-source/img/versions/.
+
+**Fixed**
+- "Settings isn't the last row": pressing A at the top of the home menu
+  wrapped round to Settings at the bottom. Lists stop at the ends now.
+
+Also brought in: update 51 (Molly's Meditate), made in another chat on
+branch claude/intelligent-newton-boxz50, merged into main here.
+
+Built on Justin Belcher's Stopwatch firmware (MIT).
+
+---
+
 ## Update 51 - 16 December 2026: Molly's own Meditate
 
 Guide: [guide-history/Party-Puck-Guide-update-51.pdf](guide-history/Party-Puck-Guide-update-51.pdf)

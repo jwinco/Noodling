@@ -42,27 +42,15 @@ constexpr char kNameKey[] = "name";
 // Totem OS: start on the last app rather than the Clock, and which it was.
 constexpr char kStartLastKey[] = "startLast";
 constexpr char kLastAppKey[] = "lastApp";
-// The menu groups hidden from home, one bit each. Update 44 made two
-// lists: Molly's edition puts For Molly first, everyone else's has none, so
-// each moves the update 43 bits ("hideCats3", For Molly the 6th group) its
-// own way and keeps them under its own name.
+// The menu groups hidden from home, one bit each. Update 52 regrouped the
+// menus, so the bits start afresh under new names (everything shown).
 #if defined(TOTEM_MOLLY)
-constexpr char kHiddenKey[] = "hideCatsM";
+constexpr char kHiddenKey[] = "hideCatsM2";
 #elif defined(TOTEM_TAP)
-constexpr char kHiddenKey[] = "hideCatsT";  // TAP's groups differ (update 48); nothing older to move
+constexpr char kHiddenKey[] = "hideCatsT2";
 #else
-constexpr char kHiddenKey[] = "hideCats4";
+constexpr char kHiddenKey[] = "hideCats5";
 #endif
-constexpr char kUpdate43HiddenKey[] = "hideCats3";
-constexpr int kUpdate43MollyCategory = 5;
-// Update 42 put Holiday first, so the bits saved under "hideCats2" all move
-// up one place, and update 43 added Gallery after Living Art. Before update 36 they were kept under "hideCats", with
-// ChatGPT's Takes as the 7th group (bit 6); it left the menu then, so the
-// bits after it moved down one place.
-constexpr char kPreviousHiddenKey[] = "hideCats2";
-constexpr char kOldHiddenKey[] = "hideCats";
-constexpr int kRemovedCategory = 6;
-constexpr int kGalleryCategory = 7;  // update 43, after Living Art
 
 // Holding A and B together this long asks the crew for help, or cancels it.
 constexpr float kHelpHold = 2.0f;
@@ -72,7 +60,7 @@ constexpr int kSaverBrightness = 30;
 constexpr int kLowBattery = 20;
 
 // The menu's lists, and the rows of Settings.
-enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu, kBeatMenu, kPetMenu };
+enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu, kBeatMenu, kPetMenu, kFolderMenu };
 enum SettingRow {
   kRowBrightness, kRowBeat, kRowTheme, kRowBackdrop,
 #ifdef TOTEM_MOLLY
@@ -141,37 +129,8 @@ bool App::begin() {
 #else
   party_.begin(name_, 0);
   startLast_ = platform::loadSetting(kStartLastKey, 0) != 0;
-  hiddenCats_ = platform::loadSetting(kHiddenKey, -1);
-#ifdef TOTEM_TAP
-  if (hiddenCats_ < 0) hiddenCats_ = 0;
-#endif
-  if (hiddenCats_ < 0) {
-    // Not saved by this update yet: start from update 43's bits, made from
-    // older ones if need be, then move For Molly's.
-    int bits = platform::loadSetting(kUpdate43HiddenKey, -1);
-    if (bits < 0) {
-      int previous = platform::loadSetting(kPreviousHiddenKey, -1);
-      if (previous < 0) {
-        const int old = platform::loadSetting(kOldHiddenKey, 0);
-        const int below = old & ((1 << kRemovedCategory) - 1);
-        previous = below | ((old >> (kRemovedCategory + 1)) << kRemovedCategory);
-      }
-      bits = previous << 1;  // Holiday, now first, starts shown
-      // Gallery (update 43) came in as the 8th group, after Living Art.
-      bits = (bits & ((1 << kGalleryCategory) - 1)) | ((bits >> kGalleryCategory) << (kGalleryCategory + 1));
-    }
-    // Update 44: For Molly's bit comes out, and in her edition goes first.
-    const int m = kUpdate43MollyCategory;
-    const int mollyBit = (bits >> m) & 1;
-    bits = (bits & ((1 << m) - 1)) | ((bits >> (m + 1)) << m);
-#ifdef TOTEM_MOLLY
-    bits = (bits << 1) | mollyBit;
-#else
-    (void)mollyBit;
-#endif
-    hiddenCats_ = bits;
-    platform::saveSetting(kHiddenKey, hiddenCats_);
-  }
+  hiddenCats_ = platform::loadSetting(kHiddenKey, 0);
+  rebuildAllShown();
   const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));
   selectPattern(startLast_ && last >= 0 && static_cast<size_t>(last) < allPatterns().size()
                     ? static_cast<size_t>(last) : kClockApp);
@@ -337,7 +296,7 @@ void App::selectPattern(size_t index, bool byHand) {
   // Opened from elsewhere (the phone, the crew): its own category.
   bool inCategory = false;
   if (category_ >= 0) {
-    for (size_t app : allCategories()[category_].apps) inCategory = inCategory || app == index_;
+    for (size_t app : appsOf(category_)) inCategory = inCategory || app == index_;
   }
   if (!inCategory) category_ = categoryOf(index_);
   if (screen_ == Screen::Menu) screen_ = Screen::Pattern;
@@ -376,7 +335,8 @@ void App::stepApp(int step) {
     selectPattern(index_ + count + step, true);
     return;
   }
-  const std::vector<size_t>& apps = allCategories()[category_].apps;
+  const std::vector<size_t>& apps = appsOf(category_);
+  if (apps.empty()) return;
   size_t at = 0;
   for (size_t i = 0; i < apps.size(); ++i) {
     if (apps[i] == index_) at = i;
@@ -385,15 +345,16 @@ void App::stepApp(int step) {
 }
 
 void App::openMenu(int kind, int highlight) {
+  platform::logf("menu %d, row %d", kind, highlight);
   screen_ = Screen::Menu;
   menuKind_ = kind;
   setListening(false);
   const auto& categories = allCategories();
   if (kind == kHome) {
-    // The Clock, the categories not hidden, then Settings.
+    // The Clock, the groups and folders not hidden, then Settings, last.
     homeCount_ = 0;
     for (size_t i = 0; i < categories.size(); ++i) {
-      if (!hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
+      if (categories[i].parent < 0 && !hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
     }
     const int count = homeCount_ + 2;
     menu_.open(PARTY_PUCK_HOME_TITLE, count, highlight < count ? highlight : count - 1);
@@ -403,6 +364,17 @@ void App::openMenu(int kind, int highlight) {
       menu_.setItem(r + 1, c.name, c.blurb, c.hue);
     }
     menu_.setItem(count - 1, "Settings", "Light, sound, features", 0.0f);
+  } else if (kind == kFolderMenu) {
+    // A folder's groups not hidden (Light Shows: All Light Shows first).
+    folderCount_ = 0;
+    for (size_t i = 0; i < categories.size(); ++i) {
+      if (categories[i].parent == folder_ && !hidden(static_cast<int>(i))) folderCats_[folderCount_++] = static_cast<int>(i);
+    }
+    menu_.open(categories[folder_].name, folderCount_, highlight);
+    for (int r = 0; r < folderCount_; ++r) {
+      const Category& c = categories[folderCats_[r]];
+      menu_.setItem(r, c.name, c.blurb, c.hue);
+    }
   } else if (kind == kCategoryMenu) {
     const Category& c = categories[category_];
     menu_.open(c.name, static_cast<int>(c.apps.size()), highlight);
@@ -421,7 +393,12 @@ void App::openMenu(int kind, int highlight) {
     menu_.open("Gizmoth", kPetRows, highlight);
     fillSettings();
   } else if (kind == kShowMenu) {
-    menu_.open("Show in menu", static_cast<int>(categories.size()), highlight);
+    // Every group and folder but All Light Shows, which shows what the rest do.
+    showCount_ = 0;
+    for (size_t i = 0; i < categories.size(); ++i) {
+      if (!categories[i].all) showCats_[showCount_++] = static_cast<int>(i);
+    }
+    menu_.open("Show in menu", showCount_, highlight);
     fillSettings();
   } else {
     offArmed_ = false;
@@ -432,13 +409,72 @@ void App::openMenu(int kind, int highlight) {
 
 bool App::hidden(int category) const { return (hiddenCats_ >> category) & 1; }
 
-// The home menu's row for a category: 1 + its place among those shown, or
-// the first row if it is hidden.
+// The home menu's row for a group, or for the folder it is in: 1 + its
+// place among those shown, or the first row if it is hidden.
 int App::homeRowOf(int category) const {
-  for (int r = 0; r < homeCount_; ++r) {
-    if (homeCats_[r] == category) return r + 1;
+  if (category >= 0 && allCategories()[category].parent >= 0) category = allCategories()[category].parent;
+  int r = 0;
+  const auto& categories = allCategories();
+  for (size_t i = 0; i < categories.size(); ++i) {
+    if (categories[i].parent >= 0 || hidden(static_cast<int>(i))) continue;
+    ++r;
+    if (static_cast<int>(i) == category) return r;
   }
   return 1;
+}
+
+// The row a group has in its folder's menu.
+int App::folderRowOf(int category) const {
+  const auto& categories = allCategories();
+  if (category < 0) return 0;
+  int r = 0;
+  for (size_t i = 0; i < categories.size(); ++i) {
+    if (categories[i].parent != categories[category].parent || hidden(static_cast<int>(i))) continue;
+    if (static_cast<int>(i) == category) return r;
+    ++r;
+  }
+  return 0;
+}
+
+const std::vector<size_t>& App::appsOf(int category) const {
+  const Category& c = allCategories()[category];
+  return c.all ? allShown_ : c.apps;
+}
+
+// All Light Shows without the groups hidden in Show in menu, so hiding
+// Holiday Lights after Christmas takes them out of it too.
+void App::rebuildAllShown() {
+  const auto& categories = allCategories();
+  allShown_.clear();
+  for (size_t i = 0; i < categories.size(); ++i) {
+    if (!categories[i].all) continue;
+    for (size_t g = 0; g < categories.size(); ++g) {
+      const bool inFolder = categories[g].parent == categories[i].parent && !categories[g].all;
+#ifdef TOTEM_MOLLY
+      const bool hers = g == 0;  // For Molly, first in her All Light Shows
+#else
+      const bool hers = false;
+#endif
+      if ((inFolder || hers) && !hidden(static_cast<int>(g)))
+        allShown_.insert(allShown_.end(), categories[g].apps.begin(), categories[g].apps.end());
+    }
+    break;
+  }
+  if (allShown_.empty()) allShown_.push_back(kClockApp);
+}
+
+// Opens a group from a menu: its list, or straight into its show when it
+// has one, or All Light Shows (too long for a list), where B and A step.
+void App::openGroup(int category) {
+  category_ = category;
+  const std::vector<size_t>& apps = appsOf(category);
+  if (allCategories()[category].all || apps.size() == 1) {
+    size_t pick = apps[0];
+    for (size_t a : apps) pick = a == index_ ? a : pick;  // carry on from the show showing
+    selectPattern(pick, true);
+  } else {
+    openMenu(kCategoryMenu, 0);
+  }
 }
 
 // Writes Settings' rows as things stand now.
@@ -494,9 +530,15 @@ void App::fillSettings() {
   }
   if (menuKind_ == kShowMenu) {
     const auto& categories = allCategories();
-    for (size_t i = 0; i < categories.size(); ++i) {
-      menu_.setItem(static_cast<int>(i), categories[i].name, hidden(static_cast<int>(i)) ? "Hidden" : "Shown",
-                    categories[i].hue);
+    for (int r = 0; r < showCount_; ++r) {
+      const Category& c = categories[showCats_[r]];
+      const bool off = hidden(showCats_[r]);
+      if (c.parent >= 0) {
+        std::snprintf(text, sizeof(text), "%s - in %s", off ? "Hidden" : "Shown", categories[c.parent].name);
+      } else {
+        std::snprintf(text, sizeof(text), "%s", off ? "Hidden" : "Shown");
+      }
+      menu_.setItem(r, c.name, text, c.hue);
     }
     return;
   }
@@ -537,8 +579,13 @@ void App::fillSettings() {
   menu_.setItem(kRowStart, "Start with", startLast_ ? "The last app" : "The Clock", 0.30f);
   menu_.setItem(kRowFeatures, "Features", "Turn things on and off", 0.13f);
   int shown = 0;
-  for (size_t i = 0; i < allCategories().size(); ++i) shown += hidden(static_cast<int>(i)) ? 0 : 1;
-  std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, static_cast<int>(allCategories().size()));
+  int groups = 0;
+  for (size_t i = 0; i < allCategories().size(); ++i) {
+    if (allCategories()[i].all) continue;
+    ++groups;
+    shown += hidden(static_cast<int>(i)) ? 0 : 1;
+  }
+  std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, groups);
   menu_.setItem(kRowShowMenu, "Show in menu", text, 0.75f);
   menu_.setItem(kRowPet, "Gizmoth", "Its stage, fill up, a new egg", 0.82f);
   menu_.setItem(kRowTurnOff, "Turn off", offArmed_ ? "Tap again to turn off" : "Tap twice to turn off",
@@ -568,13 +615,20 @@ void App::showSettings() {
 }
 
 // A category with only one app has no menu of its own: back to home.
+// So does All Light Shows, which goes back to the Light Shows folder.
 void App::showCategory() {
   if (!ready_) return;
-  if (category_ < 0 || allCategories()[category_].apps.size() < 2) {
+  if (category_ >= 0 && (allCategories()[category_].all || appsOf(category_).size() < 2) &&
+      allCategories()[category_].parent >= 0) {
+    folder_ = allCategories()[category_].parent;
+    openMenu(kFolderMenu, folderRowOf(category_));
+    return;
+  }
+  if (category_ < 0 || appsOf(category_).size() < 2) {
     openMenu(kHome, category_ >= 0 ? homeRowOf(category_) : 0);
     return;
   }
-  const std::vector<size_t>& apps = allCategories()[category_].apps;
+  const std::vector<size_t>& apps = appsOf(category_);
   int at = 0;
   for (size_t i = 0; i < apps.size(); ++i) {
     if (apps[i] == index_) at = static_cast<int>(i);
@@ -591,15 +645,18 @@ void App::menuPicked(int row) {
     } else if (row == homeCount_ + 1) {
       openMenu(kSettings, 0);
     } else {
-      category_ = homeCats_[row - 1];
-      if (categories[category_].apps.size() == 1) {
-        selectPattern(categories[category_].apps[0], true);
+      const int picked = homeCats_[row - 1];
+      if (categories[picked].folder) {
+        folder_ = picked;
+        openMenu(kFolderMenu, 0);
       } else {
-        openMenu(kCategoryMenu, 0);
+        openGroup(picked);
       }
     }
+  } else if (menuKind_ == kFolderMenu) {
+    openGroup(folderCats_[row]);
   } else if (menuKind_ == kCategoryMenu) {
-    selectPattern(categories[category_].apps[row], true);
+    selectPattern(appsOf(category_)[row], true);
   } else if (menuKind_ == kFeatures) {
     PartyInfo& info = party_.info();
     switch (row) {
@@ -656,8 +713,9 @@ void App::menuPicked(int row) {
     if (row != kPetEgg) eggArmed_ = false;
     fillSettings();
   } else if (menuKind_ == kShowMenu) {
-    hiddenCats_ ^= 1 << row;
+    hiddenCats_ ^= 1 << showCats_[row];
     platform::saveSetting(kHiddenKey, hiddenCats_);
+    rebuildAllShown();
     fillSettings();
   } else {
     PartyInfo& info = party_.info();
@@ -701,7 +759,8 @@ void App::menuPicked(int row) {
   }
 }
 
-// Hold A: Settings and a category go back to home, home to the Clock.
+// Hold A: back one level. A group goes back to its folder (Light Shows) or
+// home, a folder and Settings to home, home to the Clock.
 void App::menuBack() {
   if (menuKind_ == kHome) {
     category_ = -1;
@@ -716,6 +775,11 @@ void App::menuBack() {
     openMenu(kSettings, kRowBeat);
   } else if (menuKind_ == kPetMenu) {
     openMenu(kSettings, kRowPet);
+  } else if (menuKind_ == kFolderMenu) {
+    openMenu(kHome, homeRowOf(folder_));
+  } else if (category_ >= 0 && allCategories()[category_].parent >= 0) {
+    folder_ = allCategories()[category_].parent;  // a group in a folder: back to the folder
+    openMenu(kFolderMenu, folderRowOf(category_));
   } else {
     openMenu(kHome, homeRowOf(category_));
   }

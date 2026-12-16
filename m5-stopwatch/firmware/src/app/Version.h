@@ -4,7 +4,7 @@
 // copied by CI onto the installer page, so the two can be compared at a
 // glance. Bump it with every update (CHANGELOG.md).
 #define PARTY_PUCK_UPDATE 51
-#define PARTY_PUCK_UPDATE_TEXT "Update 51"
+#define PARTY_PUCK_UPDATE_TEXT "Update 52"
 
 // Which build this is, shown with the update number (update 45 named them):
 // Molly's edition, TAP, or the B14 friend build. Since update 48 TAP is

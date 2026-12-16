@@ -64,7 +64,8 @@ int MenuScreen::update(float dt, const TouchInfo& touch, int step, bool select) 
   }
   down_ = touch.down;
 
-  if (step != 0) highlight_ = (highlight_ + step + count_) % count_;
+  // No wrapping round (update 52): the top stays the top and Settings the bottom.
+  if (step != 0) highlight_ += step;
   if (highlight_ < 0) highlight_ = 0;
   if (highlight_ >= count_) highlight_ = count_ - 1;
   if (select) picked = highlight_;

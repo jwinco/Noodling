@@ -68,10 +68,14 @@ struct Category {
   const char* blurb;  // a few words under the name
   float hue;          // its colour in the menu
   std::vector<size_t> apps;
+  int parent = -1;     // the folder it is in, or -1 for the home menu (update 52)
+  bool folder = false;  // a folder of groups (Light Shows): no apps of its own
+  bool all = false;     // every show in its folder's groups, one after another
 };
 
-// The menu's categories, top to bottom. Every app is in at least one,
-// except Mega Banana, which only the secret code opens.
+// The menu's groups and folders, top to bottom. Home lists those with no
+// parent; a folder lists its own. Every app is in a group, except Mega
+// Banana, which only the secret code opens.
 const std::vector<Category>& allCategories();
 
 #ifdef TOTEM_MOLLY
