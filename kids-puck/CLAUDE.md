@@ -262,6 +262,11 @@ With each update: a new entry at the top of `CHANGELOG.md` (New, Changed,
 Fixed; leave nothing out), bump `firmware/src/app/Version.h`, rebuild the
 Windows zip (`tools/build-windows-sim.sh`) and the previews, and add a row
 to the storage table in `README.md`.
+Guide page 9 is the printed case: `tools/case_drawing.py` draws
+`guide-source/img/case/case-drawing.svg` and the QR code from the numbers in
+`m5-stopwatch/hardware/make_base.py`; rerun it if those change. No magnets
+for the kids (swallowing danger).
+
 Since update 5, also refresh the guide (`guide-source/`, see its README:
 the "What's new" page, the cover's update number, `shoot-all.sh` and
 `phone.js` for pictures if they changed) and save `Kids-Puck-Guide.pdf`

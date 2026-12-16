@@ -27,6 +27,14 @@ From the owner, who picked the ideas: "The sleep, the dance, the gifts"
   watches need update 9 to visit). Tested (3 more tests); the simulator's
   pretend sibling can now `sleep`, `wake`, `dance`, `still` and `sheep:N`.
 
+**Guide (16 December 2026)**
+- New page 9, "A case to print": the link and a QR code to the Party
+  Puck's 3D print files (`m5-stopwatch/hardware/`), a measured drawing of
+  the base and the magnet cup (from `make_base.py`, drawn by
+  `tools/case_drawing.py`), printing tips, and for the kids: print the
+  base only, no magnets, with a cord through its cord slot. Page 2 points
+  to it.
+
 **Fixed**
 - A pet put to bed with full energy woke the same moment (with the moon
   button too). Going to bed now always means a nap of at least about 12
