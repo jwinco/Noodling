@@ -78,6 +78,8 @@ const std::vector<Category>& allCategories();
 // Molly's living art backgrounds (os::kBackdrops' art), made the first time
 // each is asked for. Not in the pattern list.
 Pattern* backdropPattern(int art);
+// The same pieces glowing 60 times a minute, for her Meditate (update 51).
+Pattern* meditationArt(int art);
 #endif
 
 // The first category holding `app`, or -1.

@@ -12,6 +12,7 @@
 #include "patterns/BreathePattern.h"
 #include "patterns/ClockPattern.h"
 #include "patterns/MeditatePattern.h"
+#include "patterns/MollyMeditatePattern.h"
 #include "patterns/CrewPattern.h"
 #include "patterns/DanceScorePattern.h"
 #include "patterns/EarGuardPattern.h"
@@ -225,6 +226,7 @@ const std::vector<Pattern*>& allPatterns() {
   static ArtPattern& rosePetalArt = made<ArtPattern>(galleryRecipe(15));
   static ArtPattern& orchidPetalArt = made<ArtPattern>(galleryRecipe(16));
   static ArtPattern& tealSlateArt = made<ArtPattern>(galleryRecipe(17));
+  static MollyMeditatePattern& mollyMeditate = made<MollyMeditatePattern>();  // update 51
 #endif
 
 // Molly's shows keep their numbers in every full build, so the crew radio
@@ -283,7 +285,7 @@ const std::vector<Pattern*>& allPatterns() {
       NOT_TAP(boiseArrivals, crew),
       &clock,
       &breathe,
-      &meditate,
+      MOLLY(mollyMeditate, meditate),
       &lost,
       &find,
       &messages,
@@ -436,6 +438,13 @@ Pattern* backdropPattern(int art) {
   static ArtPattern* pieces[kBackdropPieces] = {};
   if (art < 0 || art >= kBackdropPieces) return nullptr;
   if (pieces[art] == nullptr) pieces[art] = &made<ArtPattern>(backdropRecipe(art));
+  return pieces[art];
+}
+
+Pattern* meditationArt(int art) {
+  static ArtPattern* pieces[kBackdropPieces] = {};
+  if (art < 0 || art >= kBackdropPieces) return nullptr;
+  if (pieces[art] == nullptr) pieces[art] = &made<ArtPattern>(meditationRecipe(art));
   return pieces[art];
 }
 #endif

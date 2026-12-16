@@ -3,6 +3,17 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-16
+- In the simulator, `FrameInfo::touch.x` isn't kept once the finger lifts,
+  so a tap read on its release frame lands at x 0 (the far left). Molly's
+  Meditate first read its taps that way and every middle tap stepped the
+  length down. Remember where the finger was while it is down.
+- Script time in `STOPWATCH_PRESS` runs ahead of the pattern's own
+  `timeMs` in screenshot mode: a hold at 42 s came about 52 s into the GIF.
+  Record longer than the script and check the last frames.
+- Opaque glow circles over living art look like flat bands and hide the
+  painting; a glowing ring at the edge reads better.
+
 ## 2026-12-14
 - Magnet holder from the owner's wrist case (`hardware/wristcase-magnet/`).
   manifold3d said the solid was fine, yet the STL came back leaky: where a

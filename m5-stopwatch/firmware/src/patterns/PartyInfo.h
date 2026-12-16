@@ -141,6 +141,7 @@ struct PartyInfo {
   bool spicyDares = true;          // Naughty Dares deals the spicy deck too
   bool newYearPopUp = true;        // the New Year countdown and cheer over every screen
   bool petSounds = true;           // Gizmoth chirps through the speaker (not while Silent)
+  bool meditationBell = true;      // Molly's Meditate rings a bowl (update 51; not while Silent)
 
   // New Year's Eve (fx/newyear.h), once the time is known.
   int newYearYear = 0;             // the year coming, or just come
