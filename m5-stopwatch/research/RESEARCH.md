@@ -500,6 +500,139 @@ From a GitHub search for StopWatch repos created since 1 December 2026
 - The Mouser StopWatch PDF was not opened.
 - No private Discord, Facebook or social accounts were read.
 
+## Wider search across languages (Claude, 2026-12-16, second pass)
+
+Searched English, Japanese, Chinese, Korean and German web results and
+GitHub on 2026-12-16 for things not already in this file. Search results
+and READMEs only: nothing below was built, flashed, printed or measured.
+Licences are GitHub's licence field from its search API on 2026-12-16
+("none" means no licence file was found, so the code may not be copied or
+shared). For any part or accessory not made for the C152, we cannot
+confirm compatibility.
+
+### Official (M5Stack's own pages)
+
+- The factory firmware includes an **Audio FFT** screen, a circular
+  spectrum (M5Stack's usage guide,
+  [docs.m5stack.com/en/guide/stopwatch/usage](https://docs.m5stack.com/en/guide/stopwatch/usage)).
+  So a spectrum display is a stock feature, not something unique to us;
+  the Party Puck's difference is the beat and the shows.
+- M5Stack has an official **Xiaozhi voice assistant** guide for the
+  StopWatch, installed through M5Burner
+  ([docs.m5stack.com/en/guide/realtime/xiaozhi/stopwatch](https://docs.m5stack.com/en/guide/realtime/xiaozhi/stopwatch)).
+  Steps not followed or tested here.
+- The StopWatch product page links a **Hermes voice agent tutorial**;
+  its steps were not read in this pass.
+- M5Burner device page: [burner.m5stack.com/device/stopwatch](https://burner.m5stack.com/device/stopwatch)
+  (lists community firmware that can be installed without building).
+- Espressif's component registry lists two board packages,
+  `m5stack_stopwatch` and `m5stack_stopwatch_noglib` (seen in search
+  results; components.espressif.com itself is blocked here).
+- [M5StopWatch-UserDemo issue #8](https://github.com/m5stack/M5StopWatch-UserDemo/issues/8)
+  is a community submission of a Hermes app, not an M5Stack release.
+- M5Stack's **CLIP-A** clip accessory came up in searches; its page does
+  not name the StopWatch, so we cannot confirm compatibility.
+
+### New StopWatch projects on GitHub (not in this file before)
+
+| Project | Licence | Dates | What it is |
+|---|---|---|---|
+| [ShinoharaTa/m5stopwatch-badge](https://github.com/ShinoharaTa/m5stopwatch-badge) | MIT | made 2026-11-23 | Turns the watch into a social media business card: avatar and QR code. A lead for a "digital Kandi" or lost-and-found card |
+| [101ta28/m5stopwatch-slide-switcher](https://github.com/101ta28/m5stopwatch-slide-switcher) | MIT | 2026-11-27 | Presentation remote |
+| [101ta28/m5stopwatch-tour-pacer](https://github.com/101ta28/m5stopwatch-tour-pacer) | MIT | 2026-11-21 | Pacing timer for tours |
+| [Rickybit/m5stopwatch-launcher](https://github.com/Rickybit/m5stopwatch-launcher) | MIT | 2026-11-28 | App launcher |
+| [swiftraccoon/m5stack-stopwatch](https://github.com/swiftraccoon/m5stack-stopwatch) | 0BSD | 2026-12-13 | Firmware; 0BSD lets anyone reuse it with no conditions |
+| [xianjian-huang/m5stopwatch-tui](https://github.com/xianjian-huang/m5stopwatch-tui) | Mixed (NOASSERTION) | 2026-12-14 | Text-style interface |
+| [alienkobe/m5stack-stopwatch-fw](https://github.com/alienkobe/m5stack-stopwatch-fw) | None | 2026-12-15 | Firmware |
+| [daigon730/m5stopwatch-muse](https://github.com/daigon730/m5stopwatch-muse) | None | 2026-11-24 | Not the same as GOROman's Muse above |
+| [tjffldmlrlwjr/c152-voice-test](https://github.com/tjffldmlrlwjr/c152-voice-test) | None | December 2026 | Voice test (Korean author) |
+| [esphub-ai/awesome-m5stack-stopwatch](https://github.com/esphub-ai/awesome-m5stack-stopwatch) | MIT | made 2026-11-27, pushed 2026-12-05 | Curated list (already in [other-builds.md](other-builds.md)); its pull request #5 adds a screenshot of a simulated circular audio FFT spectrum based on the factory demo |
+| [JerrySkywalker/m5stack-stopwatch-token-monitor](https://github.com/JerrySkywalker/m5stack-stopwatch-token-monitor) | MIT | made 2026-11-21, pushed 2026-12-04 | AI token use monitor built on the Hermes Gadget SDK |
+| [styles01/hermes-watch](https://github.com/styles01/hermes-watch) | **AGPL-3.0** | made 2026-10-09, 26 stars | Push-to-talk voice remote: procedural avatar, live status ring, Hermes gadget firmware, hub plugin, desktop simulator, Wi-Fi updates. AGPL: copying any code would oblige us to publish our whole firmware under AGPL, so ideas only |
+| [wen0531/m5stack-qiuqiu](https://github.com/wen0531/m5stack-qiuqiu) | Mixed (NOASSERTION) | December 2026 | Chinese pet-style app |
+| [ywang408/m5-stopwatch-pomodoro](https://github.com/ywang408/m5-stopwatch-pomodoro) | MIT | 2026-10-05 | Already in [other-builds.md](other-builds.md); licence now checked |
+| [liptoxli/M5stopwatch-vibecoding](https://github.com/liptoxli/M5stopwatch-vibecoding) | MIT | made 2026-06-13, pushed 2026-10-19, 31 stars | Codex status screen and Bluetooth voice controller (Chinese) |
+| [zqqf16/M5StopWatch-Mengke](https://github.com/zqqf16/M5StopWatch-Mengke) | Mixed (NOASSERTION) | 2026-10-26 | Fan firmware on the official board package with the Mooncake launcher |
+| [nongxl/MotoNav_stopwatch](https://github.com/nongxl/MotoNav_stopwatch) | Not returned (search refused the repo) | 2026 | Motorcycle navigation port; README says noncommercial. Backup copies by CantonYx and Gyro-Seek also turned up |
+| [Nealcn/StopWatchNew](https://github.com/Nealcn/StopWatchNew) | MIT | made 2026-08-23, pushed 2026-12-11 | Based on xiaozhi (voice assistant) |
+| [qiujiaa-create/M5-stopwatch-new](https://github.com/qiujiaa-create/M5-stopwatch-new) | MIT | 2026-10-17 | Firmware |
+
+### Write-ups and community reports
+
+- Japanese, Zenn: [yokomachi, Claude Code avatar app](https://zenn.dev/yokomachi/articles/202611_m5-stopwatch-avatar)
+  (November 2026). The author reports heavy battery drain with the
+  avatar running: a reminder to measure our own shows on battery.
+- Japanese, Qiita: articles by the author youtoy on setting up VS Code,
+  PlatformIO and M5Unified for the StopWatch, and on Codex (search
+  results; exact article links not recorded).
+- Japanese, X: karaage0703 posted a printed case whose fit was too loose
+  (search snippet; the post itself was not opened).
+- kawacci's README names the magnet used in his mount as Daiso 6 mm x
+  3 mm (No.371). That is his add-on magnet, not the watch's built-in
+  ones, which M5Stack's drawing gives as 5 mm (see above).
+- Chinese: an article on blog.mushroom.cv about using the watch as a
+  Codex controller (search result; not read in full).
+- No Bilibili videos turned up for the StopWatch.
+
+### Shops seen (December 2026)
+
+Micro Center (item 712601), The Pi Hut, Botland (Poland), icshop.com.tw
+(Taiwan), Kuriosity (sold out when checked) and eBay listings appeared in
+search results. Prices and stock were not checked and change often. No
+shop sold a C152-specific screen protector, strap or bumper.
+
+### Adjacent projects (other hardware; ideas only)
+
+- [SidUParis/Round-ESP32](https://github.com/SidUParis/Round-ESP32)
+  (Apache-2.0): apps for Waveshare's ESP32-S3-Touch-AMOLED-1.75 board,
+  which has the same 466 x 466 CO5300 screen and an ES7210 with two
+  microphones. Includes a spectrum analyser app. Same screen chip, but
+  different board: we cannot confirm compatibility.
+- [biomango/esp32-now-playing](https://github.com/biomango/esp32-now-playing)
+  (no licence, 2026-12-15) and [tobexyz/esp-musicvisualizer](https://github.com/tobexyz/esp-musicvisualizer)
+  (GPL-3.0, 2026-12-05): music displays on other ESP32 boards.
+- [BitMaker-hub/OpenSourceBadge](https://github.com/BitMaker-hub/OpenSourceBadge)
+  (MIT, Bitcoin Amsterdam 2026 badge): swaps contacts over ESP-NOW when
+  two badges are held together and PEER is pressed. A clean, MIT example
+  for a "tap pucks to swap Kandi" feature.
+- [Loml-1989/led_badge](https://github.com/Loml-1989/led_badge) (no
+  licence): open hardware ESP32-C5 badge with WS2812B LEDs.
+- CrowdClock (see above) still has no licence. Its README mentions
+  unreliable ESP-NOW reception; its timing works in 50 ms steps with
+  sends about every 5 ms. Useful as a warning for Swarm cues.
+- Seeed's Grove LED ring (WS2813 Mini, 20 LEDs) is another possible
+  small light for the Grove port; power draw untested, and we cannot
+  confirm compatibility.
+
+### Searches that found nothing (second pass)
+
+- StopWatch teardown or battery replacement guide.
+- StopWatch-specific screen protector, strap or bumper for sale.
+- Any other C152 music visualizer besides ours.
+- A public repository by Spencer Ryan (thespenceryan) for his JARVIS build.
+- December 2026 Qiita or Zenn posts about the StopWatch.
+- Bilibili videos of the StopWatch.
+
+### Ranked opportunities from this pass
+
+Best first. None started.
+
+1. **Tap to swap ("digital Kandi")**: hold two Pucks together to swap
+   names and a picture, as OpenSourceBadge does (MIT, so its approach
+   can be studied and credited). Fits the crew radio we already have.
+2. **Show a QR card on If Lost**: like m5stopwatch-badge, a QR code to an
+   owner-approved contact page. Small, useful at festivals.
+3. **Battery check of our heaviest shows**: the Zenn author's drain
+   report says avatar-style screens eat the battery; measure on a real
+   watch before adding more per-pixel art.
+4. **Publish the Party Puck on M5Burner**: friends could install it
+   without the web installer. Check M5Burner's rules first.
+5. **Swarm cue reliability**: CrowdClock's ESP-NOW losses back up our
+   three-repeat sends; keep that, and consider a fourth repeat if crew
+   tests miss cues.
+6. **Voice assistant (later)**: M5Stack's Xiaozhi guide and the Hermes
+   projects show it is possible; hermes-watch is AGPL, so ideas only.
+
 ## Log
 
 - 2026-12-07: first search, firmware projects ([other-builds.md](other-builds.md)).
@@ -519,3 +652,5 @@ From a GitHub search for StopWatch repos created since 1 December 2026
 - 2026-12-16: Claude read M5Stack's own schematic, size drawing, power chip manual and official STL. Added: the Grove 5 V path (SY7088 boost, then a TPS22916 switch rated 2 A with no current limit), the power chip's 5 V options, the 5 mm magnet pockets on a 25.46 mm square (settles the 5 vs 6 mm conflict in favour of 5), the pin 14 sticker correction by hardware version, the official MIT STL, the 468 x 468 buffer report, the Espressif board package, a licence table from GitHub's licence field, 15 new December projects, and the searches that found nothing. Marked two older lines with corrections instead of deleting them. No hardware, firmware or CAD changes; nothing measured on a watch.
 
 - 2026-12-16: Claude added the ranked opportunities from the primary-source check to "Ideas to look into" (they were left out of the previous edit).
+
+- 2026-12-16: Claude added a second, multi-language pass: official Audio FFT and Xiaozhi pages, M5Burner and Espressif board packages, 19 more StopWatch repos with licences (hermes-watch is AGPL), Zenn, Qiita and X reports, shops, adjacent projects (OpenSourceBadge, Round-ESP32), searches that found nothing and six ranked opportunities. No firmware, CAD or other files changed; nothing tested.
