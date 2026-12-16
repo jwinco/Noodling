@@ -29,8 +29,8 @@ From the owner, who picked the ideas: "The sleep, the dance, the gifts"
 
 **Guide (16 December 2026)**
 - New page 9, "A case to print": the link and a QR code to the M5Stack
-  StopWatch Magnetic Grip Case on Printables (model 1747065), the one the
-  owner uses, with how to get the files and a magnet safety note for the
+  StopWatch Magnetic Grip Case by yetzt on Printables (model 1747065),
+  the one the owner uses (a hand grip with a wrist cord), with how to get the files and a magnet safety note for the
   kids. Page 2 points to it. (A first try showed the Party Puck's own
   base by mistake; replaced the same day.)
 

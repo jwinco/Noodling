@@ -263,7 +263,9 @@ Fixed; leave nothing out), bump `firmware/src/app/Version.h`, rebuild the
 Windows zip (`tools/build-windows-sim.sh`) and the previews, and add a row
 to the storage table in `README.md`.
 Guide page 9 is the case to print: the M5Stack StopWatch Magnetic Grip
-Case on Printables (printables.com/model/1747065), the owner's choice. Not
+Case by yetzt on Printables (printables.com/model/1747065), the owner's
+choice: a hand grip with the watch on top and a wrist cord. Credit yetzt.
+Its pictures are yetzt's: link, don't copy. Not
 the Party Puck's own magnet base. Printables blocks automated fetches.
 
 Since update 5, also refresh the guide (`guide-source/`, see its README:
