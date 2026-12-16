@@ -70,6 +70,12 @@ rows: roughly 2 to 4 hours, longer on dark shows. That is an estimate, not
 measured. Black pixels cost nothing on this screen, so mostly black shows
 and a lower brightness stretch it most.
 
+### Power notes and proposed measurements (GPT, December 2026)
+
+- Clarification: black AMOLED pixels emit no light, but the panel electronics, CPU, microphone and radios still draw power. The 2-4 hour estimate above is not a measured Party Puck runtime.
+- Proposed test: log battery runtime and USB input power at matched brightness for quiet clock, dark visualizer, bright visualizer, microphone on/off and crew radio on/off. A USB meter measures input, not directly internal battery current; charging and conversion losses confound the result. Record hardware revision, firmware commit, brightness, ambient conditions and battery state. Reference: [official C152 hardware](https://docs.m5stack.com/en/core/StopWatch), [power-test project](https://github.com/take20m/M5StopWatch-Watch).
+- Pocket power bank (5000 mAh, estimated $15-30) and short flexible USB-C cable: verify charging while running, low-current auto-off and strain relief. Do not parallel the internal lithium cell or inject power into the rear bus. Enclosed external batteries preferred. Reference: [Anker power banks](https://www.anker.com/collections/power-banks). Not tested.
+
 ## Print files
 
 | Design | What it is | Where |
@@ -86,6 +92,12 @@ and a lower brightness stretch it most.
 
 Check each one's licence before sharing changed versions.
 
+### Print-file licensing and mount design (GPT, December 2026)
+
+- [Kawacci wrist mount](https://github.com/kawacci/m5-stopwatch-watch-case): prior GPT review found README MIT statement and editable STEP files, with 20/22/24 mm band options. Verify license coverage of specific CAD files and retain copyright/license before redistribution. [Take20m](https://github.com/take20m/M5StopWatch-Watch) repository MIT wording was reported to cover source code; CAD coverage not established.
+- Elegant, Yetzt, AILog, TPU bumper and CounterClock licenses remain unverified; do not assume publicly downloadable means remix redistribution is permitted. In particular check [Elegant case](https://www.printables.com/model/1931426-m5stack-stopwatch-wrist-watch-case) before distributing derived magnet holders. Independent CAD from measured hardware dimensions is an alternative. No license was newly verified in this edit.
+- Proposed universal removable cradle: replaceable magnetic, webbing, hat, wrist and totem attachments; TPU grip, PETG body, port/button clearance, secondary tether, encapsulated magnets. Consider rounded steel inner backing rather than opposed stacked magnets; compare holding and release force through actual garments, test dynamic loads and sweat, ensure no sharp edges. Strong magnets pose pinch and implant-interference risks; [FDA magnet guidance](https://www.fda.gov/radiation-emitting-products/cell-phones/magnets-cell-phones-and-smart-watches-may-affect-pacemakers-and-other-implanted-medical-devices). Estimates $5-12 for cradle, $3-10 for attachments, $8-20 for wrist strap. Not built.
+
 ## Add-ons that plug into the Grove port
 
 Ideas for the Party Puck; none tried. The port gives 5 V and two pins.
@@ -99,6 +111,20 @@ Ideas for the Party Puck; none tried. The port gives 5 V and two pins.
 - **LoRa** (SX1262 units): crew messages over a kilometre or more, where
   ESP-NOW reaches about 100 m. Bigger and power-hungry.
 - Anything else from [M5Stack's units list](https://docs.m5stack.com/en/products?id=unit-sensor).
+
+### Expansion candidates and cautions (GPT, December 2026)
+
+| Candidate / link | Proposed use | Estimated project cost / difficulty | Check first |
+|---|---|---|---|
+| [Adafruit 24 RGB NeoPixel ring #1586](https://www.adafruit.com/product/1586) | Removable illuminated Halo | $20-35 / moderate | Reported 66 mm OD, 52.5 mm ID, about 0.275 mm radial clearance on 51.95 mm watch; pads, button and cable clearance. Verify physical dimensions. 5 V separate supply, suitable 3.3-to-5 V data level shift and shared ground. |
+| [M5Stack SK6812 strip](https://shop.m5stack.com/products/sk6812-rgb-led-flex-strip) | Hat or backpack lighting | $15-35 / moderate | Exact strip voltage, current, pin allocation, cable strain relief. |
+| [WLED](https://kno.wled.ge/) | Independent wireless totem or fiber-optic light controller | $25-60 / moderate | Separate battery, communication latency, radio coexistence, offline operation. |
+| [C6L Meshtastic unit](https://shop.m5stack.com/products/m5stack-c6l-unit-for-meshtastic-sx1262-esp32-c6) | Long-range crew messages | $23-40/person / advanced | ESP32-C6 + SX1262 reported, no GPS; confirm US region/frequency, serial protocol, antenna, supply and privacy. Range not guaranteed. |
+| [GPS/BDS AT6668](https://shop.m5stack.com/products/gps-bds-unit-v1-1-at6668) | Save camp location and return | $10-20 / moderate | UART reported 115200 baud; check pins and power. GPS course requires movement; no built-in magnetic compass confirmed. |
+| [Heart Unit MAX30100](https://docs.m5stack.com/en/unit/heart) | Pulse visualizer | $10-20 / moderate | I2C pins, skin contact and motion artifacts; entertainment only. Alternative: BLE heart-rate strap, check GATT and radio coexistence. |
+| [M5Stack units catalogue](https://docs.m5stack.com/en/products?id=unit-sensor) (UWB candidate) | More precise friend ranging | $25-50/person / advanced | Exact module, regional compliance, two-way ranging protocol, power; distance alone is not direction. |
+
+These are research leads from the accessory discussion, not new bench tests or confirmed compatibility. Cost ranges are planning estimates, not current quotes. Grove 5 V current limit and revision-specific rear pinout are unresolved. Do not draw LED power from the watch until verified. Conservative 60 mA/pixel estimate gives 1.44 A for 24 RGB pixels at full white (actual parts vary); [NeoPixel power guide](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels). Separate enclosed 5 V supply preferred; avoid backfeeding watch. Check level shifter and common ground. For crew location sharing use opt-in private communication and no safety-critical navigation claims.
 
 ## Sister device: TriviaPOD
 
@@ -165,8 +191,31 @@ M5Stick series, not the StopWatch.
 
 (Add ideas here, with who suggested them and when.)
 
+### GPT accessory and software ideas (December 2026)
+
+All are proposed, not implemented by this research entry. Costs exclude tools, Puck, shipping and tax.
+
+| Idea | Estimated cost / difficulty | Reference or next check |
+|---|---|---|
+| Universal locking cradle, TPU bumper, tether | $5-12 / easy | [C152 dimensions](https://docs.m5stack.com/en/core/StopWatch); measure fit and retention |
+| Hydration-pack/MOLLE clip, curved hat mount, pendant with breakaway lanyard | $3-10 each / easy | [Existing mount designs](../hardware/wristcase-magnet/); independent CAD or license clearance, dynamic load test |
+| PowerBack removable enclosed USB battery holder | $15-30 / moderate | [C152 charging](https://docs.m5stack.com/en/core/StopWatch); low-current auto-off, cable clearance, heat |
+| Angled USB-C dock / four-six Puck crew charging station | $5-15 / $30-60; easy/moderate | [Take20m stand lead](https://github.com/take20m/M5StopWatch-Watch); validate connector alignment, total charger capacity, ventilation |
+| Halo, wireless hat/backpack/totem lighting | $20-60 / moderate | [NeoPixel](https://www.adafruit.com/product/1586), [WLED](https://kno.wled.ge/); see expansion table |
+| Living aquarium, Liquid Light, Gravity Galaxy, Firefly Jar | $0 / moderate | [Medaka](https://github.com/KeijiTokunaga/m5stack-stopwatch-medaka), [FluidBox](https://github.com/omiya-bonsai/STOPWATCH-FluidBox), [Flux](https://github.com/robustonian/M5StopWatch-Flux); inspect licenses and benchmark |
+| Social pet, festival passport, digital Kandi collectibles, collective art | $0 / moderate-advanced | [Party Puck](../); opt-in exchange, stable protocol, bounded storage |
+| Crew proximity/vibration, silent messages, meetup timer, lost-and-found QR | $0 / easy-moderate | [Party Puck](../); audit existing features before duplicating, owner-approved contact details; RSSI not bearing |
+| Camp mode, Home Assistant dock, battery endurance mode | $0 / easy-moderate | [StopWatchOS](https://github.com/patrickaes/StopWatchOS), [take20m](https://github.com/take20m/M5StopWatch-Watch); low power and authenticated local integration |
+| DJ/media remote | $0 / moderate | [pulsedial](https://github.com/aigamoid/pulsedial); verify Bluetooth profile and coexistence |
+
+Suggested bench tools: digital calipers ($12-25), USB power meter ($12-25), multimeter ($15-30), spring scale ($8-15), flexible silicone wire ($8-12), HY2.0-4P cables ($5-10), PETG/TPU ($15-30 per spool), M2/M3 hardware ($8-15). Verify actual prices before purchase.
+
+Priority: measure power and fit, universal cradle/tether, pocket power bank, charging dock, Halo, independent lighting, GPS, then long-range crew radio. Software work should maintain true-black OLED artwork, autonomous motion and the established music-response rules. GPT experimental branch documents rendering and resource tracking separately: [GPT handoff](https://github.com/jwinco/Noodling/blob/gpt-party-puck/m5-stopwatch-gpt/GPT-HANDOFF.md). Review both branches before adding overlapping features. No firmware or CAD changes made by this research update.
+
 ## Log
 
 - 2026-12-07: first search, firmware projects ([other-builds.md](other-builds.md)).
 - 2026-12-16: wider search: back magnets, ports, battery use, print files,
   add-ons, TriviaPOD, newer firmware. File made the shared research file.
+
+- 2026-12-16: GPT reviewed shared research and logged accessory concepts, estimated budgets, print-license gaps, power measurement plan, expansion checks and software ideas from the accessory discussion. Existing entries retained; no new physical tests or license verification claimed.
