@@ -5,6 +5,10 @@ the community is young: most projects are on GitHub, and nothing turned up on
 Reddit, Hackaday or the M5Stack forum. These come from web search results;
 none of them has been built or flashed here.
 
+A second, wider search (16 December 2026: print files, add-ons, the
+watch's own back magnets, battery use, newer firmware) is in
+[accessories-and-builds.md](accessories-and-builds.md).
+
 **No music visualizer or beat-reactive build turned up.** The FFT and beat
 patterns in `../firmware` appear to be the only ones for this watch so far.
 
