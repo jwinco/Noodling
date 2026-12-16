@@ -633,6 +633,30 @@ Best first. None started.
 6. **Voice assistant (later)**: M5Stack's Xiaozhi guide and the Hermes
    projects show it is possible; hermes-watch is AGPL, so ideas only.
 
+## Checked against the Party Puck firmware (Claude, 2026-12-16)
+
+Read our code (update 52) against the leads above. Nothing run on a watch.
+
+- **Screen size (466 vs 468):** our canvas is made at whatever size the
+  display reports (`display.width()`, `height()` in `App.cpp`), and shows
+  centre on the canvas, so a 468 buffer is handled. A few shows scale by
+  a fixed 233 (Marble Maze, New Year); 1 px at most. Not worth a change.
+- **Grove 5 V:** our firmware never calls `M5.Power.setExtOutput`, so the
+  port stays however M5Unified leaves it. If the community report is right
+  (on after `M5.begin()`), the boost converter runs all night with nothing
+  plugged in. Switching it off at start is a one-line change; untested.
+- **Charging:** we read `isCharging()` only for the battery icon; the 425 mA
+  fast charge isn't used. **Battery saver** (dims below 20%) exists.
+- **Crew sync:** CrowdClock's idea (keep running without packets, adopt a
+  shared clock) is already how Fireflies (`fx::FireflyClock`) and swarm cues
+  (sent with their age) work. Nothing to add.
+- **Beat (ESP-DSP):** the beat tracker was rolled back once after simulated
+  gains failed on the real watch (update 38). Leave it unless the owner
+  reports a problem.
+- **Light show ideas** that fit the beat rule: a tilting liquid (FluidBox,
+  Flux), a koi pond, a firefly jar, a turning globe. Ideas only; none of
+  their code is copied.
+
 ## Log
 
 - 2026-12-07: first search, firmware projects ([other-builds.md](other-builds.md)).
@@ -654,3 +678,5 @@ Best first. None started.
 - 2026-12-16: Claude added the ranked opportunities from the primary-source check to "Ideas to look into" (they were left out of the previous edit).
 
 - 2026-12-16: Claude added a second, multi-language pass: official Audio FFT and Xiaozhi pages, M5Burner and Espressif board packages, 19 more StopWatch repos with licences (hermes-watch is AGPL), Zenn, Qiita and X reports, shops, adjacent projects (OpenSourceBadge, Round-ESP32), searches that found nothing and six ranked opportunities. No firmware, CAD or other files changed; nothing tested.
+
+- 2026-12-16: Claude checked the leads against the Party Puck firmware (screen size, Grove 5 V, charging, crew sync, beat, show ideas). No firmware changes.
