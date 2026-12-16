@@ -11,6 +11,7 @@ other people's projects. Several chats read and edit it.
   printed, built or flashed by us unless it says so.
 - Don't delete someone else's entry; mark it as out of date and say why.
 - Add a line to the log at the bottom saying what changed.
+- Owner standing instruction (2026-12-16): log new Party Puck hardware, accessory, wiring, firmware and related maker research as it is found, including unresolved checks. Do not claim a test or verification that was not performed.
 - No em dashes (the owner's rule); use " - " if a dash is needed.
 
 Latest version: https://github.com/jwinco/Noodling/blob/main/m5-stopwatch/research/RESEARCH.md
@@ -126,6 +127,14 @@ Ideas for the Party Puck; none tried. The port gives 5 V and two pins.
 
 These are research leads from the accessory discussion, not new bench tests or confirmed compatibility. Cost ranges are planning estimates, not current quotes. Grove 5 V current limit and revision-specific rear pinout are unresolved. Do not draw LED power from the watch until verified. Conservative 60 mA/pixel estimate gives 1.44 A for 24 RGB pixels at full white (actual parts vary); [NeoPixel power guide](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels). Separate enclosed 5 V supply preferred; avoid backfeeding watch. Check level shifter and common ground. For crew location sharing use opt-in private communication and no safety-critical navigation claims.
 
+### Removable Grove Halo wiring (GPT, 2026-12-16)
+
+- [Adafruit 24 RGB ring #1586](https://www.adafruit.com/product/1586) and [NeoPixel power guidance](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels/) checked December 2026. Proposed removable printed bezel with short HY2.0-4P pigtail soldered to accessory, no soldering to watch. Check button/USB/Grove clearance and actual ring ID/OD before printing.
+- [C152 port documentation](https://docs.m5stack.com/en/core/StopWatch): proposed black GND, red switched 5 V, yellow G10 data, white G11 unused; verify physical pin order and cable colors with documentation/meter, confirm GPIO availability in firmware. NeoPixel DIN (not DOUT) through 5 V-powered 74AHCT125 or equivalent suitable one-way logic buffer, common ground, 300-500 ohm series resistor close to DIN; tie buffer enable to valid state, decouple IC. 500-1000 uF capacitor rated >=6.3 V across ring supply, observe polarity. Insulate unused wires. Power down before plugging/unplugging.
+- Preferred initial prototype: separate regulated 5 V supply with current limiting, ring and shifter powered from that supply; watch Grove red wire disconnected and insulated, common ground and data only. Do not backfeed either device; prevent data driving unpowered ring/buffer, follow power sequencing. Direct Grove power NOT approved until M5PM1/board rail current limit, transient behavior and battery load verified. Firmware brightness cap alone does not establish electrical safety. Capacitor inrush also matters.
+- Conservative full white estimate 24 x 60 mA = 1.44 A; 10/25/50% nominal PWM gives ~144/360/720 mA plus idle overhead, not measurements or guaranteed limits. Actual ring revision, color, idle draw and firmware scaling affect current. Bench test before wearable use. Approximate parts: ring $17, short Grove cable $2-4, buffer $2-5, resistor/capacitor $1-2, plus power source and printed bezel. Estimates not quotes.
+- Firmware concept: Halo setting, independent brightness/current budget, active visualizer palette, traveling beat waves, optional crew sync, quiet ambient mode; avoid extra flashing and preserve offline festival use. No code or hardware built by this entry.
+
 ## Sister device: TriviaPOD
 
 [M5Stack TriviaPOD](https://docs.m5stack.com/en/core/TriviaPOD) (TP-01-A)
@@ -171,6 +180,24 @@ projects: [github.com/topics/m5stack-stopwatch](https://github.com/topics/m5stac
 
 Still no other music visualizer or beat-reactive build turned up: the Party
 Puck ([m5-stopwatch](../)) appears to be the only one.
+
+## JARVIS-style assistant and related maker projects (GPT, 2026-12-16)
+
+### Spencer Ryan / @thespenceryan
+
+Likely match for owner's JARVIS build: [original YouTube video](https://www.youtube.com/watch?v=kC4Ojx1rPSw), [Instagram original](https://www.instagram.com/p/Dfua7qUxDjh/), [TikTok post](https://www.tiktok.com/@thespenceryan/video/7708034689239403790), [public caption mirror](https://imginn.com/p/Dfua7qUxDjh/), [auto-transcript](https://savedthat.app/transcript/instagram/Dfua7qUxDjh). Reported November 2026. Creator describes buying C152 from DigiKey, using Claude Code to create firmware plus a Hermes Agent plugin, and a pet on the display as the interaction surface. First local Wi-Fi connection, then automatic BLE fallback to a nearby PC and return to Wi-Fi, then optional TailTiny/Tailscale remote access over available Wi-Fi. Creator reports model routing between Qwen 3.8 27B for simpler tasks and GPT-OSS 120B for complex work; model names as reported, not independently benchmarked. AI computation is on external server, not ESP32. No cellular or offline LLM capability established. Caption publishes prompts, not source code; no public repo attributable to this exact build found in this search, no code redistribution license confirmed. Do not conflate with other Hermes projects.
+
+Related same-maker project: [Building a second brain](https://www.youtube.com/watch?v=eeJcKl72qoQ), [transcript](https://savedthat.app/transcript/instagram/DgYVu3gRPA1), December 2026. Reports Hindsight memory, Obsidian knowledge store and Hermes/local models on a server with unified memory/CUDA. Relevant to shared agent context and personal knowledge retrieval. Exact server hardware, implementation, repo and licensing not confirmed. Creator channel: [YouTube](https://www.youtube.com/@thespenceryan), [Instagram](https://www.instagram.com/thespenceryan/). No exhaustive creator project inventory claimed.
+
+### Independent reproducible alternatives (not attributed to Spencer)
+
+- [Adolanium Hermes Gadget SDK](https://github.com/Adolanium/hermes-gadget-sdk), [C152 hardware documentation](https://github.com/Adolanium/hermes-gadget-sdk/blob/main/docs/hardware.md), [physical validation](https://adolanium.github.io/hermes-gadget-sdk/docs/hardware-validation.html), [supported hardware](https://adolanium.github.io/hermes-gadget-sdk/docs/supported-hardware.html), [Hermes plugin marketplace](https://hermes-agent.nousresearch.com/marketplace/gadget). Documented C152 voice/text client, blue key or touch hold to talk, yellow cancel, red screen toggle, on-board audio, Wi-Fi server connection, pairing and update mechanism. Plugin requires Hermes Agent >=0.21.6 and configured STT/TTS for voice. Hardware report describes ESP-IDF 6.1.0 / PlatformIO 6.2.0, 16 MiB factory backup, local app binaries ~1.683-1.689 MB and ~17% OTA slot free on its own partition layout; do not compare directly to Party Puck's 6.25 MiB app partition. This is a different firmware and framework; no Party Puck merge tested. [Allinnb earlier C152 port](https://github.com/allinnb/hermes-gadget-sdk/blob/main/STOPWATCH.md). Check licenses before reusing individual files/dependencies. Do not flash a merged binary or erase settings without backup.
+- [TailTiny lead](https://github.com/Asimmimx/tailtiny), [Microlink](https://github.com/CamM2325/microlink), [ESPHome Tailscale](https://github.com/Csontikka/esphome-tailscale): embedded VPN projects, not confirmed to be Spencer's exact revision. Microlink advertises ~100 KB SRAM usage; benchmark actual runtime heap, TLS/audio and radio coexistence rather than assume fit. Consider phone/server gateway instead of on-watch VPN. No remote access without working network; BLE fallback requires nearby compatible host/bridge.
+- Additional new StopWatch leads: [Kiro StopWatch](https://github.com/vokako/kiro-stopwatch) BLE HID, sensors, animated ghost and macOS bridge; [M5Stack toys](https://github.com/sindney/m5stack_toys) multi-app launcher with bubble level and badge slideshow; [MQTT counter](https://github.com/slochewie/M5StopWatch-MQTT-Counter), [community discussion](https://www.reddit.com/r/M5Stack/comments/1tzyifx/m5stack_stopwatch_mqtt_counter_app/) useful for Home Assistant-style messaging; [Muse reconnect community report](https://www.reddit.com/r/MuseAgent/comments/1yjticp/m5stack_connectionwake_delays/) reports 30 seconds to almost 3 minutes after sleep, anecdotal, not our hardware. Inspect actual licenses, protocols and current repos before copying.
+
+### Party Puck assistant concept (not implemented)
+
+Separate optional Home/JARVIS mode or independent firmware, never require cloud for festival visuals. Start with push-to-talk over authenticated LAN to a local server, explicit recording indicator, bounded recording, text/audio response and animated companion state; later BLE phone/PC fallback and remote connection via authenticated private network. Use opt-in Home Assistant actions and confirmations for consequential commands. Store credentials privately, not in public GitHub, avoid always-listening and ambient recordings. No assumption of offline AI inference on C152. Measure internal heap, PSRAM, flash, connection recovery, latency, audio buffering, current draw and ESP-NOW/BLE/Wi-Fi coexistence before integration. Links above are investigation starting points, not verified compatibility with our firmware. Keep shared research updated for future GPT/Claude/Codex sessions.
 
 ## Where the watches come from
 
@@ -219,3 +246,5 @@ Priority: measure power and fit, universal cradle/tether, pocket power bank, cha
   add-ons, TriviaPOD, newer firmware. File made the shared research file.
 
 - 2026-12-16: GPT reviewed shared research and logged accessory concepts, estimated budgets, print-license gaps, power measurement plan, expansion checks and software ideas from the accessory discussion. Existing entries retained; no new physical tests or license verification claimed.
+
+- 2026-12-16: GPT added removable Grove Halo wiring and power cautions, Spencer Ryan JARVIS and second-brain research, independent Hermes Gadget C152 validation, VPN and related StopWatch leads, and standing research logging instruction. No hardware/firmware changes.
