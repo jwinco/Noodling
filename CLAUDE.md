@@ -502,7 +502,10 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   the iTunes visualizer, WLED, VJ apps and 9,795 MilkDrop presets. Read its
   README checklist before designing or changing a pattern, and keep
   `guides/6-review-of-our-patterns.md` up to date when patterns change.
-- `research/other-builds.md` lists other StopWatch projects. As of December
+- `research/RESEARCH.md` is the shared research file (the owner, December
+  2026: several chats read and edit it): the watch, print files, add-ons,
+  battery use, other projects. Add finds there, following its edit rules.
+  `research/other-builds.md` lists other StopWatch projects. As of December
   2026 none of them is a music visualizer.
 - `firmware/.github/` and `firmware/.run/` came with Justin's project. GitHub
   ignores workflows that deep, so the checks run from

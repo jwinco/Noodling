@@ -7,7 +7,7 @@ none of them has been built or flashed here.
 
 A second, wider search (16 December 2026: print files, add-ons, the
 watch's own back magnets, battery use, newer firmware) is in
-[accessories-and-builds.md](accessories-and-builds.md).
+[RESEARCH.md](RESEARCH.md), the shared research file.
 
 **No music visualizer or beat-reactive build turned up.** The FFT and beat
 patterns in `../firmware` appear to be the only ones for this watch so far.

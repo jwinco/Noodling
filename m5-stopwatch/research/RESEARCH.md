@@ -1,11 +1,34 @@
-# M5Stack StopWatch: accessories, print files and builds
+# M5Stack StopWatch research
 
-Searched 16 December 2026, for ideas for more projects and accessories. Taken
-from web searches and GitHub listings; nothing here has been printed, built
-or flashed by us unless it says so. [other-builds.md](other-builds.md) has the
-first round (December 2026), mostly firmware.
+One shared file for everything learned about the M5Stack StopWatch (SKU C152)
+and what can be built around it: the watch itself, print files, add-ons,
+other people's projects. Several chats read and edit it.
 
-## Things the watch already has that we hadn't used
+**How to edit (for any chat or person):**
+- Add to the section it belongs in; start a new section if none fits.
+- Give every item its link, and the month it was found or checked.
+- Say what is checked and what is only reported. Nothing here has been
+  printed, built or flashed by us unless it says so.
+- Don't delete someone else's entry; mark it as out of date and say why.
+- Add a line to the log at the bottom saying what changed.
+- No em dashes (the owner's rule); use " - " if a dash is needed.
+
+Latest version: https://github.com/jwinco/Noodling/blob/main/m5-stopwatch/research/RESEARCH.md
+
+## The watch
+
+- ESP32-S3R8, 16 MB flash, 8 MB PSRAM, 1.75 in round AMOLED (466 x 466)
+  with touch, two buttons plus power, 6-axis motion sensor (BMI270),
+  real-time clock, vibration motor, microphone and speaker (ES8311 codec),
+  450 mAh battery, USB-C. About US$45.
+- Size: 51.95 mm across, 15.5 mm thick (M5Stack's drawing). Three printed
+  cases checked in December 2026 use a pocket of 52.2 to 52.65 mm.
+- Two M2 screws on the back, 40 mm apart.
+- [Official docs](https://docs.m5stack.com/en/core/StopWatch),
+  [factory restore](https://docs.m5stack.com/en/guide/stopwatch/restore_factory),
+  [factory firmware source](https://github.com/m5stack/M5StopWatch-UserDemo).
+
+## Things the watch has that we hadn't used
 
 - **Four magnets in its back.** M5Stack calls it a "rear magnetic attachment
   design". A community case (kawacci, below) says they are 6 x 3 mm discs,
@@ -57,6 +80,7 @@ and a lower brightness stretch it most.
 | Case Stand (AILog) | Opens like a case, folding stand behind; takes a MagSafe magnet sheet; PETG, about 45 minutes | [MakerWorld 3042009](https://makerworld.com/en/models/3042009-m5stack-stopwatch-case-stand) |
 | StopWatch TPU Case | Flexible bumper, buttons and ports open | [MakerWorld 3456643](https://3dgo.app/models/makerworld/3456643) |
 | Wrist-watch mount and protector (kawacci) | Uses the watch's own back magnets and strap holes; STL and STEP; README in Japanese | [kawacci/m5-stopwatch-watch-case](https://github.com/kawacci/m5-stopwatch-watch-case) |
+| Our magnet holders | Made from the "elegant" case: for one 2 in x 1/8 in magnet, or 1.26 in x 1/8 in N52 (one or two stacked), each with a cup worn inside clothing | [hardware/wristcase-magnet](../hardware/wristcase-magnet/) |
 | Wristwatch kit (take20m) | Band adapter for standard 22 mm straps, charging stand at 25 degrees | [take20m/M5StopWatch-Watch](https://github.com/take20m/M5StopWatch-Watch) (`3d-print/`, per its listing; the repo now shows power tests) |
 | More | Search pages that collect StopWatch models | [yeggi](https://www.yeggi.com/q/m5stack+stopwatch/), [MakerWorld M5Stack](https://makerworld.com/en/more-models/m5stack-3d-print-model-download) |
 
@@ -103,7 +127,24 @@ likely run on it with small changes; unchecked whether it has a microphone.
 | [rodbegbie/stopwatch-screensaver](https://github.com/rodbegbie/stopwatch-screensaver) | Classic xscreensaver animations: more light show ideas |
 | [mikroverk/esp32sim](https://github.com/mikroverk/esp32sim) | An ESP32 emulator that added the StopWatch: runs real firmware in a browser |
 
-Still no other music visualizer or beat-reactive build turned up.
+Earlier finds (first search, December 2026):
+[robustonian/M5StopWatch-Flux](https://github.com/robustonian/M5StopWatch-Flux)
+(particle engine),
+[saccofrancesco/mimo](https://github.com/saccofrancesco/mimo) (animated avatar),
+[jacobe603/m5stack-stopwatch-reference](https://github.com/jacobe603/m5stack-stopwatch-reference)
+(hardware-verified notes),
+[flore2003/m5-stopwatch](https://github.com/flore2003/m5-stopwatch) (factory
+flash backup and restore),
+[stormwiwormPI/bruce-m5stack-stopwatch](https://github.com/stormwiwormPI/bruce-m5stack-stopwatch)
+(security tools),
+[pocket-nexus/m5stack-firmware](https://github.com/pocket-nexus/m5stack-firmware)
+(JavaScript apps),
+[ciniml/stackchan-idf](https://github.com/ciniml/stackchan-idf) (voice
+character); more in [other-builds.md](other-builds.md). All StopWatch
+projects: [github.com/topics/m5stack-stopwatch](https://github.com/topics/m5stack-stopwatch).
+
+Still no other music visualizer or beat-reactive build turned up: the Party
+Puck ([m5-stopwatch](../)) appears to be the only one.
 
 ## Where the watches come from
 
@@ -119,3 +160,13 @@ Still no other music visualizer or beat-reactive build turned up.
 M5Stack's [Stick Watch Accessory Kit](https://docs.m5stack.com/en/accessory/Stick_Watch_Accessory_Kit)
 (nylon strap, spring bars, watch mount, LEGO and wall mounts) is for the
 M5Stick series, not the StopWatch.
+
+## Ideas to look into
+
+(Add ideas here, with who suggested them and when.)
+
+## Log
+
+- 2026-12-07: first search, firmware projects ([other-builds.md](other-builds.md)).
+- 2026-12-16: wider search: back magnets, ports, battery use, print files,
+  add-ons, TriviaPOD, newer firmware. File made the shared research file.
