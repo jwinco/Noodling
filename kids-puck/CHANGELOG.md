@@ -28,11 +28,16 @@ From the owner, who picked the ideas: "The sleep, the dance, the gifts"
   pretend sibling can now `sleep`, `wake`, `dance`, `still` and `sheep:N`.
 
 **Guide (16 December 2026)**
-- New page 9, "A case to print": the link and a QR code to the M5Stack
-  StopWatch Magnetic Grip Case by yetzt on Printables (model 1747065),
-  the one the owner uses (a hand grip with a wrist cord), with how to get the files and a magnet safety note for the
-  kids. Page 2 points to it. (A first try showed the Party Puck's own
-  base by mistake; replaced the same day.)
+- New page 9, "A case to print": the M5Stack StopWatch Magnetic Grip
+  Case by yetzt on Printables (model 1747065), the one the owner uses (a
+  hand grip with a wrist cord). Its link and a QR code, pictures of it
+  (with the watch and Dusty in it, empty, and from the back) and a
+  measured drawing (front and a cut from the side: 57.9 x 99 x 19 mm,
+  the watch's 53 mm hollow, two M2 screw holes 40 mm apart, four 6.2 mm
+  pockets, the channel and cord hole), made from yetzt's file
+  (`tools/case/`), plus a magnet safety note for the kids. Page 2 points
+  to it. (A first try showed the Party Puck's own base by mistake;
+  replaced the same day.)
 
 **Fixed**
 - A pet put to bed with full energy woke the same moment (with the moon

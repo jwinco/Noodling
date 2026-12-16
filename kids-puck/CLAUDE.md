@@ -265,7 +265,9 @@ to the storage table in `README.md`.
 Guide page 9 is the case to print: the M5Stack StopWatch Magnetic Grip
 Case by yetzt on Printables (printables.com/model/1747065), the owner's
 choice: a hand grip with the watch on top and a wrist cord. Credit yetzt.
-Its pictures are yetzt's: link, don't copy. Not
+Its photos are yetzt's: link, don't copy. Our pictures and drawing of it
+are made from the owner's download of its 3MF (not kept in the repo):
+`tools/case/`. Not
 the Party Puck's own magnet base. Printables blocks automated fetches.
 
 Since update 5, also refresh the guide (`guide-source/`, see its README:

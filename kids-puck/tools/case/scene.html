@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><body style="margin:0;background:#fff">
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1200, H = +q.get('h') || 1200;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
+r.setSize(W, H); r.setClearColor(0xffffff, 0); r.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(r.domElement);
+const s = new THREE.Scene();
+s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-60, 80, 160); s.add(sun);
+const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; s.add(root); // model z up -> world y up
+const geo = new STLLoader().parse(await (await fetch('case.stl')).arrayBuffer()); geo.computeVertexNormals();
+const caseMat = new THREE.MeshStandardMaterial({ color: q.get('c') || '#7b4fd6', roughness: 0.75, metalness: 0 });
+const cm = new THREE.Mesh(geo, caseMat); root.add(cm);
+// edges for a drawn look
+const eg = new THREE.EdgesGeometry(geo, 30);
+root.add(new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x2a1d4f, transparent: true, opacity: 0.35 })));
+if (q.get('watch') !== '0') {
+  const w = new THREE.Group(); root.add(w);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(25.97, 25.97, 15.5, 96), new THREE.MeshStandardMaterial({ color: 0x151518, roughness: 0.45 }));
+  body.rotation.x = Math.PI / 2; body.position.z = 4 + 7.75; w.add(body);
+  const tex = new THREE.TextureLoader().load('screen.png'); tex.colorSpace = THREE.SRGBColorSpace;
+  await new Promise(ok => { const i = new Image(); i.onload = ok; i.src = 'screen.png'; });
+  const scr = new THREE.Mesh(new THREE.CircleGeometry(22.2, 96), new THREE.MeshBasicMaterial({ map: tex }));
+  scr.position.z = 19.55; w.add(scr);
+  for (const [x, col] of [[-11, 0xf2c200], [11, 0x2c6bd6]]) {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 3, 24), new THREE.MeshStandardMaterial({ color: col, roughness: 0.4 }));
+    b.position.set(x, 25.9, 14); w.add(b);
+  }
+}
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 1000);
+const view = q.get('view') || 'hero';
+const P = { hero: [70, 150, 110], back: [-60, -120, -110], top: [0, 200, 0.01], side: [200, 0, 0] }[view];
+cam.position.set(...P); cam.up.set(0, 1, 0);
+if (view === 'top') cam.up.set(0, 0, -1);
+cam.lookAt(0, 9, -28 * 0 + 28); // look at the middle of the case (model y -28 -> world z +28)
+const box = new THREE.Box3().setFromObject(root); const c = box.getCenter(new THREE.Vector3()); cam.lookAt(c);
+const z = +q.get('zoom') || 62; const a = W / H; cam.left = -z * a; cam.right = z * a; cam.top = z; cam.bottom = -z; cam.updateProjectionMatrix();
+cam.position.add(c); cam.lookAt(c);
+r.render(s, cam); setTimeout(() => { r.render(s, cam); document.title = 'done'; }, 300);
+</script></body></html>
