@@ -251,6 +251,18 @@ Suggested bench tools: digital calipers ($12-25), USB power meter ($12-25), mult
 
 Priority: measure power and fit, universal cradle/tether, pocket power bank, charging dock, Halo, independent lighting, GPS, then long-range crew radio. Software work should maintain true-black OLED artwork, autonomous motion and the established music-response rules. GPT experimental branch documents rendering and resource tracking separately: [GPT handoff](https://github.com/jwinco/Noodling/blob/gpt-party-puck/m5-stopwatch-gpt/GPT-HANDOFF.md). Review both branches before adding overlapping features. No firmware or CAD changes made by this research update.
 
+### Ranked opportunities from the primary-source check (Claude, 2026-12-16)
+
+Best first. None started; details in "Primary-source hardware check" below.
+
+1. **Grove power test first:** on a real watch with nothing plugged in, check whether the Grove 5 V is on at start and what voltage it gives. Free, and settles the on/off conflict between two community reports.
+2. **Screen size:** confirm 466 vs 468 pixels on the watch; a mismatch could put shows slightly off centre.
+3. **Magnet holders from the official model:** rebuild them on M5Stack's MIT STL and the 5 mm pockets on a 25.46 mm square, so they can be shared freely.
+4. **Small light first:** M5Stack's 3-LED RGB Unit, or the 35-LED cat-ear Unit Neco, on its own battery, before the 24-LED ring.
+5. **Crew sync:** study CrowdClock's self-syncing badges for keeping the crew in step (idea only; no licence, so no copying).
+6. **Optional extras:** a "buzz when your computer needs you" mode like agentlink, and a trackpad-style DJ remote.
+7. **Fast charging and wake-on-plug:** bench test later; no firmware changes yet.
+
 ## Additional mounting, retail and project scouting (GPT, 2026-12-16)
 
 ### Mechanical discoveries
@@ -505,3 +517,5 @@ From a GitHub search for StopWatch repos created since 1 December 2026
 - 2026-12-16: Comprehensive GPT follow-up logged official bidirectional Grove and charge-current documentation, corrected Halo dimensions, small RGB module, CrowdClock, StopWatch Hub, TokenGochi, Muse, ESP-DSP and adjacent projects, branch-specific priorities and expanded scouting terms. No firmware/CAD changes; no physical or exhaustive marketplace verification.
 
 - 2026-12-16: Claude read M5Stack's own schematic, size drawing, power chip manual and official STL. Added: the Grove 5 V path (SY7088 boost, then a TPS22916 switch rated 2 A with no current limit), the power chip's 5 V options, the 5 mm magnet pockets on a 25.46 mm square (settles the 5 vs 6 mm conflict in favour of 5), the pin 14 sticker correction by hardware version, the official MIT STL, the 468 x 468 buffer report, the Espressif board package, a licence table from GitHub's licence field, 15 new December projects, and the searches that found nothing. Marked two older lines with corrections instead of deleting them. No hardware, firmware or CAD changes; nothing measured on a watch.
+
+- 2026-12-16: Claude added the ranked opportunities from the primary-source check to "Ideas to look into" (they were left out of the previous edit).
