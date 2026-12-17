@@ -1,7 +1,10 @@
 # The guide's source
 
 `guide.html` is the friends' guide; `topdf.js` turns it into the PDF with
-the simulator machine's Playwright:
+Playwright. Since update 54 GitHub does this on every push (the
+"downloads" job in `.github/workflows/m5-stopwatch.yml`) and posts both
+guides on the Releases page; the PDFs are not committed. To make them
+locally (git ignores them):
 
 ```bash
 node topdf.js "$PWD/guide.html" "$PWD/../Party-Puck-Guide.pdf" /tmp/full.png

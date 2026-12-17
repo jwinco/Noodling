@@ -18,20 +18,21 @@ Puck, and the print files for the base, plus a snap-in magnet holder made
 from a wrist case on Printables, for 2 in or cheaper 1.26 in magnets
 ([hardware/wristcase-magnet/](hardware/wristcase-magnet/)).
 
-**For friends:** the illustrated guide, [Party-Puck-Guide.pdf](Party-Puck-Guide.pdf),
+**For friends:** the illustrated guide, [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/latest/download/Party-Puck-Guide.pdf),
 covers every feature with screenshots and how to set it up.
 
 **What's new:** [CHANGELOG.md](CHANGELOG.md) lists every update (new, changed, fixed),
-and [guide-history/](guide-history/) keeps the guide as it was at each one.
+and the [Releases page](https://github.com/jwinco/Noodling/releases) keeps the guides and
+Windows simulators as they were at each one (see [guide-history/](guide-history/)).
 
 ## Pick what you need
 
 | You want | Go to | Download for Windows | Put on the watch |
 |---|---|---|---|
-| **Just the visualizers**: beat-reactive light shows, nothing else | [Visualizers only](#visualizers-only) | [Stopwatch-Visualizers-Windows.zip](windows-simulator/Stopwatch-Visualizers-Windows.zip) | Installer, "Install the visualizers" |
-| **The B14 friend build** (the full Party Puck): clock, menus, settings, apps, light shows and party tools | [B14 friend build](#b14-friend-build-the-full-party-puck) | [Stopwatch-Simulator-Windows.zip](windows-simulator/Stopwatch-Simulator-Windows.zip) | Installer, "Install the B14 friend build" |
+| **Just the visualizers**: beat-reactive light shows, nothing else | [Visualizers only](#visualizers-only) | [Stopwatch-Visualizers-Windows.zip](https://github.com/jwinco/Noodling/releases/latest/download/Stopwatch-Visualizers-Windows.zip) | Installer, "Install the visualizers" |
+| **The B14 friend build** (the full Party Puck): clock, menus, settings, apps, light shows and party tools | [B14 friend build](#b14-friend-build-the-full-party-puck) | [Stopwatch-Simulator-Windows.zip](https://github.com/jwinco/Noodling/releases/latest/download/Stopwatch-Simulator-Windows.zip) | Installer, "Install the B14 friend build" |
 | **TAP**: the full build for another group of friends, all TAP, without the Boise and Celeste parts | [TAP](#tap) | (none yet) | Its own page, /tap/ on the friends' website |
-| **Molly's own edition**: the full build plus her shows, colours and living art backgrounds | [Molly's edition](#mollys-edition) | [Molly-Puck-Simulator-Windows.zip](windows-simulator/Molly-Puck-Simulator-Windows.zip) | Her own page, /molly/ on the friends' website |
+| **Molly's own edition**: the full build plus her shows, colours and living art backgrounds | [Molly's edition](#mollys-edition) | [Molly-Puck-Simulator-Windows.zip](https://github.com/jwinco/Noodling/releases/latest/download/Molly-Puck-Simulator-Windows.zip) | Her own page, /molly/ on the friends' website |
 | **To build or change it** | [For builders](#for-builders) | | `pio run -e stopwatch -t upload` |
 
 The installer is the friends' website (see [the guide for friends](FRIENDS.md)):
@@ -102,8 +103,8 @@ Gate B14 is the inside joke: partying at gate B14 in Boise airport.
 The simulator shows the watch face in a window on your computer. Nothing to
 install:
 
-1. Open [`windows-simulator/Stopwatch-Visualizers-Windows.zip`](windows-simulator/Stopwatch-Visualizers-Windows.zip)
-   and click the download button (the arrow pointing down, top right of the file).
+1. Open [Stopwatch-Visualizers-Windows.zip](https://github.com/jwinco/Noodling/releases/latest/download/Stopwatch-Visualizers-Windows.zip)
+   (the newest, from the project's Releases page); it downloads straight away.
 2. In your Downloads folder, right-click the zip, choose **Extract All**, then
    **Extract**. It won't run from inside the zip.
 3. Open the folder and double-click **Start with drum loop**. If Windows says
@@ -608,7 +609,7 @@ page once in Bluefy before you lose signal and check it opens in flight mode.
 ### Try Party Puck on a Windows PC
 
 The same steps as for the visualizers, with
-[`windows-simulator/Stopwatch-Simulator-Windows.zip`](windows-simulator/Stopwatch-Simulator-Windows.zip)
+[Stopwatch-Simulator-Windows.zip](https://github.com/jwinco/Noodling/releases/latest/download/Stopwatch-Simulator-Windows.zip)
 and its **Stopwatch Simulator** folder. The arrow keys are the two buttons
 (Right is B, Left is A), held or pressed as in [How to use it](#how-to-use-it),
 and a click is a tap. In the simulator a pretend crew (Molly and Justin) is
@@ -632,10 +633,10 @@ friends' builds.
   Christmas light shows are in Light Shows, **Seasonal Lights**. The cues
   are "Seasonal cues" in Features, and Spell it out spells TAP, POP and
   CHEERS instead of B14, RAMPAGE and BOISE.
-- **Its own guide**: [TAP-Guide.pdf](TAP-Guide.pdf), made from the
+- **Its own guide**: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/latest/download/TAP-Guide.pdf), made from the
   friends' guide by `guide-source/tap-guide.js` with TAP's pictures
   (`guide-source/img/tap/`, `guide-source/phone-tap/`), without Boise,
-  B14, Rampage or Celeste. Copies in `guide-history/`.
+  B14, Rampage or Celeste. Each update's copy is on its release.
 
 - **Startup**: a champagne bottle trembles, its cork pops ("POP!"), foam
   sprays out and bubbles rise, over a big gold **TAP**
@@ -689,7 +690,7 @@ has an edition of her own: everything in the full build, plus
 | Watch | `pio run -e stopwatch-molly` |
 | Simulator | `pio run -e sim-molly -t exec` |
 | Install | `/molly/` on the friends' website (`web/molly/`) |
-| Windows | [Molly-Puck-Simulator-Windows.zip](windows-simulator/Molly-Puck-Simulator-Windows.zip) |
+| Windows | [Molly-Puck-Simulator-Windows.zip](https://github.com/jwinco/Noodling/releases/latest/download/Molly-Puck-Simulator-Windows.zip) |
 
 ![Molly's clock](previews/for-molly/44-molly-clock.gif) ![Her colours and backgrounds](previews/for-molly/44-molly-colours-and-backgrounds.gif)
 
@@ -729,7 +730,7 @@ frame rate. Healing Aura's touch can't show in a preview.
 | [`firmware/`](firmware) | The code that goes on the watch: Justin's project with everything here added. Builds and flashes as one piece. |
 | [`FRIENDS.md`](FRIENDS.md) | **The guide for friends**: getting it on their watch, and how to use it. |
 | [`web/`](web) | The friends' website: the one-click installer and the phone remote. |
-| [`windows-simulator/`](windows-simulator) | Both simulators as ready-to-run Windows programs. |
+| [Releases](https://github.com/jwinco/Noodling/releases) | The guides and the three simulators as ready-to-run Windows programs, built by GitHub for every update (update 54; before that they were kept in `guide-history/` and `windows-simulator/`). |
 | [`previews/`](previews) | Animations of every pattern and screen. |
 | [`guides/`](guides) | **Design guides**: what makes visualizers good to watch, rules for new patterns, and a review of ours. |
 | [`research/`](research) | Notes on other people's StopWatch builds, and the script that measured 9,795 MilkDrop presets for the guides. |

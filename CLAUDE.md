@@ -25,8 +25,15 @@ index.
     **Changed** and **Fixed**. Leave nothing out, fixes included.
   - Update the guide's "What's new in update N" page (page 2) to match, and
     the update number on its cover.
-  - Save the new guide in `m5-stopwatch/guide-history/` as
-    `Party-Puck-Guide-update-N.pdf` as well as `Party-Puck-Guide.pdf`.
+  - Make both guides locally to check they build and that page 2 fits
+    (git ignores the PDFs). Since update 54 (Justin's suggestion, the
+    owner agreed) **PDFs and Windows zips are never committed**: GitHub's
+    "downloads" job builds them on every push to main and posts them on
+    the Releases page as release `update-N` (N is `PARTY_PUCK_UPDATE` in
+    `Version.h`, so bump both lines there), with the changelog entry as its
+    notes; that release is the guide history. Copies up to update 54 are
+    on the `guide-history` release. Newest:
+    github.com/jwinco/Noodling/releases/latest/download/<file>.
   - When telling the owner what was done, list everything in the update.
   The guide's source is `m5-stopwatch/guide-source/` (`guide.html`, its
   pictures, and `topdf.js` to make the PDF; see its README).
@@ -204,8 +211,9 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   through the PY32 IO expander that also switches power, too risky to drive
   untested. (Update 53 note: M5Unified now drives the motor itself,
   `M5.Power.setVibration`; the owner is deciding whether to use it.) The README groups patterns by use, not by number.
-  `m5-stopwatch/Party-Puck-Guide.pdf` is the illustrated guide for friends
-  (features, screenshots, setup); refresh it when features change.
+  `Party-Puck-Guide.pdf` (made from `guide-source/guide.html`, posted on
+  the Releases page) is the illustrated guide for friends (features,
+  screenshots, setup); refresh it when features change.
 - In the simulator, `STOPWATCH_PHONE="cmd;cmd"` feeds phone commands at
   start, for example `STOPWATCH_PHONE="wifi Phone|x;flight WN 1234"
   STOPWATCH_SHOT_EVERY=4 tools/record-gif.sh 35 30` for the arrivals board
@@ -476,10 +484,9 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Naughty Lights; only the Rampage route app (70) is left out. "Rampage"
   is never shown in TAP: `PUCK_CUES_WORD` ("Seasonal cues"), TAP's own
   Spell words in `fx/rampage.cpp`, North Pole card in TAP's words on
-  `phone/?tap`. TAP has its own guide, `m5-stopwatch/TAP-Guide.pdf`,
+  `phone/?tap`. TAP has its own guide, `TAP-Guide.pdf`,
   made from `guide.html` by `guide-source/tap-guide.js` (run it after
-  `topdf.js` every update, save a copy in `guide-history/` as
-  `TAP-Guide-update-N.pdf`); its pictures are `guide-source/img/tap/` and
+  `topdf.js` to check it; GitHub posts it with the other); its pictures are `guide-source/img/tap/` and
   `guide-source/phone-tap/` (`node phone.js "$PWD/phone-tap" tap`). Keep new Boise,
   B14, Rampage and Celeste things out of TAP. Every installer page and the phone remote link their guide; on a phone or any browser without Web Serial the installers show an "Install from a computer" notice instead of the buttons (`web/desktop-only.js`), and the phone remote a Bluefy / Chrome notice without Web Bluetooth. Each installer shows a build box
   (`web/build-info.js` reading `build-info.json`, which CI writes with the
@@ -537,11 +544,11 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Breathe, Meditate, apps 39 to 51, Features, help, lost and the Easter eggs). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
 - The owner's computer is a Windows 10 PC. They run the simulator from
-  `windows-simulator/Stopwatch-Simulator-Windows.zip`, a ready-made program
-  (unzip, then double-click "Start with drum loop"). After adding or changing
-  a pattern, run `tools/build-windows-sim.sh` from `m5-stopwatch/` and commit
-  both new zips (`Stopwatch-Simulator-Windows.zip` is Totem OS,
-  `Stopwatch-Visualizers-Windows.zip` the light shows), or they won't see it. Justin's sim build uses `sdl2-config`,
+  `Stopwatch-Simulator-Windows.zip`, a ready-made program (unzip, then
+  double-click "Start with drum loop"), downloaded from the Releases page
+  (github.com/jwinco/Noodling/releases). GitHub builds the three zips with
+  `tools/build-windows-sim.sh` on every push to main; don't commit them
+  (since update 54). Run the script locally only to check it still builds. Justin's sim build uses `sdl2-config`,
   which Windows can't run, so the script cross-compiles with MinGW-w64
   instead. Flashing from Windows would go through VS Code's PlatformIO
   extension (untried); `flash.sh` doesn't cover Windows.

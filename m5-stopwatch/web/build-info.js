@@ -30,7 +30,7 @@
         line +
         `<p>Everything is explained in ${guide}, always the latest. ` +
         `<a href="https://github.com/jwinco/Noodling/blob/main/m5-stopwatch/CHANGELOG.md">Full change history</a> · ` +
-        `<a href="https://github.com/jwinco/Noodling/tree/main/m5-stopwatch/guide-history">older guides</a></p>` +
+        `<a href="https://github.com/jwinco/Noodling/releases">older guides</a></p>` +
         (items ? `<p>Recent updates:</p><ul>${items}</ul>` : '');
     })
     .catch(() => {

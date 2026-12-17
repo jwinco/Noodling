@@ -2,8 +2,8 @@
 
 Everything that has changed, newest first. Each update lists what is
 **new**, what **changed** and what was **fixed**, and links the guide (PDF)
-as it was at that update. The guide's second page always shows the latest
-update.
+as it was at that update (on the project's Releases page since update 54).
+The guide's second page always shows the latest update.
 
 The Boise B14 Party Puck (called Totem OS until update 15) is built on Justin Belcher's
 [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch) (MIT).
@@ -17,8 +17,8 @@ working. Changes since are still checked in the simulator and tests first.
 
 ## Update 54 - 17 December 2026: DJ booth, N2N, Rampage DJ, Santa Strip, Hello My Name Is, Radiance, faster shows
 
-Guide: [guide-history/Party-Puck-Guide-update-54.pdf](guide-history/Party-Puck-Guide-update-54.pdf)
-· TAP's: [guide-history/TAP-Guide-update-54.pdf](guide-history/TAP-Guide-update-54.pdf)
+Guide: [Party-Puck-Guide-update-54.pdf](https://github.com/jwinco/Noodling/releases/download/update-54/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide-update-54.pdf](https://github.com/jwinco/Noodling/releases/download/update-54/TAP-Guide.pdf)
 
 For the Hot Santa Rave: a DJ booth so the DJ (N2N is headlining) can steer
 every Puck from a phone, three shows made for it, a name tag sticker, and
@@ -64,10 +64,21 @@ a show just for Molly. Speed fixes for the shows that were slow to start.
   cues don't show up there.
 - Both guides: page 2, the menu table, Just for Fun, the phone page and
   the Features table.
+- **Downloads move to the Releases page** (Justin's suggestion): the
+  guides (PDF) and the Windows simulators are no longer saved in the
+  project. GitHub makes them on every update and posts them on the
+  project's Releases page (github.com/jwinco/Noodling/releases), one
+  release per update with its changelog. Every older guide copy is on the
+  "guide-history" release. A PDF or zip is a whole new copy each time,
+  and git keeps every one for good (the zips alone took about 3.9 GB);
+  text files like this changelog and the guide's source store only the
+  changed lines, and their history can be read line by line.
 
 **Fixed**
 - Candle, Holly and the painted shows took several seconds to start and
   ignored the buttons meanwhile (the owner's report). Untested on a watch.
+- The installer pages' build box said update 51 since update 52 (the
+  update number GitHub reads hadn't been bumped).
 
 Built on Justin Belcher's Stopwatch firmware (MIT).
 
@@ -75,8 +86,8 @@ Built on Justin Belcher's Stopwatch firmware (MIT).
 
 ## Update 53 - 17 December 2026: Liquid Light, Firefly Jar, Koi Pond, battery timer
 
-Guide: [guide-history/Party-Puck-Guide-update-53.pdf](guide-history/Party-Puck-Guide-update-53.pdf)
-· TAP's: [guide-history/TAP-Guide-update-53.pdf](guide-history/TAP-Guide-update-53.pdf)
+Guide: [Party-Puck-Guide-update-53.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-53.pdf)
+· TAP's: [TAP-Guide-update-53.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/TAP-Guide-update-53.pdf)
 
 What the owner picked from the research file's review. In every full build
 (B14, Molly's and TAP); the visualizers build is unchanged.
@@ -119,8 +130,8 @@ Built on Justin Belcher's Stopwatch firmware (MIT).
 
 ## Update 52 - 16 December 2026: simpler menus
 
-Guide: [guide-history/Party-Puck-Guide-update-52.pdf](guide-history/Party-Puck-Guide-update-52.pdf)
-· TAP's: [guide-history/TAP-Guide-update-52.pdf](guide-history/TAP-Guide-update-52.pdf)
+Guide: [Party-Puck-Guide-update-52.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-52.pdf)
+· TAP's: [TAP-Guide-update-52.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/TAP-Guide-update-52.pdf)
 
 The owner found the menus on every adult Puck annoying: light shows spread
 over too many groups and Settings not at the end. The home menu is now
@@ -169,8 +180,8 @@ Built on Justin Belcher's Stopwatch firmware (MIT).
 
 ## Update 51 - 16 December 2026: Molly's own Meditate
 
-Guide: [guide-history/Party-Puck-Guide-update-51.pdf](guide-history/Party-Puck-Guide-update-51.pdf)
-· TAP's: [guide-history/TAP-Guide-update-51.pdf](guide-history/TAP-Guide-update-51.pdf)
+Guide: [Party-Puck-Guide-update-51.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-51.pdf)
+· TAP's: [TAP-Guide-update-51.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/TAP-Guide-update-51.pdf)
 
 The Meditate that was planned for Molly since update 45. It is in Molly's
 edition only; the B14 friend build and TAP keep the original Meditate.
@@ -214,8 +225,8 @@ edition only; the B14 friend build and TAP keep the original Meditate.
 
 ## Update 50 - 12 December 2026: Gizmoth's big buttons, Bluetooth names, Turn off
 
-Guide: [guide-history/Party-Puck-Guide-update-50.pdf](guide-history/Party-Puck-Guide-update-50.pdf)
-· TAP's: [guide-history/TAP-Guide-update-50.pdf](guide-history/TAP-Guide-update-50.pdf)
+Guide: [Party-Puck-Guide-update-50.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-50.pdf)
+· TAP's: [TAP-Guide-update-50.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/TAP-Guide-update-50.pdf)
 
 The owner asked what from the Kids Puck's moth (kids-puck/, its updates 3
 and 4) was worth bringing to the grown-up Gizmoth ("bigger touch areas and
@@ -283,8 +294,8 @@ from holding the power button. Molly's Meditate moves to update 51.
 
 ## Update 49 - 11 December 2026: TAP's Seasonal group and guide
 
-Guide: [guide-history/Party-Puck-Guide-update-49.pdf](guide-history/Party-Puck-Guide-update-49.pdf)
-· TAP's: [guide-history/TAP-Guide-update-49.pdf](guide-history/TAP-Guide-update-49.pdf)
+Guide: [Party-Puck-Guide-update-49.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-49.pdf)
+· TAP's: [TAP-Guide-update-49.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/TAP-Guide-update-49.pdf)
 
 The owner: "We can remove the rampage heading and anything rampage and
 just have a seasonal section for tap. That way you can use all the
@@ -337,7 +348,7 @@ update 50.
 
 ## Update 48 - 11 December 2026: TAP is all TAP
 
-Guide: [guide-history/Party-Puck-Guide-update-48.pdf](guide-history/Party-Puck-Guide-update-48.pdf)
+Guide: [Party-Puck-Guide-update-48.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-48.pdf)
 
 The owner: "Tap build shouldnt have Celeste, piggy, Boise or b14 stuff.
 Make startup and branding all tap." TAP stands for Team Ass Pop (a
@@ -383,7 +394,7 @@ champagne cork popped at someone), so a popping champagne bottle, and
 
 ## Update 47 - 11 December 2026: Celeste's badges and name signs, sharper photos
 
-Guide: [guide-history/Party-Puck-Guide-update-47.pdf](guide-history/Party-Puck-Guide-update-47.pdf)
+Guide: [Party-Puck-Guide-update-47.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-47.pdf)
 
 The owner found Celeste's photos "a little grainy" and asked to fix them,
 and sent ChatGPT's new pictures (branch `puck-art-handoff-2026-12-11`):
@@ -434,7 +445,7 @@ moves to update 48.
 
 ## Update 46 - 11 December 2026: the two badges come out for now
 
-Guide: [guide-history/Party-Puck-Guide-update-46.pdf](guide-history/Party-Puck-Guide-update-46.pdf)
+Guide: [Party-Puck-Guide-update-46.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-46.pdf)
 
 The owner: "You can remove the dance commander and team Celeste ones - I'll
 have to have gpt do better images for you to work with." Molly's Meditate
@@ -467,7 +478,7 @@ moves to update 47.
 
 ## Update 45 - 11 December 2026: Dragon Piggy, and the installer pages say what they hold
 
-Guide: [guide-history/Party-Puck-Guide-update-45.pdf](guide-history/Party-Puck-Guide-update-45.pdf)
+Guide: [Party-Puck-Guide-update-45.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-45.pdf)
 
 The owner asked for a "dragon piggy" badge series for their friend Celeste,
 build details and the guide on every installer page, the full build to be
@@ -529,7 +540,7 @@ friend build. Molly's Meditate moves to update 46.
 
 ## Update 44 - 11 December 2026: Molly's own edition
 
-Guide: [guide-history/Party-Puck-Guide-update-44.pdf](guide-history/Party-Puck-Guide-update-44.pdf)
+Guide: [Party-Puck-Guide-update-44.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-44.pdf)
 
 The owner: "Take all of the Molly shows to private just for her ... She
 likes teal for colors. Give the friends one selectable background colors in
@@ -585,7 +596,7 @@ it early, for Santa Rampage.
 
 ## Update 43 - 11 December 2026: every ChatGPT picture comes to life
 
-Guide: [guide-history/Party-Puck-Guide-update-43.pdf](guide-history/Party-Puck-Guide-update-43.pdf)
+Guide: [Party-Puck-Guide-update-43.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-43.pdf)
 
 The owner liked the photographic pieces ChatGPT made on its own branch and
 asked for the holiday ones suggested and everything else as living art.
@@ -621,7 +632,7 @@ asked for the holiday ones suggested and everything else as living art.
 
 ## Update 42 - 11 December 2026: Holiday, and a better Snowman Globe
 
-Guide: [guide-history/Party-Puck-Guide-update-42.pdf](guide-history/Party-Puck-Guide-update-42.pdf)
+Guide: [Party-Puck-Guide-update-42.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-42.pdf)
 
 **New**
 - **Holiday**, a new group first in the home menu: quiet, realistic pieces
@@ -661,7 +672,7 @@ Guide: [guide-history/Party-Puck-Guide-update-42.pdf](guide-history/Party-Puck-G
 
 ## Update 41 - 11 December 2026: tap to stop a SHOUT
 
-Guide: [guide-history/Party-Puck-Guide-update-41.pdf](guide-history/Party-Puck-Guide-update-41.pdf)
+Guide: [Party-Puck-Guide-update-41.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-41.pdf)
 
 The owner, with the crew radio now working between two watches (Bluetooth
 left on): SHOUT in Find made the other watch flash "HERE!", with no way to
@@ -686,7 +697,7 @@ stop it.
 
 ## Update 40 - 11 December 2026: the crew radio's real bug
 
-Guide: [guide-history/Party-Puck-Guide-update-40.pdf](guide-history/Party-Puck-Guide-update-40.pdf)
+Guide: [Party-Puck-Guide-update-40.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-40.pdf)
 
 With update 39 both watches showed "awake" on channel 1 and the radio
 confirmed every message went out, yet neither heard a single message, not
@@ -711,7 +722,7 @@ receives.
 
 ## Update 39 - 11 December 2026: tune the beat yourself
 
-Guide: [guide-history/Party-Puck-Guide-update-39.pdf](guide-history/Party-Puck-Guide-update-39.pdf)
+Guide: [Party-Puck-Guide-update-39.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-39.pdf)
 
 After update 36's beat finder did worse on a real watch than on simulated
 music, the beat is now tuned on the watch, by the owner, one change at a
@@ -745,7 +756,7 @@ time, instead of guessed from here.
 
 ## Update 38 - 11 December 2026: the beat put back, and the crew radio listens
 
-Guide: [guide-history/Party-Puck-Guide-update-38.pdf](guide-history/Party-Puck-Guide-update-38.pdf)
+Guide: [Party-Puck-Guide-update-38.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-38.pdf)
 
 The radio check from update 37 showed what was wrong: both watches (Molly's
 and John's, crew code B14, channel 1) had sent hundreds of messages and
@@ -787,7 +798,7 @@ fix and now it's working horribly".
 
 ## Update 37 - 11 December 2026: crew radio check
 
-Guide: [guide-history/Party-Puck-Guide-update-37.pdf](guide-history/Party-Puck-Guide-update-37.pdf)
+Guide: [Party-Puck-Guide-update-37.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-37.pdf)
 
 The owner put the same crew code on two watches and they didn't find each
 other. The crew code itself is handled correctly (spaces and upper or lower
@@ -822,7 +833,7 @@ and fixes one way it could get stuck.
 
 ## Update 36 - 11 December 2026: a steadier beat
 
-Guide: [guide-history/Party-Puck-Guide-update-36.pdf](guide-history/Party-Puck-Guide-update-36.pdf)
+Guide: [Party-Puck-Guide-update-36.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-36.pdf)
 
 The owner found the lights hit some beats and skipped others, and reacted to
 talking. We looked at the whole path from the microphone to the lights and
@@ -901,7 +912,7 @@ delay is about 30 ms.
 
 ## Update 35 - 11 December 2026: Gizmoth's voice
 
-Guide: [guide-history/Party-Puck-Guide-update-35.pdf](guide-history/Party-Puck-Guide-update-35.pdf)
+Guide: [Party-Puck-Guide-update-35.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-35.pdf)
 
 **New**
 - Gizmoth makes sounds through the watch's speaker: a hello chirp when you
@@ -935,7 +946,7 @@ Guide: [guide-history/Party-Puck-Guide-update-35.pdf](guide-history/Party-Puck-G
 
 ## Update 34 - 11 December 2026: Gizmoth and the three rules
 
-Guide: [guide-history/Party-Puck-Guide-update-34.pdf](guide-history/Party-Puck-Guide-update-34.pdf)
+Guide: [Party-Puck-Guide-update-34.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-34.pdf)
 
 **New**
 - Dusty is now called **Gizmoth**, and it has three rules.
@@ -970,7 +981,7 @@ Guide: [guide-history/Party-Puck-Guide-update-34.pdf](guide-history/Party-Puck-G
 
 ## Update 33 - 10 December 2026: Snowman Globe
 
-Guide: [guide-history/Party-Puck-Guide-update-33.pdf](guide-history/Party-Puck-Guide-update-33.pdf)
+Guide: [Party-Puck-Guide-update-33.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-33.pdf)
 
 **New**
 - Snowman Globe (93, first in Naughty Lights): a snowman in a red scarf and
@@ -994,7 +1005,7 @@ Guide: [guide-history/Party-Puck-Guide-update-33.pdf](guide-history/Party-Puck-G
 
 ## Update 32 - 10 December 2026: Dusty remembers you
 
-Guide: [guide-history/Party-Puck-Guide-update-32.pdf](guide-history/Party-Puck-Guide-update-32.pdf)
+Guide: [Party-Puck-Guide-update-32.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-32.pdf)
 
 **New**
 - Dusty remembers you. Petting, stroking, tickling, feeding and playing
@@ -1026,7 +1037,7 @@ Guide: [guide-history/Party-Puck-Guide-update-32.pdf](guide-history/Party-Puck-G
 
 ## Update 31 - 10 December 2026: B14 welcome, a safer start, smoother shows
 
-Guide: [guide-history/Party-Puck-Guide-update-31.pdf](guide-history/Party-Puck-Guide-update-31.pdf)
+Guide: [Party-Puck-Guide-update-31.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-31.pdf)
 
 **New**
 - A Boise B14 welcome screen each time the watch starts: runway lights,
@@ -1069,7 +1080,7 @@ Guide: [guide-history/Party-Puck-Guide-update-31.pdf](guide-history/Party-Puck-G
 
 ## Update 30 - 9 December 2026: Settings is back on the home menu
 
-Guide: [guide-history/Party-Puck-Guide-update-30.pdf](guide-history/Party-Puck-Guide-update-30.pdf)
+Guide: [Party-Puck-Guide-update-30.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-30.pdf)
 
 **New**
 - Nothing new on the watch. Checks when the firmware is built now stop a
@@ -1094,7 +1105,7 @@ branch (its Features list had the same limit); nothing was copied across.
 
 ## Update 29 - 9 December 2026: Friendly with ChatGPT's Pucks, and a lighter visualizers build
 
-Guide: [guide-history/Party-Puck-Guide-update-29.pdf](guide-history/Party-Puck-Guide-update-29.pdf)
+Guide: [Party-Puck-Guide-update-29.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-29.pdf)
 
 **New**
 - Running records alongside this changelog, so ChatGPT (and future
@@ -1122,7 +1133,7 @@ Guide: [guide-history/Party-Puck-Guide-update-29.pdf](guide-history/Party-Puck-G
 
 ## Update 28 - 9 December 2026: Dusty, reborn as a glowing dust moth
 
-Guide: [guide-history/Party-Puck-Guide-update-28.pdf](guide-history/Party-Puck-Guide-update-28.pdf)
+Guide: [Party-Puck-Guide-update-28.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-28.pdf)
 
 **New**
 - Dusty has a new body, painted pixel by pixel for the OLED instead of
@@ -1163,7 +1174,7 @@ Guide: [guide-history/Party-Puck-Guide-update-28.pdf](guide-history/Party-Puck-G
 
 ## Update 27 - 9 December 2026: Dusty, a pet on the watch
 
-Guide: [guide-history/Party-Puck-Guide-update-27.pdf](guide-history/Party-Puck-Guide-update-27.pdf)
+Guide: [Party-Puck-Guide-update-27.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-27.pdf)
 
 **New**
 - **Dusty** (92, in Party Games): a pet that lives on the watch. A scruffy,
@@ -1197,7 +1208,7 @@ Guide: [guide-history/Party-Puck-Guide-update-27.pdf](guide-history/Party-Puck-G
 
 ## Update 26 - 9 December 2026: Living Art moves
 
-Guide: [guide-history/Party-Puck-Guide-update-26.pdf](guide-history/Party-Puck-Guide-update-26.pdf)
+Guide: [Party-Puck-Guide-update-26.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-26.pdf)
 
 **New**
 - The Living Art paintings now move in shape, not just in light. Each
@@ -1225,7 +1236,7 @@ Guide: [guide-history/Party-Puck-Guide-update-26.pdf](guide-history/Party-Puck-G
 
 ## Update 25 - 8 December 2026: Living Art and ChatGPT's Bardo
 
-Guide: [guide-history/Party-Puck-Guide-update-25.pdf](guide-history/Party-Puck-Guide-update-25.pdf)
+Guide: [Party-Puck-Guide-update-25.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-25.pdf)
 
 **New**
 - **Living Art**, a new menu group: nine paintings ChatGPT made for the
@@ -1258,7 +1269,7 @@ Guide: [guide-history/Party-Puck-Guide-update-25.pdf](guide-history/Party-Puck-G
 
 ## Update 24 - 8 December 2026: Living Faultline spreads wider
 
-Guide: [guide-history/Party-Puck-Guide-update-24.pdf](guide-history/Party-Puck-Guide-update-24.pdf)
+Guide: [Party-Puck-Guide-update-24.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-24.pdf)
 
 **New**
 - Nothing new this time.
@@ -1278,7 +1289,7 @@ Guide: [guide-history/Party-Puck-Guide-update-24.pdf](guide-history/Party-Puck-G
 
 ## Update 23 - 8 December 2026: Living Faultline
 
-Guide: [guide-history/Party-Puck-Guide-update-23.pdf](guide-history/Party-Puck-Guide-update-23.pdf)
+Guide: [Party-Puck-Guide-update-23.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-23.pdf)
 
 **New**
 - **Living Faultline** (81), in For Molly, right after Faultline: the same
@@ -1302,7 +1313,7 @@ Guide: [guide-history/Party-Puck-Guide-update-23.pdf](guide-history/Party-Puck-G
 
 ## Update 22 - 8 December 2026: Bardo and Faultline, for Molly
 
-Guide: [guide-history/Party-Puck-Guide-update-22.pdf](guide-history/Party-Puck-Guide-update-22.pdf)
+Guide: [Party-Puck-Guide-update-22.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-22.pdf)
 
 Two shows inspired by two of Molly's Wild Unknown Archetypes cards, The
 Bardo and The Faultline. They are original drawings in the spirit of the
@@ -1333,7 +1344,7 @@ cards, not copies of the artwork.
 
 ## Update 21 - 8 December 2026: Leg Lamp and New Year's Eve
 
-Guide: [guide-history/Party-Puck-Guide-update-21.pdf](guide-history/Party-Puck-Guide-update-21.pdf)
+Guide: [Party-Puck-Guide-update-21.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-21.pdf)
 
 **New**
 - **Leg Lamp** (77), a light show in Naughty Lights: a fishnet leg lamp in
@@ -1367,7 +1378,7 @@ Guide: [guide-history/Party-Puck-Guide-update-21.pdf](guide-history/Party-Puck-G
 
 ## Update 20 - 8 December 2026: Floating on black
 
-Guide: [guide-history/Party-Puck-Guide-update-20.pdf](guide-history/Party-Puck-Guide-update-20.pdf)
+Guide: [Party-Puck-Guide-update-20.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-20.pdf)
 
 From Justin's first rave test: the screen's black is truly off, so a show
 on pure black loses the watch's round edge and seems to float on your
@@ -1414,7 +1425,7 @@ clothes. Black also uses no battery.
 
 ## Update 19 - 8 December 2026: Santa Rampage
 
-Guide: [guide-history/Party-Puck-Guide-update-19.pdf](guide-history/Party-Puck-Guide-update-19.pdf)
+Guide: [Party-Puck-Guide-update-19.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-19.pdf)
 
 For Boise Santa Rampage and the Hot Santa Rave, Saturday 19 December.
 
@@ -1466,7 +1477,7 @@ For Boise Santa Rampage and the Hot Santa Rave, Saturday 19 December.
 
 ## Update 18 - 8 December 2026: the renderings, full size
 
-Guide: [guide-history/Party-Puck-Guide-update-18.pdf](guide-history/Party-Puck-Guide-update-18.pdf) (30 pages)
+Guide: [Party-Puck-Guide-update-18.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-18.pdf) (30 pages)
 
 **New**
 - Guide: an appendix (pages 24 to 30) with every rendering of the finished
@@ -1484,7 +1495,7 @@ Guide: [guide-history/Party-Puck-Guide-update-18.pdf](guide-history/Party-Puck-G
 
 ## Update 17 - 8 December 2026: Justin's 2 inch magnets
 
-Guide: [guide-history/Party-Puck-Guide-update-17.pdf](guide-history/Party-Puck-Guide-update-17.pdf) (23 pages)
+Guide: [Party-Puck-Guide-update-17.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-17.pdf) (23 pages)
 
 **Changed**
 - **The magnets:** the base now takes **one N45 neodymium disc, 2 inches
@@ -1520,7 +1531,7 @@ Guide: [guide-history/Party-Puck-Guide-update-17.pdf](guide-history/Party-Puck-G
 
 ## Update 16 - 8 December 2026: the Puck itself, and its magnet base
 
-Guide: [guide-history/Party-Puck-Guide-update-16.pdf](guide-history/Party-Puck-Guide-update-16.pdf) (23 pages)
+Guide: [Party-Puck-Guide-update-16.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-16.pdf) (23 pages)
 
 **New**
 - **The magnet base:** print files for a base that holds the watch, with
@@ -1556,7 +1567,7 @@ Guide: [guide-history/Party-Puck-Guide-update-16.pdf](guide-history/Party-Puck-G
 
 ## Update 15 - 7 December 2026: the lost lock, and a new name
 
-Guide: [guide-history/Party-Puck-Guide-update-15.pdf](guide-history/Party-Puck-Guide-update-15.pdf) (21 pages)
+Guide: [Party-Puck-Guide-update-15.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-15.pdf) (21 pages)
 
 **New**
 - **A new name:** the **Boise B14 Party Puck** ("Party Puck" for short).
@@ -1610,7 +1621,7 @@ Guide: [guide-history/Party-Puck-Guide-update-15.pdf](guide-history/Party-Puck-G
 
 ## Update 14 - 7 December 2026: the Swarm group finished
 
-Guide: [guide-history/Totem-OS-Guide-update-14.pdf](guide-history/Totem-OS-Guide-update-14.pdf) (20 pages)
+Guide: [Totem-OS-Guide-update-14.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Totem-OS-Guide-update-14.pdf) (20 pages)
 
 **New**
 - **Follow the Leader** (app 52): tap LEAD and every friend's watch switches
@@ -1653,7 +1664,7 @@ Guide: [guide-history/Totem-OS-Guide-update-14.pdf](guide-history/Totem-OS-Guide
 
 ## Update 13 - 7 December 2026: switch anything off, and a Flashlight
 
-Guide: [guide-history/Totem-OS-Guide-update-13.pdf](guide-history/Totem-OS-Guide-update-13.pdf)
+Guide: [Totem-OS-Guide-update-13.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Totem-OS-Guide-update-13.pdf)
 
 **New**
 - **Settings, Features**: an on/off switch for each feature (crew sync, crew
@@ -1664,7 +1675,7 @@ Guide: [guide-history/Totem-OS-Guide-update-13.pdf](guide-history/Totem-OS-Guide
 
 ## Update 12 - 7 December 2026: Swarm, and a phone page that works offline
 
-Guide: [guide-history/Totem-OS-Guide-update-12.pdf](guide-history/Totem-OS-Guide-update-12.pdf)
+Guide: [Totem-OS-Guide-update-12.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Totem-OS-Guide-update-12.pdf)
 
 **New**
 - **Swarm** (48): tap Pulse, Wave, Countdown, Lighters up, Bees or Colour
@@ -1677,7 +1688,7 @@ Guide: [guide-history/Totem-OS-Guide-update-12.pdf](guide-history/Totem-OS-Guide
 
 ## Update 11 - 7 December 2026: the guide for friends
 
-Guide: [guide-history/Totem-OS-Guide-update-11.pdf](guide-history/Totem-OS-Guide-update-11.pdf)
+Guide: [Totem-OS-Guide-update-11.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Totem-OS-Guide-update-11.pdf)
 
 **New**
 - An illustrated PDF guide for friends, with four pages on the phone remote

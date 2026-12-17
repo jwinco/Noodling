@@ -1,0 +1,8 @@
+# Built by GitHub on every push and posted on the Releases page (update 54),
+# so they are not kept in git: each new copy of a PDF or zip would stay in
+# the history for good. Make them locally the same way if you need them.
+/Party-Puck-Guide.pdf
+/TAP-Guide.pdf
+/guide-history/*.pdf
+/windows-simulator/*.zip
+/out/

@@ -15,6 +15,12 @@ Discoveries and lessons, newest first. The full list of changes is
   20 s. Time contact sheets of scene changes with that.
 - `tap-guide.js`'s `find()` matches an element's text, not its HTML, so a
   key with `</b>` in it never matches.
+- Repo size (Justin's point): the pack was 423 MB; history by type was
+  zips about 3.9 GB uncompressed, GIFs 415 MB, PDFs 270 MB. Since update 54
+  PDFs and zips are built by CI and posted on Releases, not committed.
+  Old history still holds them; only a history rewrite would shrink it.
+- `PARTY_PUCK_UPDATE` (a number, read by CI for the installer's build box)
+  had stayed at 51 while `PARTY_PUCK_UPDATE_TEXT` moved on. Bump both.
 - A cue that carries a local pattern number (Show) must never be mapped
   through `crewPatternId()`: it is our own command, only for our builds.
 
