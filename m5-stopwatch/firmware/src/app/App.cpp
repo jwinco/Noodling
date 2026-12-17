@@ -46,11 +46,11 @@ constexpr char kLastAppKey[] = "lastApp";
 // The menu groups hidden from home, one bit each. Update 52 regrouped the
 // menus, so the bits start afresh under new names (everything shown).
 #if defined(TOTEM_MOLLY)
-constexpr char kHiddenKey[] = "hideCatsM2";
+constexpr char kHiddenKey[] = "hideCatsM3";  // update 54: DJ Booth added
 #elif defined(TOTEM_TAP)
 constexpr char kHiddenKey[] = "hideCatsT2";
 #else
-constexpr char kHiddenKey[] = "hideCats5";
+constexpr char kHiddenKey[] = "hideCats6";  // update 54: DJ Booth added
 #endif
 
 // Holding A and B together this long asks the crew for help, or cancels it.
@@ -82,6 +82,7 @@ enum FeatureRow {
   kFeatBell,  // Molly's Meditate (update 51)
 #endif
   kFeatPort,  // the accessory port's 5 V (update 53)
+  kFeatDj,    // the DJ booth (update 54)
   kFeatEggs, kFeatureRows
 };
 // Settings, Beat: how the light shows find the kick drum (update 39).
@@ -513,6 +514,7 @@ void App::fillSettings() {
 #endif
     menu_.setItem(kFeatPort, "Port power", info.portPower ? "On - for an add-on (uses battery)" : "Off - nothing plugged in",
                   0.58f);
+    menu_.setItem(kFeatDj, "DJ booth", onOff(info.djBooth, "On - the DJ can change shows"), 0.88f);
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
   }
@@ -704,6 +706,7 @@ void App::menuPicked(int row) {
       case kFeatBell: party_.setFeature(Party::Feature::MeditationBell, !info.meditationBell); break;
 #endif
       case kFeatPort: party_.setFeature(Party::Feature::PortPower, !info.portPower); break;
+      case kFeatDj: party_.setFeature(Party::Feature::DjBooth, !info.djBooth); break;
       case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
       default: break;
     }
@@ -1021,7 +1024,8 @@ void App::drawSwarmCue() {
   const PartyInfo& info = party_.info();
   if (info.cue == 0) return;
   const fx::Cue cue = static_cast<fx::Cue>(info.cue);
-  if (info.cue > fx::kBasicCueCount) {  // the Santa Rampage's cues draw themselves
+  if (fx::isDjCue(info.cue)) return;  // the DJ booth's draw nothing
+  if (fx::isRampageCue(info.cue)) {  // the Santa Rampage's cues draw themselves
     rampage::drawCue(canvas_, info);
     return;
   }

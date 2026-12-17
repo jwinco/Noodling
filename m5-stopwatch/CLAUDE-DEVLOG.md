@@ -3,6 +3,21 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-17 (update 54)
+- Slow starts (owner: Candle took about 10 s before the buttons worked):
+  in the sim Holly's slowest frame was 11 ms and Candle's 7 ms, Liquid
+  Light 7 ms, Warp Tunnel 3 ms. Per-pixel work that doesn't change frame to
+  frame (Candle's wax) belongs in a cache repainted a slice at a time.
+- Opening a painting ran `atan2` and `sqrt` on every pixel of the map. A
+  polynomial arctangent is within 0.0001 degrees and much cheaper, and
+  Around, Upward and Downward flows never need the distance.
+- The sim's demo drum loop is about 96 BPM, not 120: 32 beats take about
+  20 s. Time contact sheets of scene changes with that.
+- `tap-guide.js`'s `find()` matches an element's text, not its HTML, so a
+  key with `</b>` in it never matches.
+- A cue that carries a local pattern number (Show) must never be mapped
+  through `crewPatternId()`: it is our own command, only for our builds.
+
 ## 2026-12-17 (update 53)
 - M5Unified's `setExtOutput` on the StopWatch clears the power chip's
   BOOST_EN bit. M5Stack's schematic: that boost feeds only the Grove port

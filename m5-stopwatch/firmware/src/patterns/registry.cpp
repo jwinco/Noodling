@@ -61,6 +61,11 @@
 #include "patterns/LiquidLightPattern.h"
 #include "patterns/FireflyJarPattern.h"
 #include "patterns/KoiPondPattern.h"
+#include "patterns/HelloNamePattern.h"
+#include "patterns/dj/DjShows.h"
+#ifdef TOTEM_MOLLY
+#include "patterns/RadiancePattern.h"
+#endif
 #include "patterns/LeaderPattern.h"
 #include "patterns/FirefliesPattern.h"
 #include "patterns/HeartbeatPattern.h"
@@ -234,6 +239,15 @@ const std::vector<Pattern*>& allPatterns() {
   static LiquidLightPattern& liquidLight = made<LiquidLightPattern>();  // update 53, every full build
   static FireflyJarPattern& fireflyJar = made<FireflyJarPattern>();
   static KoiPondPattern& koiPond = made<KoiPondPattern>();
+  static HelloNamePattern& helloName = made<HelloNamePattern>();  // update 54, every full build
+#ifndef TOTEM_TAP  // the DJ booth's shows are the B14 crew's (update 54)
+  static N2NPattern& n2n = made<N2NPattern>();
+  static RampageDjPattern& rampageDj = made<RampageDjPattern>();
+  static SantaStripPattern& santaStrip = made<SantaStripPattern>();
+#endif
+#ifdef TOTEM_MOLLY
+  static RadiancePattern& radiance = made<RadiancePattern>();  // update 54, hers only
+#endif
 
 // Molly's shows keep their numbers in every full build, so the crew radio
 // and the categories mean the same everywhere. In everyone else's (update
@@ -379,6 +393,11 @@ const std::vector<Pattern*>& allPatterns() {
       &liquidLight,  // 123, update 53
       &fireflyJar,   // 124
       &koiPond,      // 125
+      NOT_TAP(n2n, laserFan),          // 126, update 54
+      NOT_TAP(rampageDj, hoHo),        // 127
+      NOT_TAP(santaStrip, hoHo),       // 128
+      &helloName,                      // 129
+      MOLLY(radiance, liquidLight),    // 130
   };
   return patterns;
 #undef MOLLY
@@ -404,7 +423,7 @@ const std::vector<Category>& allCategories() {
     std::vector<Category> c = {
 #ifdef TOTEM_MOLLY  // her own shows keep their place at the top of her home
         {"For Molly", "Roses, moons, lotuses", 0.48f,
-         {110, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81, 111, 112, 113}},
+         {110, 130, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81, 111, 112, 113}},
 #endif
         {"Light Shows", "Every show, sorted into groups", 0.83f, {}, -1, true},
         {"All Light Shows", "Every show - B and A step through", 0.92f, {}, kLightShows, false, true},
@@ -419,11 +438,12 @@ const std::vector<Category>& allCategories() {
 #endif
          {94, 95, 108, 109, 93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}, kLightShows},
 #ifdef TOTEM_TAP
-        {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}, kLightShows},
+        {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30, 129}, kLightShows},
 #else
-        {"Just for Fun", "Burn, banana, hot dog, gate B14", 0.12f, {26, 27, 28, 29, 30}, kLightShows},
+        {"Just for Fun", "Burn, banana, hot dog, gate B14", 0.12f, {26, 27, 28, 29, 30, 129}, kLightShows},
         {"Dragon Piggy", "Celeste's piggy, badges and art", 0.90f, {115, 114, 116, 121, 122, 117, 118, 119, 120},
          kLightShows},
+        {"DJ Booth", "N2N, Rampage DJ, Santa Strip", 0.78f, {126, 127, 128}, kLightShows},
 #endif
         {"Crew", "Find, message, swarm together", 0.45f, {31, 40, 41, 39, 48, 52, 53, 54, 55, 56, 57, 49, 50}},
         {"Party", "Games, Gizmoth, New Year, set times", 0.30f, {43, 33, 44, 92, 78, 34, 46}},
@@ -463,9 +483,12 @@ size_t crewPatternId(size_t local) {
   // Mandala), Laser Halo (as Laser Fan), Shades Duo (as Warp Tunnel), Celeste
   // Letters (as Beat Fireworks), Piggy Letters (as Banana). Update 53: Liquid
   // Light (as Plasma), Firefly Jar (as Fireflies), Koi Pond (as Star Field).
+  // Update 54: N2N (as Laser Fan), Rampage DJ and Santa Strip (as Ho Ho Ho's),
+  // Hello My Name Is (as Beat Fireworks), Radiance (as Molly's orchid, 22).
+  // The DJ booth's Show cue sends our own numbers, not these.
   static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7, 62, 60,
                                         10, 30, 13, 12, 5, 11, 9, 26, 26, 0, 2, 28, 59, 60, 17, 18, 22, 19,
-                                        12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5};
+                                        12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5, 14, 76, 76, 12, 22};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;

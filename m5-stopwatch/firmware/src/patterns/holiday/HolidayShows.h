@@ -48,6 +48,14 @@ class CandlePattern : public Pattern {
 
   void newDrip(int slot, bool grown);
   uint32_t rand();
+  // The wax body changes only as drips grow, so it is kept here, painted
+  // at full light, and a few rows are repainted each frame (update 54: the
+  // whole body every frame was far too slow on the watch).
+  void paintBodyRows(int from, int to, int width, int height);
+
+  static constexpr int kCacheW = 160, kCacheH = 270;
+  uint16_t body_[kCacheW * kCacheH] = {};  // RGB565, 0 = nothing here
+  int bodyX0_ = 0, bodyY0_ = 0, bodyW_ = 0, bodyH_ = 0, nextRow_ = 0;
 
   fx::Sway sway_;
   Drip drips_[kDrips];

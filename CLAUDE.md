@@ -496,6 +496,21 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   on through `platform::setPortPower`. M5Stack's schematic shows that boost
   feeds only the port; the speaker runs from the battery. Untested on a
   watch.
+- **Update 54** (the owner, for the Hot Santa Rave where N2N headlines):
+  the **DJ booth**. Swarm cues 13 Show (hue byte = local pattern number to
+  open; never mapped through `crewPatternId()`) and 14 Dj (hue byte =
+  `fx::DjCommand`: scenes 0 to 5, drop 10, strobe 11, calm 12, colours 20
+  to 27); `kRampageCueLast` 12, `isRampageCue()`, `isDjCue()`.
+  `Party::playCue` puts DJ commands in `PartyInfo::djCommand`/`djCount`;
+  Features, DJ booth ("fDJ", on). Phone card `#djCard` (removed on ?tap).
+  Shows in `src/patterns/dj/` on a `DjShow` base: N2N 126, Rampage DJ
+  127, Santa Strip 128 (DJ Booth group, not TAP); Hello My Name Is 129
+  (`HelloNamePattern`, Just for Fun, every full build); Radiance 130
+  (Molly only, `RadiancePattern`, inspired by a grooved oval pin she
+  showed: "not exactly clear what it is"). Crew 14, 76, 76, 12, 22. Saved
+  hidden groups since update 54: "hideCats6", "hideCatsM3", "hideCatsT2".
+  Candle keeps its wax in a member cache, Holly's leaves are 2 x 2, art
+  shows open with a fast arctangent (the owner found Candle slow to start).
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
   `sim-visualizers`) is just patterns 0 to 30 with flat B/A cycling, no
   menus and no `Party` (`FrameInfo::party` is null there, so light shows 0
@@ -689,3 +704,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-16 | Molly's own Meditate (update 51); visualizers 12.0% / 12.6%; Molly's edition 29.5% / 59.5%; TAP 26.0% / 49.4% | 26.0% | 56.7% |
 | 2026-12-16 | Simpler menus: Light Shows folder, merged groups, Settings last (update 52); visualizers 12.0% / 12.6%; Molly's edition 29.5% / 59.5%; TAP 26.0% / 49.4% | 26.0% | 56.7% |
 | 2026-12-17 | Liquid Light, Firefly Jar, Koi Pond, battery timer, accessory port off (update 53); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 59.8%; TAP 26.0% / 49.6% | 26.1% | 56.9% |
+| 2026-12-17 | DJ booth, N2N, Rampage DJ, Santa Strip, Hello My Name Is, Radiance, faster Candle/Holly/painted shows (update 54); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 60.3%; TAP 26.0% / 49.9% | 26.1% | 57.5% |

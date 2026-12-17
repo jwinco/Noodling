@@ -143,6 +143,9 @@ struct PartyInfo {
   bool lostLock = true;            // lost mode locks the watch, once a code is set
   bool autoLock = false;           // party mode: lock when left still with no phone
   bool rampageCues = true;         // play the Santa Rampage cues (Ho Ho Ho, Snowstorm, ...)
+  bool djBooth = true;             // follow the DJ booth (update 54): show changes and live commands
+  int djCommand = -1;              // the DJ's newest live command (fx::DjCommand), -1 for none yet
+  uint32_t djCount = 0;            // goes up by one with each new command, so a show can spot it
   bool mistletoe = true;           // the Mistletoe app may drop mistletoe on two close Pucks
   bool spicyDares = true;          // Naughty Dares deals the spicy deck too
   bool newYearPopUp = true;        // the New Year countdown and cheer over every screen

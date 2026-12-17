@@ -15,6 +15,64 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 54 - 17 December 2026: DJ booth, N2N, Rampage DJ, Santa Strip, Hello My Name Is, Radiance, faster shows
+
+Guide: [guide-history/Party-Puck-Guide-update-54.pdf](guide-history/Party-Puck-Guide-update-54.pdf)
+· TAP's: [guide-history/TAP-Guide-update-54.pdf](guide-history/TAP-Guide-update-54.pdf)
+
+For the Hot Santa Rave: a DJ booth so the DJ (N2N is headlining) can steer
+every Puck from a phone, three shows made for it, a name tag sticker, and
+a show just for Molly. Speed fixes for the shows that were slow to start.
+
+**New**
+- **DJ booth** (B14 and Molly's builds, not TAP): a new DJ Booth card on
+  the phone page. One tap puts every crew Puck in range on the same show
+  (N2N, Rampage DJ, Santa Strip, Hello My Name Is, or Celeste's piggy
+  shows), and live controls steer the DJ shows: six scenes, eight colours,
+  DROP, Strobe and Breakdown. Two new crew cues carry it (Show 13 and DJ
+  14; phone commands `swarm show <number>` and `swarm dj <number>`). A
+  Puck ignores them if its new **DJ booth** switch (Settings, Features,
+  on to start) is off, or in lost mode.
+- **N2N** (126, new DJ Booth group): made for N2N's headline set. Four
+  scenes that change every 32 beats: his name in neon tubes over a
+  heartbeat trace that follows the kicks, a beating heart with "DANCE
+  THERAPY" (his label's name), a striped retro sunset with neon palms, and
+  a tunnel of neon frames. Original lettering, not his logo.
+- **Rampage DJ** (127, DJ Booth): six Santa Rampage scenes, every 16
+  beats: the sleigh across the moon, HO HO HO, a candy cane spiral, a
+  snowstorm, presents, and SANTA RAMPAGE in lights.
+- **Santa Strip** (128, DJ Booth): Santa at a pole losing a piece every
+  two bars (hat, coat, trousers) down to heart boxers and stripy socks,
+  then a NAUGHTY bar and a HO HO HOT finale. Goofy, nothing shown.
+- **Hello My Name Is** (129, Just for Fun, every full build including
+  TAP): your name on a name tag sticker that hops on the kick, with
+  doodles, an underline scribble and glitter. Tap it to type your name.
+- **Radiance** (130, For Molly, her edition only): an oval of grooves
+  that gather to a glowing centre, with light flowing inward on every
+  kick and the centre blooming when it arrives. Gold, rose and teal.
+
+**Changed**
+- **Faster**: Candle now paints its wax once and reuses it, Holly paints
+  its leaves in 2 x 2 squares, and the painted shows (Ornament, Fireplace,
+  Gallery, Celeste's pictures and the rest) skip maths they don't need
+  when they open, with a quicker angle sum. Same look.
+- Crew radio: N2N, Rampage DJ, Santa Strip, Hello My Name Is and Radiance
+  go out as 14, 76, 76, 12 and 22.
+- Show in menu: the new DJ Booth group moved the saved hidden groups, so
+  they reset once ("hideCats6", Molly's "hideCatsM3"; TAP unchanged).
+- The North Pole app's buttons stop at the Rampage cues, so the new DJ
+  cues don't show up there.
+- Both guides: page 2, the menu table, Just for Fun, the phone page and
+  the Features table.
+
+**Fixed**
+- Candle, Holly and the painted shows took several seconds to start and
+  ignored the buttons meanwhile (the owner's report). Untested on a watch.
+
+Built on Justin Belcher's Stopwatch firmware (MIT).
+
+---
+
 ## Update 53 - 17 December 2026: Liquid Light, Firefly Jar, Koi Pond, battery timer
 
 Guide: [guide-history/Party-Puck-Guide-update-53.pdf](guide-history/Party-Puck-Guide-update-53.pdf)

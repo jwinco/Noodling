@@ -171,7 +171,7 @@ void NorthPolePattern::render(M5Canvas& c, const FrameInfo& frame) {
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
   PartyInfo& party = *frame.party;
   const float w = R * 0.68f, h = R * 0.27f;
-  constexpr int kButtons = fx::kCueCount - fx::kBasicCueCount;
+  constexpr int kButtons = fx::kRampageCueLast - fx::kBasicCueCount;
   auto spot = [&](int i, float* x, float* y) {
     *x = cx + (i % 2 == 0 ? -1.0f : 1.0f) * R * 0.36f;
     *y = cy + (-0.28f + 0.33f * static_cast<float>(i / 2)) * R;

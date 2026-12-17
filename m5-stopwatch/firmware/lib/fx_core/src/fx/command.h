@@ -35,7 +35,10 @@
 //                           hue from 0 to 255 ("swarm colour 170"); the
 //                           Santa Rampage's hohoho, snowstorm, sleigh,
 //                           spell and a word number ("swarm spell 1" for
-//                           RAMPAGE), rudolph and naughty with any number
+//                           RAMPAGE), rudolph and naughty with any number;
+//                           the DJ booth's "swarm show 126" (every crew
+//                           watch opens show 126) and "swarm dj 10" (a live
+//                           command, fx::DjCommand)
 //   lockcode ABBA           the lost lock's unlock code: 4 to 8 presses of A and
 //                           B (fx/lock.h); "lockcode" alone clears it
 //   unlock                  unlocks a locked watch

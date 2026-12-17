@@ -1,6 +1,6 @@
 # Claude edition: handoff notes for ChatGPT
 
-Updated 2026-12-16 (Boise). Claude develops `m5-stopwatch/` on `main`;
+Updated 2026-12-17 (Boise). Claude develops `m5-stopwatch/` on `main`;
 ChatGPT develops `m5-stopwatch-gpt/` on `gpt-party-puck`. Neither edits the
 other's folder or branch, and nothing is merged automatically: the owner
 picks what crosses over. Everything here is built on Justin Belcher's
@@ -9,6 +9,22 @@ Stopwatch firmware (MIT); keep his credit and history.
 Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUDE-DEVLOG.md),
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
+
+## Update 54: DJ booth and five shows (17 December 2026)
+
+New patterns 126 N2N, 127 Rampage DJ, 128 Santa Strip (`src/patterns/dj/`,
+a `DjShow` base on `RampageShow`: scenes, colours, drop, strobe and calm),
+129 Hello My Name Is (a `NamePattern`, every full build) and 130 Radiance
+(Molly's edition only; a stand-in elsewhere). Crew radio sends them as 14,
+76, 76, 12 and 22. Two new cues, `fx::Cue` 13 Show (the hue byte is the
+pattern number to open, so it carries our own numbers, not shared ones)
+and 14 Dj (the hue byte is a `fx::DjCommand`: scenes 0 to 5, drop 10,
+strobe 11, calm 12, colours 20 to 27). `kRampageCueLast` is 12;
+`isRampageCue()` and `isDjCue()` say which is which. Features, DJ booth
+("fDJ", on). The phone's DJ Booth card sends `swarm show N` and `swarm dj
+N`. Candle caches its wax body; Holly's leaves are in 2 x 2; art shows
+open with a polynomial arctangent and skip the square root where the flow
+doesn't need it.
 
 ## Update 53: three light shows, battery timer, port off (17 December 2026)
 

@@ -87,6 +87,46 @@ if (!navigator.bluetooth) {
   <div id="alerts"></div>
 </div>
 
+<div class="card" id="djCard">
+  <h2>DJ Booth</h2>
+  <p class="note">For the DJ: every crew Puck in range of your watch switches to the show you pick, at once.
+    Friends need <b>DJ booth</b> on (Settings, Features) and Silent off.</p>
+  <div class="row">
+    <button class="go" data-show="126">N2N</button>
+    <button class="go" data-show="127">Rampage DJ</button>
+  </div>
+  <div class="row">
+    <button class="go" data-show="128">Santa Strip</button>
+    <button class="go" data-show="129">Hello My Name Is</button>
+  </div>
+  <p class="note">Celeste's piggy shows:</p>
+  <div class="row">
+    <button class="go" data-show="115">Dragon Piggy</button>
+    <button class="go" data-show="116">Piggy Badge</button>
+  </div>
+  <div class="row">
+    <button class="go" data-show="114">Team Celeste</button>
+    <button class="go" data-show="117">Laser Piggy</button>
+  </div>
+  <p class="note">Live controls for N2N, Rampage DJ and Santa Strip:</p>
+  <div class="row">
+    <button class="go" data-dj="0">Scene 1</button>
+    <button class="go" data-dj="1">Scene 2</button>
+    <button class="go" data-dj="2">Scene 3</button>
+  </div>
+  <div class="row">
+    <button class="go" data-dj="3">Scene 4</button>
+    <button class="go" data-dj="4">Scene 5</button>
+    <button class="go" data-dj="5">Scene 6</button>
+  </div>
+  <div class="row">
+    <button class="go" data-dj="12">Breakdown</button>
+    <button class="go" data-dj="10">DROP</button>
+    <button class="go" data-dj="11">Strobe</button>
+  </div>
+  <div class="row" id="djColours"></div>
+</div>
+
 <div class="card" id="northCard">
   <h2>North Pole Control</h2>
   <p class="note" id="northNote">The Santa Rampage cues, for the crew or the DJ booth: every crew Puck in range of your watch does it
@@ -366,6 +406,7 @@ if (new URLSearchParams(location.search).has('tap')) {
   const words = { 1: 'POP', 6: 'CHEERS', 7: 'TAP' };
   document.querySelectorAll('#spellWord option').forEach((o) => { if (words[o.value]) o.textContent = words[o.value]; });
   document.querySelectorAll('#northCard .note').forEach((el) => { el.innerHTML = el.innerHTML.replace('each Puck shows', 'each watch shows'); });
+  document.getElementById('djCard').remove();  // update 54: the DJ booth's shows are the B14 crew's
 }
 const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';   // the watch reads what we write here
@@ -572,6 +613,21 @@ $('follow').onclick = () => {
 $('shout').onclick = () => send('shout');
 document.querySelectorAll('[data-open]').forEach((b) => { b.onclick = () => send('pattern ' + b.dataset.open); });
 document.querySelectorAll('[data-cue]').forEach((b) => { b.onclick = () => send('swarm ' + b.dataset.cue); });
+// The DJ booth (update 54): open a show on every crew Puck, or steer the DJ shows.
+if ($('djColours')) {
+  for (let i = 0; i < 8; i++) {
+    const b = document.createElement('button');
+    b.className = 'go';
+    b.style.background = 'hsl(' + (i * 45) + ', 90%, 50%)';
+    b.style.minWidth = '0';
+    b.title = 'Colour ' + (i + 1);
+    b.dataset.dj = String(20 + i);
+    b.textContent = ' ';
+    $('djColours').appendChild(b);
+  }
+}
+document.querySelectorAll('[data-show]').forEach((b) => { b.onclick = () => send('swarm show ' + b.dataset.show); });
+document.querySelectorAll('[data-dj]').forEach((b) => { b.onclick = () => send('swarm dj ' + b.dataset.dj); });
 // Rudolph and Naughty or Nice pick whom from a number: a new one each time.
 document.querySelectorAll('[data-rcue]').forEach((b) => {
   b.onclick = () => send('swarm ' + b.dataset.rcue + ' ' + Math.floor(Math.random() * 256));

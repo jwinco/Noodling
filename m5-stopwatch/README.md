@@ -80,6 +80,7 @@ Gate B14 is the inside joke: partying at gate B14 in Boise airport.
 | 27 | [Banana](previews/just-for-fun/27-banana.gif) | A banana bouncing on a turning pink sunburst. Each beat peels it a little more; once peeled, a fresh one pops in. |
 | 28 | [Hot Dog](previews/just-for-fun/28-hot-dog.gif) | A hot dog hopping inside a ring of picnic checks, with little ones orbiting. Each beat adds topping; every 16 beats a new one: mustard, ketchup, relish, everything. |
 | 29 | [Gate B14](previews/just-for-fun/29-gate-b14.gif) | Every time you pick it, a plane lands in Boise at dusk. Then the gate B14 sign becomes the party: bulbs chase and flash on the beat, B14 glows, lasers sweep, confetti falls. New colours every 16 beats. |
+| 129 | [Hello My Name Is](previews/just-for-fun/129-hello-my-name-is.gif) | Update 54, full builds only (B14, Molly's and TAP). Your name on a "HELLO my name is" sticker that hops on the kick, with heart and star doodles, an underline scribble each bar and glitter; the band colour changes every 16 beats. Tap it to type your name. |
 | 30 | [Eye](previews/just-for-fun/30-eye.gif) | An eye whose iris is a spectrum analyser: fibres light out from the pupil as far as their band of the music is loud, bass to treble and back round the ring. The iris turns slowly and changes colour every 16 beats; the pupil opens wide on each kick, and the eye blinks every 32 beats. |
 
 ### Justin's originals
@@ -185,6 +186,22 @@ code is used.
 | 123 | [Liquid Light](previews/beat-reactive/123-liquid-light.gif) | Glowing liquid half fills the watch. It stays level as you tilt it, lags behind a quick turn and sloshes back, with waves running across it. Every kick throws up a wave from alternate sides, a burst of bubbles and a brighter glow; the colours step every eight beats. Shake it to splash it about. |
 | 124 | [Firefly Jar](previews/beat-reactive/124-firefly-jar.gif) | A glass jar of fireflies. Each one wanders and flashes on its own clock, and every other kick pulls the clocks together, so over a few bars the whole jar flashes on the beat and the glass lights up; when the music stops they drift apart and twinkle. Shake it and they scatter and lose the beat, then find it again. Their colour changes every 16 kicks. |
 | 125 | [Koi Pond](previews/beat-reactive/125-koi-pond.gif) | Four koi circle a dark pond under three lily pads, bodies bending through slow, steady turns. Every kick drops a ripple and flicks their tails; the ripples' colour moves on every eight beats. Touch the water and they swim to your finger. |
+
+### DJ Booth (update 54)
+
+For the Hot Santa Rave, where N2N is headlining: three shows the DJ can
+steer live from the phone page's **DJ Booth** card, in the B14 friend
+build and Molly's (not TAP). Each runs by itself on the beat too, changing
+scene and colour as it goes. From the card the DJ can switch every crew
+Puck in range to one show (these three, Hello My Name Is or Celeste's
+piggy shows), then pick a scene, a colour, **DROP**, **Strobe** or
+**Breakdown**.
+
+| # | Show | What it does |
+|---|---|---|
+| 126 | [N2N](previews/dj-booth/126-n2n.gif) ([scenes](previews/dj-booth/126-n2n-scenes.png)) | For N2N's headline set. Four scenes, 32 beats each: his name in neon tubes over a heartbeat trace drawn from the real kicks, a beating heart with "DANCE THERAPY" (his label), a striped retro sunset with neon palms, and a tunnel of neon frames flying out. Original lettering, not his logo. |
+| 127 | [Rampage DJ](previews/dj-booth/127-rampage-dj.gif) ([scenes](previews/dj-booth/127-rampage-dj-scenes.png)) | Six Santa Rampage scenes, 16 beats each: the sleigh across the moon, HO HO HO, a candy cane spiral, a snowstorm, presents, and SANTA RAMPAGE in chasing lights. |
+| 128 | [Santa Strip](previews/dj-booth/128-santa-strip.gif) ([stages](previews/dj-booth/128-santa-strip-stages.png)) | Santa at a pole under club beams, losing a piece every two bars: the hat flies, then the coat (hairy belly and braces), then the trousers (heart boxers and stripy socks), then a NAUGHTY bar and a HO HO HOT finale with candy canes and hearts. Goofy, nothing shown. |
 
 ### Holiday
 
@@ -381,14 +398,15 @@ and **Settings is always the last row**. Holding A goes back one level.
 | Group | What's in it |
 |---|---|
 | Clock | Time and date |
-| For Molly | Molly's edition only, first there: patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Rose Petal, Orchid Petal, Teal Slate |
+| For Molly | Molly's edition only, first there: patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Radiance, Rose Petal, Orchid Petal, Teal Slate |
 | **Light Shows** (folder) | Opens a smaller list of the groups below |
 | - All Light Shows | Every light show in one long list (minus any group hidden in Show in menu) |
 | - Beat Shows | Patterns 9 to 15, Liquid Light, Firefly Jar and Koi Pond (123 to 125), then Justin's originals 0 to 8 |
 | - Living Art | Living art 83 to 91 and the photographic pieces 96 to 107 |
 | - Holiday Lights | Holly, Candle, Ornament, Fireplace, Snowman Globe, then the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69) |
-| - Just for Fun | The Burn, Banana, Hot Dog, Eye, Gate B14 |
+| - Just for Fun | The Burn, Banana, Hot Dog, Eye, Gate B14, Hello My Name Is |
 | - Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo |
+| - DJ Booth | N2N, Rampage DJ, Santa Strip (not TAP) |
 | Crew | Crew (radar and sync), Find, Messages, If Lost, and the Swarm apps: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
 | Party | Fun Meter, Dance Score, Bounce Sesh, Gizmoth, New Year, Set Times, Tally |
 | Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
@@ -451,6 +469,7 @@ turn it off or on again. All are remembered when the watch turns off.
 | Spicy dares | Naughty Dares deals only the bar-friendly deck |
 | New Year countdown | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
 | Pet sounds | Gizmoth stops chirping through the speaker (Silent mode quiets it too) |
+| DJ booth | On to start (update 54). Off, the DJ's phone can't switch your show or steer the DJ shows. Not in TAP |
 | Port power | Off to start (update 53). On powers the accessory (Grove) port on the side for an add-on such as a light; it uses battery. Off, the watch switches the port's power off at start, since nothing uses it yet |
 | Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
 
@@ -570,7 +589,7 @@ pick one from a list, brightness, your name, your crew code, crew sync, call
 the crew, set times, the clock, the Boise flight, the ear guard's
 calibration, **Find my watch** (makes it strobe), **If lost** details,
 timers, a meet-up spot for the crew, birthdays, your location (for sunrise
-and sunset), the **Bounce Sesh** history with emoji and comments, and the **Swarm** cues. What
+and sunset), the **Bounce Sesh** history with emoji and comments, the **Swarm** cues, and the **DJ Booth** card (put every crew Puck on one show and steer the DJ shows live; not on TAP's page). What
 the watch has to tell you (a crew member needs help, a fall, time's up) shows
 at the top while it's connected. Its **Follow flights** switch looks the flight up on the phone
 and passes it to the watch, so no hotspot is needed; keep the page open
@@ -698,6 +717,7 @@ but more gently, and keep flowing in quiet music.
 | 111 | [Rose Petal](previews/for-molly/111-rose-petal.gif) | A single velvet rose petal floating and swaying, pink sparks drifting (update 43). |
 | 112 | [Orchid Petal](previews/for-molly/112-orchid-petal.gif) | A pink orchid petal floating and swaying (update 43). |
 | 113 | [Teal Slate](previews/for-molly/113-teal-slate.gif) | Teal slate filling the circle, light rippling across it like water (update 43). |
+| 130 | [Radiance](previews/for-molly/130-radiance.gif) | An oval of fine grooves gathering to a glowing centre, like a pressed metal pin. Light flows inward along them on every kick and the centre blooms when it arrives; in quiet music it breathes. Gold, rose and teal, changing every 16 beats (update 54). |
 
 The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
 frame rate. Healing Aura's touch can't show in a preview.

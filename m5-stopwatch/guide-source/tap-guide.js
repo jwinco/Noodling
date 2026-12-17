@@ -43,34 +43,30 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 53</h2>
+  <h2>What's new in update 54</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 54: Hello My Name Is, and a faster start</h3>
+  <div style="display:flex;gap:8px;margin:2px 0 4px">
+    <div style="flex:1;text-align:center"><img class="watch" src="img/hello.png" style="width:60%"><div class="cap">Hello My Name Is</div></div>
+  </div>
+  <p class="small"><b>Hello My Name Is</b>, in Light Shows, Just for Fun: your name on a name tag that hops on the kick,
+  with doodles and glitter; tap it to type your name. <b>Faster</b>: Holly, Candle and the painted shows (Ornament,
+  Fireplace and the rest) start much faster, and the buttons answer straight away.</p>
   <h3>Update 53: three new light shows, and a battery timer</h3>
   <div style="display:flex;gap:8px;margin:2px 0 4px">
-    <div style="flex:1;text-align:center"><img class="watch" src="img/liquid.png" style="width:78%"><div class="cap">Liquid Light</div></div>
-    <div style="flex:1;text-align:center"><img class="watch" src="img/fireflyjar.png" style="width:78%"><div class="cap">Firefly Jar</div></div>
-    <div style="flex:1;text-align:center"><img class="watch" src="img/koi.png" style="width:78%"><div class="cap">Koi Pond</div></div>
+    <div style="flex:1;text-align:center"><img class="watch" src="img/liquid.png" style="width:70%"><div class="cap">Liquid Light</div></div>
+    <div style="flex:1;text-align:center"><img class="watch" src="img/fireflyjar.png" style="width:70%"><div class="cap">Firefly Jar</div></div>
+    <div style="flex:1;text-align:center"><img class="watch" src="img/koi.png" style="width:70%"><div class="cap">Koi Pond</div></div>
   </div>
-  <p class="small">In <b>Light Shows, Beat Shows</b>. <b>Liquid Light</b>: glowing liquid that stays level as you tilt the
-  watch, sloshes back after a quick turn, and throws up a wave and bubbles on every kick. <b>Firefly Jar</b>: fireflies
-  that wander and twinkle, then fall into step with the music until the whole jar flashes on the beat; shake it and they
-  scatter. <b>Koi Pond</b>: four koi circling under lily pads, a ripple on every kick; touch the water and they come to
-  your finger. <b>Settings, Battery</b> now shows how long the watch has been off the charger ("2h 40m off charger"), and
-  while it charges, how long the last full run lasted: your real battery life at a party. The <b>accessory port</b> on the
-  side is switched off to save battery; <b>Features, Port power</b> turns it back on for an add-on.</p>
+  <p class="small">In <b>Light Shows, Beat Shows</b>: <b>Liquid Light</b> (glowing liquid that stays level as you tilt the
+  watch and sloshes on the kick), <b>Firefly Jar</b> (fireflies that fall into step with the music) and <b>Koi Pond</b>
+  (koi under lily pads; touch the water and they come to your finger). <b>Settings, Battery</b> shows how long the watch
+  has been off the charger, and while it charges, how long the last full run lasted. The <b>accessory port</b> is switched
+  off to save battery; <b>Features, Port power</b> turns it back on for an add-on.</p>
   <h3>Update 52: simpler menus</h3>
-  <img src="img/tap/home52.png" style="width:30%;float:right;margin:0 0 4px 10px">
-  <p class="small">The home menu is short now: <b>Clock, Light Shows, Crew, Party, Seasonal, Tools, Wellness</b>, and
-  <b>Settings</b> always last. Every light show lives in the <b>Light Shows</b> folder. Its first row, <b>All Light Shows</b>,
-  starts a show and then B and A step through every one of them, group after group. Below it are the groups: Beat Shows
-  (with Justin's originals), Living Art (with the old Gallery), Seasonal Lights (the quiet holiday pieces, Snowman Globe and
-  the Christmas rave shows) and Just for Fun. Swarm moved into <b>Crew</b>; Party Games and Festival became <b>Party</b>;
-  Utilities became <b>Tools</b>. The <b>Seasonal</b> group keeps its apps. Menus no longer wrap round, so A at the top stays
-  at the top. Hold A goes back one step at a time: show, group, Light Shows, home. Groups you'd hidden in <b>Show in
-  menu</b> are all shown again; hiding a group also takes it out of All Light Shows.</p>
-  <h3 style="clear:both">Update 51</h3>
-  <p class="small">Nothing new on TAP watches: the startup screen just said Update 51.</p>
+  <p class="small">A short home menu with <b>Settings</b> always last, and every light show in the <b>Light Shows</b>
+  folder, starting with <b>All Light Shows</b>. Hold A goes back one step at a time.</p>
   <div class="foot"><span>TAP</span><span>2</span></div>`);
 
     // What it is.
@@ -107,6 +103,9 @@ const { chromium } = require('playwright');
     find('tr', 'The Rampage\'s tools').innerHTML = '<td style="width:24%"><b>Seasonal</b></td><td>North Pole, Mistletoe, ' +
       'Naughty-o-meter, Naughty Dares, Lump of Coal (the holiday light shows are in Light Shows, Seasonal Lights)</td>';
     drop('tr', 'For Celeste');
+    drop('tr', 'Rampage DJ and Santa Strip');  // update 54: the DJ booth is the B14 crew's
+    drop('tr', 'Rampage DJ: six');
+    drop('tr', 'the DJ\'s phone can switch');
     drop('tr', 'Boise Arrivals (live flight tracker)');
 
     // The light shows page.
@@ -114,7 +113,7 @@ const { chromium } = require('playwright');
     find('li', 'Holiday Lights:').innerHTML = '<b>Seasonal Lights:</b> Holly, Candle, Ornament and Fireplace, quiet and ' +
       'realistic with no beat (they sway when you move); then Snowman Globe and the fifteen Christmas light shows, on the kick.';
     find('li', 'Just for Fun:').innerHTML = '<b>Just for Fun:</b> The Burn (the fire builds on every beat until it blows), ' +
-      'Banana (peels itself on the beat), Hot Dog and Eye.';
+      'Banana (peels itself on the beat), Hot Dog, Eye and Hello My Name Is (your name on a name tag; tap to type it).';
 
     // Party games, Easter eggs, features.
     drop('.feat', 'Boise Arrivals');

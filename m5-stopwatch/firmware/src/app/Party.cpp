@@ -46,10 +46,10 @@ constexpr const char* kDeepBassKey = "deepBass";
 constexpr const char* kKeepTimeKey = "keepTime";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
-                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort"};
+                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort", "fDJ"};
 // Party mode and the accessory port's power start off.
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0};
-constexpr int kFeatureCount = 16;
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1};
+constexpr int kFeatureCount = 17;
 // The battery timer's save line (update 53), written only when a run starts or ends.
 constexpr char kBatteryRunKey[] = "battRun";
 static_assert(sizeof(kFeatureKeys) / sizeof(kFeatureKeys[0]) == kFeatureCount, "one key per feature");
@@ -298,6 +298,7 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::NewYear: info_.newYearPopUp = on; break;
     case Feature::PetSounds: info_.petSounds = on; break;
     case Feature::MeditationBell: info_.meditationBell = on; break;
+    case Feature::DjBooth: info_.djBooth = on; break;
     case Feature::PortPower:
       // Update 53: nothing uses the accessory port yet, so its 5 V stays off
       // unless switched on in Features (the boost behind it costs battery).
@@ -311,7 +312,7 @@ void Party::setFeature(Feature feature, bool on) {
   setFeatureField(feature, on);
   platform::saveSetting(kFeatureKeys[static_cast<int>(feature)], on ? 1 : 0);
   if (feature == Feature::SwarmCues && !on) info_.cue = 0;
-  if (feature == Feature::RampageCues && !on && info_.cue > fx::kBasicCueCount) info_.cue = 0;
+  if (feature == Feature::RampageCues && !on && fx::isRampageCue(info_.cue)) info_.cue = 0;
   if (feature == Feature::HelpButton && !on && info_.helpOn) toggleHelp();
   if (feature == Feature::LostScreen && !on && info_.lostMode) found();
 }
@@ -574,7 +575,20 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
 // asks for.
 void Party::playCue(int cue, int hue, float age, const char* from) {
   if (cue <= 0 || cue > fx::kCueCount || info_.locked) return;
-  if (cue > fx::kBasicCueCount && !info_.rampageCues) return;
+  if (fx::isRampageCue(cue) && !info_.rampageCues) return;
+  if (fx::isDjCue(cue)) {
+    // The DJ booth: open a show, or pass a live command to the DJ shows.
+    // Nothing is drawn over the screen.
+    if (!info_.djBooth || info_.lostMode) return;
+    if (cue == static_cast<int>(fx::Cue::Show)) {
+      if (hue >= 0 && static_cast<size_t>(hue) < allPatterns().size()) cueOpen_ = hue;
+    } else {
+      info_.djCommand = hue;
+      ++info_.djCount;
+    }
+    platform::logf("dj booth: %s %d from %s", cue == static_cast<int>(fx::Cue::Show) ? "show" : "command", hue, from);
+    return;
+  }
   std::snprintf(cueFrom_, sizeof(cueFrom_), "%s", from);
   info_.cue = cue;
   info_.cueHue = hue;
