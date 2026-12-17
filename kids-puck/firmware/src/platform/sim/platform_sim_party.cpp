@@ -415,6 +415,11 @@ void clockSet(int64_t utcSeconds) { clockOffset = utcSeconds - static_cast<int64
 
 int batteryPercent(bool* charging) {
   *charging = false;
+  // STOPWATCH_BATTERY=<percent>, with a c on the end for charging ("35c").
+  if (const char* b = std::getenv("STOPWATCH_BATTERY")) {
+    *charging = std::strchr(b, 'c') != nullptr;
+    return std::atoi(b);
+  }
   const int drained = static_cast<int>(millis() / 60000);  // a percent a minute
   return drained < 75 ? 80 - drained : 5;
 }

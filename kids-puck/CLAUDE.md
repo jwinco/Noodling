@@ -37,7 +37,7 @@ after every firmware change). On top of them:
 - **Pattern numbers match the Party Puck** (`allPatterns()` in
   `registry.cpp`), so the crew radio means the same on both; numbers not on
   this watch point at Orbits and are in no menu. Keep that when adding:
-  new kid patterns go after 92.
+  new kid patterns go after 92 (next free: 101).
 - **Bjorn can't read.** Anything he uses needs pictures, colours and sound,
   not words (Dusty's care buttons are an apple, a drop, a note, a moon).
 - Kind, never scary: matching eyes, smiles, no biting, no creepiness.
@@ -256,6 +256,27 @@ erased).
 - `platform::begin` sets `cfg.output_power = false`: the Grove 5 V stays
   off (M5Unified turns it on by default).
 
+## Update 11: Brush Teeth, Fish Tank, battery on the clock
+
+- **Brush Teeth** (99, `BrushTeethPattern`, `kBrushApp`), first in Bedtime
+  (99, 98, 37). `fx/brush.h` (tested): `BrushTimer`, 4 zones of 30 s (top
+  left, top right, bottom right, bottom left), `scrub()` from a ShakeMeter
+  over `kBrushMoving` 0.12 g (a guess), `still()`. Runs whether or not the
+  watch moves. Dusty is drawn simply in the pattern (`drawMoth`), not
+  `DustyPattern::drawDusty`. Stars saved with `platform::saveSetting`
+  ("brushStars"). Twinkle loops; Chirp and `buzz` Tap per corner; Tada and
+  Twice at the end. Not beat-reactive (told the owner). Start button at
+  (233, 315) in the simulator; `STOPWATCH_SHAKE` makes the foam.
+- **Fish Tank** (100, `FishTankPattern`, `kFishTankApp`), first in Pretty
+  Lights. `fx/fishtank.h` (tested): tank units (radius 1), surface
+  `kTankSurface` tipped by a spring toward `gravity.x`, sand `kTankFloor`,
+  6 fish, 12 flakes, a tap drops 3; hungry fish aim their mouths and dip
+  to the sand. Beat: bubble streams, glow, surface ripple. Crew radio 53.
+  Simulator: `STOPWATCH_SWAY` or `STOPWATCH_TURN` tips the water.
+- **Battery** on the clock (`ClockPattern.cpp`, cy - 0.46 R, 0.3 R wide):
+  green > 50, orange > 20, red blinking, bolt when charging. Simulator
+  `STOPWATCH_BATTERY=<pct>[c]`.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -305,3 +326,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-14 | Update 8: pet visits, the Party Puck's radio fixes | 23.2% | 29.1% |
 | 2026-12-14 | Update 9: dance, goodnight and sheep together; rested pets nap | 23.2% | 29.1% |
 | 2026-12-17 | Update 10: gentle buzzes, side socket power off | 23.3% | 29.1% |
+| 2026-12-17 | Update 11: Brush Teeth, Fish Tank, battery on the clock | 23.3% | 29.3% |

@@ -4,6 +4,54 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 11 - 17 December 2026: brushing teeth, a battery on the clock, a fish tank
+
+From the owner: "Do the tooth brushing, battery picture and fish tank"
+(three of the ideas suggested after the research review).
+
+**New**
+- **Brush Teeth** (99), first in **Bedtime**: two minutes of brushing with
+  Dusty. Tap the big toothbrush to start. A picture of a mouth shows which
+  corner to brush: its teeth glow in that corner's colour and turn from
+  cream to sparkling white over 30 seconds. A rainbow ring round the edge
+  fills up over the two minutes. Dusty brushes its own teeth at the top,
+  foamier and faster the more the watch moves (worn on the brushing arm),
+  and a little wiggling toothbrush appears by the corner if the watch has
+  been still for 4 seconds. A chirp and a quick buzz move on to the next
+  corner; Twinkle Twinkle plays all the way through. At the end: a
+  fanfare, two buzzes, a big gold star and the number of stars earned so
+  far (kept, key "brushStars"). No words needed. The timer keeps going
+  even if the watch is still, so it works on the other wrist too.
+- **Fish Tank** (100), first in **Pretty Lights**: six bright, smiling fish
+  in a round tank with sand, pebbles, a starfish and swaying seaweed. Tilt
+  the watch and the water tips and sloshes back. Tap to drop food flakes:
+  the fish race for them, crunch, and show a little heart. Bubbles rise
+  all the time and stream up on every beat of the music; the fish glow and
+  the surface ripples on the beat.
+- **A battery on the clock**: a little battery picture between the 12 and
+  the words, green over half full, orange, then red and blinking at 20% or
+  less, with a lightning bolt while charging. Pictures, so Bjorn can tell
+  when it needs charging. Simulator: `STOPWATCH_BATTERY=<percent>`, with a
+  `c` on the end for charging.
+- Tested: the brushing timer (`fx/brush.h`, 7 tests) and the fish, food
+  and water (`fx/fishtank.h`, 9 tests: fish always eat all the food, never
+  leave the tank in two minutes of tilting from 30 starting points, the
+  water sloshes past and settles).
+
+**Changed**
+- Bedtime is Brush Teeth, Sleepy Sheep, Breathe; Pretty Lights starts with
+  the Fish Tank.
+- On the crew radio Brush Teeth goes out as the Clock and the Fish Tank as
+  Fireflies, like the other kids' apps.
+
+**Not beat-reactive, on purpose:** Brush Teeth, like Sleepy Sheep and the
+Clock, is a calm routine timer and keeps the microphone off. The Fish
+Tank does follow the beat.
+
+**Not tried on a real watch yet:** whether brushing moves the watch
+enough to count (the threshold is a guess), the Fish Tank's frame rate,
+and the battery reading on the clock.
+
 ## Update 10 - 17 December 2026: gentle buzzes, battery saving
 
 From the owner, after reading the shared research file

@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 T="1797093000 -420"   # 9:30 am, 15 December 2026, in Boise
 age() { echo "parent 1 dusty age $1;parent 1 dusty fill"; }
-python3 shoot.py img/clock.png 3 PATTERN=36 PHONE="time $T" &
+python3 shoot.py img/clock.png 3 PATTERN=36 PHONE="time $T" BATTERY=80 &
 python3 shoot.py img/home.png 2.5 SCREEN=home PHONE="time $T" &
 python3 shoot.py img/egg.png 2 PATTERN=92 &
 python3 shoot.py img/baby.png 3 PATTERN=92 PHONE="$(age 0.5)" &
@@ -32,4 +32,8 @@ python3 shoot.py img/words.png 3 PATTERN=94 &
 python3 shoot.py img/numbers.png 3 PATTERN=95 &
 python3 shoot.py img/copyme.png 3 PATTERN=96 &
 python3 shoot.py img/rest.png 3 PATTERN=93 PHONE="time $T;parent 1 lock" &
+wait
+python3 shoot.py img/fish.png 6 PATTERN=100 MIC=demo PRESS="2:T170/200,2.3:T300/200" &
+python3 shoot.py img/brush.png 40 PATTERN=99 PRESS="1:T233/300" SHAKE=30-40 &
+python3 shoot.py img/brush-star.png 124 PATTERN=99 PRESS="1:T233/300" &
 wait

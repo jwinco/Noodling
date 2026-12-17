@@ -152,6 +152,36 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       os::drawStatus(canvas, theme, info, static_cast<int>(y1));
     }
 
+    // Update 11: a battery to read without words, between the 12 and the
+    // words: green when full, orange when half gone, red and blinking when
+    // nearly empty, with a lightning bolt while charging.
+    if (info.battery >= 0) {
+      const float bw = R * 0.3f, bh = R * 0.15f, bx = cx - bw * 0.5f - R * 0.015f, by = cy - R * 0.46f - bh * 0.5f;
+      const int pct = info.battery;
+      const float hue = pct > 50 ? 0.33f : (pct > 20 ? 0.08f : 0.0f);
+      const bool blink = pct <= 20 && !info.charging && std::fmod(now, 1.0f) < 0.5f;
+      const uint16_t edge = blink ? fx::hsv565(0.0f, 0.9f, 1.0f) : theme.text;
+      canvas.fillRoundRect(static_cast<int>(bx - 3), static_cast<int>(by - 3), static_cast<int>(bw + 6),
+                           static_cast<int>(bh + 6), 6, edge);
+      canvas.fillRoundRect(static_cast<int>(bx), static_cast<int>(by), static_cast<int>(bw), static_cast<int>(bh), 4,
+                           theme.background);
+      canvas.fillRoundRect(static_cast<int>(bx + bw + 2), static_cast<int>(by + bh * 0.28f), static_cast<int>(R * 0.025f),
+                           static_cast<int>(bh * 0.44f), 2, edge);  // the nub
+      const float fill = (bw - 6.0f) * std::fmax(0.08f, std::fmin(1.0f, pct / 100.0f));
+      canvas.fillRoundRect(static_cast<int>(bx + 3), static_cast<int>(by + 3), static_cast<int>(fill),
+                           static_cast<int>(bh - 6), 3, fx::hsv565(hue, 0.85f, 1.0f));
+      if (info.charging) {  // a lightning bolt over it
+        const float mx = bx + bw * 0.5f, my = by + bh * 0.5f, k = bh * 0.62f;
+        const uint16_t bolt = fx::hsv565(0.14f, 0.6f, 1.0f);
+        canvas.fillTriangle(static_cast<int>(mx + k * 0.25f), static_cast<int>(my - k), static_cast<int>(mx - k * 0.45f),
+                            static_cast<int>(my + k * 0.12f), static_cast<int>(mx + k * 0.05f), static_cast<int>(my + k * 0.12f),
+                            bolt);
+        canvas.fillTriangle(static_cast<int>(mx - k * 0.25f), static_cast<int>(my + k), static_cast<int>(mx + k * 0.45f),
+                            static_cast<int>(my - k * 0.12f), static_cast<int>(mx - k * 0.05f), static_cast<int>(my - k * 0.12f),
+                            bolt);
+      }
+    }
+
     // The hands, over everything, edged in black so they stand out.
     const float ma = -kPi * 0.5f + kTwoPi * (t.minute + seconds / 60.0f) / 60.0f;
     const float ha = -kPi * 0.5f + kTwoPi * ((t.hour % 12) + t.minute / 60.0f) / 12.0f;

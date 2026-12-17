@@ -1,3 +1,4 @@
+#include "patterns/BrushTeethPattern.h"
 #include "patterns/registry.h"
 
 #include <new>
@@ -15,6 +16,7 @@
 #include "patterns/FireworksPattern.h"
 #include "patterns/GoldenSpiralPattern.h"
 #include "patterns/HealingAuraPattern.h"
+#include "patterns/FishTankPattern.h"
 #include "patterns/SleepySheepPattern.h"
 #include "patterns/LaserFanPattern.h"
 #include "patterns/MandalaPattern.h"
@@ -108,6 +110,8 @@ const std::vector<Pattern*>& allPatterns() {
   static CopyMePattern& copyMe = made<CopyMePattern>();
   static TouchCheckPattern& touchCheck = made<TouchCheckPattern>();
   static SleepySheepPattern& sleepySheep = made<SleepySheepPattern>();
+  static BrushTeethPattern& brushTeeth = made<BrushTeethPattern>();
+  static FishTankPattern& fishTank = made<FishTankPattern>();
   Pattern* const none = &orbits;  // a number not on this watch
 
   static const std::vector<Pattern*> patterns = {
@@ -126,6 +130,7 @@ const std::vector<Pattern*>& allPatterns() {
       &rest, &words, &numbers, &copyMe,                                                                // 93-96 (Kids Puck)
       &touchCheck,                                                                                     // 97 (update 6)
       &sleepySheep,                                                                                    // 98 (update 7)
+      &brushTeeth, &fishTank,                                                                          // 99-100 (update 11)
   };
   return patterns;
 }
@@ -139,9 +144,9 @@ const std::vector<Category>& allCategories() {
       {"Games", "Tilt, bounce, dance, catch", 0.30f, {8, 7, 44, 33, 57, 6}},
       {"Christmas", "Snow, lights, reindeer", 0.99f, {61, 62, 59, 63, 60, 66, 67, 68, 69, 78}},
       {"Dance Party", "Lights that dance to music", 0.83f, {9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5}},
-      {"Pretty Lights", "Roses, moons, fireflies", 0.93f, {16, 17, 19, 21, 53, 50, 55}},
+      {"Pretty Lights", "Fish, roses, moons, fireflies", 0.93f, {100, 16, 17, 19, 21, 53, 50, 55}},
       {"Flashlight", "A night light", 0.14f, {51}},  // update 7: in Silly's place, so saved menu bits line up
-      {"Bedtime", "Counting sheep, breathing", 0.62f, {98, 37}},
+      {"Bedtime", "Brush teeth, counting sheep, breathing", 0.62f, {99, 98, 37}},
       {"Grown-ups", "Timers, stopwatch, if lost", 0.45f, {42, 45, 39}},
   };
   return categories;
@@ -149,8 +154,8 @@ const std::vector<Category>& allCategories() {
 
 size_t crewPatternId(size_t local) {
   // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Dusty; Kids Puck: 93 the
-  // rest screen, 94 to 96 the learning games, 97 the Touch check, 98 Sleepy Sheep, sent as the Clock.
-  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 36, 36, 36, 36, 36, 36};
+  // rest screen, 94 to 96 the learning games, 97 the Touch check, 98 Sleepy Sheep and 99 Brush Teeth, sent as the Clock; 100 Fish Tank as Fireflies.
+  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 36, 36, 36, 36, 36, 36, 36, 53};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;
