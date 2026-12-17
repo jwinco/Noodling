@@ -208,6 +208,7 @@ jobs:
       # Once only: the guide copies of updates 11 to 54, as they were kept in
       # guide-history/ until update 54, go on a release of their own.
       - name: Keep the older guides
+        working-directory: .  # git archive paths start from here
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
