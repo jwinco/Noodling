@@ -238,6 +238,15 @@ bool clockNow(int64_t* utcSeconds);
 //           power chip M5Unified 0.2.29 may not know.
 //   sim:    a pretend battery slowly running down from 80%.
 int batteryPercent(bool* charging);
+
+// The accessory (Grove) port's 5 V output (update 53). Nothing uses the port
+// yet, so the watch switches it off at start to save battery; Features, Port
+// power turns it back on for an add-on.
+//   device: M5Unified's M5.Power.setExtOutput, the power chip's 5 V boost,
+//           which per M5Stack's schematic feeds only the port (the speaker
+//           runs from the battery rail). Untested on a watch.
+//   sim:    remembered and logged only.
+void setPortPower(bool on);
 void clockSet(int64_t utcSeconds);
 
 }  // namespace platform

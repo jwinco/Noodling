@@ -1,6 +1,7 @@
 #include "app/App.h"
 #include "patterns/DustyPattern.h"
 
+#include "fx/battrun.h"
 #include "fx/beat.h"
 
 #include <cstdarg>
@@ -80,6 +81,7 @@ enum FeatureRow {
 #ifdef TOTEM_MOLLY
   kFeatBell,  // Molly's Meditate (update 51)
 #endif
+  kFeatPort,  // the accessory port's 5 V (update 53)
   kFeatEggs, kFeatureRows
 };
 // Settings, Beat: how the light shows find the kick drum (update 39).
@@ -509,6 +511,8 @@ void App::fillSettings() {
 #ifdef TOTEM_MOLLY
     menu_.setItem(kFeatBell, "Meditation bell", onOff(info.meditationBell, "On - a bowl rings (not when Silent)"), 0.80f);
 #endif
+    menu_.setItem(kFeatPort, "Port power", info.portPower ? "On - for an add-on (uses battery)" : "Off - nothing plugged in",
+                  0.58f);
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
   }
@@ -593,7 +597,23 @@ void App::fillSettings() {
   if (info.battery < 0) {
     std::snprintf(text, sizeof(text), "Unknown");
   } else {
-    std::snprintf(text, sizeof(text), "%d%%%s", info.battery, info.charging ? " - charging" : "");
+    // The battery timer (update 53): how long since it came off the
+    // charger, or while charging how long the last full run lasted.
+    char run[16];
+    if (info.charging) {
+      if (info.lastBatteryRun > 0) {
+        fx::formatRunTime(info.lastBatteryRun, run, sizeof(run));
+        std::snprintf(text, sizeof(text), "%d%% - charging, last run %s", info.battery, run);
+      } else {
+        std::snprintf(text, sizeof(text), "%d%% - charging", info.battery);
+      }
+    } else if (info.batteryRun > 0) {
+      fx::formatRunTime(info.batteryRun, run, sizeof(run));
+      std::snprintf(text, sizeof(text), info.batteryRunFromStart ? "%d%% - on for %s" : "%d%% - %s off charger",
+                    info.battery, run);
+    } else {
+      std::snprintf(text, sizeof(text), "%d%%", info.battery);
+    }
   }
   menu_.setItem(kRowBattery, "Battery", text, 0.33f);
 #ifdef TOTEM_MOLLY
@@ -683,6 +703,7 @@ void App::menuPicked(int row) {
 #ifdef TOTEM_MOLLY
       case kFeatBell: party_.setFeature(Party::Feature::MeditationBell, !info.meditationBell); break;
 #endif
+      case kFeatPort: party_.setFeature(Party::Feature::PortPower, !info.portPower); break;
       case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
       default: break;
     }
@@ -1264,6 +1285,12 @@ void App::update() {
       } else {
         const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
         drawBackdrop(info);
+        // Keep Settings' battery row (charge and the battery timer) current.
+        static uint32_t settingsFilledAt = 0;
+        if (menuKind_ == kSettings && now - settingsFilledAt > 5000) {
+          settingsFilledAt = now;
+          fillSettings();
+        }
         menu_.render(canvas_, os::themeFor(party_.info()), party_.info());
       }
       party_.drawAlerts(canvas_);

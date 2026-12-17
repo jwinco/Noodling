@@ -69,6 +69,11 @@ void applyBassFilter();
 void begin() {
   auto cfg = M5.config();
   M5.begin(cfg);
+  // Update 53: the accessory port's 5 V boost, on or off after M5.begin()
+  // depending on who you ask; nothing uses it, so off it goes. Features,
+  // Port power, switches it back on (platform::setPortPower).
+  logf("port 5V was %s, switching it off", M5.Power.getExtOutput() ? "on" : "off");
+  M5.Power.setExtOutput(false);
 }
 
 lgfx::LGFX_Device& display() { return M5.Display; }

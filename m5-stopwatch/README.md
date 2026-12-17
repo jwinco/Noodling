@@ -174,6 +174,18 @@ Easter eggs.
 | ![Hot Potato](previews/totem-os/hot-potato.gif) | |
 | **Hot Potato**: Molly starts it, throws it here, and it burns this watch. | |
 
+### New light shows (update 53)
+
+In Light Shows, Beat Shows, in every full build (B14, Molly's and TAP). Ideas
+from the research file's look at other StopWatch projects; none of their
+code is used.
+
+| # | Show | What it does |
+|---|---|---|
+| 123 | [Liquid Light](previews/beat-reactive/123-liquid-light.gif) | Glowing liquid half fills the watch. It stays level as you tilt it, lags behind a quick turn and sloshes back, with waves running across it. Every kick throws up a wave from alternate sides, a burst of bubbles and a brighter glow; the colours step every eight beats. Shake it to splash it about. |
+| 124 | [Firefly Jar](previews/beat-reactive/124-firefly-jar.gif) | A glass jar of fireflies. Each one wanders and flashes on its own clock, and every other kick pulls the clocks together, so over a few bars the whole jar flashes on the beat and the glass lights up; when the music stops they drift apart and twinkle. Shake it and they scatter and lose the beat, then find it again. Their colour changes every 16 kicks. |
+| 125 | [Koi Pond](previews/beat-reactive/125-koi-pond.gif) | Four koi circle a dark pond under three lily pads, bodies bending through slow, steady turns. Every kick drops a ripple and flicks their tails; the ripples' colour moves on every eight beats. Touch the water and they swim to your finger. |
+
 ### Holiday
 
 Quiet, realistic pieces for a work party or a family dinner, first in the
@@ -372,7 +384,7 @@ and **Settings is always the last row**. Holding A goes back one level.
 | For Molly | Molly's edition only, first there: patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Rose Petal, Orchid Petal, Teal Slate |
 | **Light Shows** (folder) | Opens a smaller list of the groups below |
 | - All Light Shows | Every light show in one long list (minus any group hidden in Show in menu) |
-| - Beat Shows | Patterns 9 to 15, then Justin's originals 0 to 8 |
+| - Beat Shows | Patterns 9 to 15, Liquid Light, Firefly Jar and Koi Pond (123 to 125), then Justin's originals 0 to 8 |
 | - Living Art | Living art 83 to 91 and the photographic pieces 96 to 107 |
 | - Holiday Lights | Holly, Candle, Ornament, Fireplace, Snowman Globe, then the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69) |
 | - Just for Fun | The Burn, Banana, Hot Dog, Eye, Gate B14 |
@@ -399,7 +411,7 @@ and **Settings is always the last row**. Holding A goes back one level.
 | Start with | The clock, or the last app |
 | **Features** | A page of on/off switches, below, for anything someone doesn't like or that misbehaves |
 | **Show in menu** | Hide any group (Beat Shows, Crew, Holiday Lights, ...). Tap a group to switch between Shown and Hidden. A hidden light show group also leaves All Light Shows. Update 52 reset everyone's choices to all shown. |
-| Battery | How full, and whether it's charging (also always in the top row) |
+| Battery | How full, and whether it's charging (also always in the top row). Since update 53 it times each run: "2h 40m off charger" while running, and while charging how long the last full run lasted. A run that started before the watch was turned on shows as "on for". |
 | About | Party Puck, on Justin Belcher's Stopwatch |
 
 **Beat** (Settings, then Beat, update 39), for when the lights miss kicks or
@@ -439,6 +451,7 @@ turn it off or on again. All are remembered when the watch turns off.
 | Spicy dares | Naughty Dares deals only the bar-friendly deck |
 | New Year countdown | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
 | Pet sounds | Gizmoth stops chirping through the speaker (Silent mode quiets it too) |
+| Port power | Off to start (update 53). On powers the accessory (Grove) port on the side for an add-on such as a light; it uses battery. Off, the watch switches the port's power off at start, since nothing uses it yet |
 | Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
 
 The top row of the clock and menus shows Bluetooth, Wi-Fi, how many of the

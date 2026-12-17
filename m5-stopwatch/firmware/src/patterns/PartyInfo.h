@@ -78,6 +78,12 @@ struct PartyInfo {
   // The watch itself, for the clock face, the menus and Settings.
   int battery = -1;                // percent, -1 if unknown
   bool charging = false;
+  // The battery timer (update 53, Settings, Battery).
+  int64_t batteryRun = 0;          // seconds off the charger, 0 while charging
+  bool batteryRunFromStart = false;  // timing since the watch started, not since unplugged
+  int64_t lastBatteryRun = 0;      // the last full run, off the charger to back on; 0 = none yet
+  int lastBatteryUsed = 0;         // percent used in it
+  bool portPower = false;          // the accessory (Grove) port's 5 V (update 53, Features)
   bool phoneOn = true;             // Bluetooth on, so the phone page can connect
   bool phoneConnected = false;
   bool wifiAllowed = true;         // Boise Arrivals may use Wi-Fi

@@ -10,6 +10,17 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 53: three light shows, battery timer, port off (17 December 2026)
+
+New patterns 123 Liquid Light (`fx/slosh.h`: a spring-follow surface angle
+plus a 48-column wave), 124 Firefly Jar (`fx/jar.h`: phase clocks pulled to
+every other kick, Kuramoto-like) and 125 Koi Pond (`fx/koi.h`: steady-speed
+koi with chained spines). Crew radio sends them as 1, 53 and 5. Battery
+timer `fx/battrun.h` (10 s settle against charge-signal flicker; saved as
+"battRun" only on unplug and plug-in). `platform::setPortPower` and Features,
+Port power ("fPort", off); the device switches `M5.Power.setExtOutput(false)`
+right after `M5.begin()` in every build.
+
 ## Update 52: simpler menus (16 December 2026)
 
 Menus only; no pattern or crew-radio change. `Category` (registry.h) has

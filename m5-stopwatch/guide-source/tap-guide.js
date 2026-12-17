@@ -1,4 +1,4 @@
-// The TAP guide (update 49; update 52's news): guide.html, retold for the TAP build. TAP has
+// The TAP guide (update 49; update 53's news): guide.html, retold for the TAP build. TAP has
 // nothing of Boise, B14, Santa Rampage or Celeste, and its seasonal shows and
 // apps sit in one Seasonal group. This loads guide.html, makes those changes
 // in the page, then prints the PDF, so the two guides never drift apart.
@@ -43,9 +43,22 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 52</h2>
+  <h2>What's new in update 53</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 53: three new light shows, and a battery timer</h3>
+  <div style="display:flex;gap:8px;margin:2px 0 4px">
+    <div style="flex:1;text-align:center"><img class="watch" src="img/liquid.png" style="width:78%"><div class="cap">Liquid Light</div></div>
+    <div style="flex:1;text-align:center"><img class="watch" src="img/fireflyjar.png" style="width:78%"><div class="cap">Firefly Jar</div></div>
+    <div style="flex:1;text-align:center"><img class="watch" src="img/koi.png" style="width:78%"><div class="cap">Koi Pond</div></div>
+  </div>
+  <p class="small">In <b>Light Shows, Beat Shows</b>. <b>Liquid Light</b>: glowing liquid that stays level as you tilt the
+  watch, sloshes back after a quick turn, and throws up a wave and bubbles on every kick. <b>Firefly Jar</b>: fireflies
+  that wander and twinkle, then fall into step with the music until the whole jar flashes on the beat; shake it and they
+  scatter. <b>Koi Pond</b>: four koi circling under lily pads, a ripple on every kick; touch the water and they come to
+  your finger. <b>Settings, Battery</b> now shows how long the watch has been off the charger ("2h 40m off charger"), and
+  while it charges, how long the last full run lasted: your real battery life at a party. The <b>accessory port</b> on the
+  side is switched off to save battery; <b>Features, Port power</b> turns it back on for an add-on.</p>
   <h3>Update 52: simpler menus</h3>
   <img src="img/tap/home52.png" style="width:30%;float:right;margin:0 0 4px 10px">
   <p class="small">The home menu is short now: <b>Clock, Light Shows, Crew, Party, Seasonal, Tools, Wellness</b>, and
@@ -58,17 +71,6 @@ const { chromium } = require('playwright');
   menu</b> are all shown again; hiding a group also takes it out of All Light Shows.</p>
   <h3 style="clear:both">Update 51</h3>
   <p class="small">Nothing new on TAP watches: the startup screen just said Update 51.</p>
-  <h3>Update 50: Gizmoth's bigger buttons, and you see it eat</h3>
-  <img src="img/gizmoth50.png" style="width:42%;float:right;margin:0 0 4px 10px">
-  <p class="small">The four care buttons are always there now, round pictures in an arc at the bottom: a burrito (feed),
-  a water drop, a beach ball (play) and a moon (sleep, a sun to wake it). The ring round each shows how full that need is,
-  and a button bounces and flashes when it's needed. They're easy to hit, and a tap anywhere else pets it. Gizmoth is
-  bigger; you see its snack eaten in three bites, the glass drained, a ball bounce on its head, a quilt at bedtime and the
-  sun when it wakes. <b>Settings, Gizmoth</b> sets its stage, fills it up or starts a new egg.</p>
-  <h3>Update 50: tell the watches apart on Bluetooth</h3>
-  <p class="small">Each watch has its own Bluetooth name: <b>TAP</b> and a code like <b>3F7A</b>, or your name if you typed one
-  on the watch. Rename it on the phone remote's <b>Bluetooth name</b> card; it changes straight away (your phone may remember
-  the old name until you turn its Bluetooth off and on). Settings, Bluetooth shows the name.</p>
   <div class="foot"><span>TAP</span><span>2</span></div>`);
 
     // What it is.

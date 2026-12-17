@@ -202,7 +202,8 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   friends. None of it has run on a real watch yet: the owner has not got
   the hardware (December 2026). Vibration was left out: on this watch it goes
   through the PY32 IO expander that also switches power, too risky to drive
-  untested. The README groups patterns by use, not by number.
+  untested. (Update 53 note: M5Unified now drives the motor itself,
+  `M5.Power.setVibration`; the owner is deciding whether to use it.) The README groups patterns by use, not by number.
   `m5-stopwatch/Party-Puck-Guide.pdf` is the illustrated guide for friends
   (features, screenshots, setup); refresh it when features change.
 - In the simulator, `STOPWATCH_PHONE="cmd;cmd"` feeds phone commands at
@@ -483,6 +484,18 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   B14, Rampage and Celeste things out of TAP. Every installer page and the phone remote link their guide; on a phone or any browser without Web Serial the installers show an "Install from a computer" notice instead of the buttons (`web/desktop-only.js`), and the phone remote a Bluefy / Chrome notice without Web Bluetooth. Each installer shows a build box
   (`web/build-info.js` reading `build-info.json`, which CI writes with the
   guide copied to `web/guide/`).
+- **Update 53** (from the research review, the owner's picks): Liquid
+  Light (123, `fx/slosh.h`), Firefly Jar (124, `fx/jar.h`) and Koi Pond
+  (125, `fx/koi.h`) in Beat Shows, crew 1, 53, 5; per-pixel colour helpers
+  in `src/patterns/glow.h`; keep look-up tables as pattern members (a
+  global table cost 1 KB of internal RAM). Battery timer (`fx/battrun.h`,
+  saved as "battRun", shown on Settings, Battery; simulator
+  `STOPWATCH_CHARGING=<from>-<to>`). The accessory (Grove) port's 5 V is
+  switched off at start (`M5.Power.setExtOutput(false)` in
+  `platform_device.cpp`); Features, Port power ("fPort", off) turns it back
+  on through `platform::setPortPower`. M5Stack's schematic shows that boost
+  feeds only the port; the speaker runs from the battery. Untested on a
+  watch.
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
   `sim-visualizers`) is just patterns 0 to 30 with flat B/A cycling, no
   menus and no `Party` (`FrameInfo::party` is null there, so light shows 0
@@ -675,3 +688,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-12 | Gizmoth's care buttons and props, Bluetooth names, Turn off (update 50); visualizers 12.0% / 12.6%; Molly's edition 29.4% / 59.4%; TAP 26.0% / 49.4% | 26.0% | 56.7% |
 | 2026-12-16 | Molly's own Meditate (update 51); visualizers 12.0% / 12.6%; Molly's edition 29.5% / 59.5%; TAP 26.0% / 49.4% | 26.0% | 56.7% |
 | 2026-12-16 | Simpler menus: Light Shows folder, merged groups, Settings last (update 52); visualizers 12.0% / 12.6%; Molly's edition 29.5% / 59.5%; TAP 26.0% / 49.4% | 26.0% | 56.7% |
+| 2026-12-17 | Liquid Light, Firefly Jar, Koi Pond, battery timer, accessory port off (update 53); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 59.8%; TAP 26.0% / 49.6% | 26.1% | 56.9% |

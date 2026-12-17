@@ -15,6 +15,50 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 53 - 17 December 2026: Liquid Light, Firefly Jar, Koi Pond, battery timer
+
+Guide: [guide-history/Party-Puck-Guide-update-53.pdf](guide-history/Party-Puck-Guide-update-53.pdf)
+· TAP's: [guide-history/TAP-Guide-update-53.pdf](guide-history/TAP-Guide-update-53.pdf)
+
+What the owner picked from the research file's review. In every full build
+(B14, Molly's and TAP); the visualizers build is unchanged.
+
+**New**
+- **Liquid Light** (123, Beat Shows): glowing liquid that stays level as
+  the watch tilts, lags behind a quick turn and sloshes back, with waves
+  across it. Each kick throws up a wave, a burst of bubbles and a brighter
+  glow; colours step every eight beats; a shake splashes it.
+- **Firefly Jar** (124, Beat Shows): fireflies in a glass jar that wander
+  and twinkle on their own, then fall into step with the music until the
+  whole jar flashes on every other kick. A shake scatters them and knocks
+  them out of step. New colour every 16 kicks.
+- **Koi Pond** (125, Beat Shows): four koi circling under lily pads at a
+  steady pace. Each kick drops a ripple and flicks their tails; touch the
+  water and they come to your finger.
+- **Battery timer** (Settings, Battery): how long since the watch came off
+  the charger ("2h 40m off charger"), and while charging how long the last
+  full run lasted. It carries on across a restart if the clock is set.
+- **Port power** (Settings, Features, off to start): powers the accessory
+  (Grove) port for an add-on.
+
+**Changed**
+- The watch switches the accessory port's 5 V off at start to save
+  battery; nothing used it. M5Stack's circuit diagram shows that power
+  feeds only the port (the speaker runs from the battery), so sound is not
+  affected. Untested on a real watch.
+- Settings refreshes its Battery row every 5 seconds while open.
+- Crew radio: Liquid Light goes out as Plasma, Firefly Jar as Fireflies,
+  Koi Pond as Star Field.
+- Both guides: page 2, the light shows list, the Features table, Settings
+  and the battery tips.
+
+**Fixed**
+- Nothing broken this time.
+
+Built on Justin Belcher's Stopwatch firmware (MIT).
+
+---
+
 ## Update 52 - 16 December 2026: simpler menus
 
 Guide: [guide-history/Party-Puck-Guide-update-52.pdf](guide-history/Party-Puck-Guide-update-52.pdf)

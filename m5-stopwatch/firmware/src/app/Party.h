@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "fx/command.h"
+#include "fx/battrun.h"
 #include "fx/bounce.h"
 #include "fx/crew.h"
 #include "fx/fall.h"
@@ -121,7 +122,7 @@ class Party {
   // Switches a feature on or off (Settings, Features), and saves it.
   enum class Feature {
     SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
-    RampageCues, Mistletoe, SpicyDares, NewYear, PetSounds, MeditationBell
+    RampageCues, Mistletoe, SpicyDares, NewYear, PetSounds, MeditationBell, PortPower
   };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }
@@ -228,6 +229,8 @@ class Party {
   char lost_[160] = "";
   char lostFields_[4][64] = {};
   fx::TimerList timers_;
+  fx::BatteryRun batteryRun_;  // the battery timer (update 53)
+  void updateBatteryRun(float dt);
   fx::BounceLog bounces_;
   int bounceTotal_ = 0;        // sessions ever saved
   Tally tally_;

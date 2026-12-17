@@ -3,6 +3,22 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-17 (update 53)
+- M5Unified's `setExtOutput` on the StopWatch clears the power chip's
+  BOOST_EN bit. M5Stack's schematic: that boost feeds only the Grove port
+  through a TPS22916 switch; the speaker amp (AW8737) runs from the battery
+  rail, so turning it off doesn't silence the watch.
+- M5Unified now drives the StopWatch's vibration motor itself (PWM on the
+  M5IOE1 expander, `M5.Power.setVibration`), so the old "too risky" note
+  about vibration may no longer hold. Not used yet; the owner is deciding.
+- Firefly sync: pulling clocks toward the flash on every kick, with clocks
+  running at half the beat, split them into two groups half a cycle apart.
+  Flash once per given beat and pass every other kick instead.
+- A static float table in a pattern's .cpp costs internal RAM; as a member
+  it lives in PSRAM with the pattern (`made<>`). Liquid Light's sine table
+  went from +1 KB internal to nothing.
+- `STOPWATCH_CHARGING=<from>-<to>` pretends the sim is on the charger.
+
 ## 2026-12-16 (update 52)
 - "Settings isn't last" was really the wrap-round: pressing A at the top
   of a menu jumped to the bottom row. Lists now stop at the ends.

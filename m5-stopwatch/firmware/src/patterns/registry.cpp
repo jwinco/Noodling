@@ -58,6 +58,9 @@
 #include "patterns/LighterPattern.h"
 #include "patterns/BeesPattern.h"
 #include "patterns/FlashlightPattern.h"
+#include "patterns/LiquidLightPattern.h"
+#include "patterns/FireflyJarPattern.h"
+#include "patterns/KoiPondPattern.h"
 #include "patterns/LeaderPattern.h"
 #include "patterns/FirefliesPattern.h"
 #include "patterns/HeartbeatPattern.h"
@@ -228,6 +231,9 @@ const std::vector<Pattern*>& allPatterns() {
   static ArtPattern& tealSlateArt = made<ArtPattern>(galleryRecipe(17));
   static MollyMeditatePattern& mollyMeditate = made<MollyMeditatePattern>();  // update 51
 #endif
+  static LiquidLightPattern& liquidLight = made<LiquidLightPattern>();  // update 53, every full build
+  static FireflyJarPattern& fireflyJar = made<FireflyJarPattern>();
+  static KoiPondPattern& koiPond = made<KoiPondPattern>();
 
 // Molly's shows keep their numbers in every full build, so the crew radio
 // and the categories mean the same everywhere. In everyone else's (update
@@ -370,6 +376,9 @@ const std::vector<Pattern*>& allPatterns() {
       NOT_TAP(shadesDuoArt, warpTunnel),
       NOT_TAP(celesteLettersArt, fireworks),
       NOT_TAP(piggyLettersArt, banana),
+      &liquidLight,  // 123, update 53
+      &fireflyJar,   // 124
+      &koiPond,      // 125
   };
   return patterns;
 #undef MOLLY
@@ -400,7 +409,7 @@ const std::vector<Category>& allCategories() {
         {"Light Shows", "Every show, sorted into groups", 0.83f, {}, -1, true},
         {"All Light Shows", "Every show - B and A step through", 0.92f, {}, kLightShows, false, true},
         {"Beat Shows", "Hit on the kick, and Justin's originals", 0.83f,
-         {9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8}, kLightShows},
+         {9, 10, 11, 12, 13, 14, 15, 123, 124, 125, 0, 1, 2, 3, 4, 5, 6, 7, 8}, kLightShows},
         {"Living Art", "Paintings that dance", 0.80f,
          {83, 84, 85, 86, 87, 88, 89, 90, 91, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107}, kLightShows},
 #ifdef TOTEM_TAP
@@ -452,10 +461,11 @@ size_t crewPatternId(size_t local) {
   // Beat Fireworks), Dragon Piggy (as Banana), Piggy Badge (as Banana),
   // and Celeste's living art: Laser Piggy (as Disco Ball), Fight For Love (as
   // Mandala), Laser Halo (as Laser Fan), Shades Duo (as Warp Tunnel), Celeste
-  // Letters (as Beat Fireworks), Piggy Letters (as Banana).
+  // Letters (as Beat Fireworks), Piggy Letters (as Banana). Update 53: Liquid
+  // Light (as Plasma), Firefly Jar (as Fireflies), Koi Pond (as Star Field).
   static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7, 62, 60,
                                         10, 30, 13, 12, 5, 11, 9, 26, 26, 0, 2, 28, 59, 60, 17, 18, 22, 19,
-                                        12, 27, 27, 2, 10, 14, 9, 12, 27};
+                                        12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;

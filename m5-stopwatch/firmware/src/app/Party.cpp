@@ -46,9 +46,12 @@ constexpr const char* kDeepBassKey = "deepBass";
 constexpr const char* kKeepTimeKey = "keepTime";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
-                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell"};
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1};  // party mode starts off
-constexpr int kFeatureCount = 15;
+                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort"};
+// Party mode and the accessory port's power start off.
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0};
+constexpr int kFeatureCount = 16;
+// The battery timer's save line (update 53), written only when a run starts or ends.
+constexpr char kBatteryRunKey[] = "battRun";
 static_assert(sizeof(kFeatureKeys) / sizeof(kFeatureKeys[0]) == kFeatureCount, "one key per feature");
 static_assert(sizeof(kFeatureDefaults) / sizeof(kFeatureDefaults[0]) == kFeatureCount, "one default per feature");
 constexpr char kLockCodeKey[] = "lockCode";
@@ -117,6 +120,22 @@ void Party::begin(const char* name, uint16_t pattern) {
   }
   loadLost();
   loadBounces();
+  {
+    // The battery timer carries on across a restart if the clock was set.
+    char line[64];
+    int64_t startUtc = 0;
+    int startPercent = -1;
+    if (platform::loadText(kBatteryRunKey, line, sizeof(line)) &&
+        fx::batteryRunLoad(batteryRun_, line, &startUtc, &startPercent)) {
+      int64_t utc = 0;
+      if (startUtc > 0 && platform::clockNow(&utc) && utc >= startUtc) {
+        batteryRun_.running = true;
+        batteryRun_.fromStart = false;
+        batteryRun_.start = static_cast<int64_t>(platform::millis() / 1000) - (utc - startUtc);
+        batteryRun_.startPercent = startPercent;
+      }
+    }
+  }
   // The lost lock outlasts turning the watch off and on.
   if (!platform::loadText(kLockCodeKey, lockCode_, sizeof(lockCode_))) lockCode_[0] = '\0';
   info_.lockCodeSet = lockCode_[0] != '\0';
@@ -279,6 +298,12 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::NewYear: info_.newYearPopUp = on; break;
     case Feature::PetSounds: info_.petSounds = on; break;
     case Feature::MeditationBell: info_.meditationBell = on; break;
+    case Feature::PortPower:
+      // Update 53: nothing uses the accessory port yet, so its 5 V stays off
+      // unless switched on in Features (the boost behind it costs battery).
+      info_.portPower = on;
+      platform::setPortPower(on);
+      break;
   }
 }
 
@@ -482,6 +507,7 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   dance_.update(dt, gravity);
 
   info_.battery = platform::batteryPercent(&info_.charging);
+  updateBatteryRun(dt);
   info_.phoneConnected = info_.phoneOn && platform::phoneConnected();
 
   int64_t utc = 0;
@@ -1289,4 +1315,23 @@ void Party::drawAlerts(M5Canvas& canvas) {
   canvas.setFont(&fonts::FreeSans12pt7b);
   canvas.setTextColor(TFT_WHITE);
   canvas.drawString(alert2_, w / 2, y + bh * 72 / 100);
+}
+
+// The battery timer (update 53): how long since the watch came off the
+// charger, and how long the last full run lasted. Saved only when a run
+// starts or ends, to spare the flash.
+void Party::updateBatteryRun(float dt) {
+  const int64_t now = static_cast<int64_t>(platform::millis() / 1000);
+  if (fx::batteryRunUpdate(batteryRun_, info_.charging, info_.battery, now, dt)) {
+    int64_t utc = 0;
+    const int64_t startUtc = platform::clockNow(&utc) ? utc - (now - batteryRun_.start) : 0;
+    char line[64];
+    fx::batteryRunSave(batteryRun_, startUtc, line, sizeof(line));
+    platform::saveText(kBatteryRunKey, line);
+    platform::logf("battery run: %s", line);
+  }
+  info_.batteryRun = fx::batteryRunElapsed(batteryRun_, now);
+  info_.batteryRunFromStart = batteryRun_.fromStart;
+  info_.lastBatteryRun = batteryRun_.lastRun;
+  info_.lastBatteryUsed = batteryRun_.lastUsed;
 }

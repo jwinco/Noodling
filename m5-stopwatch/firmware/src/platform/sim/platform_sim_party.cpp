@@ -334,10 +334,20 @@ bool clockNow(int64_t* utcSeconds) {
 
 void clockSet(int64_t utcSeconds) { clockOffset = utcSeconds - static_cast<int64_t>(std::time(nullptr)); }
 
+// STOPWATCH_CHARGING=<from>-<to> pretends the watch is on the charger
+// between those seconds (update 53, for the battery timer).
 int batteryPercent(bool* charging) {
   *charging = false;
+  if (const char* window = std::getenv("STOPWATCH_CHARGING")) {
+    double from = 0.0;
+    double to = 0.0;
+    const double t = millis() / 1000.0;
+    if (std::sscanf(window, "%lf-%lf", &from, &to) == 2 && t >= from && t < to) *charging = true;
+  }
   const int drained = static_cast<int>(millis() / 60000);  // a percent a minute
   return drained < 75 ? 80 - drained : 5;
 }
+
+void setPortPower(bool on) { logf("port 5V %s (pretend)", on ? "on" : "off"); }
 
 }  // namespace platform

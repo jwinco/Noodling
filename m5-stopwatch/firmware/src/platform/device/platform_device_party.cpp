@@ -447,4 +447,9 @@ int batteryPercent(bool* charging) {
   return level >= 0 && level <= 100 ? level : -1;
 }
 
+void setPortPower(bool on) {
+  M5.Power.setExtOutput(on);
+  logf("port 5V %s", on ? "on" : "off");
+}
+
 }  // namespace platform

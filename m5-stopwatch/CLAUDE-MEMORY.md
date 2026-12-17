@@ -40,6 +40,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-12 | 50 Gizmoth's care buttons and props, Bluetooth names, Turn off: TAP 26.0% (85,140 B) RAM, 49.4% (3,236,115 B) flash. Molly's edition: 29.4% (96,308 B), 59.4% (3,894,083 B) | 26.0% (85,332 B) | 56.7% (3,712,963 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
 | 2026-12-16 | 51 Molly's own Meditate (her edition only; the bells, about 96 KB, live in PSRAM with the pattern): TAP 26.0% (85,140 B) RAM, 49.4% (3,236,151 B) flash. Molly's edition: 29.5% (96,820 B), 59.5% (3,900,147 B) | 26.0% (85,332 B) | 56.7% (3,712,983 B) | 12.0% (39,340 B) | 12.6% (828,107 B) |
 | 2026-12-16 | 52 Simpler menus: Light Shows folder, merged groups, Settings last, no wrap. TAP 26.0% (85,140 B) RAM, 49.4% (3,237,883 B) flash. Molly's edition: 29.5% (96,820 B), 59.5% (3,901,551 B) | 26.0% (85,332 B) | 56.7% (3,714,035 B) | 12.0% (39,340 B) | 12.6% (828,191 B) |
+| 2026-12-17 | 53 Liquid Light, Firefly Jar, Koi Pond, battery timer, port power off (Liquid Light's sine table kept in the pattern, PSRAM). TAP 26.0% (85,196 B) RAM, 49.6% (3,253,575 B) flash. Molly's edition: 29.6% (96,876 B), 59.8% (3,917,007 B) | 26.1% (85,388 B) | 56.9% (3,731,275 B) | 12.0% (39,340 B) | 12.6% (828,499 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):
