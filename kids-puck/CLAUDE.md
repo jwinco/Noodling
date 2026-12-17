@@ -241,6 +241,21 @@ erased).
 - `critterSleep` caps energy at 0.9: a nap of about 12 minutes at least.
 - Simulator sibling events `sleep`, `wake`, `dance`, `still`, `sheep:N`.
 
+## Update 10: buzzes, side socket off
+
+- `fx/buzz.h` (tested, `test_buzz`): `BuzzPlayer` plays `fx::Buzz` Tap,
+  Twice, Long, Alarm as on/off steps. `src/app/Buzz` (`buzz::play`,
+  `service` once a frame from `App::update`, `setOn`; strength 150 of 255,
+  untested on a watch). Platform `vibrate(level)`: the watch calls
+  M5Unified's `M5.Power.setVibration` (M5IOE1 PWM); the simulator logs,
+  `STOPWATCH_BUZZ_LOG=<file>` writes "<seconds> on|off".
+- Hooks: Dusty's needs going under 0.3 (re-armed over 0.4; not asleep,
+  away or on first sight) Twice; guest arriving Twice; friend close and
+  sticker Tap; Hot Potato BOOM Long (`Party`); timer done Alarm (`Party`).
+  Settings, Features, Buzz (key "buzz").
+- `platform::begin` sets `cfg.output_power = false`: the Grove 5 V stays
+  off (M5Unified turns it on by default).
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -289,3 +304,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-14 | Update 7: code 1983, Sleepy Sheep, flashlight bubble, no hot dog | 22.9% | 28.9% |
 | 2026-12-14 | Update 8: pet visits, the Party Puck's radio fixes | 23.2% | 29.1% |
 | 2026-12-14 | Update 9: dance, goodnight and sheep together; rested pets nap | 23.2% | 29.1% |
+| 2026-12-17 | Update 10: gentle buzzes, side socket power off | 23.3% | 29.1% |

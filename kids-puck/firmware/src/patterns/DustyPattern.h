@@ -191,6 +191,8 @@ class DustyPattern : public Pattern {
   float stickerInT_ = 0.0f, stickerOutT_ = 0.0f;
   char stickerFrom_[fx::kCrewNameLength + 1] = "";
   bool friendWasHere_ = false;
+  bool needLow_[4] = {};    // update 10: each need already low (buzzed once)
+  bool needsKnown_ = false;
   fx::PetLink::Mine lastMine_ = fx::PetLink::Mine::Home;
   fx::PetLink::Guest lastGuest_ = fx::PetLink::Guest::None;
   float guestHearts_ = 0.0f;  // seconds left of hearts over a patted guest

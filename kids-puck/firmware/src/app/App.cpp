@@ -16,6 +16,7 @@
 #include "os/AppKit.h"
 #include "os/Theme.h"
 #include "patterns/registry.h"
+#include "app/Buzz.h"
 #include "app/Sound.h"
 #include "patterns/newyear/NewYearDraw.h"
 #include "platform/Platform.h"
@@ -76,12 +77,14 @@ enum SettingRow {
 // doesn't like it or it misbehaves.
 enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
-  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatSounds, kFeatLoud, kFeatNewYear, kFeatEggs, kFeatureRows
+  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatSounds, kFeatLoud, kFeatBuzz, kFeatNewYear, kFeatEggs, kFeatureRows
 };
 // (Update 5: Dusty's grown-ups page moved to the phone page.)
 // Kids Puck: sound on or off, and three loudnesses.
 constexpr char kSoundsKey[] = "sounds";
 constexpr char kLoudKey[] = "loud";
+// Update 10: gentle buzzes on or off.
+constexpr char kBuzzKey[] = "buzz";
 constexpr const char* kLoudNames[] = {"Quiet", "Medium", "Loud"};
 constexpr uint8_t kLoudLevels[] = {70, 150, 230};
 static_assert(kFeatureRows <= MenuScreen::kMaxItems, "Features has more rows than a menu can show");
@@ -134,6 +137,7 @@ bool App::begin() {
   loudness_ = platform::loadSetting(kLoudKey, 1);
   if (loudness_ < 0 || loudness_ > 2) loudness_ = 1;
   sound::setVolume(kLoudLevels[loudness_]);
+  buzz::setOn(platform::loadSetting(kBuzzKey, 1) != 0);
   const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));
   selectPattern(startLast_ && last >= 0 && static_cast<size_t>(last) < allPatterns().size()
                     ? static_cast<size_t>(last) : kClockApp);
@@ -484,6 +488,7 @@ void App::fillSettings() {
     menu_.setItem(kFeatAuto, "Party mode auto-lock", info.autoLock ? text : "Off", 0.70f);
     menu_.setItem(kFeatSounds, "Sounds", onOff(sound::on(), "On - the pet talks and sings"), 0.98f);
     menu_.setItem(kFeatLoud, "Loudness", kLoudNames[loudness_], 0.36f);
+    menu_.setItem(kFeatBuzz, "Buzz", onOff(buzz::on(), "On - a gentle buzz when Dusty needs you"), 0.80f);
     menu_.setItem(kFeatNewYear, "New Year countdown", onOff(info.newYearPopUp, "On - every Puck at midnight"), 0.13f);
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
@@ -601,6 +606,11 @@ void App::menuPicked(int row) {
         platform::saveSetting(kLoudKey, loudness_);
         sound::setVolume(kLoudLevels[loudness_]);
         sound::play(fx::Sound::Chirp);
+        break;
+      case kFeatBuzz:
+        buzz::setOn(!buzz::on());
+        platform::saveSetting(kBuzzKey, buzz::on() ? 1 : 0);
+        buzz::play(fx::Buzz::Twice);  // a sample, so it can be felt
         break;
       case kFeatNewYear: party_.setFeature(Party::Feature::NewYear, !info.newYearPopUp); break;
       case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
@@ -940,6 +950,7 @@ void App::update() {
   lastFrameMs_ = now;
 
   const platform::Input input = platform::pollInput();
+  buzz::service();
 
   // The start counts as good once the watch has run a while: clear the note.
   if (!startGood_) {

@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdio>
 
+#include "app/Buzz.h"
 #include "app/Sound.h"
 #include "platform/Platform.h"
 #include "patterns/DustyProps.h"
@@ -528,6 +529,25 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   music_ = music;
   danceT_ += dt * 2.2f;
   runVisits(frame);
+  // Update 10: a gentle double buzz when a need first runs low (the moment
+  // its button starts to bounce), once until it is looked after again.
+  {
+    const bool baby = fx::critterBaby(critter);
+    const float levels[kButtons] = {baby ? std::fmin(critter.food, critter.water) : critter.food,
+                                    baby ? critter.clean : critter.water, critter.fun, critter.energy};
+    const bool canNeed = critter.hatched && !critter.asleep && !petAway();
+    bool newlyLow = false;
+    for (int i = 0; i < kButtons; ++i) {
+      if (levels[i] < 0.3f && !needLow_[i]) {
+        needLow_[i] = true;
+        newlyLow = newlyLow || (needsKnown_ && canNeed);
+      } else if (levels[i] > 0.4f) {
+        needLow_[i] = false;
+      }
+    }
+    needsKnown_ = true;
+    if (newlyLow) buzz::play(fx::Buzz::Twice);
+  }
   int64_t now = 0;
   lastEpoch = platform::clockNow(&now) ? now : 0;
   lastMs = frame.timeMs;
@@ -2047,6 +2067,7 @@ void DustyPattern::runVisits(const FrameInfo& frame) {
       reaction_ = kReactFor;
       last_ = fx::CritterReaction::None;
       sound::play(fx::Sound::Hello, voice * 1.15f);
+      buzz::play(fx::Buzz::Twice);
       greet_ = 1.6f;
     } else if (guest == Guest::Leaving) {
       std::snprintf(reactText, sizeof(reactText), "bye bye!");
@@ -2074,6 +2095,7 @@ void DustyPattern::runVisits(const FrameInfo& frame) {
     stickerInT_ = 0.0f;
     std::snprintf(stickerFrom_, sizeof(stickerFrom_), "%s", friendName);
     sound::play(fx::Sound::Sparkle, 1.0f);
+    buzz::play(fx::Buzz::Tap);
   }
   if (pets_->bumped()) wobble_ = 1.0f;
 
@@ -2106,8 +2128,9 @@ void DustyPattern::runVisits(const FrameInfo& frame) {
 
   // The friend's watch has come close: a little hello.
   const bool friendHere = pets_->friendHere() && critter.hatched;
-  if (friendHere && !friendWasHere_ && mine == Mine::Home && guest == Guest::None && !sound::busy()) {
-    sound::play(fx::Sound::Chirp, voice * 1.1f);
+  if (friendHere && !friendWasHere_ && mine == Mine::Home && guest == Guest::None) {
+    if (!sound::busy()) sound::play(fx::Sound::Chirp, voice * 1.1f);
+    buzz::play(fx::Buzz::Tap);
   }
   friendWasHere_ = friendHere;
 

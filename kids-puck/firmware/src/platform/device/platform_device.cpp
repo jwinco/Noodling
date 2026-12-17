@@ -72,6 +72,9 @@ namespace platform {
 
 void begin() {
   auto cfg = M5.config();
+  // Kids Puck update 10: leave the side (Grove) socket's 5 V off. M5Unified
+  // turns it on by default, and with nothing plugged in it only uses battery.
+  cfg.output_power = false;
   M5.begin(cfg);
 }
 
@@ -215,6 +218,8 @@ void soundStop() {
   M5.Speaker.stop();
   serviceSpeaker();
 }
+
+void vibrate(uint8_t level) { M5.Power.setVibration(level); }
 
 void soundVolume(uint8_t level) {
   speakerVolume = level;

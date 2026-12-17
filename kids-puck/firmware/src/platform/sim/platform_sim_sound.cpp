@@ -105,4 +105,19 @@ void soundStop() {
 
 void soundVolume(uint8_t level) { volume = level; }
 
+void vibrate(uint8_t level) {
+  static FILE* log = nullptr;
+  static bool opened = false;
+  if (!opened) {
+    opened = true;
+    if (const char* path = std::getenv("STOPWATCH_BUZZ_LOG")) log = std::fopen(path, "w");
+  }
+  const float t = static_cast<float>(platform::millis()) / 1000.0f;
+  platform::logf("buzz %s (%d)", level > 0 ? "on" : "off", level);
+  if (log != nullptr) {
+    std::fprintf(log, "%.3f %s\n", t, level > 0 ? "on" : "off");
+    std::fflush(log);
+  }
+}
+
 }  // namespace platform

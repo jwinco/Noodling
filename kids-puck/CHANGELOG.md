@@ -4,6 +4,38 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 10 - 17 December 2026: gentle buzzes, battery saving
+
+From the owner, after reading the shared research file
+(`m5-stopwatch/research/RESEARCH.md`): "Yes" to the two ideas picked from it.
+
+**New**
+- **Gentle buzzes.** The watch's vibration motor, which the Party Puck
+  left out as too risky to drive by hand, is now run by the watch's own
+  library (M5Unified 0.2.29), so the Kids Puck uses it:
+  - two short buzzes when one of Dusty's needs first runs low (the moment
+    its button starts to bounce), once until it is looked after again;
+  - two short buzzes when the friend's pet arrives on a visit;
+  - one quick tick when the friend's watch comes close, and when a
+    sticker arrives;
+  - one long buzz when the Hot Potato goes off;
+  - three buzzes when a timer is done.
+  About 60% strength. Settings, Features, **Buzz** turns them all off
+  (key "buzz"); turning it on gives a sample buzz.
+- Tested: the buzz patterns (`fx/buzz.h`, 6 tests). The simulator has no
+  motor; `STOPWATCH_BUZZ_LOG=<file>` writes when it would buzz.
+
+**Changed**
+- **The side socket's power stays off.** The watch's setup code turned on
+  5 V at the Grove socket on its side at every start, using battery with
+  nothing plugged in. It now stays off. Found in M5Stack's own documents
+  during the research (Kids Puck only; the Party Puck is unchanged).
+
+**Not tried on a real watch yet:** whether the buzzes can be felt at that
+strength, and how much battery the socket change saves. The "needs you"
+buzz takes hours to come up, so it was checked by reading the code, not in
+the simulator; the other four buzzed at the right moments there.
+
 ## Update 9 - 14 December 2026: dancing together, goodnight together, sheep counted together
 
 From the owner, who picked the ideas: "The sleep, the dance, the gifts"

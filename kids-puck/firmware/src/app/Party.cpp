@@ -1,5 +1,7 @@
 #include "app/Party.h"
 
+#include "app/Buzz.h"
+
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -451,6 +453,7 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
       char line[40];
       std::snprintf(line, sizeof(line), "%s", who);
       showAlert(line, "Time's up!", fx::hsv565(0.12f, 0.9f, 1.0f));
+      buzz::play(fx::Buzz::Alarm);
       std::snprintf(line, sizeof(line), "Timer: %s, time's up", who);
       phoneAlert(line);
     }
@@ -573,6 +576,7 @@ void Party::runSwarm(float dt, uint16_t patternIndex) {
       std::snprintf(line, sizeof(line), "%s got %s!", who[0] != '\0' ? who : "Someone", thing);
     }
     showAlert(coal ? "NAUGHTY!" : "BOOM!", line, fx::hsv565(0.05f, 0.95f, 1.0f));
+    buzz::play(fx::Buzz::Long);
   }
   potatoGame_ = potato.game;
   potatoPlaying_ = potato.playing();

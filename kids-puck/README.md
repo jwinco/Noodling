@@ -271,6 +271,15 @@ not affected.
 Recorded voice messages from you (or Santa) can come next: record them on
 your phone and send them over.
 
+## Buzzes (update 10)
+
+The watch has a small vibration motor. It gives a gentle buzz when Dusty
+needs something (once, as the button starts to bounce), when the friend's
+pet arrives or the friend's watch comes close, when a sticker arrives,
+when the Hot Potato goes off and when a timer is done. To turn the buzzes
+off: Settings (code 1983), Features, **Buzz**. Not felt on a real watch
+yet: say if it's too weak or too strong.
+
 ## Ideas for next
 
 - Bjorn's and Artemis's own creatures, each in its own folder with its own
@@ -297,6 +306,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 7 (14 December 2026) | 22.9% | 28.9% |
 | 8 (14 December 2026) | 23.2% | 29.1% |
 | 9 (14 December 2026) | 23.2% | 29.1% |
+| 10 (17 December 2026) | 23.3% | 29.1% |
 
 ## For builders
 

@@ -104,6 +104,13 @@ void soundStop();
 // How loud, 0 (silent) to 255.
 void soundVolume(uint8_t level);
 
+// The vibration motor (Kids Puck, update 10): 0 is off, up to 255 strongest.
+//   device: M5Unified's M5.Power.setVibration (the motor hangs off the M5IOE1
+//           chip; M5Unified 0.2.29 drives it). Untested on a real watch.
+//   sim:    no motor; logs each change, and STOPWATCH_BUZZ_LOG=<file> writes
+//           "<seconds> on|off" lines for checking recordings.
+void vibrate(uint8_t level);
+
 // The motion sensor: which way loose things inside the watch are pulled, and
 // how hard, in g. The axes are the screen's: x to the right, y down the
 // screen, z into it. Upright and still it is (0, 1, 0), flat on its back
