@@ -854,6 +854,7 @@ void App::runParty(float dt) {
 void App::setListening(bool wanted) {
   if (wanted && !listening_) {
     audio_.reset(kAudioSampleRate);
+    audioFill_ = 0;
     listening_ = platform::micStart(kAudioSampleRate);
     platform::logf(listening_ ? "microphone on" : "microphone would not start");
   } else if (!wanted && listening_) {
@@ -871,7 +872,23 @@ void App::hear() {
   for (int i = 0; i < kAudioChunksPerFrame; ++i) {
     const size_t count = platform::micRead(samples, kAudioChunk);
     if (count == 0) break;
-    audio_.push(samples, count);
+    // A read can return a partial block. Keep the analyzer current for all
+    // patterns and hand every complete 16 ms block to the pattern (Devin's
+    // change from his PartyPack branch, update 55).
+    size_t offset = 0;
+    while (offset < count) {
+      const size_t space = kAudioChunk - audioFill_;
+      const size_t take = count - offset < space ? count - offset : space;
+      audio_.push(samples + offset, take);
+      offset += take;
+      audioFill_ += take;
+      if (audioFill_ == kAudioChunk) {
+        if (pattern_ != nullptr) {
+          pattern_->audioBlock(static_cast<float>(kAudioChunk) / kAudioSampleRate, audio_);
+        }
+        audioFill_ = 0;
+      }
+    }
   }
 }
 

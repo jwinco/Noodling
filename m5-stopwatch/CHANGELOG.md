@@ -15,6 +15,44 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 55 - 18 December 2026: Devin's Fun Meter
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-55/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-55/TAP-Guide.pdf)
+
+Our friend Devin Throngard's Fun Meter, from his PartyPack branch of
+Justin's Stopwatch (github.com/deeveaux/Stopwatch), brought in as he wrote
+it at the owner's request. In every full build (B14, Molly's and TAP); the
+visualizers build is unchanged.
+
+**New**
+- **Devin's Fun Meter** (131, Party, next to our Fun Meter): an old-style
+  dial that measures the fun around you, 0 to 100. LAUGH lights for bursts
+  of laughter, BEAT for a steady beat and MOVE for dancing in a steady
+  rhythm; dancing in time with the music scores extra. Tap the dial to
+  switch between the best 3-second average, live, and the all-time peak.
+  It listens on the watch only and records nothing. Devin's 20 tests come
+  with it.
+- Simulator: hold **D** to dance (a steady bounce, Devin's key), or
+  `STOPWATCH_DANCE=<from>-<to>` for previews.
+
+**Changed**
+- The watch now hands patterns every 16 ms slice of microphone sound as it
+  arrives (Devin's change), so his meter catches short sounds like laughs.
+  Other patterns see the sound exactly as before.
+- Crew radio: Devin's Fun Meter goes out as our Fun Meter (43).
+- Flash use is up about 7% (to 64.8%): the dial is a full-size picture.
+- Both guides: page 2, the Party lists and the at-a-glance table.
+
+**Fixed**
+- The TAP guide's page 2 ran past the bottom of the page (since update
+  54); its pictures are smaller now.
+
+Built on Justin Belcher's Stopwatch firmware (MIT). Devin's Fun Meter by
+Devin Throngard.
+
+---
+
 ## Update 54 - 17 December 2026: DJ booth, N2N, Rampage DJ, Santa Strip, Hello My Name Is, Radiance, faster shows
 
 Guide: [Party-Puck-Guide-update-54.pdf](https://github.com/jwinco/Noodling/releases/download/update-54/Party-Puck-Guide.pdf)

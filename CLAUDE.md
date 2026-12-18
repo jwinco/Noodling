@@ -518,6 +518,13 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   hidden groups since update 54: "hideCats6", "hideCatsM3", "hideCatsT2".
   Candle keeps its wax in a member cache, Holly's leaves are 2 x 2, art
   shows open with a fast arctangent (the owner found Candle slow to start).
+- **Update 55**: Devin's Fun Meter (131, Party), by the owner's friend
+  Devin Throngard (github.com/deeveaux/Stopwatch, branch PartyPack),
+  brought in as written; credit him with Justin. `src/patterns/partypack/`
+  (class `DevinFunMeterPattern`, art array from `tools/rgb565_to_cpp.py`),
+  `fx/fun_signals`, `fx/fun_meter`, his tests; `Pattern::audioBlock` gets
+  every 16 ms mic block. Originals in `art/originals/devin-fun-meter/`.
+  Simulator: hold D to dance, `STOPWATCH_DANCE=<from>-<to>`. Crew 43.
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
   `sim-visualizers`) is just patterns 0 to 30 with flat B/A cycling, no
   menus and no `Party` (`FrameInfo::party` is null there, so light shows 0
@@ -712,3 +719,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-16 | Simpler menus: Light Shows folder, merged groups, Settings last (update 52); visualizers 12.0% / 12.6%; Molly's edition 29.5% / 59.5%; TAP 26.0% / 49.4% | 26.0% | 56.7% |
 | 2026-12-17 | Liquid Light, Firefly Jar, Koi Pond, battery timer, accessory port off (update 53); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 59.8%; TAP 26.0% / 49.6% | 26.1% | 56.9% |
 | 2026-12-17 | DJ booth, N2N, Rampage DJ, Santa Strip, Hello My Name Is, Radiance, faster Candle/Holly/painted shows (update 54); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 60.3%; TAP 26.0% / 49.9% | 26.1% | 57.5% |
+| 2026-12-18 | Devin's Fun Meter (update 55); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 67.7%; TAP 26.0% / 57.2% | 26.1% | 64.8% |

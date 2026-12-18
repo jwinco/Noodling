@@ -3,6 +3,17 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-18 (update 55)
+- Devin found M5GFX 0.2.36 gives the StopWatch a 468 x 468 canvas on the
+  watch (466 in the sim). Our per-pixel shows already use `canvas.width()`
+  as the row stride, so they are fine; anything new must do the same.
+- Assembler `.incbin` (Devin's way of linking art) depends on the compile
+  directory, so the MinGW Windows build can't follow it; a generated array
+  works everywhere and the linker drops it from the visualizers build.
+- `STOPWATCH_DANCE` uses wall-clock time like `STOPWATCH_BOUNCE`; in GIF
+  recordings MOVE still locks on (the bounce is 2 Hz, the demo beat ~96 BPM,
+  so no in-time bonus is promised).
+
 ## 2026-12-17 (update 54)
 - Slow starts (owner: Candle took about 10 s before the buttons worked):
   in the sim Holly's slowest frame was 11 ms and Candle's 7 ms, Liquid

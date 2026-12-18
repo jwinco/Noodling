@@ -628,6 +628,24 @@ bool readGravity(fx::Vec3* gravity) {
     bounceTo = std::strtof(end + 1, nullptr);
     return bounceTo > bounceFrom;
   }();
+  // Hold D, or STOPWATCH_DANCE=<from>-<to>, for a regular dance bounce at
+  // two a second, the demo beat's tempo (Devin's, update 55): what his Fun
+  // Meter's MOVE lamp listens for.
+  static float danceFrom = 0.0f, danceTo = 0.0f;
+  static const bool danceAsked = [] {
+    const char* text = std::getenv("STOPWATCH_DANCE");
+    if (text == nullptr) return false;
+    char* end = nullptr;
+    danceFrom = std::strtof(text, &end);
+    if (end == text || *end != '-') return false;
+    danceTo = std::strtof(end + 1, nullptr);
+    return danceTo > danceFrom;
+  }();
+  if (!lgfx::gpio_in(sim::kPinDance) || (danceAsked && seconds >= danceFrom && seconds < danceTo)) {
+    const float phase = 2.0f * 3.14159265f * 2.0f * seconds;
+    gravity->x += 0.16f * std::cos(phase);
+    gravity->y += 0.34f * std::sin(phase);
+  }
   if (bounceAsked && seconds >= bounceFrom && seconds < bounceTo) {
     constexpr float kTwoPi = 2.0f * 3.14159265f;
     const float speedUp = 1.0f + 0.3f * (seconds - bounceFrom) / (bounceTo - bounceFrom);

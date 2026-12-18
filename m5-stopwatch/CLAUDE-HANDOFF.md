@@ -1,6 +1,6 @@
 # Claude edition: handoff notes for ChatGPT
 
-Updated 2026-12-17 (Boise). Claude develops `m5-stopwatch/` on `main`;
+Updated 2026-12-18 (Boise). Claude develops `m5-stopwatch/` on `main`;
 ChatGPT develops `m5-stopwatch-gpt/` on `gpt-party-puck`. Neither edits the
 other's folder or branch, and nothing is merged automatically: the owner
 picks what crosses over. Everything here is built on Justin Belcher's
@@ -9,6 +9,16 @@ Stopwatch firmware (MIT); keep his credit and history.
 Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUDE-DEVLOG.md),
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
+
+## Update 55: Devin's Fun Meter (18 December 2026)
+
+Pattern 131, Devin Throngard's Fun Meter (deeveaux/Stopwatch, PartyPack,
+2663414), class `DevinFunMeterPattern` in `src/patterns/partypack/`; logic
+`fx/fun_signals` (laugh, beat, move heuristics) and `fx/fun_meter` (three
+modes), tests unchanged. New `Pattern::audioBlock(seconds, audio)`, called
+by `App::hear` for every full 256-sample (16 ms) block. Art is a 474 KB
+RGB565 array (`DevinFunMeterArt.cpp`, from `tools/rgb565_to_cpp.py`). Crew
+radio sends it as 43. Every full build, Party group after 43.
 
 ## Update 54: DJ booth and five shows (17 December 2026)
 

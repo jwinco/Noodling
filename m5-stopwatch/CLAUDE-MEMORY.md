@@ -42,6 +42,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-16 | 52 Simpler menus: Light Shows folder, merged groups, Settings last, no wrap. TAP 26.0% (85,140 B) RAM, 49.4% (3,237,883 B) flash. Molly's edition: 29.5% (96,820 B), 59.5% (3,901,551 B) | 26.0% (85,332 B) | 56.7% (3,714,035 B) | 12.0% (39,340 B) | 12.6% (828,191 B) |
 | 2026-12-17 | 53 Liquid Light, Firefly Jar, Koi Pond, battery timer, port power off (Liquid Light's sine table kept in the pattern, PSRAM). TAP 26.0% (85,196 B) RAM, 49.6% (3,253,575 B) flash. Molly's edition: 29.6% (96,876 B), 59.8% (3,917,007 B) | 26.1% (85,388 B) | 56.9% (3,731,275 B) | 12.0% (39,340 B) | 12.6% (828,499 B) |
 | 2026-12-17 | 54 DJ booth, N2N, Rampage DJ, Santa Strip, Hello My Name Is, Radiance (Molly), Candle cache (in the pattern, PSRAM). TAP 26.0% (85,212 B) RAM, 49.9% (3,268,899 B) flash. Molly's edition: 29.6% (96,956 B), 60.3% (3,953,151 B) | 26.1% (85,452 B) | 57.5% (3,765,107 B) | 12.0% (39,340 B) | 12.6% (828,499 B) |
+| 2026-12-18 | 55 Devin's Fun Meter (474 KB dial artwork in flash; the visualizers build drops it). TAP 26.0% (85,228 B) RAM, 57.2% (3,749,607 B) flash. Molly's edition: 29.6% (96,972 B), 67.7% (4,434,291 B) | 26.1% (85,468 B) | 64.8% (4,245,507 B) | 12.0% (39,340 B) | 12.6% (828,663 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

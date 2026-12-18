@@ -182,7 +182,8 @@ class App {
   bool lowWarned_ = false;     // the 10% battery warning has shown
   fx::Vec3 gravity_ = {0.0f, 1.0f, 0.0f};  // the motion sensor's last reading
   fx::AudioAnalyzer audio_;
-  bool listening_ = false;     // the microphone is running
+  bool listening_ = false;
+  size_t audioFill_ = 0;  // samples in the current 16 ms block (audioBlock)     // the microphone is running
   bool micMissing_ = false;    // the pattern wants it, but it would not start
   Pattern* pattern_ = nullptr;
   size_t index_ = 0;

@@ -61,6 +61,7 @@
 #include "patterns/LiquidLightPattern.h"
 #include "patterns/FireflyJarPattern.h"
 #include "patterns/KoiPondPattern.h"
+#include "patterns/partypack/DevinFunMeterPattern.h"
 #include "patterns/HelloNamePattern.h"
 #include "patterns/dj/DjShows.h"
 #ifdef TOTEM_MOLLY
@@ -240,6 +241,7 @@ const std::vector<Pattern*>& allPatterns() {
   static FireflyJarPattern& fireflyJar = made<FireflyJarPattern>();
   static KoiPondPattern& koiPond = made<KoiPondPattern>();
   static HelloNamePattern& helloName = made<HelloNamePattern>();  // update 54, every full build
+  static DevinFunMeterPattern& devinFunMeter = made<DevinFunMeterPattern>();  // update 55, Devin's
 #ifndef TOTEM_TAP  // the DJ booth's shows are the B14 crew's (update 54)
   static N2NPattern& n2n = made<N2NPattern>();
   static RampageDjPattern& rampageDj = made<RampageDjPattern>();
@@ -398,6 +400,7 @@ const std::vector<Pattern*>& allPatterns() {
       NOT_TAP(santaStrip, hoHo),       // 128
       &helloName,                      // 129
       MOLLY(radiance, liquidLight),    // 130
+      &devinFunMeter,                  // 131, update 55
   };
   return patterns;
 #undef MOLLY
@@ -446,7 +449,7 @@ const std::vector<Category>& allCategories() {
         {"DJ Booth", "N2N, Rampage DJ, Santa Strip", 0.78f, {126, 127, 128}, kLightShows},
 #endif
         {"Crew", "Find, message, swarm together", 0.45f, {31, 40, 41, 39, 48, 52, 53, 54, 55, 56, 57, 49, 50}},
-        {"Party", "Games, Gizmoth, New Year, set times", 0.30f, {43, 33, 44, 92, 78, 34, 46}},
+        {"Party", "Games, Gizmoth, New Year, set times", 0.30f, {43, 131, 33, 44, 92, 78, 34, 46}},
 #ifdef TOTEM_TAP
         {"Seasonal", "North Pole, mistletoe, dares", 0.99f, {71, 72, 73, 74, 75}},
         {"Tools", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
@@ -486,9 +489,10 @@ size_t crewPatternId(size_t local) {
   // Update 54: N2N (as Laser Fan), Rampage DJ and Santa Strip (as Ho Ho Ho's),
   // Hello My Name Is (as Beat Fireworks), Radiance (as Molly's orchid, 22).
   // The DJ booth's Show cue sends our own numbers, not these.
+  // Update 55: Devin's Fun Meter (as the Fun Meter, 43).
   static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7, 62, 60,
                                         10, 30, 13, 12, 5, 11, 9, 26, 26, 0, 2, 28, 59, 60, 17, 18, 22, 19,
-                                        12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5, 14, 76, 76, 12, 22};
+                                        12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5, 14, 76, 76, 12, 22, 43};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;
