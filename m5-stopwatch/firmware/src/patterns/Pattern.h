@@ -104,6 +104,10 @@ class Pattern {
   // overriding this.
   virtual bool usesName() const { return false; }
 
+  // Whether the pattern acts on the DJ booth's live commands itself (the DJ
+  // shows). For every other show App draws them on top (DjOverlay).
+  virtual bool obeysDj() const { return false; }
+
   // Called each time the pattern becomes active. Reset animation state here.
   virtual void begin(int width, int height) {
     (void)width;

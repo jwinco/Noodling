@@ -10,6 +10,21 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 57: Turntable, DJ commands over every show (19 December 2026)
+
+- Pattern 133 Turntable (`src/patterns/dj/TurntablePattern`, a `DjShow`,
+  3 scenes: black vinyl with glowing played grooves, coloured vinyl with
+  band rings, CDJ-style jog). Per-pixel record from byte radius and angle
+  tables (members, PSRAM), label as an `M5Canvas` sprite rotated with
+  `pushRotateZoom`. Steady 33 1/3 spin. Crew radio 2 (Disco Ball).
+- `src/app/DjOverlay`: when a DJ command arrives (`PartyInfo::djCount`) and
+  the show doesn't obey DJ commands itself (`Pattern::obeysDj()`, true for
+  `DjShow`), App draws it over the show: drop flash and rings, 3 s strobe,
+  breakdown (every other pixel off until the next command or show change),
+  colour rings at the edge.
+- Phone DJ card: more shows to send with the Show cue (13), including
+  Celeste's 114 to 122 and party picks.
+
 ## Update 56: name on the clock, touch fix, ear guard 98 (19 December 2026)
 
 - The clock shows the watch's Bluetooth name under the battery

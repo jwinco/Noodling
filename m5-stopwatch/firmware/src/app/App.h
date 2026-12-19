@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "app/BrightnessScreen.h"
+#include "app/DjOverlay.h"
 #include "app/NameEditScreen.h"
 #include "app/Party.h"
 #include "fx/audio.h"
@@ -151,6 +152,7 @@ class App {
   char name_[fx::kMaxNameLength + 1] = "";  // set in begin(); never empty after it
 #ifndef TOTEM_VISUALIZERS_ONLY
   Party party_;
+  DjOverlay dj_;  // the DJ booth over shows that aren't DJ shows (update 57)
 #endif
   MenuScreen menu_;
   int menuKind_ = 0;           // which list the menu shows (App.cpp)

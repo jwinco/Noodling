@@ -3,6 +3,21 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-19 (update 57)
+- `DjShow` ignores DJ commands that arrived before the show began, so
+  `STOPWATCH_PHONE` scene commands (fed at start) do nothing in the sim.
+  Use `STOPWATCH_CREW_EVENTS="cue:14:<cmd>@<sec>"` instead; screenshot mode
+  runs about five times faster than real time, so the seconds don't line
+  up with GIF time. The Turntable's three-scene picture is a still.
+- `M5Canvas::pushRotateZoom`'s transparent colour must be given as
+  `color888(...)` from the sprite itself; a plain 565 number was read as a
+  different colour.
+- The overlay leaves DJ shows alone (they act on commands themselves) and
+  resets when the show changes, so a breakdown doesn't follow you into
+  another show.
+- A constant named `kTwoPi` in the Turntable clashed with another in scope;
+  it is `kTurn` there.
+
 ## 2026-12-19 (hardware: Justin's backer)
 - Our printed base and the wrist-case holder didn't print right (the
   owner). Justin Belcher designed a backer instead; the owner sent his

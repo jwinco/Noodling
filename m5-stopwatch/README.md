@@ -193,15 +193,20 @@ For the Hot Santa Rave, where N2N is headlining: three shows the DJ can
 steer live from the phone page's **DJ Booth** card, in the B14 friend
 build and Molly's (not TAP). Each runs by itself on the beat too, changing
 scene and colour as it goes. From the card the DJ can switch every crew
-Puck in range to one show (these three, Hello My Name Is or Celeste's
-piggy shows), then pick a scene, a colour, **DROP**, **Strobe** or
-**Breakdown**.
+Puck in range to one show (the DJ shows, Celeste's piggy shows, or party
+picks like Snow Globe Rave, Ho Ho Ho's, Mirror Ball and Laser Fan), then
+pick a scene, a colour, **DROP**, **Strobe** or **Breakdown**. Since update
+57 DROP, Strobe, Breakdown and the colours work over every show, not only
+the DJ shows: a white flash and rings for DROP, a strobe, a dimmed
+breakdown, and a ring of the chosen colour round the edge. Scenes still
+only change the DJ shows ([preview over Dragon Piggy](previews/dj-booth/dj-controls-over-dragon-piggy.gif)).
 
 | # | Show | What it does |
 |---|---|---|
 | 126 | [N2N](previews/dj-booth/126-n2n.gif) ([scenes](previews/dj-booth/126-n2n-scenes.png)) | For N2N's headline set. Four scenes, 32 beats each: his name in neon tubes over a heartbeat trace drawn from the real kicks, a beating heart with "DANCE THERAPY" (his label), a striped retro sunset with neon palms, and a tunnel of neon frames flying out. Original lettering, not his logo. |
 | 127 | [Rampage DJ](previews/dj-booth/127-rampage-dj.gif) ([scenes](previews/dj-booth/127-rampage-dj-scenes.png)) | Six Santa Rampage scenes, 16 beats each: the sleigh across the moon, HO HO HO, a candy cane spiral, a snowstorm, presents, and SANTA RAMPAGE in chasing lights. |
 | 128 | [Santa Strip](previews/dj-booth/128-santa-strip.gif) ([stages](previews/dj-booth/128-santa-strip-stages.png)) | Santa at a pole under club beams, losing a piece every two bars: the hat flies, then the coat (hairy belly and braces), then the trousers (heart boxers and stripy socks), then a NAUGHTY bar and a HO HO HOT finale with candy canes and hearts. Goofy, nothing shown. |
+| 133 | [Turntable](previews/dj-booth/133-turntable.gif) ([scenes](previews/dj-booth/133-turntable-scenes.png)) | Update 57: a DJ deck from above, spinning at a steady 33 1/3. Three scenes: a black record whose played grooves glow with the music and a needle that creeps inward, a see-through coloured record with rings for the bands, and a CDJ-style jog wheel with a ring of lights, BPM and PLAY and CUE. The tone arm, strobe dots, pitch fader and a "DJ" label that turns with the record. Kicks flash the grooves. Also in Just for Fun (TAP too, with a TAP label). |
 
 ### Holiday
 
@@ -404,9 +409,9 @@ and **Settings is always the last row**. Holding A goes back one level.
 | - Beat Shows | Patterns 9 to 15, Liquid Light, Firefly Jar and Koi Pond (123 to 125), then Justin's originals 0 to 8 |
 | - Living Art | Living art 83 to 91 and the photographic pieces 96 to 107 |
 | - Holiday Lights | Holly, Candle, Ornament, Fireplace, Snowman Globe, then the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69) |
-| - Just for Fun | The Burn, Banana, Hot Dog, Eye, Gate B14, Hello My Name Is |
+| - Just for Fun | The Burn, Banana, Hot Dog, Eye, Gate B14, Hello My Name Is, Turntable |
 | - Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo |
-| - DJ Booth | N2N, Rampage DJ, Santa Strip (not TAP) |
+| - DJ Booth | N2N, Turntable, Rampage DJ, Santa Strip (not TAP) |
 | Crew | Crew (radar and sync), Find, Messages, If Lost, and the Swarm apps: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
 | Party | Fun Meter, Devin's Fun Meter, Dance Score, Bounce Sesh, Gizmoth, New Year, Set Times, Tally |
 | Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
@@ -592,7 +597,7 @@ pick one from a list, brightness, your name, your crew code, crew sync, call
 the crew, set times, the clock, the Boise flight, the ear guard's
 calibration, **Find my watch** (makes it strobe), **If lost** details,
 timers, a meet-up spot for the crew, birthdays, your location (for sunrise
-and sunset), the **Bounce Sesh** history with emoji and comments, the **Swarm** cues, and the **DJ Booth** card (put every crew Puck on one show and steer the DJ shows live; not on TAP's page). What
+and sunset), the **Bounce Sesh** history with emoji and comments, the **Swarm** cues, and the **DJ Booth** card (put every crew Puck on one show and steer it live: DROP, Strobe, Breakdown and colours on any show, scenes on the DJ shows; not on TAP's page). What
 the watch has to tell you (a crew member needs help, a fall, time's up) shows
 at the top while it's connected. Its **Follow flights** switch looks the flight up on the phone
 and passes it to the watch, so no hotspot is needed; keep the page open

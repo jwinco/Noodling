@@ -15,6 +15,56 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 57 - 19 December 2026: Turntable, and the DJ steers every show
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-57/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-57/TAP-Guide.pdf)
+
+The owner asked for the DJ to be able to steer Celeste's piggy shows and
+other fun ones too, and for a spinning turntable show that makes it clear
+it's a DJ setup.
+
+**New**
+- **Turntable** (133), a light show: a DJ deck seen from above, spinning at
+  a steady 33 1/3. Three scenes the DJ can pick, or that change by
+  themselves every 32 beats:
+  - a black record whose played grooves glow with the music, while the
+    needle slowly creeps inward;
+  - a see-through coloured record with rings for the bass, mids and highs;
+  - a CDJ-style jog wheel: a ring of lights, the tempo in BPM, DECK 1,
+    PLAY and CUE.
+  The tone arm, strobe dots, pitch fader, START and 33/45 buttons, and a
+  "DJ" label that turns with the record ("TAP RECORDS" on TAP watches).
+  Kicks flash the grooves and send rings out. In Light Shows, DJ Booth
+  (second, after N2N) and in Just for Fun (TAP too).
+- **The DJ steers every show.** DROP, Strobe, Breakdown and the colour
+  buttons on the phone page's DJ Booth card now work over any show, not
+  only the DJ shows: DROP is a white flash with rings, Strobe a three
+  second strobe, Breakdown dims the show until the next command, and a
+  colour puts a fading ring of it round the edge. Scenes still only change
+  the DJ shows (N2N, Turntable, Rampage DJ, Santa Strip). Off with the
+  same switch as the rest of the DJ booth (Settings, Features, DJ booth).
+- **More shows on the DJ Booth card**, in three rows: the DJ shows,
+  Celeste's piggy shows (Dragon Piggy, Piggy Badge, Team Celeste, her four
+  pictures and the two letterings), and party picks (Snow Globe Rave, Ho
+  Ho Ho's, Disco Ornament, Light Strand, Leg Lamp, Dick in a Box, Gate
+  B14, Mirror Ball, Warp Tunnel, Beat Fireworks, Laser Fan, Liquid Light,
+  Hello My Name Is, Devin's Fun Meter).
+
+**Changed**
+- DJ Booth group: N2N, Turntable, Rampage DJ, Santa Strip.
+- TAP's Just for Fun gains Turntable.
+- Crew radio: Turntable goes out as Disco Ball (2), the other show that
+  spins.
+- Both guides: page 2, the DJ booth page and the menu tables.
+
+**Fixed**
+- Nothing this time.
+
+Built on Justin Belcher's Stopwatch firmware (MIT).
+
+---
+
 ## Update 56 - 19 December 2026: your name on the clock, easier taps, ear guard at 98
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-56/Party-Puck-Guide.pdf)

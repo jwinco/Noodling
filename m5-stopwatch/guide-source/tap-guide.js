@@ -1,4 +1,4 @@
-// The TAP guide (update 49; update 56's news): guide.html, retold for the TAP build. TAP has
+// The TAP guide (update 49; update 57's news): guide.html, retold for the TAP build. TAP has
 // nothing of Boise, B14, Santa Rampage or Celeste, and its seasonal shows and
 // apps sit in one Seasonal group. This loads guide.html, makes those changes
 // in the page, then prints the PDF, so the two guides never drift apart.
@@ -43,9 +43,17 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 56</h2>
+  <h2>What's new in update 57</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 57: the Turntable</h3>
+  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
+    <div style="flex:0 0 1.25in;text-align:center"><img class="watch" src="img/tap/turntable.png" style="width:100%"><div class="cap">Turntable</div></div>
+    <p class="small" style="margin:0"><b>Turntable</b>, in Light Shows, Just for Fun: a DJ's deck from above, the record turning
+    at a steady 33 1/3, its label reading DJ, strobe dots round the platter and the tone arm working inward. The grooves
+    already played glow with the music and every kick sends a ring of light out from the needle. Every 32 beats it changes:
+    black vinyl, see-through coloured vinyl lit by the bass, mids and highs, and a CD deck's jog wheel showing the tempo.</p>
+  </div>
   <h3>Update 56: your name on the clock, easier taps, ear guard at 98</h3>
   <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
     <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/tap/clockname.png" style="width:100%"><div class="cap">Your name</div></div>
@@ -65,13 +73,6 @@ const { chromium } = require('playwright');
     dancing in a steady rhythm; dancing in time with the music scores extra. Tap the dial to switch between the best
     3-second average, live, and the all-time peak. It listens on the watch only and records nothing.</p>
   </div>
-  <h3>Update 54: Hello My Name Is, and a faster start</h3>
-  <div style="display:flex;gap:8px;margin:2px 0 4px">
-    <div style="flex:1;text-align:center"><img class="watch" src="img/hello.png" style="width:18%"><div class="cap">Hello My Name Is</div></div>
-  </div>
-  <p class="small"><b>Hello My Name Is</b>, in Light Shows, Just for Fun: your name on a name tag that hops on the kick,
-  with doodles and glitter; tap it to type your name. <b>Faster</b>: Holly, Candle and the painted shows (Ornament,
-  Fireplace and the rest) start much faster, and the buttons answer straight away.</p>
   <div class="foot"><span>TAP</span><span>2</span></div>`);
 
     // What it is.
@@ -118,7 +119,11 @@ const { chromium } = require('playwright');
     find('li', 'Holiday Lights:').innerHTML = '<b>Seasonal Lights:</b> Holly, Candle, Ornament and Fireplace, quiet and ' +
       'realistic with no beat (they sway when you move); then Snowman Globe and the fifteen Christmas light shows, on the kick.';
     find('li', 'Just for Fun:').innerHTML = '<b>Just for Fun:</b> The Burn (the fire builds on every beat until it blows), ' +
-      'Banana (peels itself on the beat), Hot Dog, Eye and Hello My Name Is (your name on a name tag; tap to type it).';
+      'Banana (peels itself on the beat), Hot Dog, Eye, Hello My Name Is (your name on a name tag; tap to type it) and ' +
+      'Turntable (a DJ\'s deck: a spinning record or a CD jog wheel).';
+    find('tr', 'Mega Banana (secret code only)').innerHTML = '<td>&nbsp;&nbsp;<b>Just for Fun</b></td><td>The Burn (the Man ' +
+      'burns on the beat) · Banana · Hot Dog · Eye · Hello My Name Is (tap to type your name) · Turntable · and, hidden, ' +
+      'Mega Banana (secret code only)</td>';
 
     // Party games, Easter eggs, features.
     drop('.feat', 'Boise Arrivals');

@@ -1362,6 +1362,7 @@ void App::update() {
       }
       party_.afterFrame();
       drawHotDogRain(now);
+      if (!lost) dj_.draw(canvas_, party_.info(), pattern_, dt);
       if (!lost) drawSwarmCue();
       if (!lost) drawNewYear();
       party_.drawAlerts(canvas_);

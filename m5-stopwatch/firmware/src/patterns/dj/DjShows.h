@@ -10,6 +10,9 @@
 #include "patterns/rampage/RampageShows.h"
 
 class DjShow : public RampageShow {
+ public:
+  bool obeysDj() const override { return true; }
+
  protected:
   void start() final;
   void draw(M5Canvas& canvas, const FrameInfo& frame) final;

@@ -412,6 +412,12 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   menu drags 20 px, Gizmoth's buttons reach 0.32 R off the pet, and
   Settings, Touch check (132, crew 36; phone `touchreset`). Ear Guard's
   default calibration is 98, measured by the owner against a phone meter.
+- **Update 57** (the owner): Turntable (133, `dj/TurntablePattern`, a
+  `DjShow` with 3 scenes: vinyl, coloured vinyl, CDJ jog; DJ Booth and
+  Just for Fun, TAP too with a TAP label; crew 2). `app/DjOverlay` draws
+  DROP, Strobe, Breakdown and colours over any show whose
+  `Pattern::obeysDj()` is false. The phone DJ card sends Celeste's shows
+  and party picks too.
 - Settings (December 2026) has two pages of its own: **Features** (on/off
   for crew sync, crew messages, swarm cues, follow the leader, help button, fall alert, lost
   screen, ear warnings, water reminder, battery saver, flashlight shortcut, lost
@@ -726,3 +732,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-17 | DJ booth, N2N, Rampage DJ, Santa Strip, Hello My Name Is, Radiance, faster Candle/Holly/painted shows (update 54); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 60.3%; TAP 26.0% / 49.9% | 26.1% | 57.5% |
 | 2026-12-18 | Devin's Fun Meter (update 55); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 67.7%; TAP 26.0% / 57.2% | 26.1% | 64.8% |
 | 2026-12-19 | Name on the clock, touch fix and Touch check, ear guard 98 (update 56); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 67.7%; TAP 26.0% / 57.3% | 26.1% | 64.9% |
+| 2026-12-19 | Turntable, DJ booth over every show (update 57); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 67.9%; TAP 26.0% / 57.5% | 26.1% | 65.1% |

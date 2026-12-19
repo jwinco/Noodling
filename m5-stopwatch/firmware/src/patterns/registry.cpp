@@ -63,6 +63,7 @@
 #include "patterns/KoiPondPattern.h"
 #include "patterns/partypack/DevinFunMeterPattern.h"
 #include "patterns/TouchCheckPattern.h"
+#include "patterns/dj/TurntablePattern.h"
 #include "patterns/HelloNamePattern.h"
 #include "patterns/dj/DjShows.h"
 #ifdef TOTEM_MOLLY
@@ -244,6 +245,7 @@ const std::vector<Pattern*>& allPatterns() {
   static HelloNamePattern& helloName = made<HelloNamePattern>();  // update 54, every full build
   static DevinFunMeterPattern& devinFunMeter = made<DevinFunMeterPattern>();  // update 55, Devin's
   static TouchCheckPattern& touchCheck = made<TouchCheckPattern>();  // update 56, Settings opens it
+  static TurntablePattern& turntable = made<TurntablePattern>();  // update 57: the DJ's deck
 #ifndef TOTEM_TAP  // the DJ booth's shows are the B14 crew's (update 54)
   static N2NPattern& n2n = made<N2NPattern>();
   static RampageDjPattern& rampageDj = made<RampageDjPattern>();
@@ -404,6 +406,7 @@ const std::vector<Pattern*>& allPatterns() {
       MOLLY(radiance, liquidLight),    // 130
       &devinFunMeter,                  // 131, update 55
       &touchCheck,                     // 132, update 56: Settings, Touch check
+      &turntable,                      // 133, update 57
   };
   return patterns;
 #undef MOLLY
@@ -444,12 +447,12 @@ const std::vector<Category>& allCategories() {
 #endif
          {94, 95, 108, 109, 93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}, kLightShows},
 #ifdef TOTEM_TAP
-        {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30, 129}, kLightShows},
+        {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30, 129, 133}, kLightShows},
 #else
         {"Just for Fun", "Burn, banana, hot dog, gate B14", 0.12f, {26, 27, 28, 29, 30, 129}, kLightShows},
         {"Dragon Piggy", "Celeste's piggy, badges and art", 0.90f, {115, 114, 116, 121, 122, 117, 118, 119, 120},
          kLightShows},
-        {"DJ Booth", "N2N, Rampage DJ, Santa Strip", 0.78f, {126, 127, 128}, kLightShows},
+        {"DJ Booth", "N2N, Turntable, Rampage DJ, Santa Strip", 0.78f, {126, 133, 127, 128}, kLightShows},
 #endif
         {"Crew", "Find, message, swarm together", 0.45f, {31, 40, 41, 39, 48, 52, 53, 54, 55, 56, 57, 49, 50}},
         {"Party", "Games, Gizmoth, New Year, set times", 0.30f, {43, 131, 33, 44, 92, 78, 34, 46}},
@@ -494,9 +497,10 @@ size_t crewPatternId(size_t local) {
   // The DJ booth's Show cue sends our own numbers, not these.
   // Update 55: Devin's Fun Meter (as the Fun Meter, 43).
   // Update 56: Touch check (as the Clock, 36).
+  // Update 57: Turntable (as Disco Ball, 2: it spins).
   static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7, 62, 60,
                                         10, 30, 13, 12, 5, 11, 9, 26, 26, 0, 2, 28, 59, 60, 17, 18, 22, 19,
-                                        12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5, 14, 76, 76, 12, 22, 43, 36};
+                                        12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5, 14, 76, 76, 12, 22, 43, 36, 2};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;
