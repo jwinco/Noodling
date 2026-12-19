@@ -288,30 +288,26 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   else the typed name, else a code like "Puck 3F7A", renamed live by
   `platform::phoneRename`). Code still says
   Totem in places (`TOTEM_VISUALIZERS_ONLY`, comments); leave those.
-- **Hardware** (updates 16 and 17): `m5-stopwatch/hardware/` holds the
-  magnet base the owner will wear it with: since update 17 one N45 disc
-  magnet, 2 in x 1/8 in (50.8 x 3.175 mm, supermagnetstore.com), under the
-  watch, and another in a printed cup inside the clothing. Zaven (who came
-  up with wearing it this way) recommended them and Justin bought them;
-  Amazon magnets didn't hold. The magnet covers the speaker, so the base
-  vents it out through a slot in the top edge. `make_base.py` (manifold3d + trimesh) writes
-  the two STL files from M5Stack's size drawing (51.95 x 15.5 mm, M2 screws
-  40 mm apart on the back, raised speaker grille at the top of the back).
+- **Hardware** (`m5-stopwatch/hardware/`): since 19 December 2026 the
+  Puck is worn with **Justin Belcher's backer** (`hardware/justin-backer/`:
+  his Bambu Studio 3MF as received, plus the same shape as an STL; credit
+  him). A 5 mm disc screwed on through the watch's own two M2 holes (40 mm
+  apart; screws about 2 mm longer), a 32.2 mm pocket on the watch side for
+  one 1.26 in x 1/8 in N52 magnet (the owner's BY JMY 20-pack on Amazon),
+  and a second magnet inside the clothing. The watch has four small magnets
+  in its back, so the pocket magnet goes in the way that clings to the
+  watch, then the outside magnet is turned to pull. The owner removed our
+  earlier designs (they didn't print right): the update 16/17 base and cup
+  (`make_base.py`) and the wrist-case snap-in holder (`wristcase-magnet/`)
+  are in git history up to commit 0c83be3; their pictures are kept in
+  `hardware/renders/old-printed-base/` and `old-wristcase-holder/`.
   `render/` renders the Puck with three.js in Playwright (`node render.js`,
-  `python3 make_gif.py`; it serves `m5-stopwatch/` over a local web server).
-  M5Stack's own product photos are linked, not copied. M5Stack's docs need
-  `docs.m5stack.com` and `m5stack-doc.oss-cn-shenzhen.aliyuncs.com`, allowed
-  on the "Noodling (M5Stack docs)" cloud environment.
-  `hardware/wristcase-magnet/` (December 2026, the owner's upload): the
-  "M5Stack StopWatch wrist watch case" from Printables (model 1931426, its
-  maker credited; licence unchecked, printables.com is blocked here, and
-  its original STL is not in the repo) turned into a snap-in magnet holder:
-  lugs cut off, speaker vent at +x (the watch's top in that file), cups to
-  match. Versions for 2 in magnets and for 1.26 in x 1/8 in N52 (32 mm,
-  the owner bought the BY JMY 20-pack on Amazon), one or two stacked.
-  Two 32 mm discs don't fit side by side under the watch. Scripts write the
-  STLs from the original case file; check watertight after export (the
-  case's rounded top edge leaves slivers if trimmed all round).
+  `python3 make_gif.py`; it serves `m5-stopwatch/` over a local web server),
+  now with Justin's backer; the guide's pages 8 and 9 and its appendix use
+  those pictures. M5Stack's own product photos are linked, not copied.
+  M5Stack's docs need `docs.m5stack.com` and
+  `m5stack-doc.oss-cn-shenzhen.aliyuncs.com`, allowed on the "Noodling
+  (M5Stack docs)" cloud environment.
 - **Santa Rampage** (update 19, December 2026): Boise's costumed bar crawl
   the owner's crew puts on each December, ending at the Hot Santa Rave they
   host (Shrine Social Club basement; a fundraiser for the Idaho Burners

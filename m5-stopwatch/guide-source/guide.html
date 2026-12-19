@@ -248,10 +248,10 @@ table.tight td, table.tight th { padding: 2px 6px; }
 <div class="page">
   <h2>The Puck itself</h2>
   <img src="../hardware/renders/party-puck-hero.png" style="width:100%;height:3.1in;object-fit:contain;background:#1d1b22;border-radius:10px;margin-bottom:8px">
-  <p>The Party Puck is an <b>M5Stack StopWatch</b> sitting in a <b>3D-printed base</b> with a big neodymium magnet glued
-  under it, 2 inches across, almost the watch's own size. A second magnet like it, in a thin printed cup, goes inside your
-  shirt or jacket, and the two hold each other through the cloth: no pin holes, and it comes off in a second. The magnets
-  are the ones Zaven, who came up with wearing it this way, recommended to Justin.</p>
+  <p>The Party Puck is an <b>M5Stack StopWatch</b> with <b>Justin Belcher's printed backer</b> screwed onto its back. A
+  1.26 inch neodymium magnet sits in a pocket in the backer, held against the watch. A second magnet like it goes inside
+  your shirt or jacket, and the two hold each other through the cloth: no pin holes, and it comes off in a second. Wearing
+  it on magnets was Zaven's idea.</p>
   <table class="tight">
     <tr><td style="width:24%"><b>The watch</b></td><td>M5Stack StopWatch, model C152, about US$45</td></tr>
     <tr><td><b>Size</b></td><td>52 mm across, 15.5 mm thick (about a big poker chip), 39 g</td></tr>
@@ -260,58 +260,55 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td><b>Inside</b></td><td>Microphone, 1 W speaker, motion sensor, clock, Wi-Fi, Bluetooth, 450 mAh battery, USB-C</td></tr>
     <tr><td><b>Buy it</b></td><td><span class="link">shop.m5stack.com</span> (search "Stopwatch"); also DigiKey, Mouser, OpenELAB</td></tr>
     <tr><td><b>Photos and specs</b></td><td><span class="link">docs.m5stack.com/en/core/StopWatch</span></td></tr>
-    <tr><td><b>The base</b></td><td>Print files and steps: the <b>hardware</b> folder on GitHub (github.com/jwinco/Noodling, m5-stopwatch)</td></tr>
+    <tr><td><b>The backer</b></td><td>Justin's print file and steps: the <b>hardware</b> folder on GitHub (github.com/jwinco/Noodling, m5-stopwatch)</td></tr>
   </table>
   <div class="grid2" style="margin-top:8px">
     <div><img src="../hardware/renders/party-puck-worn.jpg" style="width:100%;height:2.05in;object-fit:cover;border-radius:8px"><div class="cap">On a denim jacket</div></div>
-    <div><img src="../hardware/renders/party-puck-back.png" style="width:100%;height:2.05in;object-fit:cover;border-radius:8px"><div class="cap">From behind: the 2 inch magnet</div></div>
+    <div><img src="../hardware/renders/party-puck-back.png" style="width:100%;height:2.05in;object-fit:cover;border-radius:8px"><div class="cap">From behind: Justin's backer</div></div>
   </div>
-  <p class="small" style="margin-top:6px">These are renderings: the watch drawn to M5Stack's measurements, the base from the real print
-  files. Nobody has the watch in hand yet.</p>
+  <p class="small" style="margin-top:6px">These are renderings: the watch drawn to M5Stack's measurements, the backer from Justin's
+  real print file.</p>
   <div class="foot"><span>Party Puck</span><span>8</span></div>
 </div>
 
-<!-- the magnet base -->
+<!-- the magnet backer -->
 <div class="page">
-  <h2>Making the magnet base</h2>
+  <h2>Making the magnet backer</h2>
   <div style="display:grid;grid-template-columns:2.6in 1fr;gap:18px;align-items:start">
     <img src="../hardware/renders/party-puck-exploded.png" style="width:100%;border-radius:8px">
     <div>
       <h3 style="margin-top:0">What to get</h3>
       <ul>
-        <li>The two print files, <b>party-puck-base.stl</b> and <b>party-puck-backer.stl</b> (the cup for the inside magnet),
-          from the hardware folder. Any 3D printing shop or a friend's printer can do them.</li>
-        <li><b>2 neodymium disc magnets</b>, N45, <b>2 inches across, 1/8 inch thick</b> (supermagnetstore.com: "Neodymium
-          Magnets N45 2 in x 1/8 in Disc").</li>
-        <li>Two-part epoxy.</li>
-        <li>Optional: two <b>M2 screws</b>, 1 mm longer than the two in the back of the watch.</li>
+        <li><b>Justin's backer</b>, printed: <b>Stopwatch_Backer_-_1.26x.125_mag.3mf</b> (Bambu Studio), or the same shape as
+          <b>stopwatch-backer-32mm.stl</b>, from the hardware folder.</li>
+        <li><b>2 neodymium disc magnets</b>, N52, <b>1.26 x 1/8 inch</b>: BY JMY's 20-pack on Amazon, $24.99, enough for
+          ten Pucks.</li>
+        <li>Two <b>M2 screws, about 2 mm longer</b> than the two in the back of the watch.</li>
       </ul>
       <h3>Printing</h3>
-      <p>PETG or PLA, 0.2 mm layers, 3 walls, 30% infill, flat side down, no supports. A bright colour shows round the
-      edge of the watch.</p>
+      <p>Print Justin's file as it is set up: PLA, 0.2 mm layers, 2 walls, 15% infill, supports on. A bright colour
+      shows round the edge of the watch.</p>
     </div>
   </div>
   <h3>Putting it together</h3>
   <ol class="steps" style="font-size:9.6pt;margin-top:2px">
-    <li><b>Careful:</b> two of these magnets snap together hard enough to pinch skin and chip each other. Keep them a
-      foot apart while you work; slide them apart sideways.</li>
-    <li><b>Try the fit</b> of the watch in the base, and of a magnet in each part.</li>
-    <li><b>Screws</b> (if you use them) go in first, from underneath, into the watch's own screw holes. Or use strong
-      double-sided tape (3M VHB).</li>
-    <li><b>Find the faces that pull:</b> let the magnets pull together through a few layers of cardboard and mark an X
-      on both touching faces.</li>
-    <li><b>Glue them in, X showing</b>: one under the base, one in the cup. Let the epoxy set overnight.</li>
-    <li><b>Wear it:</b> base outside, cup inside, its open side to the cloth. USB-C stays free for charging; the speaker
-      sounds out of a slot in the top edge.</li>
+    <li><b>Careful:</b> these magnets snap together hard enough to pinch skin. Slide them apart sideways.</li>
+    <li><b>Take out the two screws</b> on the back of the watch.</li>
+    <li><b>Put a magnet in the pocket</b> on the backer's flat side, the side against the watch. The watch has small magnets
+      in its back: touch the magnet to the watch first, and put it in with the face that clings to the watch facing up.</li>
+    <li><b>Line up the second magnet:</b> hold it against the outside of the backer and turn it over until it pulls
+      instead of pushing away. Mark the face that points at the Puck.</li>
+    <li><b>Screw the backer on</b> with the longer screws, in the watch's own screw holes. The heads sit down in the holes.</li>
+    <li><b>Wear it:</b> the Puck outside your shirt or jacket, the second magnet inside, marked face towards the Puck.
+      USB-C stays free for charging.</li>
   </ol>
   <div class="grid3" style="margin-top:6px">
-    <div><img src="../hardware/renders/party-puck-parts.png" style="width:100%;border-radius:8px"><div class="cap">Base (upside down) and cup, magnets in</div></div>
-    <div><img src="../hardware/renders/party-puck-side.png" style="width:100%;border-radius:8px"><div class="cap">The lip stays below the buttons</div></div>
+    <div><img src="../hardware/renders/party-puck-parts.png" style="width:100%;border-radius:8px"><div class="cap">The backer: outside, and the pocket side</div></div>
+    <div><img src="../hardware/renders/party-puck-side.png" style="width:100%;border-radius:8px"><div class="cap">It adds 5 mm under the watch</div></div>
     <div><img src="../hardware/renders/party-puck-crew.png" style="width:100%;border-radius:8px"><div class="cap">A crew, a colour each</div></div>
   </div>
-  <div class="box" style="font-size:9.5pt"><b>Good to know:</b> the base hasn't been printed or fitted yet, so expect to adjust the fit
-  once (the hardware folder says how). Each magnet weighs about 48 g, more than the watch. Keep them away from
-  pacemakers, bank cards and small children.</div>
+  <div class="box" style="font-size:9.5pt"><b>Good to know:</b> sounds may be quieter with the magnet behind the speaker. A thick
+  coat weakens the pull. Keep magnets away from pacemakers, bank cards and small children.</div>
   <div class="foot"><span>Party Puck</span><span>9</span></div>
 </div>
 
@@ -859,7 +856,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <h3>What you need</h3>
   <ul>
     <li>An <b>M5Stack StopWatch</b> (model C152) and a USB-C cable that carries data.</li>
-    <li>To wear it: the printed magnet base (see "Making the magnet base").</li>
+    <li>To wear it: Justin's printed magnet backer (see "Making the magnet backer").</li>
     <li>A computer with <b>Chrome or Edge</b> (Windows, Mac or Linux).</li>
     <li>Your phone, for the remote (Bluefy on iPhone).</li>
   </ul>
@@ -897,26 +894,26 @@ table.tight td, table.tight th { padding: 2px 6px; }
 <div class="page">
   <h2>Appendix: the Puck, full size</h2>
   <p>Every rendering of the finished Puck, as large as the page allows. They are drawn on a computer: the watch to
-  M5Stack's own measurements, the base and the magnet cup from the real print files in the hardware folder, and the
-  screens from the simulator. Nobody has the real thing in hand yet (December 2026).</p>
+  M5Stack's own measurements, Justin's backer from his real print file in the hardware folder, and the screens from
+  the simulator.</p>
   <img src="../hardware/renders/party-puck-hero.png" style="width:100%;height:6.9in;object-fit:contain;border-radius:10px;background:#f3f0f7">
-  <p class="cap" style="font-size:10pt;margin-top:6px">The Party Puck: the watch in its printed base, showing Warp Tunnel.</p>
+  <p class="cap" style="font-size:10pt;margin-top:6px">The Party Puck: the watch on Justin's printed backer, showing Warp Tunnel.</p>
   <div class="foot"><span>Party Puck</span><span>28</span></div>
 </div>
 
 <div class="page">
   <h2>Appendix: from behind, and side on</h2>
   <img src="../hardware/renders/party-puck-back.png" style="width:100%;height:4.1in;object-fit:contain;border-radius:10px;background:#f3f0f7">
-  <p class="cap" style="font-size:10pt;margin-top:6px">From behind: the 2 inch magnet fills the back of the base.</p>
+  <p class="cap" style="font-size:10pt;margin-top:6px">From behind: Justin's backer, its two screws sitting down in their holes.</p>
   <img src="../hardware/renders/party-puck-side.png" style="width:100%;height:3.6in;object-fit:contain;border-radius:10px;background:#f3f0f7">
-  <p class="cap" style="font-size:10pt;margin-top:6px">Side on: the base's lip stays below the buttons and the USB-C port.</p>
+  <p class="cap" style="font-size:10pt;margin-top:6px">Side on: the backer adds 5 mm under the watch, clear of the buttons and the USB-C port.</p>
   <div class="foot"><span>Party Puck</span><span>29</span></div>
 </div>
 
 <div class="page">
   <h2>Appendix: how it goes together</h2>
   <img src="../hardware/renders/party-puck-exploded.png" style="width:100%;height:8.2in;object-fit:contain;border-radius:10px;background:#f3f0f7">
-  <p class="cap" style="font-size:10pt;margin-top:6px">Top to bottom: the StopWatch; the printed base; the 2 inch magnet glued under it; your shirt or jacket; the second magnet in its printed cup, inside the clothing.</p>
+  <p class="cap" style="font-size:10pt;margin-top:6px">Top to bottom: the StopWatch; a 1.26 inch magnet, which sits in the backer's pocket; Justin's printed backer; the two longer screws; your shirt or jacket; the second magnet, inside the clothing.</p>
   <div class="foot"><span>Party Puck</span><span>30</span></div>
 </div>
 
@@ -928,11 +925,11 @@ table.tight td, table.tight th { padding: 2px 6px; }
 </div>
 
 <div class="page">
-  <h2>Appendix: the printed parts, and a crew</h2>
+  <h2>Appendix: the backer, and a crew</h2>
   <img src="../hardware/renders/party-puck-parts.png" style="width:100%;height:4.0in;object-fit:contain;border-radius:10px;background:#f3f0f7">
-  <p class="cap" style="font-size:10pt;margin-top:6px">The base (left, upside down) and the cup, each with its magnet glued in.</p>
+  <p class="cap" style="font-size:10pt;margin-top:6px">Justin's backer from outside (left) and from the side against the watch, with the magnet's pocket (right).</p>
   <img src="../hardware/renders/party-puck-crew.png" style="width:100%;height:3.6in;object-fit:contain;border-radius:10px;background:#f3f0f7">
-  <p class="cap" style="font-size:10pt;margin-top:6px">A crew of five, each base printed in a different colour.</p>
+  <p class="cap" style="font-size:10pt;margin-top:6px">A crew of five, each backer printed in a different colour.</p>
   <div class="foot"><span>Party Puck</span><span>32</span></div>
 </div>
 

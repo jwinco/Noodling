@@ -8,15 +8,14 @@ party tools for friends who all have these watches.
 Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch)
 (MIT licence). Everything here stands on his work; see [Credits](#credits).
 
-![The Party Puck: the watch in its printed magnet base](hardware/renders/party-puck-hero.png)
+![The Party Puck: the watch on its printed magnet backer](hardware/renders/party-puck-hero.png)
 
 **The device:** an M5Stack StopWatch (about US$45, 52 mm across, 15.5 mm
-thick, 39 g) in a 3D-printed base with a 2 inch neodymium magnet under it; a
-second magnet inside your shirt or jacket holds it on through the cloth. [hardware/](hardware/) has the links to buy
-the watch, M5Stack's photos and size drawing, renderings of the finished
-Puck, and the print files for the base, plus a snap-in magnet holder made
-from a wrist case on Printables, for 2 in or cheaper 1.26 in magnets
-([hardware/wristcase-magnet/](hardware/wristcase-magnet/)).
+thick, 39 g) with Justin Belcher's 3D-printed backer screwed on, a 1.26 inch
+neodymium magnet in its pocket; a second magnet inside your shirt or jacket
+holds it on through the cloth. [hardware/](hardware/) has the links to buy
+the watch and the magnets, M5Stack's photos and size drawing, renderings of
+the finished Puck, and Justin's print file with the steps.
 
 **For friends:** the illustrated guide, [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/latest/download/Party-Puck-Guide.pdf),
 covers every feature with screenshots and how to set it up.

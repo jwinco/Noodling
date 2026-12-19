@@ -35,9 +35,9 @@ Latest version: https://github.com/jwinco/Noodling/blob/main/m5-stopwatch/resear
   design". A community case (kawacci, below) says they are 6 x 3 mm discs,
   and the CounterClock desk stand the owner was sent has four 6.2 mm holes on
   a 25 mm square around the middle, which fits. Their poles and strength
-  aren't published. Our magnet holders put the big magnet 2 mm under the
-  back, so glue it the way that pulls the watch down (hold a loose magnet to
-  the watch's back first and see which face it clicks to).
+  aren't published. Justin's backer (December 2026) holds its 1.26 in magnet right
+  against the back, so put it in the way that pulls the watch down (hold a
+  loose magnet to the watch's back first and see which face it clicks to).
   *Update (Claude, 2026-12-16):* M5Stack's own size drawing
   ([C152-StopWatch-model-size.pdf](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1242/C152-StopWatch-model-size.pdf))
   shows four 5 mm circles on a 25.46 mm square on the back. That matches
@@ -98,7 +98,8 @@ and a lower brightness stretch it most.
 | Case Stand (AILog) | Opens like a case, folding stand behind; takes a MagSafe magnet sheet; PETG, about 45 minutes | [MakerWorld 3042009](https://makerworld.com/en/models/3042009-m5stack-stopwatch-case-stand) |
 | StopWatch TPU Case | Flexible bumper, buttons and ports open | [MakerWorld 3456643](https://3dgo.app/models/makerworld/3456643) |
 | Wrist-watch mount and protector (kawacci) | Uses the watch's own back magnets and strap holes; STL and STEP; README in Japanese | [kawacci/m5-stopwatch-watch-case](https://github.com/kawacci/m5-stopwatch-watch-case) |
-| Our magnet holders | Made from the "elegant" case: for one 2 in x 1/8 in magnet, or 1.26 in x 1/8 in N52 (one or two stacked), each with a cup worn inside clothing | [hardware/wristcase-magnet](../hardware/wristcase-magnet/) |
+| Our magnet holders | Out of date (2026-12-19): made from the "elegant" case, for one 2 in x 1/8 in magnet or 1.26 in x 1/8 in N52, each with a cup. The owner reports they didn't print right; their files were taken out (still in git history, up to commit 0c83be3). Replaced by Justin's backer, below | Pictures: [renders/old-wristcase-holder](../hardware/renders/old-wristcase-holder/) |
+| Justin Belcher's backer (2026-12-19) | 5 mm printed disc screwed on with the watch's own two screw holes (2 mm longer M2 screws); a pocket for one 1.26 in x 1/8 in N52 magnet against the back; a second magnet inside clothing. PLA, Bambu X1C file. The owner's choice; not yet checked how well it holds by us | [hardware/justin-backer](../hardware/justin-backer/) |
 | Wristwatch kit (take20m) | Band adapter for standard 22 mm straps, charging stand at 25 degrees | [take20m/M5StopWatch-Watch](https://github.com/take20m/M5StopWatch-Watch) (`3d-print/`, per its listing; the repo now shows power tests) |
 | Official StopWatch outer model (M5Stack) | STL only (no STEP), 51.95 mm across, 15.0 mm body; four 5 mm pockets on the back about 3.3 mm deep; repo licence MIT. Best base for our own cases. Checked 2026-12-16 | [M5_Hardware C152 Structures](https://github.com/m5stack/M5_Hardware/tree/master/Products/C152_StopWatch/Structures) |
 | More | Search pages that collect StopWatch models | [yeggi](https://www.yeggi.com/q/m5stack+stopwatch/), [MakerWorld M5Stack](https://makerworld.com/en/more-models/m5stack-3d-print-model-download) |
@@ -237,7 +238,7 @@ All are proposed, not implemented by this research entry. Costs exclude tools, P
 | Idea | Estimated cost / difficulty | Reference or next check |
 |---|---|---|
 | Universal locking cradle, TPU bumper, tether | $5-12 / easy | [C152 dimensions](https://docs.m5stack.com/en/core/StopWatch); measure fit and retention |
-| Hydration-pack/MOLLE clip, curved hat mount, pendant with breakaway lanyard | $3-10 each / easy | [Existing mount designs](../hardware/wristcase-magnet/); independent CAD or license clearance, dynamic load test |
+| Hydration-pack/MOLLE clip, curved hat mount, pendant with breakaway lanyard | $3-10 each / easy | [Justin's backer](../hardware/justin-backer/); independent CAD or license clearance, dynamic load test |
 | PowerBack removable enclosed USB battery holder | $15-30 / moderate | [C152 charging](https://docs.m5stack.com/en/core/StopWatch); low-current auto-off, cable clearance, heat |
 | Angled USB-C dock / four-six Puck crew charging station | $5-15 / $30-60; easy/moderate | [Take20m stand lead](https://github.com/take20m/M5StopWatch-Watch); validate connector alignment, total charger capacity, ventilation |
 | Halo, wireless hat/backpack/totem lighting | $20-60 / moderate | [NeoPixel](https://www.adafruit.com/product/1586), [WLED](https://kno.wled.ge/); see expansion table |
@@ -680,3 +681,5 @@ Read our code (update 52) against the leads above. Nothing run on a watch.
 - 2026-12-16: Claude added a second, multi-language pass: official Audio FFT and Xiaozhi pages, M5Burner and Espressif board packages, 19 more StopWatch repos with licences (hermes-watch is AGPL), Zenn, Qiita and X reports, shops, adjacent projects (OpenSourceBadge, Round-ESP32), searches that found nothing and six ranked opportunities. No firmware, CAD or other files changed; nothing tested.
 
 - 2026-12-16: Claude checked the leads against the Party Puck firmware (screen size, Grove 5 V, charging, crew sync, beat, show ideas). No firmware changes.
+
+- 2026-12-19: Claude marked our magnet holders out of date (they didn't print right, the owner says; files removed from the repo) and added Justin Belcher's backer, the owner's choice. Its size and holes were measured from his file; nothing printed or tested by us.

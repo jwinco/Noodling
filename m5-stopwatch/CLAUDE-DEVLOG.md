@@ -3,6 +3,22 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-19 (hardware: Justin's backer)
+- Our printed base and the wrist-case holder didn't print right (the
+  owner). Justin Belcher designed a backer instead; the owner sent his
+  Bambu Studio 3MF. Measured from the file: a 50.8 mm disc, 4.97 mm thick,
+  a 32.2 mm pocket about 3.3 mm deep on the watch side, M2 clearance holes
+  (2.2 mm) 40 mm apart with 4.6 mm counterbores on the outside starting
+  about 2 mm up, so screws need about 2 mm more length. Printed tilted with
+  supports in PLA.
+- The pocket magnet sits right on the watch's four small back magnets, so
+  its orientation is set by them; only the outside magnet gets turned to
+  pull. The owner's words: make sure the magnets you attach don't push
+  back on the one in the pocket.
+- The exact Amazon page for the magnets isn't in the repo (amazon.com is
+  not reachable from the cloud session); the README links a search for the
+  BY JMY 20-pack's title until the owner sends the link.
+
 ## 2026-12-19 (update 56)
 - The owner set the ear guard to 98 on the phone page and found it matched
   their phone's sound meter on a real watch: the first measured number for
