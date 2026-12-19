@@ -15,6 +15,46 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 58 - 19 December 2026: Fast charge
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-58/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-58/TAP-Guide.pdf)
+
+The owner asked about charging faster, and whether it would hurt the
+watches. In every full build (B14, Molly's and TAP); the visualizers build
+has no Settings and charges as before.
+
+**New**
+- **Fast charge**, in Settings, Features, **off unless you turn it on**.
+  On, the watch charges at 425 mA instead of the normal 185 mA (both are
+  M5Stack's own settings for this watch), so a top-up takes about half as
+  long. To go easy on the battery:
+  - it only charges fast while plugged in and under 80%, then goes back
+    to the normal rate for the last stretch;
+  - it waits 10 seconds before believing the charging signal, which
+    flickers on some watches;
+  - the screen dims to 40% at most while it fast charges, to keep the
+    watch cool (the Flashlight still goes to full);
+  - a restart or turning the watch off always puts it back to normal.
+  Settings, Battery says "fast charging" while it is.
+  Best for a quick top-up before going out; leave it off for everyday
+  charging, which is gentlest on the battery.
+
+**Changed**
+- The simulator can start its pretend battery at any level
+  (`STOPWATCH_BATTERY=<percent>`), to try Fast charge.
+- Both guides: page 2 and the Features table.
+
+**Fixed**
+- Nothing this time.
+
+Untested on a real watch: feel the back near the end of a fast charge. If
+it gets too hot to hold comfortably, turn Fast charge off.
+
+Built on Justin Belcher's Stopwatch firmware (MIT).
+
+---
+
 ## Update 57 - 19 December 2026: Turntable, and the DJ steers every show
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-57/Party-Puck-Guide.pdf)

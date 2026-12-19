@@ -247,6 +247,15 @@ int batteryPercent(bool* charging);
 //           runs from the battery rail). Untested on a watch.
 //   sim:    remembered and logged only.
 void setPortPower(bool on);
+
+// Fast charge (update 58): 425 mA in place of the normal 185 mA. Party asks
+// for it only while charging, below 80%, with Features, Fast charge on.
+//   device: the M5PM1 power chip's GPIO3 (CHG_PROG), per M5Stack's StopWatch
+//           page: driven low for 425 mA, left floating (input, no pull) for
+//           185 mA. A restart or power-off puts it back to 185 mA by itself.
+//           Untested on a watch.
+//   sim:    logged only.
+void setFastCharge(bool on);
 void clockSet(int64_t utcSeconds);
 
 }  // namespace platform

@@ -10,6 +10,15 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 58: Fast charge (19 December 2026)
+
+- Features, Fast charge ("fFast", off). `fx/fastcharge.h` (tested): fast
+  only while the settled charging signal (10 s) is on and the battery is
+  under 80%; unknown percent stays gentle. `platform::setFastCharge` drives
+  the M5PM1's GPIO3 (CHG_PROG) low for 425 mA, input with no pull for
+  185 mA, per M5Stack's StopWatch page; M5Unified 0.2.29 has no call for
+  it. `PartyInfo::fastCharging` caps brightness at 40% in `App::runPower`.
+
 ## Update 57: Turntable, DJ commands over every show (19 December 2026)
 
 - Pattern 133 Turntable (`src/patterns/dj/TurntablePattern`, a `DjShow`,

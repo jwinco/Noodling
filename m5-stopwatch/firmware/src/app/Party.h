@@ -7,6 +7,7 @@
 
 #include "fx/command.h"
 #include "fx/battrun.h"
+#include "fx/fastcharge.h"
 #include "fx/bounce.h"
 #include "fx/crew.h"
 #include "fx/fall.h"
@@ -123,7 +124,7 @@ class Party {
   enum class Feature {
     SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
     RampageCues, Mistletoe, SpicyDares, NewYear, PetSounds, MeditationBell, PortPower,
-    DjBooth, NameOnClock
+    DjBooth, NameOnClock, FastCharge
   };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }
@@ -231,6 +232,7 @@ class Party {
   char lostFields_[4][64] = {};
   fx::TimerList timers_;
   fx::BatteryRun batteryRun_;  // the battery timer (update 53)
+  fx::FastCharge fastCharge_;  // Features, Fast charge (update 58)
   void updateBatteryRun(float dt);
   fx::BounceLog bounces_;
   int bounceTotal_ = 0;        // sessions ever saved

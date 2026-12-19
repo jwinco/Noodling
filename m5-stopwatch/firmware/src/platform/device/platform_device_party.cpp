@@ -452,4 +452,19 @@ void setPortPower(bool on) {
   logf("port 5V %s", on ? "on" : "off");
 }
 
+void setFastCharge(bool on) {
+  auto& pm1 = M5.Power.M5pm1;
+  const auto pin = m5::M5PM1_Class::gpio3;
+  pm1.setGPIOFunction(pin, m5::M5PM1_Class::gpio);
+  if (on) {
+    pm1.setGPIODrive(pin, m5::M5PM1_Class::push_pull);
+    pm1.setGPIOOutput(pin, false);
+    pm1.setGPIOMode(pin, m5::M5PM1_Class::output);
+  } else {
+    pm1.setGPIOMode(pin, m5::M5PM1_Class::input);
+    pm1.setGPIOPull(pin, m5::M5PM1_Class::pull_none);
+  }
+  logf("charge current %s", on ? "425 mA (fast)" : "185 mA");
+}
+
 }  // namespace platform

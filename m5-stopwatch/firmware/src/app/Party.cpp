@@ -48,10 +48,10 @@ constexpr const char* kDeepBassKey = "deepBass";
 constexpr const char* kKeepTimeKey = "keepTime";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
-                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort", "fDJ", "fName"};
-// Party mode and the accessory port's power start off.
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1};
-constexpr int kFeatureCount = 18;
+                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort", "fDJ", "fName", "fFast"};
+// Party mode, the accessory port's power and fast charge start off.
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0};
+constexpr int kFeatureCount = 19;
 // The battery timer's save line (update 53), written only when a run starts or ends.
 constexpr char kBatteryRunKey[] = "battRun";
 static_assert(sizeof(kFeatureKeys) / sizeof(kFeatureKeys[0]) == kFeatureCount, "one key per feature");
@@ -303,6 +303,7 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::MeditationBell: info_.meditationBell = on; break;
     case Feature::DjBooth: info_.djBooth = on; break;
     case Feature::NameOnClock: info_.nameOnClock = on; break;
+    case Feature::FastCharge: info_.fastCharge = on; break;  // Party::update applies it
     case Feature::PortPower:
       // Update 53: nothing uses the accessory port yet, so its 5 V stays off
       // unless switched on in Features (the boost behind it costs battery).
@@ -513,6 +514,11 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
 
   info_.battery = platform::batteryPercent(&info_.charging);
   updateBatteryRun(dt);
+  // Fast charge (update 58): 425 mA only while plugged in and below 80%.
+  if (fx::fastChargeUpdate(fastCharge_, info_.fastCharge, info_.charging, info_.battery, dt)) {
+    platform::setFastCharge(fastCharge_.fast);
+  }
+  info_.fastCharging = fastCharge_.fast;
   info_.phoneConnected = info_.phoneOn && platform::phoneConnected();
 
   int64_t utc = 0;

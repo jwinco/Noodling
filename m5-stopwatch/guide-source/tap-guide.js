@@ -1,4 +1,4 @@
-// The TAP guide (update 49; update 57's news): guide.html, retold for the TAP build. TAP has
+// The TAP guide (update 49; update 58's news): guide.html, retold for the TAP build. TAP has
 // nothing of Boise, B14, Santa Rampage or Celeste, and its seasonal shows and
 // apps sit in one Seasonal group. This loads guide.html, makes those changes
 // in the page, then prints the PDF, so the two guides never drift apart.
@@ -43,9 +43,14 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 57</h2>
+  <h2>What's new in update 58</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 58: Fast charge</h3>
+  <p class="small" style="margin:0 0 4px"><b>Fast charge</b>, in Settings, Features (off unless you turn it on): while the
+  watch is plugged in and under 80%, it charges at 425 mA, more than twice the normal 185 mA, so a top-up before you go
+  out takes about half as long. Above 80% it slows back down, and the screen dims while it fast charges, both to keep the
+  battery cool. Charging every night? Leave it off: the normal rate is gentlest on the battery.</p>
   <h3>Update 57: the Turntable</h3>
   <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
     <div style="flex:0 0 1.25in;text-align:center"><img class="watch" src="img/tap/turntable.png" style="width:100%"><div class="cap">Turntable</div></div>
@@ -64,14 +69,6 @@ const { chromium } = require('playwright');
     still counts, and Gizmoth's care buttons can be hit from further away. <b>Settings, Touch check</b>: tap five dots and
     the watch fixes where its taps land, then try it on four bubbles (<b>undo</b> puts it back). <b>Ear Guard</b> now starts
     at 98, which matched a phone's sound meter, and <b>Ear warnings</b> can be turned on in Settings, Features.</p>
-  </div>
-  <h3>Update 55: Devin's Fun Meter</h3>
-  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.25in;text-align:center"><img class="watch" src="img/devinfun.png" style="width:100%"></div>
-    <p class="small" style="margin:0"><b>Devin's Fun Meter</b>, in <b>Party</b>, made by our friend Devin: an old-style dial that
-    measures the fun around you. <b>LAUGH</b> lights for bursts of laughter, <b>BEAT</b> for a steady beat and <b>MOVE</b> for
-    dancing in a steady rhythm; dancing in time with the music scores extra. Tap the dial to switch between the best
-    3-second average, live, and the all-time peak. It listens on the watch only and records nothing.</p>
   </div>
   <div class="foot"><span>TAP</span><span>2</span></div>`);
 

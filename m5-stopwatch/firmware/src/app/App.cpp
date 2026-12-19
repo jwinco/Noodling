@@ -60,6 +60,7 @@ constexpr float kHelpHold = 2.0f;
 
 // The battery saver dims to this below kLowBattery percent.
 constexpr int kSaverBrightness = 30;
+constexpr int kFastChargeBrightness = 40;  // the most while fast charging (update 58)
 constexpr int kLowBattery = 20;
 
 // The menu's lists, and the rows of Settings.
@@ -79,7 +80,7 @@ enum PetRow { kPetStage, kPetFill, kPetEgg, kPetRows };
 // doesn't like it or it misbehaves.
 enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
-  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatPetSounds,
+  kFeatSaver, kFeatFast, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatPetSounds,
 #ifdef TOTEM_MOLLY
   kFeatBell,  // Molly's Meditate (update 51)
 #endif
@@ -502,6 +503,11 @@ void App::fillSettings() {
                                  : (party_.earCalibrated() ? "Off" : "Off - set for 98, as a phone reads"), 0.58f);
     menu_.setItem(kFeatWater, "Water reminder", onOff(info.waterReminder, "On - every hour"), 0.55f);
     menu_.setItem(kFeatSaver, "Battery saver", onOff(info.batterySaver, "On - dims below 20%"), 0.36f);
+    menu_.setItem(kFeatFast, "Fast charge",
+                  info.fastCharging ? "On - fast charging now"
+                  : info.fastCharge ? "On - faster to 80%, dims while charging"
+                                    : "Off - normal, gentlest on the battery",
+                  0.30f);
     menu_.setItem(kFeatTorch, "Flashlight shortcut", onOff(info.flashlightKey, "On - hold A on the clock"), 0.16f);
     menu_.setItem(kFeatLock, "Lost lock",
                   !info.lostLock ? "Off" : (info.lockCodeSet ? "On - locks until your code" : "On - set a code on the phone"),
@@ -618,7 +624,7 @@ void App::fillSettings() {
         fx::formatRunTime(info.lastBatteryRun, run, sizeof(run));
         std::snprintf(text, sizeof(text), "%d%% - charging, last run %s", info.battery, run);
       } else {
-        std::snprintf(text, sizeof(text), "%d%% - charging", info.battery);
+        std::snprintf(text, sizeof(text), info.fastCharging ? "%d%% - fast charging" : "%d%% - charging", info.battery);
       }
     } else if (info.batteryRun > 0) {
       fx::formatRunTime(info.batteryRun, run, sizeof(run));
@@ -707,6 +713,7 @@ void App::menuPicked(int row) {
         break;
       case kFeatWater: party_.setFeature(Party::Feature::WaterReminder, !info.waterReminder); break;
       case kFeatSaver: party_.setBatterySaver(!info.batterySaver); break;
+      case kFeatFast: party_.setFeature(Party::Feature::FastCharge, !info.fastCharge); break;
       case kFeatTorch: party_.setFeature(Party::Feature::FlashlightKey, !info.flashlightKey); break;
       case kFeatLock: party_.setFeature(Party::Feature::LostLock, !info.lostLock); break;
       case kFeatAuto: party_.setFeature(Party::Feature::AutoLock, !info.autoLock); break;
@@ -1002,6 +1009,9 @@ void App::runPower() {
   int level = savedBrightness_;
   const bool low = info.battery >= 0 && info.battery < kLowBattery && !info.charging;
   if (info.batterySaver && low && level > kSaverBrightness) level = kSaverBrightness;
+  // Fast charge (update 58): a dimmer screen keeps the watch cooler while it
+  // charges at 425 mA.
+  if (info.fastCharging && level > kFastChargeBrightness) level = kFastChargeBrightness;
   if (info.strobe > 0.0f) level = 100;
   if (screen_ == Screen::Pattern && pattern_ != nullptr && pattern_->wantsFullBrightness()) level = 100;
   applyBrightness(level);

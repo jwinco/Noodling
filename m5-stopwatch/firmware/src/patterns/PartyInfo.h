@@ -84,6 +84,8 @@ struct PartyInfo {
   int64_t lastBatteryRun = 0;      // the last full run, off the charger to back on; 0 = none yet
   int lastBatteryUsed = 0;         // percent used in it
   bool portPower = false;          // the accessory (Grove) port's 5 V (update 53, Features)
+  bool fastCharge = false;         // Features, Fast charge (update 58): allowed
+  bool fastCharging = false;       // charging at 425 mA right now (screen dimmed to keep it cool)
   bool phoneOn = true;             // Bluetooth on, so the phone page can connect
   bool phoneConnected = false;
   bool wifiAllowed = true;         // Boise Arrivals may use Wi-Fi

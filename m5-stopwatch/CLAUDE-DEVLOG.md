@@ -3,6 +3,19 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-19 (update 58)
+- M5Stack's StopWatch page: the charger's PROG pin is the M5PM1's GPIO3.
+  Driven low it charges at 425 mA; floating (input, no pull) at 185 mA,
+  the default, which a reset or power-off restores. M5Unified 0.2.29 knows
+  the chip (`M5.Power.M5pm1`) but has no StopWatch charge-current call, so
+  we set the pin ourselves. 425 mA on a 450 mAh cell is about 0.94C.
+- The cell's own datasheet isn't published, so its rated charge current
+  is unknown; that's why Fast charge stops at 80% and dims the screen.
+- In the simulator, `STOPWATCH_BATTERY=40 STOPWATCH_CHARGING=2-25` with
+  `fFast=1` in `.pio/sim-settings.txt` (a normal run, not screenshots)
+  logs "charge current 425 mA" about 10 s after plugging in, brightness
+  130 to 49 of 255, and back to 185 mA 10 s after unplugging.
+
 ## 2026-12-19 (update 57)
 - `DjShow` ignores DJ commands that arrived before the show began, so
   `STOPWATCH_PHONE` scene commands (fed at start) do nothing in the sim.

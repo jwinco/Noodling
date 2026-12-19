@@ -467,6 +467,7 @@ turn it off or on again. All are remembered when the watch turns off.
 | Ear warnings | No "earplugs?" warnings. Off to start; since update 56 it can be turned on here without the phone page (set for 98, which matched a phone) |
 | Water reminder | No hourly nudge from Tally to drink water |
 | Battery saver | The screen no longer dims below 20% battery |
+| Fast charge | Off to start (update 58). On, the watch charges at 425 mA (normal is 185 mA) while plugged in and under 80%, and dims its screen meanwhile to stay cool; Settings, Battery says "fast charging". A quick top-up before a night out; leave it off for everyday charging |
 | Flashlight shortcut | Holding A on the clock opens the menu instead of the Flashlight |
 | Lost lock | Lost mode no longer locks the watch, even with an unlock code set |
 | Party mode auto-lock | Off to start. On, the watch locks after lying still with no phone connected for the time chosen on the phone page (15 to 120 minutes) |

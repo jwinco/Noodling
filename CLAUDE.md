@@ -418,6 +418,10 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   DROP, Strobe, Breakdown and colours over any show whose
   `Pattern::obeysDj()` is false. The phone DJ card sends Celeste's shows
   and party picks too.
+- **Update 58**: Features, Fast charge ("fFast", off): 425 mA via the
+  M5PM1's GPIO3 (`platform::setFastCharge`, `fx/fastcharge.h`) only while
+  charging and under 80%, screen capped at 40% meanwhile. Simulator
+  `STOPWATCH_BATTERY=<percent>` sets the pretend battery's start.
 - Settings (December 2026) has two pages of its own: **Features** (on/off
   for crew sync, crew messages, swarm cues, follow the leader, help button, fall alert, lost
   screen, ear warnings, water reminder, battery saver, flashlight shortcut, lost
@@ -733,3 +737,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-18 | Devin's Fun Meter (update 55); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 67.7%; TAP 26.0% / 57.2% | 26.1% | 64.8% |
 | 2026-12-19 | Name on the clock, touch fix and Touch check, ear guard 98 (update 56); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 67.7%; TAP 26.0% / 57.3% | 26.1% | 64.9% |
 | 2026-12-19 | Turntable, DJ booth over every show (update 57); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 67.9%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
+| 2026-12-19 | Fast charge switch (update 58); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
