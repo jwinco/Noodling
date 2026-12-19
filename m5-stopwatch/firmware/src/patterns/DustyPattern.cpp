@@ -30,7 +30,8 @@ constexpr int kButtons = 4;
 constexpr float kButtonAngle[kButtons] = {0.94f, 0.31f, -0.31f, -0.94f};  // from straight down, radians
 constexpr float kButtonFrom = 0.70f;   // of the radius, from the middle
 constexpr float kButtonSize = 0.15f;   // as drawn, of the radius
-constexpr float kButtonReach = 0.26f;  // a tap this close counts
+constexpr float kButtonReach = 0.26f;  // a tap this close counts, on the pet
+constexpr float kButtonReachOff = 0.32f;  // and off it (update 56, from the Kids Puck: the bottom edge is hard to hit)
 constexpr float kButtonHue[kButtons] = {0.07f, 0.55f, 0.9f, 0.75f};  // orange, blue, pink, purple
 constexpr float kPlayFor = 3.0f;       // seconds the ball bounces
 
@@ -183,6 +184,7 @@ void DustyPattern::begin(int width, int height) {
   beat_.reset();
   shake_.reset();
   touches_.reset();
+  touches_.longPressIsTap = false;  // a hold does something here (update 56)
   prevX_ = prevY_ = -1;
   strokeLen_ = 0.0f;
   tickleFlips_ = 0, tickleDir_ = 0;
@@ -482,12 +484,31 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
     tickleFor_ -= dt_;
     if (tickleFor_ <= 0.0f) tickleFlips_ = 0;
   }
-  // Hold a finger on the empty space round it: a camera flash.
-  if (touches_.hold() && critter.hatched && std::hypot(touches_.x() - bx, touches_.y() - by) > rb * 1.3f) {
-    react(fx::critterFlash(critter));
-    return;
+  // The care button a tap at (x, y) is for, if any: off the pet a tap
+  // reaches further (update 56), on its fur it is a pet unless right by one.
+  auto buttonFor = [&](float x, float y) {
+    int found = -1;
+    float bestD = R * (std::hypot(x - bx, y - by) > rb ? kButtonReachOff : kButtonReach);
+    for (int i = 0; i < kButtons; ++i) {
+      float px, py;
+      buttonAt(i, cx, cy, R, &px, &py);
+      const float d = std::hypot(x - px, y - py);
+      if (d < bestD) found = i, bestD = d;
+    }
+    return found;
+  };
+  bool tapped = touches_.tap();
+  if (touches_.hold()) {
+    // A slow press on a care button is a press (update 56); held on the
+    // empty space round it, a camera flash.
+    if (critter.hatched && buttonFor(touches_.x(), touches_.y()) >= 0) {
+      tapped = true;
+    } else if (critter.hatched && std::hypot(touches_.x() - bx, touches_.y() - by) > rb * 1.3f) {
+      react(fx::critterFlash(critter));
+      return;
+    }
   }
-  if (!touches_.tap()) return;
+  if (!tapped) return;
   const float tx = touches_.x(), ty = touches_.y();
   // A tap on one of its little copies pops it.
   for (Mini& m : minis_) {
@@ -504,14 +525,7 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
   }
   // The nearest button, if the tap is anywhere near it (update 50: they
   // are always there, and reach further than they look).
-  int best = -1;
-  float bestD = R * kButtonReach;
-  for (int i = 0; i < kButtons; ++i) {
-    float x, y;
-    buttonAt(i, cx, cy, R, &x, &y);
-    const float d = std::hypot(tx - x, ty - y);
-    if (d < bestD) best = i, bestD = d;
-  }
+  const int best = buttonFor(tx, ty);
   if (best >= 0) pressed_[best] = 0.35f;
   lastCare_ = best;
   switch (best) {

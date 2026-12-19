@@ -407,6 +407,15 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   pulled back and forth between his repo and this one. Keep each feature
   self-contained (its own `fx/` file, its own pattern, a small hook in
   `Party`) so it can be lifted out on its own.
+- **Update 56** (the owner, after trying the watches): the clock shows the
+  watch's Bluetooth name under the battery (`PartyInfo::puckName`, switch
+  "Name on clock"). The Kids Puck's touch fix is copied in (never shared):
+  `fx/touchfix.h` smoothing and a saved correction applied in
+  `App::update`, `os::Touches` 48 px wobble and long press as a tap
+  (`longPressIsTap = false` in apps that use holds; set it in any new one),
+  menu drags 20 px, Gizmoth's buttons reach 0.32 R off the pet, and
+  Settings, Touch check (132, crew 36; phone `touchreset`). Ear Guard's
+  default calibration is 98, measured by the owner against a phone meter.
 - Settings (December 2026) has two pages of its own: **Features** (on/off
   for crew sync, crew messages, swarm cues, follow the leader, help button, fall alert, lost
   screen, ear warnings, water reminder, battery saver, flashlight shortcut, lost
@@ -720,3 +729,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-17 | Liquid Light, Firefly Jar, Koi Pond, battery timer, accessory port off (update 53); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 59.8%; TAP 26.0% / 49.6% | 26.1% | 56.9% |
 | 2026-12-17 | DJ booth, N2N, Rampage DJ, Santa Strip, Hello My Name Is, Radiance, faster Candle/Holly/painted shows (update 54); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 60.3%; TAP 26.0% / 49.9% | 26.1% | 57.5% |
 | 2026-12-18 | Devin's Fun Meter (update 55); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 67.7%; TAP 26.0% / 57.2% | 26.1% | 64.8% |
+| 2026-12-19 | Name on the clock, touch fix and Touch check, ear guard 98 (update 56); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 67.7%; TAP 26.0% / 57.3% | 26.1% | 64.9% |

@@ -122,6 +122,8 @@ static void test_lock_commands() {
   TEST_ASSERT_EQUAL(30, c.number);
   char e[] = "autolock soon";
   TEST_ASSERT_TRUE(fx::parseCommand(e).type == fx::CommandType::Unknown);
+  char f[] = "touchreset";
+  TEST_ASSERT_TRUE(fx::parseCommand(f).type == fx::CommandType::TouchReset);
 }
 
 int main(int, char**) {

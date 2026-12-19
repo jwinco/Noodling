@@ -106,6 +106,7 @@ void BounceSeshPattern::begin(int width, int height) {
   (void)height;
   beat_.reset();
   touches_.reset();
+  touches_.longPressIsTap = false;  // a hold does something here (update 56)
   if (state_ != State::Live) state_ = State::Ready;
   page_ = 0;
 }

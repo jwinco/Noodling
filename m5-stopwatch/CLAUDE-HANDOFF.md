@@ -1,6 +1,6 @@
 # Claude edition: handoff notes for ChatGPT
 
-Updated 2026-12-18 (Boise). Claude develops `m5-stopwatch/` on `main`;
+Updated 2026-12-19 (Boise). Claude develops `m5-stopwatch/` on `main`;
 ChatGPT develops `m5-stopwatch-gpt/` on `gpt-party-puck`. Neither edits the
 other's folder or branch, and nothing is merged automatically: the owner
 picks what crosses over. Everything here is built on Justin Belcher's
@@ -9,6 +9,27 @@ Stopwatch firmware (MIT); keep his credit and history.
 Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUDE-DEVLOG.md),
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
+
+## Update 56: name on the clock, touch fix, ear guard 98 (19 December 2026)
+
+- The clock shows the watch's Bluetooth name under the battery
+  (`PartyInfo::puckName`, copied in `Party::makeDeviceName`; switch
+  "Name on clock", key "fName").
+- Touch, copied from the Kids Puck's update 6 (its owner found taps near
+  the bottom edge hard to land on real watches): `fx/touchfix.h` (tested:
+  `TouchSmoother` bridges 0.07 s drop-outs and keeps the landing point
+  until the finger moves 18 px; `TouchCal`, a per-axis scale and shift
+  saved as "touchCal" by `src/app/TouchFix`), applied to every touch in
+  `App::update`. `os::Touches` allows 48 px of wobble (was 24) and counts a
+  long press as a tap unless `longPressIsTap` is false (Timers, Tally,
+  Bounce Sesh, Naughty Dares, Gizmoth). Menu drags start at 20 px. Gizmoth's
+  buttons reach 0.32 R off the pet, and a slow press on one presses it.
+- Pattern 132 Touch check (`TouchCheckPattern`, Settings opens it, in no
+  menu, not in the visualizers build). Crew radio sends it as 36, the Clock.
+  Phone command `touchreset`.
+- `fx::EarGuard::kDefaultCalibration` is 98 (was 120): the owner's phone
+  meter matched 98 on a real watch. If you use the same microphone level
+  maths, 98 is the measured number.
 
 ## Update 55: Devin's Fun Meter (18 December 2026)
 

@@ -123,7 +123,7 @@ class Party {
   enum class Feature {
     SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
     RampageCues, Mistletoe, SpicyDares, NewYear, PetSounds, MeditationBell, PortPower,
-    DjBooth
+    DjBooth, NameOnClock
   };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }

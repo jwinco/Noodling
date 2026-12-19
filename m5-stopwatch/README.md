@@ -430,6 +430,7 @@ and **Settings is always the last row**. Holding A goes back one level.
 | Start with | The clock, or the last app |
 | **Features** | A page of on/off switches, below, for anything someone doesn't like or that misbehaves |
 | **Show in menu** | Hide any group (Beat Shows, Crew, Holiday Lights, ...). Tap a group to switch between Shown and Hidden. A hidden light show group also leaves All Light Shows. Update 52 reset everyone's choices to all shown. |
+| **Touch check** | Update 56 (from the Kids Puck): tap five dots as they appear and the watch works out how far off its touch is and fixes it, says which dot was furthest off, then shows four bubbles where Gizmoth's buttons are to try it, with again and undo. The phone command `touchreset` undoes it. [Preview](previews/totem-os/132-touch-check.gif) |
 | Battery | How full, and whether it's charging (also always in the top row). Since update 53 it times each run: "2h 40m off charger" while running, and while charging how long the last full run lasted. A run that started before the watch was turned on shows as "on for". |
 | About | Party Puck, on Justin Belcher's Stopwatch |
 
@@ -459,7 +460,7 @@ turn it off or on again. All are remembered when the watch turns off.
 | Help button | Holding A and B does nothing (if help is on, it's cancelled) |
 | Fall alert | A drop no longer tells the crew or the phone page |
 | Lost screen | The If Lost screen no longer comes up by itself after a fall (the If Lost app still works) |
-| Ear warnings | No "earplugs?" warnings (set up on the phone page first) |
+| Ear warnings | No "earplugs?" warnings. Off to start; since update 56 it can be turned on here without the phone page (set for 98, which matched a phone) |
 | Water reminder | No hourly nudge from Tally to drink water |
 | Battery saver | The screen no longer dims below 20% battery |
 | Flashlight shortcut | Holding A on the clock opens the menu instead of the Flashlight |
@@ -472,6 +473,7 @@ turn it off or on again. All are remembered when the watch turns off.
 | Pet sounds | Gizmoth stops chirping through the speaker (Silent mode quiets it too) |
 | DJ booth | On to start (update 54). Off, the DJ's phone can't switch your show or steer the DJ shows. Not in TAP |
 | Port power | Off to start (update 53). On powers the accessory (Grove) port on the side for an add-on such as a light; it uses battery. Off, the watch switches the port's power off at start, since nothing uses it yet |
+| Name on clock | On to start (update 56). Off, the clock doesn't show the watch's name under the battery |
 | Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
 
 The top row of the clock and menus shows Bluetooth, Wi-Fi, how many of the
@@ -484,7 +486,7 @@ music and keep the microphone off. Everything else reacts to the beat.
 
 | # | App | What it does |
 |---|---|---|
-| 36 | [Clock](previews/totem-os/clock.gif) | The time and date, with a dot sweeping round for the seconds. Under the date: your camp (from "If lost" on the phone page), how long to the next sunrise or sunset, and the moon's phase. It gets the time from the phone page each time the phone connects. |
+| 36 | [Clock](previews/totem-os/clock.gif) | The watch's own name under the battery (update 56, [preview](previews/totem-os/36-clock-name.gif)): its Bluetooth name, "Puck Justin", or a code like "Puck 3F7A" until a name is set, so friends can tell whose is whose. The time and date, with a dot sweeping round for the seconds. Under the date: your camp (from "If lost" on the phone page), how long to the next sunrise or sunset, and the moon's phase. It gets the time from the phone page each time the phone connects. |
 | 37 | [Breathe](previews/totem-os/breathe.gif) | For Molly: a lotus opens as you breathe in and closes as you breathe out, with the words and a countdown. Tap to change the rhythm: Calm (in 4, out 6), Box (4, hold 4, out 4, hold 4) or 4-7-8. |
 | 38 | [Meditate](previews/totem-os/meditate.gif) | A meditation timer (Molly's edition has her own, below). Tap the left or right to choose 1 to 30 minutes, the middle to begin or pause. A ring of light empties round a softly breathing glow; at the end a lotus blooms and the screen gently brightens, a bell for the eyes. |
 | 42 | [Timers](previews/totem-os/timers.gif) | Up to ten named countdowns at once ("John 1:00", "Molly 1:00", "Justin 0:30"). Tap **+**, type a name of up to 10 letters, press B, then tap one of the times round the dial (5, 15, 30, 45 minutes, 1, 1:15, 1:30, 1:45, 2 hours) or turn the dial with a finger for any time up to 12 hours, and tap START. In the list, tap a timer to pause it, hold it to delete it. They keep running in any app (and while the watch is off, once the clock is set), and pop up "Time's up!" when done. Can also be started from the phone page. |

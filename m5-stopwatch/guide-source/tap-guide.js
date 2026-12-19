@@ -1,4 +1,4 @@
-// The TAP guide (update 49; update 55's news): guide.html, retold for the TAP build. TAP has
+// The TAP guide (update 49; update 56's news): guide.html, retold for the TAP build. TAP has
 // nothing of Boise, B14, Santa Rampage or Celeste, and its seasonal shows and
 // apps sit in one Seasonal group. This loads guide.html, makes those changes
 // in the page, then prints the PDF, so the two guides never drift apart.
@@ -43,9 +43,20 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 55</h2>
+  <h2>What's new in update 56</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 56: your name on the clock, easier taps, ear guard at 98</h3>
+  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
+    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/tap/clockname.png" style="width:100%"><div class="cap">Your name</div></div>
+    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/touchcheck.png" style="width:100%"><div class="cap">Touch check</div></div>
+    <p class="small" style="margin:0"><b>Your watch's name on the clock</b>, under the battery, so you can tell whose is whose
+    ("TAP Justin"). It is the name the phone page lists; until you set one it shows a code like "TAP 3F7A". Turn it off in
+    Settings, Features, <b>Name on clock</b>. <b>Easier taps</b>, near the bottom edge most of all: a wobble or a slow press
+    still counts, and Gizmoth's care buttons can be hit from further away. <b>Settings, Touch check</b>: tap five dots and
+    the watch fixes where its taps land, then try it on four bubbles (<b>undo</b> puts it back). <b>Ear Guard</b> now starts
+    at 98, which matched a phone's sound meter, and <b>Ear warnings</b> can be turned on in Settings, Features.</p>
+  </div>
   <h3>Update 55: Devin's Fun Meter</h3>
   <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
     <div style="flex:0 0 1.25in;text-align:center"><img class="watch" src="img/devinfun.png" style="width:100%"></div>
@@ -56,22 +67,11 @@ const { chromium } = require('playwright');
   </div>
   <h3>Update 54: Hello My Name Is, and a faster start</h3>
   <div style="display:flex;gap:8px;margin:2px 0 4px">
-    <div style="flex:1;text-align:center"><img class="watch" src="img/hello.png" style="width:30%"><div class="cap">Hello My Name Is</div></div>
+    <div style="flex:1;text-align:center"><img class="watch" src="img/hello.png" style="width:18%"><div class="cap">Hello My Name Is</div></div>
   </div>
   <p class="small"><b>Hello My Name Is</b>, in Light Shows, Just for Fun: your name on a name tag that hops on the kick,
   with doodles and glitter; tap it to type your name. <b>Faster</b>: Holly, Candle and the painted shows (Ornament,
   Fireplace and the rest) start much faster, and the buttons answer straight away.</p>
-  <h3>Update 53: three new light shows, and a battery timer</h3>
-  <div style="display:flex;gap:8px;margin:2px 0 4px">
-    <div style="flex:1;text-align:center"><img class="watch" src="img/liquid.png" style="width:45%"><div class="cap">Liquid Light</div></div>
-    <div style="flex:1;text-align:center"><img class="watch" src="img/fireflyjar.png" style="width:45%"><div class="cap">Firefly Jar</div></div>
-    <div style="flex:1;text-align:center"><img class="watch" src="img/koi.png" style="width:45%"><div class="cap">Koi Pond</div></div>
-  </div>
-  <p class="small">In <b>Light Shows, Beat Shows</b>: <b>Liquid Light</b> (glowing liquid that stays level as you tilt the
-  watch and sloshes on the kick), <b>Firefly Jar</b> (fireflies that fall into step with the music) and <b>Koi Pond</b>
-  (koi under lily pads; touch the water and they come to your finger). <b>Settings, Battery</b> shows how long the watch
-  has been off the charger, and while it charges, how long the last full run lasted. The <b>accessory port</b> is switched
-  off to save battery; <b>Features, Port power</b> turns it back on for an add-on.</p>
   <div class="foot"><span>TAP</span><span>2</span></div>`);
 
     // What it is.

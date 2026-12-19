@@ -8,8 +8,9 @@
 // half the time for every 3 dB more). Blue is fine, amber is loud, red is
 // damaging. The lit part of the gauge flashes on the beat.
 //
-// The numbers are rough until the ear guard is calibrated against a sound
-// meter on the phone page; its warnings are off until then.
+// Since update 56 it reads as the owner's phone meter did (98, see
+// fx::EarGuard); it can be set against a meter on the phone page. Its
+// warnings start off: the phone page or Settings, Features turns them on.
 class EarGuardPattern : public Pattern {
  public:
   const char* name() const override { return "Ear Guard"; }

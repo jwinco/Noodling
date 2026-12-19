@@ -9,7 +9,7 @@ namespace {
 
 constexpr float kRowHeight = 0.29f;   // of the radius
 constexpr float kListCentre = 0.12f;  // below the middle, leaving room for the title
-constexpr float kDragStart = 10.0f;   // pixels a finger moves before it is a drag
+constexpr float kDragStart = 20.0f;   // pixels a finger moves before it is a drag (update 56: was 10)
 
 }  // namespace
 

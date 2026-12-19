@@ -391,6 +391,7 @@ void DaresPattern::begin(int width, int height) {
   beat_.reset();
   shake_.reset();
   touches_.reset();
+  touches_.longPressIsTap = false;  // a hold does something here (update 56)
   spin_ = -1.0f;
   flip_ = 1.0f;
 }

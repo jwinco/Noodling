@@ -95,4 +95,6 @@ int categoryOf(size_t app);
 // watch on another version (ChatGPT's uses its own 82 and up) never jumps to
 // an unrelated pattern. ChatGPT's version does the same with its own.
 constexpr size_t kLastSharedPattern = 81;
+// Settings, Touch check (update 56): in no menu, Settings opens it.
+constexpr size_t kTouchCheckApp = 132;
 size_t crewPatternId(size_t local);

@@ -151,6 +151,11 @@ struct PartyInfo {
   bool newYearPopUp = true;        // the New Year countdown and cheer over every screen
   bool petSounds = true;           // Gizmoth chirps through the speaker (not while Silent)
   bool meditationBell = true;      // Molly's Meditate rings a bowl (update 51; not while Silent)
+  // The watch's own name on the clock (update 56, the owner: "so it's easy to
+  // see whose is whose"): its Bluetooth name, as phones list it ("Puck Molly",
+  // or "Puck 3F7A" until a name is set).
+  bool nameOnClock = true;
+  char puckName[32] = "";
 
   // New Year's Eve (fx/newyear.h), once the time is known.
   int newYearYear = 0;             // the year coming, or just come

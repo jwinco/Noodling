@@ -15,6 +15,61 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 56 - 19 December 2026: your name on the clock, easier taps, ear guard at 98
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-56/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-56/TAP-Guide.pdf)
+
+Three things the owner asked for after trying the watches. In every full
+build (B14, Molly's and TAP). The visualizers build only gets the steadier
+touch (it has no clock or Settings).
+
+**New**
+- **Your watch's name on the clock**, just under the battery, so it's easy
+  to see whose watch is whose: "Puck Justin", "Puck Molly", or "TAP ..." on
+  TAP watches. It is the watch's Bluetooth name, the one the phone page
+  lists. A watch with no name set yet shows a short code ("Puck 3F7A"):
+  type a name on the watch or set one on the phone page's Bluetooth name
+  card. Settings, Features, **Name on clock** turns it off.
+- **Touch check** in Settings (from the Kids Puck's update 6): tap five
+  dots as they appear (middle, top, right, bottom, left). The watch works
+  out how far off its touch is, fixes it, and says which dot was furthest
+  off ("bottom was 25 px off"). Then four bubbles where Gizmoth's buttons
+  are let you try it, with **again** and **undo**. The fix is saved.
+- **Undo the touch fix** on the phone page (a new Touch box), in case the
+  fix ever makes things worse (phone command `touchreset`).
+
+**Changed**
+- **Taps are more forgiving everywhere**, the bottom edge most of all (from
+  the Kids Puck):
+  - a press stays one press when the touch screen loses the finger for a
+    moment;
+  - a finger that wobbles or slides a little (up to about 48 pixels, was
+    24) still taps, and the point stays where it landed;
+  - a long press counts as a tap, except in apps where holding does
+    something (Timers, Tally, Bounce Sesh, Naughty Dares and Gizmoth);
+  - the menus don't take a small slide for a scroll (20 pixels, was 10).
+- **Gizmoth's care buttons are easier to hit**: off the pet a tap counts
+  for a button from further away (about a third of the radius, was a
+  quarter), and a slow press on a button now presses it. Holding a finger
+  on the empty space round Gizmoth is still the camera flash.
+- **Ear Guard reads 98 by default** (was 120, a guess): the owner found 98
+  matched a sound-meter app on their phone, on a real watch. The phone
+  page's ear guard box starts at 98 too.
+- **Ear warnings can be turned on in Settings, Features** without the phone
+  page first. They still start off.
+- Crew radio: the Touch check goes out as the Clock (36).
+- Both guides: page 2, the ear guard steps and Settings.
+
+**Fixed**
+- Taps near the bottom of the screen (Gizmoth's buttons) were hard to land
+  on the watches. The exact cause isn't measured yet; the Touch check will
+  show how far off each watch is.
+
+Built on Justin Belcher's Stopwatch firmware (MIT).
+
+---
+
 ## Update 55 - 18 December 2026: Devin's Fun Meter
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-55/Party-Puck-Guide.pdf)

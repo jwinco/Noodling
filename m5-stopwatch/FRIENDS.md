@@ -309,11 +309,12 @@ buttons is the safer key.
 ## Look after yourself
 
 - **Ear Guard** shows how loud it is and how much of tonight's safe sound
-  dose you've used. To make its numbers right and switch on its
-  "earplugs?" warnings, calibrate it once: put a sound-meter phone app (such
-  as NIOSH SLM) next to the watch on Ear Guard with music playing, compare
-  the two, and type the corrected number on the phone page (the page
-  explains). Until then the numbers are a rough guess and it won't warn you.
+  dose you've used. It starts set to 98, which matched a phone's sound
+  meter on a real watch. Its "earplugs?" warnings start off: turn them on in
+  Settings, Features, Ear warnings, or on the phone page. To check your own
+  watch, put a sound-meter phone app (such as NIOSH SLM) next to it on Ear
+  Guard with music playing, compare the two, and type the corrected number
+  on the phone page (the page explains).
 - **Dance Score** counts how hard you've danced since the watch was turned
   on, whatever pattern is showing.
 

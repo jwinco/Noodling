@@ -34,6 +34,7 @@ void TimersPattern::begin(int width, int height) {
   height_ = height;
   beat_.reset();
   touches_.reset();
+  touches_.longPressIsTap = false;  // a hold does something here (update 56)
   state_ = State::List;
   page_ = 0;
 }

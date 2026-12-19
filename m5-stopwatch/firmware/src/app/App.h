@@ -15,6 +15,7 @@
 #include "fx/button.h"
 #include "fx/name.h"
 #include "fx/tap.h"
+#include "fx/touchfix.h"
 #include "os/MenuScreen.h"
 #include "os/Welcome.h"
 #include "patterns/Pattern.h"
@@ -138,6 +139,7 @@ class App {
   int speedFrames_ = 0;
 
   M5Canvas canvas_;
+  fx::TouchSmoother touchSmooth_;  // update 56
   fx::Button buttonA_;
   fx::Button buttonB_;
   Screen screen_ = Screen::Pattern;

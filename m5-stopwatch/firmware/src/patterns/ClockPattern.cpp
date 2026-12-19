@@ -101,6 +101,11 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
 
   os::drawStatus(canvas, theme, info, static_cast<int>(cy - R * 0.62f));
+  // Whose watch it is, under the battery (update 56): its Bluetooth name.
+  if (info.nameOnClock && info.puckName[0] != '\0') {
+    os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565(hue, 0.4f, theme.accentValue), info.puckName, cx,
+             cy - R * 0.46f);
+  }
 
   canvas.setTextDatum(textdatum_t::middle_center);
   canvas.setTextSize(1);

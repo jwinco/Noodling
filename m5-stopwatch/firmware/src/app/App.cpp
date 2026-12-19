@@ -1,4 +1,6 @@
 #include "app/App.h"
+
+#include "app/TouchFix.h"
 #include "patterns/DustyPattern.h"
 
 #include "fx/battrun.h"
@@ -68,7 +70,7 @@ enum SettingRow {
   kRowPalette,
 #endif
   kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
-  kRowFeatures, kRowShowMenu, kRowPet, kRowBattery, kRowAbout, kRowTurnOff, kSettingRows
+  kRowFeatures, kRowShowMenu, kRowPet, kRowTouch, kRowBattery, kRowAbout, kRowTurnOff, kSettingRows
 };
 // Settings, Gizmoth (update 50): its stage, a fill-up and a new egg, for
 // after the watch has been wiped or to skip ahead.
@@ -83,6 +85,7 @@ enum FeatureRow {
 #endif
   kFeatPort,  // the accessory port's 5 V (update 53)
   kFeatDj,    // the DJ booth (update 54)
+  kFeatName,  // the watch's name on the clock (update 56)
   kFeatEggs, kFeatureRows
 };
 // Settings, Beat: how the light shows find the kick drum (update 39).
@@ -495,7 +498,8 @@ void App::fillSettings() {
     menu_.setItem(kFeatFall, "Fall alert", onOff(info.fallAlert, "On - tells the crew if it falls"), 0.02f);
     menu_.setItem(kFeatLost, "Lost screen", onOff(info.lostScreen, "On - shows If Lost after a fall"), 0.08f);
     menu_.setItem(kFeatEars, "Ear warnings",
-                  !party_.earCalibrated() ? "Set up on the phone page" : (info.earAlerts ? "On" : "Off"), 0.58f);
+                  info.earAlerts ? "On - \"earplugs?\" when it's loud"
+                                 : (party_.earCalibrated() ? "Off" : "Off - set for 98, as a phone reads"), 0.58f);
     menu_.setItem(kFeatWater, "Water reminder", onOff(info.waterReminder, "On - every hour"), 0.55f);
     menu_.setItem(kFeatSaver, "Battery saver", onOff(info.batterySaver, "On - dims below 20%"), 0.36f);
     menu_.setItem(kFeatTorch, "Flashlight shortcut", onOff(info.flashlightKey, "On - hold A on the clock"), 0.16f);
@@ -515,6 +519,7 @@ void App::fillSettings() {
     menu_.setItem(kFeatPort, "Port power", info.portPower ? "On - for an add-on (uses battery)" : "Off - nothing plugged in",
                   0.58f);
     menu_.setItem(kFeatDj, "DJ booth", onOff(info.djBooth, "On - the DJ can change shows"), 0.88f);
+    menu_.setItem(kFeatName, "Name on clock", onOff(info.nameOnClock, "On - see whose watch it is"), 0.60f);
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
   }
@@ -594,6 +599,12 @@ void App::fillSettings() {
   std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, groups);
   menu_.setItem(kRowShowMenu, "Show in menu", text, 0.75f);
   menu_.setItem(kRowPet, "Gizmoth", "Its stage, fill up, a new egg", 0.82f);
+  {
+    // Update 56 (from the Kids Puck): tap five dots to fix where taps land.
+    const fx::TouchCal& cal = touchfix::current();
+    const bool fixed = cal.sx != 1.0f || cal.sy != 1.0f || cal.ox != 0.0f || cal.oy != 0.0f;
+    menu_.setItem(kRowTouch, "Touch check", fixed ? "Fixed - tap to check again" : "Tap the dots to fix taps", 0.50f);
+  }
   menu_.setItem(kRowTurnOff, "Turn off", offArmed_ ? "Tap again to turn off" : "Tap twice to turn off",
                 0.02f);
   if (info.battery < 0) {
@@ -690,7 +701,9 @@ void App::menuPicked(int row) {
       case kFeatFall: party_.setFallAlert(!info.fallAlert); break;
       case kFeatLost: party_.setFeature(Party::Feature::LostScreen, !info.lostScreen); break;
       case kFeatEars:
-        if (party_.earCalibrated()) party_.setEarAlerts(!info.earAlerts);
+        // Update 56: 98 matched a phone's meter, so warnings can go on
+        // without setting it on the phone page first.
+        party_.setEarAlerts(!info.earAlerts);
         break;
       case kFeatWater: party_.setFeature(Party::Feature::WaterReminder, !info.waterReminder); break;
       case kFeatSaver: party_.setBatterySaver(!info.batterySaver); break;
@@ -707,6 +720,7 @@ void App::menuPicked(int row) {
 #endif
       case kFeatPort: party_.setFeature(Party::Feature::PortPower, !info.portPower); break;
       case kFeatDj: party_.setFeature(Party::Feature::DjBooth, !info.djBooth); break;
+      case kFeatName: party_.setFeature(Party::Feature::NameOnClock, !info.nameOnClock); break;
       case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
       default: break;
     }
@@ -763,6 +777,10 @@ void App::menuPicked(int row) {
       case kRowBeat: openMenu(kBeatMenu, 0); return;
       case kRowShowMenu: openMenu(kShowMenu, 0); return;
       case kRowPet: openMenu(kPetMenu, 0); return;
+      case kRowTouch:
+        category_ = -1;
+        selectPattern(kTouchCheckApp, true);
+        return;
       case kRowTurnOff:
         if (offArmed_) {
           // Saved settings are already saved; the pet saves itself now.
@@ -1127,7 +1145,13 @@ void App::update() {
   }
   fx::ButtonEvent a = buttonA_.update(dt, input.buttonA);
   fx::ButtonEvent b = buttonB_.update(dt, input.buttonB);
-  TouchInfo touch = {input.touching, input.touchX, input.touchY};
+  // Update 56 (from the Kids Puck): one press stays one press when the chip
+  // loses the finger for a moment (it does near the bottom edge), a wobble
+  // isn't a drag, and the Touch check's correction moves the point where it
+  // belongs.
+  touchSmooth_.update(dt, input.touching, input.touchX, input.touchY);
+  TouchInfo touch = {touchSmooth_.down(), touchSmooth_.x(), touchSmooth_.y()};
+  fx::touchCalApply(touchfix::current(), canvas_.width(), &touch.x, &touch.y);
   int captured = 0;  // a press handed to an app that takes them: 1 for B, -1 for A
 
 #ifndef TOTEM_VISUALIZERS_ONLY

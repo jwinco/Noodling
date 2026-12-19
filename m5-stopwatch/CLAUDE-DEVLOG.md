@@ -3,6 +3,24 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-19 (update 56)
+- The owner set the ear guard to 98 on the phone page and found it matched
+  their phone's sound meter on a real watch: the first measured number for
+  the microphone's level (the 120 default was a guess, 22 dB high).
+- The Kids Puck's touch fix (its update 6) came across as a copy. Its cause
+  is still unmeasured; ask the owner what the Touch check says ("bottom was
+  N px off") on each watch.
+- The visualizers build grew about 17 KB of flash with only the touch
+  smoother and saved correction added; most likely `sscanf` with `%f`
+  (reading the saved line) pulling in the float reader. Harmless at 12.9%.
+- `guide-source/phone.js` opens `/home/user/noodling/...` (lower case),
+  which isn't where the repo is in a cloud session; run a copy with the
+  path fixed. The phone page has gained cards since its pictures were
+  last taken, so retaking them all renumbers them against the guide; only
+  the ear guard picture (`card17.png` in both folders) was replaced.
+- In scripted touch runs the GIF drops repeated frames, so pick frames by
+  time (`ffmpeg -ss`) rather than by number.
+
 ## 2026-12-18 (update 55)
 - Devin found M5GFX 0.2.36 gives the StopWatch a 468 x 468 canvas on the
   watch (466 in the sim). Our per-pixel shows already use `canvas.width()`

@@ -1,5 +1,7 @@
 #include "app/Party.h"
 
+#include "app/TouchFix.h"
+
 #include "app/Version.h"
 
 #include <cmath>
@@ -46,10 +48,10 @@ constexpr const char* kDeepBassKey = "deepBass";
 constexpr const char* kKeepTimeKey = "keepTime";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
-                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort", "fDJ"};
+                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort", "fDJ", "fName"};
 // Party mode and the accessory port's power start off.
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1};
-constexpr int kFeatureCount = 17;
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1};
+constexpr int kFeatureCount = 18;
 // The battery timer's save line (update 53), written only when a run starts or ends.
 constexpr char kBatteryRunKey[] = "battRun";
 static_assert(sizeof(kFeatureKeys) / sizeof(kFeatureKeys[0]) == kFeatureCount, "one key per feature");
@@ -93,8 +95,8 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.mood = platform::loadSetting(kMoodKey, 0);
   crew_.setMood(info_.mood);
 
-  // Warnings only once the ear guard has been calibrated on the phone page:
-  // an uncalibrated guess could nag all night.
+  // Warnings start off until the phone page sets the ear guard, or Settings,
+  // Features turns them on (update 56: the default, 98, matched a phone).
   const int calibration = platform::loadSetting(kEarsKey, -1);
   earCalibrated_ = calibration > 0;
   if (earCalibrated_) ears_.setCalibration(static_cast<float>(calibration));
@@ -187,6 +189,7 @@ void Party::makeDeviceName(const char* name) {
   uint8_t id[6];
   platform::crewId(id);
   fx::bluetoothName(PUCK_BLUETOOTH_PREFIX, btChosen_, name, fx::kDefaultName, id, deviceName_, sizeof(deviceName_));
+  std::snprintf(info_.puckName, sizeof(info_.puckName), "%s", deviceName_);  // for the clock (update 56)
 }
 
 void Party::setBluetoothName(const char* chosen) {
@@ -299,6 +302,7 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::PetSounds: info_.petSounds = on; break;
     case Feature::MeditationBell: info_.meditationBell = on; break;
     case Feature::DjBooth: info_.djBooth = on; break;
+    case Feature::NameOnClock: info_.nameOnClock = on; break;
     case Feature::PortPower:
       // Update 53: nothing uses the accessory port yet, so its 5 V stays off
       // unless switched on in Features (the boost behind it costs battery).
@@ -1102,6 +1106,11 @@ void Party::obey(const fx::Command& c, const char* name) {
       }
       break;
     }
+    case fx::CommandType::TouchReset:
+      // Update 56: undo the Settings Touch check's fix from the phone.
+      touchfix::reset();
+      phoneAlert("Touch fix undone");
+      break;
     case fx::CommandType::Unlock:
       if (info_.locked) {
         unlock();

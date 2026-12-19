@@ -62,6 +62,7 @@
 #include "patterns/FireflyJarPattern.h"
 #include "patterns/KoiPondPattern.h"
 #include "patterns/partypack/DevinFunMeterPattern.h"
+#include "patterns/TouchCheckPattern.h"
 #include "patterns/HelloNamePattern.h"
 #include "patterns/dj/DjShows.h"
 #ifdef TOTEM_MOLLY
@@ -242,6 +243,7 @@ const std::vector<Pattern*>& allPatterns() {
   static KoiPondPattern& koiPond = made<KoiPondPattern>();
   static HelloNamePattern& helloName = made<HelloNamePattern>();  // update 54, every full build
   static DevinFunMeterPattern& devinFunMeter = made<DevinFunMeterPattern>();  // update 55, Devin's
+  static TouchCheckPattern& touchCheck = made<TouchCheckPattern>();  // update 56, Settings opens it
 #ifndef TOTEM_TAP  // the DJ booth's shows are the B14 crew's (update 54)
   static N2NPattern& n2n = made<N2NPattern>();
   static RampageDjPattern& rampageDj = made<RampageDjPattern>();
@@ -401,6 +403,7 @@ const std::vector<Pattern*>& allPatterns() {
       &helloName,                      // 129
       MOLLY(radiance, liquidLight),    // 130
       &devinFunMeter,                  // 131, update 55
+      &touchCheck,                     // 132, update 56: Settings, Touch check
   };
   return patterns;
 #undef MOLLY
@@ -490,9 +493,10 @@ size_t crewPatternId(size_t local) {
   // Hello My Name Is (as Beat Fireworks), Radiance (as Molly's orchid, 22).
   // The DJ booth's Show cue sends our own numbers, not these.
   // Update 55: Devin's Fun Meter (as the Fun Meter, 43).
+  // Update 56: Touch check (as the Clock, 36).
   static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7, 62, 60,
                                         10, 30, 13, 12, 5, 11, 9, 26, 26, 0, 2, 28, 59, 60, 17, 18, 22, 19,
-                                        12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5, 14, 76, 76, 12, 22, 43};
+                                        12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5, 14, 76, 76, 12, 22, 43, 36};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;

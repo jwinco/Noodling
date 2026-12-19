@@ -366,11 +366,18 @@ if (!navigator.bluetooth) {
 
 <div class="card">
   <h2>Ear guard</h2>
-  <p class="note">The watch can only guess how loud it is until you check it once. Put a sound-meter app (like NIOSH SLM)
-    next to the watch on <b>Ear Guard</b>, play music, and compare. If the watch reads 6 lower than the app, add 6 to the
-    number below. Saving it turns on the "earplugs?" warnings.</p>
-  <input id="ears" type="number" value="120" min="60" max="180">
+  <p class="note">The watch starts at 98, which matched a phone's sound meter on a real watch. To check yours, put a
+    sound-meter app (like NIOSH SLM) next to the watch on <b>Ear Guard</b>, play music, and compare. If the watch reads 6
+    lower than the app, add 6 to the number below. Saving it turns on the "earplugs?" warnings.</p>
+  <input id="ears" type="number" value="98" min="60" max="180">
   <button class="go" id="saveEars">Save and turn on warnings</button>
+</div>
+
+<div class="card">
+  <h2>Touch</h2>
+  <p class="note">If taps land in the wrong place, run <b>Settings, Touch check</b> on the watch: tap the five dots and it
+    fixes itself. If the fix ever makes things worse, undo it here.</p>
+  <button class="go" id="touchReset">Undo the touch fix</button>
 </div>
 
 </div>
@@ -717,6 +724,7 @@ function showBounces() {
 }
 
 $('saveEars').onclick = () => send('ears ' + $('ears').value);
+$('touchReset').onclick = () => send('touchreset');
 $('sets').value = localStorage.getItem('sets') || '';
 
 // Keeps a copy of this page on the phone, so it opens with no signal.
