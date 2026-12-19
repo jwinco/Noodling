@@ -22,6 +22,9 @@
            background: #2b2b48; color: #fff; }
   button.big { background: var(--pink); color: #000; font-weight: 700; width: 100%; padding: 14px; }
   button.go { background: var(--cyan); color: #000; font-weight: 600; }
+  /* update 57: a small picture of each show on the DJ Booth buttons (tools/make-dj-thumbs.py) */
+  button.dj { display: flex; align-items: center; gap: 8px; text-align: left; padding-left: 6px; }
+  button.dj .th { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #000 url(dj-shows.jpg) 0 0 / auto 36px no-repeat; box-shadow: 0 0 0 2px #000; }
   input, select, textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 9px; margin: 4px 0 8px;
            border-radius: 8px; border: 1px solid #334; background: #0e0e1c; color: #fff; }
   textarea { min-height: 140px; }
@@ -93,61 +96,61 @@ if (!navigator.bluetooth) {
     Friends need <b>DJ booth</b> on (Settings, Features) and Silent off.</p>
   <p class="note">The DJ shows:</p>
   <div class="row">
-    <button class="go" data-show="126">N2N</button>
-    <button class="go" data-show="133">Turntable</button>
+    <button class="go dj" data-show="126"><i class="th" style="background-position:-0px 0"></i>N2N</button>
+    <button class="go dj" data-show="133"><i class="th" style="background-position:-36px 0"></i>Turntable</button>
   </div>
   <div class="row">
-    <button class="go" data-show="127">Rampage DJ</button>
-    <button class="go" data-show="128">Santa Strip</button>
+    <button class="go dj" data-show="127"><i class="th" style="background-position:-72px 0"></i>Rampage DJ</button>
+    <button class="go dj" data-show="128"><i class="th" style="background-position:-108px 0"></i>Santa Strip</button>
   </div>
   <p class="note">Celeste's piggy shows:</p>
   <div class="row">
-    <button class="go" data-show="115">Dragon Piggy</button>
-    <button class="go" data-show="116">Piggy Badge</button>
+    <button class="go dj" data-show="115"><i class="th" style="background-position:-144px 0"></i>Dragon Piggy</button>
+    <button class="go dj" data-show="116"><i class="th" style="background-position:-180px 0"></i>Piggy Badge</button>
   </div>
   <div class="row">
-    <button class="go" data-show="114">Team Celeste</button>
-    <button class="go" data-show="117">Laser Piggy</button>
+    <button class="go dj" data-show="114"><i class="th" style="background-position:-216px 0"></i>Team Celeste</button>
+    <button class="go dj" data-show="117"><i class="th" style="background-position:-252px 0"></i>Laser Piggy</button>
   </div>
   <div class="row">
-    <button class="go" data-show="118">Fight For Love</button>
-    <button class="go" data-show="119">Laser Halo</button>
+    <button class="go dj" data-show="118"><i class="th" style="background-position:-288px 0"></i>Fight For Love</button>
+    <button class="go dj" data-show="119"><i class="th" style="background-position:-324px 0"></i>Laser Halo</button>
   </div>
   <div class="row">
-    <button class="go" data-show="120">Shades Duo</button>
-    <button class="go" data-show="121">Celeste Letters</button>
+    <button class="go dj" data-show="120"><i class="th" style="background-position:-360px 0"></i>Shades Duo</button>
+    <button class="go dj" data-show="121"><i class="th" style="background-position:-396px 0"></i>Celeste Letters</button>
   </div>
   <div class="row">
-    <button class="go" data-show="122">Piggy Letters</button>
+    <button class="go dj" data-show="122"><i class="th" style="background-position:-432px 0"></i>Piggy Letters</button>
   </div>
   <p class="note">Party picks:</p>
   <div class="row">
-    <button class="go" data-show="61">Snow Globe Rave</button>
-    <button class="go" data-show="76">Ho Ho Ho's</button>
+    <button class="go dj" data-show="61"><i class="th" style="background-position:-468px 0"></i>Snow Globe Rave</button>
+    <button class="go dj" data-show="76"><i class="th" style="background-position:-504px 0"></i>Ho Ho Ho's</button>
   </div>
   <div class="row">
-    <button class="go" data-show="59">Disco Ornament</button>
-    <button class="go" data-show="62">Light Strand</button>
+    <button class="go dj" data-show="59"><i class="th" style="background-position:-540px 0"></i>Disco Ornament</button>
+    <button class="go dj" data-show="62"><i class="th" style="background-position:-576px 0"></i>Light Strand</button>
   </div>
   <div class="row">
-    <button class="go" data-show="77">Leg Lamp</button>
-    <button class="go" data-show="58">Dick in a Box</button>
+    <button class="go dj" data-show="77"><i class="th" style="background-position:-612px 0"></i>Leg Lamp</button>
+    <button class="go dj" data-show="58"><i class="th" style="background-position:-648px 0"></i>Dick in a Box</button>
   </div>
   <div class="row">
-    <button class="go" data-show="29">Gate B14</button>
-    <button class="go" data-show="106">Mirror Ball</button>
+    <button class="go dj" data-show="29"><i class="th" style="background-position:-684px 0"></i>Gate B14</button>
+    <button class="go dj" data-show="106"><i class="th" style="background-position:-720px 0"></i>Mirror Ball</button>
   </div>
   <div class="row">
-    <button class="go" data-show="9">Warp Tunnel</button>
-    <button class="go" data-show="12">Beat Fireworks</button>
+    <button class="go dj" data-show="9"><i class="th" style="background-position:-756px 0"></i>Warp Tunnel</button>
+    <button class="go dj" data-show="12"><i class="th" style="background-position:-792px 0"></i>Beat Fireworks</button>
   </div>
   <div class="row">
-    <button class="go" data-show="14">Laser Fan</button>
-    <button class="go" data-show="123">Liquid Light</button>
+    <button class="go dj" data-show="14"><i class="th" style="background-position:-828px 0"></i>Laser Fan</button>
+    <button class="go dj" data-show="123"><i class="th" style="background-position:-864px 0"></i>Liquid Light</button>
   </div>
   <div class="row">
-    <button class="go" data-show="129">Hello My Name Is</button>
-    <button class="go" data-show="131">Devin's Fun Meter</button>
+    <button class="go dj" data-show="129"><i class="th" style="background-position:-900px 0"></i>Hello My Name Is</button>
+    <button class="go dj" data-show="131"><i class="th" style="background-position:-936px 0"></i>Devin's Fun Meter</button>
   </div>
   <p class="note">Live controls. DROP, Strobe, Breakdown and the colours work on every show; the scenes change the DJ shows (N2N, Turntable, Rampage DJ, Santa Strip).</p>
   <div class="row">

@@ -199,7 +199,7 @@ pick a scene, a colour, **DROP**, **Strobe** or **Breakdown**. Since update
 57 DROP, Strobe, Breakdown and the colours work over every show, not only
 the DJ shows: a white flash and rings for DROP, a strobe, a dimmed
 breakdown, and a ring of the chosen colour round the edge. Scenes still
-only change the DJ shows ([preview over Dragon Piggy](previews/dj-booth/dj-controls-over-dragon-piggy.gif)).
+only change the DJ shows ([preview over Dragon Piggy](previews/dj-booth/dj-controls-over-dragon-piggy.gif)). Each button on the card has a small picture of its show ([the card](previews/dj-booth/phone-dj-card.png)).
 
 | # | Show | What it does |
 |---|---|---|

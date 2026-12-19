@@ -2,7 +2,7 @@
 // With signal it fetches the newest page (and keeps a copy); without, or when
 // the network takes too long, it answers from the copy.
 const CACHE = 'totem-remote';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './dj-shows.jpg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

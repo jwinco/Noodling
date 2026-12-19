@@ -50,6 +50,9 @@ it's a DJ setup.
   Ho Ho's, Disco Ornament, Light Strand, Leg Lamp, Dick in a Box, Gate
   B14, Mirror Ball, Warp Tunnel, Beat Fireworks, Laser Fan, Liquid Light,
   Hello My Name Is, Devin's Fun Meter).
+- **A little picture of each show on the DJ Booth buttons**, so the DJ
+  can tell them apart at a glance in the dark. All 27 come in one small
+  picture (65 KB) that the phone page keeps for use with no signal.
 
 **Changed**
 - DJ Booth group: N2N, Turntable, Rampage DJ, Santa Strip.

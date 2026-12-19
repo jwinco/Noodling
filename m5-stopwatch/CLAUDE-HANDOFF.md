@@ -24,6 +24,10 @@ the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
   colour rings at the edge.
 - Phone DJ card: more shows to send with the Show cue (13), including
   Celeste's 114 to 122 and party picks.
+- Each DJ card button shows the show's picture from one strip,
+  `web/phone/dj-shows.jpg`, made by `tools/make-dj-thumbs.py` from the
+  preview GIFs (its order must match the buttons' offsets; rerun it when
+  shows on the card change).
 
 ## Update 56: name on the clock, touch fix, ear guard 98 (19 December 2026)
 
