@@ -234,7 +234,9 @@ void Party::setCrewAlerts(bool on) {
 void Party::setFeatureField(Feature feature, bool on) {
   switch (feature) {
     case Feature::SwarmCues: info_.swarmCues = on; break;
-    case Feature::HelpButton: info_.helpButton = on; break;
+    // Update 14: no help button on the kids' watches (the owner: "they don't
+    // need it", and holding both top buttons now turns the watch off).
+    case Feature::HelpButton: info_.helpButton = false; (void)on; break;
     case Feature::LostScreen: info_.lostScreen = on; break;
     case Feature::WaterReminder: info_.waterReminder = on; break;
     case Feature::EasterEggs: info_.easterEggs = on; break;
@@ -617,7 +619,7 @@ void Party::afterFrame() {
     crew_.call();
     crewSendIn_ = 0.0f;
   }
-  if (info_.toggleHelp) toggleHelp();
+  if (info_.toggleHelp && info_.helpButton) toggleHelp();
   if (info_.shoutMember >= 0) {
     crew_.shout(info_.shoutMember);
     radioFor_ = kRadioAfterNews;

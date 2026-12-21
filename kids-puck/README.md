@@ -197,8 +197,8 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 button): hold **both top buttons** for 4 seconds. A ring fills round a
 moon, the watch buzzes, and the screen goes dark when you let go. To wake
 it, hold both top buttons together for about a second. The power button
-still works as normal. Letting go between 2 and 4 seconds is still the
-help button.
+still works as normal. Since update 14 there is no help button, so
+holding both top buttons only ever turns the watch off.
 
 **Naming the pet** (update 13): five seconds after the egg hatches a
 keyboard opens saying "Name your pet". Type a name and press the top right
@@ -355,6 +355,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 11 (17 December 2026) | 23.3% | 29.3% |
 | 12 (21 December 2026) | 23.7% | 29.9% |
 | 13 (21 December 2026) | 25.9% | 35.2% |
+| 14 (21 December 2026) | 25.9% | 35.2% |
 
 ## For builders
 

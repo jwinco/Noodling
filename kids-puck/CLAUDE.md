@@ -345,6 +345,13 @@ erased).
 - Meditate (38) is back in Bedtime, "Namaste" now "Well done!".
 - `CREATURE-QUESTIONS.md`: the kids' questions for their own pets.
 
+## Update 14: no help button
+
+The owner: the kids don't need the help call, and it could be confused
+with turning off. `Party::setFeatureField` forces `helpButton` off (like
+the Rampage switches), its Features row is gone, App's both-buttons hold
+only turns off, and `info.toggleHelp` is ignored unless `helpButton`.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -397,3 +404,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-17 | Update 11: Brush Teeth, Fish Tank, battery on the clock | 23.3% | 29.3% |
 | 2026-12-21 | Update 12: kids-only clean-up, speed, six Party Puck shows, name on clock, Turn off | 23.7% | 29.9% |
 | 2026-12-21 | Update 13: top-button power, fast charge, backgrounds and colours (7 pictures), bedtime, pet name | 25.9% | 35.2% |
+| 2026-12-21 | Update 14: no help button | 25.9% | 35.2% |

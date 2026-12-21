@@ -46,11 +46,10 @@ constexpr char kStartLastKey[] = "startLast";
 constexpr char kLastAppKey[] = "lastApp";
 constexpr char kHiddenKey[] = "hideCats";  // the menu groups hidden from home, one bit each
 
-// Holding A and B together this long asks the crew for help, or cancels it.
-constexpr float kHelpHold = 2.0f;
 // Update 13: held this long, both buttons turn the watch off (the grip case
 // covers the power button). A moon fills up from kOffShowAfter, so a child
-// can see it coming and let go. Help now goes on letting go between the two.
+// can see it coming and let go. (Update 14: no help button on the kids'
+// watches, so both buttons only ever turn it off.)
 constexpr float kOffShowAfter = 1.0f;
 constexpr float kOffHold = 4.0f;
 
@@ -84,7 +83,7 @@ enum SettingRow {
 // Settings, Features: everything that can be switched off, in case someone
 // doesn't like it or it misbehaves.
 enum FeatureRow {
-  kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
+  kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
   kFeatSaver, kFeatFast, kFeatTorch, kFeatLock, kFeatAuto, kFeatSounds, kFeatLoud, kFeatBuzz, kFeatNewYear, kFeatEggs, kFeatureRows
 };
 // (Update 5: Dusty's grown-ups page moved to the phone page.)
@@ -485,7 +484,6 @@ void App::fillSettings() {
                   info.crewAlerts ? "On - radio stays on (uses battery)" : "Off - only in crew apps", 0.42f);
     menu_.setItem(kFeatSwarm, "Swarm cues", onOff(info.swarmCues, "On - join the crew's cues"), 0.13f);
     menu_.setItem(kFeatFollow, "Follow the leader", onOff(info.followLeader, "On - copy the crew's leader"), 0.10f);
-    menu_.setItem(kFeatHelp, "Help button", onOff(info.helpButton, "On - hold A + B for help"), 0.0f);
     menu_.setItem(kFeatFall, "Fall alert", onOff(info.fallAlert, "On - tells the crew if it falls"), 0.02f);
     menu_.setItem(kFeatLost, "Lost screen", onOff(info.lostScreen, "On - shows If Lost after a fall"), 0.08f);
     menu_.setItem(kFeatEars, "Ear warnings",
@@ -612,7 +610,6 @@ void App::menuPicked(int row) {
       case kFeatCrewAlerts: party_.setCrewAlerts(!info.crewAlerts); break;
       case kFeatSwarm: party_.setFeature(Party::Feature::SwarmCues, !info.swarmCues); break;
       case kFeatFollow: party_.setFeature(Party::Feature::FollowLeader, !info.followLeader); break;
-      case kFeatHelp: party_.setFeature(Party::Feature::HelpButton, !info.helpButton); break;
       case kFeatFall: party_.setFallAlert(!info.fallAlert); break;
       case kFeatLost: party_.setFeature(Party::Feature::LostScreen, !info.lostScreen); break;
       case kFeatEars:
@@ -1092,8 +1089,8 @@ void App::update() {
   int captured = 0;  // a press handed to an app that takes them: 1 for B, -1 for A
 
 #ifndef TOTEM_VISUALIZERS_ONLY
-  // Both buttons held together: the help button. Neither counts on its own
-  // until both are let go.
+  // Both buttons held together: turning off (update 13; no help button since
+  // update 14). Neither counts on its own until both are let go.
   if (input.buttonA && input.buttonB) {
     buttonA_.reset();
     buttonB_.reset();
@@ -1105,7 +1102,6 @@ void App::update() {
       platform::logf("both buttons held: turning off when let go");
     }
   } else {
-    if (bothFor_ >= kHelpHold && bothFor_ < kOffHold && party_.info().helpButton) party_.toggleHelp();
     bothFor_ = 0.0f;
     if (offHeld_ && !input.buttonA && !input.buttonB) offNow_ = true;
   }

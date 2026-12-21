@@ -4,6 +4,17 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 14 - 21 December 2026: no help button
+
+From the owner: "You can remove the call for help function on these. That
+way the help and off won't confuse. They don't need it."
+
+**Changed**
+- **No help button.** Holding both top buttons only turns the watch off
+  now (4 seconds); letting go early does nothing. The "Help button" switch
+  is gone from Settings, Features, and a help switch saved from before is
+  ignored.
+
 ## Update 13 - 21 December 2026: turn off with the top buttons, bedtime, backgrounds, naming the pet
 
 From the owner: keep Breathe and Meditate; the grip case covers the power
