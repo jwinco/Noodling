@@ -5,7 +5,11 @@
 namespace touchfix {
 namespace {
 constexpr char kKey[] = "touchCal";
-fx::TouchCal cal;
+// Update 18: the fix every watch starts with until its own Touch check is
+// done (or after "Undo the touch fix"). Measured on the owner's watch with
+// the Touch check: put its "t1,..." line here. None yet (no correction).
+const fx::TouchCal kBaseline = {};
+fx::TouchCal cal = kBaseline;
 bool loaded = false;
 
 void load() {
@@ -29,6 +33,20 @@ void set(const fx::TouchCal& c) {
   platform::saveText(kKey, text);
 }
 
-void reset() { set(fx::TouchCal()); }
+const fx::TouchCal& baseline() { return kBaseline; }
+
+bool ownFix() {
+  load();
+  char text[64];
+  fx::TouchCal own;
+  return platform::loadText(kKey, text, sizeof(text)) && fx::touchCalDecode(text, &own);
+}
+
+void reset() {
+  // Forget this watch's own fix: back to the built-in one.
+  loaded = true;
+  cal = kBaseline;
+  platform::saveText(kKey, "");
+}
 
 }  // namespace touchfix

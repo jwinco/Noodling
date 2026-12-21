@@ -9,6 +9,10 @@ namespace touchfix {
 
 const fx::TouchCal& current();
 void set(const fx::TouchCal& cal);  // and saves it
-void reset();                       // back to no correction, saved
+void reset();                       // forget this watch's own fix: back to the baseline
+// Update 18: the built-in fix every watch starts with, and whether this
+// watch has its own (from its Touch check).
+const fx::TouchCal& baseline();
+bool ownFix();
 
 }  // namespace touchfix

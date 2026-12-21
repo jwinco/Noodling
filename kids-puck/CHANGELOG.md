@@ -4,6 +4,30 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 18 - 21 December 2026: read a watch's touch fix, and a built-in one for every watch
+
+From the owner: "Is it possible to do the touch check and fix mapping on one
+device and then have you read it and apply a basic change on touch mapping
+through all updates? You can leave the map fix there but if we set the
+baseline fix that would be great."
+
+**New**
+- **Show the touch fix**: a new button on the phone page's Touch card. It
+  shows the watch's touch fix as a short line ("t1,...") and whether it
+  came from that watch's own Touch check. Phone command
+  `parent <PIN> touch`.
+- The Touch check's result screen also shows that line, under "... was N px
+  off", so it can be read off the watch or photographed.
+- **A built-in touch fix** for every watch (`kBaseline` in
+  `src/app/TouchFix.cpp`), used until a watch does its own Touch check.
+  It is empty (no correction) until the owner sends a line from a real
+  watch; then it goes in with the next update.
+
+**Changed**
+- "Undo the touch fix" now goes back to the built-in fix (forgets the
+  watch's own), not to no correction at all. Until the built-in fix is
+  filled in, that is the same thing.
+
 ## Update 17 - 21 December 2026: play together on visits, disco party, swipe the egg, the kids' own pictures
 
 From the owner, after a visit between the two watches: "the dusty egg is

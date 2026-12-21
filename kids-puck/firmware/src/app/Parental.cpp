@@ -187,6 +187,12 @@ void Parental::obey(char* text, const PartyInfo& info) {
     // Update 6: undo the Touch check's correction from the phone.
     touchfix::reset();
     platform::phoneWrite("parental touch=reset");
+  } else if (std::strcmp(what, "touch") == 0) {
+    // Update 18: read this watch's touch fix, to build it into every watch.
+    char line[96], code[64];
+    fx::touchCalEncode(touchfix::current(), code, sizeof(code));
+    std::snprintf(line, sizeof(line), "parental touch=%s|own=%d", code, touchfix::ownFix() ? 1 : 0);
+    platform::phoneWrite(line);
   } else if (std::strcmp(what, "dusty") == 0) {
     // Update 5: Dusty's grown-ups controls, moved here from the watch.
     const char* sub = word(&p);

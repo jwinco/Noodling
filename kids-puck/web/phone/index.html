@@ -92,6 +92,8 @@
     and tap the five dots: the watch works out how far off its touch is and fixes it. If that ever makes things
     worse, undo it here.</p>
   <button id="touchReset">Undo the touch fix</button>
+  <button id="touchShow">Show the touch fix</button>
+  <p class="note" id="touchCode"></p>
 </div>
 
 <div class="card">
@@ -164,6 +166,11 @@ const toInput = (text) => {
 function heard(line) {
   if (line === 'parental touch=reset') {
     say('Touch is back to how it came.');
+  } else if (line.startsWith('parental touch=')) {
+    // Update 18: the watch's touch fix, to send to Claude.
+    const [code, own] = line.slice(15).split('|own=');
+    $('touchCode').textContent = (own === '1' ? "This watch's own touch fix: " : 'Built-in touch fix (no Touch check done here): ') +
+      code + '  - send this line to Claude to build it into every watch.';
   } else if (line.startsWith('parental error=')) {
     say('The watch said: ' + line.slice(15));
   } else if (line.startsWith('parental ')) {
@@ -316,6 +323,7 @@ $('dustyEgg').onclick = () => {
   if (confirm('Start Dusty again from an egg? Its age and its book are cleared.')) parent('dusty egg');
 };
 $('touchReset').onclick = () => parent('touchreset');
+$('touchShow').onclick = () => parent('touch');
 $('saveApps').onclick = () => {
   const ok = [...document.querySelectorAll('[data-ok]:checked')].map((c) => c.dataset.ok);
   const no = [...document.querySelectorAll('[data-no]:checked')].map((c) => c.dataset.no);

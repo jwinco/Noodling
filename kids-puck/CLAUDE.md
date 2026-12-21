@@ -452,6 +452,18 @@ only turns off, and `info.toggleHelp` is ignored unless `helpButton`.
   7 to 22 (`kBackdropPieces` 23); in `os::kBackdrops` after the colours.
   "Forest"/"Night Sky" colours renamed Leafy/Midnight. About 800 KB.
 
+## Update 18: built-in touch fix
+
+`touchfix::baseline()` (`kBaseline` in `src/app/TouchFix.cpp`) is the fix
+every watch uses until its own Touch check saves one; "Undo the touch fix"
+(`touchreset`) saves an empty "touchCal" and goes back to it. A watch's own
+fix already includes the baseline (the Touch check chains onto the current
+fix), so never apply both. Read a fix: phone `parent <PIN> touch` answers
+`parental touch=t1,<sx>,<ox>,<sy>,<oy>|own=0|1` (phone page button "Show
+the touch fix"), and the Touch check's result screen shows the same line.
+When the owner sends one from a real watch, put it in `kBaseline`
+({sx, ox, sy, oy}). Still empty as of update 18.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -508,3 +520,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-21 | Update 15: restart rescue, child's name from the phone | 25.9% | 35.2% |
 | 2026-12-21 | Update 16: Paws (pictures and rigs, ~860 KB), level water, clearer bedtime apps, "yes" sounds, LED off asleep | 25.9% | 48.8% |
 | 2026-12-21 | Update 17: play together on visits, disco party, egg swipes, 16 kids' backgrounds (~800 KB) | 25.9% | 61.1% |
+| 2026-12-21 | Update 18: read a watch's touch fix, built-in touch fix | 25.9% | 61.1% |

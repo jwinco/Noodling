@@ -124,6 +124,12 @@ void TouchCheckPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   os::text(canvas, &fonts::FreeSansBold12pt7b, fixed_ ? os::hsv(0.33f, 0.6f, 1.0f) : os::hsv(0.08f, 0.7f, 1.0f), result_,
            cx, cy - R * 0.25f);
   os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.6f, 0.1f, 0.8f), detail_, cx, cy - R * 0.08f);
+  // Update 18: the fix itself, small, to read off and build into every watch.
+  if (fixed_ && detail_[0] != '\0') {
+    char code[64];
+    fx::touchCalEncode(touchfix::current(), code, sizeof(code));
+    os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.6f, 0.05f, 0.65f), code, cx, cy + R * 0.02f);
+  }
   os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.6f, 0.1f, 0.6f), "tap the bubbles to try it", cx, cy + R * 0.12f);
   const char* const labels[2] = {"again", "undo"};
   for (int i = 0; i < 2; ++i) {
