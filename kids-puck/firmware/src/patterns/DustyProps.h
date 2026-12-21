@@ -60,6 +60,9 @@ void note(M5Canvas& c, float x, float y, float r, float hue, float k);
 
 // A picture for the learning games (fx::Picture), `r` across.
 void picture(M5Canvas& c, fx::Picture p, float x, float y, float r);
+// The same, painted once and then copied (update 12): for pictures shown
+// still for a while, like the learning games'.
+void pictureCached(M5Canvas& c, fx::Picture p, float x, float y, float r);
 
 // A tired-out, sleeping moon face, for the rest screen.
 void sleepyMoon(M5Canvas& c, float x, float y, float r, float time);

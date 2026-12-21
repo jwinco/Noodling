@@ -30,18 +30,6 @@ class RampageShow : public Pattern {
   float pulse_ = 0.0f;
 };
 
-// A red present with a gold bow that bounces on the kick. Every eight beats
-// the lid blows off and the gift pops out, censored. By request.
-class BoxPattern : public RampageShow {
- public:
-  const char* name() const override { return "Dick in a Box"; }
-
- protected:
-  void start() override;
-  void draw(M5Canvas& canvas, const FrameInfo& frame) override;
-  float pop_ = 0.0f;   // 0 shut, 1 popped out
-  float lid_ = 0.0f;   // how high the lid is
-};
 
 // A mirror-ball Christmas bauble, its facets glinting as it turns, throwing
 // flecks of light on every kick.
@@ -99,25 +87,7 @@ class CandyCanePattern : public RampageShow {
   float turn_ = 0.0f;
 };
 
-// Krampus in the dark: glowing red eyes that blink on the beat, horns, and
-// now and then a whisper of who's been naughty.
-class KrampusPattern : public RampageShow {
- public:
-  const char* name() const override { return "Krampus Eyes"; }
 
- protected:
-  void draw(M5Canvas& canvas, const FrameInfo& frame) override;
-};
-
-// The Grinch's heart grows three sizes, one a beat, then bursts.
-class GrinchHeartPattern : public RampageShow {
- public:
-  const char* name() const override { return "Grinch Heart"; }
-
- protected:
-  void draw(M5Canvas& canvas, const FrameInfo& frame) override;
-  float size_ = 1.0f;
-};
 
 // An ugly Christmas sweater: knitted bands of reindeer, snowflakes and trees
 // that scroll by, the colours swapping on the kick.
@@ -162,33 +132,4 @@ class UnwrapPattern : public RampageShow {
   float undone_ = 0.0f;
 };
 
-// "I DO IT FOR MY HO HO HO'S", each HO jumping on its beat, then every four
-// beats it flips to Santa in shades dancing: raise the roof, knee up, hips
-// swaying. Back and forth all night, on black so it floats.
-class HoHoPattern : public RampageShow {
- public:
-  const char* name() const override { return "Ho Ho Ho's"; }
 
- protected:
-  void start() override;
-  void draw(M5Canvas& canvas, const FrameInfo& frame) override;
-  void drawWords(M5Canvas& canvas, float p);
-  void drawSanta(M5Canvas& canvas, float p, float dt);
-  float flip_ = 1.0f;   // 0 just after a flip, growing to 1
-  int card_ = 0;        // 0 the words, 1 Santa
-  float arms_ = 0.0f;   // 0 arms down and out, 1 raised
-  float sway_ = 0.0f;   // hips, -1 to 1
-  float flop_ = 0.0f;   // the hat's tip, lagging the sway
-};
-
-// A leg lamp: fishnet leg, black heel, fringed shade, glowing warm on every
-// kick. Every eight beats it turns into a kickline of four lamps doing the
-// can-can, and every sixteen it wins a major award.
-class LegLampPattern : public RampageShow {
- public:
-  const char* name() const override { return "Leg Lamp"; }
-
- protected:
-  void draw(M5Canvas& canvas, const FrameInfo& frame) override;
-  float kick_[4] = {};  // each dancer's kick, 0 down to 1 up
-};

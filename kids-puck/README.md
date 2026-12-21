@@ -152,6 +152,7 @@ this was a Grown-ups page in the watch's Settings.)
 - Doing things together (update 9), with sound: [dancing, then goodnight](previews/together/dance-then-goodnight.mp4) and [the sheep counted together](previews/together/sheep-together.mp4) (GIFs beside them).
 - Pet visits (update 8), with sound: [going visiting](previews/visits/dusty-visits.mp4), [a guest comes over](previews/visits/a-guest-comes.mp4) and [a bump](previews/visits/bump.mp4) (GIFs beside them).
 - [The Touch check](previews/menus/touch-check.gif) (update 6).
+- New in update 12, from the Party Puck, with sound: [Snowman Globe](previews/christmas/snowman-globe.mp4), [Holly](previews/christmas/holly.mp4), [Candle](previews/christmas/candle.mp4), [Koi Pond](previews/pretty-lights/koi-pond.mp4), [Firefly Jar](previews/pretty-lights/firefly-jar.mp4) and [Liquid Light](previews/pretty-lights/liquid-light.mp4) (GIFs beside them), and [the clock with a name](previews/menus/clock-with-name.gif).
 - New in update 11, with sound: [Brush Teeth](previews/bedtime/brush-teeth.mp4), the whole two minutes, and [the Fish Tank](previews/fun/fish-tank.mp4) (GIFs beside them).
 - [Sleepy Sheep](previews/bedtime/sleepy-sheep.gif) (update 7; [with its lullaby](previews/bedtime/sleepy-sheep.mp4)) and [typing the code 1983](previews/menus/code-1983.gif).
 - [The picture menu](previews/menus/picture-home.gif) (the [update 6 one](previews/menus/update-6/picture-home.gif) had the hot dog, the [update 5 one](previews/menus/update-5/picture-home.gif) the banana), [the clock](previews/menus/kids-clock.gif)
@@ -178,16 +179,16 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 |---|---|---|
 | Moth | **Dusty** | The pet moth |
 | abc 123 | **Learn** | Picture Words (tap the word for the picture), Numbers (count, add, take away), Copy Me (copy a tune on four coloured pads) |
-| Game pad | **Games** | Marble Maze (tilt to roll), Tumble (shake the snow globe of squares), Bounce Sesh (counts jumps), Dance Score, Hot Potato (between the two kids' watches), Name Plinko |
-| Tree | **Christmas** | Snow Globe, Light Strand, Disco Ornament, Candy Cane, Yule Log, Ugly Sweater, Santa's Belly, Reindeer Stampede, Unwrap, New Year countdown |
+| Game pad | **Games** | Marble Maze (tilt to roll), Tumble (shake the snow globe of squares), Dance Score, Hot Potato (between the two kids' watches), Name Plinko |
+| Tree | **Christmas** | Snowman Globe (shake it to make it snow), Holly, Candle, Snow Globe, Light Strand, Disco Ornament, Candy Cane, Yule Log, Ugly Sweater, Santa's Belly, Reindeer Stampede, Unwrap, New Year countdown |
 | Music note | **Dance Party** | The light shows that dance to music, and Justin's originals |
-| Flower | **Pretty Lights** | Fish Tank (tap to feed the fish, tilt to slosh the water), Rose Bloom, Triple Moon, Healing Aura, Golden Spiral, Fireflies, Bees, Mood Ring |
+| Flower | **Pretty Lights** | Fish Tank (tap to feed the fish, tilt to slosh the water), Koi Pond (touch the water and they come), Firefly Jar, Liquid Light (tilt it), Rose Bloom, Golden Spiral, Fireflies, Bees, Mood Ring |
 | Flashlight | **Flashlight** | A night light (white or red); since update 7 it has a bubble of its own |
 | Moon | **Bedtime** | Brush Teeth (two minutes with Dusty), Sleepy Sheep (counting sheep to a lullaby) and Breathe |
 | Stopwatch | **Grown-ups** | Timers, Stopwatch, If Lost |
-| Gear | **Settings** | Behind the grown-ups' code, **1983**. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); **Touch check** (see below) |
+| Gear | **Settings** | Behind the grown-ups' code, **1983**. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); **Touch check** (see below); **Turn off** (tap twice) |
 
-The learning games, the clock, the resting screen, Brush Teeth and Sleepy Sheep don't
+The learning games, the clock, the resting screen, Brush Teeth, Sleepy Sheep, Holly and Candle don't
 follow the music's beat (everything else does): they're for thinking or
 sleeping, and they make their own sounds.
 
@@ -213,6 +214,15 @@ on the beat of music.
 **Battery** (update 11): the clock shows a little battery under the 12:
 green, orange, then red and blinking when it needs charging, with a
 lightning bolt while it charges.
+
+**Your child's name** (update 12) shows on the clock in a colour of its
+own once it has been typed on the watch, so the two watches are easy to
+tell apart.
+
+**Only for children** (update 12): Bounce Sesh, Triple Moon and Healing
+Aura are gone, and the kids' watches talk on their own crew channel
+("KIDS"), so a grown-up's Party Puck nearby can't send them party notes
+or cues.
 
 The hot dog is gone since update 7 (the July 4th hot dog rain on the clock
 with it).
@@ -326,6 +336,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 9 (14 December 2026) | 23.2% | 29.1% |
 | 10 (17 December 2026) | 23.3% | 29.1% |
 | 11 (17 December 2026) | 23.3% | 29.3% |
+| 12 (21 December 2026) | 23.7% | 29.9% |
 
 ## For builders
 

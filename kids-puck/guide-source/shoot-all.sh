@@ -33,6 +33,8 @@ python3 shoot.py img/numbers.png 3 PATTERN=95 &
 python3 shoot.py img/copyme.png 3 PATTERN=96 &
 python3 shoot.py img/rest.png 3 PATTERN=93 PHONE="time $T;parent 1 lock" &
 wait
+python3 shoot.py img/snowman.png 10 PATTERN=101 SHAKE=2-3 &
+python3 shoot.py img/clock-name.png 8 PATTERN=36 NAME=Bjorn BATTERY=64 &
 python3 shoot.py img/fish.png 6 PATTERN=100 MIC=demo PRESS="2:T170/200,2.3:T300/200" &
 python3 shoot.py img/brush.png 40 PATTERN=99 PRESS="1:T233/300" SHAKE=30-40 &
 python3 shoot.py img/brush-star.png 124 PATTERN=99 PRESS="1:T233/300" &

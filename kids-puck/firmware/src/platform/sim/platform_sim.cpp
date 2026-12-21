@@ -2,6 +2,7 @@
 // environment.
 #include <M5GFX.h>  // also brings in SDL
 
+#include <chrono>
 #include <cmath>
 #include <cstdarg>
 #include <new>
@@ -525,6 +526,50 @@ bool readGravity(fx::Vec3* gravity) {
 
 uint32_t millis() { return static_cast<uint32_t>(lgfx::millis()); }
 
+uint32_t micros() {
+  return static_cast<uint32_t>(std::chrono::duration_cast<std::chrono::microseconds>(
+                                   std::chrono::steady_clock::now().time_since_epoch())
+                                   .count());
+}
+
+namespace {
+struct Bench {
+  uint32_t first = 0, frames = 0, worst = 0;
+  uint64_t total = 0;
+};
+Bench gBench[256];
+void writeBench() {
+  const char* path = std::getenv("STOPWATCH_BENCH");
+  if (path == nullptr) return;
+  FILE* f = std::fopen(path, "w");
+  if (f == nullptr) return;
+  for (size_t i = 0; i < 256; ++i) {
+    const Bench& b = gBench[i];
+    if (b.frames == 0) continue;
+    std::fprintf(f, "%zu first_us=%u avg_us=%llu worst_us=%u frames=%u\n", i, b.first,
+                 static_cast<unsigned long long>(b.total / b.frames), b.worst, b.frames);
+  }
+  std::fclose(f);
+}
+}  // namespace
+
+void benchFrame(size_t pattern, uint32_t microseconds) {
+  static bool hooked = false;
+  if (!hooked) {
+    hooked = true;
+    std::atexit(writeBench);
+  }
+  if (pattern >= 256) return;
+  Bench& b = gBench[pattern];
+  if (b.frames == 0) {
+    b.first = microseconds;  // the first frame after it opens: begin() and setting up
+  } else {
+    b.total += microseconds;
+    if (microseconds > b.worst) b.worst = microseconds;
+  }
+  ++b.frames;
+}
+
 void delay(uint32_t ms) { lgfx::delay(ms); }
 
 int freeInternalKB() { return -1; }
@@ -547,6 +592,8 @@ void logf(const char* format, ...) {
   std::printf("\n");
   std::fflush(stdout);
 }
+
+void runInBackground(void (*work)(void*), void* context) { work(context); }
 
 void startJob(void (*job)(void*), void* context) { job(context); }
 

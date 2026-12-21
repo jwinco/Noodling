@@ -4,6 +4,85 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 12 - 21 December 2026: a kids-only clean-up, smoother and faster, six new shows
+
+From the owner: bring over what the Party Puck has that the kids need, take
+out anything not for children (Bounce Sesh was still in Games), make
+everything load and run smoothly, and fix Copy Me ("says I was getting
+things wrong even when I was tapping the right ones") and the slow Picture
+Words game.
+
+Why the Banana was still there and the screen calibration missing: both
+were done in update 6, but the loading page still installs update 5. They
+reach the watch once updates 6 to 12 are put on the loading page.
+
+**New**
+- From the Party Puck, in **Christmas**: **Snowman Globe** (101: shake the
+  watch and the snow swirls, then settles and piles up on the snowman),
+  **Holly** (102) and **Candle** (103), two calm pictures that sway
+  gently when the watch tilts.
+- From the Party Puck, in **Pretty Lights**: **Koi Pond** (106: fish
+  circle under lily pads and swim to your finger), **Firefly Jar** (105:
+  fireflies that fall into step with the music) and **Liquid Light** (104:
+  glowing liquid that stays level when the watch tilts and sloshes on the
+  beat).
+- **Your child's name on the clock**, in a colour of its own, so Bjorn's
+  and Artemis's watches are easy to tell apart (the name typed on the
+  watch; nothing shows until one is set).
+- **Settings, Turn off** (tap twice). A press of the power button starts
+  the watch again. Settings is behind the code, so only grown-ups can.
+- Tested: the Party Puck's tests for the snow globe, the sway, the slosh,
+  the jar and the koi come too (29 more tests, 465 in all).
+
+**Changed**
+- **Faster**:
+  - the pictures in Picture Words, Numbers, Dusty's book, its trick star
+    and the Sleepy Sheep moon are painted once and kept, not repainted
+    every frame (Picture Words takes about a thirtieth of the time it did
+    per frame, on the computer);
+  - Dusty's fur and wings are painted in 2 x 2 squares (Dusty takes about
+    a quarter of the time it did per frame, on the computer; it looks the
+    same, a touch softer);
+  - every sound is made ready in the background when the watch starts, on
+    its second core, so opening Sleepy Sheep or getting a right answer no
+    longer stalls while a song or a cheer is made.
+- **Only things for children** (the owner: "make sure only appropriate
+  things are on here"):
+  - Bounce Sesh is gone from Games (now "Tilt, shake, dance, catch");
+  - Triple Moon and Healing Aura (two of Molly's spiritual shows) are gone
+    from Pretty Lights; Rose Bloom and Golden Spiral stay;
+  - the kids' watches have their own crew channel, "KIDS", so they never
+    hear a grown-up's Party Puck notes, cues or follow-the-leader. A watch
+    still on the old "B14" moves over by itself;
+  - the New Year pop-up says "HUGS ALL ROUND" instead of "MIDNIGHT KISS";
+  - the lump of coal says "Oops!" and "Pass it on next time!";
+  - the grown-up shows that were still in the code but in no menu (Box,
+    Krampus, Grinch Heart, Ho Ho Ho's, Leg Lamp) are deleted;
+  - Settings, Features: "Party mode auto-lock" is now "Auto-lock".
+- Christmas starts with Snowman Globe, Holly and Candle; Pretty Lights is
+  Fish Tank, Koi Pond, Firefly Jar, Liquid Light, Rose Bloom, Golden
+  Spiral, Fireflies, Bees, Mood Ring.
+- Crew radio: Snowman Globe goes out as Tumble, Holly as Light Strand,
+  Candle as Yule Log, Liquid Light as Plasma, Firefly Jar as Fireflies,
+  Koi Pond as Star Field.
+- For checking speed: the simulator writes each show's first, average and
+  worst frame times with `STOPWATCH_BENCH=<file>`.
+
+**Fixed**
+- **Copy Me marked right taps wrong.** On a slow frame the watch could
+  skip a note of the tune, so the tune it played was not the one it
+  checked. Every note now always plays, taps are ignored for a quarter
+  second after the tune (so a tap during the last note doesn't count),
+  and the nearest pad wins instead of the last one near the finger.
+- Picture Words and Numbers were slow (see Faster above).
+
+**Not beat-reactive, on purpose:** Holly and Candle, like the Party
+Puck's, are calm pictures with a slow shimmer and sway. The other four
+new shows follow the beat.
+
+**Not tried on a real watch yet:** Turn off, the sounds made in the
+background, and the new shows' frame rates.
+
 ## Update 11 - 17 December 2026: brushing teeth, a battery on the clock, a fish tank
 
 From the owner: "Do the tooth brushing, battery picture and fish tank"

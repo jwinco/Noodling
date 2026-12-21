@@ -31,6 +31,7 @@ constexpr size_t kCopyMeApp = 96;
 constexpr size_t kSleepySheepApp = 98;  // update 7: Bedtime
 constexpr size_t kBrushApp = 99;        // update 11: Bedtime
 constexpr size_t kFishTankApp = 100;    // update 11: Pretty Lights
+// 101 to 106 (update 12): Snowman Globe, Holly, Candle, Liquid Light, Firefly Jar, Koi Pond.
 constexpr size_t kTouchCheckApp = 97;  // update 6: Settings, Touch check
 constexpr size_t kLeaderApp = 52;
 constexpr size_t kFirefliesApp = 53;
@@ -47,7 +48,6 @@ constexpr size_t kNaughtyMeterApp = 73;
 constexpr size_t kDaresApp = 74;
 constexpr size_t kCoalApp = 75;
 constexpr size_t kHoHoShow = 76;  // update 20: a light show, after the apps
-constexpr size_t kLegLampShow = 77;  // update 21
 constexpr size_t kNewYearApp = 78;   // update 21
 constexpr size_t kBardoShow = 79;    // update 22, for Molly
 constexpr size_t kFaultlineShow = 80;

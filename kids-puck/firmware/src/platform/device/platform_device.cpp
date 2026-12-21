@@ -242,6 +242,13 @@ bool readGravity(fx::Vec3* gravity) {
 
 uint32_t millis() { return M5.millis(); }
 
+uint32_t micros() { return static_cast<uint32_t>(::micros()); }
+
+void benchFrame(size_t pattern, uint32_t microseconds) {
+  (void)pattern;
+  (void)microseconds;
+}
+
 void delay(uint32_t ms) { M5.delay(ms); }
 
 int freeInternalKB() {
@@ -281,6 +288,26 @@ void logf(const char* format, ...) {
   vsnprintf(line, sizeof(line), format, args);
   va_end(args);
   M5.Log.printf("%s\n", line);
+}
+
+namespace {
+struct Background {
+  void (*work)(void*);
+  void* context;
+};
+Background background;
+void runBackground(void*) {
+  background.work(background.context);
+  vTaskDelete(nullptr);
+}
+}  // namespace
+
+void runInBackground(void (*work)(void*), void* context) {
+  background = {work, context};
+  const BaseType_t otherCore = xPortGetCoreID() == 0 ? 1 : 0;
+  if (xTaskCreatePinnedToCore(runBackground, "background", 8192, nullptr, 1, nullptr, otherCore) != pdPASS) {
+    logf("could not start the background task");
+  }
 }
 
 void startJob(void (*job)(void*), void* context) {

@@ -8,6 +8,7 @@
 #include <WiFiClientSecure.h>
 #include <esp_mac.h>
 #include <esp_now.h>
+#include <esp_sleep.h>
 #include <esp_wifi.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
@@ -268,6 +269,14 @@ void phoneStop() {
   NimBLEDevice::deinit(true);
   uartTx = nullptr;
   phoneUp = false;
+}
+
+void powerOff() {
+  M5.Display.sleep();
+  M5.Power.powerOff();
+  // If that didn't cut the power on this watch, the deepest sleep there is,
+  // with nothing set to wake it: a press of the power button starts it again.
+  esp_deep_sleep_start();
 }
 
 bool phoneConnected() { return phoneUp; }

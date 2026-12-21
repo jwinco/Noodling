@@ -1,5 +1,7 @@
 #include "patterns/DustyProps.h"
 
+#include "platform/Platform.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -739,6 +741,80 @@ void paintPicture(fx::Picture p, float u, float v, Paint& pt) {
 
 void picture(M5Canvas& c, fx::Picture p, float x, float y, float r) {
   paintShape(c, x, y, r, 0.0f, 1.0f, [&](float u, float v, Paint& pt) { paintPicture(p, u, v, pt); });
+}
+
+// Update 12: the learning games' pictures were painted pixel by pixel every
+// frame, which made Picture Words and Numbers slow on the watch. Each picture
+// is now painted once, at its size, into one of a few slots kept in PSRAM,
+// and copied onto the screen after that.
+namespace {
+constexpr int kPicSlots = 4;
+constexpr int kPicMaxSide = 200;  // pixels; bigger ones are painted directly
+struct PicSlot {
+  int pic = -1, size = 0, side = 0;
+  uint32_t used = 0;
+  uint16_t* col = nullptr;  // as the canvas stores it (bytes swapped)
+  uint8_t* alpha = nullptr;
+};
+PicSlot gPics[kPicSlots];
+uint32_t gPicTick = 0;
+}  // namespace
+
+void pictureCached(M5Canvas& c, fx::Picture p, float x, float y, float r) {
+  const int reach = static_cast<int>(r * 1.15f) + 2;
+  const int side = 2 * reach + 1;
+  if (side > kPicMaxSide || r < 2.0f) return picture(c, p, x, y, r);
+  const int size = static_cast<int>(r * 4.0f + 0.5f);
+  PicSlot* slot = nullptr;
+  for (auto& s : gPics) {
+    if (s.pic == static_cast<int>(p) && s.size == size) slot = &s;
+  }
+  if (slot == nullptr) {
+    slot = &gPics[0];
+    for (auto& s : gPics) {
+      if (s.used < slot->used) slot = &s;
+    }
+    if (slot->col == nullptr) {
+      slot->col = static_cast<uint16_t*>(platform::allocLarge(kPicMaxSide * kPicMaxSide * 2, 4));
+      slot->alpha = static_cast<uint8_t*>(platform::allocLarge(kPicMaxSide * kPicMaxSide, 4));
+      if (slot->col == nullptr || slot->alpha == nullptr) return picture(c, p, x, y, r);
+    }
+    slot->pic = static_cast<int>(p);
+    slot->size = size;
+    slot->side = side;
+    const float inv = 1.0f / r;
+    for (int j = 0; j < side; ++j) {
+      for (int i = 0; i < side; ++i) {
+        Paint pt;
+        pt.e = inv * 1.2f;
+        paintPicture(p, (i - reach) * inv, (j - reach) * inv, pt);
+        const int k = j * side + i;
+        slot->alpha[k] = static_cast<uint8_t>(clamp01(pt.a) * 255.0f + 0.5f);
+        slot->col[k] = swap16(to565(pt.col));
+      }
+    }
+  }
+  slot->used = ++gPicTick;
+  Px px(c);
+  if (!px.buf) return;
+  const int x0 = static_cast<int>(x) - reach, y0 = static_cast<int>(y) - reach;
+  for (int j = 0; j < slot->side; ++j) {
+    const int py = y0 + j;
+    if (py < 0 || py >= px.h) continue;
+    for (int i = 0; i < slot->side; ++i) {
+      const int k = j * slot->side + i;
+      const uint8_t a = slot->alpha[k];
+      if (a == 0) continue;
+      const int pxi = x0 + i;
+      if (pxi < 0 || pxi >= px.w) continue;
+      if (a == 255) {
+        px.buf[py * px.w + pxi] = slot->col[k];
+      } else {
+        const uint16_t c565 = swap16(slot->col[k]);
+        px.blend(pxi, py, {(c565 >> 11) / 31.0f, ((c565 >> 5) & 63) / 63.0f, (c565 & 31) / 31.0f}, a / 255.0f);
+      }
+    }
+  }
 }
 
 void sleepyMoon(M5Canvas& c, float x, float y, float r, float time) {

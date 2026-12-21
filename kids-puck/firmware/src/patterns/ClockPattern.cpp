@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 
 #include "os/AppKit.h"
 #include "os/Theme.h"
@@ -10,6 +11,7 @@
 #include "patterns/shapes.h"
 #include "patterns/fastdraw.h"
 #include "fx/learn.h"
+#include "fx/name.h"
 
 namespace {
 using shapes::kPi;
@@ -148,6 +150,12 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       os::text(canvas, &fonts::FreeSansBold9pt7b, fx::hsv565(std::fmod(now * 0.2f, 1.0f), 0.7f, 1.0f), text, cx, y1);
     } else if (frame.timeMs < 6000) {  // a hint for the first few seconds
       os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "tap for games", cx, y1);
+    } else if (frame.name != nullptr && std::strcmp(frame.name, fx::kDefaultName) != 0) {
+      // Update 12 (the Party Puck's update 56): whose watch this is, in a
+      // colour of its own, so Bjorn's and Artemis's are easy to tell apart.
+      uint32_t h = 7;
+      for (const char* p = frame.name; *p != '\0'; ++p) h = h * 31 + static_cast<uint8_t>(*p);
+      os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565((h % 360) / 360.0f, 0.6f, 1.0f), frame.name, cx, y1);
     } else {
       os::drawStatus(canvas, theme, info, static_cast<int>(y1));
     }

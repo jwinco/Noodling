@@ -884,9 +884,10 @@ void DustyPattern::drawWings(M5Canvas& c, float x, float y, float rb, float puls
       const float ang = s * (lobe == 0 ? -0.45f : 0.55f);
       const float ca = std::cos(ang), sa = std::sin(ang);
       const int reach = I(std::fmax(rx, ry)) + 2;
-      for (int py = I(ly) - reach; py <= I(ly) + reach; ++py) {
-        for (int pxi = I(lx) - reach; pxi <= I(lx) + reach; ++pxi) {
-          const float dx = pxi - lx, dy = py - ly;
+      // Update 12: in 2 x 2 squares, like the fur.
+      for (int py = I(ly) - reach; py <= I(ly) + reach; py += 2) {
+        for (int pxi = I(lx) - reach; pxi <= I(lx) + reach; pxi += 2) {
+          const float dx = pxi + 0.5f - lx, dy = py + 0.5f - ly;
           const float u = (dx * ca + dy * sa) / rx, v = (-dx * sa + dy * ca) / ry;
           const float d2 = u * u + v * v;
           if (d2 >= 1.0f) continue;
@@ -909,7 +910,9 @@ void DustyPattern::drawWings(M5Canvas& c, float x, float y, float rb, float puls
             }
             if (e < 0.08f && eu < 0 && ev < 0) col = {0.8f, 0.8f, 0.85f};  // its glint
           }
-          px.blend(pxi, py, col, clamp01((1.0f - d) * 6.0f) * 0.85f);
+          const float wa = clamp01((1.0f - d) * 6.0f) * 0.85f;
+          px.blend(pxi, py, col, wa), px.blend(pxi + 1, py, col, wa);
+          px.blend(pxi, py + 1, col, wa), px.blend(pxi + 1, py + 1, col, wa);
         }
       }
     }
@@ -955,12 +958,20 @@ void DustyPattern::drawFur(M5Canvas& c, float x, float y, float rb, float pulse)
   const float reach = 1.35f;
   const int x0 = I(x - sx * reach), x1 = I(x + sx * reach), y0 = I(y - sy * reach), y1 = I(y + sy * reach);
   const float invSx = 1.0f / sx, invSy = 1.0f / sy;
-  for (int py = y0; py <= y1; ++py) {
-    if (py < 0 || py >= px.h) continue;
-    const float v = (py - y) * invSy;
-    for (int pxi = x0; pxi <= x1; ++pxi) {
-      if (pxi < 0 || pxi >= px.w) continue;
-      const float u = (pxi - x) * invSx;
+  // Update 12: worked out once per 2 x 2 square of pixels (the fur was the
+  // heaviest thing on the watch, about 54,000 pixels a frame).
+  auto add4 = [&](int qx, int qy, Rgb g) {
+    px.add(qx, qy, g), px.add(qx + 1, qy, g), px.add(qx, qy + 1, g), px.add(qx + 1, qy + 1, g);
+  };
+  auto blend4 = [&](int qx, int qy, Rgb g, float k) {
+    px.blend(qx, qy, g, k), px.blend(qx + 1, qy, g, k), px.blend(qx, qy + 1, g, k), px.blend(qx + 1, qy + 1, g, k);
+  };
+  for (int py = y0; py <= y1; py += 2) {
+    if (py < -1 || py >= px.h) continue;
+    const float v = (py + 0.5f - y) * invSy;
+    for (int pxi = x0; pxi <= x1; pxi += 2) {
+      if (pxi < -1 || pxi >= px.w) continue;
+      const float u = (pxi + 0.5f - x) * invSx;
       const float r2 = u * u + v * v;
       if (r2 > reach * reach) continue;
       const float rho = std::sqrt(r2);
@@ -983,7 +994,7 @@ void DustyPattern::drawFur(M5Canvas& c, float x, float y, float rb, float pulse)
         if (nr < 1.22f) {
           const float k = (1.0f - (nr - 1.0f) / 0.22f) * 0.07f * (0.6f + 0.8f * pulse) * dim;
           const Rgb g = hsvf(tipHue, 0.6f, 1.0f);
-          px.add(pxi, py, {g.r * k, g.g * k, g.b * k});
+          add4(pxi, py, {g.r * k, g.g * k, g.b * k});
         }
         continue;
       }
@@ -1006,7 +1017,7 @@ void DustyPattern::drawFur(M5Canvas& c, float x, float y, float rb, float pulse)
       col.r += tc.r * tk, col.g += tc.g * tk, col.b += tc.b * tk;
       // Strands thin out towards the tips, so the edge is soft.
       const float alpha = nr < 0.78f ? 1.0f : clamp01((1.0f - nr) / 0.22f * (0.45f + 0.8f * tex));
-      px.blend(pxi, py, col, alpha);
+      blend4(pxi, py, col, alpha);
     }
   }
 }
@@ -1914,7 +1925,8 @@ void DustyPattern::drawLifeButtons(M5Canvas& c, float cx, float cy, float R, flo
     starAt(cx, cy, R, &x, &y);
     fastdraw::circle(c, x, y, r + 4.0f, os::hsv(0.12f, 0.8f, 1.0f));
     fastdraw::circle(c, x, y, r, os::hsv(0.1f, 0.6f, 0.3f));
-    dustyprops::picture(c, fx::Picture::Star, x, y, r * 0.8f * (1.0f + 0.06f * std::sin(time_ * 4.0f)));
+    // Update 12: painted once and copied; it bobs instead of growing.
+    dustyprops::pictureCached(c, fx::Picture::Star, x, y + std::sin(time_ * 4.0f) * r * 0.05f, r * 0.8f);
   }
   // Today's present, bouncing, until it is opened.
   if (act_ == Act::None && fx::surpriseReady(life, critter, lifeDay) && !critter.asleep) {
@@ -1938,21 +1950,21 @@ void DustyPattern::drawBook(M5Canvas& c, float cx, float cy, float R) {
     const float px = cx, py = cy - R * 0.3f, pr = R * 0.22f;
     // Each page's picture.
     switch (m) {
-      case fx::Milestone::Hatched: dustyprops::picture(c, fx::Picture::Egg, px, py, pr); break;
+      case fx::Milestone::Hatched: dustyprops::pictureCached(c, fx::Picture::Egg, px, py, pr); break;
       case fx::Milestone::FirstBottle: dustyprops::glass(c, px, py, pr * 0.8f, 0.0f, 0.8f, 1.0f, nullptr, nullptr, true); break;
       case fx::Milestone::FirstDiaper: dustyprops::diaper(c, px, py, pr, 0.0f, 1.0f); break;
       case fx::Milestone::FirstSong: dustyprops::note(c, px, py, pr, 0.33f, 1.0f); break;
-      case fx::Milestone::FirstGame: dustyprops::picture(c, fx::Picture::Ball, px, py, pr); break;
+      case fx::Milestone::FirstGame: dustyprops::pictureCached(c, fx::Picture::Ball, px, py, pr); break;
       case fx::Milestone::FirstSurprise: drawPresent(c, px, py + pr * 0.2f, pr * 0.7f, 0.0f); break;
       case fx::Milestone::Wings: drawDusty(c, px, py, pr * 0.8f, 0.0f); break;
-      case fx::Milestone::OneWeek: dustyprops::picture(c, fx::Picture::Cake, px, py, pr); break;
-      case fx::Milestone::BigMoth: dustyprops::picture(c, fx::Picture::Moon, px, py, pr); break;
-      case fx::Milestone::Christmas: dustyprops::picture(c, fx::Picture::Tree, px, py, pr); break;
+      case fx::Milestone::OneWeek: dustyprops::pictureCached(c, fx::Picture::Cake, px, py, pr); break;
+      case fx::Milestone::BigMoth: dustyprops::pictureCached(c, fx::Picture::Moon, px, py, pr); break;
+      case fx::Milestone::Christmas: dustyprops::pictureCached(c, fx::Picture::Tree, px, py, pr); break;
       default:
         if (m == fx::trickMilestone(fx::Trick::Rainbow)) {
           drawRainbow(c, px, py + pr * 0.5f, pr * 1.2f, 1.0f);
         } else {
-          dustyprops::picture(c, fx::Picture::Star, px, py, pr);
+          dustyprops::pictureCached(c, fx::Picture::Star, px, py, pr);
         }
         break;
     }

@@ -125,6 +125,15 @@ void vibrate(uint8_t level);
 bool readGravity(fx::Vec3* gravity);
 
 uint32_t millis();
+
+// Microseconds since start, for timing (update 12).
+uint32_t micros();
+
+// How long a pattern took to draw one frame, for finding slow screens
+// (update 12). device: nothing (the USB log prints frames a second). sim:
+// with STOPWATCH_BENCH=<file>, each pattern's first-frame, average and
+// slowest times are written to the file when the simulator quits.
+void benchFrame(size_t pattern, uint32_t microseconds);
 void delay(uint32_t ms);
 
 // Memory and health, for the start-up screen and the log.
@@ -161,6 +170,13 @@ void logf(const char* format, ...) __attribute__((format(printf, 1, 2)));
 void startJob(void (*job)(void*), void* context);
 void waitForJob();
 
+// Long, low-priority work that may take seconds and must never hold up a
+// frame (update 12: making the sounds ahead of time). It runs once and
+// shares nothing with the app except what it hands over safely.
+//   device: its own low-priority task on the second core.
+//   sim:    at once, inside the call.
+void runInBackground(void (*work)(void*), void* context);
+
 // ------------------------------------------------------------------ party ---
 // Radios and the clock, for the crew, the phone page and the flight tracker.
 // None of these has been tried on a real watch yet (December 2026).
@@ -189,6 +205,10 @@ size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi);
 void phoneStart(const char* deviceName);
 // Turns Bluetooth off until the next phoneStart().
 void phoneStop();
+// Turns the watch off (update 12, from the Party Puck's update 50). A press
+// of the power button starts it again. The simulator just quits.
+void powerOff();
+
 bool phoneConnected();
 // Text received since the last call: copies up to `size` bytes and returns
 // how many.

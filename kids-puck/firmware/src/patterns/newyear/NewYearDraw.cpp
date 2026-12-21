@@ -116,7 +116,7 @@ void drawCheer(M5Canvas& c, float t, int year, float pulse) {
     hearts(c, t, pulse);
     const float pucker = 1.0f - 0.18f * pulse;
     drawLips(c, cx, cy + R * 0.02f, R * 1.0f * pucker, 0.85f + 0.15f * pulse);
-    loudWord(c, "MIDNIGHT KISS", cx, cy - R * 0.5f, 0.75f * R / 233.0f, hsv(0.95f, 0.5f, 1.0f), TFT_BLACK);
+    loudWord(c, "HUGS ALL ROUND", cx, cy - R * 0.5f, 0.75f * R / 233.0f, hsv(0.95f, 0.5f, 1.0f), TFT_BLACK);
     loudWord(c, pulse > 0.5f ? "MWAH!" : "ask first", cx, cy + R * 0.48f, (pulse > 0.5f ? 0.8f : 0.55f) * R / 233.0f,
              pulse > 0.5f ? white() : hsv(0.95f, 0.4f, 0.8f), TFT_BLACK);
     word(c, text, cx, cy + R * 0.72f, 0.6f * R / 233.0f, gold(0.8f), &fonts::FreeSansBold18pt7b);

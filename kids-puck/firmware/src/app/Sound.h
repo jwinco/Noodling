@@ -17,6 +17,10 @@ namespace sound {
 // changes the details so it is not quite the same each time.
 void play(fx::Sound s, float pitch = 1.0f, uint32_t seed = 0);
 
+// Makes every sound ahead of time, in the background (update 12). App calls
+// it once at start; until a sound is ready, play() makes it as before.
+void warm();
+
 // Says `text` in creature babble, at `pitch`.
 void say(const char* text, float pitch = 1.0f);
 

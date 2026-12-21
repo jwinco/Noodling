@@ -72,7 +72,9 @@ char setsText[kSetsText + 1];
 }  // namespace
 
 void Party::begin(const char* name, uint16_t pattern) {
-  if (!platform::loadText(kCrewKey, crewCode_, sizeof(crewCode_))) {
+  // Update 12: the kids' own channel. A watch still on the grown-ups' "B14"
+  // (the old default) moves over, so no party notes or cues reach it.
+  if (!platform::loadText(kCrewKey, crewCode_, sizeof(crewCode_)) || fx::crewHash(crewCode_) == fx::crewHash("B14")) {
     std::strcpy(crewCode_, fx::kDefaultCrewCode);
   }
   uint8_t id[6];
@@ -575,7 +577,7 @@ void Party::runSwarm(float dt, uint16_t patternIndex) {
     } else {
       std::snprintf(line, sizeof(line), "%s got %s!", who[0] != '\0' ? who : "Someone", thing);
     }
-    showAlert(coal ? "NAUGHTY!" : "BOOM!", line, fx::hsv565(0.05f, 0.95f, 1.0f));
+    showAlert(coal ? "COAL!" : "BOOM!", line, fx::hsv565(0.05f, 0.95f, 1.0f));
     buzz::play(fx::Buzz::Long);
   }
   potatoGame_ = potato.game;

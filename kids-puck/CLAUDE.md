@@ -33,17 +33,25 @@ after every firmware change). On top of them:
   are forced off in `Party::setFeatureField`; `App::drawSwarmCue` drops
   Rampage cues. Their sources are deleted from this copy where nothing
   needed them (the Rampage show files remain for the kid-safe shows in
-  them; Box, Krampus, Grinch Heart, Ho Ho Ho's and Leg Lamp are unlisted).
+  them; Box, Krampus, Grinch Heart, Ho Ho Ho's and Leg Lamp deleted in update 12).
 - **Pattern numbers match the Party Puck** (`allPatterns()` in
   `registry.cpp`), so the crew radio means the same on both; numbers not on
   this watch point at Orbits and are in no menu. Keep that when adding:
-  new kid patterns go after 92 (next free: 101).
+  new kid patterns go after 92 (next free: 107).
 - **Bjorn can't read.** Anything he uses needs pictures, colours and sound,
   not words (Dusty's care buttons are an apple, a drop, a note, a moon).
 - Kind, never scary: matching eyes, smiles, no biting, no creepiness.
   Dusty's Party Puck "off" touches are switched off with `if (false &&`
   so the code still lines up with the original.
 - Every new pattern still reacts to the beat, as on the Party Puck.
+- **Update 12 clean-up** (the owner: "make sure only appropriate things
+  are on here"): Bounce Sesh (44), Triple Moon (17) and Healing Aura (19)
+  are off (sources deleted, numbers point at Orbits); the unlisted Box,
+  Krampus, Grinch Heart, Ho Ho Ho's and Leg Lamp code is deleted
+  (`RampageShows3.cpp` gone). The kids' crew code is "KIDS"
+  (`fx::kDefaultCrewCode`; `Party::begin` moves a saved "B14" over), so
+  grown-ups' Party Pucks can't reach them. No "kiss", "naughty", drinks or
+  dares in any text a child can see.
 - Strong magnets are a swallowing danger for small children: suggest a
   wrist strap or lanyard, not the magnet base.
 
@@ -277,6 +285,28 @@ erased).
   green > 50, orange > 20, red blinking, bolt when charging. Simulator
   `STOPWATCH_BATTERY=<pct>[c]`.
 
+## Update 12: clean-up, speed, six shows from the Party Puck
+
+- From the Party Puck (copied from origin/main, unchanged; their tests
+  too: `test_snowglobe`, `test_sway`, `test_slosh`, `test_jar`,
+  `test_koi`): Snowman Globe 101, Holly 102, Candle 103 (Christmas; Holly
+  and Candle calm, no beat), Liquid Light 104, Firefly Jar 105, Koi Pond
+  106 (Pretty Lights). Crew radio 7, 62, 60, 1, 53, 5.
+- Name on the clock (`ClockPattern.cpp`, the status line's place, colour
+  from a hash of the name) when `FrameInfo::name` isn't the default.
+- Settings, Turn off (`kRowTurnOff`, `offArmed_`, `platform::powerOff`).
+- Speed: `dustyprops::pictureCached` (4 PSRAM slots, 200 px max) for
+  every picture drawn often; Dusty's fur and wings in 2 x 2 squares;
+  `sound::warm()` makes every sound at pitch 1 on the second core at start
+  (`platform::runInBackground`), other pitches kept up to 1.5 MB.
+  `STOPWATCH_BENCH=<file>` in the simulator writes per-pattern first, avg
+  and worst frame times (`platform::benchFrame`, `micros`); single-shot
+  screenshots exit with `_Exit`, so use `STOPWATCH_SHOT_COUNT=1`.
+  Computer times after: Dusty 1.7 ms average, Holly 3.1 ms the heaviest.
+  Watch times unmeasured.
+- Copy Me: each note plays once whatever the frame time (`played_`),
+  taps ignored 0.25 s after the tune (`quiet_`), nearest pad wins.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -327,3 +357,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-14 | Update 9: dance, goodnight and sheep together; rested pets nap | 23.2% | 29.1% |
 | 2026-12-17 | Update 10: gentle buzzes, side socket power off | 23.3% | 29.1% |
 | 2026-12-17 | Update 11: Brush Teeth, Fish Tank, battery on the clock | 23.3% | 29.3% |
+| 2026-12-21 | Update 12: kids-only clean-up, speed, six Party Puck shows, name on clock, Turn off | 23.7% | 29.9% |

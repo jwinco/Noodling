@@ -36,7 +36,7 @@ namespace fx {
 
 constexpr size_t kCrewNameLength = 12;  // as the name screen allows
 constexpr size_t kCrewCodeLength = 12;
-constexpr char kDefaultCrewCode[] = "B14";
+constexpr char kDefaultCrewCode[] = "KIDS";  // update 12: not the grown-ups' "B14"
 constexpr size_t kMeetLength = 24;
 
 // The ready-made messages, sent by number.

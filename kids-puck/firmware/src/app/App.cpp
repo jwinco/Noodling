@@ -71,7 +71,7 @@ PictureHome::Icon homeIcon(const char* name) {
 }
 enum SettingRow {
   kRowBrightness, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
-  kRowFeatures, kRowShowMenu, kRowTouch, kRowBattery, kRowAbout, kSettingRows
+  kRowFeatures, kRowShowMenu, kRowTouch, kRowBattery, kRowTurnOff, kRowAbout, kSettingRows
 };
 // Settings, Features: everything that can be switched off, in case someone
 // doesn't like it or it misbehaves.
@@ -137,6 +137,7 @@ bool App::begin() {
   loudness_ = platform::loadSetting(kLoudKey, 1);
   if (loudness_ < 0 || loudness_ > 2) loudness_ = 1;
   sound::setVolume(kLoudLevels[loudness_]);
+  sound::warm();  // update 12: every sound made ahead, in the background
   buzz::setOn(platform::loadSetting(kBuzzKey, 1) != 0);
   const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));
   selectPattern(startLast_ && last >= 0 && static_cast<size_t>(last) < allPatterns().size()
@@ -327,7 +328,9 @@ void App::selectPattern(size_t index, bool byHand) {
   platform::logf("pattern %u: %s", static_cast<unsigned>(index_), pattern_->name());
   setListening(pattern_->usesAudio());
   nameTap_.reset();  // a finger that is down as the pattern changes is not a tap
+  const uint32_t beginAt = platform::micros();
   pattern_->begin(canvas_.width(), canvas_.height());
+  beginUs_ = platform::micros() - beginAt;  // counted into its first frame's time
 #ifndef TOTEM_VISUALIZERS_ONLY
   if (byHand) party_.changedPattern(static_cast<uint16_t>(index_));
 #else
@@ -416,6 +419,7 @@ void App::refreshHomeLocks() {
 void App::openMenu(int kind, int highlight) {
   screen_ = Screen::Menu;
   menuKind_ = kind;
+  offArmed_ = false;
   setListening(false);
   const auto& categories = allCategories();
   if (kind == kHome) {
@@ -485,7 +489,7 @@ void App::fillSettings() {
                   !info.lostLock ? "Off" : (info.lockCodeSet ? "On - locks until your code" : "On - set a code on the phone"),
                   0.62f);
     std::snprintf(text, sizeof(text), "On - locks after %d min still", info.autoLockMinutes);
-    menu_.setItem(kFeatAuto, "Party mode auto-lock", info.autoLock ? text : "Off", 0.70f);
+    menu_.setItem(kFeatAuto, "Auto-lock", info.autoLock ? text : "Off", 0.70f);
     menu_.setItem(kFeatSounds, "Sounds", onOff(sound::on(), "On - the pet talks and sings"), 0.98f);
     menu_.setItem(kFeatLoud, "Loudness", kLoudNames[loudness_], 0.36f);
     menu_.setItem(kFeatBuzz, "Buzz", onOff(buzz::on(), "On - a gentle buzz when Dusty needs you"), 0.80f);
@@ -535,6 +539,7 @@ void App::fillSettings() {
     menu_.setItem(kRowTouch, "Touch check", fixed ? "Fixed - tap to check again" : "Tap the dots to fix taps", 0.50f);
   }
   menu_.setItem(kRowBattery, "Battery", text, 0.33f);
+  menu_.setItem(kRowTurnOff, "Turn off", offArmed_ ? "Tap again to turn off" : "Tap twice to turn off", 0.0f);
   menu_.setItem(kRowAbout, "About", "Kids Puck, from the Party Puck and Justin's Stopwatch", 0.83f);
 }
 
@@ -623,6 +628,7 @@ void App::menuPicked(int row) {
     fillSettings();
   } else {
     PartyInfo& info = party_.info();
+    if (row != kRowTurnOff) offArmed_ = false;
     switch (row) {
       case kRowBrightness:
         brightnessFromMenu_ = true;
@@ -640,6 +646,13 @@ void App::menuPicked(int row) {
         category_ = -1;
         selectPattern(kTouchCheckApp, true);
         return;
+      case kRowTurnOff:
+        if (offArmed_) {
+          platform::logf("turning off");
+          platform::powerOff();
+        }
+        offArmed_ = true;
+        break;
       case kRowStart:
         startLast_ = !startLast_;
         platform::saveSetting(kStartLastKey, startLast_ ? 1 : 0);
@@ -1192,7 +1205,10 @@ void App::update() {
       if (lost) {
         allPatterns()[kLostApp]->render(canvas_, info);
       } else {
+        const uint32_t drawAt = platform::micros();
         pattern_->render(canvas_, info);
+        platform::benchFrame(index_, platform::micros() - drawAt + beginUs_);
+        beginUs_ = 0;
         if (micMissing_) drawNoMicrophone();
       }
       party_.afterFrame();

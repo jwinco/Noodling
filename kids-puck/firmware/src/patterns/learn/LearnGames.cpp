@@ -195,7 +195,7 @@ void WordsPattern::newQuestion() { q_ = fx::makeWordQuestion(level_, seed_, q_.p
 
 void WordsPattern::drawQuestion(M5Canvas& c, float cx, float cy, float R) {
   const float bob = std::sin(time_ * 2.0f) * R * 0.015f;
-  dustyprops::picture(c, q_.picture, cx, cy - R * 0.22f + bob, R * 0.32f);
+  dustyprops::pictureCached(c, q_.picture, cx, cy - R * 0.22f + bob, R * 0.32f);
 }
 
 void WordsPattern::answerLabel(int i, char* out, size_t size) const {
@@ -226,7 +226,7 @@ void NumbersPattern::drawQuestion(M5Canvas& c, float cx, float cy, float R) {
       const int inRow = row == rows - 1 ? n - row * 5 : perRow;
       const float x = (x0 + x1) * 0.5f + (col - (inRow - 1) * 0.5f) * cell;
       const float y = yc + (row - (rows - 1) * 0.5f) * cell;
-      dustyprops::picture(c, thing_, x, y, r);
+      dustyprops::pictureCached(c, thing_, x, y, r);
       if (k >= crossedFrom) {  // taken away: crossed out
         const uint16_t red = os::hsv(0.0f, 0.9f, 1.0f);
         fastdraw::wideLine(c, x - r, y - r, x + r, y + r, 3.0f, red);
@@ -278,7 +278,7 @@ void CopyMePattern::padAt(int i, float cx, float cy, float R, float* x, float* y
 }
 
 void CopyMePattern::play(int pad) {
-  lit_[pad] = 0.35f;
+  lit_[pad] = 0.4f;
   sound::play(fx::Sound::Chirp, kPadPitch[pad], 7u);
 }
 
@@ -299,23 +299,39 @@ void CopyMePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
           for (int i = 0; i < kMax; ++i) tune_[i] = static_cast<uint8_t>(mix(seed_ + i * 31u) % 4);
         }
         length_ = length_ < kMax ? length_ + 1 : kMax;
-        state_ = State::Showing, at_ = 0, t_ = 0.0f;
+        state_ = State::Showing, at_ = 0, t_ = 0.0f, played_ = false;
       }
       break;
     case State::Showing:
-      if (at_ < length_ && t_ >= kGapFor && lit_[tune_[at_]] <= 0.0f && t_ < kGapFor + 0.05f) play(tune_[at_]);
-      if (t_ > kNoteFor + kGapFor) {
+      // Update 12: each note plays once its gap is over, however long the
+      // frames are. (Before, it only played if a frame fell in a 0.05 s
+      // window: on the watch's slower frames notes went missing, so the
+      // child copied a shorter tune than the one being checked.)
+      if (at_ < length_ && !played_ && t_ >= kGapFor) {
+        play(tune_[at_]);
+        played_ = true;
+        t_ = kGapFor;  // the note gets its full time from when it is seen
+      }
+      if (played_ && t_ > kNoteFor + kGapFor) {
         t_ = 0.0f;
-        if (++at_ >= length_) state_ = State::Copying, at_ = 0;
+        played_ = false;
+        if (++at_ >= length_) state_ = State::Copying, at_ = 0, quiet_ = 0.25f;
       }
       break;
     case State::Copying:
+      if (quiet_ > 0.0f) {
+        quiet_ -= dt;  // a tap just as the tune ends isn't an answer yet
+        break;
+      }
       if (touches_.tap()) {
+        // The nearest pad wins (the pads' tap areas overlap a little).
         int pad = -1;
+        float best = padR * 1.5f;
         for (int i = 0; i < 4; ++i) {
           float x, y;
           padAt(i, cx, cy, R, &x, &y);
-          if (std::hypot(touches_.x() - x, touches_.y() - y) < padR * 1.3f) pad = i;
+          const float d = std::hypot(touches_.x() - x, touches_.y() - y);
+          if (d < best) best = d, pad = i;
         }
         if (pad >= 0) {
           play(pad);

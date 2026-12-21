@@ -102,6 +102,8 @@ class CopyMePattern : public Pattern {
   uint8_t tune_[kMax] = {};
   int length_ = 0;      // notes in the tune this round
   int at_ = 0;          // which note is being shown or copied
+  bool played_ = false;  // the note at_ has sounded (update 12: never skipped on a slow frame)
+  float quiet_ = 0.0f;  // seconds before taps count after the tune ends
   int best_ = 0;
   enum class State : uint8_t { Ready, Showing, Copying, Right, Wrong } state_ = State::Ready;
   float t_ = 0.0f;      // seconds in this state (or this note)

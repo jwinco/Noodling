@@ -112,8 +112,8 @@ void PotatoPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     const char* who = crew.potatoHolder();
     const bool me = std::strcmp(who, "You") == 0;
     if (coal_) {
-      std::snprintf(line, sizeof(line), me ? "NAUGHTY! You got coal" : "NAUGHTY! %s got coal", who[0] != '\0' ? who : "Someone");
-      os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.0f, 0.75f), "Buy a round or take a dare", cx, cy + R * 0.05f);
+      std::snprintf(line, sizeof(line), me ? "Oops! You got coal" : "Oops! %s got coal", who[0] != '\0' ? who : "Someone");
+      os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.0f, 0.75f), "Pass it on next time!", cx, cy + R * 0.05f);
     } else {
       std::snprintf(line, sizeof(line), me ? "BOOM! You got it" : "BOOM! %s got it", who[0] != '\0' ? who : "Someone");
     }

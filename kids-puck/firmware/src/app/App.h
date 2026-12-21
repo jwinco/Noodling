@@ -170,6 +170,7 @@ class App {
   bool hidden(int category) const;
   int homeRowOf(int category) const;
   bool brightnessFromMenu_ = false;
+  bool offArmed_ = false;      // Settings, Turn off: tapped once (update 12)
   bool startLast_ = false;     // start on the last app instead of the Clock
   fx::TapDetector clockTap_;   // taps on the Clock
   float bothFor_ = 0.0f;       // seconds A and B have both been held
@@ -183,6 +184,7 @@ class App {
   bool micMissing_ = false;    // the pattern wants it, but it would not start
   Pattern* pattern_ = nullptr;
   size_t index_ = 0;
+  uint32_t beginUs_ = 0;  // how long the showing pattern's begin() took (update 12)
   uint32_t frame_ = 0;
   uint32_t startMs_ = 0;
   uint32_t lastFrameMs_ = 0;

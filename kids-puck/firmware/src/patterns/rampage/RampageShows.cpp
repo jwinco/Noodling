@@ -41,69 +41,6 @@ void RampageShow::render(M5Canvas& canvas, const FrameInfo& frame) {
   draw(canvas, frame);
 }
 
-// ---------------------------------------------------------------- box ---
-
-void BoxPattern::start() {
-  pop_ = 0.0f;
-  lid_ = 0.0f;
-}
-
-void BoxPattern::draw(M5Canvas& c, const FrameInfo& frame) {
-  const float p = pulse_;
-  const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
-  // Every eighth beat the gift pops out for two beats.
-  const bool out = ticks_ >= 8 && ticks_ % 8 < 2;
-  easing::toward(pop_, out ? 1.0f : 0.0f, frame.dt, out ? 0.06f : 0.15f);
-  easing::toward(lid_, out ? R * 1.1f : R * 0.05f * p, frame.dt, 0.05f);
-
-  c.fillScreen(TFT_BLACK);
-  // A ring of gold glints, turning steadily.
-  for (int i = 0; i < 28; ++i) {
-    const float a = time_ * 0.15f + kTwoPi * i / 28;
-    const float tw = 0.4f + 0.6f * std::fabs(std::sin(time_ * 2.0f + i * 1.7f));
-    c.fillCircle(px(cx + R * 0.9f * std::cos(a)), px(cy + R * 0.9f * std::sin(a)), px(R * 0.018f + R * 0.012f * p) + 1,
-                 gold(tw * (0.5f + 0.5f * p)));
-  }
-  // Little presents going round.
-  const uint16_t boxes[] = {green(), red(), hsv(0.58f, 0.8f, 0.8f), gold(0.9f)};
-  for (int i = 0; i < 6; ++i) {
-    const float a = -time_ * 0.3f + kTwoPi * i / 6;
-    present(c, cx + R * 0.68f * std::cos(a), cy + R * 0.68f * std::sin(a), R * 0.14f, R * 0.13f, boxes[i % 4],
-            white(0.9f), 0.0f, true);
-  }
-
-  const float bw = R * (0.80f + 0.05f * p), bh = R * 0.62f;
-  const float by = cy + R * 0.22f - R * 0.05f * p;
-  const float top = by - bh / 2 + bh * 0.22f;
-  // The gift, rising out of the box: censored, of course.
-  if (pop_ > 0.02f) {
-    const float rise = pop_ * R * 0.5f;
-    const float gy = top - rise + R * 0.12f;
-    for (int i = 0; i < 12; ++i) {  // a burst behind it
-      const float a = kTwoPi * i / 12 + time_;
-      fastdraw::wideLine(c, cx + R * 0.15f * std::cos(a), gy + R * 0.15f * std::sin(a), cx + R * 0.45f * pop_ * std::cos(a),
-                     gy + R * 0.45f * pop_ * std::sin(a), 3.0f, gold(pop_));
-    }
-    shapes::fillAlmond(c, cx, gy, R * 0.34f, R * 0.14f, hsv(0.78f, 0.75f, 0.75f), 0.8f);
-    shapes::fillAlmond(c, cx - R * 0.03f, gy - R * 0.04f, R * 0.16f, R * 0.03f, hsv(0.78f, 0.4f, 0.95f), 1.0f);
-    for (int k = -2; k <= 2; ++k) {
-      shapes::fillPetal(c, cx, gy - R * 0.27f, -kPi / 2 + k * 0.45f, R * 0.12f, R * 0.07f, green(1.0f));
-    }
-    const float barY = gy - R * 0.02f;
-    c.fillRect(px(cx - R * 0.34f), px(barY - R * 0.07f), px(R * 0.68f), px(R * 0.14f), TFT_BLACK);
-    word(c, "CENSORED", cx, barY, 1.0f, white(), &fonts::FreeSansBold12pt7b);
-  }
-  present(c, cx, by, bw, bh, red(0.85f + 0.15f * p), gold(0.8f + 0.2f * p), lid_, true);
-  // The hole in the box, as in the sketch.
-  c.fillCircle(px(cx + bw * 0.28f), px(by + bh * 0.12f), px(bw * 0.09f), hsv(0.95f, 0.9f, 0.15f));
-
-  if (pop_ > 0.5f) {
-    loudWord(c, "DICK IN A BOX", cx, cy + R * 0.74f, 1.0f, gold(), 0, &fonts::FreeSansBold12pt7b);
-  } else {
-    word(c, "A GIFT FOR YOU", cx, cy + R * 0.74f, 1.0f, white(0.5f + 0.4f * p), &fonts::FreeSansBold9pt7b);
-  }
-}
-
 // ----------------------------------------------------------- ornament ---
 
 void OrnamentPattern::draw(M5Canvas& c, const FrameInfo& frame) {

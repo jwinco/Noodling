@@ -130,7 +130,7 @@ void SleepySheepPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   for (int k = 4; k >= 1; --k) {
     fastdraw::circle(canvas, mx, my, R * (0.13f + 0.035f * k), hsvDim(0.14f, 0.35f, 0.06f + 0.03f * (4 - k), dim));
   }
-  dustyprops::picture(canvas, fx::Picture::Moon, mx, my, R * 0.15f);
+  dustyprops::pictureCached(canvas, fx::Picture::Moon, mx, my, R * 0.15f);
 
   // The shooting star.
   if (shootT_ >= 0.0f) {
