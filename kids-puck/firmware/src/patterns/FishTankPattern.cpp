@@ -101,8 +101,7 @@ void FishTankPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
   wasDown_ = frame.touch.down;
 
-  const float tilt = clampf(frame.gravity.x, -1.0f, 1.0f);
-  if (tank_.step(dt, tilt) > 0) sound::play(fx::Sound::Munch, 1.4f);
+  if (tank_.step(dt, frame.gravity.x, frame.gravity.y) > 0) sound::play(fx::Sound::Munch, 1.4f);
 
   // Bubbles: a lazy one now and then, a stream on every beat.
   bubbleIn_ -= dt;
@@ -123,44 +122,46 @@ void FishTankPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
 
   // The water: rows from the surface down, a little deeper blue lower down.
   // The surface gets a gentle wave, and a ripple on the beat.
-  const float slope = tank_.slope();
+  // Down for the water (it stays level with the ground) and along its surface.
+  const float dx = tank_.downX(), dy = tank_.downY();
   const float wave = 0.012f + 0.02f * ripple_;
   for (int row = 0; row < static_cast<int>(H); row += 2) {
     const float yn = (row + 1.0f - cy) / R;
     if (std::fabs(yn) >= 1.0f) continue;
     const float half = std::sqrt(1.0f - yn * yn);
-    const float depth = clampf((yn - fx::kTankSurface) / (fx::kTankFloor - fx::kTankSurface), 0.0f, 1.0f);
-    const uint16_t water = os::hsv(0.58f + 0.04f * depth, 0.85f, 0.62f - 0.3f * depth);
-    // The span of this row that is under the surface line yn > S + slope x.
+    // Water is where x dx + y dy > kTankSurface: a span of this row.
     float x0 = -half, x1 = half;
-    if (std::fabs(slope) < 1e-4f) {
-      if (yn < fx::kTankSurface) continue;
+    const float need = fx::kTankSurface - yn * dy;
+    if (std::fabs(dx) < 1e-4f) {
+      if (need >= 0.0f) continue;
+    } else if (dx > 0.0f) {
+      x0 = std::fmax(x0, need / dx);
     } else {
-      const float xc = (yn - fx::kTankSurface) / slope;  // where the row meets the surface
-      if (slope > 0.0f) {
-        x1 = std::fmin(x1, xc);
-      } else {
-        x0 = std::fmax(x0, xc);
-      }
-      if (x1 <= x0) continue;
+      x1 = std::fmin(x1, need / dx);
     }
+    if (x1 <= x0) continue;
+    const float depth = clampf(tank_.depth(0.5f * (x0 + x1), yn) / 1.4f, 0.0f, 1.0f);
+    const uint16_t water = os::hsv(0.58f + 0.04f * depth, 0.85f, 0.62f - 0.3f * depth);
     canvas.fillRect(static_cast<int>(cx + x0 * R), row, static_cast<int>((x1 - x0) * R) + 1, 2, water);
   }
   // The surface line, light and wavy.
   {
     const uint16_t foam = os::hsv(0.53f, 0.35f, 0.9f + 0.1f * ripple_);
+    bool have = false;
     float px = 0.0f, py = 0.0f;
     for (int k = 0; k <= 24; ++k) {
-      const float xn = -1.0f + k / 12.0f;
-      const float yn = tank_.surfaceAt(xn) + std::sin(xn * 9.0f + time_ * 2.5f) * wave;
+      const float t = -1.0f + k / 12.0f;
+      float xn, yn;
+      tank_.surfacePoint(t, &xn, &yn);
+      const float w = std::sin(t * 9.0f + time_ * 2.5f) * wave;
+      xn += w * dx, yn += w * dy;
       if (xn * xn + yn * yn > 0.98f) {
-        px = -1.0f;
+        have = false;
         continue;
       }
       const float sx = cx + xn * R, sy = cy + yn * R;
-      if (px >= 0.0f && k > 0) fastdraw::wideLine(canvas, px, py, sx, sy, 3.0f, foam);
-      px = sx;
-      py = sy;
+      if (have) fastdraw::wideLine(canvas, px, py, sx, sy, 3.0f, foam);
+      px = sx, py = sy, have = true;
     }
   }
 
@@ -200,7 +201,8 @@ void FishTankPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     float px = cx + bx * R, py = cy + (fx::kTankFloor + 0.02f) * R;
     for (int k = 1; k <= 8; ++k) {
       const float t = k / 8.0f;
-      const float sway = std::sin(time_ * 1.3f + w * 1.7f + t * 2.5f) * 0.05f * t - slope * 0.25f * t;
+      // Seaweed floats up, so it leans away from the water's down.
+      const float sway = std::sin(time_ * 1.3f + w * 1.7f + t * 2.5f) * 0.05f * t - dx * 0.3f * t * t;
       const float nx = cx + (bx + sway) * R, ny = cy + (fx::kTankFloor - tall * t) * R;
       fastdraw::wideLine(canvas, px, py, nx, ny, R * (0.05f - 0.03f * t),
                          os::hsv(kWeeds[w][1], 0.7f, 0.6f + 0.25f * t + 0.15f * pulse));
@@ -230,10 +232,12 @@ void FishTankPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // Bubbles rise with a wobble and pop at the surface.
   for (auto& b : bubbles_) {
     if (!b.live) continue;
-    b.y -= dt * (0.22f + b.r * 6.0f);
+    // Up is against the water's down.
+    const float rise = dt * (0.22f + b.r * 6.0f);
+    b.x -= rise * dx, b.y -= rise * dy;
     b.phase += dt * 4.0f;
-    const float x = b.x + std::sin(b.phase) * 0.015f;
-    if (b.y < tank_.surfaceAt(x) + b.r) {
+    const float x = b.x + std::sin(b.phase) * 0.015f * dy;
+    if (tank_.depth(x, b.y) < b.r || x * x + b.y * b.y > 0.95f) {
       b.live = false;
       continue;
     }

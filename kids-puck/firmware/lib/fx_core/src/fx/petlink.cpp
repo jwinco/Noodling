@@ -338,8 +338,9 @@ void PetLink::careForGuest(int kind) {
   sendNow_ = true;
 }
 
-PetBeacon PetLink::beacon(const char* owner, uint8_t stage, uint8_t hue, bool asleep) const {
+PetBeacon PetLink::beacon(const char* owner, uint8_t stage, uint8_t hue, bool asleep, uint8_t kind) const {
   PetBeacon b;
+  b.kind = kind;
   b.family = family_;
   if (owner != nullptr) {
     std::strncpy(b.owner, owner, kCrewNameLength);

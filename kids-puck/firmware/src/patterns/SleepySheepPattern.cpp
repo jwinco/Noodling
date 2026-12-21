@@ -13,7 +13,7 @@
 namespace {
 
 constexpr float kPi = 3.14159265f;
-constexpr float kCrossFor = 5.0f;   // seconds for a sheep to cross, at first
+constexpr float kCrossFor = 2.6f;   // seconds for a sheep to cross, at first (update 16: was 5)
 constexpr float kDimOver = 180.0f;  // seconds to settle to the dimmest
 
 uint32_t hash(uint32_t x) {
@@ -38,6 +38,8 @@ void SleepySheepPattern::begin(int width, int height) {
   counted_ = false;
   shootT_ = -1.0f;
   wasDown_ = true;
+  hurry_ = popT_ = 0.0f;
+  tapped_ = false;
   sound::play(fx::Sound::Lullaby, 1.0f);
 }
 
@@ -101,17 +103,23 @@ void SleepySheepPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // Settling down: dimmer and slower over the first three minutes.
   const float settle = std::fmin(1.0f, time_ / kDimOver);
   const float dim = 1.0f - 0.55f * settle;
-  const float cross = kCrossFor * (1.0f + 0.6f * settle);
+  const float cross = kCrossFor * (1.0f + 0.5f * settle);
 
-  // A tap: a shooting star from somewhere near the top.
-  if (frame.touch.down && !wasDown_ && shootT_ < 0.0f) {
-    shootT_ = 0.0f;
-    const uint32_t h = hash(static_cast<uint32_t>(time_ * 1000.0f));
-    shootX_ = cx - R * 0.6f + (h % 100) * R * 0.006f;
-    shootY_ = cy - R * 0.75f + ((h >> 8) % 100) * R * 0.002f;
-    sound::play(fx::Sound::Sparkle, 0.8f);
+  // A tap (update 16: the owner couldn't tell what a tap did): the sheep
+  // hurries over the fence with a big hop, and a shooting star goes by.
+  if (frame.touch.down && !wasDown_) {
+    tapped_ = true;
+    if (!counted_) hurry_ = 1.0f;
+    sound::play(fx::Sound::Boing, 1.2f);
+    if (shootT_ < 0.0f) {
+      shootT_ = 0.0f;
+      const uint32_t h = hash(static_cast<uint32_t>(time_ * 1000.0f));
+      shootX_ = cx - R * 0.6f + (h % 100) * R * 0.006f;
+      shootY_ = cy - R * 0.75f + ((h >> 8) % 100) * R * 0.002f;
+    }
   }
   wasDown_ = frame.touch.down;
+  popT_ = std::fmax(0.0f, popT_ - dt * 2.5f);
 
   canvas.fillScreen(TFT_BLACK);
   // Stars, each twinkling at its own pace.
@@ -152,7 +160,11 @@ void SleepySheepPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (count_ > 0) {
     char n[8];
     std::snprintf(n, sizeof(n), "%d", count_);
-    os::text(canvas, &fonts::FreeSansBold24pt7b, hsvDim(0.6f, 0.35f, 0.85f, dim), n, cx - R * 0.2f, cy - R * 0.45f);
+    // Swells and brightens as each sheep is counted.
+    const float pop = popT_ * popT_;
+    os::text(canvas, pop > 0.3f ? &fonts::FreeSansBold24pt7b : &fonts::FreeSansBold18pt7b,
+             hsvDim(0.13f * pop + 0.6f * (1.0f - pop), 0.35f, 0.85f + 0.15f * pop, std::fmax(dim, pop)), n,
+             cx - R * 0.2f, cy - R * 0.45f);
   }
 
   // The hill, dark blue (no muddy green on the OLED), with a lighter rim.
@@ -168,7 +180,7 @@ void SleepySheepPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   fastdraw::wideLine(canvas, cx - R * 0.15f, ground - R * 0.06f, cx + R * 0.15f, ground - R * 0.06f, 5.0f, wood);
 
   // The sheep: trots in from the left, hops the fence, trots off right.
-  sheepT_ += dt / cross;
+  sheepT_ += dt / cross * (1.0f + 2.0f * hurry_);
   if (sheepT_ >= 1.0f) {
     sheepT_ = 0.0f;
     counted_ = false;
@@ -177,13 +189,26 @@ void SleepySheepPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float x = cx - R * 0.95f + sheepT_ * R * 1.9f;
   const float jumpHalf = R * 0.32f;
   const bool jumping = std::fabs(x - cx) < jumpHalf;
-  const float lift = jumping ? std::sin(kPi * (x - (cx - jumpHalf)) / (2.0f * jumpHalf)) * R * 0.3f : 0.0f;
+  const float lift =
+      jumping ? std::sin(kPi * (x - (cx - jumpHalf)) / (2.0f * jumpHalf)) * R * (0.3f + 0.15f * hurry_) : 0.0f;
   const float bob = jumping ? 0.0f : std::fabs(std::sin(time_ * 7.0f)) * r * 0.08f;
   const float y = ground - r * 1.25f - lift - bob;
   drawSheep(canvas, x, y, r, time_ * 7.0f, jumping, dim);
   if (!counted_ && x > cx + jumpHalf) {
     counted_ = true;
     ++count_;
+    hurry_ = 0.0f;
+    popT_ = 1.0f;
+    sound::play(fx::Sound::Ding, 0.75f);  // a soft "yes", low for bedtime
+  }
+  // Until the first tap: a soft ring round the sheep says "tap me".
+  if (!tapped_ && time_ > 1.5f) {
+    const float k = std::fmod(time_ * 0.8f, 1.0f);
+    const float rr = r * (1.6f + 0.8f * k);
+    for (int w = 0; w < 3; ++w) {
+      canvas.drawCircle(static_cast<int>(x), static_cast<int>(y), static_cast<int>(rr) + w,
+                        hsvDim(0.13f, 0.4f, 0.9f * (1.0f - k), dim));
+    }
   }
   if (pets != nullptr) {
     pets->me.onSheep = true;

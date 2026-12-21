@@ -56,7 +56,7 @@ void BrushTeethPattern::drawStar(M5Canvas& c, float x, float y, float r, uint16_
   fastdraw::circle(c, x, y, r * 0.38f, colour);
 }
 
-void BrushTeethPattern::drawBrush(M5Canvas& c, float x, float y, float len, float angle) const {
+void BrushTeethPattern::drawBrush(M5Canvas& c, float x, float y, float len, float angle, bool flip) const {
   // A toothbrush: handle from (x, y) along `angle`, head at the far end with
   // white bristles and a blob of mint paste.
   const float ca = std::cos(angle), sa = std::sin(angle);
@@ -65,7 +65,7 @@ void BrushTeethPattern::drawBrush(M5Canvas& c, float x, float y, float len, floa
   fastdraw::wideLine(c, x + ca * len * 0.15f, y + sa * len * 0.15f, x + ca * len * 0.5f, y + sa * len * 0.5f,
                      len * 0.06f, os::hsv(0.55f, 0.3f, 1.0f));
   // Bristles stick out on the -normal side.
-  const float nx = sa, ny = -ca;
+  const float nx = flip ? -sa : sa, ny = flip ? ca : -ca;
   for (int k = 0; k < 4; ++k) {
     const float t = 0.72f + k * 0.08f;
     const float bx = x + ca * len * t, by = y + sa * len * t;
@@ -206,7 +206,7 @@ void BrushTeethPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     case fx::BrushEvent::NextZone:
       zoneFlash_ = 1.0f;
       tuneGap_ = 0.8f;
-      sound::play(fx::Sound::Chirp, 1.0f + 0.1f * timer_.zone());
+      sound::play(fx::Sound::Ding, 1.0f + 0.06f * timer_.zone());
       buzz::play(fx::Buzz::Tap);
       break;
     case fx::BrushEvent::Done:
@@ -270,13 +270,24 @@ void BrushTeethPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   } else if (!timer_.done()) {
     drawMoth(canvas, cx, cy - R * 0.4f + bob, R * 0.17f, brushing);
     drawMouth(canvas, cx, cy, R);
-    // Brush! A wiggling brush by the glowing corner if the watch is still.
-    if (timer_.still() > 4.0f) {
+    // Update 16 (the owner: brushing "isn't intuitive"): a big toothbrush
+    // always scrubs on the glowing teeth, showing where to brush. It
+    // scrubs faster while the watch moves, and grows and wiggles harder
+    // when the arm has stopped, as a nudge.
+    {
       const int z = timer_.zone();
-      const float sx = cx + (z == 0 || z == 3 ? -1.0f : 1.0f) * R * 0.58f;
-      const float sy = cy + R * 0.3f + (z < 2 ? -1.0f : 1.0f) * R * 0.2f;
-      const float wig = std::sin(time_ * 16.0f) * R * 0.04f;
-      drawBrush(canvas, sx + wig, sy + R * 0.12f, R * 0.22f, -1.2f);
+      const float side = z == 0 || z == 3 ? -1.0f : 1.0f;
+      const bool top = z < 2;
+      // The brush head on the glowing teeth, its handle out to the side.
+      const float tx = cx + side * R * 0.3f, ty = cy + (top ? R * 0.2f : R * 0.44f);
+      const float nudge = clamp01((timer_.still() - 2.0f) / 2.0f);
+      const float speed = 9.0f + 9.0f * timer_.scrub() + 6.0f * nudge;
+      const float wig = std::sin(time_ * speed) * R * (0.06f + 0.03f * nudge);
+      const float len = R * (0.5f + 0.1f * nudge);
+      const float angle = side < 0.0f ? 0.0f : kPi;  // the head points in toward the middle
+      // Bristles up for top teeth, down for bottom ones.
+      const bool flip = (side < 0.0f) != top;
+      drawBrush(canvas, tx - std::cos(angle) * len * 0.82f + wig, ty, len, angle, flip);
     }
   } else {
     // All done: Dusty grins, stars burst, a big gold star and the count.

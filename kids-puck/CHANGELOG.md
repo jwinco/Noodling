@@ -4,6 +4,69 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 16 - 21 December 2026: Paws, Artemis's own pet; level water; clearer bedtime apps; "yes!" sounds
+
+From the owner: Artemis's answers for her own creature (`artemis/PAWS.md`
+and her two concept pictures), then "your wings could use some work and the
+eyes and face are kind of flat emotionally - should look cute and happy",
+then "you're using the paws art too literally ... make it smoother". And,
+after trying the watch: the fish tank water isn't level, the green light
+stays on when the top buttons put it to sleep, the bedtime apps aren't
+clear, and the "right!" sounds don't sound like a yes.
+
+**New**
+- **Paws**, Artemis's own pet: a cute black, orange and white calico cat
+  with black crow wings, made from her concept pictures (kept as received
+  in `artemis/`; `tools/paws_sprites.py` turns them into watch pictures).
+  Choose it in Settings, **Pet** (Paws, or Dusty the moth), or on the phone
+  page's pet card. It is the same pet underneath: feeding, growing up,
+  tricks, games, visits, bedtime.
+  - Its egg is white with black freckles, in its nest.
+  - Baby: green eyes, short whiskers. Growing up: bigger, with longer
+    whiskers. Grown-up: blue eyes, tufts on its ears, big crow wings.
+  - It moves: the head tilts toward what it's looking at and bobs to the
+    beat, the ears twitch, the tail swishes, the wings flutter (wide when
+    it's excited), the jaw chews, and the eyelids blink, droop when it's
+    sleepy and close in a happy smile with a pink blush when it's stroked.
+    The pictures bend smoothly (a soft "rig" for each pose), with no cut
+    lines.
+  - Its food: pineapple, pepperoni and a cat food hoagie. It drinks water.
+  - Its game, **Find the Yarn Ball**: it hides the ball in a bush and
+    looks at the right one ("follow my eyes!"); find it and Paws pounces
+    on it and purrs.
+  - Bedtime: it flaps its wings, flies off the edge of the watch, and is
+    found curled up asleep on a lap on a starry pillow, purring.
+  - Grown up, it says "I'm all grown up!". A visiting friend's pet shows as
+    whatever creature it is (Paws or Dusty).
+- **A "yes!" sound** (two bells going up, the second ringing on): when an
+  app opens from the picture menu, each corner done in Brush Teeth, and
+  each sheep counted.
+
+**Changed**
+- **Right-answer sound**: the fanfare is now bells running up to a high
+  ring that rings on (the owner: it should have "that uptick ring at the
+  end"). Copy Me plays it too when a tune is copied right (was a sparkle).
+- **Sleepy Sheep**: sheep cross in 2.6 seconds (was 5), slowing a little
+  as it settles. A tap now hurries the sheep over the fence with a big hop
+  (and a shooting star). Until the first tap a soft ring round the sheep
+  says "tap me". Each counted sheep gets a soft ding and its number swells.
+- **Brush Teeth**: a big toothbrush now always scrubs on the glowing teeth,
+  so it's clear where to brush. It scrubs faster while the arm moves, and
+  grows and wiggles harder when the arm stops.
+- **Fish Tank**: the water stays level with the ground however the watch
+  is turned, sloshing a little as it settles; upside down, it falls to the
+  other side. Lying flat, it stays as it was. Food sinks straight down,
+  bubbles rise straight up and the seaweed floats up.
+
+**Fixed**
+- Fish Tank: the water tipped the wrong way, and only a little.
+- Asleep after holding both top buttons, the green light stayed on (the
+  power chip's light), which the owner knows drains the battery. The light
+  is turned off now, and so are the speaker, microphone, motion sensor and
+  side socket before it sleeps. The watch still has to keep its power chip
+  on so a top button can wake it; how much the battery lasts asleep is not
+  measured yet.
+
 ## Update 15 - 21 December 2026: a rescue for the restarting watch, the child's name from the phone
 
 From the owner: after installing update 13 "it keeps resetting... after like

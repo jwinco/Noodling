@@ -19,6 +19,11 @@ namespace dustyprops {
 // (strawberry, cookie, blueberry, pancake, carrot, moonbeam, snowflake,
 // gingerbread man, honey, candy cane, noodle, grape, cheese, star, sugar plum).
 constexpr int kFoods = 15;
+// Update 16: Paws's own foods come after Dusty's: a pineapple, pepperoni and
+// a cat food hoagie (Artemis's choices).
+constexpr int kPawsFood0 = 15;
+constexpr int kPawsFoods = 3;
+constexpr int kAllFoods = kFoods + kPawsFoods;
 
 // Food `id`, `r` across from the middle at (x, y), turned `angle` radians,
 // with `bites` (0 to 3) bitten out of its top; 3 bites leave nothing.

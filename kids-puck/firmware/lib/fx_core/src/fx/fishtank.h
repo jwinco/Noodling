@@ -6,9 +6,11 @@
 // it is tested on the computer; FishTankPattern draws it.
 //
 // Positions are in tank units: the screen's circle has radius 1, x runs right
-// and y down, (0, 0) is the middle. The water's surface is a straight line
-// through (0, kTankSurface) that tips as the watch tilts and sloshes back; the
-// sand is at kTankFloor.
+// and y down, (0, 0) is the middle. The water stays level with the ground
+// however the watch is turned (since update 16): its surface is a straight
+// line kTankSurface from the middle, square to the pull of gravity, that
+// sloshes a little as it settles. The sand is at kTankFloor (fixed to the
+// tank, like a real one).
 namespace fx {
 
 constexpr int kTankFish = 6;
@@ -48,14 +50,22 @@ class FishTank {
   // went in (none when the tank already holds kTankFood).
   int drop(float x);
 
-  // Advances by dt seconds. tiltX is the watch's sideways pull in g
-  // (FrameInfo::gravity.x): the surface tips toward it and the food drifts.
+  // Advances by dt seconds. gx, gy: the pull of gravity along the screen
+  // (FrameInfo::gravity.x and .y, in g). The water turns to stay level with
+  // the ground; lying flat (little pull along the screen) it stays as it was.
   // Returns how many flakes were eaten this step.
-  int step(float dt, float tiltX);
+  int step(float dt, float gx, float gy);
 
-  // The surface's height at x.
-  float surfaceAt(float x) const { return kTankSurface + slope_ * x; }
-  float slope() const { return slope_; }
+  // Which way is down for the water, as an angle: 0 is the screen's bottom,
+  // positive toward its right. down() is that as a direction (x, y).
+  float angle() const { return angle_; }
+  float downX() const;
+  float downY() const;
+  // How far below the surface (x, y) is: positive in the water.
+  float depth(float x, float y) const;
+  // The point on the surface t along it (t from -1 to 1, left to right when
+  // upright).
+  void surfacePoint(float t, float* x, float* y) const;
 
   const TankFish& fish(int i) const { return fish_[i]; }
   const TankFood& food(int i) const { return food_[i]; }
@@ -71,7 +81,7 @@ class FishTank {
 
   TankFish fish_[kTankFish];
   TankFood food_[kTankFood];
-  float slope_ = 0.0f, slopeVel_ = 0.0f;
+  float angle_ = 0.0f, angleVel_ = 0.0f, target_ = 0.0f;
   uint32_t seed_ = 1;
   uint32_t eaten_ = 0;
   float time_ = 0.0f;

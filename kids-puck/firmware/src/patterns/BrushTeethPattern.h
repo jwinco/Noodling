@@ -28,7 +28,7 @@ class BrushTeethPattern : public Pattern {
   void drawMouth(M5Canvas& c, float cx, float cy, float R) const;
   void drawMoth(M5Canvas& c, float x, float y, float r, bool brushing) const;
   void drawStar(M5Canvas& c, float x, float y, float r, uint16_t colour) const;
-  void drawBrush(M5Canvas& c, float x, float y, float len, float angle) const;
+  void drawBrush(M5Canvas& c, float x, float y, float len, float angle, bool flip = false) const;
 
   fx::BrushTimer timer_;
   fx::ShakeMeter shake_;

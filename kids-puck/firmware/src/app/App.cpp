@@ -78,7 +78,7 @@ PictureHome::Icon homeIcon(const char* name) {
 }
 enum SettingRow {
   kRowBrightness, kRowTheme, kRowBackdrop, kRowPalette, kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
-  kRowFeatures, kRowShowMenu, kRowTouch, kRowPetName, kRowBattery, kRowTurnOff, kRowAbout, kSettingRows
+  kRowFeatures, kRowShowMenu, kRowTouch, kRowPet, kRowPetName, kRowBattery, kRowTurnOff, kRowAbout, kSettingRows
 };
 // Settings, Features: everything that can be switched off, in case someone
 // doesn't like it or it misbehaves.
@@ -425,7 +425,7 @@ void App::openCategory(int category) {
     return;
   }
   category_ = category;
-  sound::play(fx::Sound::Pop);
+  sound::play(fx::Sound::Ding);
   selectPattern(apps[pick], true);
 }
 
@@ -573,6 +573,7 @@ void App::fillSettings() {
     const bool fixed = cal.sx != 1.0f || cal.sy != 1.0f || cal.ox != 0.0f || cal.oy != 0.0f;
     menu_.setItem(kRowTouch, "Touch check", fixed ? "Fixed - tap to check again" : "Tap the dots to fix taps", 0.50f);
   }
+  menu_.setItem(kRowPet, "Pet", DustyPattern::creature() == 1 ? "Paws, the cat with crow wings" : "Dusty, the moth", 0.03f);
   menu_.setItem(kRowPetName, "Pet name", DustyPattern::petName(), 0.08f);
   menu_.setItem(kRowBattery, "Battery", text, 0.33f);
   menu_.setItem(kRowTurnOff, "Turn off", offArmed_ ? "Tap again to turn off" : "Tap twice. Hold both top buttons to wake", 0.0f);
@@ -684,6 +685,9 @@ void App::menuPicked(int row) {
         category_ = -1;
         selectPattern(kTouchCheckApp, true);
         return;
+      case kRowPet:  // update 16: Dusty or Paws (Artemis's own)
+        DustyPattern::setCreature(DustyPattern::creature() == 1 ? 0 : 1);
+        break;
       case kRowPetName:
         category_ = -1;
         DustyPattern::askForName();

@@ -34,13 +34,14 @@ enum class Sound : uint8_t {
   Dizzy,      // a woozy wobble
   Pop,        // a bubble popping
   Sparkle,    // a shimmer of high notes
-  Tada,       // a little fanfare
+  Tada,       // "you did it!": bells running up to a high ring (update 16)
   UhOh,       // two notes, down
   Tick,       // a soft click
   JingleBells,
   Twinkle,
   Lullaby,
   Birthday,
+  Ding,       // "yes!": two bells, up, the second ringing on (update 16)
   kCount
 };
 

@@ -118,6 +118,18 @@ void powerOff() {
   M5.Power.setVibration(0);
   M5.Display.setBrightness(0);
   M5.Display.sleep();
+  // Update 16: the owner saw the green light stay on while it slept, which
+  // they know drains the battery. That light belongs to the power chip,
+  // which has to stay on to wake the watch from a top button. Turn off
+  // what can safely go: the light, the speaker and microphone, the motion
+  // sensor and the side socket. M5.begin turns them all back on at waking.
+  // Untested on a watch: the sleeping current is unmeasured.
+  M5.Speaker.end();
+  M5.Mic.end();
+  M5.Imu.sleep();
+  M5.Power.setExtOutput(false);
+  M5.Power.M5pm1.setLedEnLevel(false);
+  delay(20);
   sleepUntilButton();
 }
 

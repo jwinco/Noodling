@@ -31,6 +31,7 @@ namespace fx {
 
 // What kind of creature, for when each child has their own (0 is Dusty).
 constexpr uint8_t kPetKindDusty = 0;
+constexpr uint8_t kPetKindPaws = 1;  // Kids Puck update 16: Artemis's cat with crow wings
 constexpr int kPetCareKinds = 4;  // food, water, play, a pat
 constexpr int kPetStickers = 4;   // heart, star, flower, rainbow
 
@@ -107,6 +108,7 @@ class PetLink {
   struct Me {
     uint8_t stage = 2;  // fx::CritterStage (Moth until the pet screen says)
     uint8_t hue = 0;
+    uint8_t kind = kPetKindDusty;  // update 16
     bool asleep = false;
     bool canVisit = true;  // hatched and awake: an egg or a sleeper stays home
     // Update 9. Dancing, and where in its sway (0 to 1), set by the pet
@@ -126,7 +128,8 @@ class PetLink {
   void hear(const uint8_t from[6], int rssi, const PetBeacon& b);
   // What to send now: this watch's beacon. `owner`, `stage`, `hue`,
   // `asleep` describe its pet.
-  PetBeacon beacon(const char* owner, uint8_t stage, uint8_t hue, bool asleep) const;
+  PetBeacon beacon(const char* owner, uint8_t stage, uint8_t hue, bool asleep,
+                   uint8_t kind = kPetKindDusty) const;
   // True once when something changed that the friend should hear at once.
   bool sendNow();
   // Whether beacons are wanted: the pet screen shows or a visit is on.

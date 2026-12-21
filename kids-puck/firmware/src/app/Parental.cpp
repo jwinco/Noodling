@@ -206,6 +206,15 @@ void Parental::obey(char* text, const PartyInfo& info) {
     } else if (std::strcmp(sub, "name") == 0) {  // update 13: "dusty name Sparkle"
       while (*p == ' ') ++p;
       DustyPattern::setPetName(p);
+    } else if (std::strcmp(sub, "kind") == 0) {  // update 16: "dusty kind paws" or "dusty kind dusty"
+      const char* k = word(&p);
+      if (std::strcmp(k, "paws") == 0) {
+        DustyPattern::setCreature(1);
+      } else if (std::strcmp(k, "dusty") == 0) {
+        DustyPattern::setCreature(0);
+      } else {
+        error = "Pet kind: paws or dusty";
+      }
     } else if (sub[0] != '\0') {
       error = "Unknown Dusty command";
     }

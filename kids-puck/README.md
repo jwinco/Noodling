@@ -136,6 +136,15 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
+- **New in update 16, Paws** (Artemis's own pet), with sound:
+  [hatching](previews/paws/paws-hatches.mp4), [the baby](previews/paws/paws-baby.mp4),
+  [growing up](previews/paws/paws-growing-up.mp4), [grown up](previews/paws/paws-grown-up.mp4),
+  [Find the Yarn Ball](previews/paws/find-the-yarn-ball.mp4) and
+  [bedtime on a lap](previews/paws/paws-bedtime.mp4) (GIFs beside them). Also new:
+  [the Fish Tank's level water](previews/fun/fish-tank.mp4), [Sleepy Sheep](previews/bedtime/sleepy-sheep.mp4),
+  [Brush Teeth](previews/bedtime/brush-teeth.mp4) and the new sounds,
+  [right answer](previews/sounds/15-tada.mp3) and ["yes!"](previews/sounds/22-ding.mp3).
+  The update 15 versions are in `update-15/` beside them.
 - [Dusty's first day, with sound](previews/dusty/dusty-first-day.mp4): the
   egg hatching, stroking, a tickle, food, water, Jingle Bells, a shake and
   bedtime. The [same as a GIF](previews/dusty/dusty-first-day.gif), silent,
@@ -357,6 +366,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 13 (21 December 2026) | 25.9% | 35.2% |
 | 14 (21 December 2026) | 25.9% | 35.2% |
 | 15 (21 December 2026) | 25.9% | 35.2% |
+| 16 (21 December 2026) | 25.9% | 48.8% |
 
 ## For builders
 
@@ -388,3 +398,6 @@ Analog VU, Star Field, Name Plinko, Tumble and Marble Maze patterns, and the
 tools. Everything else comes from the Party Puck
 ([`../m5-stopwatch/README.md`](../m5-stopwatch/README.md) has its full
 credits).
+
+**Paws** is Artemis's own design (her answers and her concept pictures are in
+[`artemis/`](artemis/)); its watch pictures are made from those.

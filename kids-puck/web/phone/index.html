@@ -73,6 +73,7 @@
 <div class="card">
   <h2>The pet</h2>
   <p id="dusty">-</p>
+  <p>Which pet <select id="petKind"><option value="dusty">Dusty, the moth</option><option value="paws">Paws, Artemis's cat with crow wings</option></select></p>
   <p>Name <input id="petName" maxlength="12" placeholder="Dusty"> <button id="saveName">Set name</button></p>
   <p>Age <input id="dustyAge" type="number" min="0" max="365" step="0.5"> days <button id="saveAge">Set age</button></p>
   <p><button id="ageBaby">Baby (half a day)</button> <button id="ageMoth">Moth (4 days)</button>
@@ -191,10 +192,13 @@ function heard(line) {
     say(state.pin === '1' ? 'Connected. Your PIN is set.' : 'Connected. No PIN yet: set one below.');
   } else if (line.startsWith('dusty ')) {
     const d = Object.fromEntries(line.slice(6).split('|').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
-    const stage = { Egg: 'still an egg', Baby: 'a baby', Moth: 'a moth', 'Big Moth': 'a big moth' }[d.stage] || d.stage;
+    const cat = d.kind === 'paws';
+    const stage = (cat ? { Egg: 'still an egg', Baby: 'a kitten', Moth: 'a young cat', 'Big Moth': 'a grown-up cat' }
+                       : { Egg: 'still an egg', Baby: 'a baby', Moth: 'a moth', 'Big Moth': 'a big moth' })[d.stage] || d.stage;
     const pct = (v) => v + '%';
     const who = d.name || 'Dusty';
     if (d.name && document.activeElement !== $('petName')) $('petName').value = d.name;
+    if (d.kind && document.activeElement !== $('petKind')) $('petKind').value = d.kind;
     $('dusty').textContent = `${who} is ${stage}` + (d.stage === 'Egg' ? '' : `, ${d.days} days old`) +
         `. Food ${pct(d.food)}, water ${pct(d.water)}, fun ${pct(d.fun)}, sleep ${pct(d.energy)}, clean ${pct(d.clean)}.` +
         (d.asleep === '1' ? ' Asleep.' : '') + ` Knows ${d.tricks} tricks; ${d.book} pages in its book.` +
@@ -302,6 +306,7 @@ $('saveKidName').onclick = () => {
   if (!n) { say('Type a name first.'); return; }
   parent('name ' + n);
 };
+$('petKind').onchange = () => parent('dusty kind ' + $('petKind').value);
 $('saveName').onclick = () => {
   const n = $('petName').value.replace(/[^ -~]/g, '').trim().slice(0, 12);
   parent('dusty name ' + n);  // empty goes back to "Dusty"

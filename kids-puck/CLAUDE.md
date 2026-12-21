@@ -381,6 +381,46 @@ only turns off, and `info.toggleHelp` is ignored unless `helpButton`.
   "Child's name". The clock shows the name from the start, 18 pt when it
   fits in 1.05 R.
 
+## Update 16: Paws, level water, clearer bedtime apps, "yes!" sounds
+
+- **Paws** (Artemis's pet; her answers and concept pictures in `artemis/`,
+  never edited). `DustyPattern::creature()/setCreature()` ("creature": 0
+  Dusty, 1 Paws), Settings row Pet, phone `parent <PIN> dusty kind
+  paws|dusty`; the pet beacon's `kind` byte (`fx::kPetKindPaws` = 1) so a
+  visiting friend's pet is drawn as its own kind. Paws's own drawing is
+  `src/patterns/PawsPaint.inc`, included at the end of `DustyPattern.cpp`.
+  Foods 15 to 17 (pineapple, pepperoni, cat food hoagie) in `DustyProps`.
+  Find the Yarn Ball is the hide-and-seek game with Paws.
+- **Sprites and rigs**: `tools/paws_sprites.py` (run from `kids-puck/`)
+  cuts the drawings out and writes `src/patterns/paws/PawsSprites.*`:
+  egg, baby, kitten (only for the yarn pounce), adult, fly (+2 wings),
+  curl (asleep on the lap pillow). The baby and adult have a **rig**: soft
+  weight maps at half size for head (0-255) and one other part (ears, jaw,
+  tail, wings). `blitRigged` bends the picture per pixel by `PawsPose`
+  (head tilt toward `gazeX_`, beat bob, ear twitches, tail swish, wing
+  flutter, jaw for chewing, lean when dancing). Eyelids (`eyelid`) slide
+  down for blinks, close in a "^" when happy, shut asleep. The middle stage
+  is the baby picture, bigger, with longer whiskers drawn on. Region shapes
+  are in `RIGS` in the tool; `RIG_PREVIEW=<folder>` writes pictures of them.
+  The owner's direction: "not too literal", smooth and lively. Computer
+  frame time 2.1 ms (Dusty 3.4 ms); watch unmeasured.
+- Bedtime for Paws: flaps, flies off top right, then curled on the lap
+  (`drawPawsBedtime`, `flyT_`), purr at 3.6 s.
+- **Fish Tank**: `fx::FishTank::step(dt, gx, gy)`; `angle()` is the water's
+  down (0 upright), surface square to gravity at `kTankSurface` from the
+  middle, spring slosh, held while lying flat (pull along the screen under
+  0.3 g). `depth()`, `surfacePoint()`. The old version tipped the wrong way.
+- Sounds: `Tada` rebuilt (bells up to a high ring), new `Ding` ("yes":
+  two bells up). Ding on app open, each Brush Teeth corner, each sheep.
+- Sleepy Sheep: 2.6 s a sheep, tap hurries it over with a hop
+  (`hurry_`), "tap me" ring until the first tap (`tapped_`), number swells
+  (`popT_`). Brush Teeth: a big brush always scrubs at the current corner.
+- Asleep (top buttons): `platform::powerOff` turns off the PM1 LED
+  (`M5.Power.M5pm1.setLedEnLevel(false)`), speaker, mic, IMU, socket.
+  M5.begin turns the LED back on. Untested on a watch; sleep current
+  unmeasured. A full PM1 power-off would stop the drain but then only the
+  power button (under the grip case) wakes it.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -435,3 +475,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-21 | Update 13: top-button power, fast charge, backgrounds and colours (7 pictures), bedtime, pet name | 25.9% | 35.2% |
 | 2026-12-21 | Update 14: no help button | 25.9% | 35.2% |
 | 2026-12-21 | Update 15: restart rescue, child's name from the phone | 25.9% | 35.2% |
+| 2026-12-21 | Update 16: Paws (pictures and rigs, ~860 KB), level water, clearer bedtime apps, "yes" sounds, LED off asleep | 25.9% | 48.8% |

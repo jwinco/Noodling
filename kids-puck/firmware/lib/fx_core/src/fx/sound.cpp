@@ -198,7 +198,8 @@ float seconds(Sound s) {
     case Sound::Dizzy: return 1.1f;
     case Sound::Pop: return 0.12f;
     case Sound::Sparkle: return 0.8f;
-    case Sound::Tada: return 1.0f;
+    case Sound::Tada: return 1.3f;
+    case Sound::Ding: return 0.75f;
     case Sound::UhOh: return 0.6f;
     case Sound::Tick: return 0.03f;
     case Sound::JingleBells:
@@ -339,16 +340,39 @@ void make(Mix& m, Sound s, float p, uint32_t seed) {
       }
       break;
     case Sound::Tada: {
-      t.shape = Wave::Soft, t.amp = 0.4f, t.attack = 0.01f, t.release = 0.1f, t.vibrato = 0.15f;
-      static constexpr float kNotes[] = {67, 72, 76};
+      // Update 16 (the owner: a success should end with "that uptick ring"):
+      // three quick bells running up a chord, then a high one that rings on,
+      // with a sparkle over it. The classic "you got it" shape.
+      t.shape = Wave::Bell, t.amp = 0.4f, t.attack = 0.002f, t.release = 0.06f, t.decay = 7.0f;
+      static constexpr float kUp[] = {72, 76, 79};
       for (int i = 0; i < 3; ++i) {
-        t.f0 = t.f1 = midi(kNotes[i]) * p;
-        tone(m, i * 0.1f, i == 2 ? 0.8f : 0.12f, t);
+        t.f0 = t.f1 = midi(kUp[i]) * p;
+        tone(m, i * 0.075f, 0.2f, t);
       }
-      t.f0 = t.f1 = midi(79) * p;
-      tone(m, 0.2f, 0.8f, t);
+      t.amp = 0.55f, t.decay = 2.6f, t.release = 0.3f, t.vibrato = 0.08f;
+      t.f0 = t.f1 = midi(84) * p;
+      tone(m, 0.24f, 1.05f, t);
+      t.amp = 0.25f, t.f0 = t.f1 = midi(91) * p;  // the fifth above, for shine
+      tone(m, 0.24f, 0.9f, t);
+      t.amp = 0.16f, t.decay = 6.0f, t.vibrato = 0.0f;
+      for (int i = 0; i < 3; ++i) {
+        static constexpr float kShine[] = {96, 100, 103};
+        t.f0 = t.f1 = midi(kShine[i]) * p;
+        tone(m, 0.32f + i * 0.06f, 0.35f, t);
+      }
       break;
     }
+    case Sound::Ding:
+      // "Yes!": a bell, then one a fifth higher that rings on.
+      t.shape = Wave::Bell, t.amp = 0.45f, t.attack = 0.002f, t.release = 0.05f, t.decay = 8.0f;
+      t.f0 = t.f1 = midi(81) * p;
+      tone(m, 0.0f, 0.12f, t);
+      t.amp = 0.55f, t.decay = 3.5f, t.release = 0.25f;
+      t.f0 = t.f1 = midi(88) * p;
+      tone(m, 0.09f, 0.65f, t);
+      t.amp = 0.18f, t.f0 = t.f1 = midi(100) * p;
+      tone(m, 0.09f, 0.4f, t);
+      break;
     case Sound::UhOh:
       t.shape = Wave::Soft, t.amp = 0.5f, t.attack = 0.02f, t.release = 0.08f, t.bend = 1.5f;
       t.f0 = t.f1 = midi(72) * p;
@@ -468,7 +492,7 @@ size_t renderBabble(const char* text, float pitch, int16_t* out, size_t max) {
 const char* soundName(Sound s) {
   static constexpr const char* kNames[] = {
       "chirp", "hello", "purr", "giggle", "munch", "gulp", "yawn", "snore", "boing", "crack", "hatch",
-      "whimper", "dizzy", "pop", "sparkle", "tada", "uh-oh", "tick", "jingle bells", "twinkle", "lullaby", "birthday",
+      "whimper", "dizzy", "pop", "sparkle", "tada", "uh-oh", "tick", "jingle bells", "twinkle", "lullaby", "birthday", "ding",
   };
   static_assert(sizeof(kNames) / sizeof(kNames[0]) == static_cast<size_t>(Sound::kCount), "a name for every sound");
   return s < Sound::kCount ? kNames[static_cast<int>(s)] : "";

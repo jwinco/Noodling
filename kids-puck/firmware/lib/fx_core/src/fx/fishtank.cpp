@@ -10,8 +10,9 @@ constexpr float kCruise = 0.16f;   // tank units a second, wandering
 constexpr float kDash = 0.42f;     // after food
 constexpr float kSteer = 1.6f;     // how quickly they turn toward where they go
 constexpr float kSpring = 14.0f;   // the surface's slosh
-constexpr float kDamp = 2.2f;
-constexpr float kMaxSlope = 0.35f;
+constexpr float kDamp = 4.0f;
+constexpr float kFlat = 0.3f;      // less pull along the screen than this: lying flat
+constexpr float kPi = 3.14159265f;
 
 float clampf(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
 
@@ -26,25 +27,42 @@ float FishTank::rand01() {
   return static_cast<float>((seed_ >> 8) & 0xFFFF) / 65535.0f;
 }
 
+float FishTank::downX() const { return std::sin(angle_); }
+float FishTank::downY() const { return std::cos(angle_); }
+
+float FishTank::depth(float x, float y) const { return x * downX() + y * downY() - kTankSurface; }
+
+void FishTank::surfacePoint(float t, float* x, float* y) const {
+  const float dx = downX(), dy = downY();
+  *x = kTankSurface * dx + t * dy;
+  *y = kTankSurface * dy - t * dx;
+}
+
 void FishTank::keepInside(float& x, float& y, float margin) const {
-  const float top = surfaceAt(x) + 0.08f + margin;
-  const float bottom = kTankFloor - 0.07f - margin;
-  y = clampf(y, top, bottom);
-  // Inside the round wall: the space is narrower near the top and bottom.
-  const float half = std::sqrt(std::fmax(0.0f, kTankWall * kTankWall - y * y)) - margin;
-  x = clampf(x, -half, half);
+  const float dx = downX(), dy = downY();
+  for (int pass = 0; pass < 3; ++pass) {
+    // Under the surface: pushed straight down.
+    const float under = depth(x, y) - (0.08f + margin);
+    if (under < 0.0f) x -= under * dx, y -= under * dy;
+    // Above the sand.
+    const float bottom = kTankFloor - 0.07f - margin;
+    if (y > bottom) y = bottom;
+    // Inside the round wall.
+    const float r = std::sqrt(x * x + y * y), wall = kTankWall - margin;
+    if (r > wall) x *= wall / r, y *= wall / r;
+  }
 }
 
 void FishTank::newGoal(TankFish& f) {
   f.goalX = rand01() * 1.6f - 0.8f;
-  f.goalY = kTankSurface + 0.1f + rand01() * (kTankFloor - kTankSurface - 0.2f);
+  f.goalY = rand01() * 1.6f - 0.8f;
   keepInside(f.goalX, f.goalY, 0.08f);
   f.goalFor = 3.0f + rand01() * 5.0f;
 }
 
 void FishTank::reset(uint32_t seed) {
   seed_ = seed == 0 ? 1u : seed;
-  slope_ = slopeVel_ = 0.0f;
+  angle_ = angleVel_ = target_ = 0.0f;
   eaten_ = 0;
   time_ = 0.0f;
   for (auto& food : food_) food = TankFood();
@@ -74,8 +92,8 @@ int FishTank::drop(float x) {
     for (auto& food : food_) {
       if (food.live) continue;
       food.live = true;
-      food.x = clampf(x + (k - 1) * 0.06f + (rand01() - 0.5f) * 0.03f, -0.7f, 0.7f);
-      food.y = surfaceAt(food.x) + 0.01f;
+      surfacePoint(clampf(x + (k - 1) * 0.06f + (rand01() - 0.5f) * 0.03f, -0.7f, 0.7f), &food.x, &food.y);
+      food.x += 0.01f * downX(), food.y += 0.01f * downY();
       food.age = 0.0f;
       food.drift = rand01() * 6.28f;
       ++added;
@@ -85,28 +103,45 @@ int FishTank::drop(float x) {
   return added;
 }
 
-int FishTank::step(float dt, float tiltX) {
+int FishTank::step(float dt, float gx, float gy) {
   if (!(dt > 0.0f)) return 0;
   if (dt > 0.1f) dt = 0.1f;
   time_ += dt;
+  if (!std::isfinite(gx) || !std::isfinite(gy)) gx = gy = 0.0f;
 
-  // The surface: a damped spring toward the tilt.
-  const float target = clampf(std::isfinite(tiltX) ? tiltX : 0.0f, -1.0f, 1.0f) * kMaxSlope;
-  slopeVel_ += (kSpring * (target - slope_) - kDamp * slopeVel_) * dt;
-  slope_ = clampf(slope_ + slopeVel_ * dt, -kMaxSlope * 1.3f, kMaxSlope * 1.3f);
+  // The surface turns to stay level with the ground, sloshing a little. Lying
+  // flat, the pull along the screen is too small to tell: it stays as it was.
+  if (gx * gx + gy * gy > kFlat * kFlat) target_ = std::atan2(gx, gy);
+  float off = target_ - angle_;
+  while (off > kPi) off -= 2.0f * kPi;
+  while (off < -kPi) off += 2.0f * kPi;
+  angleVel_ += (kSpring * off - kDamp * angleVel_) * dt;
+  angle_ += angleVel_ * dt;
+  if (angle_ > kPi) angle_ -= 2.0f * kPi;
+  if (angle_ < -kPi) angle_ += 2.0f * kPi;
+  const float dx = downX(), dy = downY();
 
-  // Food sinks with a gentle sway, rests on the sand, melts away.
+  // Food sinks straight down with a gentle sway, rests on the sand or the
+  // glass, and melts away.
   for (auto& food : food_) {
     if (!food.live) continue;
-    if (food.y < kTankFloor - 0.04f) {
-      food.y += kFoodSink * dt;
+    float nx = food.x, ny = food.y;
+    if (food.age <= 0.0f) {
       food.drift += dt * 2.5f;
-      food.x += (std::sin(food.drift) * 0.04f + tiltX * 0.08f) * dt;
-      const float half = std::sqrt(std::fmax(0.0f, 0.9f * 0.9f - food.y * food.y));
-      food.x = clampf(food.x, -half, half);
-      if (food.y < surfaceAt(food.x)) food.y = surfaceAt(food.x);
-    } else {
-      food.y = kTankFloor - 0.04f;
+      const float sway = std::sin(food.drift) * 0.04f;
+      nx += (dx * kFoodSink + dy * sway) * dt;
+      ny += (dy * kFoodSink - dx * sway) * dt;
+    }
+    bool landed = false;
+    if (ny > kTankFloor - 0.04f) ny = kTankFloor - 0.04f, landed = true;
+    const float r = std::sqrt(nx * nx + ny * ny);
+    if (r > 0.88f) nx *= 0.88f / r, ny *= 0.88f / r, landed = true;
+    if (depth(nx, ny) < 0.0f) {  // poured out of the water: back under the surface
+      const float d = depth(nx, ny);
+      nx -= d * dx, ny -= d * dy;
+    }
+    food.x = nx, food.y = ny;
+    if (landed || food.age > 0.0f) {
       food.age += dt;
       if (food.age > kFoodLasts) food.live = false;
     }

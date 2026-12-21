@@ -349,7 +349,7 @@ void CopyMePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       }
       break;
     case State::Right:
-      if (t_ > 0.4f && t_ - dt <= 0.4f) sound::play(fx::Sound::Sparkle);
+      if (t_ > 0.3f && t_ - dt <= 0.3f) sound::play(fx::Sound::Tada);
       if (t_ > 1.4f) state_ = State::Ready, t_ = 0.0f;
       break;
     case State::Wrong:

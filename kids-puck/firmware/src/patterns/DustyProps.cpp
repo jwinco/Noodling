@@ -162,10 +162,11 @@ float lit(float u, float v, float cx, float cy, float r) {
   return 0.75f + 0.4f * clamp01(-((u - cx) + (v - cy)) / (r * 1.4f) * 0.7f + 0.3f) - 0.15f;
 }
 
-const Rgb kCrumbs[kFoods] = {
+const Rgb kCrumbs[kAllFoods] = {
     {0.95f, 0.15f, 0.2f}, {0.8f, 0.55f, 0.25f}, {0.3f, 0.4f, 0.95f}, {0.9f, 0.65f, 0.3f}, {1.0f, 0.5f, 0.1f},
     {1.0f, 0.95f, 0.6f},  {0.8f, 0.9f, 1.0f},   {0.7f, 0.4f, 0.2f},  {1.0f, 0.7f, 0.1f},  {1.0f, 0.3f, 0.3f},
     {1.0f, 0.85f, 0.4f},  {0.6f, 0.25f, 0.8f},  {1.0f, 0.85f, 0.2f}, {1.0f, 0.9f, 0.3f},  {0.7f, 0.3f, 0.75f},
+    {1.0f, 0.85f, 0.25f}, {0.8f, 0.2f, 0.12f},  {0.9f, 0.65f, 0.35f},
 };
 
 void paintFood(int id, float u, float v, Paint& p) {
@@ -304,6 +305,48 @@ void paintFood(int id, float u, float v, Paint& p) {
       p.put(d, scale({1.0f, 0.88f, 0.25f}, 0.9f + 0.2f * clamp01(-u - v)));
       break;
     }
+    case 15: {  // a pineapple, its spiky leaves on top
+      const Rgb leaf{0.2f, 0.7f, 0.3f};
+      for (int k = -2; k <= 2; ++k) {
+        const float tx = k * 0.16f, ty = -0.98f + 0.08f * std::fabs(static_cast<float>(k));
+        p.put(sdTri(u, v, k * 0.07f - 0.1f, -0.42f, k * 0.07f + 0.1f, -0.42f, tx, ty), scale(leaf, 0.85f + 0.08f * k));
+      }
+      const float body = sdEllipse(u, v, 0.0f, 0.22f, 0.52f, 0.68f);
+      p.put(body, scale({0.95f, 0.72f, 0.18f}, lit(u, v, 0, 0.22f, 0.6f)));
+      // The criss-cross pattern of its skin, with a dot in each diamond.
+      const float a = fract((u + v) * 3.2f) - 0.5f, b = fract((u - v) * 3.2f) - 0.5f;
+      if (body < -0.03f) {
+        p.put(std::fmin(std::fabs(a), std::fabs(b)) - 0.05f, {0.7f, 0.45f, 0.1f});
+        p.put(len(a, b) - 0.09f, {0.55f, 0.32f, 0.08f});
+      }
+      break;
+    }
+    case 16: {  // pepperoni: three round slices, stacked
+      const float s3[3][2] = {{-0.3f, 0.3f}, {0.32f, 0.25f}, {0.0f, -0.25f}};
+      for (auto& sl : s3) {
+        const float d = sdCircle(u, v, sl[0], sl[1], 0.5f);
+        p.put(d, {0.55f, 0.1f, 0.08f});
+        p.put(d + 0.05f, scale({0.85f, 0.2f, 0.12f}, lit(u, v, sl[0], sl[1], 0.5f)));
+        const float fat[4][2] = {{-0.15f, -0.1f}, {0.18f, 0.05f}, {-0.05f, 0.22f}, {0.2f, -0.2f}};
+        for (auto& f : fat) p.put(sdCircle(u, v, sl[0] + f[0], sl[1] + f[1], 0.06f), {0.98f, 0.75f, 0.65f});
+      }
+      break;
+    }
+    case 17: {  // a cat food hoagie: a long roll with lettuce, cheese and fishy filling
+      const float roll = sdBox(u, v, 0.0f, 0.18f, 0.9f, 0.26f, 0.22f);
+      p.put(roll, scale({0.85f, 0.55f, 0.22f}, 0.85f + 0.25f * clamp01(-v)));
+      p.put(sdBox(u, v, 0.0f, -0.12f, 0.86f, 0.1f, 0.06f), {0.35f, 0.8f, 0.3f});        // lettuce
+      p.put(sdBox(u, v, 0.05f, -0.2f, 0.8f, 0.06f, 0.03f), {1.0f, 0.82f, 0.25f});       // cheese
+      p.put(sdBox(u, v, 0.0f, -0.32f, 0.82f, 0.1f, 0.08f), {0.9f, 0.55f, 0.55f});       // the fishy filling
+      const float top = sdBox(u, v, 0.0f, -0.48f, 0.9f, 0.16f, 0.16f);
+      p.put(top, scale({0.9f, 0.6f, 0.25f}, 0.9f + 0.25f * clamp01(-(v + 0.5f) * 4.0f)));
+      for (int k = -2; k <= 2; ++k) p.put(sdEllipse(u, v, k * 0.3f, -0.55f, 0.05f, 0.025f), {1.0f, 0.95f, 0.8f});  // seeds
+      // A little fish on a flag, so you know it's cat food.
+      p.put(sdSeg(u, v, 0.55f, -0.6f, 0.55f, -0.95f, 0.025f), {0.8f, 0.8f, 0.8f});
+      p.put(sdEllipse(u, v, 0.72f, -0.88f, 0.15f, 0.08f), {0.4f, 0.7f, 1.0f});
+      p.put(sdTri(u, v, 0.85f, -0.88f, 0.98f, -0.97f, 0.98f, -0.79f), {0.4f, 0.7f, 1.0f});
+      break;
+    }
     default: {  // a sugar plum, sparkling with sugar
       p.put(sdEllipse(u, v, 0.3f, -0.72f, 0.26f, 0.11f), {0.3f, 0.75f, 0.3f});
       const float d = sdCircle(u, v, 0.0f, 0.1f, 0.75f);
@@ -318,7 +361,7 @@ void paintFood(int id, float u, float v, Paint& p) {
 }  // namespace
 
 uint16_t foodCrumb(int id, int n) {
-  const Rgb c = kCrumbs[((id % kFoods) + kFoods) % kFoods];
+  const Rgb c = kCrumbs[((id % kAllFoods) + kAllFoods) % kAllFoods];
   return to565(scale(c, 0.8f + 0.1f * (n % 3)));
 }
 

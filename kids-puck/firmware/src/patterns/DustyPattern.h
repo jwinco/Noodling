@@ -65,6 +65,12 @@ class DustyPattern : public Pattern {
   static bool wantsName();                   // true once, when it's time to ask
   static void askForName();                  // ask again (Settings, Pet name)
 
+  // Update 16: which creature this watch has, saved as "creature": 0 Dusty
+  // the moth, 1 Paws (Artemis's cat with crow wings). Same life underneath.
+  static int creature();
+  static void setCreature(int kind);
+  static const char* creatureName(int kind);
+
  private:
   void catchUp(const FrameInfo& frame);
   void save();
@@ -176,6 +182,21 @@ class DustyPattern : public Pattern {
   float flutter_ = 0.0f;    // wing phase
   float wingsOpen_ = 0.0f;  // 0 folded to 1 open
   int prevX_ = -1, prevY_ = -1;
+
+  // Update 16: Paws (PawsPaint.inc). kind_ is the creature being drawn:
+  // this watch's own, or a visiting friend's.
+  uint8_t kind_ = 0;
+  int foodShown(int food) const;  // the food drawn: Paws has its own
+  const char* foodName() const;
+  bool inNest_ = false;     // Paws sits in its little nest at home
+  float flyT_ = -1.0f;      // seconds since it fell asleep on screen (Paws's flight to the lap)
+  bool purred_ = false;
+  void drawPaws(M5Canvas& c, float x, float y, float rb, float pulse);
+  void drawPawsEgg(M5Canvas& c, float x, float y, float r, float pulse);
+  void drawYarn(M5Canvas& c, float x, float y, float r, float spin);
+  void drawPawsPounce(M5Canvas& c, float x, float y, float size, float t);
+  float mouthX_ = 0.0f, mouthY_ = 0.0f;  // where Paws's mouth was last drawn, for its food
+  bool drawPawsBedtime(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb, float pulse);
 
   // Update 8: visits with the other kid's watch (fx/petlink.h, run by
   // Party). A friend bubble on the left when their watch is close and on

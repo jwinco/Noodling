@@ -29,6 +29,9 @@ class SleepySheepPattern : public Pattern {
   float shootT_ = -1.0f;  // seconds into a shooting star, or below 0
   float shootX_ = 0.0f, shootY_ = 0.0f;
   bool wasDown_ = true;
+  float hurry_ = 0.0f;     // a tap: this sheep hurries and hops high (update 16)
+  float popT_ = 0.0f;      // the count's number swells as a sheep is counted
+  bool tapped_ = false;    // tapped since it opened (the "tap me" ring goes)
   bool together_ = false;  // the other kid's watch is counting too (update 9)
   char friendName_[16] = "";
 };
