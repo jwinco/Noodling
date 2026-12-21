@@ -34,6 +34,9 @@ constexpr uint8_t kPetKindDusty = 0;
 constexpr uint8_t kPetKindPaws = 1;  // Kids Puck update 16: Artemis's cat with crow wings
 constexpr int kPetCareKinds = 4;  // food, water, play, a pat
 constexpr int kPetStickers = 4;   // heart, star, flower, rainbow
+// Kids Puck update 17: playing together during a visit, started from either
+// watch: a hug, catch, a dance, bubbles.
+constexpr int kPetPlays = 4;
 
 struct PetBeacon {
   uint32_t family = 0;                  // crewHash() of the crew code: only the same family pairs
@@ -61,10 +64,13 @@ struct PetBeacon {
   uint16_t sheep = 0;                   // sheep counted
   uint8_t sheepPhase = 0;               // the sheep crossing now, 0 to 255
   uint8_t sheepSettle = 0;              // how far it has settled (dimmed), 0 to 255
+  // Update 17 (beacon version 3): games together, counting up, and the last.
+  uint16_t plays = 0;
+  uint8_t play = 0;
 };
 
 constexpr size_t kPetBeaconSize = 2 + 1 + 4 + kCrewNameLength + 1 + 1 + 1 + 1 + 4 + 2 + 4 + 2 + kPetCareKinds + 2 +
-                                  2 + 2 + 1 + 4 + 1 + 1 + 2 + 1 + 1;
+                                  2 + 2 + 1 + 4 + 1 + 1 + 2 + 1 + 1 + 2 + 1;
 static_assert(kPetBeaconSize <= kCrewPacketMax, "a pet beacon must fit the receive buffers");
 
 // Writes `b` into `out`; returns the bytes written, or 0 if `size` is too small.
@@ -151,6 +157,14 @@ class PetLink {
   bool sendSticker(int which);
   // The host cared for the guest: 0 food, 1 water, 2 play, 3 a pat.
   void careForGuest(int kind);
+  // Update 17: a visit is on between the two watches: its pet is here, or
+  // mine is over there and they have taken it in.
+  bool visitOn() const;
+  // Start playing together (0 to kPetPlays - 1) on both watches. False if
+  // no visit is on.
+  bool playTogether(int kind);
+  // True once when the friend started a game together, with which.
+  bool togetherStarted(int* kind);
 
   Mine mine() const { return mine_; }
   float mineFor() const { return mineT_; }  // seconds in this state
@@ -226,6 +240,11 @@ class PetLink {
   uint8_t gift_ = 0;
   uint16_t giftsSeen_ = 0;
   bool giftsKnown_ = false;
+  uint16_t plays_ = 0;
+  uint8_t play_ = 0;
+  uint16_t playsSeen_ = 0;
+  bool playsKnown_ = false;
+  int played_ = -1;
   int arrived_ = -1;
   int cared_ = -1;
   bool fellAsleep_ = false;

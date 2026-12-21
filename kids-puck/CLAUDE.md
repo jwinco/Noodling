@@ -421,6 +421,37 @@ only turns off, and `info.toggleHelp` is ignored unless `helpButton`.
   unmeasured. A full PM1 power-off would stop the drain but then only the
   power button (under the grip case) wakes it.
 
+## Update 17: play together, disco party, egg swipes, kids' pictures
+
+- **Play together** (`fx::kPetPlays` 4: hug, catch, dance, bubbles): pet
+  beacon version 3 (`plays`, `play`), `PetLink::playTogether(kind)`,
+  `togetherStarted(&kind)`, `visitOn()` (guest here, or mine away and
+  taken in); tested in `test_petlink`. `DustyPattern`: `startPlay`,
+  `playShowing`, `drawPlayButtons` (row at cy - 0.64 R, 0.28 R apart,
+  0.095 R; simulator taps (135, 84), (200, 84), (266, 84), (331, 84)),
+  `playTouch` (first in `visitTouch`), `playOffsets` (each pet's move as a
+  share of the gap, hop as a share of its body), `drawPlayFx`; 4.5 s each.
+  Host: both pets (offsets in `placeForVisit` and `guestAt`); away: in the
+  thought bubble (`drawNest`, now at cy - 0.17 R, 0.33 R). Starting one
+  counts as play for both (`careForGuest`). Simulator `play:N@t` sibling
+  event, `STOPWATCH_SIBLING_KIND=1`.
+- **Disco party**: `party_`, `runParty` (loudness from `frame.audio.rms()`
+  in dB, -52 to -22 dB as 0 to 1; a voice with no beat for 1.2 s is
+  singing: `singAlong_` opens Dusty's mouth and Paws's jaw and floats
+  notes), `drawDisco` (spots behind the pet, ball and its button in front;
+  button at (cx, cy - 0.63 R), simulator (233, 86)), `hop_` on each beat.
+  Chirps and babble are held while it's on (a sound pauses the mic). Off by
+  tap, or 90 s quiet, or when the pet sleeps, visits or hosts. Loudness
+  scale unmeasured on a watch.
+- **Egg**: swipes count, a crack per 80 px of finger travel (`eggStroke_`,
+  0.3 s apart).
+- **Backgrounds**: the 16 kids' pictures are `art/assets/kid_*.h` (made by
+  `tools/art_to_header.py <png> kid_<name> 85` from `kids-puck/`), recipes
+  `kKidPieces` in `ArtShows.cpp` (calm and dimmed in the recipe itself, so
+  they stay in flash: a static copy cost 0.6% of RAM), backdrop art numbers
+  7 to 22 (`kBackdropPieces` 23); in `os::kBackdrops` after the colours.
+  "Forest"/"Night Sky" colours renamed Leafy/Midnight. About 800 KB.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -476,3 +507,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-21 | Update 14: no help button | 25.9% | 35.2% |
 | 2026-12-21 | Update 15: restart rescue, child's name from the phone | 25.9% | 35.2% |
 | 2026-12-21 | Update 16: Paws (pictures and rigs, ~860 KB), level water, clearer bedtime apps, "yes" sounds, LED off asleep | 25.9% | 48.8% |
+| 2026-12-21 | Update 17: play together on visits, disco party, egg swipes, 16 kids' backgrounds (~800 KB) | 25.9% | 61.1% |

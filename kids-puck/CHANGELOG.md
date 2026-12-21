@@ -4,6 +4,64 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 17 - 21 December 2026: play together on visits, disco party, swipe the egg, the kids' own pictures
+
+From the owner, after a visit between the two watches: "the dusty egg is
+harder to swipe open"; "once one pet went over to visit with the other pet,
+no new menu popped open to facilitate interactions ... I would think that
+there would be an interaction button of some kind"; "a button that allows
+it to listen to ambient noise and respond to music ... like a strobe disco
+ball that drops down ... if the kids are singing or listening to music";
+and "forest was just green and there was not a garbage truck".
+
+**New**
+- **Play together on visits.** While a pet is visiting, both watches show a
+  row of four picture buttons at the top: a **hug** (heart), **catch**
+  (ball), a **dance** (notes) and **bubbles**. Either child can tap one, and
+  both pets act it out at once: they run together and hug with hearts
+  floating up, throw a ball back and forth (each catcher hops), dance side
+  to side to Twinkle Twinkle with coloured lights, or watch bubbles float
+  up and pop. The host's watch shows both pets; the watch whose pet is away
+  shows it in the thought bubble over the nest. Playing counts as play for
+  both pets (the guest's own watch hears of it). New in the pet radio
+  (beacon version 3): `plays` and `play`, `PetLink::playTogether`,
+  `togetherStarted`, `visitOn` (tested).
+- **Disco party.** A small disco ball at the top of the pet screen. Tap it
+  and the disco ball drops down on its string, spins and glitters, and
+  throws coloured spots of light round the screen that flash on the beat.
+  The pet listens: it dances and hops to music, and when someone sings (a
+  voice with no beat) it sings along, mouth open, with notes floating up.
+  Tap the ball again to stop; it goes back up by itself after a minute and
+  a half of quiet. The pet keeps its chirps and chatter to itself
+  meanwhile, so the microphone keeps listening.
+- **The kids' own pictures as backgrounds**: Rainbow, Unicorn, Fairy,
+  Butterfly, Castle, Mermaid Shell, Kitten, Puppy, Owl, Dinosaur, Forest,
+  Night Sky, Garbage Truck, Fire Engine, Digger and Rocket (the 16 pictures
+  in `art/originals/`, kept as received), in Settings, **Background**, right
+  after the plain colours. Each moves gently (bobbing, swaying, twinkling,
+  fireflies in the forest, bubbles rising from the shell) and is dimmed so
+  the clock reads over it. `tools/art_to_header.py` (from the Party Puck)
+  makes them.
+
+**Changed**
+- **The egg cracks with swipes too**: rubbing or swiping across it counts,
+  a crack each good swipe, as well as taps. Dusty's and Paws's eggs alike.
+- The plain colours "Forest" and "Night Sky" are now called **Leafy** and
+  **Midnight**, so they aren't mixed up with the new Forest and Night Sky
+  pictures. A watch set to a picture background before may show a
+  different one after updating (the list grew); pick it again in Settings.
+- When a friend's pet visits, its owner's name sits a little lower, clear of
+  the new play buttons; the thought bubble over the nest sits a little
+  lower and smaller.
+- The simulator: `STOPWATCH_SIBLING_EVENTS` takes `play:<0-3>@<s>`, and
+  `STOPWATCH_SIBLING_KIND=1` makes the pretend sibling's pet Paws.
+  `tools/record-video.sh` pads the sound with silence, so a video no longer
+  stops when the last sound does.
+
+**Fixed**
+- A visit gave the children nothing new to do together (only the care
+  buttons and a pat): now the play buttons.
+
 ## Update 16 - 21 December 2026: Paws, Artemis's own pet; level water; clearer bedtime apps; "yes!" sounds
 
 From the owner: Artemis's answers for her own creature (`artemis/PAWS.md`

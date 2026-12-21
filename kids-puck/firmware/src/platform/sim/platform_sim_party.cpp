@@ -124,8 +124,10 @@ void mollyEvents(float t, fx::CrewMessage* m) {
 // (3) this watch's pet while it visits, and walk out of range. Update 9:
 // "sleep@t" puts its pet to bed ("wake@t" wakes it), "dance@t" has it
 // dance ("still@t" stops), "sheep:12@t" has it on Sleepy Sheep with 12
-// counted, a sheep every 5 seconds.
-// STOPWATCH_SIBLING_HUE=<0-255> colours its pet.
+// counted, a sheep every 5 seconds. Update 17: "play:2@t" starts a game
+// together during a visit (0 hug, 1 catch, 2 dance, 3 bubbles).
+// STOPWATCH_SIBLING_HUE=<0-255> colours its pet; STOPWATCH_SIBLING_KIND=1
+// makes it Paws.
 const uint8_t kSiblingId[6] = {0x02, 0, 0, 0, 0, 0x42};
 const uint8_t kSimMe[6] = {0x02, 0, 0, 0, 0, 0x99};
 fx::PetLink sibling;
@@ -155,6 +157,7 @@ void siblingEvents(float t) {
       if (std::strcmp(kind, "bump") == 0) sibling.bump();
       if (std::strcmp(kind, "sticker") == 0) sibling.sendSticker(value);
       if (std::strcmp(kind, "care") == 0) sibling.careForGuest(value);
+      if (std::strcmp(kind, "play") == 0) sibling.playTogether(value);
       if (std::strcmp(kind, "away") == 0) siblingAway = true;
       if (std::strcmp(kind, "sleep") == 0) sibling.me.asleep = true;
       if (std::strcmp(kind, "wake") == 0) sibling.me.asleep = false;
@@ -200,7 +203,9 @@ size_t siblingBeacon(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
   if (siblingAway) return 0;
   if (now < siblingNextMs && !sibling.sendNow()) return 0;
   siblingNextMs = now + 300;
-  const fx::PetBeacon b = sibling.beacon(name, sibling.me.stage, sibling.me.hue, sibling.me.asleep);
+  const char* kind = std::getenv("STOPWATCH_SIBLING_KIND");
+  const fx::PetBeacon b = sibling.beacon(name, sibling.me.stage, sibling.me.hue, sibling.me.asleep,
+                                         static_cast<uint8_t>(kind != nullptr ? std::atoi(kind) : 0));
   std::memcpy(from, kSiblingId, 6);
   *rssi = -48;
   return fx::encodePet(b, data, size);

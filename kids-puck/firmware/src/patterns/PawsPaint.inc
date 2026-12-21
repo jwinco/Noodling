@@ -231,8 +231,8 @@ void DustyPattern::drawPaws(M5Canvas& c, float x, float y, float rb, float pulse
   const float flap = asleep ? 0.0f : (grown ? 0.06f : 0.1f) + 0.22f * clamp01(wingsOpen_);
   const float wingNow = flap * (0.5f + 0.5f * std::sin(flutter_));
   pose.partAng[4] = wingNow, pose.partAng[5] = -wingNow;
-  if (!asleep && (chewing_ || sipping_ || singing_ > 0.0f)) {
-    pose.jawDY = singing_ > 0.0f ? 3.0f + 2.0f * std::fabs(std::sin(time_ * 9.0f))
+  if (!asleep && (chewing_ || sipping_ || singing_ > 0.0f || singAlong_ > 0.3f)) {
+    pose.jawDY = singing_ > 0.0f || singAlong_ > 0.3f ? 3.0f + 2.0f * std::fabs(std::sin(time_ * 9.0f))
                                  : (chewing_ ? 2.0f + 2.0f * std::sin(time_ * 18.0f) : 2.0f);
   }
 

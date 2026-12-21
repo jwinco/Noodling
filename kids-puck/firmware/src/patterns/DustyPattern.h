@@ -234,4 +234,41 @@ class DustyPattern : public Pattern {
   float danceT_ = 0.0f;
   bool music_ = false;
   bool together_ = false;
+
+  // Update 17 (the owner: "no new menu popped open to facilitate
+  // interactions"): playing together during a visit. Four picture buttons in
+  // a row at the top on both watches (a hug, catch, a dance, bubbles); either
+  // child starts one (fx::PetLink::playTogether) and both pets act it out on
+  // the host's screen, and in the thought bubble on the other.
+  void startPlay(int kind);
+  bool playShowing() const;  // the row of play buttons is up
+  void drawPlayButtons(M5Canvas& c, float cx, float cy, float R, float pulse);
+  bool playTouch(float tx, float ty, float cx, float cy, float R);
+  // How far each pet moves along the gap between them (a share of it) and
+  // how high it hops (a share of its body), for the game going on.
+  void playOffsets(float* leftDx, float* leftHop, float* rightDx, float* rightHop) const;
+  void drawPlayFx(M5Canvas& c, float xl, float xr, float y, float rb);
+  int play_ = -1;
+  float playT_ = 0.0f;
+  int playPops_ = 0;
+
+  // Update 17: disco party (the owner: "a button that allows it to listen to
+  // ambient noise and respond to music ... a strobe disco ball that drops
+  // down"). The small disco ball at the top: tapped, it drops down on its
+  // string, spins and throws coloured spots round the screen; the pet dances
+  // to the beat and sings along (mouth open, notes) to voices. Off again with
+  // a tap, or after a minute and a half of quiet.
+  void runParty(const FrameInfo& frame);
+  void drawDisco(M5Canvas& c, float cx, float cy, float R, float pulse, bool front);
+  bool discoShowing() const;
+  bool party_ = false;
+  float discoDrop_ = 0.0f;    // 0 up and small, 1 hanging down
+  float partyQuiet_ = 0.0f;   // seconds without sound
+  float loud_ = 0.0f;         // how loud it is now, 0 to 1
+  float singAlong_ = 0.0f;    // 0 to 1: someone is singing, it joins in
+  float hop_ = 0.0f;          // a hop on the beat
+  // Update 17: a swipe over the egg cracks it too (the owner: the egg was
+  // hard to swipe open).
+  float eggStroke_ = 0.0f;
+  float eggCrackWait_ = 0.0f;
 };

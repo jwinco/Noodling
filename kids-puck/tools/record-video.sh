@@ -54,7 +54,7 @@ PY
 start="$(cat "$work/start.txt")"
 if [ -f "$work/sound.wav" ]; then
   ffmpeg -loglevel error -y -f concat -safe 0 -i "$work/list.txt" -ss "$start" -i "$work/sound.wav" \
-    -map 0:v -map 1:a -c:v libx264 -pix_fmt yuv420p -vf "fps=30" -af "volume=6dB" -c:a aac -b:a 96k -shortest "$out.mp4"
+    -map 0:v -map 1:a -c:v libx264 -pix_fmt yuv420p -vf "fps=30" -af "apad,volume=6dB" -c:a aac -b:a 96k -shortest "$out.mp4"
 else
   ffmpeg -loglevel error -y -f concat -safe 0 -i "$work/list.txt" -c:v libx264 -pix_fmt yuv420p -vf "fps=30" "$out.mp4"
 fi

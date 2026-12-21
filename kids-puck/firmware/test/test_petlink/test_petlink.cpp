@@ -48,6 +48,8 @@ static void test_beacon_round_trip() {
   b.bumps = 5;
   b.bumpAgeMs = 400;
   b.hearts = 4;
+  b.plays = 300;
+  b.play = 2;
   uint8_t data[kCrewPacketMax];
   const size_t n = encodePet(b, data, sizeof(data));
   TEST_ASSERT_EQUAL(kPetBeaconSize, n);
@@ -58,6 +60,8 @@ static void test_beacon_round_trip() {
   TEST_ASSERT_EQUAL(9, r.care[2]);
   TEST_ASSERT_EQUAL(400, r.bumpAgeMs);
   TEST_ASSERT_TRUE(r.onPet);
+  TEST_ASSERT_EQUAL(300, r.plays);
+  TEST_ASSERT_EQUAL(2, r.play);
   // A crew message is not a pet beacon.
   CrewMessage m;
   const size_t c = encodeCrew(m, data, sizeof(data));
@@ -216,6 +220,36 @@ static void test_stickers_arrive_once_and_only_new_ones() {
   TEST_ASSERT_FALSE(p.b.stickerArrived(&which));
 }
 
+// Update 17: games together, from either watch, only during a visit.
+static void test_play_together_both_ways_only_during_a_visit() {
+  Pair p;
+  p.run(1.0f);
+  int kind = -1;
+  TEST_ASSERT_FALSE(p.a.playTogether(1));  // no visit yet
+  TEST_ASSERT_TRUE(p.a.visit());
+  p.run(3.0f);
+  TEST_ASSERT_TRUE(p.a.visitOn());  // a's pet is over at b's
+  TEST_ASSERT_TRUE(p.b.visitOn());  // b has it
+  TEST_ASSERT_FALSE(p.b.togetherStarted(&kind));
+  // The away watch starts one: the host hears it once.
+  TEST_ASSERT_TRUE(p.a.playTogether(0));
+  p.run(0.3f);
+  TEST_ASSERT_TRUE(p.b.togetherStarted(&kind));
+  TEST_ASSERT_EQUAL(0, kind);
+  TEST_ASSERT_FALSE(p.b.togetherStarted(&kind));
+  // The host starts one: the away watch hears it.
+  TEST_ASSERT_TRUE(p.b.playTogether(3));
+  p.run(0.3f);
+  TEST_ASSERT_TRUE(p.a.togetherStarted(&kind));
+  TEST_ASSERT_EQUAL(3, kind);
+  TEST_ASSERT_FALSE(p.a.playTogether(7));  // not a game
+  // Home again: no more games.
+  p.a.callHome();
+  p.run(3.0f);
+  TEST_ASSERT_FALSE(p.a.visitOn());
+  TEST_ASSERT_FALSE(p.b.playTogether(2));
+}
+
 static void test_other_families_are_ignored() {
   PetLink a;
   a.reset(kA, crewHash("B14"));
@@ -304,6 +338,7 @@ int main() {
   RUN_TEST(test_a_bump_never_sends_both);
   RUN_TEST(test_bumps_far_apart_in_time_do_nothing);
   RUN_TEST(test_stickers_arrive_once_and_only_new_ones);
+  RUN_TEST(test_play_together_both_ways_only_during_a_visit);
   RUN_TEST(test_other_families_are_ignored);
   RUN_TEST(test_goodnight_together);
   RUN_TEST(test_dance_follows_the_lower_id);

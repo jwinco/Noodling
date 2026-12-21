@@ -5,6 +5,7 @@
 
 #include "app/Buzz.h"
 #include "app/Sound.h"
+#include "fx/audio.h"
 #include "fx/name.h"
 #include "platform/Platform.h"
 #include "patterns/DustyProps.h"
@@ -551,14 +552,41 @@ void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float
         if (reaction_ <= 0.0f || last_ == fx::CritterReaction::Purr) react(r);
       }
     }
+    // Update 17: rubbing or swiping the egg cracks it too, a crack for
+    // each good swipe.
+    if (prevX_ >= 0 && !critter.hatched) {
+      eggStroke_ += std::hypot(static_cast<float>(t.x - prevX_), static_cast<float>(t.y - prevY_));
+      if (eggStroke_ > 80.0f && eggCrackWait_ <= 0.0f) {
+        eggStroke_ = 0.0f;
+        eggCrackWait_ = 0.3f;
+        wobble_ = 1.0f;
+        react(fx::critterTapEgg(critter));
+      }
+    }
     prevX_ = t.x, prevY_ = t.y;
   } else {
     prevX_ = prevY_ = -1;
     strokeLen_ = 0.0f;
+    eggStroke_ = 0.0f;
   }
   if (!touches_.tap()) return;
   const float tx = touches_.x(), ty = touches_.y();
   if (visitTouch(tx, ty, cx, cy, R, bx, by, rb)) return;
+  // Update 17: the disco ball at the top turns the party on and off.
+  if (discoShowing() && std::hypot(tx - cx, ty - (cy - R * 0.63f)) < R * 0.17f) {
+    party_ = !party_;
+    partyQuiet_ = 0.0f;
+    if (party_) {
+      act_ = Act::None;
+      std::snprintf(reactText, sizeof(reactText), "%s", "disco party!");
+      reaction_ = kReactFor;
+      last_ = fx::CritterReaction::None;
+      sound::play(fx::Sound::Sparkle, 1.0f);
+    } else {
+      sound::play(fx::Sound::Pop, 1.0f);
+    }
+    return;
+  }
   if (critter.hatched && !hosting() && lifeTouch(tx, ty, cx, cy, R, bx, by, rb)) return;
   // The egg: a tap anywhere counts.
   if (!critter.hatched) {
@@ -612,9 +640,10 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   beat_.update(dt, frame.audio);
   touches_.update(dt, frame.touch);
   sinceBeat_ = beat_.beat() ? 0.0f : sinceBeat_ + dt;
+  runParty(frame);
   // Singing, it dances to its own song: the microphone is paused meanwhile.
   if (singing_ > 0.0f && !sound::busy()) singing_ = 0.0f;
-  const bool music = sinceBeat_ < 2.5f || singing_ > 0.0f;
+  const bool music = sinceBeat_ < 2.5f || singing_ > 0.0f || (party_ && loud_ > 0.2f);
   const float pulse = singing_ > 0.0f ? std::pow(0.5f + 0.5f * std::cos(time_ * kTwoPi * 1.5f), 3.0f) : beat_.pulse();
 
   fx::critterPass(critter, dt, music ? 1.0f : 0.0f);
@@ -700,6 +729,8 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   down(happy_, 0.4f);
   down(greet_);
   down(grin_);
+  down(eggCrackWait_);
+  down(hop_, 3.0f);
   if (hatchBurst_ > 0.0f) hatchBurst_ = hatchBurst_ < 1.4f ? hatchBurst_ + dt : 0.0f;
   down(sunT_);
   if (wasAsleep_ && !critter.asleep) sunT_ = 3.0f;  // good morning!
@@ -748,7 +779,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       lazyAt_ = time_ + 5.0f + (hash(static_cast<uint32_t>(time_ * 331.0f)) % 7000) / 1000.0f;
     }
   }
-  if (time_ > grinAt_ && critter.hatched && !critter.asleep && !sound::busy()) {
+  if (time_ > grinAt_ && critter.hatched && !critter.asleep && !sound::busy() && !party_) {
     sound::play(fx::Sound::Chirp, voiceOf(stage), static_cast<uint32_t>(time_));
     grin_ = 1.6f;
     grinAt_ = time_ + 20.0f + (hash(static_cast<uint32_t>(time_ * 101.0f)) % 25000) / 1000.0f;
@@ -774,7 +805,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     mutterAt_ = time_ + 15.0f;
     // It says it out loud in its own babble (not while asleep, and not
     // over a song or another sound).
-    if (critter.hatched && !critter.asleep && doze_ < 0.5f && !sound::busy() && time_ > 2.0f) {
+    if (critter.hatched && !critter.asleep && doze_ < 0.5f && !sound::busy() && time_ > 2.0f && !party_) {
       sound::say(fx::critterSays(fx::critterMood(critter), stage, mutter_), voiceOf(stage));
     }
   }
@@ -792,6 +823,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // The sky behind it: night while it sleeps, the sun when it wakes.
   dustyprops::night(canvas, cx, cy, R, blanket_, time_);
   dustyprops::sun(canvas, cx + R * 0.5f, cy - R * 0.48f, R * 0.1f, clamp01(sunT_ / 0.8f) * clamp01((3.0f - sunT_) / 0.5f), time_);
+  if (critter.hatched) drawDisco(canvas, cx, cy, R, pulse, false);
   if (!critter.hatched) {
     drawEgg(canvas, cx, by + rb * 0.1f, rb * 1.1f, pulse);
   } else {
@@ -799,7 +831,8 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     // squashes it and lifts its light.
     const bool asleep = critter.asleep;
     // (danceT_: a sway clock kept in step with the friend's pet, update 9.)
-    if (music && !asleep) bx += std::sin(danceT_) * rb * (together_ ? 0.14f : 0.1f);
+    if (music && !asleep) bx += std::sin(danceT_) * rb * (together_ || party_ ? 0.14f : 0.1f);
+    if (party_ && !asleep) by -= hop_ * hop_ * rb * 0.16f;  // update 17: a hop on each beat
     bx += std::sin(time_ * 31.0f) * rb * 0.05f * wobble_;
     if (greet_ > 0.0f) by -= std::fabs(std::sin(time_ * 7.0f)) * rb * 0.25f;
     by += rb * (asleep || doze_ > 0.5f ? 0.12f : 0.0f) + std::sin(time_ * 1.7f) * rb * 0.02f;
@@ -834,10 +867,19 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
         px.glow(x, y, 7.0f, {0.6f * fade, 0.55f * fade, 0.8f * fade});
       }
     }
+    // Update 17: singing along, notes float up from it.
+    if (here && !onLap && singAlong_ > 0.3f) {
+      for (int i = 0; i < 3; ++i) {
+        const float k = std::fmod(time_ * 0.6f + i / 3.0f, 1.0f);
+        dustyprops::note(canvas, bx + rb * (0.7f + 0.25f * std::sin(time_ * 2.0f + i)), by - rb * (0.2f + k * 1.3f),
+                         R * 0.05f, std::fmod(0.1f + i * 0.3f + time_ * 0.05f, 1.0f), (1.0f - k) * singAlong_);
+      }
+    }
     if (!petAway()) {
       drawButtons(canvas, cx, cy, R, pulse);
       if (!hosting()) drawLifeButtons(canvas, cx, cy, R, bx, by, rb);
     }
+    drawDisco(canvas, cx, cy, R, pulse, true);
   }
   drawVisitFront(canvas, cx, cy, R, pulse, critter.hatched ? lastGuestY_ : cy - R * 0.1f);
 
@@ -1256,9 +1298,10 @@ void DustyPattern::drawFace(M5Canvas& c, float x, float y, float rb, float pulse
   Pixels px = pixelsOf(c);
   const float my = y + rb * 0.4f;
   const uint16_t ink = to565({0.06f, 0.02f, 0.05f});
-  const bool grinning = (grin_ > 0.0f || singing_ > 0.0f || greet_ > 0.0f) && !asleep;
+  const bool sings = singing_ > 0.0f || singAlong_ > 0.3f;  // update 17: or sings along
+  const bool grinning = (grin_ > 0.0f || sings || greet_ > 0.0f) && !asleep;
   if (grinning) {
-    const float open = singing_ > 0.0f ? 0.55f + 0.45f * std::fabs(std::sin(time_ * 9.0f)) : 1.0f;
+    const float open = sings ? 0.55f + 0.45f * std::fabs(std::sin(time_ * 9.0f)) : 1.0f;
     const float w = rb * 0.36f, depth = rb * 0.2f * open;
     for (int k = 0; k <= 30; ++k) {
       const float t = k / 30.0f * 2.0f - 1.0f;
@@ -2322,6 +2365,24 @@ void DustyPattern::runVisits(const FrameInfo& frame) {
     buzz::play(fx::Buzz::Tap);
   }
   if (pets_->bumped()) wobble_ = 1.0f;
+  // Update 17: playing together, started over there or here.
+  int game = -1;
+  if (pets_->togetherStarted(&game)) startPlay(game);
+  if (play_ >= 0) {
+    playT_ += dt_;
+    // The sounds of each game, at their moments.
+    static constexpr float kCues[fx::kPetPlays][4] = {
+        {1.4f, 99.0f, 99.0f, 99.0f}, {0.95f, 1.85f, 2.75f, 3.65f}, {99.0f, 99.0f, 99.0f, 99.0f}, {1.3f, 2.0f, 2.7f, 3.4f}};
+    while (playPops_ < 4 && playT_ > kCues[play_][playPops_]) {
+      const fx::Sound cue = play_ == 0 ? fx::Sound::Giggle : (play_ == 1 ? fx::Sound::Boing : fx::Sound::Pop);
+      sound::play(cue, voice * (playPops_ % 2 ? 1.15f : 1.0f), static_cast<uint32_t>(playPops_));
+      ++playPops_;
+    }
+    if (playT_ > 4.5f || !pets_->visitOn()) {
+      if (play_ == 2) sound::stop();
+      play_ = -1;
+    }
+  }
 
   // Goodnight together (update 9): the friend's pet went to bed, so this one
   // yawns and goes too.
@@ -2394,6 +2455,12 @@ bool DustyPattern::placeForVisit(float cx, float cy, float R, float* bx, float* 
     *bx += (cx - R * 0.34f - *bx) * hostShift_;
     *rb *= 1.0f - 0.31f * hostShift_;
   }
+  if (play_ >= 0 && hosting()) {
+    float ldx, lhop, rdx, rhop;
+    playOffsets(&ldx, &lhop, &rdx, &rhop);
+    *bx += ldx * R * 0.7f;
+    *by -= lhop * *rb;
+  }
   return true;
 }
 
@@ -2405,6 +2472,12 @@ void DustyPattern::guestAt(float cx, float cy, float R, float by, float* x, floa
   *rb = R * 0.37f * 0.69f * scale;
   *x = cx + R * 0.36f;
   *y = by + std::sin(time_ * 1.5f + 1.0f) * *rb * 0.04f;
+  if (play_ >= 0 && pets_->guest() == fx::PetLink::Guest::Here) {
+    float ldx, lhop, rdx, rhop;
+    playOffsets(&ldx, &lhop, &rdx, &rhop);
+    *x += rdx * R * 0.7f;
+    *y -= rhop * *rb;
+  }
   const float t = pets_->guestFor() / fx::PetLink::kFly;
   if (pets_->guest() == fx::PetLink::Guest::Arriving) {
     const float k = easeInOut(t);
@@ -2490,19 +2563,26 @@ void DustyPattern::drawNest(M5Canvas& c, float cx, float cy, float R, float puls
               os::hsv(0.08f, 0.55f, 0.6f * glow));
   }
   // The thought bubble.
-  const float bx = cx, by = cy - R * 0.28f, br = R * 0.36f;
-  fastdraw::circle(c, cx - R * 0.08f, ny - R * 0.2f, R * 0.025f, os::hsv(0.6f, 0.15f, 0.5f));
-  fastdraw::circle(c, cx - R * 0.03f, by + br + R * 0.03f, R * 0.04f, os::hsv(0.6f, 0.15f, 0.5f));
+  // (Update 17: lower and a little smaller, under the row of play buttons.)
+  const float bx = cx, by = cy - R * 0.17f, br = R * 0.33f;
+  fastdraw::circle(c, cx - R * 0.06f, by + br + R * 0.035f, R * 0.035f, os::hsv(0.6f, 0.15f, 0.5f));
   fastdraw::circle(c, bx, by, br, os::hsv(0.6f, 0.25f, 0.22f));
   const fx::PetLink::Friend& f = pets_->friendWatch();
-  const float hop = std::fabs(std::sin(time_ * 3.0f)) * R * 0.03f;
-  drawOtherPet(c, bx + R * 0.15f, by + R * 0.04f - hop, R * 0.12f, pulse, f.last, -0.8f);
+  const float hop = play_ >= 0 ? 0.0f : std::fabs(std::sin(time_ * 3.0f)) * R * 0.03f;
+  float ldx = 0.0f, lhop = 0.0f, rdx = 0.0f, rhop = 0.0f;
+  if (play_ >= 0) playOffsets(&ldx, &lhop, &rdx, &rhop);
+  const float pr = R * 0.12f, gap = R * 0.3f;
+  drawOtherPet(c, bx + gap * 0.5f + rdx * gap, by + R * 0.06f - hop - rhop * pr, pr, pulse, f.last, -0.8f);
   // This watch's own pet, in its own colours.
   const float savedGaze = gazeX_;
   gazeX_ = 0.8f;
-  drawDusty(c, bx - R * 0.15f, by + R * 0.04f - (R * 0.03f - hop), R * 0.12f, pulse);
+  drawDusty(c, bx - gap * 0.5f + ldx * gap, by + R * 0.06f - (R * 0.03f - hop) - lhop * pr, pr, pulse);
   gazeX_ = savedGaze;
-  dustyprops::heart(c, bx, by - R * 0.18f, R * 0.06f, 0.97f, 0.6f + 0.4f * std::sin(time_ * 4.0f));
+  if (play_ >= 0) {
+    drawPlayFx(c, bx - gap * 0.5f, bx + gap * 0.5f, by + R * 0.06f, pr);
+  } else {
+    dustyprops::heart(c, bx, by - R * 0.16f, R * 0.06f, 0.97f, 0.6f + 0.4f * std::sin(time_ * 4.0f));
+  }
   char line[40];
   std::snprintf(line, sizeof(line), "at %s's", f.last.owner[0] != '\0' ? f.last.owner : "a friend's");
   os::text(c, &fonts::FreeSansBold9pt7b, os::hsv(0.75f, 0.2f, 0.95f), line, cx, ny + R * 0.24f);
@@ -2520,10 +2600,12 @@ void DustyPattern::drawVisitFront(M5Canvas& c, float cx, float cy, float R, floa
     const fx::PetBeacon& g = pets_->guestInfo();
     if (g.dancing && pets_->guest() == Guest::Here) gx += std::sin(danceT_) * grb * 0.12f;  // in step with its host
     drawOtherPet(c, gx, gy, grb, pulse, g, -0.7f);
+    if (play_ >= 0 && pets_->guest() == Guest::Here) drawPlayFx(c, cx - R * 0.34f, cx + R * 0.36f, lastGuestY_, grb);
     if (g.owner[0] != '\0' && pets_->guest() == Guest::Here) {
       char line[24];
       std::snprintf(line, sizeof(line), "%s's", g.owner);
-      os::text(c, &fonts::FreeSans9pt7b, os::hsv(0.93f, 0.3f, 0.85f), line, gx, gy - grb * 1.75f);
+      // (Update 17: a little lower, clear of the play buttons.)
+      os::text(c, &fonts::FreeSans9pt7b, os::hsv(0.93f, 0.3f, 0.85f), line, gx, lastGuestY_ - grb * 1.45f);
     }
     // Now and then a heart floats up between them, and after a pat.
     const float cycle = std::fmod(time_, 4.0f);
@@ -2532,6 +2614,7 @@ void DustyPattern::drawVisitFront(M5Canvas& c, float cx, float cy, float R, floa
       dustyprops::heart(c, (cx - R * 0.34f + gx) * 0.5f, gy - grb - k * R * 0.25f, R * 0.06f, 0.97f, 1.0f - k * 0.7f);
     }
   }
+  if (playShowing()) drawPlayButtons(c, cx, cy, R, pulse);
   // The friend bubble: their pet waving from the left, and best-friend hearts.
   const bool home = pets_->mine() == fx::PetLink::Mine::Home;
   if (pets_->friendHere() && critter.hatched && home && pets_->guest() == Guest::None) {
@@ -2602,6 +2685,7 @@ bool DustyPattern::visitTouch(float tx, float ty, float cx, float cy, float R, f
   (void)bx;
   (void)rb;
   if (pets_ == nullptr) return false;
+  if (playTouch(tx, ty, cx, cy, R)) return true;
   using Mine = fx::PetLink::Mine;
   const Mine mine = pets_->mine();
   if (mine != Mine::Home) {
@@ -2649,6 +2733,286 @@ bool DustyPattern::visitTouch(float tx, float ty, float cx, float cy, float R, f
     }
   }
   return false;
+}
+
+
+// --------------------------------------------- update 17: play together ---
+namespace {
+constexpr float kPlayFor = 4.5f;
+constexpr float kPlayRowY = -0.64f, kPlayGap = 0.28f, kPlayR = 0.095f;  // of R
+constexpr float kPlayHue[fx::kPetPlays] = {0.95f, 0.08f, 0.78f, 0.52f};  // hug, catch, dance, bubbles
+const char* const kPlaySay[fx::kPetPlays] = {"a big hug!", "catch!", "dance party!", "bubbles!"};
+
+float smooth01(float t) {
+  t = clamp01(t);
+  return t * t * (3.0f - 2.0f * t);
+}
+// A hop: up and down over `len` seconds from `at`.
+float hopAt(float t, float at, float len) {
+  const float u = (t - at) / len;
+  return u > 0.0f && u < 1.0f ? std::sin(u * kPi) : 0.0f;
+}
+}  // namespace
+
+void DustyPattern::startPlay(int kind) {
+  if (kind < 0 || kind >= fx::kPetPlays) return;
+  play_ = kind;
+  playT_ = 0.0f;
+  playPops_ = 0;
+  act_ = Act::None;
+  picker_ = false;
+  happy_ = 1.0f;
+  std::snprintf(reactText, sizeof(reactText), "%s", kPlaySay[kind]);
+  reaction_ = kReactFor;
+  last_ = fx::CritterReaction::None;
+  const float voice = voiceOf(fx::critterStage(critter));
+  switch (kind) {
+    case 0: sound::play(fx::Sound::Purr, voice); break;
+    case 1: sound::play(fx::Sound::Hello, voice); break;
+    case 2: sound::play(fx::Sound::Twinkle, 1.0f); break;
+    default: sound::play(fx::Sound::Sparkle, 1.0f); break;
+  }
+  // Playing is fun for both: the host's own pet here, the guest through its
+  // own watch (as care, like a pat or a game).
+  if (hosting()) {
+    fx::critterPlay(critter);
+    pets_->careForGuest(kind == 0 ? 3 : 2);
+  }
+}
+
+bool DustyPattern::playShowing() const {
+  if (pets_ == nullptr || !pets_->visitOn()) return false;
+  return pets_->guest() == fx::PetLink::Guest::Here || petAway();
+}
+
+void DustyPattern::playOffsets(float* leftDx, float* leftHop, float* rightDx, float* rightHop) const {
+  *leftDx = *leftHop = *rightDx = *rightHop = 0.0f;
+  const float t = playT_;
+  switch (play_) {
+    case 0: {  // they run together and hug, rocking, then back
+      const float e = smooth01(t / 0.6f) * smooth01((kPlayFor - t) / 0.6f);
+      const float rock = std::sin(t * 5.0f) * 0.03f * e;
+      *leftDx = 0.2f * e + rock;
+      *rightDx = -0.2f * e + rock;
+      *leftHop = *rightHop = 0.05f * e * std::fabs(std::sin(t * 5.0f));
+      break;
+    }
+    case 1:  // catch: whoever catches gives a little hop
+      for (int i = 0; i < 4; ++i) {
+        const float caught = 0.95f + 0.9f * i;
+        float& hop = (i % 2 == 0) ? *rightHop : *leftHop;
+        hop = std::fmax(hop, 0.35f * hopAt(t, caught - 0.1f, 0.4f));
+      }
+      break;
+    case 2: {  // dancing side to side in step, hopping in turn
+      const float e = smooth01(t / 0.4f) * smooth01((kPlayFor - t) / 0.4f);
+      *leftDx = *rightDx = 0.1f * std::sin(t * 5.0f) * e;
+      *leftHop = 0.3f * e * std::fmax(0.0f, std::sin(t * 10.0f));
+      *rightHop = 0.3f * e * std::fmax(0.0f, -std::sin(t * 10.0f));
+      break;
+    }
+    default:  // bubbles: a gentle sway, watching them go up
+      *leftDx = 0.03f * std::sin(t * 2.0f);
+      *rightDx = -0.03f * std::sin(t * 2.0f);
+      break;
+  }
+}
+
+void DustyPattern::drawPlayFx(M5Canvas& c, float xl, float xr, float y, float rb) {
+  const float t = playT_, mid = (xl + xr) * 0.5f;
+  const float fade = clamp01((kPlayFor - t) / 0.4f);
+  switch (play_) {
+    case 0:  // hearts rising from the hug
+      if (t < 0.5f) break;
+      for (int i = 0; i < 5; ++i) {
+        const float k = std::fmod((t - 0.5f) * 0.7f + i * 0.2f, 1.0f);
+        dustyprops::heart(c, mid + std::sin(i * 2.1f + t * 2.0f) * rb * 0.35f, y - rb * (0.9f + k * 1.4f),
+                          rb * (0.2f - 0.08f * k), i % 2 ? 0.93f : 0.98f, (1.0f - k) * fade);
+      }
+      break;
+    case 1: {  // a ball thrown back and forth in an arc
+      const int i = std::min(3, std::max(0, static_cast<int>((t - 0.05f) / 0.9f)));
+      const float u = clamp01((t - 0.05f - 0.9f * i) / 0.9f);
+      const float l = xl + rb * 0.55f, r = xr - rb * 0.55f;  // from beside each, not over its face
+      const float from = i % 2 == 0 ? l : r, to = i % 2 == 0 ? r : l;
+      const float x = from + (to - from) * u;
+      const float yy = y - rb * 1.0f - rb * 0.45f * 4.0f * u * (1.0f - u);
+      dustyprops::ball(c, x, yy, rb * 0.24f, t * 8.0f, u > 0.92f ? 0.2f : 0.0f);
+      break;
+    }
+    case 2: {  // notes and coloured lights round the dancers
+      Pixels px = pixelsOf(c);
+      for (int i = 0; i < 8; ++i) {
+        const float a = i * kTwoPi / 8.0f + t * 1.5f;
+        const float h = std::fmod(i * 0.125f + t * 0.2f, 1.0f);
+        const float r = 0.5f + 0.5f * std::cos(kTwoPi * h), g = 0.5f + 0.5f * std::cos(kTwoPi * (h - 0.33f)),
+                    b = 0.5f + 0.5f * std::cos(kTwoPi * (h - 0.67f));
+        const float k = 0.6f * fade * (0.6f + 0.4f * std::sin(t * 10.0f + i));
+        px.glow(mid + std::cos(a) * rb * 2.2f, y - rb * 0.3f + std::sin(a) * rb * 1.1f, rb * 0.14f + 2.0f,
+                {r * k, g * k, b * k});
+      }
+      for (int i = 0; i < 3; ++i) {
+        const float k = std::fmod(t * 0.8f + i / 3.0f, 1.0f);
+        dustyprops::note(c, mid + (i - 1) * rb * 0.7f, y - rb * (0.8f + k * 1.2f), rb * 0.18f,
+                         std::fmod(0.1f + i * 0.3f, 1.0f), (1.0f - k) * fade);
+      }
+      break;
+    }
+    default:  // bubbles drifting up from between them, popping at the top
+      for (int i = 0; i < 6; ++i) {
+        const float u = (t - 0.2f - i * 0.45f) / 1.5f;
+        if (u <= 0.0f || u >= 1.0f) continue;
+        const float bx = mid + std::sin(u * 5.0f + i * 1.7f) * rb * 0.4f + (i % 3 - 1) * rb * 0.3f;
+        const float by = y - rb * 0.3f - u * rb * 2.2f;
+        const float br = rb * (0.18f + 0.07f * (i % 3)) * (0.6f + 0.4f * u);
+        const uint16_t edge = os::hsv(std::fmod(0.5f + u * 0.4f + i * 0.1f, 1.0f), 0.45f, 0.95f);
+        c.drawCircle(I(bx), I(by), I(br), edge);
+        c.drawCircle(I(bx), I(by), I(br) - 1, os::hsv(0.55f, 0.3f, 0.5f));
+        fastdraw::circle(c, bx - br * 0.35f, by - br * 0.35f, br * 0.18f + 0.5f, os::hsv(0.0f, 0.0f, 1.0f));
+      }
+      break;
+  }
+}
+
+void DustyPattern::drawPlayButtons(M5Canvas& c, float cx, float cy, float R, float pulse) {
+  const float r = R * kPlayR, y = cy + R * kPlayRowY;
+  for (int i = 0; i < fx::kPetPlays; ++i) {
+    const float x = cx + (i - 1.5f) * R * kPlayGap;
+    const bool on = play_ == i;
+    const float grow = on ? 1.0f + 0.12f * std::fabs(std::sin(playT_ * 6.0f)) : 1.0f + 0.04f * pulse;
+    const float h = kPlayHue[i];
+    fastdraw::circle(c, x, y, r * grow + 4.0f, os::hsv(h, on ? 0.3f : 0.6f, on ? 1.0f : 0.8f));
+    fastdraw::circle(c, x, y, r * grow, os::hsv(h, 0.65f, 0.3f));
+    const float ir = r * grow;
+    switch (i) {
+      case 0: dustyprops::heart(c, x, y + ir * 0.05f, ir * 0.55f, 0.97f, 1.0f); break;
+      case 1: dustyprops::ball(c, x, y, ir * 0.55f, time_ * (on ? 6.0f : 0.5f), 0.0f); break;
+      case 2:
+        dustyprops::note(c, x - ir * 0.22f, y + ir * 0.05f, ir * 0.42f, 0.78f, 1.0f);
+        dustyprops::note(c, x + ir * 0.3f, y - ir * 0.15f, ir * 0.34f, 0.12f, 1.0f);
+        break;
+      default:
+        for (int b = 0; b < 3; ++b) {
+          const float bx = x + (b - 1) * ir * 0.38f, by = y + (b == 1 ? -ir * 0.28f : ir * 0.2f);
+          const float br = ir * (b == 1 ? 0.32f : 0.24f);
+          c.drawCircle(I(bx), I(by), I(br), os::hsv(0.52f, 0.35f, 1.0f));
+          c.drawCircle(I(bx), I(by), I(br) - 1, os::hsv(0.52f, 0.35f, 0.7f));
+          fastdraw::circle(c, bx - br * 0.35f, by - br * 0.35f, br * 0.2f + 0.5f, os::hsv(0.0f, 0.0f, 1.0f));
+        }
+        break;
+    }
+  }
+}
+
+bool DustyPattern::playTouch(float tx, float ty, float cx, float cy, float R) {
+  if (!playShowing()) return false;
+  const float y = cy + R * kPlayRowY;
+  for (int i = 0; i < fx::kPetPlays; ++i) {
+    const float x = cx + (i - 1.5f) * R * kPlayGap;
+    if (std::hypot(tx - x, ty - y) < R * kPlayGap * 0.55f) {
+      if (play_ < 0 || playT_ > 1.0f) {
+        if (pets_->playTogether(i)) startPlay(i);
+      }
+      return true;
+    }
+  }
+  return false;
+}
+
+// ------------------------------------------------ update 17: disco party ---
+bool DustyPattern::discoShowing() const {
+  return critter.hatched && !critter.asleep && !hosting() && !petAway() && act_ != Act::Game &&
+         act_ != Act::Book && flyT_ < 0.0f;
+}
+
+void DustyPattern::runParty(const FrameInfo& frame) {
+  const float dt = frame.dt;
+  if (party_ && !discoShowing()) party_ = false;
+  // How loud it is, 0 (a quiet room) to 1 (singing right at it, loud music).
+  const float rms = frame.audio.rms();
+  const float db = 20.0f * std::log10(rms + 1e-5f);
+  const float level = clamp01((db + 52.0f) / 30.0f);
+  loud_ += (level - loud_) * std::fmin(1.0f, dt * 8.0f);
+  if (!party_) {
+    discoDrop_ = std::fmax(0.0f, discoDrop_ - dt * 2.0f);
+    singAlong_ = std::fmax(0.0f, singAlong_ - dt * 3.0f);
+    return;
+  }
+  discoDrop_ = std::fmin(1.0f, discoDrop_ + dt * 1.2f);
+  if (beat_.beat()) hop_ = 1.0f;
+  // Voices with no beat: someone is singing, so it sings along.
+  const bool singing = loud_ > 0.3f && sinceBeat_ > 1.2f && !sound::busy();
+  singAlong_ += ((singing ? 1.0f : 0.0f) - singAlong_) * std::fmin(1.0f, dt * 3.0f);
+  partyQuiet_ = (loud_ < 0.12f && sinceBeat_ > 2.0f) ? partyQuiet_ + dt : 0.0f;
+  if (partyQuiet_ > 90.0f) party_ = false;
+  idle_ = 0.0f;
+  hud_ = 0.0f;
+}
+
+void DustyPattern::drawDisco(M5Canvas& c, float cx, float cy, float R, float pulse, bool front) {
+  const float e = smooth01(discoDrop_);
+  const float ballY = cy - R * (1.05f - 0.34f * e) + std::sin(time_ * 1.3f) * R * 0.01f * e;
+  if (!front) {
+    // Spots of coloured light thrown round the room, turning, flashing on the beat.
+    if (e < 0.05f) return;
+    Pixels px = pixelsOf(c);
+    const float flash = 0.6f + 0.6f * pulse;
+    for (int i = 0; i < 18; ++i) {
+      const float a = i * 2.399f + time_ * (0.35f + 0.1f * (i % 3));
+      const float d = R * (0.25f + 0.62f * std::fmod(i * 0.381f, 1.0f));
+      const float x = cx + std::cos(a) * d, y = cy + R * 0.05f + std::sin(a) * d * 0.85f;
+      if (std::hypot(x - cx, y - cy) > R * 0.95f) continue;
+      const float h = std::fmod(i * 0.137f + time_ * 0.04f, 1.0f);
+      const float r = 0.5f + 0.5f * std::cos(kTwoPi * h), g = 0.5f + 0.5f * std::cos(kTwoPi * (h - 0.33f)),
+                  b = 0.5f + 0.5f * std::cos(kTwoPi * (h - 0.67f));
+      const float k = 1.6f * e * flash * (0.7f + 0.3f * std::sin(time_ * 3.0f + i));
+      px.glow(x, y, R * 0.075f + 5.0f * pulse, {r * k, g * k, b * k});
+    }
+    return;
+  }
+  if (!discoShowing() && e < 0.01f) return;
+  // Off: a small disco ball in a bubble at the top, to tap.
+  if (e < 0.99f && discoShowing()) {
+    const float k = 1.0f - e;
+    const float bx = cx, by = cy - R * 0.63f, br = R * 0.085f;
+    fastdraw::circle(c, bx, by, br + 3.0f, os::hsv(0.8f, 0.5f, 0.75f * k));
+    fastdraw::circle(c, bx, by, br, os::hsv(0.75f, 0.5f, 0.25f * k));
+    fastdraw::circle(c, bx, by, br * 0.62f, os::hsv(0.62f, 0.15f, 0.7f * k));
+    for (int j = -1; j <= 1; ++j) {
+      for (int i = -1; i <= 1; ++i) {
+        const bool lit = ((i + j + static_cast<int>(time_ * 3.0f)) & 3) == 0;
+        c.fillRect(I(bx + i * br * 0.36f - br * 0.13f), I(by + j * br * 0.36f - br * 0.13f), I(br * 0.26f) + 1,
+                   I(br * 0.26f) + 1, os::hsv(0.6f + 0.1f * i, lit ? 0.1f : 0.25f, (lit ? 1.0f : 0.55f) * k));
+      }
+    }
+  }
+  if (e < 0.02f) return;
+  // On: it drops down on its string, spinning, glittering.
+  const float r = R * 0.1f;
+  c.drawFastVLine(I(cx), I(cy - R), I(ballY - r - (cy - R)), os::hsv(0.0f, 0.0f, 0.6f));
+  fastdraw::circle(c, cx, ballY, r, os::hsv(0.62f, 0.2f, 0.35f));
+  const float spin = time_ * 1.2f;
+  for (int j = -3; j <= 3; ++j) {
+    const float v = j * 0.27f;
+    const float w = std::sqrt(std::fmax(0.0f, 1.0f - v * v));
+    const int n = 8;
+    for (int k = 0; k < n; ++k) {
+      const float a = (k + 0.5f * (j & 1)) * kTwoPi / n + spin;
+      const float z = std::cos(a);
+      if (z < 0.0f) continue;  // the back of the ball
+      const float x = cx + std::sin(a) * w * r * 0.92f, y = ballY + v * r;
+      const uint32_t hsh = hash(static_cast<uint32_t>((j + 4) * 31 + k * 7 + static_cast<int>(time_ * 6.0f) * 131));
+      const bool glint = (hsh % 9) == 0;
+      const float lv = 0.35f + 0.55f * z + (glint ? 0.4f : 0.0f) + 0.2f * pulse;
+      const float sz = r * 0.2f * (0.5f + 0.5f * z) * w + 1.0f;
+      c.fillRect(I(x - sz * 0.5f), I(y - r * 0.1f), I(sz), I(r * 0.2f), os::hsv(std::fmod(0.55f + hsh % 100 * 0.004f, 1.0f),
+                                                                           glint ? 0.0f : 0.25f, std::fmin(1.0f, lv)));
+    }
+  }
+  if (pulse > 0.4f) {
+    Pixels px = pixelsOf(c);
+    px.glow(cx - r * 0.35f, ballY - r * 0.4f, r * 0.5f * pulse, {0.7f * pulse, 0.7f * pulse, 0.8f * pulse});
+  }
 }
 
 #include "patterns/PawsPaint.inc"

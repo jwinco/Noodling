@@ -11,7 +11,7 @@ namespace {
 // other's packets away.
 constexpr uint8_t kMagic0 = 'K';
 constexpr uint8_t kMagic1 = 'P';
-constexpr uint8_t kVersion = 2;  // 2: update 9's dancing and sheep
+constexpr uint8_t kVersion = 3;  // 2: update 9's dancing and sheep; 3: update 17's games together
 
 void put16(uint8_t*& p, uint16_t v) {
   *p++ = static_cast<uint8_t>(v);
@@ -60,6 +60,8 @@ size_t encodePet(const PetBeacon& b, uint8_t* out, size_t size) {
   put16(p, b.sheep);
   *p++ = b.sheepPhase;
   *p++ = b.sheepSettle;
+  put16(p, b.plays);
+  *p++ = b.play;
   return static_cast<size_t>(p - out);
 }
 
@@ -96,6 +98,8 @@ bool decodePet(const uint8_t* data, size_t size, PetBeacon* b) {
   r.sheep = get16(p);
   r.sheepPhase = *p++;
   r.sheepSettle = *p++;
+  r.plays = get16(p);
+  r.play = *p++;
   *b = r;
   return true;
 }
@@ -112,6 +116,7 @@ void PetLink::forget() {
   friendBumpsKnown_ = false;
   friendBumpAt_ = -99.0f;
   giftsKnown_ = false;
+  playsKnown_ = false;
 }
 
 void PetLink::setMine(Mine m) {
@@ -219,6 +224,14 @@ void PetLink::hear(const uint8_t from[6], int rssi, const PetBeacon& b) {
   } else if (b.gifts != giftsSeen_) {
     giftsSeen_ = b.gifts;
     if (b.giftTo == myHash_) arrived_ = b.gift % kPetStickers;
+  }
+  // A game together, started over there (only counts during a visit).
+  if (!playsKnown_) {
+    playsKnown_ = true;
+    playsSeen_ = b.plays;
+  } else if (b.plays != playsSeen_) {
+    playsSeen_ = b.plays;
+    if (visitOn()) played_ = b.play % kPetPlays;
   }
 
   // My pet, out visiting this watch.
@@ -338,6 +351,25 @@ void PetLink::careForGuest(int kind) {
   sendNow_ = true;
 }
 
+bool PetLink::visitOn() const {
+  return guest_ == Guest::Here || (mine_ == Mine::Away && acked_);
+}
+
+bool PetLink::playTogether(int kind) {
+  if (kind < 0 || kind >= kPetPlays || !visitOn()) return false;
+  ++plays_;
+  play_ = static_cast<uint8_t>(kind);
+  sendNow_ = true;
+  return true;
+}
+
+bool PetLink::togetherStarted(int* kind) {
+  if (played_ < 0) return false;
+  *kind = played_;
+  played_ = -1;
+  return true;
+}
+
 PetBeacon PetLink::beacon(const char* owner, uint8_t stage, uint8_t hue, bool asleep, uint8_t kind) const {
   PetBeacon b;
   b.kind = kind;
@@ -374,6 +406,8 @@ PetBeacon PetLink::beacon(const char* owner, uint8_t stage, uint8_t hue, bool as
   b.sheepPhase = byte(me.sheepPhase);
   const float settle = me.sheepSettle < 0.0f ? 0.0f : (me.sheepSettle > 1.0f ? 1.0f : me.sheepSettle);
   b.sheepSettle = static_cast<uint8_t>(settle * 255.0f);
+  b.plays = plays_;
+  b.play = play_;
   return b;
 }
 

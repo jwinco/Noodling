@@ -136,6 +136,11 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
+- **New in update 17**, with sound: [playing together on a visit](previews/together/playing-at-my-house.mp4)
+  (hug, catch, dance, bubbles, on the host's watch), [the same from the other
+  watch](previews/together/playing-at-their-house.mp4), [disco party with Paws](previews/disco/disco-party.mp4)
+  and [with Dusty](previews/disco/disco-party-dusty.mp4), [swiping the egg open](previews/together/swipe-the-egg.mp4),
+  and [the 16 new backgrounds](previews/backgrounds/kids-backgrounds.png) ([one after another](previews/backgrounds/kids-backgrounds.gif)).
 - **New in update 16, Paws** (Artemis's own pet), with sound:
   [hatching](previews/paws/paws-hatches.mp4), [the baby](previews/paws/paws-baby.mp4),
   [growing up](previews/paws/paws-growing-up.mp4), [grown up](previews/paws/paws-grown-up.mp4),
@@ -367,6 +372,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 14 (21 December 2026) | 25.9% | 35.2% |
 | 15 (21 December 2026) | 25.9% | 35.2% |
 | 16 (21 December 2026) | 25.9% | 48.8% |
+| 17 (21 December 2026) | 25.9% | 61.1% |
 
 ## For builders
 
