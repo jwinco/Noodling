@@ -37,7 +37,7 @@ after every firmware change). On top of them:
 - **Pattern numbers match the Party Puck** (`allPatterns()` in
   `registry.cpp`), so the crew radio means the same on both; numbers not on
   this watch point at Orbits and are in no menu. Keep that when adding:
-  new kid patterns go after 92 (next free: 107).
+  new kid patterns go after 92 (next free: 108).
 - **Bjorn can't read.** Anything he uses needs pictures, colours and sound,
   not words (Dusty's care buttons are an apple, a drop, a note, a moon).
 - Kind, never scary: matching eyes, smiles, no biting, no creepiness.
@@ -464,6 +464,29 @@ the touch fix"), and the Touch check's result screen shows the same line.
 When the owner sends one from a real watch, put it in `kBaseline`
 ({sx, ox, sy, oy}). Still empty as of update 18.
 
+## Update 19: battery
+
+- The crew radio was on all the time (`info_.crewAlerts`, default on).
+  Now Features, "Radio always on" (key "crewAlr2", default off); the radio
+  runs only for `pets_.active()` (pet screen, Sleepy Sheep, visits), crew
+  apps (`usesCrew`), help, lost, leader, potato, `radioFor_`.
+  `Pattern::radioOverride()` forces it either way (Party).
+- `Pattern::calmFrameMs()` (default 16): App uses it once no touch or
+  button for 1 s; Clock and Rest 50 ms, menus `kCalmFrameMs` 50 ms.
+- **Battery test** (107, `BatteryTestPattern`, Settings, tap Battery):
+  `fx/battest.h` (tested): 5 stages of `kBattStageSeconds` 20 min, first
+  2 min not counted, least-squares fit of mV and % every 5 s; charging
+  restarts a stage. `platform::batteryMilliVolts()` (M5PM1 through
+  `M5.Power.getBatteryVoltage`; sim falls 2 mV/s, 3 with radio).
+  `Pattern::brightnessOverride()`: dark stages 0 (40 while a tap shows
+  progress), bright 100. Pet stages draw `allPatterns()[kDustyApp]`. Mic
+  and motion on in every stage. Saved "battTest" ("bt1;i:min x10,mV/h
+  x10,%/h x10,startMv,endMv,startPct,endPct"); phone `parent <PIN>
+  battery` answers `parental battery=<line>`, phone card "Battery test".
+  Parental screen-lock times can still switch it to Rest. Results from a
+  real watch: none yet. To check in the simulator, shorten the stage
+  constants for a run and put them back.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -521,3 +544,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-21 | Update 16: Paws (pictures and rigs, ~860 KB), level water, clearer bedtime apps, "yes" sounds, LED off asleep | 25.9% | 48.8% |
 | 2026-12-21 | Update 17: play together on visits, disco party, egg swipes, 16 kids' backgrounds (~800 KB) | 25.9% | 61.1% |
 | 2026-12-21 | Update 18: read a watch's touch fix, built-in touch fix | 25.9% | 61.1% |
+| 2026-12-21 | Update 19: radio only when needed, calm screens at 20 fps, battery test | 25.9% | 61.2% |

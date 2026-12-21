@@ -37,7 +37,7 @@ constexpr char kWifiOnKey[] = "wifiOn";
 constexpr char kLightKey[] = "light";
 constexpr char kClock24Key[] = "clock24";
 constexpr char kFallKey[] = "fallOn";
-constexpr char kCrewAlertsKey[] = "crewAlr";
+constexpr char kCrewAlertsKey[] = "crewAlr2";  // update 19: new key, so every watch starts with it off
 constexpr char kSaverKey[] = "saver";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
@@ -113,7 +113,7 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.lightTheme = platform::loadSetting(kLightKey, 0) != 0;
   info_.clock24 = platform::loadSetting(kClock24Key, 0) != 0;
   info_.fallAlert = platform::loadSetting(kFallKey, 1) != 0;
-  info_.crewAlerts = platform::loadSetting(kCrewAlertsKey, 1) != 0;
+  info_.crewAlerts = platform::loadSetting(kCrewAlertsKey, 0) != 0;  // off by default since update 19
   info_.batterySaver = platform::loadSetting(kSaverKey, 1) != 0;
   for (int f = 0; f < kFeatureCount; ++f) {
     const bool on = platform::loadSetting(kFeatureKeys[f], kFeatureDefaults[f]) != 0;
@@ -436,10 +436,15 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
     petShook_ = false;
   }
   if (pets_.heartsChanged()) platform::saveSetting(kPetHeartsKey, pets_.hearts());
-  runCrew(dt,
-          crew_.sync() || showing.usesCrew() || info_.crewAlerts || info_.helpOn || info_.lostMode ||
-              crew_.leading() || crew_.potato().playing() || radioFor_ > 0.0f || pets_.active(),
-          name);
+  // Update 19: the radio is the biggest steady drain, so it now runs only
+  // where it is needed (the pet and Sleepy Sheep, the crew apps, help or
+  // lost, a leader or hot potato) unless Features, Crew radio always on is
+  // switched on (off by default since update 19). The battery test can
+  // force it either way.
+  bool radio = crew_.sync() || showing.usesCrew() || info_.crewAlerts || info_.helpOn || info_.lostMode ||
+               crew_.leading() || crew_.potato().playing() || radioFor_ > 0.0f || pets_.active();
+  if (showing.radioOverride() >= 0) radio = showing.radioOverride() == 1;
+  runCrew(dt, radio, name);
   hearCrew(dt);
   runSwarm(dt, patternIndex);
   if (info_.cue != 0) {

@@ -31,6 +31,7 @@ struct PartyInfo;
 //                       "dusty egg" starts again from an egg (update 5),
 //                       "dusty name Sparkle" names it (update 13)
 //   touchreset          undo the Touch check's correction (update 6)
+//   battery             the battery test's results (update 19)
 //   name Bjorn          the child's name: on the clock, and the watch's
 //                       Bluetooth name "Kids Puck Bjorn" (update 15)
 class Parental {

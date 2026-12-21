@@ -396,6 +396,11 @@ int batteryPercent(bool* charging) {
   return level >= 0 && level <= 100 ? level : -1;
 }
 
+int batteryMilliVolts() {
+  const int mv = M5.Power.getBatteryVoltage();
+  return mv > 2500 && mv < 5000 ? mv : 0;
+}
+
 void setFastCharge(bool on) {
   auto& pm1 = M5.Power.M5pm1;
   const auto pin = m5::M5PM1_Class::gpio3;

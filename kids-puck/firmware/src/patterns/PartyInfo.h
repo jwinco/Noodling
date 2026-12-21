@@ -97,7 +97,7 @@ struct PartyInfo {
 
   // Lost and found.
   bool fallAlert = true;           // the fall alert is on (Settings)
-  bool crewAlerts = true;          // the crew radio stays on for messages (Settings)
+  bool crewAlerts = false;         // the crew radio stays on for messages (Settings; off since update 19)
   bool lostMode = false;           // it fell and has lain still: show who to return it to
   float strobe = 0.0f;             // seconds left of strobing to be found
   const char* lostName = "";       // "If lost, return to", from the phone page

@@ -4,6 +4,38 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 19 - 21 December 2026: longer battery, and a battery test
+
+From the owner: "We also need to analyze for what's pushing the battery down
+fastest. Can you estimate or do we need a monitoring code running in the
+background to pull data to work with?" and "build the battery update".
+
+**New**
+- **Battery test** (Settings, then tap Battery, then Start). Charged and
+  unplugged, the watch runs five parts of 20 minutes each (1 hour 40 in
+  all) and times how fast the battery falls in each: screen dark with the
+  radio on, screen dark with it off, bright colours, the pet with the radio
+  on, the pet with it off. At the end it shows about how many hours a full
+  charge would last doing only each one. A tap shows how far it has got;
+  A stops it. Plugging in pauses it (that part starts again once unplugged).
+  The results are saved, and the phone page's new **Battery test** card
+  shows them in a table ("Show the battery test", phone command
+  `parent <PIN> battery`). The watch can read its battery's voltage but not
+  the current, so this is the way to measure it.
+
+**Changed**
+- **The radio is off unless it is needed.** It used to stay on all the
+  time, and it is likely the biggest drain. Now it runs on the pet screen
+  (for visits), in Sleepy Sheep, in the crew apps, and when a watch is lost.
+  Features, "Crew messages" is now **Radio always on**, off on every watch
+  (a new setting, so it starts off even where it was on). Turning it on
+  brings back the old way.
+- **Calm screens draw fewer pictures a second.** The clock, the rest screen
+  and the menus drop from about 60 to 20 frames a second once nobody has
+  touched the watch or pressed a button for a second; a touch brings full
+  speed straight back. The pet, games and light shows are unchanged.
+- Settings, Battery now says "tap for the battery test".
+
 ## Update 18 - 21 December 2026: read a watch's touch fix, and a built-in one for every watch
 
 From the owner: "Is it possible to do the touch check and fix mapping on one

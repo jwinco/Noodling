@@ -35,7 +35,7 @@ class Pattern;
 //   earWarn  ear warnings on or off      silent   no pop-up alerts
 //   bt       Bluetooth on or off         wifiOn   Wi-Fi allowed
 //   light    light theme                 clock24  24-hour clock
-//   fallOn   the fall alert              crewAlr  crew radio always on for alerts
+//   fallOn   the fall alert              crewAlr2 radio always on (off by default, update 19)
 //   saver    battery saver               lost     "if lost": name|phone|email|camp
 //   timers   the timers (fx::TimerList)  tally    water,drinks,given,got,when
 //   bdays    birthdays                   lat lon  where, in millionths of a degree

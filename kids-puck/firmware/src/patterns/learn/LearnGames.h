@@ -118,6 +118,7 @@ class CopyMePattern : public Pattern {
 class RestPattern : public Pattern {
  public:
   const char* name() const override { return "Resting"; }
+  uint32_t calmFrameMs() const override { return 50; }  // update 19
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 

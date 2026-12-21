@@ -136,6 +136,9 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
+- **New in update 19**: the [battery test's start](previews/battery/battery-test-start.png),
+  [a part running](previews/battery/battery-test-running.png) and [its results](previews/battery/battery-test-results-simulator.png)
+  (pretend numbers from the simulator).
 - **New in update 17**, with sound: [playing together on a visit](previews/together/playing-at-my-house.mp4)
   (hug, catch, dance, bubbles, on the host's watch), [the same from the other
   watch](previews/together/playing-at-their-house.mp4), [disco party with Paws](previews/disco/disco-party.mp4)
@@ -374,6 +377,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 16 (21 December 2026) | 25.9% | 48.8% |
 | 17 (21 December 2026) | 25.9% | 61.1% |
 | 18 (21 December 2026) | 25.9% | 61.1% |
+| 19 (21 December 2026) | 25.9% | 61.2% |
 
 ## For builders
 

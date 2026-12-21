@@ -143,6 +143,7 @@ class App {
   int welcomePhase_ = 0;
   bool safeStart_ = false;
   float runningFor_ = 0.0f;  // since start, until the start counts as good
+  float stillFor_ = 0.0f;    // update 19: since the last touch or press, for calm frame rates
   bool startGood_ = false;
   uint32_t speedFrom_ = 0, speedWorst_ = 0;
   int speedFrames_ = 0;

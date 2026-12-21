@@ -26,6 +26,7 @@
 
 namespace {
 constexpr uint32_t kFrameIntervalMs = 16;  // cap at roughly 60 fps
+constexpr uint32_t kCalmFrameMs = 50;      // update 19: menus at rest, 20 fps
 
 // Sound is captured at the rate the watch's audio codec is set up for. It
 // gives patterns frequencies up to 8 kHz.
@@ -496,8 +497,8 @@ void App::fillSettings() {
   if (menuKind_ == kFeatures) {
     auto onOff = [](bool on, const char* what) { return on ? what : "Off"; };
     menu_.setItem(kFeatSync, "Crew sync", party_.sync() ? "On - lights change with the crew" : "Off", 0.45f);
-    menu_.setItem(kFeatCrewAlerts, "Crew messages",
-                  info.crewAlerts ? "On - radio stays on (uses battery)" : "Off - only in crew apps", 0.42f);
+    menu_.setItem(kFeatCrewAlerts, "Radio always on",
+                  info.crewAlerts ? "On - uses much more battery" : "Off - only for the pet and crew apps", 0.42f);
     menu_.setItem(kFeatSwarm, "Swarm cues", onOff(info.swarmCues, "On - join the crew's cues"), 0.13f);
     menu_.setItem(kFeatFollow, "Follow the leader", onOff(info.followLeader, "On - copy the crew's leader"), 0.10f);
     menu_.setItem(kFeatFall, "Fall alert", onOff(info.fallAlert, "On - tells the crew if it falls"), 0.02f);
@@ -564,9 +565,10 @@ void App::fillSettings() {
   std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, static_cast<int>(allCategories().size()));
   menu_.setItem(kRowShowMenu, "Show in menu", text, 0.75f);
   if (info.battery < 0) {
-    std::snprintf(text, sizeof(text), "Unknown");
+    std::snprintf(text, sizeof(text), "Unknown - tap for the battery test");
   } else {
-    std::snprintf(text, sizeof(text), "%d%%%s", info.battery, info.charging ? (info.fastCharging ? " - fast charging" : " - charging") : "");
+    std::snprintf(text, sizeof(text), "%d%%%s - tap for the battery test", info.battery,
+                  info.charging ? (info.fastCharging ? ", fast charging" : ", charging") : "");
   }
   {
     const fx::TouchCal& cal = touchfix::current();
@@ -684,6 +686,10 @@ void App::menuPicked(int row) {
       case kRowTouch:
         category_ = -1;
         selectPattern(kTouchCheckApp, true);
+        return;
+      case kRowBattery:  // update 19: the battery test
+        category_ = -1;
+        selectPattern(kBatteryTestApp, true);
         return;
       case kRowPet:  // update 16: Dusty or Paws (Artemis's own)
         DustyPattern::setCreature(DustyPattern::creature() == 1 ? 0 : 1);
@@ -923,6 +929,9 @@ void App::runPower() {
   if (info.fastCharging && level > kFastChargeBrightness) level = kFastChargeBrightness;
   if (info.strobe > 0.0f) level = 100;
   if (screen_ == Screen::Pattern && pattern_ != nullptr && pattern_->wantsFullBrightness()) level = 100;
+  if (screen_ == Screen::Pattern && pattern_ != nullptr && pattern_->brightnessOverride() >= 0) {
+    level = pattern_->brightnessOverride();  // update 19: the battery test
+  }
   applyBrightness(level);
   if (info.battery >= 0 && info.battery <= 10 && !info.charging) {
     if (!lowWarned_) party_.showAlert("Battery 10%", "Charge me soon", os::hsv(0.0f, 0.9f, 0.8f));
@@ -1352,9 +1361,25 @@ void App::update() {
   }
 #endif
 
+  // Update 19: calm screens draw fewer frames while nobody is touching the
+  // watch, to save battery. A touch or a button brings back full speed at
+  // once, and it stays a second after, so drags and presses feel the same.
+  uint32_t interval = kFrameIntervalMs;
+  if (input.touching || input.buttonA || input.buttonB) {
+    stillFor_ = 0.0f;
+  } else {
+    stillFor_ += dt;
+  }
+  if (stillFor_ > 1.0f) {
+    if (screen_ == Screen::Pattern) {
+      interval = pattern_->calmFrameMs();
+    } else if (screen_ == Screen::Menu) {
+      interval = kCalmFrameMs;
+    }
+  }
   const uint32_t spent = platform::millis() - now;
   logSpeed(now, spent);
-  platform::delay(spent < kFrameIntervalMs ? kFrameIntervalMs - spent : 1);
+  platform::delay(spent < interval ? interval - spent : 1);
 }
 
 // Every 5 seconds, the serial log (the Chrome loader's "Logs & Console")

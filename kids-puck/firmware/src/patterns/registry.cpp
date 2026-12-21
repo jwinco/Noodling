@@ -12,6 +12,7 @@
 #include "patterns/ClockPattern.h"
 #include "patterns/DanceScorePattern.h"
 #include "patterns/TouchCheckPattern.h"
+#include "patterns/BatteryTestPattern.h"
 #include "patterns/DiscoBallPattern.h"
 #include "patterns/FireworksPattern.h"
 #include "patterns/GoldenSpiralPattern.h"
@@ -121,6 +122,7 @@ const std::vector<Pattern*>& allPatterns() {
   static LiquidLightPattern& liquidLight = made<LiquidLightPattern>();
   static FireflyJarPattern& fireflyJar = made<FireflyJarPattern>();
   static KoiPondPattern& koiPond = made<KoiPondPattern>();
+  static BatteryTestPattern& batteryTest = made<BatteryTestPattern>();
   Pattern* const none = &orbits;  // a number not on this watch
 
   static const std::vector<Pattern*> patterns = {
@@ -141,6 +143,7 @@ const std::vector<Pattern*>& allPatterns() {
       &sleepySheep,                                                                                    // 98 (update 7)
       &brushTeeth, &fishTank,                                                                          // 99-100 (update 11)
       &snowmanGlobe, &holly, &candle, &liquidLight, &fireflyJar, &koiPond,                             // 101-106 (update 12)
+      &batteryTest,                                                                                    // 107 (update 19)
   };
   return patterns;
 }
@@ -166,8 +169,8 @@ size_t crewPatternId(size_t local) {
   // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Dusty; Kids Puck: 93 the
   // rest screen, 94 to 96 the learning games, 97 the Touch check, 98 Sleepy Sheep and 99 Brush Teeth, sent as the Clock; 100 Fish Tank as Fireflies;
   // update 12, from the Party Puck: 101 Snowman Globe as Tumble, 102 Holly as Light Strand,
-  // 103 Candle as Yule Log, 104 Liquid Light as Plasma, 105 Firefly Jar as Fireflies, 106 Koi Pond as Star Field.
-  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 36, 36, 36, 36, 36, 36, 36, 53, 7, 62, 60, 1, 53, 5};
+  // 103 Candle as Yule Log, 104 Liquid Light as Plasma, 105 Firefly Jar as Fireflies, 106 Koi Pond as Star Field; 107 the battery test as the Clock.
+  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 36, 36, 36, 36, 36, 36, 36, 53, 7, 62, 60, 1, 53, 5, 36};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;

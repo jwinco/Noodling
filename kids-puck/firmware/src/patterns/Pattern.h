@@ -94,6 +94,17 @@ class Pattern {
   // whatever the brightness setting, as for a flashlight.
   virtual bool wantsFullBrightness() const { return false; }
 
+  // Update 19, for the battery test: a brightness 0 to 100 to use whatever
+  // the setting, or -1 for the setting; and the crew radio forced on (1) or
+  // off (0), or -1 to leave it to the usual rules.
+  virtual int brightnessOverride() const { return -1; }
+  virtual int radioOverride() const { return -1; }
+
+  // Update 19: how many milliseconds a frame may take while nobody is
+  // touching the watch or pressing a button. 16 is about 60 frames a
+  // second; calm screens like the Clock ask for fewer, to save battery.
+  virtual uint32_t calmFrameMs() const { return 16; }
+
   // Whether this is a Name pattern. Derive from NamePattern rather than
   // overriding this.
   virtual bool usesName() const { return false; }

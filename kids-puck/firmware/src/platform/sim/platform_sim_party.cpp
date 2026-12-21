@@ -436,6 +436,15 @@ int batteryPercent(bool* charging) {
   return drained < 75 ? 80 - drained : 5;
 }
 
+int batteryMilliVolts() {
+  static uint32_t last = millis();
+  static double mv = 4100.0;
+  const uint32_t now = millis();
+  mv -= (now - last) * 0.001 * (crewOn ? 3.0 : 2.0);
+  last = now;
+  return mv > 3300.0 ? static_cast<int>(mv) : 3300;
+}
+
 void setFastCharge(bool on) { logf("charge current %s (pretend)", on ? "425 mA (fast)" : "185 mA"); }
 
 }  // namespace platform

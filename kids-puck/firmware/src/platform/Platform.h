@@ -252,6 +252,12 @@ bool clockNow(int64_t* utcSeconds);
 //           power chip M5Unified 0.2.29 may not know.
 //   sim:    a pretend battery slowly running down from 80%.
 int batteryPercent(bool* charging);
+// The battery's voltage in millivolts, or 0 if it can't be read (update 19,
+// for the battery test).
+//   device: M5Unified's M5.Power.getBatteryVoltage(). Untested on a watch.
+//   sim:    a pretend battery falling 2 mV a second from 4100 mV, faster
+//           with the crew radio on, so the battery test has something to show.
+int batteryMilliVolts();
 // Fast charge (update 13, from the Party Puck's update 58): 425 mA in place
 // of the normal 185 mA. Party asks for it only while charging, below 80%,
 // with Features, Fast charge on.

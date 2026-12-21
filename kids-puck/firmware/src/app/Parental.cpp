@@ -7,6 +7,7 @@
 #include <cstring>
 
 #include "app/TouchFix.h"
+#include "patterns/BatteryTestPattern.h"
 #include "patterns/DustyPattern.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/registry.h"
@@ -192,6 +193,12 @@ void Parental::obey(char* text, const PartyInfo& info) {
     char line[96], code[64];
     fx::touchCalEncode(touchfix::current(), code, sizeof(code));
     std::snprintf(line, sizeof(line), "parental touch=%s|own=%d", code, touchfix::ownFix() ? 1 : 0);
+    platform::phoneWrite(line);
+  } else if (std::strcmp(what, "battery") == 0) {
+    // Update 19: the battery test's results (Settings, Battery).
+    char line[240], saved[200];
+    BatteryTestPattern::savedLine(saved, sizeof(saved));
+    std::snprintf(line, sizeof(line), "parental battery=%s", saved);
     platform::phoneWrite(line);
   } else if (std::strcmp(what, "dusty") == 0) {
     // Update 5: Dusty's grown-ups controls, moved here from the watch.
