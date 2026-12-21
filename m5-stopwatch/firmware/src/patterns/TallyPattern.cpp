@@ -28,6 +28,7 @@ void TallyPattern::begin(int width, int height) {
   (void)height;
   beat_.reset();
   touches_.reset();
+  touches_.longPressIsTap = false;  // a hold does something here (update 56)
 }
 
 void TallyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {

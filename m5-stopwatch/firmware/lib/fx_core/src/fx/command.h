@@ -15,7 +15,7 @@
 //   sets Fri 21:30 A @ B|Sat 1:00 C    the festival's set times, '|' between sets
 //   flight WN 1234          the flight to follow into Boise; "flight" alone for any
 //   wifi MyPhone|password   the network to look up flights through
-//   ears 120                the ear guard's calibration in dB
+//   ears 98                 the ear guard's calibration in dB (98 by default since update 56)
 //   plane SWA1234 43.7 -116.4 9000 250 -1500 225 0
 //                           a flight's position looked up by the phone, so the
 //                           watch needs no Wi-Fi: call sign, latitude,
@@ -35,12 +35,16 @@
 //                           hue from 0 to 255 ("swarm colour 170"); the
 //                           Santa Rampage's hohoho, snowstorm, sleigh,
 //                           spell and a word number ("swarm spell 1" for
-//                           RAMPAGE), rudolph and naughty with any number
+//                           RAMPAGE), rudolph and naughty with any number;
+//                           the DJ booth's "swarm show 126" (every crew
+//                           watch opens show 126) and "swarm dj 10" (a live
+//                           command, fx::DjCommand)
 //   lockcode ABBA           the lost lock's unlock code: 4 to 8 presses of A and
 //                           B (fx/lock.h); "lockcode" alone clears it
 //   unlock                  unlocks a locked watch
 //   autolock 30             party mode: lock after this many minutes still
 //                           with no phone; 0 for never
+//   touchreset              undo the Settings Touch check's fix (update 56)
 //   status                  ask the watch how it is set up
 #pragma once
 
@@ -76,6 +80,8 @@ enum class CommandType {
   LockCode,
   Unlock,
   AutoLock,
+  BtName,
+  TouchReset,  // update 56
 };
 
 struct Command {
@@ -84,7 +90,7 @@ struct Command {
                           // (minutes), Where (latitude in millionths of a degree), Swarm (the hue),
                           // AutoLock (minutes)
   long long number2 = 0;  // Time: minutes ahead of UTC; Where: longitude in millionths
-  const char* text = "";  // what follows the word, for those that take words
+  const char* text = "";  // what follows the word, for those that take words (BtName: "" for the default)
   const char* text2 = ""; // Wifi: the password
 };
 

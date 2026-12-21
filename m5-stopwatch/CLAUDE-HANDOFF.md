@@ -1,6 +1,6 @@
 # Claude edition: handoff notes for ChatGPT
 
-Updated 2026-12-11 (Boise). Claude develops `m5-stopwatch/` on `main`;
+Updated 2026-12-19 (Boise). Claude develops `m5-stopwatch/` on `main`;
 ChatGPT develops `m5-stopwatch-gpt/` on `gpt-party-puck`. Neither edits the
 other's folder or branch, and nothing is merged automatically: the owner
 picks what crosses over. Everything here is built on Justin Belcher's
@@ -9,6 +9,131 @@ Stopwatch firmware (MIT); keep his credit and history.
 Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUDE-DEVLOG.md),
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
+
+## Update 58: Fast charge (19 December 2026)
+
+- Features, Fast charge ("fFast", off). `fx/fastcharge.h` (tested): fast
+  only while the settled charging signal (10 s) is on and the battery is
+  under 80%; unknown percent stays gentle. `platform::setFastCharge` drives
+  the M5PM1's GPIO3 (CHG_PROG) low for 425 mA, input with no pull for
+  185 mA, per M5Stack's StopWatch page; M5Unified 0.2.29 has no call for
+  it. `PartyInfo::fastCharging` caps brightness at 40% in `App::runPower`.
+
+## Update 57: Turntable, DJ commands over every show (19 December 2026)
+
+- Pattern 133 Turntable (`src/patterns/dj/TurntablePattern`, a `DjShow`,
+  3 scenes: black vinyl with glowing played grooves, coloured vinyl with
+  band rings, CDJ-style jog). Per-pixel record from byte radius and angle
+  tables (members, PSRAM), label as an `M5Canvas` sprite rotated with
+  `pushRotateZoom`. Steady 33 1/3 spin. Crew radio 2 (Disco Ball).
+- `src/app/DjOverlay`: when a DJ command arrives (`PartyInfo::djCount`) and
+  the show doesn't obey DJ commands itself (`Pattern::obeysDj()`, true for
+  `DjShow`), App draws it over the show: drop flash and rings, 3 s strobe,
+  breakdown (every other pixel off until the next command or show change),
+  colour rings at the edge.
+- Phone DJ card: more shows to send with the Show cue (13), including
+  Celeste's 114 to 122 and party picks.
+- Each DJ card button shows the show's picture from one strip,
+  `web/phone/dj-shows.jpg`, made by `tools/make-dj-thumbs.py` from the
+  preview GIFs (its order must match the buttons' offsets; rerun it when
+  shows on the card change).
+
+## Update 56: name on the clock, touch fix, ear guard 98 (19 December 2026)
+
+- The clock shows the watch's Bluetooth name under the battery
+  (`PartyInfo::puckName`, copied in `Party::makeDeviceName`; switch
+  "Name on clock", key "fName").
+- Touch, copied from the Kids Puck's update 6 (its owner found taps near
+  the bottom edge hard to land on real watches): `fx/touchfix.h` (tested:
+  `TouchSmoother` bridges 0.07 s drop-outs and keeps the landing point
+  until the finger moves 18 px; `TouchCal`, a per-axis scale and shift
+  saved as "touchCal" by `src/app/TouchFix`), applied to every touch in
+  `App::update`. `os::Touches` allows 48 px of wobble (was 24) and counts a
+  long press as a tap unless `longPressIsTap` is false (Timers, Tally,
+  Bounce Sesh, Naughty Dares, Gizmoth). Menu drags start at 20 px. Gizmoth's
+  buttons reach 0.32 R off the pet, and a slow press on one presses it.
+- Pattern 132 Touch check (`TouchCheckPattern`, Settings opens it, in no
+  menu, not in the visualizers build). Crew radio sends it as 36, the Clock.
+  Phone command `touchreset`.
+- `fx::EarGuard::kDefaultCalibration` is 98 (was 120): the owner's phone
+  meter matched 98 on a real watch. If you use the same microphone level
+  maths, 98 is the measured number.
+
+## Update 55: Devin's Fun Meter (18 December 2026)
+
+Pattern 131, Devin Throngard's Fun Meter (deeveaux/Stopwatch, PartyPack,
+2663414), class `DevinFunMeterPattern` in `src/patterns/partypack/`; logic
+`fx/fun_signals` (laugh, beat, move heuristics) and `fx/fun_meter` (three
+modes), tests unchanged. New `Pattern::audioBlock(seconds, audio)`, called
+by `App::hear` for every full 256-sample (16 ms) block. Art is a 474 KB
+RGB565 array (`DevinFunMeterArt.cpp`, from `tools/rgb565_to_cpp.py`). Crew
+radio sends it as 43. Every full build, Party group after 43.
+
+## Update 54: DJ booth and five shows (17 December 2026)
+
+New patterns 126 N2N, 127 Rampage DJ, 128 Santa Strip (`src/patterns/dj/`,
+a `DjShow` base on `RampageShow`: scenes, colours, drop, strobe and calm),
+129 Hello My Name Is (a `NamePattern`, every full build) and 130 Radiance
+(Molly's edition only; a stand-in elsewhere). Crew radio sends them as 14,
+76, 76, 12 and 22. Two new cues, `fx::Cue` 13 Show (the hue byte is the
+pattern number to open, so it carries our own numbers, not shared ones)
+and 14 Dj (the hue byte is a `fx::DjCommand`: scenes 0 to 5, drop 10,
+strobe 11, calm 12, colours 20 to 27). `kRampageCueLast` is 12;
+`isRampageCue()` and `isDjCue()` say which is which. Features, DJ booth
+("fDJ", on). The phone's DJ Booth card sends `swarm show N` and `swarm dj
+N`. Candle caches its wax body; Holly's leaves are in 2 x 2; art shows
+open with a polynomial arctangent and skip the square root where the flow
+doesn't need it.
+
+## Update 53: three light shows, battery timer, port off (17 December 2026)
+
+New patterns 123 Liquid Light (`fx/slosh.h`: a spring-follow surface angle
+plus a 48-column wave), 124 Firefly Jar (`fx/jar.h`: phase clocks pulled to
+every other kick, Kuramoto-like) and 125 Koi Pond (`fx/koi.h`: steady-speed
+koi with chained spines). Crew radio sends them as 1, 53 and 5. Battery
+timer `fx/battrun.h` (10 s settle against charge-signal flicker; saved as
+"battRun" only on unplug and plug-in). `platform::setPortPower` and Features,
+Port power ("fPort", off); the device switches `M5.Power.setExtOutput(false)`
+right after `M5.begin()` in every build.
+
+## Update 52: simpler menus (16 December 2026)
+
+Menus only; no pattern or crew-radio change. `Category` (registry.h) has
+`parent`, `folder` and `all`. The home menu lists entries with no parent,
+Settings always last. "Light Shows" is a folder; inside it "All Light
+Shows" (`all`, filled from its sibling groups, minus hidden ones) and the
+merged groups: Beat Shows (9 to 15, 0 to 8), Living Art (83 to 91, 96 to
+107), Holiday Lights (TAP: Seasonal Lights), Just for Fun (plus Gate B14),
+Dragon Piggy. Other merges: Swarm into Crew, Party Games and Festival into
+Party, Utilities into Tools (with Boise Arrivals). Menus no longer wrap.
+Hidden groups are saved under new keys ("hideCats5", "hideCatsM2",
+"hideCatsT2"), so everyone starts with all shown.
+
+## Update 51: Molly's own Meditate (16 December 2026)
+
+Molly's edition only: app 38 is `MollyMeditatePattern` (friends and TAP
+keep `MeditatePattern`). 1 to 60 minutes over her Background living art
+glowing 60 times a minute (calm `ArtRecipe` with `pulseEvery` 1.0), a ring
+of the time left, 13 prompts (`fx::meditationPrompt`), tap to pause, 2 s
+hold to finish early, a synthesized singing bowl at start and end
+(`fx::renderBowl`: four beating partials, 16 kHz 8-bit; switch "Meditation
+bell", key `fBell`), and a saved log of streak, best and minutes
+(`fx/meditation.h`, save key "meditate", line `M1 lastDay streak best
+totalSeconds sittings`). No crew-radio change: 38 is shared and sent as 38.
+
+## Update 50: Gizmoth's big buttons, Bluetooth names, Turn off (12 December 2026)
+
+Gizmoth (92) took the Kids Puck's care buttons and props: four round
+picture buttons always showing in an arc (`kButtonAngle`, reach 0.26 R),
+need rings in place of the top meters, and props painted per pixel in
+`src/patterns/GizmothProps.*` (snack bitten away, glass drained, ball,
+quilt, moon, sun, hearts). Its save line is unchanged. Settings has a
+Gizmoth page (`DustyPattern::describe/nextStage/fillUp/newEgg`) and Turn
+off (`platform::powerOff`). The Bluetooth name is `fx::bluetoothName`:
+prefix, then the name from the phone (`btname <text>`, key "btName"), else
+the typed name if not "Name", else four hex digits of the Wi-Fi MAC;
+`platform::phoneRename` changes it live. Nothing here touches the crew
+radio.
 
 ## Update 49: TAP's Seasonal group and guide (11 December 2026)
 

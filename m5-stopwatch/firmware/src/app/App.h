@@ -1,11 +1,14 @@
 #pragma once
 
+#include <vector>
+
 #include <M5GFX.h>
 
 #include <cstddef>
 #include <cstdint>
 
 #include "app/BrightnessScreen.h"
+#include "app/DjOverlay.h"
 #include "app/NameEditScreen.h"
 #include "app/Party.h"
 #include "fx/audio.h"
@@ -13,6 +16,7 @@
 #include "fx/button.h"
 #include "fx/name.h"
 #include "fx/tap.h"
+#include "fx/touchfix.h"
 #include "os/MenuScreen.h"
 #include "os/Welcome.h"
 #include "patterns/Pattern.h"
@@ -136,6 +140,7 @@ class App {
   int speedFrames_ = 0;
 
   M5Canvas canvas_;
+  fx::TouchSmoother touchSmooth_;  // update 56
   fx::Button buttonA_;
   fx::Button buttonB_;
   Screen screen_ = Screen::Pattern;
@@ -147,15 +152,28 @@ class App {
   char name_[fx::kMaxNameLength + 1] = "";  // set in begin(); never empty after it
 #ifndef TOTEM_VISUALIZERS_ONLY
   Party party_;
+  DjOverlay dj_;  // the DJ booth over shows that aren't DJ shows (update 57)
 #endif
   MenuScreen menu_;
   int menuKind_ = 0;           // which list the menu shows (App.cpp)
+  bool eggArmed_ = false;      // Settings, Gizmoth: New egg tapped once
+  bool offArmed_ = false;      // Settings: Turn off tapped once
   int category_ = -1;          // the category the app showing was opened from
   int hiddenCats_ = 0;         // menu groups hidden from home (Settings, Show in menu), a bit each
   int homeCats_[32] = {};      // the categories home lists, in order
   int homeCount_ = 0;
+  int folder_ = -1;            // the folder open (Light Shows), update 52
+  int folderCats_[32] = {};    // the groups that folder lists, in order
+  int folderCount_ = 0;
+  int showCats_[32] = {};      // Show in menu's rows: the groups and folders
+  int showCount_ = 0;
+  std::vector<size_t> allShown_;  // All Light Shows less the hidden groups
   bool hidden(int category) const;
   int homeRowOf(int category) const;
+  int folderRowOf(int category) const;
+  const std::vector<size_t>& appsOf(int category) const;
+  void rebuildAllShown();
+  void openGroup(int category);
   bool brightnessFromMenu_ = false;
   bool startLast_ = false;     // start on the last app instead of the Clock
   fx::TapDetector clockTap_;   // taps on the Clock
@@ -168,7 +186,8 @@ class App {
   bool lowWarned_ = false;     // the 10% battery warning has shown
   fx::Vec3 gravity_ = {0.0f, 1.0f, 0.0f};  // the motion sensor's last reading
   fx::AudioAnalyzer audio_;
-  bool listening_ = false;     // the microphone is running
+  bool listening_ = false;
+  size_t audioFill_ = 0;  // samples in the current 16 ms block (audioBlock)     // the microphone is running
   bool micMissing_ = false;    // the pattern wants it, but it would not start
   Pattern* pattern_ = nullptr;
   size_t index_ = 0;

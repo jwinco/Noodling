@@ -7,6 +7,7 @@
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <esp_mac.h>
+#include <esp_sleep.h>
 #include <esp_now.h>
 #include <esp_wifi.h>
 #include <freertos/FreeRTOS.h>
@@ -312,6 +313,26 @@ void phoneStop() {
   phoneUp = false;
 }
 
+void phoneRename(const char* deviceName) {
+  if (!NimBLEDevice::isInitialized()) return;
+  NimBLEDevice::setDeviceName(deviceName);
+  NimBLEAdvertising* adv = NimBLEDevice::getAdvertising();
+  const bool wasOn = adv->isAdvertising();
+  if (wasOn) adv->stop();
+  adv->setName(deviceName);
+  // While a phone is connected the watch doesn't advertise; it starts again
+  // with the new name once the phone lets go.
+  if (wasOn) adv->start();
+}
+
+void powerOff() {
+  M5.Display.sleep();
+  M5.Power.powerOff();
+  // If that didn't cut the power on this watch, the deepest sleep there is,
+  // with nothing set to wake it: a press of the power button starts it again.
+  esp_deep_sleep_start();
+}
+
 bool phoneConnected() { return phoneUp; }
 
 size_t phoneRead(char* data, size_t size) {
@@ -424,6 +445,26 @@ int batteryPercent(bool* charging) {
   *charging = M5.Power.isCharging() == m5::Power_Class::is_charging_t::is_charging;
   const int level = M5.Power.getBatteryLevel();
   return level >= 0 && level <= 100 ? level : -1;
+}
+
+void setPortPower(bool on) {
+  M5.Power.setExtOutput(on);
+  logf("port 5V %s", on ? "on" : "off");
+}
+
+void setFastCharge(bool on) {
+  auto& pm1 = M5.Power.M5pm1;
+  const auto pin = m5::M5PM1_Class::gpio3;
+  pm1.setGPIOFunction(pin, m5::M5PM1_Class::gpio);
+  if (on) {
+    pm1.setGPIODrive(pin, m5::M5PM1_Class::push_pull);
+    pm1.setGPIOOutput(pin, false);
+    pm1.setGPIOMode(pin, m5::M5PM1_Class::output);
+  } else {
+    pm1.setGPIOMode(pin, m5::M5PM1_Class::input);
+    pm1.setGPIOPull(pin, m5::M5PM1_Class::pull_none);
+  }
+  logf("charge current %s", on ? "425 mA (fast)" : "185 mA");
 }
 
 }  // namespace platform

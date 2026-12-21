@@ -78,6 +78,14 @@ struct PartyInfo {
   // The watch itself, for the clock face, the menus and Settings.
   int battery = -1;                // percent, -1 if unknown
   bool charging = false;
+  // The battery timer (update 53, Settings, Battery).
+  int64_t batteryRun = 0;          // seconds off the charger, 0 while charging
+  bool batteryRunFromStart = false;  // timing since the watch started, not since unplugged
+  int64_t lastBatteryRun = 0;      // the last full run, off the charger to back on; 0 = none yet
+  int lastBatteryUsed = 0;         // percent used in it
+  bool portPower = false;          // the accessory (Grove) port's 5 V (update 53, Features)
+  bool fastCharge = false;         // Features, Fast charge (update 58): allowed
+  bool fastCharging = false;       // charging at 425 mA right now (screen dimmed to keep it cool)
   bool phoneOn = true;             // Bluetooth on, so the phone page can connect
   bool phoneConnected = false;
   bool wifiAllowed = true;         // Boise Arrivals may use Wi-Fi
@@ -137,10 +145,19 @@ struct PartyInfo {
   bool lostLock = true;            // lost mode locks the watch, once a code is set
   bool autoLock = false;           // party mode: lock when left still with no phone
   bool rampageCues = true;         // play the Santa Rampage cues (Ho Ho Ho, Snowstorm, ...)
+  bool djBooth = true;             // follow the DJ booth (update 54): show changes and live commands
+  int djCommand = -1;              // the DJ's newest live command (fx::DjCommand), -1 for none yet
+  uint32_t djCount = 0;            // goes up by one with each new command, so a show can spot it
   bool mistletoe = true;           // the Mistletoe app may drop mistletoe on two close Pucks
   bool spicyDares = true;          // Naughty Dares deals the spicy deck too
   bool newYearPopUp = true;        // the New Year countdown and cheer over every screen
   bool petSounds = true;           // Gizmoth chirps through the speaker (not while Silent)
+  bool meditationBell = true;      // Molly's Meditate rings a bowl (update 51; not while Silent)
+  // The watch's own name on the clock (update 56, the owner: "so it's easy to
+  // see whose is whose"): its Bluetooth name, as phones list it ("Puck Molly",
+  // or "Puck 3F7A" until a name is set).
+  bool nameOnClock = true;
+  char puckName[32] = "";
 
   // New Year's Eve (fx/newyear.h), once the time is known.
   int newYearYear = 0;             // the year coming, or just come

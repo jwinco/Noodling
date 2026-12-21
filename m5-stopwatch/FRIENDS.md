@@ -30,11 +30,12 @@ guide's second page shows the latest.
   [the M5Stack store](https://shop.m5stack.com/products/m5stack-stopwatch-dev-kit-esp32-s3)
   ([M5Stack's page and photos](https://docs.m5stack.com/en/core/StopWatch)).
   DigiKey, Mouser and OpenELAB sell it too.
-- To wear it: a **3D-printed base** and two big **neodymium magnets** (N45,
-  2 inches across, 1/8 inch thick). The print files, shopping list and steps
-  are in [hardware/](hardware/): one magnet goes under the watch in the base,
-  the other in a printed cup inside your shirt or jacket, and they hold each
-  other through the cloth.
+- To wear it: **Justin's 3D-printed backer**, two **neodymium magnets**
+  (N52, 1.26 inches across, 1/8 inch thick) and two M2 screws about 2 mm
+  longer than the watch's own. The print file, shopping list and steps are
+  in [hardware/](hardware/): the backer screws onto the back of the watch
+  with one magnet in its pocket, the other magnet goes inside your shirt or
+  jacket, and they hold each other through the cloth.
 - A **USB-C cable that carries data**. Some cables only charge.
 - A **computer** with Chrome or Edge, just once, to put the patterns on.
 - Your **phone**, for the remote. On an iPhone, install the free **Bluefy**
@@ -309,11 +310,12 @@ buttons is the safer key.
 ## Look after yourself
 
 - **Ear Guard** shows how loud it is and how much of tonight's safe sound
-  dose you've used. To make its numbers right and switch on its
-  "earplugs?" warnings, calibrate it once: put a sound-meter phone app (such
-  as NIOSH SLM) next to the watch on Ear Guard with music playing, compare
-  the two, and type the corrected number on the phone page (the page
-  explains). Until then the numbers are a rough guess and it won't warn you.
+  dose you've used. It starts set to 98, which matched a phone's sound
+  meter on a real watch. Its "earplugs?" warnings start off: turn them on in
+  Settings, Features, Ear warnings, or on the phone page. To check your own
+  watch, put a sound-meter phone app (such as NIOSH SLM) next to it on Ear
+  Guard with music playing, compare the two, and type the corrected number
+  on the phone page (the page explains).
 - **Dance Score** counts how hard you've danced since the watch was turned
   on, whatever pattern is showing.
 

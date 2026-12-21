@@ -17,12 +17,13 @@ namespace fx {
 // time, so 100 dB uses it up in 15 minutes. A dose of 1 is 100%.
 //
 // The microphone hears digital levels, not decibels: `calibration` is what to
-// add to its level (in dB below full scale) to get dB of sound. The default is
-// a typical value for this kind of microphone, not one measured on the watch,
-// so the numbers are rough until it is checked against a sound meter.
+// add to its level (in dB below full scale) to get dB of sound. The default,
+// 98 since update 56, is what the owner found matched a sound meter on their
+// phone, on their real watch (December 2026; it was 120, a guess). Each watch
+// can still be set against a meter on the phone page.
 class EarGuard {
  public:
-  static constexpr float kDefaultCalibration = 120.0f;
+  static constexpr float kDefaultCalibration = 98.0f;
 
   explicit EarGuard(float calibration = kDefaultCalibration) : calibration_(calibration) {}
 

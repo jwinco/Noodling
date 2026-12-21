@@ -74,6 +74,12 @@ class Pattern {
   // Whether the pattern wants the microphone on while it is showing.
   virtual bool usesAudio() const { return false; }
 
+  // Optional fixed-duration audio updates for patterns that detect short
+  // sounds (Devin's Fun Meter, update 55, from his PartyPack branch). Called
+  // on the app thread for every complete 16 ms block, zero or more times
+  // before render().
+  virtual void audioBlock(float, const fx::AudioAnalyzer&) {}
+
   // Whether the pattern wants the motion sensor read while it is showing.
   virtual bool usesMotion() const { return false; }
 
@@ -97,6 +103,10 @@ class Pattern {
   // Whether this is a Name pattern. Derive from NamePattern rather than
   // overriding this.
   virtual bool usesName() const { return false; }
+
+  // Whether the pattern acts on the DJ booth's live commands itself (the DJ
+  // shows). For every other show App draws them on top (DjOverlay).
+  virtual bool obeysDj() const { return false; }
 
   // Called each time the pattern becomes active. Reset animation state here.
   virtual void begin(int width, int height) {

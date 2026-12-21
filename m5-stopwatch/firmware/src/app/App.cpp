@@ -1,5 +1,9 @@
 #include "app/App.h"
 
+#include "app/TouchFix.h"
+#include "patterns/DustyPattern.h"
+
+#include "fx/battrun.h"
 #include "fx/beat.h"
 
 #include <cstdarg>
@@ -41,50 +45,49 @@ constexpr char kNameKey[] = "name";
 // Totem OS: start on the last app rather than the Clock, and which it was.
 constexpr char kStartLastKey[] = "startLast";
 constexpr char kLastAppKey[] = "lastApp";
-// The menu groups hidden from home, one bit each. Update 44 made two
-// lists: Molly's edition puts For Molly first, everyone else's has none, so
-// each moves the update 43 bits ("hideCats3", For Molly the 6th group) its
-// own way and keeps them under its own name.
+// The menu groups hidden from home, one bit each. Update 52 regrouped the
+// menus, so the bits start afresh under new names (everything shown).
 #if defined(TOTEM_MOLLY)
-constexpr char kHiddenKey[] = "hideCatsM";
+constexpr char kHiddenKey[] = "hideCatsM3";  // update 54: DJ Booth added
 #elif defined(TOTEM_TAP)
-constexpr char kHiddenKey[] = "hideCatsT";  // TAP's groups differ (update 48); nothing older to move
+constexpr char kHiddenKey[] = "hideCatsT2";
 #else
-constexpr char kHiddenKey[] = "hideCats4";
+constexpr char kHiddenKey[] = "hideCats6";  // update 54: DJ Booth added
 #endif
-constexpr char kUpdate43HiddenKey[] = "hideCats3";
-constexpr int kUpdate43MollyCategory = 5;
-// Update 42 put Holiday first, so the bits saved under "hideCats2" all move
-// up one place, and update 43 added Gallery after Living Art. Before update 36 they were kept under "hideCats", with
-// ChatGPT's Takes as the 7th group (bit 6); it left the menu then, so the
-// bits after it moved down one place.
-constexpr char kPreviousHiddenKey[] = "hideCats2";
-constexpr char kOldHiddenKey[] = "hideCats";
-constexpr int kRemovedCategory = 6;
-constexpr int kGalleryCategory = 7;  // update 43, after Living Art
 
 // Holding A and B together this long asks the crew for help, or cancels it.
 constexpr float kHelpHold = 2.0f;
 
 // The battery saver dims to this below kLowBattery percent.
 constexpr int kSaverBrightness = 30;
+constexpr int kFastChargeBrightness = 40;  // the most while fast charging (update 58)
 constexpr int kLowBattery = 20;
 
 // The menu's lists, and the rows of Settings.
-enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu, kBeatMenu };
+enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu, kBeatMenu, kPetMenu, kFolderMenu };
 enum SettingRow {
   kRowBrightness, kRowBeat, kRowTheme, kRowBackdrop,
 #ifdef TOTEM_MOLLY
   kRowPalette,
 #endif
   kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
-  kRowFeatures, kRowShowMenu, kRowBattery, kRowAbout, kSettingRows
+  kRowFeatures, kRowShowMenu, kRowPet, kRowTouch, kRowBattery, kRowAbout, kRowTurnOff, kSettingRows
 };
+// Settings, Gizmoth (update 50): its stage, a fill-up and a new egg, for
+// after the watch has been wiped or to skip ahead.
+enum PetRow { kPetStage, kPetFill, kPetEgg, kPetRows };
 // Settings, Features: everything that can be switched off, in case someone
 // doesn't like it or it misbehaves.
 enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
-  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatPetSounds, kFeatEggs, kFeatureRows
+  kFeatSaver, kFeatFast, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatPetSounds,
+#ifdef TOTEM_MOLLY
+  kFeatBell,  // Molly's Meditate (update 51)
+#endif
+  kFeatPort,  // the accessory port's 5 V (update 53)
+  kFeatDj,    // the DJ booth (update 54)
+  kFeatName,  // the watch's name on the clock (update 56)
+  kFeatEggs, kFeatureRows
 };
 // Settings, Beat: how the light shows find the kick drum (update 39).
 enum BeatRow { kBeatSensitivity, kBeatDeepBass, kBeatKeepTime, kBeatRows };
@@ -133,37 +136,8 @@ bool App::begin() {
 #else
   party_.begin(name_, 0);
   startLast_ = platform::loadSetting(kStartLastKey, 0) != 0;
-  hiddenCats_ = platform::loadSetting(kHiddenKey, -1);
-#ifdef TOTEM_TAP
-  if (hiddenCats_ < 0) hiddenCats_ = 0;
-#endif
-  if (hiddenCats_ < 0) {
-    // Not saved by this update yet: start from update 43's bits, made from
-    // older ones if need be, then move For Molly's.
-    int bits = platform::loadSetting(kUpdate43HiddenKey, -1);
-    if (bits < 0) {
-      int previous = platform::loadSetting(kPreviousHiddenKey, -1);
-      if (previous < 0) {
-        const int old = platform::loadSetting(kOldHiddenKey, 0);
-        const int below = old & ((1 << kRemovedCategory) - 1);
-        previous = below | ((old >> (kRemovedCategory + 1)) << kRemovedCategory);
-      }
-      bits = previous << 1;  // Holiday, now first, starts shown
-      // Gallery (update 43) came in as the 8th group, after Living Art.
-      bits = (bits & ((1 << kGalleryCategory) - 1)) | ((bits >> kGalleryCategory) << (kGalleryCategory + 1));
-    }
-    // Update 44: For Molly's bit comes out, and in her edition goes first.
-    const int m = kUpdate43MollyCategory;
-    const int mollyBit = (bits >> m) & 1;
-    bits = (bits & ((1 << m) - 1)) | ((bits >> (m + 1)) << m);
-#ifdef TOTEM_MOLLY
-    bits = (bits << 1) | mollyBit;
-#else
-    (void)mollyBit;
-#endif
-    hiddenCats_ = bits;
-    platform::saveSetting(kHiddenKey, hiddenCats_);
-  }
+  hiddenCats_ = platform::loadSetting(kHiddenKey, 0);
+  rebuildAllShown();
   const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));
   selectPattern(startLast_ && last >= 0 && static_cast<size_t>(last) < allPatterns().size()
                     ? static_cast<size_t>(last) : kClockApp);
@@ -329,7 +303,7 @@ void App::selectPattern(size_t index, bool byHand) {
   // Opened from elsewhere (the phone, the crew): its own category.
   bool inCategory = false;
   if (category_ >= 0) {
-    for (size_t app : allCategories()[category_].apps) inCategory = inCategory || app == index_;
+    for (size_t app : appsOf(category_)) inCategory = inCategory || app == index_;
   }
   if (!inCategory) category_ = categoryOf(index_);
   if (screen_ == Screen::Menu) screen_ = Screen::Pattern;
@@ -368,7 +342,8 @@ void App::stepApp(int step) {
     selectPattern(index_ + count + step, true);
     return;
   }
-  const std::vector<size_t>& apps = allCategories()[category_].apps;
+  const std::vector<size_t>& apps = appsOf(category_);
+  if (apps.empty()) return;
   size_t at = 0;
   for (size_t i = 0; i < apps.size(); ++i) {
     if (apps[i] == index_) at = i;
@@ -377,15 +352,16 @@ void App::stepApp(int step) {
 }
 
 void App::openMenu(int kind, int highlight) {
+  platform::logf("menu %d, row %d", kind, highlight);
   screen_ = Screen::Menu;
   menuKind_ = kind;
   setListening(false);
   const auto& categories = allCategories();
   if (kind == kHome) {
-    // The Clock, the categories not hidden, then Settings.
+    // The Clock, the groups and folders not hidden, then Settings, last.
     homeCount_ = 0;
     for (size_t i = 0; i < categories.size(); ++i) {
-      if (!hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
+      if (categories[i].parent < 0 && !hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
     }
     const int count = homeCount_ + 2;
     menu_.open(PARTY_PUCK_HOME_TITLE, count, highlight < count ? highlight : count - 1);
@@ -395,6 +371,17 @@ void App::openMenu(int kind, int highlight) {
       menu_.setItem(r + 1, c.name, c.blurb, c.hue);
     }
     menu_.setItem(count - 1, "Settings", "Light, sound, features", 0.0f);
+  } else if (kind == kFolderMenu) {
+    // A folder's groups not hidden (Light Shows: All Light Shows first).
+    folderCount_ = 0;
+    for (size_t i = 0; i < categories.size(); ++i) {
+      if (categories[i].parent == folder_ && !hidden(static_cast<int>(i))) folderCats_[folderCount_++] = static_cast<int>(i);
+    }
+    menu_.open(categories[folder_].name, folderCount_, highlight);
+    for (int r = 0; r < folderCount_; ++r) {
+      const Category& c = categories[folderCats_[r]];
+      menu_.setItem(r, c.name, c.blurb, c.hue);
+    }
   } else if (kind == kCategoryMenu) {
     const Category& c = categories[category_];
     menu_.open(c.name, static_cast<int>(c.apps.size()), highlight);
@@ -408,10 +395,20 @@ void App::openMenu(int kind, int highlight) {
   } else if (kind == kBeatMenu) {
     menu_.open("Beat", kBeatRows, highlight);
     fillSettings();
+  } else if (kind == kPetMenu) {
+    eggArmed_ = false;
+    menu_.open("Gizmoth", kPetRows, highlight);
+    fillSettings();
   } else if (kind == kShowMenu) {
-    menu_.open("Show in menu", static_cast<int>(categories.size()), highlight);
+    // Every group and folder but All Light Shows, which shows what the rest do.
+    showCount_ = 0;
+    for (size_t i = 0; i < categories.size(); ++i) {
+      if (!categories[i].all) showCats_[showCount_++] = static_cast<int>(i);
+    }
+    menu_.open("Show in menu", showCount_, highlight);
     fillSettings();
   } else {
+    offArmed_ = false;
     menu_.open("Settings", kSettingRows, highlight);
     fillSettings();
   }
@@ -419,13 +416,72 @@ void App::openMenu(int kind, int highlight) {
 
 bool App::hidden(int category) const { return (hiddenCats_ >> category) & 1; }
 
-// The home menu's row for a category: 1 + its place among those shown, or
-// the first row if it is hidden.
+// The home menu's row for a group, or for the folder it is in: 1 + its
+// place among those shown, or the first row if it is hidden.
 int App::homeRowOf(int category) const {
-  for (int r = 0; r < homeCount_; ++r) {
-    if (homeCats_[r] == category) return r + 1;
+  if (category >= 0 && allCategories()[category].parent >= 0) category = allCategories()[category].parent;
+  int r = 0;
+  const auto& categories = allCategories();
+  for (size_t i = 0; i < categories.size(); ++i) {
+    if (categories[i].parent >= 0 || hidden(static_cast<int>(i))) continue;
+    ++r;
+    if (static_cast<int>(i) == category) return r;
   }
   return 1;
+}
+
+// The row a group has in its folder's menu.
+int App::folderRowOf(int category) const {
+  const auto& categories = allCategories();
+  if (category < 0) return 0;
+  int r = 0;
+  for (size_t i = 0; i < categories.size(); ++i) {
+    if (categories[i].parent != categories[category].parent || hidden(static_cast<int>(i))) continue;
+    if (static_cast<int>(i) == category) return r;
+    ++r;
+  }
+  return 0;
+}
+
+const std::vector<size_t>& App::appsOf(int category) const {
+  const Category& c = allCategories()[category];
+  return c.all ? allShown_ : c.apps;
+}
+
+// All Light Shows without the groups hidden in Show in menu, so hiding
+// Holiday Lights after Christmas takes them out of it too.
+void App::rebuildAllShown() {
+  const auto& categories = allCategories();
+  allShown_.clear();
+  for (size_t i = 0; i < categories.size(); ++i) {
+    if (!categories[i].all) continue;
+    for (size_t g = 0; g < categories.size(); ++g) {
+      const bool inFolder = categories[g].parent == categories[i].parent && !categories[g].all;
+#ifdef TOTEM_MOLLY
+      const bool hers = g == 0;  // For Molly, first in her All Light Shows
+#else
+      const bool hers = false;
+#endif
+      if ((inFolder || hers) && !hidden(static_cast<int>(g)))
+        allShown_.insert(allShown_.end(), categories[g].apps.begin(), categories[g].apps.end());
+    }
+    break;
+  }
+  if (allShown_.empty()) allShown_.push_back(kClockApp);
+}
+
+// Opens a group from a menu: its list, or straight into its show when it
+// has one, or All Light Shows (too long for a list), where B and A step.
+void App::openGroup(int category) {
+  category_ = category;
+  const std::vector<size_t>& apps = appsOf(category);
+  if (allCategories()[category].all || apps.size() == 1) {
+    size_t pick = apps[0];
+    for (size_t a : apps) pick = a == index_ ? a : pick;  // carry on from the show showing
+    selectPattern(pick, true);
+  } else {
+    openMenu(kCategoryMenu, 0);
+  }
 }
 
 // Writes Settings' rows as things stand now.
@@ -443,9 +499,15 @@ void App::fillSettings() {
     menu_.setItem(kFeatFall, "Fall alert", onOff(info.fallAlert, "On - tells the crew if it falls"), 0.02f);
     menu_.setItem(kFeatLost, "Lost screen", onOff(info.lostScreen, "On - shows If Lost after a fall"), 0.08f);
     menu_.setItem(kFeatEars, "Ear warnings",
-                  !party_.earCalibrated() ? "Set up on the phone page" : (info.earAlerts ? "On" : "Off"), 0.58f);
+                  info.earAlerts ? "On - \"earplugs?\" when it's loud"
+                                 : (party_.earCalibrated() ? "Off" : "Off - set for 98, as a phone reads"), 0.58f);
     menu_.setItem(kFeatWater, "Water reminder", onOff(info.waterReminder, "On - every hour"), 0.55f);
     menu_.setItem(kFeatSaver, "Battery saver", onOff(info.batterySaver, "On - dims below 20%"), 0.36f);
+    menu_.setItem(kFeatFast, "Fast charge",
+                  info.fastCharging ? "On - fast charging now"
+                  : info.fastCharge ? "On - faster to 80%, dims while charging"
+                                    : "Off - normal, gentlest on the battery",
+                  0.30f);
     menu_.setItem(kFeatTorch, "Flashlight shortcut", onOff(info.flashlightKey, "On - hold A on the clock"), 0.16f);
     menu_.setItem(kFeatLock, "Lost lock",
                   !info.lostLock ? "Off" : (info.lockCodeSet ? "On - locks until your code" : "On - set a code on the phone"),
@@ -457,6 +519,13 @@ void App::fillSettings() {
     menu_.setItem(kFeatSpicy, "Spicy dares", info.spicyDares ? "On - naughty deck in" : "Off - mild dares only", 0.94f);
     menu_.setItem(kFeatNewYear, "New Year countdown", onOff(info.newYearPopUp, "On - every " PUCK_WORD " at midnight"), 0.13f);
     menu_.setItem(kFeatPetSounds, "Pet sounds", onOff(info.petSounds, "On - Gizmoth chirps (not when Silent)"), 0.30f);
+#ifdef TOTEM_MOLLY
+    menu_.setItem(kFeatBell, "Meditation bell", onOff(info.meditationBell, "On - a bowl rings (not when Silent)"), 0.80f);
+#endif
+    menu_.setItem(kFeatPort, "Port power", info.portPower ? "On - for an add-on (uses battery)" : "Off - nothing plugged in",
+                  0.58f);
+    menu_.setItem(kFeatDj, "DJ booth", onOff(info.djBooth, "On - the DJ can change shows"), 0.88f);
+    menu_.setItem(kFeatName, "Name on clock", onOff(info.nameOnClock, "On - see whose watch it is"), 0.60f);
     menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
     return;
   }
@@ -469,11 +538,24 @@ void App::fillSettings() {
     menu_.setItem(kBeatKeepTime, "Keep time", info.keepTime ? "On - fills missed kicks" : "Off - normal", 0.50f);
     return;
   }
+  if (menuKind_ == kPetMenu) {
+    DustyPattern::describe(text, sizeof(text));
+    menu_.setItem(kPetStage, "Stage", text, 0.80f);
+    menu_.setItem(kPetFill, "Fill up", "Food, water, fun and rest all full", 0.33f);
+    menu_.setItem(kPetEgg, "New egg", eggArmed_ ? "Tap again to start over" : "Start again from an egg", 0.0f);
+    return;
+  }
   if (menuKind_ == kShowMenu) {
     const auto& categories = allCategories();
-    for (size_t i = 0; i < categories.size(); ++i) {
-      menu_.setItem(static_cast<int>(i), categories[i].name, hidden(static_cast<int>(i)) ? "Hidden" : "Shown",
-                    categories[i].hue);
+    for (int r = 0; r < showCount_; ++r) {
+      const Category& c = categories[showCats_[r]];
+      const bool off = hidden(showCats_[r]);
+      if (c.parent >= 0) {
+        std::snprintf(text, sizeof(text), "%s - in %s", off ? "Hidden" : "Shown", categories[c.parent].name);
+      } else {
+        std::snprintf(text, sizeof(text), "%s", off ? "Hidden" : "Shown");
+      }
+      menu_.setItem(r, c.name, text, c.hue);
     }
     return;
   }
@@ -493,8 +575,13 @@ void App::fillSettings() {
   menu_.setItem(kRowPalette, "Colours", text, os::kPalettes[info.palette].hue);
 #endif
   menu_.setItem(kRowSilent, "Silent", info.silent ? "On - no pop-ups or cues" : "Off - crew calls pop up", 0.95f);
-  menu_.setItem(kRowBluetooth, "Bluetooth",
-                !info.phoneOn ? "Off" : (info.phoneConnected ? "On - phone connected" : "On - waiting for phone"), 0.60f);
+  if (!info.phoneOn) {
+    std::snprintf(text, sizeof(text), "Off");
+  } else {
+    // Its name, so you know which one to pick on the phone (update 50).
+    std::snprintf(text, sizeof(text), "%s - %s", party_.bluetoothName(), info.phoneConnected ? "connected" : "on");
+  }
+  menu_.setItem(kRowBluetooth, "Bluetooth", text, 0.60f);
   char network[40];
   party_.wifiName(network, sizeof(network));
   if (!info.wifiAllowed) {
@@ -509,13 +596,43 @@ void App::fillSettings() {
   menu_.setItem(kRowStart, "Start with", startLast_ ? "The last app" : "The Clock", 0.30f);
   menu_.setItem(kRowFeatures, "Features", "Turn things on and off", 0.13f);
   int shown = 0;
-  for (size_t i = 0; i < allCategories().size(); ++i) shown += hidden(static_cast<int>(i)) ? 0 : 1;
-  std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, static_cast<int>(allCategories().size()));
+  int groups = 0;
+  for (size_t i = 0; i < allCategories().size(); ++i) {
+    if (allCategories()[i].all) continue;
+    ++groups;
+    shown += hidden(static_cast<int>(i)) ? 0 : 1;
+  }
+  std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, groups);
   menu_.setItem(kRowShowMenu, "Show in menu", text, 0.75f);
+  menu_.setItem(kRowPet, "Gizmoth", "Its stage, fill up, a new egg", 0.82f);
+  {
+    // Update 56 (from the Kids Puck): tap five dots to fix where taps land.
+    const fx::TouchCal& cal = touchfix::current();
+    const bool fixed = cal.sx != 1.0f || cal.sy != 1.0f || cal.ox != 0.0f || cal.oy != 0.0f;
+    menu_.setItem(kRowTouch, "Touch check", fixed ? "Fixed - tap to check again" : "Tap the dots to fix taps", 0.50f);
+  }
+  menu_.setItem(kRowTurnOff, "Turn off", offArmed_ ? "Tap again to turn off" : "Tap twice to turn off",
+                0.02f);
   if (info.battery < 0) {
     std::snprintf(text, sizeof(text), "Unknown");
   } else {
-    std::snprintf(text, sizeof(text), "%d%%%s", info.battery, info.charging ? " - charging" : "");
+    // The battery timer (update 53): how long since it came off the
+    // charger, or while charging how long the last full run lasted.
+    char run[16];
+    if (info.charging) {
+      if (info.lastBatteryRun > 0) {
+        fx::formatRunTime(info.lastBatteryRun, run, sizeof(run));
+        std::snprintf(text, sizeof(text), "%d%% - charging, last run %s", info.battery, run);
+      } else {
+        std::snprintf(text, sizeof(text), info.fastCharging ? "%d%% - fast charging" : "%d%% - charging", info.battery);
+      }
+    } else if (info.batteryRun > 0) {
+      fx::formatRunTime(info.batteryRun, run, sizeof(run));
+      std::snprintf(text, sizeof(text), info.batteryRunFromStart ? "%d%% - on for %s" : "%d%% - %s off charger",
+                    info.battery, run);
+    } else {
+      std::snprintf(text, sizeof(text), "%d%%", info.battery);
+    }
   }
   menu_.setItem(kRowBattery, "Battery", text, 0.33f);
 #ifdef TOTEM_MOLLY
@@ -537,13 +654,20 @@ void App::showSettings() {
 }
 
 // A category with only one app has no menu of its own: back to home.
+// So does All Light Shows, which goes back to the Light Shows folder.
 void App::showCategory() {
   if (!ready_) return;
-  if (category_ < 0 || allCategories()[category_].apps.size() < 2) {
+  if (category_ >= 0 && (allCategories()[category_].all || appsOf(category_).size() < 2) &&
+      allCategories()[category_].parent >= 0) {
+    folder_ = allCategories()[category_].parent;
+    openMenu(kFolderMenu, folderRowOf(category_));
+    return;
+  }
+  if (category_ < 0 || appsOf(category_).size() < 2) {
     openMenu(kHome, category_ >= 0 ? homeRowOf(category_) : 0);
     return;
   }
-  const std::vector<size_t>& apps = allCategories()[category_].apps;
+  const std::vector<size_t>& apps = appsOf(category_);
   int at = 0;
   for (size_t i = 0; i < apps.size(); ++i) {
     if (apps[i] == index_) at = static_cast<int>(i);
@@ -560,15 +684,18 @@ void App::menuPicked(int row) {
     } else if (row == homeCount_ + 1) {
       openMenu(kSettings, 0);
     } else {
-      category_ = homeCats_[row - 1];
-      if (categories[category_].apps.size() == 1) {
-        selectPattern(categories[category_].apps[0], true);
+      const int picked = homeCats_[row - 1];
+      if (categories[picked].folder) {
+        folder_ = picked;
+        openMenu(kFolderMenu, 0);
       } else {
-        openMenu(kCategoryMenu, 0);
+        openGroup(picked);
       }
     }
+  } else if (menuKind_ == kFolderMenu) {
+    openGroup(folderCats_[row]);
   } else if (menuKind_ == kCategoryMenu) {
-    selectPattern(categories[category_].apps[row], true);
+    selectPattern(appsOf(category_)[row], true);
   } else if (menuKind_ == kFeatures) {
     PartyInfo& info = party_.info();
     switch (row) {
@@ -580,10 +707,13 @@ void App::menuPicked(int row) {
       case kFeatFall: party_.setFallAlert(!info.fallAlert); break;
       case kFeatLost: party_.setFeature(Party::Feature::LostScreen, !info.lostScreen); break;
       case kFeatEars:
-        if (party_.earCalibrated()) party_.setEarAlerts(!info.earAlerts);
+        // Update 56: 98 matched a phone's meter, so warnings can go on
+        // without setting it on the phone page first.
+        party_.setEarAlerts(!info.earAlerts);
         break;
       case kFeatWater: party_.setFeature(Party::Feature::WaterReminder, !info.waterReminder); break;
       case kFeatSaver: party_.setBatterySaver(!info.batterySaver); break;
+      case kFeatFast: party_.setFeature(Party::Feature::FastCharge, !info.fastCharge); break;
       case kFeatTorch: party_.setFeature(Party::Feature::FlashlightKey, !info.flashlightKey); break;
       case kFeatLock: party_.setFeature(Party::Feature::LostLock, !info.lostLock); break;
       case kFeatAuto: party_.setFeature(Party::Feature::AutoLock, !info.autoLock); break;
@@ -592,6 +722,12 @@ void App::menuPicked(int row) {
       case kFeatSpicy: party_.setFeature(Party::Feature::SpicyDares, !info.spicyDares); break;
       case kFeatNewYear: party_.setFeature(Party::Feature::NewYear, !info.newYearPopUp); break;
       case kFeatPetSounds: party_.setFeature(Party::Feature::PetSounds, !info.petSounds); break;
+#ifdef TOTEM_MOLLY
+      case kFeatBell: party_.setFeature(Party::Feature::MeditationBell, !info.meditationBell); break;
+#endif
+      case kFeatPort: party_.setFeature(Party::Feature::PortPower, !info.portPower); break;
+      case kFeatDj: party_.setFeature(Party::Feature::DjBooth, !info.djBooth); break;
+      case kFeatName: party_.setFeature(Party::Feature::NameOnClock, !info.nameOnClock); break;
       case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
       default: break;
     }
@@ -605,12 +741,30 @@ void App::menuPicked(int row) {
       default: break;
     }
     fillSettings();
+  } else if (menuKind_ == kPetMenu) {
+    switch (row) {
+      case kPetStage: DustyPattern::nextStage(); break;
+      case kPetFill: DustyPattern::fillUp(); break;
+      case kPetEgg:
+        if (eggArmed_) {
+          DustyPattern::newEgg();
+          eggArmed_ = false;
+        } else {
+          eggArmed_ = true;
+        }
+        break;
+      default: break;
+    }
+    if (row != kPetEgg) eggArmed_ = false;
+    fillSettings();
   } else if (menuKind_ == kShowMenu) {
-    hiddenCats_ ^= 1 << row;
+    hiddenCats_ ^= 1 << showCats_[row];
     platform::saveSetting(kHiddenKey, hiddenCats_);
+    rebuildAllShown();
     fillSettings();
   } else {
     PartyInfo& info = party_.info();
+    if (row != kRowTurnOff) offArmed_ = false;
     switch (row) {
       case kRowBrightness:
         brightnessFromMenu_ = true;
@@ -629,6 +783,20 @@ void App::menuPicked(int row) {
       case kRowFeatures: openMenu(kFeatures, 0); return;
       case kRowBeat: openMenu(kBeatMenu, 0); return;
       case kRowShowMenu: openMenu(kShowMenu, 0); return;
+      case kRowPet: openMenu(kPetMenu, 0); return;
+      case kRowTouch:
+        category_ = -1;
+        selectPattern(kTouchCheckApp, true);
+        return;
+      case kRowTurnOff:
+        if (offArmed_) {
+          // Saved settings are already saved; the pet saves itself now.
+          platform::logf("turning off");
+          platform::powerOff();
+        }
+        offArmed_ = true;
+        fillSettings();
+        return;
       case kRowStart:
         startLast_ = !startLast_;
         platform::saveSetting(kStartLastKey, startLast_ ? 1 : 0);
@@ -640,7 +808,8 @@ void App::menuPicked(int row) {
   }
 }
 
-// Hold A: Settings and a category go back to home, home to the Clock.
+// Hold A: back one level. A group goes back to its folder (Light Shows) or
+// home, a folder and Settings to home, home to the Clock.
 void App::menuBack() {
   if (menuKind_ == kHome) {
     category_ = -1;
@@ -653,6 +822,13 @@ void App::menuBack() {
     openMenu(kSettings, kRowShowMenu);
   } else if (menuKind_ == kBeatMenu) {
     openMenu(kSettings, kRowBeat);
+  } else if (menuKind_ == kPetMenu) {
+    openMenu(kSettings, kRowPet);
+  } else if (menuKind_ == kFolderMenu) {
+    openMenu(kHome, homeRowOf(folder_));
+  } else if (category_ >= 0 && allCategories()[category_].parent >= 0) {
+    folder_ = allCategories()[category_].parent;  // a group in a folder: back to the folder
+    openMenu(kFolderMenu, folderRowOf(category_));
   } else {
     openMenu(kHome, homeRowOf(category_));
   }
@@ -703,6 +879,7 @@ void App::runParty(float dt) {
 void App::setListening(bool wanted) {
   if (wanted && !listening_) {
     audio_.reset(kAudioSampleRate);
+    audioFill_ = 0;
     listening_ = platform::micStart(kAudioSampleRate);
     platform::logf(listening_ ? "microphone on" : "microphone would not start");
   } else if (!wanted && listening_) {
@@ -720,7 +897,23 @@ void App::hear() {
   for (int i = 0; i < kAudioChunksPerFrame; ++i) {
     const size_t count = platform::micRead(samples, kAudioChunk);
     if (count == 0) break;
-    audio_.push(samples, count);
+    // A read can return a partial block. Keep the analyzer current for all
+    // patterns and hand every complete 16 ms block to the pattern (Devin's
+    // change from his PartyPack branch, update 55).
+    size_t offset = 0;
+    while (offset < count) {
+      const size_t space = kAudioChunk - audioFill_;
+      const size_t take = count - offset < space ? count - offset : space;
+      audio_.push(samples + offset, take);
+      offset += take;
+      audioFill_ += take;
+      if (audioFill_ == kAudioChunk) {
+        if (pattern_ != nullptr) {
+          pattern_->audioBlock(static_cast<float>(kAudioChunk) / kAudioSampleRate, audio_);
+        }
+        audioFill_ = 0;
+      }
+    }
   }
 }
 
@@ -791,6 +984,9 @@ void App::setName(const char* name) {
   std::memcpy(name_, cleaned, sizeof(name_));
   platform::saveText(kNameKey, name_);
   platform::logf("name saved: %s", name_);
+#ifndef TOTEM_VISUALIZERS_ONLY
+  party_.nameChanged(name_);  // the Bluetooth name may follow it
+#endif
 
   // A Name pattern starts again, to show the new name from the beginning.
   if (pattern_ != nullptr && pattern_->usesName()) pattern_->begin(canvas_.width(), canvas_.height());
@@ -813,6 +1009,9 @@ void App::runPower() {
   int level = savedBrightness_;
   const bool low = info.battery >= 0 && info.battery < kLowBattery && !info.charging;
   if (info.batterySaver && low && level > kSaverBrightness) level = kSaverBrightness;
+  // Fast charge (update 58): a dimmer screen keeps the watch cooler while it
+  // charges at 425 mA.
+  if (info.fastCharging && level > kFastChargeBrightness) level = kFastChargeBrightness;
   if (info.strobe > 0.0f) level = 100;
   if (screen_ == Screen::Pattern && pattern_ != nullptr && pattern_->wantsFullBrightness()) level = 100;
   applyBrightness(level);
@@ -870,7 +1069,8 @@ void App::drawSwarmCue() {
   const PartyInfo& info = party_.info();
   if (info.cue == 0) return;
   const fx::Cue cue = static_cast<fx::Cue>(info.cue);
-  if (info.cue > fx::kBasicCueCount) {  // the Santa Rampage's cues draw themselves
+  if (fx::isDjCue(info.cue)) return;  // the DJ booth's draw nothing
+  if (fx::isRampageCue(info.cue)) {  // the Santa Rampage's cues draw themselves
     rampage::drawCue(canvas_, info);
     return;
   }
@@ -955,7 +1155,13 @@ void App::update() {
   }
   fx::ButtonEvent a = buttonA_.update(dt, input.buttonA);
   fx::ButtonEvent b = buttonB_.update(dt, input.buttonB);
-  TouchInfo touch = {input.touching, input.touchX, input.touchY};
+  // Update 56 (from the Kids Puck): one press stays one press when the chip
+  // loses the finger for a moment (it does near the bottom edge), a wobble
+  // isn't a drag, and the Touch check's correction moves the point where it
+  // belongs.
+  touchSmooth_.update(dt, input.touching, input.touchX, input.touchY);
+  TouchInfo touch = {touchSmooth_.down(), touchSmooth_.x(), touchSmooth_.y()};
+  fx::touchCalApply(touchfix::current(), canvas_.width(), &touch.x, &touch.y);
   int captured = 0;  // a press handed to an app that takes them: 1 for B, -1 for A
 
 #ifndef TOTEM_VISUALIZERS_ONLY
@@ -1134,6 +1340,12 @@ void App::update() {
       } else {
         const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
         drawBackdrop(info);
+        // Keep Settings' battery row (charge and the battery timer) current.
+        static uint32_t settingsFilledAt = 0;
+        if (menuKind_ == kSettings && now - settingsFilledAt > 5000) {
+          settingsFilledAt = now;
+          fillSettings();
+        }
         menu_.render(canvas_, os::themeFor(party_.info()), party_.info());
       }
       party_.drawAlerts(canvas_);
@@ -1160,6 +1372,7 @@ void App::update() {
       }
       party_.afterFrame();
       drawHotDogRain(now);
+      if (!lost) dj_.draw(canvas_, party_.info(), pattern_, dt);
       if (!lost) drawSwarmCue();
       if (!lost) drawNewYear();
       party_.drawAlerts(canvas_);

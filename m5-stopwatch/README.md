@@ -8,28 +8,30 @@ party tools for friends who all have these watches.
 Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch)
 (MIT licence). Everything here stands on his work; see [Credits](#credits).
 
-![The Party Puck: the watch in its printed magnet base](hardware/renders/party-puck-hero.png)
+![The Party Puck: the watch on its printed magnet backer](hardware/renders/party-puck-hero.png)
 
 **The device:** an M5Stack StopWatch (about US$45, 52 mm across, 15.5 mm
-thick, 39 g) in a 3D-printed base with a 2 inch neodymium magnet under it; a
-second magnet inside your shirt or jacket holds it on through the cloth. [hardware/](hardware/) has the links to buy
-the watch, M5Stack's photos and size drawing, renderings of the finished
-Puck, and the print files for the base.
+thick, 39 g) with Justin Belcher's 3D-printed backer screwed on, a 1.26 inch
+neodymium magnet in its pocket; a second magnet inside your shirt or jacket
+holds it on through the cloth. [hardware/](hardware/) has the links to buy
+the watch and the magnets, M5Stack's photos and size drawing, renderings of
+the finished Puck, and Justin's print file with the steps.
 
-**For friends:** the illustrated guide, [Party-Puck-Guide.pdf](Party-Puck-Guide.pdf),
+**For friends:** the illustrated guide, [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/latest/download/Party-Puck-Guide.pdf),
 covers every feature with screenshots and how to set it up.
 
 **What's new:** [CHANGELOG.md](CHANGELOG.md) lists every update (new, changed, fixed),
-and [guide-history/](guide-history/) keeps the guide as it was at each one.
+and the [Releases page](https://github.com/jwinco/Noodling/releases) keeps the guides and
+Windows simulators as they were at each one (see [guide-history/](guide-history/)).
 
 ## Pick what you need
 
 | You want | Go to | Download for Windows | Put on the watch |
 |---|---|---|---|
-| **Just the visualizers**: beat-reactive light shows, nothing else | [Visualizers only](#visualizers-only) | [Stopwatch-Visualizers-Windows.zip](windows-simulator/Stopwatch-Visualizers-Windows.zip) | Installer, "Install the visualizers" |
-| **The B14 friend build** (the full Party Puck): clock, menus, settings, apps, light shows and party tools | [B14 friend build](#b14-friend-build-the-full-party-puck) | [Stopwatch-Simulator-Windows.zip](windows-simulator/Stopwatch-Simulator-Windows.zip) | Installer, "Install the B14 friend build" |
+| **Just the visualizers**: beat-reactive light shows, nothing else | [Visualizers only](#visualizers-only) | [Stopwatch-Visualizers-Windows.zip](https://github.com/jwinco/Noodling/releases/latest/download/Stopwatch-Visualizers-Windows.zip) | Installer, "Install the visualizers" |
+| **The B14 friend build** (the full Party Puck): clock, menus, settings, apps, light shows and party tools | [B14 friend build](#b14-friend-build-the-full-party-puck) | [Stopwatch-Simulator-Windows.zip](https://github.com/jwinco/Noodling/releases/latest/download/Stopwatch-Simulator-Windows.zip) | Installer, "Install the B14 friend build" |
 | **TAP**: the full build for another group of friends, all TAP, without the Boise and Celeste parts | [TAP](#tap) | (none yet) | Its own page, /tap/ on the friends' website |
-| **Molly's own edition**: the full build plus her shows, colours and living art backgrounds | [Molly's edition](#mollys-edition) | [Molly-Puck-Simulator-Windows.zip](windows-simulator/Molly-Puck-Simulator-Windows.zip) | Her own page, /molly/ on the friends' website |
+| **Molly's own edition**: the full build plus her shows, colours and living art backgrounds | [Molly's edition](#mollys-edition) | [Molly-Puck-Simulator-Windows.zip](https://github.com/jwinco/Noodling/releases/latest/download/Molly-Puck-Simulator-Windows.zip) | Her own page, /molly/ on the friends' website |
 | **To build or change it** | [For builders](#for-builders) | | `pio run -e stopwatch -t upload` |
 
 The installer is the friends' website (see [the guide for friends](FRIENDS.md)):
@@ -78,6 +80,7 @@ Gate B14 is the inside joke: partying at gate B14 in Boise airport.
 | 27 | [Banana](previews/just-for-fun/27-banana.gif) | A banana bouncing on a turning pink sunburst. Each beat peels it a little more; once peeled, a fresh one pops in. |
 | 28 | [Hot Dog](previews/just-for-fun/28-hot-dog.gif) | A hot dog hopping inside a ring of picnic checks, with little ones orbiting. Each beat adds topping; every 16 beats a new one: mustard, ketchup, relish, everything. |
 | 29 | [Gate B14](previews/just-for-fun/29-gate-b14.gif) | Every time you pick it, a plane lands in Boise at dusk. Then the gate B14 sign becomes the party: bulbs chase and flash on the beat, B14 glows, lasers sweep, confetti falls. New colours every 16 beats. |
+| 129 | [Hello My Name Is](previews/just-for-fun/129-hello-my-name-is.gif) | Update 54, full builds only (B14, Molly's and TAP). Your name on a "HELLO my name is" sticker that hops on the kick, with heart and star doodles, an underline scribble each bar and glitter; the band colour changes every 16 beats. Tap it to type your name. |
 | 30 | [Eye](previews/just-for-fun/30-eye.gif) | An eye whose iris is a spectrum analyser: fibres light out from the pupil as far as their band of the music is loud, bass to treble and back round the ring. The iris turns slowly and changes colour every 16 beats; the pupil opens wide on each kick, and the eye blinks every 32 beats. |
 
 ### Justin's originals
@@ -99,8 +102,8 @@ Gate B14 is the inside joke: partying at gate B14 in Boise airport.
 The simulator shows the watch face in a window on your computer. Nothing to
 install:
 
-1. Open [`windows-simulator/Stopwatch-Visualizers-Windows.zip`](windows-simulator/Stopwatch-Visualizers-Windows.zip)
-   and click the download button (the arrow pointing down, top right of the file).
+1. Open [Stopwatch-Visualizers-Windows.zip](https://github.com/jwinco/Noodling/releases/latest/download/Stopwatch-Visualizers-Windows.zip)
+   (the newest, from the project's Releases page); it downloads straight away.
 2. In your Downloads folder, right-click the zip, choose **Extract All**, then
    **Extract**. It won't run from inside the zip.
 3. Open the folder and double-click **Start with drum loop**. If Windows says
@@ -137,6 +140,8 @@ Easter eggs.
 |---|---|
 | ![The clock](previews/totem-os/clock.gif) | ![The menus](previews/totem-os/menus.gif) |
 | **The clock** is home: time, date, battery and what's connected. Tap it for the menu. | **The menus**: the home menu, a category, an app, then back out. |
+| ![The update 52 menus: home, Light Shows, back](previews/totem-os/menus-update-52/walk-sim.gif) | ![Molly's update 52 menus](previews/totem-os/menus-update-52/walk-sim-molly.gif) |
+| **Update 52 menus**: home, into the Light Shows folder, a show, then back out one level at a time. | **Molly's update 52 menus**: For Molly first, then Light Shows. |
 | ![Settings](previews/totem-os/settings.gif) | ![Breathe](previews/totem-os/breathe.gif) |
 | **Settings**, switching to the light theme and turning on Silent. | **Breathe**, for Molly. |
 | ![Timers](previews/totem-os/timers.gif) | ![Bounce Sesh](previews/totem-os/bounce-sesh.gif) |
@@ -152,6 +157,7 @@ Easter eggs.
 | ![Dusty grown up](previews/totem-os/92-dusty-dust-moth.gif) | ![Dusty as an Elder](previews/totem-os/92-dusty-elder.gif) |
 | **Dusty as a Dust Moth**: dancing, stroked (it purrs), petted, walking with the tilt, shaken (dizzy). | **Dusty as an Elder**, sulking: silver fur, a third eye on its cheek; stroking brings it round. |
 | ![Dusty tickled](previews/totem-os/92-dusty-tickle.gif) | ![Gizmoth's gremlin rules](previews/totem-os/92-gizmoth-gremlin.gif) |
+| ![Gizmoth's care buttons (update 50)](previews/totem-os/92-gizmoth-care.gif) | **Gizmoth's care buttons** (update 50): always there in an arc at the bottom, with need rings; it eats, drinks, plays with a ball and goes to bed under a quilt. |
 | **Gizmoth's voice** (update 35): with sound, [happy](previews/totem-os/92-gizmoth-voice.mp4) (purr, giggles, munch, play, slurp) and [gremlin](previews/totem-os/92-gizmoth-gremlin-sounds.mp4) (growl, cackle, eek, splash). Every sound on its own: [previews/sounds/gizmoth](previews/sounds/gizmoth/). | |
 | **Dusty remembers you** (update 32): tickled (it giggles), hearts for a friend, then off to another app and back: it carries on where it was. | **Gizmoth** (Dusty's new name, update 34) and its three rules: fed after midnight it turns gremlin, a camera flash (hold a finger on the empty space) makes it hide its eyes, watered when full it splits into little fuzzballs. Santa hat in December. |
 | ![Stopwatch](previews/totem-os/stopwatch.gif) | ![Tally](previews/totem-os/tally.gif) |
@@ -168,6 +174,39 @@ Easter eggs.
 | **Mood Ring**: Molly's and Justin's moods, blended in the middle. | **Constellation**: friends as stars, nearer when closer. |
 | ![Hot Potato](previews/totem-os/hot-potato.gif) | |
 | **Hot Potato**: Molly starts it, throws it here, and it burns this watch. | |
+
+### New light shows (update 53)
+
+In Light Shows, Beat Shows, in every full build (B14, Molly's and TAP). Ideas
+from the research file's look at other StopWatch projects; none of their
+code is used.
+
+| # | Show | What it does |
+|---|---|---|
+| 123 | [Liquid Light](previews/beat-reactive/123-liquid-light.gif) | Glowing liquid half fills the watch. It stays level as you tilt it, lags behind a quick turn and sloshes back, with waves running across it. Every kick throws up a wave from alternate sides, a burst of bubbles and a brighter glow; the colours step every eight beats. Shake it to splash it about. |
+| 124 | [Firefly Jar](previews/beat-reactive/124-firefly-jar.gif) | A glass jar of fireflies. Each one wanders and flashes on its own clock, and every other kick pulls the clocks together, so over a few bars the whole jar flashes on the beat and the glass lights up; when the music stops they drift apart and twinkle. Shake it and they scatter and lose the beat, then find it again. Their colour changes every 16 kicks. |
+| 125 | [Koi Pond](previews/beat-reactive/125-koi-pond.gif) | Four koi circle a dark pond under three lily pads, bodies bending through slow, steady turns. Every kick drops a ripple and flicks their tails; the ripples' colour moves on every eight beats. Touch the water and they swim to your finger. |
+
+### DJ Booth (update 54)
+
+For the Hot Santa Rave, where N2N is headlining: three shows the DJ can
+steer live from the phone page's **DJ Booth** card, in the B14 friend
+build and Molly's (not TAP). Each runs by itself on the beat too, changing
+scene and colour as it goes. From the card the DJ can switch every crew
+Puck in range to one show (the DJ shows, Celeste's piggy shows, or party
+picks like Snow Globe Rave, Ho Ho Ho's, Mirror Ball and Laser Fan), then
+pick a scene, a colour, **DROP**, **Strobe** or **Breakdown**. Since update
+57 DROP, Strobe, Breakdown and the colours work over every show, not only
+the DJ shows: a white flash and rings for DROP, a strobe, a dimmed
+breakdown, and a ring of the chosen colour round the edge. Scenes still
+only change the DJ shows ([preview over Dragon Piggy](previews/dj-booth/dj-controls-over-dragon-piggy.gif)). Each button on the card has a small picture of its show ([the card](previews/dj-booth/phone-dj-card.png)).
+
+| # | Show | What it does |
+|---|---|---|
+| 126 | [N2N](previews/dj-booth/126-n2n.gif) ([scenes](previews/dj-booth/126-n2n-scenes.png)) | For N2N's headline set. Four scenes, 32 beats each: his name in neon tubes over a heartbeat trace drawn from the real kicks, a beating heart with "DANCE THERAPY" (his label), a striped retro sunset with neon palms, and a tunnel of neon frames flying out. Original lettering, not his logo. |
+| 127 | [Rampage DJ](previews/dj-booth/127-rampage-dj.gif) ([scenes](previews/dj-booth/127-rampage-dj-scenes.png)) | Six Santa Rampage scenes, 16 beats each: the sleigh across the moon, HO HO HO, a candy cane spiral, a snowstorm, presents, and SANTA RAMPAGE in chasing lights. |
+| 128 | [Santa Strip](previews/dj-booth/128-santa-strip.gif) ([stages](previews/dj-booth/128-santa-strip-stages.png)) | Santa at a pole under club beams, losing a piece every two bars: the hat flies, then the coat (hairy belly and braces), then the trousers (heart boxers and stripy socks), then a NAUGHTY bar and a HO HO HOT finale with candy canes and hearts. Goofy, nothing shown. |
+| 133 | [Turntable](previews/dj-booth/133-turntable.gif) ([scenes](previews/dj-booth/133-turntable-scenes.png)) | Update 57: a DJ deck from above, spinning at a steady 33 1/3. Three scenes: a black record whose played grooves glow with the music and a needle that creeps inward, a see-through coloured record with rings for the bands, and a CDJ-style jog wheel with a ring of lights, BPM and PLAY and CUE. The tone arm, strobe dots, pitch fader and a "DJ" label that turns with the record. Kicks flash the grooves. Also in Just for Fun (TAP too, with a TAP label). |
 
 ### Holiday
 
@@ -194,8 +233,8 @@ For **Boise Santa Rampage** on **Saturday, December 19th, 2026**: the
 costumed bar crawl (Pengilly's Saloon at 7:30, Neurolux at 9:00) that ends at
 the **Hot Santa Rave** in the Shrine Social Club basement (10:30 to 2:30: N2N,
 Leo Summers, LEGZ b2b SISO, DEEVEAUX b2b Chad Clubb; a fundraiser for the
-Idaho Burners Alliance). Two groups sit at the top of the home menu: **Santa
-Rampage** (the tools) and **Naughty Lights** (fourteen light shows). Everything
+Idaho Burners Alliance). **Santa Rampage** holds the tools, and the fourteen Rampage light
+shows are in **Light Shows, Holiday Lights**. Everything
 hits on the kick.
 
 | | |
@@ -255,7 +294,7 @@ connects).
 
 | # | App | What it does |
 |---|---|---|
-| 78 | [New Year](previews/new-year/new-year.gif) | In the Festival group. Counts down to midnight on the 1st of January from the time now ("2:17:57", or "23d 04:05:06" earlier in the month), sparkling on the beat. The last minute is just the seconds, getting hotter; the last ten are huge, a ring of lights running out each second. At midnight: a white flash, fireworks, HAPPY NEW YEAR and 2027, and every few seconds big red lips for the midnight kiss ("MWAH!", "ask first") with hearts floating up. It keeps celebrating for the first hour of the year. Tap for a practice run. |
+| 78 | [New Year](previews/new-year/new-year.gif) | In the Party group. Counts down to midnight on the 1st of January from the time now ("2:17:57", or "23d 04:05:06" earlier in the month), sparkling on the beat. The last minute is just the seconds, getting hotter; the last ten are huge, a ring of lights running out each second. At midnight: a white flash, fireworks, HAPPY NEW YEAR and 2027, and every few seconds big red lips for the midnight kiss ("MWAH!", "ask first") with hearts floating up. It keeps celebrating for the first hour of the year. Tap for a practice run. |
 
 **Every Puck at once:** for the last ten seconds and the first minute of the
 year, every Puck with its clock set shows the countdown and the fireworks
@@ -357,26 +396,28 @@ clock; Settings can make it start on the last app instead.
 
 ### The menu
 
+Update 52 tidied the home menu: all the light shows live in one **Light
+Shows** folder, similar groups were merged, the lists no longer wrap round,
+and **Settings is always the last row**. Holding A goes back one level.
+
 | Group | What's in it |
 |---|---|
 | Clock | Time and date |
-| Holiday | Holly, Candle, Ornament, Fireplace: quiet and realistic, no beat |
+| For Molly | Molly's edition only, first there: patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Radiance, Rose Petal, Orchid Petal, Teal Slate |
+| **Light Shows** (folder) | Opens a smaller list of the groups below |
+| - All Light Shows | Every light show in one long list (minus any group hidden in Show in menu) |
+| - Beat Shows | Patterns 9 to 15, Liquid Light, Firefly Jar and Koi Pond (123 to 125), then Justin's originals 0 to 8 |
+| - Living Art | Living art 83 to 91 and the photographic pieces 96 to 107 |
+| - Holiday Lights | Holly, Candle, Ornament, Fireplace, Snowman Globe, then the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69) |
+| - Just for Fun | The Burn, Banana, Hot Dog, Eye, Gate B14, Hello My Name Is, Turntable |
+| - Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo |
+| - DJ Booth | N2N, Turntable, Rampage DJ, Santa Strip (not TAP) |
+| Crew | Crew (radar and sync), Find, Messages, If Lost, and the Swarm apps: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
+| Party | Fun Meter, Devin's Fun Meter, Dance Score, Bounce Sesh, Gizmoth, New Year, Set Times, Tally |
 | Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
-| Naughty Lights | The Rampage light shows: Ho Ho Ho's (76), Leg Lamp (77), then 58 to 69 |
-| Beat Shows | Patterns 9 to 15 |
-| Just for Fun | The Burn, Banana, Hot Dog, Eye |
-| For Molly | Molly's edition only, first there: patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Rose Petal, Orchid Petal, Teal Slate |
-| Gallery | More living art from ChatGPT's photographic pieces (96 to 107) |
-| Justin's Originals | Patterns 0 to 8 |
-| Crew | Crew (radar and sync), Find, Messages, If Lost |
-| Swarm | Everything the whole crew does together: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
-| Party Games | Fun Meter, Dance Score, Bounce Sesh, Gizmoth |
-| Festival | New Year, Set Times, Tally |
-| Utilities | Flashlight, Timers, Stopwatch |
+| Tools | Boise Arrivals, Flashlight, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard |
-| Boise | Boise Arrivals, Gate B14 |
-| Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo (update 45, redone in 47) |
-| Settings | See below |
+| Settings | Always the last row. See below |
 
 ### Settings
 
@@ -392,8 +433,9 @@ clock; Settings can make it start on the last app instead.
 | Clock | 12-hour or 24-hour |
 | Start with | The clock, or the last app |
 | **Features** | A page of on/off switches, below, for anything someone doesn't like or that misbehaves |
-| **Show in menu** | Hide any group from the home menu (Beat Shows, Swarm, Boise, ...). Tap a group to switch between Shown and Hidden. |
-| Battery | How full, and whether it's charging (also always in the top row) |
+| **Show in menu** | Hide any group (Beat Shows, Crew, Holiday Lights, ...). Tap a group to switch between Shown and Hidden. A hidden light show group also leaves All Light Shows. Update 52 reset everyone's choices to all shown. |
+| **Touch check** | Update 56 (from the Kids Puck): tap five dots as they appear and the watch works out how far off its touch is and fixes it, says which dot was furthest off, then shows four bubbles where Gizmoth's buttons are to try it, with again and undo. The phone command `touchreset` undoes it. [Preview](previews/totem-os/132-touch-check.gif) |
+| Battery | How full, and whether it's charging (also always in the top row). Since update 53 it times each run: "2h 40m off charger" while running, and while charging how long the last full run lasted. A run that started before the watch was turned on shows as "on for". |
 | About | Party Puck, on Justin Belcher's Stopwatch |
 
 **Beat** (Settings, then Beat, update 39), for when the lights miss kicks or
@@ -422,9 +464,10 @@ turn it off or on again. All are remembered when the watch turns off.
 | Help button | Holding A and B does nothing (if help is on, it's cancelled) |
 | Fall alert | A drop no longer tells the crew or the phone page |
 | Lost screen | The If Lost screen no longer comes up by itself after a fall (the If Lost app still works) |
-| Ear warnings | No "earplugs?" warnings (set up on the phone page first) |
+| Ear warnings | No "earplugs?" warnings. Off to start; since update 56 it can be turned on here without the phone page (set for 98, which matched a phone) |
 | Water reminder | No hourly nudge from Tally to drink water |
 | Battery saver | The screen no longer dims below 20% battery |
+| Fast charge | Off to start (update 58). On, the watch charges at 425 mA (normal is 185 mA) while plugged in and under 80%, and dims its screen meanwhile to stay cool; Settings, Battery says "fast charging". A quick top-up before a night out; leave it off for everyday charging |
 | Flashlight shortcut | Holding A on the clock opens the menu instead of the Flashlight |
 | Lost lock | Lost mode no longer locks the watch, even with an unlock code set |
 | Party mode auto-lock | Off to start. On, the watch locks after lying still with no phone connected for the time chosen on the phone page (15 to 120 minutes) |
@@ -433,6 +476,9 @@ turn it off or on again. All are remembered when the watch turns off.
 | Spicy dares | Naughty Dares deals only the bar-friendly deck |
 | New Year countdown | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
 | Pet sounds | Gizmoth stops chirping through the speaker (Silent mode quiets it too) |
+| DJ booth | On to start (update 54). Off, the DJ's phone can't switch your show or steer the DJ shows. Not in TAP |
+| Port power | Off to start (update 53). On powers the accessory (Grove) port on the side for an add-on such as a light; it uses battery. Off, the watch switches the port's power off at start, since nothing uses it yet |
+| Name on clock | On to start (update 56). Off, the clock doesn't show the watch's name under the battery |
 | Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
 
 The top row of the clock and menus shows Bluetooth, Wi-Fi, how many of the
@@ -445,19 +491,20 @@ music and keep the microphone off. Everything else reacts to the beat.
 
 | # | App | What it does |
 |---|---|---|
-| 36 | [Clock](previews/totem-os/clock.gif) | The time and date, with a dot sweeping round for the seconds. Under the date: your camp (from "If lost" on the phone page), how long to the next sunrise or sunset, and the moon's phase. It gets the time from the phone page each time the phone connects. |
+| 36 | [Clock](previews/totem-os/clock.gif) | The watch's own name under the battery (update 56, [preview](previews/totem-os/36-clock-name.gif)): its Bluetooth name, "Puck Justin", or a code like "Puck 3F7A" until a name is set, so friends can tell whose is whose. The time and date, with a dot sweeping round for the seconds. Under the date: your camp (from "If lost" on the phone page), how long to the next sunrise or sunset, and the moon's phase. It gets the time from the phone page each time the phone connects. |
 | 37 | [Breathe](previews/totem-os/breathe.gif) | For Molly: a lotus opens as you breathe in and closes as you breathe out, with the words and a countdown. Tap to change the rhythm: Calm (in 4, out 6), Box (4, hold 4, out 4, hold 4) or 4-7-8. |
-| 38 | [Meditate](previews/totem-os/meditate.gif) | For Molly: a meditation timer. Tap the left or right to choose 1 to 30 minutes, the middle to begin or pause. A ring of light empties round a softly breathing glow; at the end a lotus blooms and the screen gently brightens, a bell for the eyes. |
+| 38 | [Meditate](previews/totem-os/meditate.gif) | A meditation timer (Molly's edition has her own, below). Tap the left or right to choose 1 to 30 minutes, the middle to begin or pause. A ring of light empties round a softly breathing glow; at the end a lotus blooms and the screen gently brightens, a bell for the eyes. |
 | 42 | [Timers](previews/totem-os/timers.gif) | Up to ten named countdowns at once ("John 1:00", "Molly 1:00", "Justin 0:30"). Tap **+**, type a name of up to 10 letters, press B, then tap one of the times round the dial (5, 15, 30, 45 minutes, 1, 1:15, 1:30, 1:45, 2 hours) or turn the dial with a finger for any time up to 12 hours, and tap START. In the list, tap a timer to pause it, hold it to delete it. They keep running in any app (and while the watch is off, once the clock is set), and pop up "Time's up!" when done. Can also be started from the phone page. |
 | 43 | [Fun Meter](previews/totem-os/fun-meter.gif) | How much fun you're having, 1 to 10: tap the middle's left or right side, or put a finger on the dial. Cool blue at 1 to hot red at 10, pulsing on the beat. At 10, dance hard for three seconds and it cracks open to **11**, with sparks and THIS ONE GOES TO 11. The crew sees your level on Find. |
+| 131 | [Devin's Fun Meter](previews/party-tools/131-devins-fun-meter.gif) | Update 55, made by our friend Devin Throngard (his PartyPack branch of Justin's Stopwatch, [deeveaux/Stopwatch](https://github.com/deeveaux/Stopwatch/tree/PartyPack)), brought in as he wrote it. An old-style dial that measures the fun around you, 0 to 100. **LAUGH** lights for bursts of laughter, **BEAT** for a steady beat, **MOVE** for dancing in a steady rhythm, and dancing in time with the music scores extra. Tap the dial to switch between the best 3-second average, live, and the all-time peak. It listens on the watch only and records nothing. In the simulator, hold **D** to dance. Every full build. |
 | 44 | [Bounce Sesh](previews/totem-os/bounce-sesh.gif) | Counts thrusts or bounces from the motion sensor. Tap START, hold the screen (or press a button) to stop. Shows the count, time and pace live, then rates the session out of 10 (from "Just stretching" to "LEGENDARY") with its pace, top pace, power, rhythm and longest run. Tag it with an emoji (heart, fire, star, laugh, wow, sweat, crown, 100); add a comment on the phone page. History keeps the last 40, with the date and time. It only counts while it's on screen. |
-| 92 | [Gizmoth](previews/totem-os/92-dusty.gif) (called Dusty until update 34) | A pet that lives on the watch: a fluffy, glowing playa dust moth, painted pixel by pixel for the OLED. Its fur is lit like a real ball of fluff, with glowing tips that shift colour; its eyes are big, deep and glossy, with real highlights. Cute at first glance, then a little off: the eyes don't match and one wanders, now and then it blinks sideways with a milky inner lid, its legs have one joint too many, its wings have eyes on them, and sometimes it smiles with far too many tiny teeth. Tap the egg five times to hatch it; it grows from **Grub** to **Dust Moth** (after 6 hours, with wings and feathery antennae) to **Elder** (after 3 days: silver fur, and a third eye on its cheek). Its eyes follow your finger. **Stroke** it and it purrs, squints and blushes, its fur rippling; **tap** it to pet it (now and then it nips). Tilt the watch and it walks to the low side; shake it and its eyes spin. Music makes it dance: a steady sway and fluttering wings, with its fur tips, antennae and pupils flaring on the beat. In a quiet room it dozes off. Tap the space around it for its care buttons: **Feed** (a sequin, half a burrito, a lost earring), **Water**, **Play**, **Sleep**; the faint arcs at the top are food, water, sleep and fun, and a low one flashes red. It never dies: neglected, it sulks (matted fur, more nipping) until it's looked after. Back after an hour or more away, it hops and greets you. [Dust Moth](previews/totem-os/92-dusty-dust-moth.gif), [Elder](previews/totem-os/92-dusty-elder.gif). Since update 34 it has three rules. Fed between midnight and 6 am it turns into a **gremlin** for about 45 minutes (green, spiky, red-eyed, rude, headbanging; strokes and light calm it). Hold a finger on the empty space round it for a **camera flash**: it hides its eyes. **Water** it when it's full and little fuzzballs pop out; tap them to pop them. Santa hat in December. [Gremlin rules](previews/totem-os/92-gizmoth-gremlin.gif). The first, cartoon Dusty (update 27) is kept in `previews/totem-os/dusty-update-27-cartoon/`. |
+| 92 | [Gizmoth](previews/totem-os/92-dusty.gif) (called Dusty until update 34) | A pet that lives on the watch: a fluffy, glowing playa dust moth, painted pixel by pixel for the OLED. Its fur is lit like a real ball of fluff, with glowing tips that shift colour; its eyes are big, deep and glossy, with real highlights. Cute at first glance, then a little off: the eyes don't match and one wanders, now and then it blinks sideways with a milky inner lid, its legs have one joint too many, its wings have eyes on them, and sometimes it smiles with far too many tiny teeth. Tap the egg five times to hatch it; it grows from **Grub** to **Dust Moth** (after 6 hours, with wings and feathery antennae) to **Elder** (after 3 days: silver fur, and a third eye on its cheek). Its eyes follow your finger. **Stroke** it and it purrs, squints and blushes, its fur rippling; **tap** it to pet it (now and then it nips). Tilt the watch and it walks to the low side; shake it and its eyes spin. Music makes it dance: a steady sway and fluttering wings, with its fur tips, antennae and pupils flaring on the beat. In a quiet room it dozes off. Its care buttons are always there in an arc at the bottom (since update 50, ideas from the Kids Puck): **Feed** (a burrito; you see the snack, a sequin, half a burrito, a lost earring, eaten in three bites), **Water** (a glass it tips up and drains), **Play** (a beach ball bounces on its head) and **Sleep** (a quilt, moon and stars; a sun to wake it). The ring round each shows how full that need is, and a needed one bounces and flashes. A tap anywhere else pets it (hearts float up). Settings, Gizmoth sets its stage, fills it up or starts a new egg. [Care buttons](previews/totem-os/92-gizmoth-care.gif). It never dies: neglected, it sulks (matted fur, more nipping) until it's looked after. Back after an hour or more away, it hops and greets you. [Dust Moth](previews/totem-os/92-dusty-dust-moth.gif), [Elder](previews/totem-os/92-dusty-elder.gif). Since update 34 it has three rules. Fed between midnight and 6 am it turns into a **gremlin** for about 45 minutes (green, spiky, red-eyed, rude, headbanging; strokes and light calm it). Hold a finger on the empty space round it for a **camera flash**: it hides its eyes. **Water** it when it's full and little fuzzballs pop out; tap them to pop them. Santa hat in December. [Gremlin rules](previews/totem-os/92-gizmoth-gremlin.gif). The first, cartoon Dusty (update 27) is kept in `previews/totem-os/dusty-update-27-cartoon/`. |
 | 45 | [Stopwatch](previews/totem-os/stopwatch.gif) | Tap the middle to start and stop, the bottom for a lap or to reset. Keeps running in other apps. The ring pulses on the beat. |
 | 46 | [Tally](previews/totem-os/tally.gif) | Four counters for the night: water, drinks, gifts given, gifts got. Tap to add one, hold to take one off. If no water's been counted for an hour it reminds you to drink some. Resets 12 hours after the last change. |
 | 48 | [Swarm Cues](previews/totem-os/swarm.gif) | Tap a cue and every crew watch in range does it at the same moment: **Pulse** (four flashes together), **Wave** (a flash that goes round the crew three times), **Countdown** (3, 2, 1, then a big flash, for the drop), **Lighters up** (everyone's watch opens the Lighter), **Bees** (everyone's opens the Bees) and **Colour** (every screen glows the colour the button shows when you tap it). It shows who started it. Friends' watches join in while their crew radio is on (Crew messages or Crew sync on in Settings, Features, plus Swarm cues on and Silent off). The radio can't tell where people stand, so the wave goes round in a fixed order rather than across the room. Also on the phone page. |
 | 49 | [Lighter](previews/totem-os/lighter.gif) | Hold it up. The flame always burns upward whichever way the watch is tilted, and trails behind and swings back when you wave it. It flares and throws sparks on the beat, gutters when shaken, and a tap snaps it off and on. Each crew member with their Lighter up makes yours burn taller ("+2 lighters"). |
 | 50 | [Bees](previews/totem-os/bees.gif) | A swarm over a honeycomb: a dozen bees of your own and five more for each crew member in range, with each friend as a big bee carrying their name. The swarm bursts out and the comb glows on every beat; a shake scatters them, a finger leads them, and tilting the watch sideways drifts them. |
-| 51 | [Flashlight](previews/totem-os/flashlight.gif) | The whole screen white at full brightness, whatever the brightness setting; tap for red (easier on eyes used to the dark) and back. Brightness goes back to normal when you leave. Steady on purpose, not beat-reactive: a light to see by. In Utilities, and **holding A on the clock** opens it straight away. Full white is the biggest battery drain there is. |
+| 51 | [Flashlight](previews/totem-os/flashlight.gif) | The whole screen white at full brightness, whatever the brightness setting; tap for red (easier on eyes used to the dark) and back. Brightness goes back to normal when you leave. Steady on purpose, not beat-reactive: a light to see by. In Tools, and **holding A on the clock** opens it straight away. Full white is the biggest battery drain there is. |
 | 52 | [Follow the Leader](previews/totem-os/follow-the-leader.gif) | Tap **LEAD** and every crew watch in range switches to whatever you pick, as you pick it, until you tap **STOP**. Followers see "Following (name)". Someone who changes pattern by hand stops following until the leader leads again, or until they tap **FOLLOW** here. Rings pulse and names bob on the beat. Needs "Follow the leader" and "Swarm cues" on in Features. |
 | 53 | [Fireflies](previews/totem-os/fireflies.gif) | A meadow at night. Your firefly blinks in the middle on its own clock; each friend on Fireflies blinks around it on theirs. Every watch nudges its clock toward the blinks it hears, so within half a minute the whole crew blinks as one, the way real fireflies do. A bar shows how in sync you are; the grass sways and little fireflies spark on the beat. |
 | 54 | [Heartbeat](previews/totem-os/heartbeat.gif) | Finds the music's tempo (BPM) and shares it. The big heart beats at the average of everyone on Heartbeat, with each friend's tempo in a small heart below, and jumps on every kick. |
@@ -551,7 +598,7 @@ pick one from a list, brightness, your name, your crew code, crew sync, call
 the crew, set times, the clock, the Boise flight, the ear guard's
 calibration, **Find my watch** (makes it strobe), **If lost** details,
 timers, a meet-up spot for the crew, birthdays, your location (for sunrise
-and sunset), the **Bounce Sesh** history with emoji and comments, and the **Swarm** cues. What
+and sunset), the **Bounce Sesh** history with emoji and comments, the **Swarm** cues, and the **DJ Booth** card (put every crew Puck on one show and steer it live: DROP, Strobe, Breakdown and colours on any show, scenes on the DJ shows; not on TAP's page). What
 the watch has to tell you (a crew member needs help, a fall, time's up) shows
 at the top while it's connected. Its **Follow flights** switch looks the flight up on the phone
 and passes it to the watch, so no hotspot is needed; keep the page open
@@ -570,7 +617,7 @@ page once in Bluefy before you lose signal and check it opens in flight mode.
 ### Try Party Puck on a Windows PC
 
 The same steps as for the visualizers, with
-[`windows-simulator/Stopwatch-Simulator-Windows.zip`](windows-simulator/Stopwatch-Simulator-Windows.zip)
+[Stopwatch-Simulator-Windows.zip](https://github.com/jwinco/Noodling/releases/latest/download/Stopwatch-Simulator-Windows.zip)
 and its **Stopwatch Simulator** folder. The arrow keys are the two buttons
 (Right is B, Left is A), held or pressed as in [How to use it](#how-to-use-it),
 and a click is a tap. In the simulator a pretend crew (Molly and Justin) is
@@ -587,17 +634,17 @@ B14), no Rampage route app (Boise's bar crawl), no Dragon Piggy group
 o'clock"). Its numbers hold similar shows instead, as Molly's do in the
 friends' builds.
 
-- **Seasonal** (update 49) is TAP's one holiday group, first in its menu,
-  in place of Holiday, Santa Rampage and Naughty Lights: North Pole,
-  Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal, Holly, Candle,
-  Ornament, Fireplace, Snowman Globe and the fourteen Christmas light
-  shows (24 rows, as many as a menu holds). The cues are "Seasonal cues"
-  in Features, and Spell it out spells TAP, POP and CHEERS instead of B14,
-  RAMPAGE and BOISE.
-- **Its own guide**: [TAP-Guide.pdf](TAP-Guide.pdf), made from the
+- **Seasonal** (update 49) is TAP's holiday group, in place of Holiday,
+  Santa Rampage and Naughty Lights. Since update 52 it holds the apps
+  (North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal),
+  and Holly, Candle, Ornament, Fireplace, Snowman Globe and the fourteen
+  Christmas light shows are in Light Shows, **Seasonal Lights**. The cues
+  are "Seasonal cues" in Features, and Spell it out spells TAP, POP and
+  CHEERS instead of B14, RAMPAGE and BOISE.
+- **Its own guide**: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/latest/download/TAP-Guide.pdf), made from the
   friends' guide by `guide-source/tap-guide.js` with TAP's pictures
   (`guide-source/img/tap/`, `guide-source/phone-tap/`), without Boise,
-  B14, Rampage or Celeste. Copies in `guide-history/`.
+  B14, Rampage or Celeste. Each update's copy is on its release.
 
 - **Startup**: a champagne bottle trembles, its cork pops ("POP!"), foam
   sprays out and bubbles rise, over a big gold **TAP**
@@ -636,6 +683,14 @@ has an edition of her own: everything in the full build, plus
   and dimmed: Moon to start, Teal Slate, Orchid Petal or Rose Petal, or the
   plain colours everyone has.
 - **Her clock** shows tonight's moon and its name under the date.
+- **Her own Meditate** (app 38, Wellness; update 51): 1 to 60 minutes over
+  her Background painting, which glows softly once a second; a ring of the
+  time left; a gentle prompt every 45 seconds; tap to pause, hold 2 seconds
+  to finish early; a singing bowl at the start and end (Settings, Features,
+  Meditation bell; hear it in [previews/sounds/meditate/](previews/sounds/meditate/));
+  and her streak (days in a row), best run and minutes in all, saved.
+  [Preview](previews/for-molly/38-molly-meditate.gif). Calm on purpose: no
+  beat, no microphone.
 - "Molly's Puck" on the home menu, "Molly's edition" on the welcome.
 
 | | |
@@ -643,7 +698,7 @@ has an edition of her own: everything in the full build, plus
 | Watch | `pio run -e stopwatch-molly` |
 | Simulator | `pio run -e sim-molly -t exec` |
 | Install | `/molly/` on the friends' website (`web/molly/`) |
-| Windows | [Molly-Puck-Simulator-Windows.zip](windows-simulator/Molly-Puck-Simulator-Windows.zip) |
+| Windows | [Molly-Puck-Simulator-Windows.zip](https://github.com/jwinco/Noodling/releases/latest/download/Molly-Puck-Simulator-Windows.zip) |
 
 ![Molly's clock](previews/for-molly/44-molly-clock.gif) ![Her colours and backgrounds](previews/for-molly/44-molly-colours-and-backgrounds.gif)
 
@@ -671,6 +726,7 @@ but more gently, and keep flowing in quiet music.
 | 111 | [Rose Petal](previews/for-molly/111-rose-petal.gif) | A single velvet rose petal floating and swaying, pink sparks drifting (update 43). |
 | 112 | [Orchid Petal](previews/for-molly/112-orchid-petal.gif) | A pink orchid petal floating and swaying (update 43). |
 | 113 | [Teal Slate](previews/for-molly/113-teal-slate.gif) | Teal slate filling the circle, light rippling across it like water (update 43). |
+| 130 | [Radiance](previews/for-molly/130-radiance.gif) | An oval of fine grooves gathering to a glowing centre, like a pressed metal pin. Light flows inward along them on every kick and the centre blooms when it arrives; in quiet music it breathes. Gold, rose and teal, changing every 16 beats (update 54). |
 
 The Rose Bloom preview is 32 seconds long, the time one rose takes, at a lower
 frame rate. Healing Aura's touch can't show in a preview.
@@ -682,7 +738,7 @@ frame rate. Healing Aura's touch can't show in a preview.
 | [`firmware/`](firmware) | The code that goes on the watch: Justin's project with everything here added. Builds and flashes as one piece. |
 | [`FRIENDS.md`](FRIENDS.md) | **The guide for friends**: getting it on their watch, and how to use it. |
 | [`web/`](web) | The friends' website: the one-click installer and the phone remote. |
-| [`windows-simulator/`](windows-simulator) | Both simulators as ready-to-run Windows programs. |
+| [Releases](https://github.com/jwinco/Noodling/releases) | The guides and the three simulators as ready-to-run Windows programs, built by GitHub for every update (update 54; before that they were kept in `guide-history/` and `windows-simulator/`). |
 | [`previews/`](previews) | Animations of every pattern and screen. |
 | [`guides/`](guides) | **Design guides**: what makes visualizers good to watch, rules for new patterns, and a review of ours. |
 | [`research/`](research) | Notes on other people's StopWatch builds, and the script that measured 9,795 MilkDrop presets for the guides. |
@@ -798,4 +854,10 @@ draws the Windows simulator's window. NimBLE-Arduino (h2zero, Apache 2.0
 licence) runs the watch's Bluetooth. ESP Web Tools (Nabu Casa, Apache 2.0)
 runs the installer page. Flight positions: adsb.lol (ODbL). The Living Art
 paintings and Bardo Reimagined were made by ChatGPT for this project.
+**Devin Throngard** ([deeveaux](https://github.com/deeveaux)) wrote Devin's Fun
+Meter (update 55): its laugh, beat and dance detectors (`fx/fun_signals`), its
+three modes (`fx/fun_meter`), their tests, the dial artwork and the 16 ms
+audio blocks (`Pattern::audioBlock`), from his PartyPack branch of Justin's
+Stopwatch. His originals and notes are in
+[art/originals/devin-fun-meter/](art/originals/devin-fun-meter/).
 

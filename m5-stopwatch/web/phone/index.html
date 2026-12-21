@@ -22,6 +22,9 @@
            background: #2b2b48; color: #fff; }
   button.big { background: var(--pink); color: #000; font-weight: 700; width: 100%; padding: 14px; }
   button.go { background: var(--cyan); color: #000; font-weight: 600; }
+  /* update 57: a small picture of each show on the DJ Booth buttons (tools/make-dj-thumbs.py) */
+  button.dj { display: flex; align-items: center; gap: 8px; text-align: left; padding-left: 6px; }
+  button.dj .th { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #000 url(dj-shows.jpg) 0 0 / auto 36px no-repeat; box-shadow: 0 0 0 2px #000; }
   input, select, textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 9px; margin: 4px 0 8px;
            border-radius: 8px; border: 1px solid #334; background: #0e0e1c; color: #fff; }
   textarea { min-height: 140px; }
@@ -69,7 +72,7 @@ if (!navigator.bluetooth) {
 <div class="card">
   <button class="big" id="connect">Connect to my watch</button>
   <p class="note" id="help">
-    Turn on Bluetooth and keep the watch close. Your watch shows up as <b>Puck</b> and your name.<br>
+    Turn on Bluetooth and keep the watch close. Your watch shows up as <b>Puck</b> and its own code or name (it's in Settings, Bluetooth on the watch).<br>
     <b>iPhone:</b> Safari can't use Bluetooth. Open this page in the free <b>Bluefy</b> app instead.<br>
     <b>Android, Windows, Mac:</b> use Chrome or Edge.
   </p>
@@ -85,6 +88,87 @@ if (!navigator.bluetooth) {
 <div class="card" id="alertsCard" hidden>
   <h2>From your watch</h2>
   <div id="alerts"></div>
+</div>
+
+<div class="card" id="djCard">
+  <h2>DJ Booth</h2>
+  <p class="note">For the DJ: every crew Puck in range of your watch switches to the show you pick, at once.
+    Friends need <b>DJ booth</b> on (Settings, Features) and Silent off.</p>
+  <p class="note">The DJ shows:</p>
+  <div class="row">
+    <button class="go dj" data-show="126"><i class="th" style="background-position:-0px 0"></i>N2N</button>
+    <button class="go dj" data-show="133"><i class="th" style="background-position:-36px 0"></i>Turntable</button>
+  </div>
+  <div class="row">
+    <button class="go dj" data-show="127"><i class="th" style="background-position:-72px 0"></i>Rampage DJ</button>
+    <button class="go dj" data-show="128"><i class="th" style="background-position:-108px 0"></i>Santa Strip</button>
+  </div>
+  <p class="note">Celeste's piggy shows:</p>
+  <div class="row">
+    <button class="go dj" data-show="115"><i class="th" style="background-position:-144px 0"></i>Dragon Piggy</button>
+    <button class="go dj" data-show="116"><i class="th" style="background-position:-180px 0"></i>Piggy Badge</button>
+  </div>
+  <div class="row">
+    <button class="go dj" data-show="114"><i class="th" style="background-position:-216px 0"></i>Team Celeste</button>
+    <button class="go dj" data-show="117"><i class="th" style="background-position:-252px 0"></i>Laser Piggy</button>
+  </div>
+  <div class="row">
+    <button class="go dj" data-show="118"><i class="th" style="background-position:-288px 0"></i>Fight For Love</button>
+    <button class="go dj" data-show="119"><i class="th" style="background-position:-324px 0"></i>Laser Halo</button>
+  </div>
+  <div class="row">
+    <button class="go dj" data-show="120"><i class="th" style="background-position:-360px 0"></i>Shades Duo</button>
+    <button class="go dj" data-show="121"><i class="th" style="background-position:-396px 0"></i>Celeste Letters</button>
+  </div>
+  <div class="row">
+    <button class="go dj" data-show="122"><i class="th" style="background-position:-432px 0"></i>Piggy Letters</button>
+  </div>
+  <p class="note">Party picks:</p>
+  <div class="row">
+    <button class="go dj" data-show="61"><i class="th" style="background-position:-468px 0"></i>Snow Globe Rave</button>
+    <button class="go dj" data-show="76"><i class="th" style="background-position:-504px 0"></i>Ho Ho Ho's</button>
+  </div>
+  <div class="row">
+    <button class="go dj" data-show="59"><i class="th" style="background-position:-540px 0"></i>Disco Ornament</button>
+    <button class="go dj" data-show="62"><i class="th" style="background-position:-576px 0"></i>Light Strand</button>
+  </div>
+  <div class="row">
+    <button class="go dj" data-show="77"><i class="th" style="background-position:-612px 0"></i>Leg Lamp</button>
+    <button class="go dj" data-show="58"><i class="th" style="background-position:-648px 0"></i>Dick in a Box</button>
+  </div>
+  <div class="row">
+    <button class="go dj" data-show="29"><i class="th" style="background-position:-684px 0"></i>Gate B14</button>
+    <button class="go dj" data-show="106"><i class="th" style="background-position:-720px 0"></i>Mirror Ball</button>
+  </div>
+  <div class="row">
+    <button class="go dj" data-show="9"><i class="th" style="background-position:-756px 0"></i>Warp Tunnel</button>
+    <button class="go dj" data-show="12"><i class="th" style="background-position:-792px 0"></i>Beat Fireworks</button>
+  </div>
+  <div class="row">
+    <button class="go dj" data-show="14"><i class="th" style="background-position:-828px 0"></i>Laser Fan</button>
+    <button class="go dj" data-show="123"><i class="th" style="background-position:-864px 0"></i>Liquid Light</button>
+  </div>
+  <div class="row">
+    <button class="go dj" data-show="129"><i class="th" style="background-position:-900px 0"></i>Hello My Name Is</button>
+    <button class="go dj" data-show="131"><i class="th" style="background-position:-936px 0"></i>Devin's Fun Meter</button>
+  </div>
+  <p class="note">Live controls. DROP, Strobe, Breakdown and the colours work on every show; the scenes change the DJ shows (N2N, Turntable, Rampage DJ, Santa Strip).</p>
+  <div class="row">
+    <button class="go" data-dj="0">Scene 1</button>
+    <button class="go" data-dj="1">Scene 2</button>
+    <button class="go" data-dj="2">Scene 3</button>
+  </div>
+  <div class="row">
+    <button class="go" data-dj="3">Scene 4</button>
+    <button class="go" data-dj="4">Scene 5</button>
+    <button class="go" data-dj="5">Scene 6</button>
+  </div>
+  <div class="row">
+    <button class="go" data-dj="12">Breakdown</button>
+    <button class="go" data-dj="10">DROP</button>
+    <button class="go" data-dj="11">Strobe</button>
+  </div>
+  <div class="row" id="djColours"></div>
 </div>
 
 <div class="card" id="northCard">
@@ -262,6 +346,21 @@ if (!navigator.bluetooth) {
 </div>
 
 <div class="card">
+  <h2>Bluetooth name</h2>
+  <p class="note" id="btNote">What your phone lists when it looks for watches, so you can tell yours apart when
+    several are on. Each one starts as <b>Puck</b> and a code of its own, such as <b>Puck 3F7A</b>, or <b>Puck</b>
+    and the name typed on the watch.</p>
+  <label>New name (up to 16 letters)<input id="btname" maxlength="16" placeholder="e.g. Jake"></label>
+  <div class="row">
+    <button class="go" id="saveBt">Rename</button>
+    <button id="clearBt">Use the default</button>
+  </div>
+  <p class="note">Now: <b id="btNow">connect to see</b>. It changes straight away, no restart. Your phone may keep
+    showing the old name for a while: turn the phone's Bluetooth off and on again to refresh it.
+    The watch shows its name in Settings, Bluetooth.</p>
+</div>
+
+<div class="card">
   <h2>Crew</h2>
   <label>Your name (friends see it on their watches)<input id="name" maxlength="12"></label>
   <label>Crew code (everyone in your crew types the same one)<input id="crew" maxlength="12"></label>
@@ -311,11 +410,18 @@ if (!navigator.bluetooth) {
 
 <div class="card">
   <h2>Ear guard</h2>
-  <p class="note">The watch can only guess how loud it is until you check it once. Put a sound-meter app (like NIOSH SLM)
-    next to the watch on <b>Ear Guard</b>, play music, and compare. If the watch reads 6 lower than the app, add 6 to the
-    number below. Saving it turns on the "earplugs?" warnings.</p>
-  <input id="ears" type="number" value="120" min="60" max="180">
+  <p class="note">The watch starts at 98, which matched a phone's sound meter on a real watch. To check yours, put a
+    sound-meter app (like NIOSH SLM) next to the watch on <b>Ear Guard</b>, play music, and compare. If the watch reads 6
+    lower than the app, add 6 to the number below. Saving it turns on the "earplugs?" warnings.</p>
+  <input id="ears" type="number" value="98" min="60" max="180">
   <button class="go" id="saveEars">Save and turn on warnings</button>
+</div>
+
+<div class="card">
+  <h2>Touch</h2>
+  <p class="note">If taps land in the wrong place, run <b>Settings, Touch check</b> on the watch: tap the five dots and it
+    fixes itself. If the fix ever makes things worse, undo it here.</p>
+  <button class="go" id="touchReset">Undo the touch fix</button>
 </div>
 
 </div>
@@ -335,6 +441,8 @@ if (new URLSearchParams(location.search).has('tap')) {
   document.querySelectorAll('.notap').forEach((el) => { el.hidden = true; el.style.display = 'none'; });
   const help = document.getElementById('help');
   help.innerHTML = help.innerHTML.replace('<b>Puck</b>', '<b>TAP</b>');
+  const btNote = document.getElementById('btNote');
+  btNote.innerHTML = btNote.innerHTML.replaceAll('Puck', 'TAP');
   const camp = document.getElementById('lostCamp').parentElement;
   camp.firstChild.textContent = 'Camp or address (like ';
   camp.querySelector('code').textContent = 'Camp TAP, 7:30 & D';
@@ -349,6 +457,7 @@ if (new URLSearchParams(location.search).has('tap')) {
   const words = { 1: 'POP', 6: 'CHEERS', 7: 'TAP' };
   document.querySelectorAll('#spellWord option').forEach((o) => { if (words[o.value]) o.textContent = words[o.value]; });
   document.querySelectorAll('#northCard .note').forEach((el) => { el.innerHTML = el.innerHTML.replace('each Puck shows', 'each watch shows'); });
+  document.getElementById('djCard').remove();  // update 54: the DJ booth's shows are the B14 crew's
 }
 const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';   // the watch reads what we write here
@@ -371,6 +480,8 @@ function heard(line) {
   if (line.startsWith('status ')) {
     const s = Object.fromEntries(line.slice(7).split('|').map((kv) => kv.split('=')));
     $('name').value = s.name || '';
+    if (s.bt !== undefined) $('btNow').textContent = s.bt;
+    if (s.btname !== undefined && document.activeElement !== $('btname')) $('btname').value = s.btname;
     $('crew').value = s.crew || '';
     $('bright').value = s.bright || 70;
     if (s.flight !== undefined) $('flight').value = $('flight').value || s.flight;
@@ -458,6 +569,15 @@ $('saveCrew').onclick = () => {
   if ($('name').value.trim()) send('name ' + $('name').value.trim());
   if ($('crew').value.trim()) send('crew ' + $('crew').value.trim());
 };
+$('saveBt').onclick = () => {
+  send('btname ' + $('btname').value.trim());
+  setTimeout(() => send('status'), 400);
+};
+$('clearBt').onclick = () => {
+  $('btname').value = '';
+  send('btname');
+  setTimeout(() => send('status'), 400);
+};
 $('syncOn').onclick = () => send('sync on');
 $('syncOff').onclick = () => send('sync off');
 $('call').onclick = () => send('call');
@@ -544,6 +664,21 @@ $('follow').onclick = () => {
 $('shout').onclick = () => send('shout');
 document.querySelectorAll('[data-open]').forEach((b) => { b.onclick = () => send('pattern ' + b.dataset.open); });
 document.querySelectorAll('[data-cue]').forEach((b) => { b.onclick = () => send('swarm ' + b.dataset.cue); });
+// The DJ booth (update 54): open a show on every crew Puck, or steer the DJ shows.
+if ($('djColours')) {
+  for (let i = 0; i < 8; i++) {
+    const b = document.createElement('button');
+    b.className = 'go';
+    b.style.background = 'hsl(' + (i * 45) + ', 90%, 50%)';
+    b.style.minWidth = '0';
+    b.title = 'Colour ' + (i + 1);
+    b.dataset.dj = String(20 + i);
+    b.textContent = ' ';
+    $('djColours').appendChild(b);
+  }
+}
+document.querySelectorAll('[data-show]').forEach((b) => { b.onclick = () => send('swarm show ' + b.dataset.show); });
+document.querySelectorAll('[data-dj]').forEach((b) => { b.onclick = () => send('swarm dj ' + b.dataset.dj); });
 // Rudolph and Naughty or Nice pick whom from a number: a new one each time.
 document.querySelectorAll('[data-rcue]').forEach((b) => {
   b.onclick = () => send('swarm ' + b.dataset.rcue + ' ' + Math.floor(Math.random() * 256));
@@ -633,6 +768,7 @@ function showBounces() {
 }
 
 $('saveEars').onclick = () => send('ears ' + $('ears').value);
+$('touchReset').onclick = () => send('touchreset');
 $('sets').value = localStorage.getItem('sets') || '';
 
 // Keeps a copy of this page on the phone, so it opens with no signal.

@@ -133,13 +133,101 @@ jobs:
           if-no-files-found: error
           path: kids-puck/firmware/firmware-out/
 
+  # The downloads (update 54, Justin's suggestion): the guides (PDF) and the
+  # Windows simulators are built here and posted on the repository's
+  # Releases page instead of being committed, since every new copy of a
+  # PDF or zip stays in git's history for good. Each update gets its own
+  # release, "update-N" (N from Version.h), which is also the guide as it
+  # was at that update; a later push in the same update replaces its files.
+  # The newest is always at
+  # https://github.com/jwinco/Noodling/releases/latest/download/<file>.
+  downloads:
+    name: Guides and Windows simulators
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: m5-stopwatch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core g++-mingw-w64-x86-64-posix
+          pip install -r firmware/tools/requirements.txt
+          mkdir -p "$RUNNER_TEMP/node" && cd "$RUNNER_TEMP/node"
+          npm init -y >/dev/null && npm install playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Make the guides
+        working-directory: m5-stopwatch/guide-source
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/node/node_modules"
+          mkdir -p ../out
+          node topdf.js "$PWD/guide.html" "$PWD/../out/Party-Puck-Guide.pdf" "$RUNNER_TEMP/full.png"
+          node tap-guide.js "$PWD/guide.html" "$PWD/../out/TAP-Guide.pdf"
+      - name: Make the Windows simulators
+        run: |
+          tools/build-windows-sim.sh
+          cp windows-simulator/*.zip out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guides
+          if-no-files-found: error
+          path: |
+            m5-stopwatch/out/Party-Puck-Guide.pdf
+            m5-stopwatch/out/TAP-Guide.pdf
+      - name: Post them on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n="$(sed -n 's/^#define PARTY_PUCK_UPDATE \([0-9]*\)$/\1/p' firmware/src/app/Version.h)"
+          tag="update-$n"
+          # The notes are the update's changelog entry.
+          python3 - "$n" > "$RUNNER_TEMP/notes.md" <<'PY'
+          import re, sys
+          log = open('CHANGELOG.md').read()
+          m = re.search(r'^## Update %s - .*?(?=^---$)' % sys.argv[1], log, re.M | re.S)
+          print(m.group(0) if m else 'See CHANGELOG.md.')
+          PY
+          title="$(head -1 "$RUNNER_TEMP/notes.md" | sed 's/^## //')"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" out/* --clobber
+            gh release edit "$tag" --title "$title" --notes-file "$RUNNER_TEMP/notes.md" --latest
+          else
+            gh release create "$tag" out/* --target "$GITHUB_SHA" --title "$title" \
+              --notes-file "$RUNNER_TEMP/notes.md" --latest
+          fi
+      # Once only: the guide copies of updates 11 to 54, as they were kept in
+      # guide-history/ until update 54, go on a release of their own.
+      - name: Keep the older guides
+        working-directory: .  # git archive paths start from here
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view guide-history >/dev/null 2>&1; then
+            git fetch --depth=1 origin 7712ee8c2e5818ee7269e5bb24bce8e0d0ae005c
+            mkdir -p "$RUNNER_TEMP/old"
+            git archive FETCH_HEAD m5-stopwatch/guide-history | tar -x -C "$RUNNER_TEMP/old"
+            gh release create guide-history "$RUNNER_TEMP"/old/m5-stopwatch/guide-history/*.pdf \
+              --target 7712ee8c2e5818ee7269e5bb24bce8e0d0ae005c --latest=false --title "Every older guide (updates 11 to 54)" \
+              --notes "The friends' guide and TAP's as they were at each update up to 54. Newer ones are on each update's own release."
+          fi
+
   # Publishes the friends' website on GitHub Pages: the one-click installer
   # (with the firmware just built) and the phone remote. Only from main.
   # GitHub Pages has to be switched on once, in the repository's Settings,
   # Pages, Source: "GitHub Actions". Until then this job skips publishing.
   website:
     name: Friends' website
-    needs: [firmware, kids]
+    needs: [firmware, kids, downloads]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -223,13 +311,16 @@ jobs:
           }
           JSON
           ls -laR
+      # The guides the downloads job just made.
+      - uses: actions/download-artifact@v4
+        with:
+          name: guides
+          path: m5-stopwatch/web/guide
       # Every installer page shows the latest guide and these build details
       # (update 45): when it was built, the update number, recent updates.
       - name: Add the guide and the build details
         working-directory: .  # the repo's top, not firmware/ (the default above)
         run: |
-          mkdir -p m5-stopwatch/web/guide
-          cp m5-stopwatch/Party-Puck-Guide.pdf m5-stopwatch/TAP-Guide.pdf m5-stopwatch/web/guide/
           python3 - <<'PY'
           import datetime, json, os, re
           version = open('m5-stopwatch/firmware/src/app/Version.h').read()

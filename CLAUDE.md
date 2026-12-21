@@ -25,8 +25,15 @@ index.
     **Changed** and **Fixed**. Leave nothing out, fixes included.
   - Update the guide's "What's new in update N" page (page 2) to match, and
     the update number on its cover.
-  - Save the new guide in `m5-stopwatch/guide-history/` as
-    `Party-Puck-Guide-update-N.pdf` as well as `Party-Puck-Guide.pdf`.
+  - Make both guides locally to check they build and that page 2 fits
+    (git ignores the PDFs). Since update 54 (Justin's suggestion, the
+    owner agreed) **PDFs and Windows zips are never committed**: GitHub's
+    "downloads" job builds them on every push to main and posts them on
+    the Releases page as release `update-N` (N is `PARTY_PUCK_UPDATE` in
+    `Version.h`, so bump both lines there), with the changelog entry as its
+    notes; that release is the guide history. Copies up to update 54 are
+    on the `guide-history` release. Newest:
+    github.com/jwinco/Noodling/releases/latest/download/<file>.
   - When telling the owner what was done, list everything in the update.
   The guide's source is `m5-stopwatch/guide-source/` (`guide.html`, its
   pictures, and `topdf.js` to make the PDF; see its README).
@@ -175,6 +182,17 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   while a sound plays. Hear them: `previews/sounds/gizmoth/`, or record a
   video with sound, `tools/record-video.sh 92 20 out.mp4` (same STOPWATCH_*
   settings as record-gif.sh). GIFs have no sound. Untested on a watch.
+  **Update 50** (from the Kids Puck's Dusty, the owner asked what was
+  worth borrowing): four round picture care buttons always showing in an
+  arc at the bottom (`kButtonAngle`, `buttonAt`, reach 0.26 R, bigger than
+  drawn), need rings on them in place of the top meters, a tap anywhere
+  else pets, bigger and higher pet (rb 0.35 R, by cy - 0.08 R), and props
+  painted per pixel in `src/patterns/GizmothProps.*` (its 15 party snacks
+  in `fx/critter.cpp`'s order, glass, ball, quilt, moon, sun, hearts).
+  Settings, Gizmoth (stage, fill up, new egg) calls `DustyPattern`'s
+  static functions. Kids Puck code is copied, never shared: kids-puck/
+  stays untouched. Record a scripted care run: taps at feed 101/329,
+  water 183/388, play 283/388, sleep 365/329 (`previews/totem-os/92-gizmoth-care.gif`).
 - Patterns 26 to 30 are just for fun: The Burn, Banana, Hot Dog, Gate B14 and Eye
   (an inside joke about partying at gate B14 in Boise airport; it plays a
   plane-landing intro each time it is chosen, timed from `begin()`).
@@ -191,9 +209,11 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   friends. None of it has run on a real watch yet: the owner has not got
   the hardware (December 2026). Vibration was left out: on this watch it goes
   through the PY32 IO expander that also switches power, too risky to drive
-  untested. The README groups patterns by use, not by number.
-  `m5-stopwatch/Party-Puck-Guide.pdf` is the illustrated guide for friends
-  (features, screenshots, setup); refresh it when features change.
+  untested. (Update 53 note: M5Unified now drives the motor itself,
+  `M5.Power.setVibration`; the owner is deciding whether to use it.) The README groups patterns by use, not by number.
+  `Party-Puck-Guide.pdf` (made from `guide-source/guide.html`, posted on
+  the Releases page) is the illustrated guide for friends (features,
+  screenshots, setup); refresh it when features change.
 - In the simulator, `STOPWATCH_PHONE="cmd;cmd"` feeds phone commands at
   start, for example `STOPWATCH_PHONE="wifi Phone|x;flight WN 1234"
   STOPWATCH_SHOT_EVERY=4 tools/record-gif.sh 35 30` for the arrivals board
@@ -263,22 +283,31 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
 - **Name:** the owner calls the whole thing the **Boise B14 Party Puck**
   ("Party Puck" for short; December 2026). It replaced "Totem OS" in
   everything people read: docs, guide, phone page, installer, the home
-  menu title, About, and the Bluetooth name ("Puck <name>"). Code still says
+  menu title, About, and the Bluetooth name ("Puck <name>"; since update 50
+  `fx::bluetoothName`: the name set on the phone's Bluetooth name card,
+  else the typed name, else a code like "Puck 3F7A", renamed live by
+  `platform::phoneRename`). Code still says
   Totem in places (`TOTEM_VISUALIZERS_ONLY`, comments); leave those.
-- **Hardware** (updates 16 and 17): `m5-stopwatch/hardware/` holds the
-  magnet base the owner will wear it with: since update 17 one N45 disc
-  magnet, 2 in x 1/8 in (50.8 x 3.175 mm, supermagnetstore.com), under the
-  watch, and another in a printed cup inside the clothing. Zaven (who came
-  up with wearing it this way) recommended them and Justin bought them;
-  Amazon magnets didn't hold. The magnet covers the speaker, so the base
-  vents it out through a slot in the top edge. `make_base.py` (manifold3d + trimesh) writes
-  the two STL files from M5Stack's size drawing (51.95 x 15.5 mm, M2 screws
-  40 mm apart on the back, raised speaker grille at the top of the back).
+- **Hardware** (`m5-stopwatch/hardware/`): since 19 December 2026 the
+  Puck is worn with **Justin Belcher's backer** (`hardware/justin-backer/`:
+  his Bambu Studio 3MF as received, plus the same shape as an STL; credit
+  him). A 5 mm disc screwed on through the watch's own two M2 holes (40 mm
+  apart; screws about 2 mm longer), a 32.2 mm pocket on the watch side for
+  one 1.26 in x 1/8 in N52 magnet (the owner's BY JMY 20-pack on Amazon),
+  and a second magnet inside the clothing. The watch has four small magnets
+  in its back, so the pocket magnet goes in the way that clings to the
+  watch, then the outside magnet is turned to pull. The owner removed our
+  earlier designs (they didn't print right): the update 16/17 base and cup
+  (`make_base.py`) and the wrist-case snap-in holder (`wristcase-magnet/`)
+  are in git history up to commit 0c83be3; their pictures are kept in
+  `hardware/renders/old-printed-base/` and `old-wristcase-holder/`.
   `render/` renders the Puck with three.js in Playwright (`node render.js`,
-  `python3 make_gif.py`; it serves `m5-stopwatch/` over a local web server).
-  M5Stack's own product photos are linked, not copied. M5Stack's docs need
-  `docs.m5stack.com` and `m5stack-doc.oss-cn-shenzhen.aliyuncs.com`, allowed
-  on the "Noodling (M5Stack docs)" cloud environment.
+  `python3 make_gif.py`; it serves `m5-stopwatch/` over a local web server),
+  now with Justin's backer; the guide's pages 8 and 9 and its appendix use
+  those pictures. M5Stack's own product photos are linked, not copied.
+  M5Stack's docs need `docs.m5stack.com` and
+  `m5stack-doc.oss-cn-shenzhen.aliyuncs.com`, allowed on the "Noodling
+  (M5Stack docs)" cloud environment.
 - **Santa Rampage** (update 19, December 2026): Boise's costumed bar crawl
   the owner's crew puts on each December, ending at the Hot Santa Rave they
   host (Shrine Social Club basement; a fundraiser for the Idaho Burners
@@ -352,27 +381,60 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   (`autolock <min>`, switch "Party mode auto-lock", off by default) locks
   after that long still with no phone connected, showing "Lost?". The
   simulator: `STOPWATCH_PHONE="lockcode ABBA" STOPWATCH_DROP=2` then presses.
-- Menu (December 2026): Swarm holds every crew-together app; **Utilities**
-  (Flashlight, Timers, Stopwatch) holds the tools; Festival is Set Times and
-  Tally; Wellness is Breathe, Meditate, Ear Guard. Holding A on the Clock
-  opens the Flashlight (the "Flashlight shortcut" feature switch). Adding a
-  category shifts the "hideCats" bits, which is fine until watches are out.
+- Menu (update 52, the owner: menus "a bit annoying", "visuals are spread
+  too far out", Settings should be last): `Category` has `parent`,
+  `folder` and `all`. Home lists entries with no parent (Clock, For Molly
+  in her build, Light Shows, Crew, Party, Santa Rampage or TAP's Seasonal,
+  Tools, Wellness) and Settings always last. **Light Shows** is a folder:
+  All Light Shows (`all`, built by `App::rebuildAllShown` from its sibling
+  groups, minus hidden ones; Molly's shows first in her build), Beat Shows
+  (with Justin's 0 to 8), Living Art (with Gallery), Holiday Lights (TAP:
+  Seasonal Lights; Holiday plus Naughty Lights), Just for Fun (with Gate
+  B14), Dragon Piggy. Crew holds the Swarm apps; Party is Party Games plus
+  Festival; Tools is Boise Arrivals, Flashlight, Timers, Stopwatch.
+  Menus don't wrap round (`MenuScreen`). Hold A goes back one level
+  (show, group, folder, home). Single-app groups and All open a show
+  directly. `openMenu` logs "menu N, row N" for checking. Holding A on the
+  Clock opens the Flashlight (the "Flashlight shortcut" feature switch).
+  Saved hidden groups since update 52: "hideCats5" (friends), "hideCatsM2"
+  (Molly), "hideCatsT2" (TAP); change the key again if groups change
+  order, which is fine until watches are out.
 - Justin develops his firmware in parallel (MIT, both ways): features get
   pulled back and forth between his repo and this one. Keep each feature
   self-contained (its own `fx/` file, its own pattern, a small hook in
   `Party`) so it can be lifted out on its own.
+- **Update 56** (the owner, after trying the watches): the clock shows the
+  watch's Bluetooth name under the battery (`PartyInfo::puckName`, switch
+  "Name on clock"). The Kids Puck's touch fix is copied in (never shared):
+  `fx/touchfix.h` smoothing and a saved correction applied in
+  `App::update`, `os::Touches` 48 px wobble and long press as a tap
+  (`longPressIsTap = false` in apps that use holds; set it in any new one),
+  menu drags 20 px, Gizmoth's buttons reach 0.32 R off the pet, and
+  Settings, Touch check (132, crew 36; phone `touchreset`). Ear Guard's
+  default calibration is 98, measured by the owner against a phone meter.
+- **Update 57** (the owner): Turntable (133, `dj/TurntablePattern`, a
+  `DjShow` with 3 scenes: vinyl, coloured vinyl, CDJ jog; DJ Booth and
+  Just for Fun, TAP too with a TAP label; crew 2). `app/DjOverlay` draws
+  DROP, Strobe, Breakdown and colours over any show whose
+  `Pattern::obeysDj()` is false. The phone DJ card sends Celeste's shows
+  and party picks too.
+- **Update 58**: Features, Fast charge ("fFast", off): 425 mA via the
+  M5PM1's GPIO3 (`platform::setFastCharge`, `fx/fastcharge.h`) only while
+  charging and under 80%, screen capped at 40% meanwhile. Simulator
+  `STOPWATCH_BATTERY=<percent>` sets the pretend battery's start.
 - Settings (December 2026) has two pages of its own: **Features** (on/off
   for crew sync, crew messages, swarm cues, follow the leader, help button, fall alert, lost
   screen, ear warnings, water reminder, battery saver, flashlight shortcut, lost
   lock, party mode auto-lock, Easter eggs; the new
   ones are `Party::setFeature` and `PartyInfo::swarmCues` and friends) and
-  **Show in menu** (`hiddenCats_`, a bit per category, saved as "hideCats";
+  **Show in menu** (`hiddenCats_`, a bit per category; keys in the Menu note above;
   `homeCats_` maps home rows to categories). The owner wants every feature
   switchable, in case people dislike one or it glitches: give new features
-  a switch there. Flashlight (51, Utilities) forces 100% brightness through
+  a switch there. Flashlight (51, Tools) forces 100% brightness through
   `Pattern::wantsFullBrightness()`.
   A menu holds at most `MenuScreen::kMaxItems` (24) rows: the home menu is
-  the Clock, every category and Settings, so 22 categories at most. Update
+  the Clock, every top-level group and Settings; a folder or group holds
+  24 rows too (All Light Shows is a pattern list, not a menu). Update
   25 pushed it to 17 with a 16-row limit and Settings silently vanished
   (fixed in update 30); check the bottom of every list after adding rows.
 - The phone page saves itself for use with no signal: `web/phone/sw.js`
@@ -396,11 +458,16 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `Molly-Puck-Simulator-Windows.zip`. Every full build has Settings,
   Background (colours behind the clock and menus; light shows stay black).
   Saved hidden groups: "hideCats4" (friends) and "hideCatsM" (Molly). New
-  things just for her go behind `TOTEM_MOLLY`. Coming next (update 50):
-  her own Meditate (1 to 60 min, prompt on screen, hold to finish and
-  record, chime and glow, streak and total minutes, 60 bpm living art
-  glow); friends keep the original Meditate. Notes: the owner is still
-  thinking.
+  things just for her go behind `TOTEM_MOLLY`. **Her Meditate** (update
+  51, `MollyMeditatePattern`, `MOLLY(mollyMeditate, meditate)` at 38):
+  1 to 60 min, her Background piece glowing 60 a minute
+  (`meditationArt()`, `meditationRecipe()`), prompts, tap pauses, a 2 s
+  hold finishes and records, a singing bowl (`fx::renderBowl`, switch
+  "Meditation bell", `fBell`, Molly's Features only), streak, best and
+  minutes saved as "meditate" (`fx/meditation.h`, tested; days from
+  `daysFromCivil`). The timer runs on `FrameInfo::timeMs`, so it keeps
+  going while she is in the menus. Friends keep the original Meditate.
+  Notes: the owner is still thinking.
 - **Dragon Piggy** (update 45, for the owner's friend Celeste): Dragon
   Piggy (115) in `src/patterns/celeste/`, last group in the menu, in every
   B14 and Molly builds (not TAP since update 48). Crew radio 27. Team Celeste (114) and
@@ -432,14 +499,47 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Naughty Lights; only the Rampage route app (70) is left out. "Rampage"
   is never shown in TAP: `PUCK_CUES_WORD` ("Seasonal cues"), TAP's own
   Spell words in `fx/rampage.cpp`, North Pole card in TAP's words on
-  `phone/?tap`. TAP has its own guide, `m5-stopwatch/TAP-Guide.pdf`,
+  `phone/?tap`. TAP has its own guide, `TAP-Guide.pdf`,
   made from `guide.html` by `guide-source/tap-guide.js` (run it after
-  `topdf.js` every update, save a copy in `guide-history/` as
-  `TAP-Guide-update-N.pdf`); its pictures are `guide-source/img/tap/` and
+  `topdf.js` to check it; GitHub posts it with the other); its pictures are `guide-source/img/tap/` and
   `guide-source/phone-tap/` (`node phone.js "$PWD/phone-tap" tap`). Keep new Boise,
   B14, Rampage and Celeste things out of TAP. Every installer page and the phone remote link their guide; on a phone or any browser without Web Serial the installers show an "Install from a computer" notice instead of the buttons (`web/desktop-only.js`), and the phone remote a Bluefy / Chrome notice without Web Bluetooth. Each installer shows a build box
   (`web/build-info.js` reading `build-info.json`, which CI writes with the
   guide copied to `web/guide/`).
+- **Update 53** (from the research review, the owner's picks): Liquid
+  Light (123, `fx/slosh.h`), Firefly Jar (124, `fx/jar.h`) and Koi Pond
+  (125, `fx/koi.h`) in Beat Shows, crew 1, 53, 5; per-pixel colour helpers
+  in `src/patterns/glow.h`; keep look-up tables as pattern members (a
+  global table cost 1 KB of internal RAM). Battery timer (`fx/battrun.h`,
+  saved as "battRun", shown on Settings, Battery; simulator
+  `STOPWATCH_CHARGING=<from>-<to>`). The accessory (Grove) port's 5 V is
+  switched off at start (`M5.Power.setExtOutput(false)` in
+  `platform_device.cpp`); Features, Port power ("fPort", off) turns it back
+  on through `platform::setPortPower`. M5Stack's schematic shows that boost
+  feeds only the port; the speaker runs from the battery. Untested on a
+  watch.
+- **Update 54** (the owner, for the Hot Santa Rave where N2N headlines):
+  the **DJ booth**. Swarm cues 13 Show (hue byte = local pattern number to
+  open; never mapped through `crewPatternId()`) and 14 Dj (hue byte =
+  `fx::DjCommand`: scenes 0 to 5, drop 10, strobe 11, calm 12, colours 20
+  to 27); `kRampageCueLast` 12, `isRampageCue()`, `isDjCue()`.
+  `Party::playCue` puts DJ commands in `PartyInfo::djCommand`/`djCount`;
+  Features, DJ booth ("fDJ", on). Phone card `#djCard` (removed on ?tap).
+  Shows in `src/patterns/dj/` on a `DjShow` base: N2N 126, Rampage DJ
+  127, Santa Strip 128 (DJ Booth group, not TAP); Hello My Name Is 129
+  (`HelloNamePattern`, Just for Fun, every full build); Radiance 130
+  (Molly only, `RadiancePattern`, inspired by a grooved oval pin she
+  showed: "not exactly clear what it is"). Crew 14, 76, 76, 12, 22. Saved
+  hidden groups since update 54: "hideCats6", "hideCatsM3", "hideCatsT2".
+  Candle keeps its wax in a member cache, Holly's leaves are 2 x 2, art
+  shows open with a fast arctangent (the owner found Candle slow to start).
+- **Update 55**: Devin's Fun Meter (131, Party), by the owner's friend
+  Devin Throngard (github.com/deeveaux/Stopwatch, branch PartyPack),
+  brought in as written; credit him with Justin. `src/patterns/partypack/`
+  (class `DevinFunMeterPattern`, art array from `tools/rgb565_to_cpp.py`),
+  `fx/fun_signals`, `fx/fun_meter`, his tests; `Pattern::audioBlock` gets
+  every 16 ms mic block. Originals in `art/originals/devin-fun-meter/`.
+  Simulator: hold D to dance, `STOPWATCH_DANCE=<from>-<to>`. Crew 43.
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
   `sim-visualizers`) is just patterns 0 to 30 with flat B/A cycling, no
   menus and no `Party` (`FrameInfo::party` is null there, so light shows 0
@@ -466,11 +566,11 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Breathe, Meditate, apps 39 to 51, Features, help, lost and the Easter eggs). Add a GIF there for each new pattern and a row to
   `m5-stopwatch/README.md`.
 - The owner's computer is a Windows 10 PC. They run the simulator from
-  `windows-simulator/Stopwatch-Simulator-Windows.zip`, a ready-made program
-  (unzip, then double-click "Start with drum loop"). After adding or changing
-  a pattern, run `tools/build-windows-sim.sh` from `m5-stopwatch/` and commit
-  both new zips (`Stopwatch-Simulator-Windows.zip` is Totem OS,
-  `Stopwatch-Visualizers-Windows.zip` the light shows), or they won't see it. Justin's sim build uses `sdl2-config`,
+  `Stopwatch-Simulator-Windows.zip`, a ready-made program (unzip, then
+  double-click "Start with drum loop"), downloaded from the Releases page
+  (github.com/jwinco/Noodling/releases). GitHub builds the three zips with
+  `tools/build-windows-sim.sh` on every push to main; don't commit them
+  (since update 54). Run the script locally only to check it still builds. Justin's sim build uses `sdl2-config`,
   which Windows can't run, so the script cross-compiles with MinGW-w64
   instead. Flashing from Windows would go through VS Code's PlatformIO
   extension (untried); `flash.sh` doesn't cover Windows.
@@ -478,7 +578,10 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   the iTunes visualizer, WLED, VJ apps and 9,795 MilkDrop presets. Read its
   README checklist before designing or changing a pattern, and keep
   `guides/6-review-of-our-patterns.md` up to date when patterns change.
-- `research/other-builds.md` lists other StopWatch projects. As of December
+- `research/RESEARCH.md` is the shared research file (the owner, December
+  2026: several chats read and edit it): the watch, print files, add-ons,
+  battery use, other projects. Add finds there, following its edit rules.
+  `research/other-builds.md` lists other StopWatch projects. As of December
   2026 none of them is a music visualizer.
 - `firmware/.github/` and `firmware/.run/` came with Justin's project. GitHub
   ignores workflows that deep, so the checks run from
@@ -626,3 +729,12 @@ needs to sync to a DJ instead of listening.
 | 2026-12-11 | ChatGPT's Celeste badges and lettering, sharp photos (update 47); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP as B14 | 26.0% | 56.2% |
 | 2026-12-11 | TAP all TAP: own startup and name, no Boise, Rampage or Celeste (update 48); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP 25.9% / 48.7% | 26.0% | 56.2% |
 | 2026-12-11 | TAP's Seasonal group and guide, 14:14 sign fix (update 49); visualizers 12.0% / 12.6%; Molly's edition 29.3% / 58.9%; TAP 25.9% / 48.9% | 26.0% | 56.2% |
+| 2026-12-12 | Gizmoth's care buttons and props, Bluetooth names, Turn off (update 50); visualizers 12.0% / 12.6%; Molly's edition 29.4% / 59.4%; TAP 26.0% / 49.4% | 26.0% | 56.7% |
+| 2026-12-16 | Molly's own Meditate (update 51); visualizers 12.0% / 12.6%; Molly's edition 29.5% / 59.5%; TAP 26.0% / 49.4% | 26.0% | 56.7% |
+| 2026-12-16 | Simpler menus: Light Shows folder, merged groups, Settings last (update 52); visualizers 12.0% / 12.6%; Molly's edition 29.5% / 59.5%; TAP 26.0% / 49.4% | 26.0% | 56.7% |
+| 2026-12-17 | Liquid Light, Firefly Jar, Koi Pond, battery timer, accessory port off (update 53); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 59.8%; TAP 26.0% / 49.6% | 26.1% | 56.9% |
+| 2026-12-17 | DJ booth, N2N, Rampage DJ, Santa Strip, Hello My Name Is, Radiance, faster Candle/Holly/painted shows (update 54); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 60.3%; TAP 26.0% / 49.9% | 26.1% | 57.5% |
+| 2026-12-18 | Devin's Fun Meter (update 55); visualizers 12.0% / 12.6%; Molly's edition 29.6% / 67.7%; TAP 26.0% / 57.2% | 26.1% | 64.8% |
+| 2026-12-19 | Name on the clock, touch fix and Touch check, ear guard 98 (update 56); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 67.7%; TAP 26.0% / 57.3% | 26.1% | 64.9% |
+| 2026-12-19 | Turntable, DJ booth over every show (update 57); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 67.9%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
+| 2026-12-19 | Fast charge switch (update 58); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |

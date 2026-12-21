@@ -68,16 +68,22 @@ struct Category {
   const char* blurb;  // a few words under the name
   float hue;          // its colour in the menu
   std::vector<size_t> apps;
+  int parent = -1;     // the folder it is in, or -1 for the home menu (update 52)
+  bool folder = false;  // a folder of groups (Light Shows): no apps of its own
+  bool all = false;     // every show in its folder's groups, one after another
 };
 
-// The menu's categories, top to bottom. Every app is in at least one,
-// except Mega Banana, which only the secret code opens.
+// The menu's groups and folders, top to bottom. Home lists those with no
+// parent; a folder lists its own. Every app is in a group, except Mega
+// Banana, which only the secret code opens.
 const std::vector<Category>& allCategories();
 
 #ifdef TOTEM_MOLLY
 // Molly's living art backgrounds (os::kBackdrops' art), made the first time
 // each is asked for. Not in the pattern list.
 Pattern* backdropPattern(int art);
+// The same pieces glowing 60 times a minute, for her Meditate (update 51).
+Pattern* meditationArt(int art);
 #endif
 
 // The first category holding `app`, or -1.
@@ -89,4 +95,6 @@ int categoryOf(size_t app);
 // watch on another version (ChatGPT's uses its own 82 and up) never jumps to
 // an unrelated pattern. ChatGPT's version does the same with its own.
 constexpr size_t kLastSharedPattern = 81;
+// Settings, Touch check (update 56): in no menu, Settings opens it.
+constexpr size_t kTouchCheckApp = 132;
 size_t crewPatternId(size_t local);

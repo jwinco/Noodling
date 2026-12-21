@@ -3,6 +3,165 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-19 (update 58)
+- M5Stack's StopWatch page: the charger's PROG pin is the M5PM1's GPIO3.
+  Driven low it charges at 425 mA; floating (input, no pull) at 185 mA,
+  the default, which a reset or power-off restores. M5Unified 0.2.29 knows
+  the chip (`M5.Power.M5pm1`) but has no StopWatch charge-current call, so
+  we set the pin ourselves. 425 mA on a 450 mAh cell is about 0.94C.
+- The cell's own datasheet isn't published, so its rated charge current
+  is unknown; that's why Fast charge stops at 80% and dims the screen.
+- In the simulator, `STOPWATCH_BATTERY=40 STOPWATCH_CHARGING=2-25` with
+  `fFast=1` in `.pio/sim-settings.txt` (a normal run, not screenshots)
+  logs "charge current 425 mA" about 10 s after plugging in, brightness
+  130 to 49 of 255, and back to 185 mA 10 s after unplugging.
+
+## 2026-12-19 (update 57)
+- `DjShow` ignores DJ commands that arrived before the show began, so
+  `STOPWATCH_PHONE` scene commands (fed at start) do nothing in the sim.
+  Use `STOPWATCH_CREW_EVENTS="cue:14:<cmd>@<sec>"` instead; screenshot mode
+  runs about five times faster than real time, so the seconds don't line
+  up with GIF time. The Turntable's three-scene picture is a still.
+- `M5Canvas::pushRotateZoom`'s transparent colour must be given as
+  `color888(...)` from the sprite itself; a plain 565 number was read as a
+  different colour.
+- The overlay leaves DJ shows alone (they act on commands themselves) and
+  resets when the show changes, so a breakdown doesn't follow you into
+  another show.
+- A constant named `kTwoPi` in the Turntable clashed with another in scope;
+  it is `kTurn` there.
+
+## 2026-12-19 (hardware: Justin's backer)
+- Our printed base and the wrist-case holder didn't print right (the
+  owner). Justin Belcher designed a backer instead; the owner sent his
+  Bambu Studio 3MF. Measured from the file: a 50.8 mm disc, 4.97 mm thick,
+  a 32.2 mm pocket about 3.3 mm deep on the watch side, M2 clearance holes
+  (2.2 mm) 40 mm apart with 4.6 mm counterbores on the outside starting
+  about 2 mm up, so screws need about 2 mm more length. Printed tilted with
+  supports in PLA.
+- The pocket magnet sits right on the watch's four small back magnets, so
+  its orientation is set by them; only the outside magnet gets turned to
+  pull. The owner's words: make sure the magnets you attach don't push
+  back on the one in the pocket.
+- The exact Amazon page for the magnets isn't in the repo (amazon.com is
+  not reachable from the cloud session); the README links a search for the
+  BY JMY 20-pack's title until the owner sends the link.
+
+## 2026-12-19 (update 56)
+- The owner set the ear guard to 98 on the phone page and found it matched
+  their phone's sound meter on a real watch: the first measured number for
+  the microphone's level (the 120 default was a guess, 22 dB high).
+- The Kids Puck's touch fix (its update 6) came across as a copy. Its cause
+  is still unmeasured; ask the owner what the Touch check says ("bottom was
+  N px off") on each watch.
+- The visualizers build grew about 17 KB of flash with only the touch
+  smoother and saved correction added; most likely `sscanf` with `%f`
+  (reading the saved line) pulling in the float reader. Harmless at 12.9%.
+- `guide-source/phone.js` opens `/home/user/noodling/...` (lower case),
+  which isn't where the repo is in a cloud session; run a copy with the
+  path fixed. The phone page has gained cards since its pictures were
+  last taken, so retaking them all renumbers them against the guide; only
+  the ear guard picture (`card17.png` in both folders) was replaced.
+- In scripted touch runs the GIF drops repeated frames, so pick frames by
+  time (`ffmpeg -ss`) rather than by number.
+
+## 2026-12-18 (update 55)
+- Devin found M5GFX 0.2.36 gives the StopWatch a 468 x 468 canvas on the
+  watch (466 in the sim). Our per-pixel shows already use `canvas.width()`
+  as the row stride, so they are fine; anything new must do the same.
+- Assembler `.incbin` (Devin's way of linking art) depends on the compile
+  directory, so the MinGW Windows build can't follow it; a generated array
+  works everywhere and the linker drops it from the visualizers build.
+- `STOPWATCH_DANCE` uses wall-clock time like `STOPWATCH_BOUNCE`; in GIF
+  recordings MOVE still locks on (the bounce is 2 Hz, the demo beat ~96 BPM,
+  so no in-time bonus is promised).
+
+## 2026-12-17 (update 54)
+- Slow starts (owner: Candle took about 10 s before the buttons worked):
+  in the sim Holly's slowest frame was 11 ms and Candle's 7 ms, Liquid
+  Light 7 ms, Warp Tunnel 3 ms. Per-pixel work that doesn't change frame to
+  frame (Candle's wax) belongs in a cache repainted a slice at a time.
+- Opening a painting ran `atan2` and `sqrt` on every pixel of the map. A
+  polynomial arctangent is within 0.0001 degrees and much cheaper, and
+  Around, Upward and Downward flows never need the distance.
+- The sim's demo drum loop is about 96 BPM, not 120: 32 beats take about
+  20 s. Time contact sheets of scene changes with that.
+- `tap-guide.js`'s `find()` matches an element's text, not its HTML, so a
+  key with `</b>` in it never matches.
+- Repo size (Justin's point): the pack was 423 MB; history by type was
+  zips about 3.9 GB uncompressed, GIFs 415 MB, PDFs 270 MB. Since update 54
+  PDFs and zips are built by CI and posted on Releases, not committed.
+  Old history still holds them; only a history rewrite would shrink it.
+- `PARTY_PUCK_UPDATE` (a number, read by CI for the installer's build box)
+  had stayed at 51 while `PARTY_PUCK_UPDATE_TEXT` moved on. Bump both.
+- A cue that carries a local pattern number (Show) must never be mapped
+  through `crewPatternId()`: it is our own command, only for our builds.
+
+## 2026-12-17 (update 53)
+- M5Unified's `setExtOutput` on the StopWatch clears the power chip's
+  BOOST_EN bit. M5Stack's schematic: that boost feeds only the Grove port
+  through a TPS22916 switch; the speaker amp (AW8737) runs from the battery
+  rail, so turning it off doesn't silence the watch.
+- M5Unified now drives the StopWatch's vibration motor itself (PWM on the
+  M5IOE1 expander, `M5.Power.setVibration`), so the old "too risky" note
+  about vibration may no longer hold. Not used yet; the owner is deciding.
+- Firefly sync: pulling clocks toward the flash on every kick, with clocks
+  running at half the beat, split them into two groups half a cycle apart.
+  Flash once per given beat and pass every other kick instead.
+- A static float table in a pattern's .cpp costs internal RAM; as a member
+  it lives in PSRAM with the pattern (`made<>`). Liquid Light's sine table
+  went from +1 KB internal to nothing.
+- `STOPWATCH_CHARGING=<from>-<to>` pretends the sim is on the charger.
+
+## 2026-12-16 (update 52)
+- "Settings isn't last" was really the wrap-round: pressing A at the top
+  of a menu jumped to the bottom row. Lists now stop at the ends.
+- GIF frames can't prove where a menu went (shows animate, and press times
+  drift from frame times), so `openMenu` logs "menu N, row N". Run
+  `.pio/build/sim/program` with `STOPWATCH_PRESS` and grep the log.
+- The home menu opens on row 1, not row 0: in press scripts the first B
+  moves past the row you meant.
+
+## 2026-12-16
+- In the simulator, `FrameInfo::touch.x` isn't kept once the finger lifts,
+  so a tap read on its release frame lands at x 0 (the far left). Molly's
+  Meditate first read its taps that way and every middle tap stepped the
+  length down. Remember where the finger was while it is down.
+- Script time in `STOPWATCH_PRESS` runs ahead of the pattern's own
+  `timeMs` in screenshot mode: a hold at 42 s came about 52 s into the GIF.
+  Record longer than the script and check the last frames.
+- Opaque glow circles over living art look like flat bands and hide the
+  painting; a glowing ring at the edge reads better.
+
+## 2026-12-14
+- Magnet holder from the owner's wrist case (`hardware/wristcase-magnet/`).
+  manifold3d said the solid was fine, yet the STL came back leaky: where a
+  trim cylinder grazes the case's rounded top edge, vertices a few microns
+  apart get welded on reload. Trimming only where the lugs were (|y| > 17,
+  below z 10) fixed it. Always reload the STL and check watertight. Also
+  caught a paper-thin floor left inside the ring by a bore that stopped at
+  z 0: probe solid/empty at points, don't trust pictures alone.
+- Two 1.26 in (32 mm) magnets don't fit side by side under a 52 mm watch;
+  stacking two is the stronger option. Small magnets lose pull across a
+  cloth gap faster than one big one.
+
+## 2026-12-12
+- Update 50: the Kids Puck session had already solved small-screen care
+  buttons for children (bigger tap areas than the drawing, always shown,
+  pictures not words). Lifting it was mostly copying and swapping the
+  kids' foods for Gizmoth's party snacks; the props file has no state, so
+  it dropped in. The timing in screenshot frames is about 55 a second, not
+  48, so pick frames by 55 when checking a scripted run.
+- Bluetooth names: NimBLE 2.6 puts the advertised name in the scan
+  response when that is on, so names up to about 29 bytes fit beside the
+  128-bit UART service. Phones cache names by address, so a rename can
+  look like it didn't work until the phone's Bluetooth is toggled.
+- The green blinking the owner saw with the screen off is the ESP32's
+  download mode, entered by holding the power button (M5Stack's StopWatch
+  docs: one press resets or turns on, a double-click turns off). Nothing
+  in our firmware turned it off before; Settings, Turn off now tries
+  M5Unified's power off, then deep sleep. Untried on a watch.
+
 ## 2026-12-11
 - Phones and the installer: ESP Web Tools only shows a small "unsupported"
   line where the install button goes, so on a phone the page looked broken

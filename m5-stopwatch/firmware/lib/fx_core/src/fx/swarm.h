@@ -28,9 +28,27 @@ enum class Cue : uint8_t {
   Spell,      // each watch shows one letter of a word, in the crew's order
   Rudolph,    // a red nose goes round the crew and stops on one: they lead
   Naughty,    // every watch gets a verdict: NAUGHTY or NICE
+  // The DJ booth (update 54; the phone page's DJ Booth card). Neither draws
+  // anything over the screen:
+  Show,       // every watch opens the show numbered in the cue's byte
+  Dj,         // a live command for the DJ shows (fx::DjCommand in the byte)
 };
-constexpr int kCueCount = 12;      // not counting None
-constexpr int kBasicCueCount = 6;  // the Swarm app's six; the rest are the Rampage's
+constexpr int kCueCount = 14;          // not counting None
+constexpr int kBasicCueCount = 6;      // the Swarm app's six
+constexpr int kRampageCueLast = 12;    // 7 to 12 are the Santa Rampage's
+inline bool isRampageCue(int cue) { return cue > kBasicCueCount && cue <= kRampageCueLast; }
+inline bool isDjCue(int cue) { return cue > kRampageCueLast && cue <= kCueCount; }
+
+// The DJ's live commands, carried in a Dj cue's byte. The DJ shows read the
+// newest one from PartyInfo (djCommand, djCount).
+enum DjCommand : uint8_t {
+  kDjScene0 = 0,     // 0 to 5: pick a scene (each DJ show says what they are)
+  kDjDrop = 10,      // the drop: everything at once
+  kDjStrobe = 11,    // white strobe for a few seconds
+  kDjCalm = 12,      // breakdown: slow and dim until the next command
+  kDjColour0 = 20,   // 20 to 27: a colour, kDjColour0 + n for hue n / 8
+};
+constexpr int kDjScenes = 6, kDjColours = 8;
 
 // The cue's name on buttons and in pop-ups ("Pulse"), and the word the phone
 // page sends for it ("pulse").

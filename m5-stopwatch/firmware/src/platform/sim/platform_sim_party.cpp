@@ -286,6 +286,13 @@ void phoneStart(const char*) {
 
 void phoneStop() {}
 
+void phoneRename(const char* deviceName) { std::printf("Bluetooth name: %s\n", deviceName); }
+
+void powerOff() {
+  std::printf("Turned off\n");
+  std::exit(0);
+}
+
 bool phoneConnected() { return phoneFed; }
 
 size_t phoneRead(char* data, size_t size) {
@@ -327,10 +334,28 @@ bool clockNow(int64_t* utcSeconds) {
 
 void clockSet(int64_t utcSeconds) { clockOffset = utcSeconds - static_cast<int64_t>(std::time(nullptr)); }
 
+// STOPWATCH_CHARGING=<from>-<to> pretends the watch is on the charger
+// between those seconds (update 53, for the battery timer).
 int batteryPercent(bool* charging) {
   *charging = false;
+  if (const char* window = std::getenv("STOPWATCH_CHARGING")) {
+    double from = 0.0;
+    double to = 0.0;
+    const double t = millis() / 1000.0;
+    if (std::sscanf(window, "%lf-%lf", &from, &to) == 2 && t >= from && t < to) *charging = true;
+  }
+  // STOPWATCH_BATTERY=<percent>: start the pretend battery there (update 58,
+  // to try Fast charge, which works only below 80%).
+  static const int full = [] {
+    const char* start = std::getenv("STOPWATCH_BATTERY");
+    const int v = start ? std::atoi(start) : 80;
+    return v >= 6 && v <= 100 ? v : 80;
+  }();
   const int drained = static_cast<int>(millis() / 60000);  // a percent a minute
-  return drained < 75 ? 80 - drained : 5;
+  return drained < full - 5 ? full - drained : 5;
 }
+
+void setPortPower(bool on) { logf("port 5V %s (pretend)", on ? "on" : "off"); }
+void setFastCharge(bool on) { logf("charge current %s (pretend)", on ? "425 mA (fast)" : "185 mA"); }
 
 }  // namespace platform

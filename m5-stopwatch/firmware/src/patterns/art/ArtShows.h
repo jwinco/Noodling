@@ -30,4 +30,7 @@ const ArtRecipe& celesteRecipe(int i);
 // Moon, Teal Slate, Orchid Petal and Rose Petal, calm and dimmed.
 constexpr int kBackdropPieces = 4;
 const ArtRecipe& backdropRecipe(int i);
+// The same four for her Meditate (update 51): a soft glow 60 times a
+// minute, a little brighter than behind the menus.
+const ArtRecipe& meditationRecipe(int i);
 #endif

@@ -2,8 +2,8 @@
 
 Everything that has changed, newest first. Each update lists what is
 **new**, what **changed** and what was **fixed**, and links the guide (PDF)
-as it was at that update. The guide's second page always shows the latest
-update.
+as it was at that update (on the project's Releases page since update 54).
+The guide's second page always shows the latest update.
 
 The Boise B14 Party Puck (called Totem OS until update 15) is built on Justin Belcher's
 [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch) (MIT).
@@ -15,10 +15,473 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 58 - 19 December 2026: Fast charge
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-58/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-58/TAP-Guide.pdf)
+
+The owner asked about charging faster, and whether it would hurt the
+watches. In every full build (B14, Molly's and TAP); the visualizers build
+has no Settings and charges as before.
+
+**New**
+- **Fast charge**, in Settings, Features, **off unless you turn it on**.
+  On, the watch charges at 425 mA instead of the normal 185 mA (both are
+  M5Stack's own settings for this watch), so a top-up takes about half as
+  long. To go easy on the battery:
+  - it only charges fast while plugged in and under 80%, then goes back
+    to the normal rate for the last stretch;
+  - it waits 10 seconds before believing the charging signal, which
+    flickers on some watches;
+  - the screen dims to 40% at most while it fast charges, to keep the
+    watch cool (the Flashlight still goes to full);
+  - a restart or turning the watch off always puts it back to normal.
+  Settings, Battery says "fast charging" while it is.
+  Best for a quick top-up before going out; leave it off for everyday
+  charging, which is gentlest on the battery.
+
+**Changed**
+- The simulator can start its pretend battery at any level
+  (`STOPWATCH_BATTERY=<percent>`), to try Fast charge.
+- Both guides: page 2 and the Features table.
+
+**Fixed**
+- Nothing this time.
+
+Untested on a real watch: feel the back near the end of a fast charge. If
+it gets too hot to hold comfortably, turn Fast charge off.
+
+Built on Justin Belcher's Stopwatch firmware (MIT).
+
+---
+
+## Update 57 - 19 December 2026: Turntable, and the DJ steers every show
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-57/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-57/TAP-Guide.pdf)
+
+The owner asked for the DJ to be able to steer Celeste's piggy shows and
+other fun ones too, and for a spinning turntable show that makes it clear
+it's a DJ setup.
+
+**New**
+- **Turntable** (133), a light show: a DJ deck seen from above, spinning at
+  a steady 33 1/3. Three scenes the DJ can pick, or that change by
+  themselves every 32 beats:
+  - a black record whose played grooves glow with the music, while the
+    needle slowly creeps inward;
+  - a see-through coloured record with rings for the bass, mids and highs;
+  - a CDJ-style jog wheel: a ring of lights, the tempo in BPM, DECK 1,
+    PLAY and CUE.
+  The tone arm, strobe dots, pitch fader, START and 33/45 buttons, and a
+  "DJ" label that turns with the record ("TAP RECORDS" on TAP watches).
+  Kicks flash the grooves and send rings out. In Light Shows, DJ Booth
+  (second, after N2N) and in Just for Fun (TAP too).
+- **The DJ steers every show.** DROP, Strobe, Breakdown and the colour
+  buttons on the phone page's DJ Booth card now work over any show, not
+  only the DJ shows: DROP is a white flash with rings, Strobe a three
+  second strobe, Breakdown dims the show until the next command, and a
+  colour puts a fading ring of it round the edge. Scenes still only change
+  the DJ shows (N2N, Turntable, Rampage DJ, Santa Strip). Off with the
+  same switch as the rest of the DJ booth (Settings, Features, DJ booth).
+- **More shows on the DJ Booth card**, in three rows: the DJ shows,
+  Celeste's piggy shows (Dragon Piggy, Piggy Badge, Team Celeste, her four
+  pictures and the two letterings), and party picks (Snow Globe Rave, Ho
+  Ho Ho's, Disco Ornament, Light Strand, Leg Lamp, Dick in a Box, Gate
+  B14, Mirror Ball, Warp Tunnel, Beat Fireworks, Laser Fan, Liquid Light,
+  Hello My Name Is, Devin's Fun Meter).
+- **A little picture of each show on the DJ Booth buttons**, so the DJ
+  can tell them apart at a glance in the dark. All 27 come in one small
+  picture (65 KB) that the phone page keeps for use with no signal.
+
+**Changed**
+- DJ Booth group: N2N, Turntable, Rampage DJ, Santa Strip.
+- TAP's Just for Fun gains Turntable.
+- Crew radio: Turntable goes out as Disco Ball (2), the other show that
+  spins.
+- Both guides: page 2, the DJ booth page and the menu tables.
+
+**Fixed**
+- Nothing this time.
+
+Built on Justin Belcher's Stopwatch firmware (MIT).
+
+---
+
+## Update 56 - 19 December 2026: your name on the clock, easier taps, ear guard at 98
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-56/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-56/TAP-Guide.pdf)
+
+Three things the owner asked for after trying the watches. In every full
+build (B14, Molly's and TAP). The visualizers build only gets the steadier
+touch (it has no clock or Settings).
+
+**New**
+- **Your watch's name on the clock**, just under the battery, so it's easy
+  to see whose watch is whose: "Puck Justin", "Puck Molly", or "TAP ..." on
+  TAP watches. It is the watch's Bluetooth name, the one the phone page
+  lists. A watch with no name set yet shows a short code ("Puck 3F7A"):
+  type a name on the watch or set one on the phone page's Bluetooth name
+  card. Settings, Features, **Name on clock** turns it off.
+- **Touch check** in Settings (from the Kids Puck's update 6): tap five
+  dots as they appear (middle, top, right, bottom, left). The watch works
+  out how far off its touch is, fixes it, and says which dot was furthest
+  off ("bottom was 25 px off"). Then four bubbles where Gizmoth's buttons
+  are let you try it, with **again** and **undo**. The fix is saved.
+- **Undo the touch fix** on the phone page (a new Touch box), in case the
+  fix ever makes things worse (phone command `touchreset`).
+
+**Changed**
+- **Taps are more forgiving everywhere**, the bottom edge most of all (from
+  the Kids Puck):
+  - a press stays one press when the touch screen loses the finger for a
+    moment;
+  - a finger that wobbles or slides a little (up to about 48 pixels, was
+    24) still taps, and the point stays where it landed;
+  - a long press counts as a tap, except in apps where holding does
+    something (Timers, Tally, Bounce Sesh, Naughty Dares and Gizmoth);
+  - the menus don't take a small slide for a scroll (20 pixels, was 10).
+- **Gizmoth's care buttons are easier to hit**: off the pet a tap counts
+  for a button from further away (about a third of the radius, was a
+  quarter), and a slow press on a button now presses it. Holding a finger
+  on the empty space round Gizmoth is still the camera flash.
+- **Ear Guard reads 98 by default** (was 120, a guess): the owner found 98
+  matched a sound-meter app on their phone, on a real watch. The phone
+  page's ear guard box starts at 98 too.
+- **Ear warnings can be turned on in Settings, Features** without the phone
+  page first. They still start off.
+- Crew radio: the Touch check goes out as the Clock (36).
+- Both guides: page 2, the ear guard steps and Settings.
+
+**Fixed**
+- Taps near the bottom of the screen (Gizmoth's buttons) were hard to land
+  on the watches. The exact cause isn't measured yet; the Touch check will
+  show how far off each watch is.
+
+Built on Justin Belcher's Stopwatch firmware (MIT).
+
+---
+
+## Update 55 - 18 December 2026: Devin's Fun Meter
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-55/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-55/TAP-Guide.pdf)
+
+Our friend Devin Throngard's Fun Meter, from his PartyPack branch of
+Justin's Stopwatch (github.com/deeveaux/Stopwatch), brought in as he wrote
+it at the owner's request. In every full build (B14, Molly's and TAP); the
+visualizers build is unchanged.
+
+**New**
+- **Devin's Fun Meter** (131, Party, next to our Fun Meter): an old-style
+  dial that measures the fun around you, 0 to 100. LAUGH lights for bursts
+  of laughter, BEAT for a steady beat and MOVE for dancing in a steady
+  rhythm; dancing in time with the music scores extra. Tap the dial to
+  switch between the best 3-second average, live, and the all-time peak.
+  It listens on the watch only and records nothing. Devin's 20 tests come
+  with it.
+- Simulator: hold **D** to dance (a steady bounce, Devin's key), or
+  `STOPWATCH_DANCE=<from>-<to>` for previews.
+
+**Changed**
+- The watch now hands patterns every 16 ms slice of microphone sound as it
+  arrives (Devin's change), so his meter catches short sounds like laughs.
+  Other patterns see the sound exactly as before.
+- Crew radio: Devin's Fun Meter goes out as our Fun Meter (43).
+- Flash use is up about 7% (to 64.8%): the dial is a full-size picture.
+- Both guides: page 2, the Party lists and the at-a-glance table.
+
+**Fixed**
+- The TAP guide's page 2 ran past the bottom of the page (since update
+  54); its pictures are smaller now.
+
+Built on Justin Belcher's Stopwatch firmware (MIT). Devin's Fun Meter by
+Devin Throngard.
+
+---
+
+## Update 54 - 17 December 2026: DJ booth, N2N, Rampage DJ, Santa Strip, Hello My Name Is, Radiance, faster shows
+
+Guide: [Party-Puck-Guide-update-54.pdf](https://github.com/jwinco/Noodling/releases/download/update-54/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide-update-54.pdf](https://github.com/jwinco/Noodling/releases/download/update-54/TAP-Guide.pdf)
+
+For the Hot Santa Rave: a DJ booth so the DJ (N2N is headlining) can steer
+every Puck from a phone, three shows made for it, a name tag sticker, and
+a show just for Molly. Speed fixes for the shows that were slow to start.
+
+**New**
+- **DJ booth** (B14 and Molly's builds, not TAP): a new DJ Booth card on
+  the phone page. One tap puts every crew Puck in range on the same show
+  (N2N, Rampage DJ, Santa Strip, Hello My Name Is, or Celeste's piggy
+  shows), and live controls steer the DJ shows: six scenes, eight colours,
+  DROP, Strobe and Breakdown. Two new crew cues carry it (Show 13 and DJ
+  14; phone commands `swarm show <number>` and `swarm dj <number>`). A
+  Puck ignores them if its new **DJ booth** switch (Settings, Features,
+  on to start) is off, or in lost mode.
+- **N2N** (126, new DJ Booth group): made for N2N's headline set. Four
+  scenes that change every 32 beats: his name in neon tubes over a
+  heartbeat trace that follows the kicks, a beating heart with "DANCE
+  THERAPY" (his label's name), a striped retro sunset with neon palms, and
+  a tunnel of neon frames. Original lettering, not his logo.
+- **Rampage DJ** (127, DJ Booth): six Santa Rampage scenes, every 16
+  beats: the sleigh across the moon, HO HO HO, a candy cane spiral, a
+  snowstorm, presents, and SANTA RAMPAGE in lights.
+- **Santa Strip** (128, DJ Booth): Santa at a pole losing a piece every
+  two bars (hat, coat, trousers) down to heart boxers and stripy socks,
+  then a NAUGHTY bar and a HO HO HOT finale. Goofy, nothing shown.
+- **Hello My Name Is** (129, Just for Fun, every full build including
+  TAP): your name on a name tag sticker that hops on the kick, with
+  doodles, an underline scribble and glitter. Tap it to type your name.
+- **Radiance** (130, For Molly, her edition only): an oval of grooves
+  that gather to a glowing centre, with light flowing inward on every
+  kick and the centre blooming when it arrives. Gold, rose and teal.
+
+**Changed**
+- **Faster**: Candle now paints its wax once and reuses it, Holly paints
+  its leaves in 2 x 2 squares, and the painted shows (Ornament, Fireplace,
+  Gallery, Celeste's pictures and the rest) skip maths they don't need
+  when they open, with a quicker angle sum. Same look.
+- Crew radio: N2N, Rampage DJ, Santa Strip, Hello My Name Is and Radiance
+  go out as 14, 76, 76, 12 and 22.
+- Show in menu: the new DJ Booth group moved the saved hidden groups, so
+  they reset once ("hideCats6", Molly's "hideCatsM3"; TAP unchanged).
+- The North Pole app's buttons stop at the Rampage cues, so the new DJ
+  cues don't show up there.
+- Both guides: page 2, the menu table, Just for Fun, the phone page and
+  the Features table.
+- **Downloads move to the Releases page** (Justin's suggestion): the
+  guides (PDF) and the Windows simulators are no longer saved in the
+  project. GitHub makes them on every update and posts them on the
+  project's Releases page (github.com/jwinco/Noodling/releases), one
+  release per update with its changelog. Every older guide copy is on the
+  "guide-history" release. A PDF or zip is a whole new copy each time,
+  and git keeps every one for good (the zips alone took about 3.9 GB);
+  text files like this changelog and the guide's source store only the
+  changed lines, and their history can be read line by line.
+
+**Fixed**
+- Candle, Holly and the painted shows took several seconds to start and
+  ignored the buttons meanwhile (the owner's report). Untested on a watch.
+- The installer pages' build box said update 51 since update 52 (the
+  update number GitHub reads hadn't been bumped).
+
+Built on Justin Belcher's Stopwatch firmware (MIT).
+
+---
+
+## Update 53 - 17 December 2026: Liquid Light, Firefly Jar, Koi Pond, battery timer
+
+Guide: [Party-Puck-Guide-update-53.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-53.pdf)
+· TAP's: [TAP-Guide-update-53.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/TAP-Guide-update-53.pdf)
+
+What the owner picked from the research file's review. In every full build
+(B14, Molly's and TAP); the visualizers build is unchanged.
+
+**New**
+- **Liquid Light** (123, Beat Shows): glowing liquid that stays level as
+  the watch tilts, lags behind a quick turn and sloshes back, with waves
+  across it. Each kick throws up a wave, a burst of bubbles and a brighter
+  glow; colours step every eight beats; a shake splashes it.
+- **Firefly Jar** (124, Beat Shows): fireflies in a glass jar that wander
+  and twinkle on their own, then fall into step with the music until the
+  whole jar flashes on every other kick. A shake scatters them and knocks
+  them out of step. New colour every 16 kicks.
+- **Koi Pond** (125, Beat Shows): four koi circling under lily pads at a
+  steady pace. Each kick drops a ripple and flicks their tails; touch the
+  water and they come to your finger.
+- **Battery timer** (Settings, Battery): how long since the watch came off
+  the charger ("2h 40m off charger"), and while charging how long the last
+  full run lasted. It carries on across a restart if the clock is set.
+- **Port power** (Settings, Features, off to start): powers the accessory
+  (Grove) port for an add-on.
+
+**Changed**
+- The watch switches the accessory port's 5 V off at start to save
+  battery; nothing used it. M5Stack's circuit diagram shows that power
+  feeds only the port (the speaker runs from the battery), so sound is not
+  affected. Untested on a real watch.
+- Settings refreshes its Battery row every 5 seconds while open.
+- Crew radio: Liquid Light goes out as Plasma, Firefly Jar as Fireflies,
+  Koi Pond as Star Field.
+- Both guides: page 2, the light shows list, the Features table, Settings
+  and the battery tips.
+
+**Fixed**
+- Nothing broken this time.
+
+Built on Justin Belcher's Stopwatch firmware (MIT).
+
+---
+
+## Update 52 - 16 December 2026: simpler menus
+
+Guide: [Party-Puck-Guide-update-52.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-52.pdf)
+· TAP's: [TAP-Guide-update-52.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/TAP-Guide-update-52.pdf)
+
+The owner found the menus on every adult Puck annoying: light shows spread
+over too many groups and Settings not at the end. The home menu is now
+short, the light shows live in one folder, and similar groups are merged.
+Same in the B14 friend build, Molly's edition and TAP.
+
+**New**
+- **Light Shows folder** on the home menu. Inside: All Light Shows, Beat
+  Shows, Living Art, Holiday Lights (TAP: Seasonal Lights), Just for Fun
+  and Dragon Piggy (not in TAP).
+- **All Light Shows**: every light show in one long list, so B and A just
+  scroll through them all. Groups hidden in Show in menu are left out of
+  it too. In Molly's edition her shows come first.
+- A "menu N, row N" line in the USB log each time a menu opens, for
+  checking menus.
+
+**Changed**
+- Groups merged: Beat Shows now includes Justin's originals (0 to 8);
+  Living Art includes the Gallery pieces; Holiday and Naughty Lights are
+  one group, Holiday Lights; Swarm joined Crew; Party Games and Festival are
+  one group, Party; Utilities is now Tools and has Boise Arrivals; Gate
+  B14 is in Just for Fun. The Boise group is gone.
+- Home menu (B14 friend build): Clock, Light Shows, Crew, Party, Santa
+  Rampage, Tools, Wellness, Settings. Molly's edition has For Molly first.
+  TAP has its Seasonal apps group in place of Santa Rampage.
+- **Settings is always the last row**, and lists no longer wrap round from
+  the top to the bottom.
+- Holding A goes back one level: from a show to its group, from a group
+  to the Light Shows folder, then to home.
+- Show in menu lists every group and says which are inside Light Shows.
+  Everyone's hidden groups are reset to all shown, because the groups
+  changed (saved as "hideCats5", "hideCatsM2" and "hideCatsT2").
+- The guides (both) describe the new menus, with new pictures; the old
+  pictures are kept in guide-source/img/versions/.
+
+**Fixed**
+- "Settings isn't the last row": pressing A at the top of the home menu
+  wrapped round to Settings at the bottom. Lists stop at the ends now.
+
+Also brought in: update 51 (Molly's Meditate), made in another chat on
+branch claude/intelligent-newton-boxz50, merged into main here.
+
+Built on Justin Belcher's Stopwatch firmware (MIT).
+
+---
+
+## Update 51 - 16 December 2026: Molly's own Meditate
+
+Guide: [Party-Puck-Guide-update-51.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-51.pdf)
+· TAP's: [TAP-Guide-update-51.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/TAP-Guide-update-51.pdf)
+
+The Meditate that was planned for Molly since update 45. It is in Molly's
+edition only; the B14 friend build and TAP keep the original Meditate.
+
+**New**
+- **Molly's Meditate** (app 38 in her edition, Wellness): tap the left or
+  right to choose from 1 to 60 minutes (every minute up to 10, then every
+  5; it remembers the last length), the middle to begin.
+- **Living art that glows 60 times a minute** while she sits: her chosen
+  Background painting (the Moon if she picked a plain colour), calm, with
+  a soft breath of light every second. A ring round the edge shows the
+  time left, lit teal to lilac, and fades as the time goes.
+- **A prompt on screen**: after the first few seconds a gentle line fades
+  in at the bottom, a new one every 45 seconds ("Breathe in light", "Feel
+  the earth hold you", "Open like a lotus", "Moonlight on still water", 13
+  in all).
+- **Tap to pause, hold to finish**: a tap pauses and another goes on;
+  holding a finger down for 2 seconds (a gold ring fills as you hold)
+  finishes early and still records the time sat.
+- **A singing bowl**: a soft bell at the start and a full one at the end,
+  made from four slowly beating tones (no recordings). Hear them in
+  `previews/sounds/meditate/`. A new **Meditation bell** switch in
+  Settings, Features (her edition) turns them off; Silent stops them too.
+- **The end**: the ring swells with light and settles, a lotus opens over
+  the painting, and it says Namaste with how long she sat.
+- **Streak and minutes**: sittings of 30 seconds or more are saved: days in
+  a row, her best run, and minutes in all, shown on the choosing screen
+  ("3 days in a row", "145 min in all") and at the end. A day missed
+  starts the streak again. With the watch's date unknown, minutes still
+  count but the streak waits. Tested in `fx/meditation.h`.
+- **The timer keeps going** if she leaves for the menus mid-sitting and
+  comes back.
+
+**Changed**
+- The welcome screen says Update 51.
+
+**Fixed**
+- Nothing this time.
+
+---
+
+## Update 50 - 12 December 2026: Gizmoth's big buttons, Bluetooth names, Turn off
+
+Guide: [Party-Puck-Guide-update-50.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-50.pdf)
+· TAP's: [TAP-Guide-update-50.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/TAP-Guide-update-50.pdf)
+
+The owner asked what from the Kids Puck's moth (kids-puck/, its updates 3
+and 4) was worth bringing to the grown-up Gizmoth ("bigger touch areas and
+stuff like that ... since the screen is just so small"), and for a way to
+tell several watches apart on Bluetooth. Their watches also kept blinking
+green with the screen off until the battery died: that is download mode,
+from holding the power button. Molly's Meditate moves to update 51.
+
+**New**
+- **Gizmoth's care buttons are always there**: four round picture buttons
+  in an arc round the bottom, each its own colour: a burrito (feed), a
+  water drop, a beach ball (play), a moon on the night (sleep), or a sun to
+  wake it. A ring round each shows how full that need is (in place of the
+  thin meters round the top); a button that's needed bounces and its ring
+  flashes. After midnight the feed button turns red with "?!".
+- **Easier to hit**: a tap counts for a button anywhere within a quarter of
+  the screen's radius of it, the button grows a little when pressed, and a
+  tap anywhere else pets it.
+- **You see it cared for**: its snack (from its 15 party snacks, now each
+  drawn: burrito, Clif bar, bacon, sequin, pickle, cold ramen, glow stick,
+  grilled cheese, electrolyte tab, playa dust, pierogi, lost earring,
+  frozen grape, jerky, mystery gummy) flies up from the button and is
+  eaten in three bites with crumbs flying, with the munch on the first
+  bite; the glass of water slides up, tips to its mouth and drains with a
+  slurp; when full it shakes the food or glass "no"; a beach ball bounces
+  on its head for 3 seconds when you play; a patchwork quilt, moon and
+  stars at bedtime; the sun comes up when it wakes; three hearts float up
+  when you pet it, however new you are. Fed after midnight it still turns
+  gremlin, and eats the snack in one go. The props are painted per pixel
+  (`src/patterns/GizmothProps.*`, from the Kids Puck's `DustyProps`, with
+  our own snacks).
+- **Settings, Gizmoth**: its stage (tap for the next: egg, Grub, Dust Moth,
+  Elder, back to Grub), Fill up (all needs full, not sulking) and New egg
+  (tap twice). For after a wipe, or to skip ahead.
+- **Bluetooth names**: each watch advertises as `Puck` (TAP: `TAP`) and
+  either the name chosen on the phone page, the name typed on the watch if
+  it isn't the default, or a code from its radio address, like
+  `Puck 3F7A`, so no two are alike. `fx/btname.h` (tested). The phone
+  remote has a **Bluetooth name** card (up to 16 letters, or Use the
+  default) that renames it at once, no restart (`btname <text>`, saved as
+  "btName"); `platform::phoneRename`. Phones may cache the old name until
+  their Bluetooth is turned off and on; the card says so. Settings,
+  Bluetooth shows the name. The status line sends `btname` and `bt`.
+- **Settings, Turn off** (tap twice): `platform::powerOff`, M5Unified's
+  power off, then the deepest sleep if the watch is still on (a press of
+  the power button starts it again). Not yet tried on a watch.
+- **How to turn it off**, on the cover of both guides and every install
+  page: double-click the power button; holding it puts the watch in
+  download mode (blinking green light) and the battery keeps draining.
+
+**Changed**
+- Gizmoth is bigger (0.35 of the screen's radius, was 0.3) and sits higher,
+  above the buttons. What it says moved up to the top edge; its stage and
+  bond show there just after a touch when it has nothing to say.
+- Phone remote: the connect note says the watch shows as Puck and its own
+  code or name.
+
+**Fixed**
+- Playing stops when another button is pressed: the ball goes away (the
+  Kids Puck's fix for its song, brought over).
+- Watches all showed as "Puck Name" on Bluetooth until a name was typed,
+  and a new name only showed after a restart.
+
+---
+
 ## Update 49 - 11 December 2026: TAP's Seasonal group and guide
 
-Guide: [guide-history/Party-Puck-Guide-update-49.pdf](guide-history/Party-Puck-Guide-update-49.pdf)
-· TAP's: [guide-history/TAP-Guide-update-49.pdf](guide-history/TAP-Guide-update-49.pdf)
+Guide: [Party-Puck-Guide-update-49.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-49.pdf)
+· TAP's: [TAP-Guide-update-49.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/TAP-Guide-update-49.pdf)
 
 The owner: "We can remove the rampage heading and anything rampage and
 just have a seasonal section for tap. That way you can use all the
@@ -71,7 +534,7 @@ update 50.
 
 ## Update 48 - 11 December 2026: TAP is all TAP
 
-Guide: [guide-history/Party-Puck-Guide-update-48.pdf](guide-history/Party-Puck-Guide-update-48.pdf)
+Guide: [Party-Puck-Guide-update-48.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-48.pdf)
 
 The owner: "Tap build shouldnt have Celeste, piggy, Boise or b14 stuff.
 Make startup and branding all tap." TAP stands for Team Ass Pop (a
@@ -117,7 +580,7 @@ champagne cork popped at someone), so a popping champagne bottle, and
 
 ## Update 47 - 11 December 2026: Celeste's badges and name signs, sharper photos
 
-Guide: [guide-history/Party-Puck-Guide-update-47.pdf](guide-history/Party-Puck-Guide-update-47.pdf)
+Guide: [Party-Puck-Guide-update-47.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-47.pdf)
 
 The owner found Celeste's photos "a little grainy" and asked to fix them,
 and sent ChatGPT's new pictures (branch `puck-art-handoff-2026-12-11`):
@@ -168,7 +631,7 @@ moves to update 48.
 
 ## Update 46 - 11 December 2026: the two badges come out for now
 
-Guide: [guide-history/Party-Puck-Guide-update-46.pdf](guide-history/Party-Puck-Guide-update-46.pdf)
+Guide: [Party-Puck-Guide-update-46.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-46.pdf)
 
 The owner: "You can remove the dance commander and team Celeste ones - I'll
 have to have gpt do better images for you to work with." Molly's Meditate
@@ -201,7 +664,7 @@ moves to update 47.
 
 ## Update 45 - 11 December 2026: Dragon Piggy, and the installer pages say what they hold
 
-Guide: [guide-history/Party-Puck-Guide-update-45.pdf](guide-history/Party-Puck-Guide-update-45.pdf)
+Guide: [Party-Puck-Guide-update-45.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-45.pdf)
 
 The owner asked for a "dragon piggy" badge series for their friend Celeste,
 build details and the guide on every installer page, the full build to be
@@ -263,7 +726,7 @@ friend build. Molly's Meditate moves to update 46.
 
 ## Update 44 - 11 December 2026: Molly's own edition
 
-Guide: [guide-history/Party-Puck-Guide-update-44.pdf](guide-history/Party-Puck-Guide-update-44.pdf)
+Guide: [Party-Puck-Guide-update-44.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-44.pdf)
 
 The owner: "Take all of the Molly shows to private just for her ... She
 likes teal for colors. Give the friends one selectable background colors in
@@ -319,7 +782,7 @@ it early, for Santa Rampage.
 
 ## Update 43 - 11 December 2026: every ChatGPT picture comes to life
 
-Guide: [guide-history/Party-Puck-Guide-update-43.pdf](guide-history/Party-Puck-Guide-update-43.pdf)
+Guide: [Party-Puck-Guide-update-43.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-43.pdf)
 
 The owner liked the photographic pieces ChatGPT made on its own branch and
 asked for the holiday ones suggested and everything else as living art.
@@ -355,7 +818,7 @@ asked for the holiday ones suggested and everything else as living art.
 
 ## Update 42 - 11 December 2026: Holiday, and a better Snowman Globe
 
-Guide: [guide-history/Party-Puck-Guide-update-42.pdf](guide-history/Party-Puck-Guide-update-42.pdf)
+Guide: [Party-Puck-Guide-update-42.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-42.pdf)
 
 **New**
 - **Holiday**, a new group first in the home menu: quiet, realistic pieces
@@ -395,7 +858,7 @@ Guide: [guide-history/Party-Puck-Guide-update-42.pdf](guide-history/Party-Puck-G
 
 ## Update 41 - 11 December 2026: tap to stop a SHOUT
 
-Guide: [guide-history/Party-Puck-Guide-update-41.pdf](guide-history/Party-Puck-Guide-update-41.pdf)
+Guide: [Party-Puck-Guide-update-41.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-41.pdf)
 
 The owner, with the crew radio now working between two watches (Bluetooth
 left on): SHOUT in Find made the other watch flash "HERE!", with no way to
@@ -420,7 +883,7 @@ stop it.
 
 ## Update 40 - 11 December 2026: the crew radio's real bug
 
-Guide: [guide-history/Party-Puck-Guide-update-40.pdf](guide-history/Party-Puck-Guide-update-40.pdf)
+Guide: [Party-Puck-Guide-update-40.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-40.pdf)
 
 With update 39 both watches showed "awake" on channel 1 and the radio
 confirmed every message went out, yet neither heard a single message, not
@@ -445,7 +908,7 @@ receives.
 
 ## Update 39 - 11 December 2026: tune the beat yourself
 
-Guide: [guide-history/Party-Puck-Guide-update-39.pdf](guide-history/Party-Puck-Guide-update-39.pdf)
+Guide: [Party-Puck-Guide-update-39.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-39.pdf)
 
 After update 36's beat finder did worse on a real watch than on simulated
 music, the beat is now tuned on the watch, by the owner, one change at a
@@ -479,7 +942,7 @@ time, instead of guessed from here.
 
 ## Update 38 - 11 December 2026: the beat put back, and the crew radio listens
 
-Guide: [guide-history/Party-Puck-Guide-update-38.pdf](guide-history/Party-Puck-Guide-update-38.pdf)
+Guide: [Party-Puck-Guide-update-38.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-38.pdf)
 
 The radio check from update 37 showed what was wrong: both watches (Molly's
 and John's, crew code B14, channel 1) had sent hundreds of messages and
@@ -521,7 +984,7 @@ fix and now it's working horribly".
 
 ## Update 37 - 11 December 2026: crew radio check
 
-Guide: [guide-history/Party-Puck-Guide-update-37.pdf](guide-history/Party-Puck-Guide-update-37.pdf)
+Guide: [Party-Puck-Guide-update-37.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-37.pdf)
 
 The owner put the same crew code on two watches and they didn't find each
 other. The crew code itself is handled correctly (spaces and upper or lower
@@ -556,7 +1019,7 @@ and fixes one way it could get stuck.
 
 ## Update 36 - 11 December 2026: a steadier beat
 
-Guide: [guide-history/Party-Puck-Guide-update-36.pdf](guide-history/Party-Puck-Guide-update-36.pdf)
+Guide: [Party-Puck-Guide-update-36.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-36.pdf)
 
 The owner found the lights hit some beats and skipped others, and reacted to
 talking. We looked at the whole path from the microphone to the lights and
@@ -635,7 +1098,7 @@ delay is about 30 ms.
 
 ## Update 35 - 11 December 2026: Gizmoth's voice
 
-Guide: [guide-history/Party-Puck-Guide-update-35.pdf](guide-history/Party-Puck-Guide-update-35.pdf)
+Guide: [Party-Puck-Guide-update-35.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-35.pdf)
 
 **New**
 - Gizmoth makes sounds through the watch's speaker: a hello chirp when you
@@ -669,7 +1132,7 @@ Guide: [guide-history/Party-Puck-Guide-update-35.pdf](guide-history/Party-Puck-G
 
 ## Update 34 - 11 December 2026: Gizmoth and the three rules
 
-Guide: [guide-history/Party-Puck-Guide-update-34.pdf](guide-history/Party-Puck-Guide-update-34.pdf)
+Guide: [Party-Puck-Guide-update-34.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-34.pdf)
 
 **New**
 - Dusty is now called **Gizmoth**, and it has three rules.
@@ -704,7 +1167,7 @@ Guide: [guide-history/Party-Puck-Guide-update-34.pdf](guide-history/Party-Puck-G
 
 ## Update 33 - 10 December 2026: Snowman Globe
 
-Guide: [guide-history/Party-Puck-Guide-update-33.pdf](guide-history/Party-Puck-Guide-update-33.pdf)
+Guide: [Party-Puck-Guide-update-33.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-33.pdf)
 
 **New**
 - Snowman Globe (93, first in Naughty Lights): a snowman in a red scarf and
@@ -728,7 +1191,7 @@ Guide: [guide-history/Party-Puck-Guide-update-33.pdf](guide-history/Party-Puck-G
 
 ## Update 32 - 10 December 2026: Dusty remembers you
 
-Guide: [guide-history/Party-Puck-Guide-update-32.pdf](guide-history/Party-Puck-Guide-update-32.pdf)
+Guide: [Party-Puck-Guide-update-32.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-32.pdf)
 
 **New**
 - Dusty remembers you. Petting, stroking, tickling, feeding and playing
@@ -760,7 +1223,7 @@ Guide: [guide-history/Party-Puck-Guide-update-32.pdf](guide-history/Party-Puck-G
 
 ## Update 31 - 10 December 2026: B14 welcome, a safer start, smoother shows
 
-Guide: [guide-history/Party-Puck-Guide-update-31.pdf](guide-history/Party-Puck-Guide-update-31.pdf)
+Guide: [Party-Puck-Guide-update-31.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-31.pdf)
 
 **New**
 - A Boise B14 welcome screen each time the watch starts: runway lights,
@@ -803,7 +1266,7 @@ Guide: [guide-history/Party-Puck-Guide-update-31.pdf](guide-history/Party-Puck-G
 
 ## Update 30 - 9 December 2026: Settings is back on the home menu
 
-Guide: [guide-history/Party-Puck-Guide-update-30.pdf](guide-history/Party-Puck-Guide-update-30.pdf)
+Guide: [Party-Puck-Guide-update-30.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-30.pdf)
 
 **New**
 - Nothing new on the watch. Checks when the firmware is built now stop a
@@ -828,7 +1291,7 @@ branch (its Features list had the same limit); nothing was copied across.
 
 ## Update 29 - 9 December 2026: Friendly with ChatGPT's Pucks, and a lighter visualizers build
 
-Guide: [guide-history/Party-Puck-Guide-update-29.pdf](guide-history/Party-Puck-Guide-update-29.pdf)
+Guide: [Party-Puck-Guide-update-29.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-29.pdf)
 
 **New**
 - Running records alongside this changelog, so ChatGPT (and future
@@ -856,7 +1319,7 @@ Guide: [guide-history/Party-Puck-Guide-update-29.pdf](guide-history/Party-Puck-G
 
 ## Update 28 - 9 December 2026: Dusty, reborn as a glowing dust moth
 
-Guide: [guide-history/Party-Puck-Guide-update-28.pdf](guide-history/Party-Puck-Guide-update-28.pdf)
+Guide: [Party-Puck-Guide-update-28.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-28.pdf)
 
 **New**
 - Dusty has a new body, painted pixel by pixel for the OLED instead of
@@ -897,7 +1360,7 @@ Guide: [guide-history/Party-Puck-Guide-update-28.pdf](guide-history/Party-Puck-G
 
 ## Update 27 - 9 December 2026: Dusty, a pet on the watch
 
-Guide: [guide-history/Party-Puck-Guide-update-27.pdf](guide-history/Party-Puck-Guide-update-27.pdf)
+Guide: [Party-Puck-Guide-update-27.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-27.pdf)
 
 **New**
 - **Dusty** (92, in Party Games): a pet that lives on the watch. A scruffy,
@@ -931,7 +1394,7 @@ Guide: [guide-history/Party-Puck-Guide-update-27.pdf](guide-history/Party-Puck-G
 
 ## Update 26 - 9 December 2026: Living Art moves
 
-Guide: [guide-history/Party-Puck-Guide-update-26.pdf](guide-history/Party-Puck-Guide-update-26.pdf)
+Guide: [Party-Puck-Guide-update-26.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-26.pdf)
 
 **New**
 - The Living Art paintings now move in shape, not just in light. Each
@@ -959,7 +1422,7 @@ Guide: [guide-history/Party-Puck-Guide-update-26.pdf](guide-history/Party-Puck-G
 
 ## Update 25 - 8 December 2026: Living Art and ChatGPT's Bardo
 
-Guide: [guide-history/Party-Puck-Guide-update-25.pdf](guide-history/Party-Puck-Guide-update-25.pdf)
+Guide: [Party-Puck-Guide-update-25.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-25.pdf)
 
 **New**
 - **Living Art**, a new menu group: nine paintings ChatGPT made for the
@@ -992,7 +1455,7 @@ Guide: [guide-history/Party-Puck-Guide-update-25.pdf](guide-history/Party-Puck-G
 
 ## Update 24 - 8 December 2026: Living Faultline spreads wider
 
-Guide: [guide-history/Party-Puck-Guide-update-24.pdf](guide-history/Party-Puck-Guide-update-24.pdf)
+Guide: [Party-Puck-Guide-update-24.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-24.pdf)
 
 **New**
 - Nothing new this time.
@@ -1012,7 +1475,7 @@ Guide: [guide-history/Party-Puck-Guide-update-24.pdf](guide-history/Party-Puck-G
 
 ## Update 23 - 8 December 2026: Living Faultline
 
-Guide: [guide-history/Party-Puck-Guide-update-23.pdf](guide-history/Party-Puck-Guide-update-23.pdf)
+Guide: [Party-Puck-Guide-update-23.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-23.pdf)
 
 **New**
 - **Living Faultline** (81), in For Molly, right after Faultline: the same
@@ -1036,7 +1499,7 @@ Guide: [guide-history/Party-Puck-Guide-update-23.pdf](guide-history/Party-Puck-G
 
 ## Update 22 - 8 December 2026: Bardo and Faultline, for Molly
 
-Guide: [guide-history/Party-Puck-Guide-update-22.pdf](guide-history/Party-Puck-Guide-update-22.pdf)
+Guide: [Party-Puck-Guide-update-22.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-22.pdf)
 
 Two shows inspired by two of Molly's Wild Unknown Archetypes cards, The
 Bardo and The Faultline. They are original drawings in the spirit of the
@@ -1067,7 +1530,7 @@ cards, not copies of the artwork.
 
 ## Update 21 - 8 December 2026: Leg Lamp and New Year's Eve
 
-Guide: [guide-history/Party-Puck-Guide-update-21.pdf](guide-history/Party-Puck-Guide-update-21.pdf)
+Guide: [Party-Puck-Guide-update-21.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-21.pdf)
 
 **New**
 - **Leg Lamp** (77), a light show in Naughty Lights: a fishnet leg lamp in
@@ -1101,7 +1564,7 @@ Guide: [guide-history/Party-Puck-Guide-update-21.pdf](guide-history/Party-Puck-G
 
 ## Update 20 - 8 December 2026: Floating on black
 
-Guide: [guide-history/Party-Puck-Guide-update-20.pdf](guide-history/Party-Puck-Guide-update-20.pdf)
+Guide: [Party-Puck-Guide-update-20.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-20.pdf)
 
 From Justin's first rave test: the screen's black is truly off, so a show
 on pure black loses the watch's round edge and seems to float on your
@@ -1148,7 +1611,7 @@ clothes. Black also uses no battery.
 
 ## Update 19 - 8 December 2026: Santa Rampage
 
-Guide: [guide-history/Party-Puck-Guide-update-19.pdf](guide-history/Party-Puck-Guide-update-19.pdf)
+Guide: [Party-Puck-Guide-update-19.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-19.pdf)
 
 For Boise Santa Rampage and the Hot Santa Rave, Saturday 19 December.
 
@@ -1200,7 +1663,7 @@ For Boise Santa Rampage and the Hot Santa Rave, Saturday 19 December.
 
 ## Update 18 - 8 December 2026: the renderings, full size
 
-Guide: [guide-history/Party-Puck-Guide-update-18.pdf](guide-history/Party-Puck-Guide-update-18.pdf) (30 pages)
+Guide: [Party-Puck-Guide-update-18.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-18.pdf) (30 pages)
 
 **New**
 - Guide: an appendix (pages 24 to 30) with every rendering of the finished
@@ -1218,7 +1681,7 @@ Guide: [guide-history/Party-Puck-Guide-update-18.pdf](guide-history/Party-Puck-G
 
 ## Update 17 - 8 December 2026: Justin's 2 inch magnets
 
-Guide: [guide-history/Party-Puck-Guide-update-17.pdf](guide-history/Party-Puck-Guide-update-17.pdf) (23 pages)
+Guide: [Party-Puck-Guide-update-17.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-17.pdf) (23 pages)
 
 **Changed**
 - **The magnets:** the base now takes **one N45 neodymium disc, 2 inches
@@ -1254,7 +1717,7 @@ Guide: [guide-history/Party-Puck-Guide-update-17.pdf](guide-history/Party-Puck-G
 
 ## Update 16 - 8 December 2026: the Puck itself, and its magnet base
 
-Guide: [guide-history/Party-Puck-Guide-update-16.pdf](guide-history/Party-Puck-Guide-update-16.pdf) (23 pages)
+Guide: [Party-Puck-Guide-update-16.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-16.pdf) (23 pages)
 
 **New**
 - **The magnet base:** print files for a base that holds the watch, with
@@ -1290,7 +1753,7 @@ Guide: [guide-history/Party-Puck-Guide-update-16.pdf](guide-history/Party-Puck-G
 
 ## Update 15 - 7 December 2026: the lost lock, and a new name
 
-Guide: [guide-history/Party-Puck-Guide-update-15.pdf](guide-history/Party-Puck-Guide-update-15.pdf) (21 pages)
+Guide: [Party-Puck-Guide-update-15.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Party-Puck-Guide-update-15.pdf) (21 pages)
 
 **New**
 - **A new name:** the **Boise B14 Party Puck** ("Party Puck" for short).
@@ -1344,7 +1807,7 @@ Guide: [guide-history/Party-Puck-Guide-update-15.pdf](guide-history/Party-Puck-G
 
 ## Update 14 - 7 December 2026: the Swarm group finished
 
-Guide: [guide-history/Totem-OS-Guide-update-14.pdf](guide-history/Totem-OS-Guide-update-14.pdf) (20 pages)
+Guide: [Totem-OS-Guide-update-14.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Totem-OS-Guide-update-14.pdf) (20 pages)
 
 **New**
 - **Follow the Leader** (app 52): tap LEAD and every friend's watch switches
@@ -1387,7 +1850,7 @@ Guide: [guide-history/Totem-OS-Guide-update-14.pdf](guide-history/Totem-OS-Guide
 
 ## Update 13 - 7 December 2026: switch anything off, and a Flashlight
 
-Guide: [guide-history/Totem-OS-Guide-update-13.pdf](guide-history/Totem-OS-Guide-update-13.pdf)
+Guide: [Totem-OS-Guide-update-13.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Totem-OS-Guide-update-13.pdf)
 
 **New**
 - **Settings, Features**: an on/off switch for each feature (crew sync, crew
@@ -1398,7 +1861,7 @@ Guide: [guide-history/Totem-OS-Guide-update-13.pdf](guide-history/Totem-OS-Guide
 
 ## Update 12 - 7 December 2026: Swarm, and a phone page that works offline
 
-Guide: [guide-history/Totem-OS-Guide-update-12.pdf](guide-history/Totem-OS-Guide-update-12.pdf)
+Guide: [Totem-OS-Guide-update-12.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Totem-OS-Guide-update-12.pdf)
 
 **New**
 - **Swarm** (48): tap Pulse, Wave, Countdown, Lighters up, Bees or Colour
@@ -1411,7 +1874,7 @@ Guide: [guide-history/Totem-OS-Guide-update-12.pdf](guide-history/Totem-OS-Guide
 
 ## Update 11 - 7 December 2026: the guide for friends
 
-Guide: [guide-history/Totem-OS-Guide-update-11.pdf](guide-history/Totem-OS-Guide-update-11.pdf)
+Guide: [Totem-OS-Guide-update-11.pdf](https://github.com/jwinco/Noodling/releases/download/guide-history/Totem-OS-Guide-update-11.pdf)
 
 **New**
 - An illustrated PDF guide for friends, with four pages on the phone remote

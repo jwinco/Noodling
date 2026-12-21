@@ -39,6 +39,8 @@ const char* cueName(Cue cue) {
     case Cue::Spell: return "Spell it out";
     case Cue::Rudolph: return "Rudolph";
     case Cue::Naughty: return "Naughty or Nice";
+    case Cue::Show: return "Show";
+    case Cue::Dj: return "DJ";
     case Cue::None: break;
   }
   return "";
@@ -58,6 +60,8 @@ const char* cueWord(Cue cue) {
     case Cue::Spell: return "spell";
     case Cue::Rudolph: return "rudolph";
     case Cue::Naughty: return "naughty";
+    case Cue::Show: return "show";
+    case Cue::Dj: return "dj";
     case Cue::None: break;
   }
   return "";
@@ -92,6 +96,8 @@ float cueLength(Cue cue, int size) {
     case Cue::Spell: return 8.0f;
     case Cue::Rudolph: return kRudolphSpin + 3.0f;
     case Cue::Naughty: return 5.0f;
+    case Cue::Show:
+    case Cue::Dj: return 0.3f;
     case Cue::None: break;
   }
   return 0.0f;
@@ -155,6 +161,8 @@ CueLook cueLook(Cue cue, float age, int rank, int size) {
     case Cue::Naughty:
       look.flash = flashAt(age, 1.5f, 1.2f);
       break;
+    case Cue::Show:
+    case Cue::Dj:
     case Cue::None: break;
   }
   return look;

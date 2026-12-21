@@ -17,6 +17,19 @@ static void test_words_go_both_ways() {
   TEST_ASSERT_FALSE(fx::parseCue("disco", &cue));
 }
 
+static void test_dj_cues_are_neither_basic_nor_rampage() {
+  fx::Cue cue = fx::Cue::None;
+  TEST_ASSERT_TRUE(fx::parseCue("show", &cue));
+  TEST_ASSERT_TRUE(fx::isDjCue(static_cast<int>(cue)));
+  TEST_ASSERT_TRUE(fx::parseCue("dj", &cue));
+  TEST_ASSERT_TRUE(fx::isDjCue(static_cast<int>(cue)));
+  TEST_ASSERT_FALSE(fx::isRampageCue(static_cast<int>(cue)));
+  TEST_ASSERT_TRUE(fx::isRampageCue(static_cast<int>(fx::Cue::Naughty)));
+  TEST_ASSERT_FALSE(fx::isDjCue(static_cast<int>(fx::Cue::Naughty)));
+  // They draw nothing over the screen.
+  TEST_ASSERT_EQUAL_FLOAT(0.0f, fx::cueLook(fx::Cue::Show, 0.05f, 0, 3).flash);
+}
+
 static void test_a_pulse_flashes_on_time_on_every_watch() {
   for (int rank = 0; rank < 5; ++rank) {
     TEST_ASSERT_FLOAT_WITHIN(0.01f, 1.0f, fx::cueLook(fx::Cue::Pulse, 0.0f, rank, 5).flash);
@@ -102,6 +115,7 @@ static void test_the_newest_potato_wins() {
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_words_go_both_ways);
+  RUN_TEST(test_dj_cues_are_neither_basic_nor_rampage);
   RUN_TEST(test_a_pulse_flashes_on_time_on_every_watch);
   RUN_TEST(test_a_wave_goes_round_in_rank_order);
   RUN_TEST(test_the_countdown_counts_then_drops);

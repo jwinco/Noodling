@@ -33,6 +33,21 @@ float randomIn(uint32_t& seed, float lo, float hi) {
   return lo + (hi - lo) * static_cast<float>(seed >> 8) * (1.0f / 16777216.0f);
 }
 
+// The angle round the middle as a share of a turn, 0 at the top, clockwise.
+// A fast arctangent (within about 0.3 degrees): the place in a 64-step table
+// needs no more.
+float turnOf(float dx, float dy) {
+  const float ax = std::fabs(dx), ay = std::fabs(dy);
+  const float hi = ax > ay ? ax : ay, lo = ax > ay ? ay : ax;
+  if (hi <= 0.0f) return 0.25f;
+  const float t = lo / hi, t2 = t * t;
+  float a = t * (0.99997726f + t2 * (-0.33262347f + t2 * (0.19354346f + t2 * (-0.11643287f + t2 * (0.05265332f - t2 * 0.01172120f)))));
+  if (ay > ax) a = 1.57079633f - a;
+  if (dx < 0.0f) a = 3.14159265f - a;
+  if (dy < 0.0f) a = -a;
+  return wrap01(a / kTwoPi + 0.25f);
+}
+
 }  // namespace
 
 ArtPattern::Spark ArtPattern::sparks_[ArtPattern::kSparks];
@@ -86,18 +101,20 @@ bool ArtPattern::open(int width, int height) {
         const int sat = (red - blue) * 100 / red;
         if (sat > 15 && sat < 62 && green * 100 > red * 55) cls = 1;
       }
+      // Only the maths the flow needs (update 54: a square root and an
+      // arctangent for every pixel made opening a painting slow on the watch).
       const float dx = x - cx, dy = y - cy;
-      const float dist = std::sqrt(dx * dx + dy * dy) / r;
-      const float angle = wrap01(std::atan2(dy, dx) / kTwoPi + 0.25f);  // 0 at the top, clockwise
       float place = 0.0f;
       switch (recipe_.flow) {
-        case ArtRecipe::Flow::Outward: place = dist; break;
-        case ArtRecipe::Flow::Around: place = angle; break;
+        case ArtRecipe::Flow::Outward: place = std::sqrt(dx * dx + dy * dy) / r; break;
+        case ArtRecipe::Flow::Around: place = turnOf(dx, dy); break;
         case ArtRecipe::Flow::Upward: place = 1.0f - static_cast<float>(y) / height; break;
         case ArtRecipe::Flow::Downward: place = static_cast<float>(y) / height; break;
-        case ArtRecipe::Flow::Eye:
-          place = dist < recipe_.innerRadius ? 0.5f * dist / recipe_.innerRadius : 0.5f + 0.5f * angle;
+        case ArtRecipe::Flow::Eye: {
+          const float dist = std::sqrt(dx * dx + dy * dy) / r;
+          place = dist < recipe_.innerRadius ? 0.5f * dist / recipe_.innerRadius : 0.5f + 0.5f * turnOf(dx, dy);
           break;
+        }
       }
       int p = static_cast<int>(place * 63.0f + 0.5f);
       p = p < 0 ? 0 : (p > 63 ? 63 : p);

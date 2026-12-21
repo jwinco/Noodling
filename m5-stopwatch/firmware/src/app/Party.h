@@ -6,6 +6,8 @@
 #include <cstdint>
 
 #include "fx/command.h"
+#include "fx/battrun.h"
+#include "fx/fastcharge.h"
 #include "fx/bounce.h"
 #include "fx/crew.h"
 #include "fx/fall.h"
@@ -98,6 +100,11 @@ class Party {
   // The system settings, which Settings changes. Each is saved.
   void setSilent(bool on);
   void setPhoneOn(bool on);
+  // The Bluetooth name (update 50): `chosen` from the phone page ("" for the
+  // default), and the name typed on the watch, which it falls back on.
+  void setBluetoothName(const char* chosen);
+  void nameChanged(const char* name);
+  const char* bluetoothName() const { return deviceName_; }
   void setWifiAllowed(bool on);
   void setLightTheme(bool on);
   // Settings, Background and (Molly's edition) Colours; update 44.
@@ -116,7 +123,8 @@ class Party {
   // Switches a feature on or off (Settings, Features), and saves it.
   enum class Feature {
     SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
-    RampageCues, Mistletoe, SpicyDares, NewYear, PetSounds
+    RampageCues, Mistletoe, SpicyDares, NewYear, PetSounds, MeditationBell, PortPower,
+    DjBooth, NameOnClock, FastCharge
   };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }
@@ -177,6 +185,9 @@ class Party {
   bool answerRead_ = true;      // the last answer has been read
   float phonePlaneAge_ = 1e9f;  // seconds since the phone last sent a position
   char deviceName_[32] = "";
+  char btChosen_[24] = "";
+  char lastName_[24] = "";  // the name typed on the watch  // the Bluetooth name chosen on the phone page, "" if none
+  void makeDeviceName(const char* name);
   fx::FlightWatch flightWatch_;
 
   fx::LineReader phone_;
@@ -220,6 +231,9 @@ class Party {
   char lost_[160] = "";
   char lostFields_[4][64] = {};
   fx::TimerList timers_;
+  fx::BatteryRun batteryRun_;  // the battery timer (update 53)
+  fx::FastCharge fastCharge_;  // Features, Fast charge (update 58)
+  void updateBatteryRun(float dt);
   fx::BounceLog bounces_;
   int bounceTotal_ = 0;        // sessions ever saved
   Tally tally_;

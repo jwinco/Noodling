@@ -1,5 +1,7 @@
 #include "app/Party.h"
 
+#include "app/TouchFix.h"
+
 #include "app/Version.h"
 
 #include <cmath>
@@ -7,6 +9,8 @@
 #include <cstring>
 
 #include "fx/beat.h"
+#include "fx/btname.h"
+#include "fx/name.h"
 #include "fx/newyear.h"
 #include "fx/color.h"
 #include "fx/sky.h"
@@ -23,6 +27,7 @@ constexpr char kCrewKey[] = "crew";
 constexpr char kSyncKey[] = "sync";
 constexpr char kFlightKey[] = "flight";
 constexpr char kWifiKey[] = "wifi";
+constexpr char kBtNameKey[] = "btName";
 constexpr char kSetsKey[] = "sets";
 constexpr char kUtcKey[] = "utcOff";
 constexpr char kEarsKey[] = "ears";
@@ -43,9 +48,12 @@ constexpr const char* kDeepBassKey = "deepBass";
 constexpr const char* kKeepTimeKey = "keepTime";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
-                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd"};
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1};  // party mode starts off
-constexpr int kFeatureCount = 14;
+                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort", "fDJ", "fName", "fFast"};
+// Party mode, the accessory port's power and fast charge start off.
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0};
+constexpr int kFeatureCount = 19;
+// The battery timer's save line (update 53), written only when a run starts or ends.
+constexpr char kBatteryRunKey[] = "battRun";
 static_assert(sizeof(kFeatureKeys) / sizeof(kFeatureKeys[0]) == kFeatureCount, "one key per feature");
 static_assert(sizeof(kFeatureDefaults) / sizeof(kFeatureDefaults[0]) == kFeatureCount, "one default per feature");
 constexpr char kLockCodeKey[] = "lockCode";
@@ -87,8 +95,8 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.mood = platform::loadSetting(kMoodKey, 0);
   crew_.setMood(info_.mood);
 
-  // Warnings only once the ear guard has been calibrated on the phone page:
-  // an uncalibrated guess could nag all night.
+  // Warnings start off until the phone page sets the ear guard, or Settings,
+  // Features turns them on (update 56: the default, 98, matched a phone).
   const int calibration = platform::loadSetting(kEarsKey, -1);
   earCalibrated_ = calibration > 0;
   if (earCalibrated_) ears_.setCalibration(static_cast<float>(calibration));
@@ -114,6 +122,22 @@ void Party::begin(const char* name, uint16_t pattern) {
   }
   loadLost();
   loadBounces();
+  {
+    // The battery timer carries on across a restart if the clock was set.
+    char line[64];
+    int64_t startUtc = 0;
+    int startPercent = -1;
+    if (platform::loadText(kBatteryRunKey, line, sizeof(line)) &&
+        fx::batteryRunLoad(batteryRun_, line, &startUtc, &startPercent)) {
+      int64_t utc = 0;
+      if (startUtc > 0 && platform::clockNow(&utc) && utc >= startUtc) {
+        batteryRun_.running = true;
+        batteryRun_.fromStart = false;
+        batteryRun_.start = static_cast<int64_t>(platform::millis() / 1000) - (utc - startUtc);
+        batteryRun_.startPercent = startPercent;
+      }
+    }
+  }
   // The lost lock outlasts turning the watch off and on.
   if (!platform::loadText(kLockCodeKey, lockCode_, sizeof(lockCode_))) lockCode_[0] = '\0';
   info_.lockCodeSet = lockCode_[0] != '\0';
@@ -156,7 +180,31 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.meet = meet_;
 
   // The phone finds the watch by this name.
-  std::snprintf(deviceName_, sizeof(deviceName_), PUCK_BLUETOOTH_PREFIX "%s", name);
+  platform::loadText(kBtNameKey, btChosen_, sizeof(btChosen_));
+  std::snprintf(lastName_, sizeof(lastName_), "%s", name);
+  makeDeviceName(lastName_);
+}
+
+void Party::makeDeviceName(const char* name) {
+  uint8_t id[6];
+  platform::crewId(id);
+  fx::bluetoothName(PUCK_BLUETOOTH_PREFIX, btChosen_, name, fx::kDefaultName, id, deviceName_, sizeof(deviceName_));
+  std::snprintf(info_.puckName, sizeof(info_.puckName), "%s", deviceName_);  // for the clock (update 56)
+}
+
+void Party::setBluetoothName(const char* chosen) {
+  fx::cleanBluetoothName(chosen, btChosen_, sizeof(btChosen_));
+  platform::saveText(kBtNameKey, btChosen_);
+  makeDeviceName(lastName_);
+  if (phoneStarted_) platform::phoneRename(deviceName_);
+}
+
+void Party::nameChanged(const char* name) {
+  std::snprintf(lastName_, sizeof(lastName_), "%s", name);
+  char before[sizeof(deviceName_)];
+  std::memcpy(before, deviceName_, sizeof(before));
+  makeDeviceName(lastName_);
+  if (phoneStarted_ && std::strcmp(before, deviceName_) != 0) platform::phoneRename(deviceName_);
 }
 
 void Party::startPhone() {
@@ -252,6 +300,16 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::SpicyDares: info_.spicyDares = on; break;
     case Feature::NewYear: info_.newYearPopUp = on; break;
     case Feature::PetSounds: info_.petSounds = on; break;
+    case Feature::MeditationBell: info_.meditationBell = on; break;
+    case Feature::DjBooth: info_.djBooth = on; break;
+    case Feature::NameOnClock: info_.nameOnClock = on; break;
+    case Feature::FastCharge: info_.fastCharge = on; break;  // Party::update applies it
+    case Feature::PortPower:
+      // Update 53: nothing uses the accessory port yet, so its 5 V stays off
+      // unless switched on in Features (the boost behind it costs battery).
+      info_.portPower = on;
+      platform::setPortPower(on);
+      break;
   }
 }
 
@@ -259,7 +317,7 @@ void Party::setFeature(Feature feature, bool on) {
   setFeatureField(feature, on);
   platform::saveSetting(kFeatureKeys[static_cast<int>(feature)], on ? 1 : 0);
   if (feature == Feature::SwarmCues && !on) info_.cue = 0;
-  if (feature == Feature::RampageCues && !on && info_.cue > fx::kBasicCueCount) info_.cue = 0;
+  if (feature == Feature::RampageCues && !on && fx::isRampageCue(info_.cue)) info_.cue = 0;
   if (feature == Feature::HelpButton && !on && info_.helpOn) toggleHelp();
   if (feature == Feature::LostScreen && !on && info_.lostMode) found();
 }
@@ -455,6 +513,12 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   dance_.update(dt, gravity);
 
   info_.battery = platform::batteryPercent(&info_.charging);
+  updateBatteryRun(dt);
+  // Fast charge (update 58): 425 mA only while plugged in and below 80%.
+  if (fx::fastChargeUpdate(fastCharge_, info_.fastCharge, info_.charging, info_.battery, dt)) {
+    platform::setFastCharge(fastCharge_.fast);
+  }
+  info_.fastCharging = fastCharge_.fast;
   info_.phoneConnected = info_.phoneOn && platform::phoneConnected();
 
   int64_t utc = 0;
@@ -521,7 +585,20 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
 // asks for.
 void Party::playCue(int cue, int hue, float age, const char* from) {
   if (cue <= 0 || cue > fx::kCueCount || info_.locked) return;
-  if (cue > fx::kBasicCueCount && !info_.rampageCues) return;
+  if (fx::isRampageCue(cue) && !info_.rampageCues) return;
+  if (fx::isDjCue(cue)) {
+    // The DJ booth: open a show, or pass a live command to the DJ shows.
+    // Nothing is drawn over the screen.
+    if (!info_.djBooth || info_.lostMode) return;
+    if (cue == static_cast<int>(fx::Cue::Show)) {
+      if (hue >= 0 && static_cast<size_t>(hue) < allPatterns().size()) cueOpen_ = hue;
+    } else {
+      info_.djCommand = hue;
+      ++info_.djCount;
+    }
+    platform::logf("dj booth: %s %d from %s", cue == static_cast<int>(fx::Cue::Show) ? "show" : "command", hue, from);
+    return;
+  }
   std::snprintf(cueFrom_, sizeof(cueFrom_), "%s", from);
   info_.cue = cue;
   info_.cueHue = hue;
@@ -1035,6 +1112,11 @@ void Party::obey(const fx::Command& c, const char* name) {
       }
       break;
     }
+    case fx::CommandType::TouchReset:
+      // Update 56: undo the Settings Touch check's fix from the phone.
+      touchfix::reset();
+      phoneAlert("Touch fix undone");
+      break;
     case fx::CommandType::Unlock:
       if (info_.locked) {
         unlock();
@@ -1166,6 +1248,13 @@ void Party::obey(const fx::Command& c, const char* name) {
       }
       return;
     }
+    case fx::CommandType::BtName: {
+      setBluetoothName(c.text);
+      char said[64];
+      std::snprintf(said, sizeof(said), "Bluetooth name: %s", deviceName_);
+      phoneAlert(said);
+      break;
+    }
     case fx::CommandType::Status: break;
     case fx::CommandType::Unknown:
       platform::phoneWrite("error unknown command");
@@ -1176,9 +1265,9 @@ void Party::obey(const fx::Command& c, const char* name) {
 
 // Tells the phone page how the watch is set up, a line for each part.
 void Party::sendStatus(const char* name) {
-  char line[256];
-  std::snprintf(line, sizeof(line), "status name=%s|crew=%s|sync=%d|pattern=%u|bright=%d|flight=%s|wifi=%d|sets=%d|lockcode=%d|locked=%d|autolock=%d",
-                name, crewCode_, crew_.sync() ? 1 : 0, static_cast<unsigned>(statusPattern_), statusBrightness_,
+  char line[320];
+  std::snprintf(line, sizeof(line), "status name=%s|btname=%s|bt=%s|crew=%s|sync=%d|pattern=%u|bright=%d|flight=%s|wifi=%d|sets=%d|lockcode=%d|locked=%d|autolock=%d",
+                name, btChosen_, deviceName_, crewCode_, crew_.sync() ? 1 : 0, static_cast<unsigned>(statusPattern_), statusBrightness_,
                 flight_, wifi_[0] != '\0' ? 1 : 0, sets_.count(), info_.lockCodeSet ? 1 : 0, info_.locked ? 1 : 0,
                 info_.autoLock ? info_.autoLockMinutes : 0);
   platform::phoneWrite(line);
@@ -1255,4 +1344,23 @@ void Party::drawAlerts(M5Canvas& canvas) {
   canvas.setFont(&fonts::FreeSans12pt7b);
   canvas.setTextColor(TFT_WHITE);
   canvas.drawString(alert2_, w / 2, y + bh * 72 / 100);
+}
+
+// The battery timer (update 53): how long since the watch came off the
+// charger, and how long the last full run lasted. Saved only when a run
+// starts or ends, to spare the flash.
+void Party::updateBatteryRun(float dt) {
+  const int64_t now = static_cast<int64_t>(platform::millis() / 1000);
+  if (fx::batteryRunUpdate(batteryRun_, info_.charging, info_.battery, now, dt)) {
+    int64_t utc = 0;
+    const int64_t startUtc = platform::clockNow(&utc) ? utc - (now - batteryRun_.start) : 0;
+    char line[64];
+    fx::batteryRunSave(batteryRun_, startUtc, line, sizeof(line));
+    platform::saveText(kBatteryRunKey, line);
+    platform::logf("battery run: %s", line);
+  }
+  info_.batteryRun = fx::batteryRunElapsed(batteryRun_, now);
+  info_.batteryRunFromStart = batteryRun_.fromStart;
+  info_.lastBatteryRun = batteryRun_.lastRun;
+  info_.lastBatteryUsed = batteryRun_.lastUsed;
 }

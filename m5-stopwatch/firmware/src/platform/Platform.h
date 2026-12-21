@@ -195,6 +195,13 @@ size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi);
 void phoneStart(const char* deviceName);
 // Turns Bluetooth off until the next phoneStart().
 void phoneStop();
+// Changes the name it advertises while Bluetooth is on, without a restart
+// (update 50). A phone that already knows the watch may show the old name
+// until its own Bluetooth is turned off and on.
+void phoneRename(const char* deviceName);
+// Turns the watch off (update 50), as a double-click of the power button
+// does. The simulator closes its window.
+void powerOff();
 bool phoneConnected();
 // Text received since the last call: copies up to `size` bytes and returns
 // how many.
@@ -231,6 +238,24 @@ bool clockNow(int64_t* utcSeconds);
 //           power chip M5Unified 0.2.29 may not know.
 //   sim:    a pretend battery slowly running down from 80%.
 int batteryPercent(bool* charging);
+
+// The accessory (Grove) port's 5 V output (update 53). Nothing uses the port
+// yet, so the watch switches it off at start to save battery; Features, Port
+// power turns it back on for an add-on.
+//   device: M5Unified's M5.Power.setExtOutput, the power chip's 5 V boost,
+//           which per M5Stack's schematic feeds only the port (the speaker
+//           runs from the battery rail). Untested on a watch.
+//   sim:    remembered and logged only.
+void setPortPower(bool on);
+
+// Fast charge (update 58): 425 mA in place of the normal 185 mA. Party asks
+// for it only while charging, below 80%, with Features, Fast charge on.
+//   device: the M5PM1 power chip's GPIO3 (CHG_PROG), per M5Stack's StopWatch
+//           page: driven low for 425 mA, left floating (input, no pull) for
+//           185 mA. A restart or power-off puts it back to 185 mA by itself.
+//           Untested on a watch.
+//   sim:    logged only.
+void setFastCharge(bool on);
 void clockSet(int64_t utcSeconds);
 
 }  // namespace platform

@@ -122,10 +122,11 @@ void drawLeaf(Pixels& px, const float* gEnvelope, const Leaf& leaf, float cx, fl
   const Rgb green{0.035f, 0.20f, 0.07f};
   const Rgb rib{0.42f, 0.50f, 0.20f};
   const Rgb shine{0.85f, 0.95f, 0.88f};
-  for (int y = y0; y <= y1; ++y) {
-    const float dy = y - by;
-    for (int x = x0; x <= x1; ++x) {
-      const float dx = x - bx;
+  // In 2 x 2 squares (update 54): every pixel was too slow on the watch.
+  for (int y = y0 & ~1; y < y1; y += 2) {
+    const float dy = y + 0.5f - by;
+    for (int x = x0 & ~1; x < x1; x += 2) {
+      const float dx = x + 0.5f - bx;
       const float u = dx * ca + dy * sa;
       if (u < 0.0f || u > L0) continue;
       float v = -dx * sa + dy * ca;
@@ -139,8 +140,8 @@ void drawLeaf(Pixels& px, const float* gEnvelope, const Leaf& leaf, float cx, fl
       const float edge = W * gEnvelope[ti] * scallop;
       const float av = std::fabs(v);
       const float d = edge - av;
-      if (d < -0.5f) continue;
-      const float alpha = clamp01(d + 0.5f);
+      if (d < -1.0f) continue;
+      const float alpha = clamp01((d + 1.0f) * 0.5f);
 
       // Shape: folded up along the midrib, each stretch between two spines
       // bulging the other way, arched along its length.
@@ -166,7 +167,8 @@ void drawLeaf(Pixels& px, const float* gEnvelope, const Leaf& leaf, float cx, fl
       if (s < 0.06f && a > 0.85f) c = mix(c, Rgb{0.30f, 0.24f, 0.08f}, 0.5f);
       // The waxy shine.
       c = plus(c, scale(shine, 1.05f * s32 + 0.06f * s8));
-      px.blend(x, y, c, alpha);
+      px.blend(x, y, c, alpha), px.blend(x + 1, y, c, alpha);
+      px.blend(x, y + 1, c, alpha), px.blend(x + 1, y + 1, c, alpha);
     }
   }
 }
@@ -306,6 +308,93 @@ void CandlePattern::begin(int width, int height) {
   nextGust_ = 6.0f;
   for (int i = 0; i < kDrips - 1; ++i) newDrip(i, true);
   drips_[kDrips - 1] = Drip{};
+  const float rx = width * 0.135f, ry = rx * 0.24f;
+  bodyX0_ = std::max(0, static_cast<int>(width * 0.5f - rx) - 1);
+  bodyW_ = std::min(kCacheW, std::min(width - 1, static_cast<int>(width * 0.5f + rx) + 1) - bodyX0_ + 1);
+  bodyY0_ = std::max(0, static_cast<int>(height * 0.56f - ry) - 1);
+  bodyH_ = std::min(kCacheH, height - bodyY0_);
+  paintBodyRows(0, bodyH_, width, height);
+  nextRow_ = 0;
+}
+
+void CandlePattern::paintBodyRows(int from, int to, int width, int height) {
+  const float W = width, H = height;
+  const float cx = W * 0.5f;
+  const float top = H * 0.56f;
+  const float rx = W * 0.135f, ry = rx * 0.24f;
+  // The wax: the side, lit from the flame above and glowing through near the
+  // top, then the top with its pool of melted wax.
+  const Rgb wax{0.93f, 0.86f, 0.72f};
+  const Rgb warm{1.0f, 0.55f, 0.20f};
+  for (int j = from; j < to; ++j) {
+    const int y = bodyY0_ + j;
+    for (int i = 0; i < bodyW_; ++i) {
+      const int x = bodyX0_ + i;
+      uint16_t& out = body_[j * kCacheW + i];
+      out = 0;
+      const float u = (x - cx) / rx;
+      const float edge = rx - std::fabs(x - cx);
+      if (edge < 0.0f) continue;
+      const float alpha = clamp01(edge + 0.5f);
+      const float nz = std::sqrt(std::fmax(0.0f, 1.0f - u * u));
+      const float frontY = top + ry * nz;  // the front of the top's rim
+      const float ey = (y - top) / ry;
+      const bool onTop = u * u + ey * ey < 1.0f;
+      if (!onTop && y < top) continue;
+      Rgb c;
+      if (onTop) {
+        // Lit strongly from just above; a glossy pool in the middle that
+        // reflects the flame below the wick.
+        const float r2 = u * u + ey * ey;
+        const float pool = smooth(0.62f, 0.5f, r2);
+        c = scale(wax, (0.55f + 0.25f * (1.0f - r2)));
+        c = mix(c, scale(Rgb{1.0f, 0.78f, 0.45f}, 0.95f), pool * 0.7f);
+        c = plus(c, scale(Rgb{0.15f, 0.12f, 0.08f}, smooth(0.8f, 1.0f, r2)));  // the rim's lip
+      } else {
+        const float down = y - frontY;
+        const float lit = std::exp(-down / (H * 0.12f));
+        const float glow = std::exp(-down / (H * 0.055f));
+        const float streak = 1.0f + 0.035f * std::sin(x * 0.9f + std::sin(y * 0.045f) * 2.0f);
+        c = scale(wax, (0.05f + (0.5f * lit) * (0.35f + 0.65f * nz)) * streak);
+        c = plus(c, scale(warm, 0.5f * glow * (0.55f + 0.45f * nz)));
+        // The drips: raised ribs of wax running down from the rim.
+        for (const Drip& d : drips_) {
+          if (d.length <= 0.5f) continue;
+          const float startY = top + ry * std::sqrt(std::fmax(0.0f, 1.0f - d.u * d.u)) - 3.0f;
+          if (y < startY - d.width) continue;
+          const float along = std::fmax(0.0f, y - startY);
+          // Drips wander a little and thin as they run.
+          const float dxp = cx + d.u * rx + 1.0f * std::sin(along * 0.06f + d.u * 9.0f) * std::fmin(1.0f, along / 20.0f);
+          const float half = d.width * 0.5f * (1.0f - 0.3f * std::fmin(1.0f, along / (d.length + 1.0f)));
+          const float s = (x - dxp) / half;
+          const float endY = startY + d.length;
+          float k = -1.0f;
+          if (y >= startY && y <= endY && std::fabs(s) < 1.0f) {
+            k = std::sqrt(1.0f - s * s);
+          } else {
+            const float bxp = (x - dxp) / (half * 1.25f), byp = (y - endY) / (half * 1.25f);
+            const float q = bxp * bxp + byp * byp;
+            if (q < 1.0f) k = std::sqrt(1.0f - q);
+          }
+          if (k < 0.0f) continue;
+          const float dl = std::exp(-(y - startY) / (H * 0.12f));
+          c = scale(wax, (0.08f + 0.5f * dl) * (0.6f + 0.5f * k));
+          c = plus(c, scale(warm, 0.35f * std::exp(-(y - startY) / (H * 0.07f))));
+          c = plus(c, scale(Rgb{1.0f, 0.9f, 0.75f}, 0.35f * pow8(std::fmax(0.0f, 1.0f - std::fabs(s + 0.35f))) * dl));
+          if (k < 0.3f) c = scale(c, 0.75f);
+        }
+      }
+      c = scale(c, alpha);
+      static constexpr uint8_t kBayer[16] = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
+      const float d = kBayer[(y & 3) * 4 + (x & 3)] / 16.0f;
+      const int r = std::min(31, static_cast<int>(clamp01(c.r) * 31.0f + d)),
+                g = std::min(63, static_cast<int>(clamp01(c.g) * 63.0f + d)),
+                b = std::min(31, static_cast<int>(clamp01(c.b) * 31.0f + d));
+      out = static_cast<uint16_t>(r << 11 | g << 5 | b);
+      if (out == 0) out = 1 << 5;  // keep it apart from "nothing here"
+    }
+  }
+
 }
 
 void CandlePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
@@ -363,69 +452,39 @@ void CandlePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
   }
 
-  // The wax: the side, lit from the flame above and glowing through near the
-  // top, then the top with its pool of melted wax.
-  const Rgb wax{0.93f, 0.86f, 0.72f};
-  const Rgb warm{1.0f, 0.55f, 0.20f};
-  const int bx0 = std::max(0, static_cast<int>(cx - rx) - 1), bx1 = std::min(px.w - 1, static_cast<int>(cx + rx) + 1);
-  for (int y = static_cast<int>(top - ry) - 1; y < px.h; ++y) {
-    for (int x = bx0; x <= bx1; ++x) {
-      const float u = (x - cx) / rx;
-      const float edge = rx - std::fabs(x - cx);
-      if (edge < -0.5f) continue;
-      const float alpha = clamp01(edge + 0.5f);
-      const float nz = std::sqrt(std::fmax(0.0f, 1.0f - u * u));
-      const float frontY = top + ry * nz;  // the front of the top's rim
-      const float ey = (y - top) / ry;
-      const bool onTop = u * u + ey * ey < 1.0f;
-      if (!onTop && y < top) continue;
-      Rgb c;
-      if (onTop) {
-        // Lit strongly from just above; a glossy pool in the middle that
-        // reflects the flame below the wick.
-        const float r2 = u * u + ey * ey;
-        const float pool = smooth(0.62f, 0.5f, r2);
-        c = scale(wax, (0.55f + 0.25f * (1.0f - r2)) * bright);
-        c = mix(c, scale(Rgb{1.0f, 0.78f, 0.45f}, 0.95f * bright), pool * 0.7f);
-        const float rfx = (x - wickX - std::sin(lean) * 6.0f) / 5.0f, rfy = (y - (top + ry * 0.35f)) / (ry * 0.45f);
-        const float refl = std::exp(-(rfx * rfx + rfy * rfy));
-        c = plus(c, scale(Rgb{1.0f, 0.85f, 0.5f}, refl * pool * 0.8f * bright));
-        c = plus(c, scale(Rgb{0.15f, 0.12f, 0.08f}, smooth(0.8f, 1.0f, r2)));  // the rim's lip
-      } else {
-        const float down = y - frontY;
-        const float lit = std::exp(-down / (H * 0.12f));
-        const float glow = std::exp(-down / (H * 0.055f));
-        const float streak = 1.0f + 0.035f * std::sin(x * 0.9f + std::sin(y * 0.045f) * 2.0f);
-        c = scale(wax, (0.05f + (0.5f * lit) * (0.35f + 0.65f * nz)) * streak * bright);
-        c = plus(c, scale(warm, 0.5f * glow * (0.55f + 0.45f * nz) * bright));
-        // The drips: raised ribs of wax running down from the rim.
-        for (const Drip& d : drips_) {
-          if (d.length <= 0.5f) continue;
-          const float startY = top + ry * std::sqrt(std::fmax(0.0f, 1.0f - d.u * d.u)) - 3.0f;
-          if (y < startY - d.width) continue;
-          const float along = std::fmax(0.0f, y - startY);
-          // Drips wander a little and thin as they run.
-          const float dxp = cx + d.u * rx + 1.0f * std::sin(along * 0.06f + d.u * 9.0f) * std::fmin(1.0f, along / 20.0f);
-          const float half = d.width * 0.5f * (1.0f - 0.3f * std::fmin(1.0f, along / (d.length + 1.0f)));
-          const float s = (x - dxp) / half;
-          const float endY = startY + d.length;
-          float k = -1.0f;
-          if (y >= startY && y <= endY && std::fabs(s) < 1.0f) {
-            k = std::sqrt(1.0f - s * s);
-          } else {
-            const float bxp = (x - dxp) / (half * 1.25f), byp = (y - endY) / (half * 1.25f);
-            const float q = bxp * bxp + byp * byp;
-            if (q < 1.0f) k = std::sqrt(1.0f - q);
-          }
-          if (k < 0.0f) continue;
-          const float dl = std::exp(-(y - startY) / (H * 0.12f));
-          c = scale(wax, (0.08f + 0.5f * dl) * (0.6f + 0.5f * k) * bright);
-          c = plus(c, scale(warm, 0.35f * std::exp(-(y - startY) / (H * 0.07f)) * bright));
-          c = plus(c, scale(Rgb{1.0f, 0.9f, 0.75f}, 0.35f * pow8(std::fmax(0.0f, 1.0f - std::fabs(s + 0.35f))) * dl));
-          if (k < 0.3f) c = scale(c, 0.75f);
-        }
+  // The wax, from the kept painting: a few rows repainted each frame, the
+  // rest copied with the flame's flicker.
+  if (bodyH_ > 0) {
+    const int step = (bodyH_ + 5) / 6;
+    const int from = nextRow_, to = std::min(bodyH_, nextRow_ + step);
+    paintBodyRows(from, to, px.w, px.h);
+    nextRow_ = to >= bodyH_ ? 0 : to;
+    const int k = static_cast<int>(clamp01(bright) * 256.0f);
+    for (int j = 0; j < bodyH_; ++j) {
+      const int y = bodyY0_ + j;
+      if (y < 0 || y >= px.h) continue;
+      const uint16_t* row = &body_[j * kCacheW];
+      uint16_t* out = &px.buf[y * px.w + bodyX0_];
+      for (int i = 0; i < bodyW_; ++i) {
+        const uint16_t v = row[i];
+        if (v == 0) continue;
+        const int r = ((v >> 11) * k) >> 8, g = (((v >> 5) & 63) * k) >> 8, b = ((v & 31) * k) >> 8;
+        out[i] = Pixels::swap16(static_cast<uint16_t>(r << 11 | g << 5 | b));
       }
-      px.blend(x, y, c, alpha);
+    }
+    // The flame's reflection in the pool moves with the lean, so it is
+    // added here rather than kept.
+    const float rcx = wickX + std::sin(lean) * 6.0f, rcy = top + ry * 0.35f, rsy = ry * 0.45f;
+    for (int y = static_cast<int>(rcy - 3.0f * rsy); y <= static_cast<int>(rcy + 3.0f * rsy); ++y) {
+      for (int x = static_cast<int>(rcx - 15.0f); x <= static_cast<int>(rcx + 15.0f); ++x) {
+        if (x < 0 || y < 0 || x >= px.w || y >= px.h) continue;
+        const float u = (x - cx) / rx, ey = (y - top) / ry, r2 = u * u + ey * ey;
+        if (r2 >= 0.62f) continue;
+        const float pool = smooth(0.62f, 0.5f, r2);
+        const float rfx = (x - rcx) / 5.0f, rfy = (y - rcy) / rsy;
+        const float refl = std::exp(-(rfx * rfx + rfy * rfy));
+        if (refl > 0.01f) px.add(x, y, scale(Rgb{1.0f, 0.85f, 0.5f}, refl * pool * 0.8f * bright));
+      }
     }
   }
 

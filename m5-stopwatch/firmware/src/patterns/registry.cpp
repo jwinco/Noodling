@@ -12,6 +12,7 @@
 #include "patterns/BreathePattern.h"
 #include "patterns/ClockPattern.h"
 #include "patterns/MeditatePattern.h"
+#include "patterns/MollyMeditatePattern.h"
 #include "patterns/CrewPattern.h"
 #include "patterns/DanceScorePattern.h"
 #include "patterns/EarGuardPattern.h"
@@ -57,6 +58,17 @@
 #include "patterns/LighterPattern.h"
 #include "patterns/BeesPattern.h"
 #include "patterns/FlashlightPattern.h"
+#include "patterns/LiquidLightPattern.h"
+#include "patterns/FireflyJarPattern.h"
+#include "patterns/KoiPondPattern.h"
+#include "patterns/partypack/DevinFunMeterPattern.h"
+#include "patterns/TouchCheckPattern.h"
+#include "patterns/dj/TurntablePattern.h"
+#include "patterns/HelloNamePattern.h"
+#include "patterns/dj/DjShows.h"
+#ifdef TOTEM_MOLLY
+#include "patterns/RadiancePattern.h"
+#endif
 #include "patterns/LeaderPattern.h"
 #include "patterns/FirefliesPattern.h"
 #include "patterns/HeartbeatPattern.h"
@@ -225,6 +237,22 @@ const std::vector<Pattern*>& allPatterns() {
   static ArtPattern& rosePetalArt = made<ArtPattern>(galleryRecipe(15));
   static ArtPattern& orchidPetalArt = made<ArtPattern>(galleryRecipe(16));
   static ArtPattern& tealSlateArt = made<ArtPattern>(galleryRecipe(17));
+  static MollyMeditatePattern& mollyMeditate = made<MollyMeditatePattern>();  // update 51
+#endif
+  static LiquidLightPattern& liquidLight = made<LiquidLightPattern>();  // update 53, every full build
+  static FireflyJarPattern& fireflyJar = made<FireflyJarPattern>();
+  static KoiPondPattern& koiPond = made<KoiPondPattern>();
+  static HelloNamePattern& helloName = made<HelloNamePattern>();  // update 54, every full build
+  static DevinFunMeterPattern& devinFunMeter = made<DevinFunMeterPattern>();  // update 55, Devin's
+  static TouchCheckPattern& touchCheck = made<TouchCheckPattern>();  // update 56, Settings opens it
+  static TurntablePattern& turntable = made<TurntablePattern>();  // update 57: the DJ's deck
+#ifndef TOTEM_TAP  // the DJ booth's shows are the B14 crew's (update 54)
+  static N2NPattern& n2n = made<N2NPattern>();
+  static RampageDjPattern& rampageDj = made<RampageDjPattern>();
+  static SantaStripPattern& santaStrip = made<SantaStripPattern>();
+#endif
+#ifdef TOTEM_MOLLY
+  static RadiancePattern& radiance = made<RadiancePattern>();  // update 54, hers only
 #endif
 
 // Molly's shows keep their numbers in every full build, so the crew radio
@@ -283,7 +311,7 @@ const std::vector<Pattern*>& allPatterns() {
       NOT_TAP(boiseArrivals, crew),
       &clock,
       &breathe,
-      &meditate,
+      MOLLY(mollyMeditate, meditate),
       &lost,
       &find,
       &messages,
@@ -368,6 +396,17 @@ const std::vector<Pattern*>& allPatterns() {
       NOT_TAP(shadesDuoArt, warpTunnel),
       NOT_TAP(celesteLettersArt, fireworks),
       NOT_TAP(piggyLettersArt, banana),
+      &liquidLight,  // 123, update 53
+      &fireflyJar,   // 124
+      &koiPond,      // 125
+      NOT_TAP(n2n, laserFan),          // 126, update 54
+      NOT_TAP(rampageDj, hoHo),        // 127
+      NOT_TAP(santaStrip, hoHo),       // 128
+      &helloName,                      // 129
+      MOLLY(radiance, liquidLight),    // 130
+      &devinFunMeter,                  // 131, update 55
+      &touchCheck,                     // 132, update 56: Settings, Touch check
+      &turntable,                      // 133, update 57
   };
   return patterns;
 #undef MOLLY
@@ -375,41 +414,70 @@ const std::vector<Pattern*>& allPatterns() {
 #endif
 }
 
-// The home menu lists the Clock, these and Settings, so keep the count at or
-// below MenuScreen::kMaxItems - 2 (22); the longest category must fit too.
-const std::vector<Category>& allCategories() {
-  static const std::vector<Category> categories = {
-#ifdef TOTEM_MOLLY  // her own group comes first in her edition
-      {"For Molly", "Roses, moons, lotuses", 0.48f, {110, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81, 111, 112, 113}},
-#endif
-#ifdef TOTEM_TAP  // update 49: one Seasonal group, no Rampage heading (24 rows, the menu's limit)
-      {"Seasonal", "North Pole, mistletoe, holiday lights", 0.02f,
-       {71, 72, 73, 74, 75, 94, 95, 108, 109, 93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
+// Update 52 (the owner: "simpler and easier to navigate"): home holds the
+// Clock, a few groups, the Light Shows folder and Settings, last. Light Shows
+// opens on "All Light Shows" (B and A step through every show) and then its
+// groups, with similar old groups put together. Keep each list at or below
+// MenuScreen::kMaxItems (24); All Light Shows has no list of its own.
+namespace {
+#ifdef TOTEM_MOLLY
+constexpr int kLightShows = 1;  // the folder's place in the list below (after For Molly)
 #else
-      {"Holiday", "Quiet and classy, for any party", 0.02f, {94, 95, 108, 109}},
-      {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},
-      {"Naughty Lights", "Christmas, but make it a rave", 0.36f, {93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}},
+constexpr int kLightShows = 0;  // the folder's place in the list below
 #endif
-      {"Beat Shows", "Lights that hit on the kick", 0.83f, {9, 10, 11, 12, 13, 14, 15}},
-      {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30}},
-      {"Living Art", "Paintings that dance", 0.8f, {83, 84, 85, 86, 87, 88, 89, 90, 91}},
-      {"Gallery", "More living art: eye, jelly, bee...", 0.58f, {96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107}},
-      // ChatGPT's Takes (82, Bardo Reimagined) left the menu in update 36, at
-      // the owner's request; its code stays. App moves the saved "Show in
-      // menu" bits to match (kRemovedCategory).
-      {"Justin's Originals", "Where it all started", 0.55f, {0, 1, 2, 3, 4, 5, 6, 7, 8}},
-      {"Crew", "Find, message, help", 0.45f, {31, 40, 41, 39}},
-      {"Swarm", "All the crew at once", 0.13f, {48, 52, 53, 54, 55, 56, 57, 49, 50}},
-      {"Party Games", "Fun meter, dance, bounce, Gizmoth", 0.30f, {43, 33, 44, 92}},
-      {"Festival", "New Year, set times, tally", 0.75f, {78, 34, 46}},
-      {"Utilities", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
-      {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
-#ifndef TOTEM_TAP
-      {"Boise", "Flights and gate B14", 0.08f, {35, 29}},
-      // Update 45, for Celeste. Last, so the saved Show in menu bits stay put.
-      {"Dragon Piggy", "Celeste's piggy, badges and art", 0.9f, {115, 114, 116, 121, 122, 117, 118, 119, 120}},
+}
+
+const std::vector<Category>& allCategories() {
+  static const std::vector<Category> categories = [] {
+    std::vector<Category> c = {
+#ifdef TOTEM_MOLLY  // her own shows keep their place at the top of her home
+        {"For Molly", "Roses, moons, lotuses", 0.48f,
+         {110, 130, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81, 111, 112, 113}},
 #endif
-  };
+        {"Light Shows", "Every show, sorted into groups", 0.83f, {}, -1, true},
+        {"All Light Shows", "Every show - B and A step through", 0.92f, {}, kLightShows, false, true},
+        {"Beat Shows", "Hit on the kick, and Justin's originals", 0.83f,
+         {9, 10, 11, 12, 13, 14, 15, 123, 124, 125, 0, 1, 2, 3, 4, 5, 6, 7, 8}, kLightShows},
+        {"Living Art", "Paintings that dance", 0.80f,
+         {83, 84, 85, 86, 87, 88, 89, 90, 91, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107}, kLightShows},
+#ifdef TOTEM_TAP
+        {"Seasonal Lights", "Holiday glow to Christmas rave", 0.02f,
+#else
+        {"Holiday Lights", "Holiday glow to Christmas rave", 0.02f,
+#endif
+         {94, 95, 108, 109, 93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}, kLightShows},
+#ifdef TOTEM_TAP
+        {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30, 129, 133}, kLightShows},
+#else
+        {"Just for Fun", "Burn, banana, hot dog, gate B14", 0.12f, {26, 27, 28, 29, 30, 129}, kLightShows},
+        {"Dragon Piggy", "Celeste's piggy, badges and art", 0.90f, {115, 114, 116, 121, 122, 117, 118, 119, 120},
+         kLightShows},
+        {"DJ Booth", "N2N, Turntable, Rampage DJ, Santa Strip", 0.78f, {126, 133, 127, 128}, kLightShows},
+#endif
+        {"Crew", "Find, message, swarm together", 0.45f, {31, 40, 41, 39, 48, 52, 53, 54, 55, 56, 57, 49, 50}},
+        {"Party", "Games, Gizmoth, New Year, set times", 0.30f, {43, 131, 33, 44, 92, 78, 34, 46}},
+#ifdef TOTEM_TAP
+        {"Seasonal", "North Pole, mistletoe, dares", 0.99f, {71, 72, 73, 74, 75}},
+        {"Tools", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
+#else
+        {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},
+        {"Tools", "Flashlight, timers, flights", 0.16f, {51, 42, 45, 35}},
+#endif
+        {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
+    };
+    // All Light Shows: every group in its folder, in menu order (in Molly's
+    // edition her own shows first).
+    for (Category& all : c) {
+      if (!all.all) continue;
+#ifdef TOTEM_MOLLY
+      all.apps = c[0].apps;
+#endif
+      for (const Category& g : c) {
+        if (&g != &all && !g.all && g.parent == all.parent) all.apps.insert(all.apps.end(), g.apps.begin(), g.apps.end());
+      }
+    }
+    return c;
+  }();
   return categories;
 }
 
@@ -422,10 +490,17 @@ size_t crewPatternId(size_t local) {
   // Beat Fireworks), Dragon Piggy (as Banana), Piggy Badge (as Banana),
   // and Celeste's living art: Laser Piggy (as Disco Ball), Fight For Love (as
   // Mandala), Laser Halo (as Laser Fan), Shades Duo (as Warp Tunnel), Celeste
-  // Letters (as Beat Fireworks), Piggy Letters (as Banana).
+  // Letters (as Beat Fireworks), Piggy Letters (as Banana). Update 53: Liquid
+  // Light (as Plasma), Firefly Jar (as Fireflies), Koi Pond (as Star Field).
+  // Update 54: N2N (as Laser Fan), Rampage DJ and Santa Strip (as Ho Ho Ho's),
+  // Hello My Name Is (as Beat Fireworks), Radiance (as Molly's orchid, 22).
+  // The DJ booth's Show cue sends our own numbers, not these.
+  // Update 55: Devin's Fun Meter (as the Fun Meter, 43).
+  // Update 56: Touch check (as the Clock, 36).
+  // Update 57: Turntable (as Disco Ball, 2: it spins).
   static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7, 62, 60,
                                         10, 30, 13, 12, 5, 11, 9, 26, 26, 0, 2, 28, 59, 60, 17, 18, 22, 19,
-                                        12, 27, 27, 2, 10, 14, 9, 12, 27};
+                                        12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5, 14, 76, 76, 12, 22, 43, 36, 2};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;
@@ -438,11 +513,19 @@ Pattern* backdropPattern(int art) {
   if (pieces[art] == nullptr) pieces[art] = &made<ArtPattern>(backdropRecipe(art));
   return pieces[art];
 }
+
+Pattern* meditationArt(int art) {
+  static ArtPattern* pieces[kBackdropPieces] = {};
+  if (art < 0 || art >= kBackdropPieces) return nullptr;
+  if (pieces[art] == nullptr) pieces[art] = &made<ArtPattern>(meditationRecipe(art));
+  return pieces[art];
+}
 #endif
 
 int categoryOf(size_t app) {
   const auto& categories = allCategories();
   for (size_t c = 0; c < categories.size(); ++c) {
+    if (categories[c].all) continue;  // its own group, not All Light Shows
     for (size_t a : categories[c].apps) {
       if (a == app) return static_cast<int>(c);
     }

@@ -112,7 +112,7 @@ static void test_the_rampage_cues_have_words_and_lengths() {
   TEST_ASSERT_TRUE(cue == fx::Cue::HoHoHo);
   TEST_ASSERT_TRUE(fx::parseCue("naughty", &cue));
   TEST_ASSERT_TRUE(cue == fx::Cue::Naughty);
-  for (int i = fx::kBasicCueCount + 1; i <= fx::kCueCount; ++i) {
+  for (int i = fx::kBasicCueCount + 1; i <= fx::kRampageCueLast; ++i) {
     TEST_ASSERT_TRUE(fx::cueLength(static_cast<fx::Cue>(i), 4) > 2.0f);
   }
   // The snowstorm strobes, then stops.

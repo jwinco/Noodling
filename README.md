@@ -16,5 +16,5 @@ Random creations.
 | Santa Rampage (December 19th) | [Santa Rampage](m5-stopwatch/README.md#santa-rampage): the route, North Pole cues, mistletoe, dares and fourteen Christmas light shows |
 | New Year's Eve | [New Year's Eve](m5-stopwatch/README.md#new-years-eve): a countdown to midnight, then fireworks, a kiss and 2027 on every Puck |
 | To set up a friend's watch | [The guide for friends](m5-stopwatch/FRIENDS.md) |
-| The device and its magnet base | [hardware/](m5-stopwatch/hardware/): where to buy the watch, renderings of the finished Puck, and the base's print files |
+| The device and its magnet backer | [hardware/](m5-stopwatch/hardware/): where to buy the watch and magnets, renderings of the finished Puck, and Justin Belcher's backer print file |
 | To build or change it | [For builders](m5-stopwatch/README.md#for-builders) |
