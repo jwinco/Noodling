@@ -39,3 +39,8 @@ python3 shoot.py img/fish.png 6 PATTERN=100 MIC=demo PRESS="2:T170/200,2.3:T300/
 python3 shoot.py img/brush.png 40 PATTERN=99 PRESS="1:T233/300" SHAKE=30-40 &
 python3 shoot.py img/brush-star.png 124 PATTERN=99 PRESS="1:T233/300" &
 wait
+# Update 13
+python3 shoot.py img/bedtime-clock.png 6 PATTERN=36 NAME=Artemis PHONE="time $T;parent 1 bedtime 0:00 23:59" &
+python3 shoot.py img/backdrop.png 6 PATTERN=36 NAME=Bjorn SETTING_backdrop=8 SETTING_palette=2 &
+python3 shoot.py img/name-pet.png 14 PATTERN=92 PHONE="parent 1 dusty egg" PRESS="1:T233/233,1.5:T233/233,2:T233/233,2.5:T233/233,3:T233/233" &
+wait

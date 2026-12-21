@@ -13,12 +13,15 @@
 #include "patterns/Pattern.h"
 #include "fx/rampage.h"
 #include "fx/swarm.h"
+#include "os/Looks.h"
 #include "patterns/registry.h"
 #include "platform/Platform.h"
 
 namespace {
 
 constexpr char kCrewKey[] = "crew";
+constexpr char kBackdropKey[] = "backdrop";  // update 13
+constexpr char kPaletteKey[] = "palette";
 constexpr char kSyncKey[] = "sync";
 constexpr char kFlightKey[] = "flight";
 constexpr char kWifiKey[] = "wifi";
@@ -36,13 +39,14 @@ constexpr char kCrewAlertsKey[] = "crewAlr";
 constexpr char kSaverKey[] = "saver";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
-                                        "fRamp", "fMistle", "fSpicy", "fNewYr"};
+                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fFast"};
 // Kids Puck: party mode, Rampage cues, Mistletoe and Spicy dares start off
 // (and the last three stay off: see setFeature); so do following the leader,
 // so a grown-up's Puck nearby never changes what a child is watching, the
 // water reminder, and the lost lock, so a child can't lock themselves out.
-constexpr int kFeatureDefaults[] = {1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1};
-constexpr int kFeatureCount = 13;
+// Fast charge (update 13, from the Party Puck's update 58) starts off too.
+constexpr int kFeatureDefaults[] = {1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0};
+constexpr int kFeatureCount = 14;
 constexpr char kLockCodeKey[] = "lockCode";
 constexpr char kLockedKey[] = "locked";
 constexpr char kAutoMinKey[] = "autoMin";
@@ -74,6 +78,10 @@ char setsText[kSetsText + 1];
 void Party::begin(const char* name, uint16_t pattern) {
   // Update 12: the kids' own channel. A watch still on the grown-ups' "B14"
   // (the old default) moves over, so no party notes or cues reach it.
+  info_.backdrop = platform::loadSetting(kBackdropKey, os::kDefaultBackdrop);
+  if (info_.backdrop < 0 || info_.backdrop >= os::kBackdropCount) info_.backdrop = 0;
+  info_.palette = platform::loadSetting(kPaletteKey, 0);
+  if (info_.palette < 0 || info_.palette >= os::kPaletteCount) info_.palette = 0;
   if (!platform::loadText(kCrewKey, crewCode_, sizeof(crewCode_)) || fx::crewHash(crewCode_) == fx::crewHash("B14")) {
     std::strcpy(crewCode_, fx::kDefaultCrewCode);
   }
@@ -239,7 +247,18 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::Mistletoe: info_.mistletoe = false; break;
     case Feature::SpicyDares: info_.spicyDares = false; break;
     case Feature::NewYear: info_.newYearPopUp = on; break;
+    case Feature::FastCharge: info_.fastCharge = on; break;  // Party::update applies it
   }
+}
+
+void Party::setBackdrop(int backdrop) {
+  info_.backdrop = backdrop >= 0 && backdrop < os::kBackdropCount ? backdrop : 0;
+  platform::saveSetting(kBackdropKey, info_.backdrop);
+}
+
+void Party::setPalette(int palette) {
+  info_.palette = palette >= 0 && palette < os::kPaletteCount ? palette : 0;
+  platform::saveSetting(kPaletteKey, info_.palette);
 }
 
 void Party::setFeature(Feature feature, bool on) {
@@ -431,6 +450,12 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   dance_.update(dt, gravity);
 
   info_.battery = platform::batteryPercent(&info_.charging);
+  // Fast charge (update 13, from the Party Puck): 425 mA only while plugged
+  // in and below 80%.
+  if (fx::fastChargeUpdate(fastCharge_, info_.fastCharge, info_.charging, info_.battery, dt)) {
+    platform::setFastCharge(fastCharge_.fast);
+  }
+  info_.fastCharging = fastCharge_.fast;
   info_.phoneConnected = info_.phoneOn && platform::phoneConnected();
 
   int64_t utc = 0;

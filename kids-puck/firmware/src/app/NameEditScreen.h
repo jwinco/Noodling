@@ -25,6 +25,10 @@ class NameEditScreen {
   // it.
   void type(const char* text);
 
+  // Update 13: faint words shown where the name goes while nothing is typed
+  // ("Name your pet"); nullptr for none. Set before or after open().
+  void setPrompt(const char* prompt) { prompt_ = prompt; }
+
   // What has been typed so far. It may be empty.
   const char* text() const { return entry_.text(); }
 
@@ -35,6 +39,7 @@ class NameEditScreen {
 
   fx::NameEntry entry_;
   fx::TapDetector tap_;
+  const char* prompt_ = nullptr;
   int pressed_ = -1;     // the key under the finger, or -1
   float blink_ = 0.0f;   // seconds into the cursor's blink
   float cx_ = 0.0f;

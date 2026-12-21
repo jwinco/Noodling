@@ -30,7 +30,7 @@
 </head>
 <body>
 <h1>Kids Puck: grown-ups' controls</h1>
-<p class="note">Set how long the watch can be played with each day, quiet hours when it rests, and which apps work.
+<p class="note">Set how long the watch can be played with each day, screen lock times, the pet's bedtime, and which apps work.
   The watch keeps the rules itself, so the phone doesn't need to stay near it.</p>
 
 <div class="card">
@@ -56,15 +56,16 @@
   <button id="lock" class="amber">Rest now</button>
   <button id="free" class="green">Let them play</button>
   <button id="bonus" >+15 minutes</button>
-  <button id="free30">Play 30 min in quiet hours</button>
+  <button id="free30">Play 30 min in locked time</button>
   <button id="reset">Start today's count again</button>
   <p class="note"><b>Rest now</b> stays on until you tap <b>Let them play</b>. While it rests, the watch shows a sleepy
     moon, and only the clock and the apps you tick below still work.</p>
 </div>
 
 <div class="card">
-  <h2>Dusty the moth</h2>
+  <h2>The pet</h2>
   <p id="dusty">-</p>
+  <p>Name <input id="petName" maxlength="12" placeholder="Dusty"> <button id="saveName">Set name</button></p>
   <p>Age <input id="dustyAge" type="number" min="0" max="365" step="0.5"> days <button id="saveAge">Set age</button></p>
   <p><button id="ageBaby">Baby (half a day)</button> <button id="ageMoth">Moth (4 days)</button>
     <button id="ageBig">Big moth (14 days)</button></p>
@@ -92,10 +93,20 @@
 </div>
 
 <div class="card">
-  <h2>Quiet hours</h2>
+  <h2>Screen lock times</h2>
   <p>From <input id="quietFrom" type="time"> to <input id="quietTo" type="time">
     <button id="saveQuiet">Save</button> <button id="quietOff">None</button></p>
-  <p class="note">For example 7:30 pm to 7:00 am: bedtime. The watch needs to know the time: connecting this page sets it.</p>
+  <p class="note">The watch rests (a sleepy moon) between these times, for example 7:30 pm to 7:00 am, or school
+    hours. Only the clock and the "still works" apps open. The watch needs to know the time: connecting this page sets it.</p>
+</div>
+
+<div class="card">
+  <h2>Pet bedtime</h2>
+  <p>Bedtime <input id="bedFrom" type="time"> wake up <input id="bedTo" type="time">
+    <button id="saveBed">Save</button> <button id="bedOff">Same as screen lock</button></p>
+  <p class="note">At bedtime the pet yawns and goes to sleep (woken, it goes back to bed after a little while), and the
+    clock turns into a night sky with a sleepy moon. At wake-up time the pet wakes with the sun. Left unset, it follows
+    the screen lock times.</p>
 </div>
 
 <div class="card">
@@ -149,7 +160,7 @@ function heard(line) {
   } else if (line.startsWith('parental ')) {
     state = Object.fromEntries(line.slice(9).split('|').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
     groups = [];
-    const rest = { none: 'playing', timeup: 'resting: time is up for today', quiet: 'resting: quiet hours',
+    const rest = { none: 'playing', timeup: 'resting: time is up for today', quiet: 'resting: screen lock time',
                    locked: 'resting: you said rest' }[state.rest] || state.rest;
     const left = state.left === '-1' ? 'no limit' : state.left + ' min left';
     $('today').textContent = `Played ${state.used} min today, ${left}` + (state.bonus !== '0' ? ` (with ${state.bonus} bonus)` : '') +
@@ -160,12 +171,22 @@ function heard(line) {
       $('quietFrom').value = toInput(a);
       $('quietTo').value = toInput(b);
     }
+    if (state.bed && state.bed !== 'off') {
+      const [a, b] = state.bed.split('-');
+      $('bedFrom').value = toInput(a);
+      $('bedTo').value = toInput(b);
+    } else if (state.bed === 'off') {
+      $('bedFrom').value = '';
+      $('bedTo').value = '';
+    }
     say(state.pin === '1' ? 'Connected. Your PIN is set.' : 'Connected. No PIN yet: set one below.');
   } else if (line.startsWith('dusty ')) {
     const d = Object.fromEntries(line.slice(6).split('|').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
     const stage = { Egg: 'still an egg', Baby: 'a baby', Moth: 'a moth', 'Big Moth': 'a big moth' }[d.stage] || d.stage;
     const pct = (v) => v + '%';
-    $('dusty').textContent = `Dusty is ${stage}` + (d.stage === 'Egg' ? '' : `, ${d.days} days old`) +
+    const who = d.name || 'Dusty';
+    if (d.name && document.activeElement !== $('petName')) $('petName').value = d.name;
+    $('dusty').textContent = `${who} is ${stage}` + (d.stage === 'Egg' ? '' : `, ${d.days} days old`) +
         `. Food ${pct(d.food)}, water ${pct(d.water)}, fun ${pct(d.fun)}, sleep ${pct(d.energy)}, clean ${pct(d.clean)}.` +
         (d.asleep === '1' ? ' Asleep.' : '') + ` Knows ${d.tricks} tricks; ${d.book} pages in its book.` +
         (d.lonely === '1' ? ' It misses them: it has been left a while.' : '');
@@ -253,6 +274,11 @@ $('saveQuiet').onclick = () => {
   parent('quiet ' + $('quietFrom').value + ' ' + $('quietTo').value);
 };
 $('quietOff').onclick = () => parent('quiet off');
+$('saveBed').onclick = () => {
+  if (!$('bedFrom').value || !$('bedTo').value) { say('Pick both times first.'); return; }
+  parent('bedtime ' + $('bedFrom').value + ' ' + $('bedTo').value);
+};
+$('bedOff').onclick = () => parent('bedtime off');
 const dustyAge = (d) => parent('dusty age ' + d);
 $('saveAge').onclick = () => {
   const d = parseFloat($('dustyAge').value);
@@ -262,6 +288,10 @@ $('saveAge').onclick = () => {
 $('ageBaby').onclick = () => dustyAge(0.5);
 $('ageMoth').onclick = () => dustyAge(4);
 $('ageBig').onclick = () => dustyAge(14);
+$('saveName').onclick = () => {
+  const n = $('petName').value.replace(/[^ -~]/g, '').trim().slice(0, 12);
+  parent('dusty name ' + n);  // empty goes back to "Dusty"
+};
 $('dustyFill').onclick = () => parent('dusty fill');
 $('dustyEgg').onclick = () => {
   if (confirm('Start Dusty again from an egg? Its age and its book are cleared.')) parent('dusty egg');

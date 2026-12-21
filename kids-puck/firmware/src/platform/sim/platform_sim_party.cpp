@@ -429,4 +429,6 @@ int batteryPercent(bool* charging) {
   return drained < 75 ? 80 - drained : 5;
 }
 
+void setFastCharge(bool on) { logf("charge current %s (pretend)", on ? "425 mA (fast)" : "185 mA"); }
+
 }  // namespace platform

@@ -17,6 +17,8 @@
 #include "patterns/GoldenSpiralPattern.h"
 #include "patterns/FishTankPattern.h"
 #include "patterns/SleepySheepPattern.h"
+#include "patterns/MeditatePattern.h"
+#include "patterns/art/ArtShows.h"
 #include "patterns/SnowmanGlobePattern.h"
 #include "patterns/holiday/HolidayShows.h"
 #include "patterns/LiquidLightPattern.h"
@@ -84,6 +86,7 @@ const std::vector<Pattern*>& allPatterns() {
   static DanceScorePattern& danceScore = made<DanceScorePattern>();
   static ClockPattern& clock = made<ClockPattern>();
   static BreathePattern& breathe = made<BreathePattern>();
+  static MeditatePattern& meditate = made<MeditatePattern>();  // back in update 13
   static LostPattern& lost = made<LostPattern>();
   static TimersPattern& timers = made<TimersPattern>();
   static StopwatchPattern& stopwatch = made<StopwatchPattern>();
@@ -126,7 +129,7 @@ const std::vector<Pattern*>& allPatterns() {
       &roseBloom, none, none, none, none, &goldenSpiral, none, none, none, none,  // 16-25 (17, 19 off in update 12)
       none, none, none, none, none,  // 26-30 (Banana, 27, off in update 6; Hot Dog, 28, in update 7)
       none, none, &danceScore, none, none,                                                             // 31-35
-      &clock, &breathe, none, &lost, none, none, &timers, none, none, &stopwatch, none,  // 36-46 (Bounce Sesh, 44, off in update 12)
+      &clock, &breathe, &meditate, &lost, none, none, &timers, none, none, &stopwatch, none,  // 36-46 (Bounce Sesh, 44, off in update 12)
       none, none, none, &bees, &flashlight, none, &fireflies, none, &moodRing, none, &potato,  // 47-57
       none, &ornament, &yuleLog, &snowGlobe, &lightStrand, &candyCane, none, none, &sweater, &belly,  // 58-67
       &stampede, &unwrap,                                                                              // 68-69
@@ -153,7 +156,7 @@ const std::vector<Category>& allCategories() {
       {"Dance Party", "Lights that dance to music", 0.83f, {9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5}},
       {"Pretty Lights", "Fish, koi, fireflies, roses", 0.93f, {100, 106, 105, 104, 16, 21, 53, 50, 55}},
       {"Flashlight", "A night light", 0.14f, {51}},  // update 7: in Silly's place, so saved menu bits line up
-      {"Bedtime", "Brush teeth, counting sheep, breathing", 0.62f, {99, 98, 37}},
+      {"Bedtime", "Brush teeth, counting sheep, breathing", 0.62f, {99, 98, 37, 38}},
       {"Grown-ups", "Timers, stopwatch, if lost", 0.45f, {42, 45, 39}},
   };
   return categories;
@@ -168,6 +171,15 @@ size_t crewPatternId(size_t local) {
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;
+}
+
+// Update 13: the picture backgrounds, made in PSRAM the first time each is
+// chosen (os::kBackdrops' art numbers).
+Pattern* backdropPattern(int art) {
+  static ArtPattern* pieces[kBackdropPieces] = {};
+  if (art < 0 || art >= kBackdropPieces) return nullptr;
+  if (pieces[art] == nullptr) pieces[art] = &made<ArtPattern>(backdropRecipe(art));
+  return pieces[art];
 }
 
 int categoryOf(size_t app) {

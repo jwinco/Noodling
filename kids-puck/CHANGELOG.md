@@ -4,6 +4,68 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 13 - 21 December 2026: turn off with the top buttons, bedtime, backgrounds, naming the pet
+
+From the owner: keep Breathe and Meditate; the grip case covers the power
+button, so "I want the power button functioning as normal and some other
+top button combination to turn off and on"; fast charge from the Party
+Puck; backgrounds and colours like Molly's watch, with pictures for kids;
+sleep and wake times for the pets and screen lock times for grown-ups,
+with the watch looking sleepy at bedtime and Dusty sleepy too; name the
+pet when it hatches and change the name later.
+
+Why Sleepy Sheep and the lullaby still open the flashlight on the watch:
+the loading page still installs update 5, where Bedtime was the
+flashlight. Sleepy Sheep has been in Bedtime since update 7. They reach the
+watch once updates 6 to 13 are put on the loading page.
+
+**New**
+- **Turn off and on with the two top buttons.** Hold both top buttons for
+  4 seconds: a ring fills round a moon, "Zzz", a long buzz, and the screen
+  goes dark when you let go. To wake it, hold both top buttons together
+  for a second. The power button still works as it always has.
+- **Fast charge** (Settings, Features, off at first), from the Party Puck:
+  charges faster while the screen stays dim (40% at most). Settings,
+  Battery says "fast charging" while it does.
+- **Background** (Settings): black, five colours (Night Sky, Grape, Ocean,
+  Bubblegum, Forest) or seven moving pictures, dimmed behind the clock and
+  the menus: Moon, Jellyfish, Moon Jelly, Ornament, Disco Ball, Crystal
+  Egg and Fireplace (from the Party Puck's living art). Light shows and
+  games stay on black.
+- **Colours** (Settings): Rainbow, Pink, Sky Blue, Mint, Purple, Orange,
+  Teal or Gold for the clock's words and numbers and the menu titles.
+- **Pet bedtime** (on the grown-ups' phone page, its own card): a time to
+  go to sleep and a time to wake. At bedtime the clock turns night blue
+  with twinkling stars, a sleepy moon, floating Zzz and "Sleepy time".
+  Dusty curls up and sleeps; woken, it yawns and nods off again after
+  about 25 seconds; in the morning it wakes with "good morning!" and the
+  sun comes up. Phone command `parent <PIN> bedtime 19:30 07:00` (or
+  `off`). Until it is set, bedtime follows the screen lock times.
+- **Name your pet**: five seconds after the egg hatches, a keyboard opens
+  with "Name your pet". B saves the name, A keeps "Dusty". Rename it any
+  time in Settings, Pet name, or on the phone page (the pet card's Name
+  box, `parent <PIN> dusty name <name>`). Its book, "where's ...?" and the
+  phone page use the name. Starting again from an egg clears it, so the
+  new one is named when it hatches.
+- `CREATURE-QUESTIONS.md`: questions for Bjorn and Artemis to design their
+  own pets. `art/originals/README.md`: a ChatGPT prompt for kids' pictures
+  (fairy, garbage truck, forest and more), and where to upload them.
+- Tested: fast charge (4 tests) and bedtime (2 tests), 471 in all.
+
+**Changed**
+- **Meditate** is back in Bedtime (after Brush Teeth, Sleepy Sheep and
+  Breathe); its last word is "Well done!".
+- Holding both top buttons for help now calls for help when you let go
+  between 2 and 4 seconds; past 4 seconds it turns the watch off instead.
+- Settings, Turn off now goes to the same sleep as the button hold, and
+  says "Hold both top buttons to wake".
+- The phone page's "Quiet hours" are called **Screen lock times**; the
+  Dusty card is now "The pet" and shows its name.
+- The phone status line has the pet's name and the bedtime.
+
+**Fixed**
+- Nothing new; see update 12 for why the watch still shows the old menus.
+
 ## Update 12 - 21 December 2026: a kids-only clean-up, smoother and faster, six new shows
 
 From the owner: bring over what the Party Puck has that the kids need, take

@@ -78,6 +78,7 @@ void Parental::update(float dt, int app, bool counts, PartyInfo& info) {
   info.rest = static_cast<uint8_t>(rest_);
   info.playLeft = fx::parentalMinutesLeft(rules_, day_);
   info.wakeAt = rest_ == fx::RestReason::Quiet ? rules_.quietTo : -1;
+  info.bedtime = fx::parentalBedtime(rules_, timeKnown_, minuteOfDay_);
   info.parental = &rules_;
 }
 
@@ -129,6 +130,19 @@ void Parental::obey(char* text, const PartyInfo& info) {
     } else {
       error = "Quiet hours look like 19:30 7:00";
     }
+  } else if (std::strcmp(what, "bedtime") == 0) {  // update 13: the pet's bedtime
+    const char* from = word(&p);
+    const char* to = word(&p);
+    int a = 0, b = 0;
+    if (std::strcmp(from, "off") == 0) {
+      rules_.bedFrom = rules_.bedTo = -1;
+      rulesChanged = true;
+    } else if (fx::parentalParseClock(from, &a) && fx::parentalParseClock(to, &b) && a != b) {
+      rules_.bedFrom = a, rules_.bedTo = b;
+      rulesChanged = true;
+    } else {
+      error = "Bedtime looks like 19:30 7:00";
+    }
   } else if (std::strcmp(what, "restok") == 0 || std::strcmp(what, "block") == 0) {
     uint8_t* bits = what[0] == 'r' ? rules_.restOk : rules_.blocked;
     if (fx::parentalParseApps(p, bits)) {
@@ -176,6 +190,9 @@ void Parental::obey(char* text, const PartyInfo& info) {
       DustyPattern::fillUp();
     } else if (std::strcmp(sub, "egg") == 0) {
       DustyPattern::newEgg();
+    } else if (std::strcmp(sub, "name") == 0) {  // update 13: "dusty name Sparkle"
+      while (*p == ' ') ++p;
+      DustyPattern::setPetName(p);
     } else if (sub[0] != '\0') {
       error = "Unknown Dusty command";
     }
@@ -211,11 +228,16 @@ void Parental::sendStatus() {
     std::snprintf(quiet, sizeof(quiet), "%d:%02d-%d:%02d", rules_.quietFrom / 60, rules_.quietFrom % 60,
                   rules_.quietTo / 60, rules_.quietTo % 60);
   }
+  char bed[16] = "off";
+  if (rules_.bedFrom >= 0) {
+    std::snprintf(bed, sizeof(bed), "%d:%02d-%d:%02d", rules_.bedFrom / 60, rules_.bedFrom % 60, rules_.bedTo / 60,
+                  rules_.bedTo % 60);
+  }
   std::snprintf(line, sizeof(line),
-                "parental pin=%d|daily=%d|used=%d|bonus=%d|left=%d|quiet=%s|restok=%s|block=%s|rest=%s|clock=%d",
+                "parental pin=%d|daily=%d|used=%d|bonus=%d|left=%d|quiet=%s|bed=%s|restok=%s|block=%s|rest=%s|clock=%d",
                 rules_.pin[0] ? 1 : 0, rules_.dailyMinutes, static_cast<int>(day_.usedSeconds / 60.0f),
-                day_.bonusMinutes, fx::parentalMinutesLeft(rules_, day_), quiet, restOk, blocked, reasonName(rest_),
-                timeKnown_ ? 1 : 0);
+                day_.bonusMinutes, fx::parentalMinutesLeft(rules_, day_), quiet, bed, restOk, blocked,
+                reasonName(rest_), timeKnown_ ? 1 : 0);
   platform::phoneWrite(line);
   // The apps, group by group, for the page's lists.
   for (const Category& c : allCategories()) {

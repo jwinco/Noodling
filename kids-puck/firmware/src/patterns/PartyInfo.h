@@ -44,6 +44,9 @@ struct PartyInfo {
   uint8_t rest = 0;
   int playLeft = -1;
   int wakeAt = -1;
+  // Update 13: bedtime (the pet's own bedtime, or the quiet hours): the pet
+  // sleeps and the clock and rest screen look sleepy.
+  bool bedtime = false;
   const fx::ParentalRules* parental = nullptr;
 
   // The crew (fx/crew.h). The radio is on while sync is on or a pattern that
@@ -123,6 +126,10 @@ struct PartyInfo {
   bool burnNight = false;
   bool july4 = false;
   bool batterySaver = true;        // dim when low (Settings)
+  int backdrop = 0;                // behind the clock and menus: os::kBackdrops (update 13)
+  int palette = 0;                 // os::kPalettes (update 13)
+  bool fastCharge = false;         // Features, Fast charge (update 13): allowed
+  bool fastCharging = false;       // charging at 425 mA right now (screen dimmed to keep it cool)
   // Features that can be switched off (Settings, Features).
   bool swarmCues = true;           // play the crew's swarm cues
   bool helpButton = true;          // holding A and B asks for help

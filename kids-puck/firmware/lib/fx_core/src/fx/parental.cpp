@@ -154,25 +154,46 @@ void parentalFormatApps(const uint8_t* bits, char* out, size_t size) {
   }
 }
 
+bool parentalBedtime(const ParentalRules& r, bool timeKnown, int minuteOfDay) {
+  if (!timeKnown) return false;
+  if (r.bedFrom >= 0 && r.bedTo >= 0) return parentalInQuiet(r.bedFrom, r.bedTo, minuteOfDay);
+  if (r.quietFrom >= 0 && r.quietTo >= 0) return parentalInQuiet(r.quietFrom, r.quietTo, minuteOfDay);
+  return false;
+}
+
 void parentalEncodeRules(const ParentalRules& r, char* out, size_t size) {
   char a[kParentalApps / 4 + 1], b[kParentalApps / 4 + 1];
   hex(r.restOk, a);
   hex(r.blocked, b);
-  std::snprintf(out, size, "p1,%d,%d,%d,%s,%s,%s", r.dailyMinutes, r.quietFrom, r.quietTo, a, b, r.pin);
+  std::snprintf(out, size, "p2,%d,%d,%d,%d,%d,%s,%s,%s", r.dailyMinutes, r.quietFrom, r.quietTo, r.bedFrom, r.bedTo, a,
+                b, r.pin);
 }
 
 bool parentalDecodeRules(const char* text, ParentalRules& r) {
-  if (text == nullptr || std::strncmp(text, "p1,", 3) != 0) return false;
+  if (text == nullptr) return false;
+  const bool v2 = std::strncmp(text, "p2,", 3) == 0;  // update 13 adds the pet's bedtime
+  if (!v2 && std::strncmp(text, "p1,", 3) != 0) return false;
   ParentalRules n;
   char a[kParentalApps / 4 + 1] = "", b[kParentalApps / 4 + 1] = "", pin[kParentalPinMax + 1] = "";
-  const int got = std::sscanf(text + 3, "%d,%d,%d,%32[0-9a-f],%32[0-9a-f],%8s", &n.dailyMinutes, &n.quietFrom,
-                              &n.quietTo, a, b, pin);
-  if (got < 5 || !unhex(a, n.restOk) || !unhex(b, n.blocked)) return false;
+  int got = 0, need = 5, withPin = 6;
+  if (v2) {
+    got = std::sscanf(text + 3, "%d,%d,%d,%d,%d,%32[0-9a-f],%32[0-9a-f],%8s", &n.dailyMinutes, &n.quietFrom, &n.quietTo,
+                      &n.bedFrom, &n.bedTo, a, b, pin);
+    need = 7, withPin = 8;
+  } else {
+    got = std::sscanf(text + 3, "%d,%d,%d,%32[0-9a-f],%32[0-9a-f],%8s", &n.dailyMinutes, &n.quietFrom, &n.quietTo, a, b,
+                      pin);
+  }
+  if (got < need || !unhex(a, n.restOk) || !unhex(b, n.blocked)) return false;
+  if (n.bedFrom < -1 || n.bedFrom >= kDayMinutes || n.bedTo < -1 || n.bedTo >= kDayMinutes || n.bedFrom < 0 ||
+      n.bedTo < 0) {
+    n.bedFrom = n.bedTo = -1;
+  }
   if (n.dailyMinutes < 0 || n.dailyMinutes > kDayMinutes) n.dailyMinutes = 0;
   if (n.quietFrom < -1 || n.quietFrom >= kDayMinutes || n.quietTo < -1 || n.quietTo >= kDayMinutes) {
     n.quietFrom = n.quietTo = -1;
   }
-  if (got == 6) std::snprintf(n.pin, sizeof(n.pin), "%s", pin);
+  if (got == withPin) std::snprintf(n.pin, sizeof(n.pin), "%s", pin);
   r = n;
   return true;
 }

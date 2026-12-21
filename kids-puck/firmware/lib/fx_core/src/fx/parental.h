@@ -17,7 +17,8 @@ constexpr int kParentalPinMax = 8;
 
 struct ParentalRules {
   int dailyMinutes = 0;             // play time a day; 0 for no limit
-  int quietFrom = -1, quietTo = -1;  // minutes after midnight; -1 for no quiet hours
+  int quietFrom = -1, quietTo = -1;  // minutes after midnight; -1 for no quiet hours (the screen lock times)
+  int bedFrom = -1, bedTo = -1;      // the pet's bedtime and wake-up (update 13); -1 to follow the quiet hours
   uint8_t restOk[kParentalApps / 8] = {};   // apps that work while resting
   uint8_t blocked[kParentalApps / 8] = {};  // apps that never work
   char pin[kParentalPinMax + 1] = "";       // empty until the parent sets one
@@ -50,6 +51,11 @@ void parentalCount(ParentalDay& d, float seconds);
 // Whether `minute` (after midnight) is inside the quiet hours from `from`
 // to `to`, which may run past midnight (19:30 to 7:00).
 bool parentalInQuiet(int from, int to, int minute);
+
+// Whether it is bedtime (update 13): the pet sleeps and the watch looks
+// sleepy. The pet's own bedtime if set, else the quiet hours; never when
+// the time isn't known.
+bool parentalBedtime(const ParentalRules& r, bool timeKnown, int minuteOfDay);
 
 // Why the watch should rest now, if it should. Quiet hours need the time.
 RestReason parentalRest(const ParentalRules& r, const ParentalDay& d, bool timeKnown, int minuteOfDay);

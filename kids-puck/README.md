@@ -41,13 +41,17 @@ watch** and pick it (its name starts with "Puck"). Then:
 - **Screen time**: minutes a day (0 for no limit). When they're used up the
   watch shows a sleepy moon until midnight. The clock and the apps allowed
   while resting don't count.
-- **Quiet hours**: for example 7:30 pm to 7:00 am.
+- **Screen lock times** (called quiet hours before update 13): for
+  example 7:30 pm to 7:00 am.
+- **Pet bedtime**: when the pet goes to sleep and wakes up. At bedtime the
+  clock turns night blue with stars, a sleepy moon and Zzz, and the pet
+  sleeps. Leave it unset to follow the screen lock times.
 - **Rest now** stops play until you tap **Let them play**. **+15
-  minutes** gives extra time today; **Play 30 min in quiet hours** lets
-  them play for half an hour during quiet hours.
+  minutes** gives extra time today; **Play 30 min in locked time** lets
+  them play for half an hour during the screen lock times.
 - **Apps**: tick what **still works** while resting (the flashlight is
   ticked to start with; the clock always works) and what **never** works.
-- **Dusty the moth**: see how it is (age, food, water, fun, sleep, how many
+- **The pet**: set its **name**, see how it is (age, food, water, fun, sleep, how many
   tricks it knows and pages in its book), **set its age** in days (or tap
   **Baby**, **Moth** or **Big moth**), **Fill up** its needs, or **Start
   again from an egg** (it asks first), for Christmas morning.
@@ -154,6 +158,7 @@ this was a Grown-ups page in the watch's Settings.)
 - [The Touch check](previews/menus/touch-check.gif) (update 6).
 - New in update 12, from the Party Puck, with sound: [Snowman Globe](previews/christmas/snowman-globe.mp4), [Holly](previews/christmas/holly.mp4), [Candle](previews/christmas/candle.mp4), [Koi Pond](previews/pretty-lights/koi-pond.mp4), [Firefly Jar](previews/pretty-lights/firefly-jar.mp4) and [Liquid Light](previews/pretty-lights/liquid-light.mp4) (GIFs beside them), and [the clock with a name](previews/menus/clock-with-name.gif).
 - New in update 11, with sound: [Brush Teeth](previews/bedtime/brush-teeth.mp4), the whole two minutes, and [the Fish Tank](previews/fun/fish-tank.mp4) (GIFs beside them).
+- Update 13: [the sleepy bedtime clock](previews/bedtime/sleepy-clock.gif), [Dusty asleep at bedtime](previews/bedtime/sleepy-dusty.gif), [naming the pet after it hatches](previews/dusty/name-your-pet.gif), [the backgrounds](previews/menus/backgrounds.png) and [turning off with the top buttons](previews/menus/turn-off.gif).
 - [Sleepy Sheep](previews/bedtime/sleepy-sheep.gif) (update 7; [with its lullaby](previews/bedtime/sleepy-sheep.mp4)) and [typing the code 1983](previews/menus/code-1983.gif).
 - [The picture menu](previews/menus/picture-home.gif) (the [update 6 one](previews/menus/update-6/picture-home.gif) had the hot dog, the [update 5 one](previews/menus/update-5/picture-home.gif) the banana), [the clock](previews/menus/kids-clock.gif)
   and [the resting screen](previews/menus/resting.gif).
@@ -184,11 +189,23 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 | Music note | **Dance Party** | The light shows that dance to music, and Justin's originals |
 | Flower | **Pretty Lights** | Fish Tank (tap to feed the fish, tilt to slosh the water), Koi Pond (touch the water and they come), Firefly Jar, Liquid Light (tilt it), Rose Bloom, Golden Spiral, Fireflies, Bees, Mood Ring |
 | Flashlight | **Flashlight** | A night light (white or red); since update 7 it has a bubble of its own |
-| Moon | **Bedtime** | Brush Teeth (two minutes with Dusty), Sleepy Sheep (counting sheep to a lullaby) and Breathe |
+| Moon | **Bedtime** | Brush Teeth (two minutes with Dusty), Sleepy Sheep (counting sheep to a lullaby), Breathe and Meditate |
 | Stopwatch | **Grown-ups** | Timers, Stopwatch, If Lost |
-| Gear | **Settings** | Behind the grown-ups' code, **1983**. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); **Touch check** (see below); **Turn off** (tap twice) |
+| Gear | **Settings** | Behind the grown-ups' code, **1983**. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); under Features, **Fast charge**; **Background** (colours or moving pictures behind the clock and menus); **Colours** (the clock's words and numbers); **Touch check** (see below); **Pet name**; **Turn off** (tap twice) |
 
-The learning games, the clock, the resting screen, Brush Teeth, Sleepy Sheep, Holly and Candle don't
+**Turning it off and on** (update 13; the grip case covers the power
+button): hold **both top buttons** for 4 seconds. A ring fills round a
+moon, the watch buzzes, and the screen goes dark when you let go. To wake
+it, hold both top buttons together for about a second. The power button
+still works as normal. Letting go between 2 and 4 seconds is still the
+help button.
+
+**Naming the pet** (update 13): five seconds after the egg hatches a
+keyboard opens saying "Name your pet". Type a name and press the top right
+button (B) to save, or the top left (A) to keep "Dusty". Change it later in
+Settings, Pet name, or on the phone page.
+
+The learning games, the clock, the resting screen, Brush Teeth, Sleepy Sheep, Breathe, Meditate, Holly and Candle don't
 follow the music's beat (everything else does): they're for thinking or
 sleeping, and they make their own sounds.
 
@@ -337,6 +354,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 10 (17 December 2026) | 23.3% | 29.1% |
 | 11 (17 December 2026) | 23.3% | 29.3% |
 | 12 (21 December 2026) | 23.7% | 29.9% |
+| 13 (21 December 2026) | 25.9% | 35.2% |
 
 ## For builders
 

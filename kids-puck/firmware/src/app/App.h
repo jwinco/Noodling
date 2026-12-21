@@ -82,6 +82,7 @@ class App {
   // Opens the screen for typing a new name, as a tap on a Name pattern does.
   // `typed`, if given, is typed into it straight away.
   void showNameEditor(const char* typed = nullptr);
+  void showPetNameEditor();  // update 13: the same screen, naming the pet
 
   // Makes `name` the name the Name patterns show and saves it, as typing it
   // in does. A name with nothing in it is ignored.
@@ -120,6 +121,9 @@ class App {
   void drawHotDogRain(uint32_t now);
   void drawSwarmCue();
   void drawNewYear();
+  void drawTurningOff();
+  void drawBackdrop(const FrameInfo& frame);
+  int backdropLoaded_ = -1;  // the picture background opened last (update 13)
 
   // What is on the screen: the active pattern, or a screen over it.
   enum class Screen { Pattern, Brightness, NameEdit, Menu, Welcome };
@@ -153,6 +157,7 @@ class App {
   int loudness_ = 1;  // Kids Puck: 0 quiet, 1 medium, 2 loud
   int shownBrightness_ = -1;   // as the panel is set now; -1 before the first time
   NameEditScreen nameEdit_;
+  bool namingPet_ = false;  // the name screen is naming the pet (update 13)
   fx::TapDetector nameTap_;    // taps on a Name pattern
   char name_[fx::kMaxNameLength + 1] = "";  // set in begin(); never empty after it
 #ifndef TOTEM_VISUALIZERS_ONLY
@@ -174,7 +179,8 @@ class App {
   bool startLast_ = false;     // start on the last app instead of the Clock
   fx::TapDetector clockTap_;   // taps on the Clock
   float bothFor_ = 0.0f;       // seconds A and B have both been held
-  bool helpToggled_ = false;   // this hold of both has already asked for help
+  bool offHeld_ = false;       // both held long enough: off when let go (update 13)
+  bool offNow_ = false;
   char presses_[8] = "";       // the latest presses, for the secret code
   bool wasLost_ = false;
   bool lowWarned_ = false;     // the 10% battery warning has shown

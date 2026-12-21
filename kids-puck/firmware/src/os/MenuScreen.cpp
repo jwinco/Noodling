@@ -80,7 +80,7 @@ void MenuScreen::render(M5Canvas& canvas, const os::Theme& theme, const PartyInf
   const float row = R * kRowHeight;
   const float centre = cy + R * kListCentre;
   const float top = cy - R * 0.50f;  // the bottom of the title band
-  canvas.fillScreen(theme.background);
+  if (!theme.painted) canvas.fillScreen(theme.background);  // else App drew a picture background
 
   canvas.setTextSize(1);
   for (int i = 0; i < count_; ++i) {
@@ -121,10 +121,10 @@ void MenuScreen::render(M5Canvas& canvas, const os::Theme& theme, const PartyInf
   }
 
   // The title and the status row, over a plain band at the top.
-  canvas.fillRect(0, 0, canvas.width(), static_cast<int>(top), theme.background);
+  if (!theme.painted) canvas.fillRect(0, 0, canvas.width(), static_cast<int>(top), theme.background);
   os::drawStatus(canvas, theme, info, static_cast<int>(cy - R * 0.82f));
   canvas.setTextDatum(textdatum_t::middle_center);
   canvas.setFont(&fonts::FreeSansBold18pt7b);
-  canvas.setTextColor(theme.text);
+  canvas.setTextColor(os::tintOr(theme, theme.text));
   canvas.drawString(title_, static_cast<int>(cx), static_cast<int>(cy - R * 0.64f));
 }

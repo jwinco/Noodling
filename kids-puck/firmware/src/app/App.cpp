@@ -15,7 +15,9 @@
 #include "fx/swarm.h"
 #include "os/AppKit.h"
 #include "os/Theme.h"
+#include "os/Looks.h"
 #include "patterns/registry.h"
+#include "patterns/DustyPattern.h"
 #include "app/Buzz.h"
 #include "app/Sound.h"
 #include "patterns/newyear/NewYearDraw.h"
@@ -46,9 +48,15 @@ constexpr char kHiddenKey[] = "hideCats";  // the menu groups hidden from home, 
 
 // Holding A and B together this long asks the crew for help, or cancels it.
 constexpr float kHelpHold = 2.0f;
+// Update 13: held this long, both buttons turn the watch off (the grip case
+// covers the power button). A moon fills up from kOffShowAfter, so a child
+// can see it coming and let go. Help now goes on letting go between the two.
+constexpr float kOffShowAfter = 1.0f;
+constexpr float kOffHold = 4.0f;
 
 // The battery saver dims to this below kLowBattery percent.
 constexpr int kSaverBrightness = 30;
+constexpr int kFastChargeBrightness = 40;  // the most while fast charging (update 13)
 constexpr int kLowBattery = 20;
 
 // The menu's lists, and the rows of Settings.
@@ -70,14 +78,14 @@ PictureHome::Icon homeIcon(const char* name) {
   return PictureHome::Flower;
 }
 enum SettingRow {
-  kRowBrightness, kRowTheme, kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
-  kRowFeatures, kRowShowMenu, kRowTouch, kRowBattery, kRowTurnOff, kRowAbout, kSettingRows
+  kRowBrightness, kRowTheme, kRowBackdrop, kRowPalette, kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
+  kRowFeatures, kRowShowMenu, kRowTouch, kRowPetName, kRowBattery, kRowTurnOff, kRowAbout, kSettingRows
 };
 // Settings, Features: everything that can be switched off, in case someone
 // doesn't like it or it misbehaves.
 enum FeatureRow {
   kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
-  kFeatSaver, kFeatTorch, kFeatLock, kFeatAuto, kFeatSounds, kFeatLoud, kFeatBuzz, kFeatNewYear, kFeatEggs, kFeatureRows
+  kFeatSaver, kFeatFast, kFeatTorch, kFeatLock, kFeatAuto, kFeatSounds, kFeatLoud, kFeatBuzz, kFeatNewYear, kFeatEggs, kFeatureRows
 };
 // (Update 5: Dusty's grown-ups page moved to the phone page.)
 // Kids Puck: sound on or off, and three loudnesses.
@@ -484,6 +492,11 @@ void App::fillSettings() {
                   !party_.earCalibrated() ? "Set up on the phone page" : (info.earAlerts ? "On" : "Off"), 0.58f);
     menu_.setItem(kFeatWater, "Water reminder", onOff(info.waterReminder, "On - every hour"), 0.55f);
     menu_.setItem(kFeatSaver, "Battery saver", onOff(info.batterySaver, "On - dims below 20%"), 0.36f);
+    menu_.setItem(kFeatFast, "Fast charge",
+                  info.fastCharging ? "On - fast charging now"
+                  : info.fastCharge ? "On - faster to 80%, dims while charging"
+                                    : "Off - normal, gentlest on the battery",
+                  0.30f);
     menu_.setItem(kFeatTorch, "Flashlight shortcut", onOff(info.flashlightKey, "On - hold A on the clock"), 0.16f);
     menu_.setItem(kFeatLock, "Lost lock",
                   !info.lostLock ? "Off" : (info.lockCodeSet ? "On - locks until your code" : "On - set a code on the phone"),
@@ -508,6 +521,14 @@ void App::fillSettings() {
   std::snprintf(text, sizeof(text), "%d%% - tap to change", savedBrightness_);
   menu_.setItem(kRowBrightness, "Brightness", text, 0.14f);
   menu_.setItem(kRowTheme, "Theme", info.lightTheme ? "Light" : "Dark", 0.70f);
+  {  // update 13, from Molly's edition: backgrounds and colours
+    const os::Backdrop& backdrop = os::kBackdrops[info.backdrop];
+    std::snprintf(text, sizeof(text), "%s%s - tap to change", backdrop.name, backdrop.art >= 0 ? " (picture)" : "");
+    menu_.setItem(kRowBackdrop, "Background", text, backdrop.art >= 0 || backdrop.sat > 0.0f ? backdrop.hue : 0.6f);
+    const os::Palette& palette = os::kPalettes[info.palette];
+    std::snprintf(text, sizeof(text), "%s - tap to change", palette.name);
+    menu_.setItem(kRowPalette, "Colours", text, palette.hue >= 0.0f ? palette.hue : 0.1f);
+  }
   menu_.setItem(kRowSilent, "Silent", info.silent ? "On - no pop-ups or cues" : "Off - crew calls pop up", 0.95f);
   menu_.setItem(kRowBluetooth, "Bluetooth",
                 !info.phoneOn ? "Off" : (info.phoneConnected ? "On - phone connected" : "On - waiting for phone"), 0.60f);
@@ -531,15 +552,16 @@ void App::fillSettings() {
   if (info.battery < 0) {
     std::snprintf(text, sizeof(text), "Unknown");
   } else {
-    std::snprintf(text, sizeof(text), "%d%%%s", info.battery, info.charging ? " - charging" : "");
+    std::snprintf(text, sizeof(text), "%d%%%s", info.battery, info.charging ? (info.fastCharging ? " - fast charging" : " - charging") : "");
   }
   {
     const fx::TouchCal& cal = touchfix::current();
     const bool fixed = cal.sx != 1.0f || cal.sy != 1.0f || cal.ox != 0.0f || cal.oy != 0.0f;
     menu_.setItem(kRowTouch, "Touch check", fixed ? "Fixed - tap to check again" : "Tap the dots to fix taps", 0.50f);
   }
+  menu_.setItem(kRowPetName, "Pet name", DustyPattern::petName(), 0.08f);
   menu_.setItem(kRowBattery, "Battery", text, 0.33f);
-  menu_.setItem(kRowTurnOff, "Turn off", offArmed_ ? "Tap again to turn off" : "Tap twice to turn off", 0.0f);
+  menu_.setItem(kRowTurnOff, "Turn off", offArmed_ ? "Tap again to turn off" : "Tap twice. Hold both top buttons to wake", 0.0f);
   menu_.setItem(kRowAbout, "About", "Kids Puck, from the Party Puck and Justin's Stopwatch", 0.83f);
 }
 
@@ -598,6 +620,7 @@ void App::menuPicked(int row) {
         break;
       case kFeatWater: party_.setFeature(Party::Feature::WaterReminder, !info.waterReminder); break;
       case kFeatSaver: party_.setBatterySaver(!info.batterySaver); break;
+      case kFeatFast: party_.setFeature(Party::Feature::FastCharge, !info.fastCharge); break;
       case kFeatTorch: party_.setFeature(Party::Feature::FlashlightKey, !info.flashlightKey); break;
       case kFeatLock: party_.setFeature(Party::Feature::LostLock, !info.lostLock); break;
       case kFeatAuto: party_.setFeature(Party::Feature::AutoLock, !info.autoLock); break;
@@ -636,6 +659,8 @@ void App::menuPicked(int row) {
         showBrightness();
         return;
       case kRowTheme: party_.setLightTheme(!info.lightTheme); break;
+      case kRowBackdrop: party_.setBackdrop((info.backdrop + 1) % os::kBackdropCount); break;
+      case kRowPalette: party_.setPalette((info.palette + 1) % os::kPaletteCount); break;
       case kRowSilent: party_.setSilent(!info.silent); break;
       case kRowBluetooth: party_.setPhoneOn(!info.phoneOn); break;
       case kRowWifi: party_.setWifiAllowed(!info.wifiAllowed); break;
@@ -645,6 +670,11 @@ void App::menuPicked(int row) {
       case kRowTouch:
         category_ = -1;
         selectPattern(kTouchCheckApp, true);
+        return;
+      case kRowPetName:
+        category_ = -1;
+        DustyPattern::askForName();
+        selectPattern(kDustyApp, true);
         return;
       case kRowTurnOff:
         if (offArmed_) {
@@ -809,9 +839,22 @@ void App::showNameEditor(const char* typed) {
   if (!ready_ || screen_ != Screen::Pattern) return;
   screen_ = Screen::NameEdit;
   setListening(false);
+  namingPet_ = false;
+  nameEdit_.setPrompt(nullptr);
   nameEdit_.open(canvas_.width(), canvas_.height());
   nameEdit_.type(typed);
   platform::logf("name screen open");
+}
+
+// Update 13: after hatching, or from Settings, Pet name. B saves the pet's
+// name; A keeps the one it has.
+void App::showPetNameEditor() {
+  if (!ready_ || screen_ != Screen::Pattern) return;
+  showNameEditor();
+  namingPet_ = true;
+  nameEdit_.setPrompt("Name your pet");
+  sound::play(fx::Sound::Chirp, 1.2f);
+  platform::logf("pet name screen open");
 }
 
 // With nothing typed there is nothing to save, so the name stays as it was.
@@ -819,7 +862,12 @@ void App::closeNameEditor(bool save) {
   if (screen_ != Screen::NameEdit) return;
   screen_ = Screen::Pattern;
   nameTap_.reset();
-  if (save) setName(nameEdit_.text());
+  if (save && namingPet_) {
+    if (nameEdit_.text()[0] != '\0') DustyPattern::setPetName(nameEdit_.text());
+  } else if (save) {
+    setName(nameEdit_.text());
+  }
+  namingPet_ = false;
   if (pattern_ != nullptr) setListening(pattern_->usesAudio());
 }
 
@@ -853,6 +901,8 @@ void App::runPower() {
   int level = savedBrightness_;
   const bool low = info.battery >= 0 && info.battery < kLowBattery && !info.charging;
   if (info.batterySaver && low && level > kSaverBrightness) level = kSaverBrightness;
+  // Fast charge: a dimmer screen keeps the watch cooler at 425 mA.
+  if (info.fastCharging && level > kFastChargeBrightness) level = kFastChargeBrightness;
   if (info.strobe > 0.0f) level = 100;
   if (screen_ == Screen::Pattern && pattern_ != nullptr && pattern_->wantsFullBrightness()) level = 100;
   applyBrightness(level);
@@ -894,6 +944,46 @@ void App::drawHotDogRain(uint32_t now) {
 // New Year's Eve over whatever is showing: the last ten seconds, then a
 // minute of fireworks and kisses, on every Puck whose clock is set. The New
 // Year app draws its own; Silent keeps it away.
+// Update 13 (from Molly's edition): a picture background behind the clock
+// and the menus. It shares the art engine's memory with nothing else here,
+// but is opened again when the choice changes.
+void App::drawBackdrop(const FrameInfo& frame) {
+  const int art = os::kBackdrops[party_.info().backdrop].art;
+  Pattern* backdrop = art >= 0 ? backdropPattern(art) : nullptr;
+  if (backdrop == nullptr) return;
+  if (backdropLoaded_ != art) {
+    backdrop->begin(canvas_.width(), canvas_.height());
+    backdropLoaded_ = art;
+  }
+  backdrop->render(canvas_, frame);
+}
+
+// Update 13: both buttons held. A dark circle with a sleepy moon whose ring
+// fills up; when full, "Zzz" and it turns off as soon as they let go.
+void App::drawTurningOff() {
+  if (!offHeld_ && bothFor_ < kOffShowAfter) return;
+  const float cx = canvas_.width() * 0.5f, cy = canvas_.height() * 0.5f, R = cx < cy ? cx : cy;
+  const float p = offHeld_ ? 1.0f : std::fmin(1.0f, (bothFor_ - kOffShowAfter) / (kOffHold - kOffShowAfter));
+  fastdraw::circle(canvas_, cx, cy, R * 0.62f, fx::hsv565(0.66f, 0.6f, 0.12f));
+  constexpr int kDots = 48;
+  for (int i = 0; i < kDots; ++i) {
+    const float a = -1.5707963f + 6.2831853f * i / kDots;
+    const bool lit = static_cast<float>(i) / kDots < p;
+    fastdraw::circle(canvas_, cx + std::cos(a) * R * 0.52f, cy + std::sin(a) * R * 0.52f, lit ? R * 0.035f : R * 0.018f,
+                     lit ? fx::hsv565(0.14f, 0.5f, 1.0f) : fx::hsv565(0.66f, 0.3f, 0.4f));
+  }
+  // The moon: a pale circle with a bite out of it.
+  const float mr = R * 0.24f;
+  fastdraw::circle(canvas_, cx, cy, mr, fx::hsv565(0.13f, 0.35f, 0.6f + 0.4f * p));
+  fastdraw::circle(canvas_, cx + mr * 0.55f, cy - mr * 0.35f, mr * 0.85f, fx::hsv565(0.66f, 0.6f, 0.12f));
+  if (offHeld_) {
+    canvas_.setTextDatum(middle_center);
+    canvas_.setFont(&fonts::FreeSansBold12pt7b);
+    canvas_.setTextColor(TFT_WHITE);
+    canvas_.drawString("Zzz", static_cast<int>(cx + R * 0.16f), static_cast<int>(cy - R * 0.2f));
+  }
+}
+
 void App::drawNewYear() {
   const PartyInfo& info = party_.info();
   if (info.silent || pattern_ == allPatterns()[kNewYearApp]) return;
@@ -1009,13 +1099,15 @@ void App::update() {
     buttonB_.reset();
     a = b = fx::ButtonEvent::None;
     bothFor_ += dt;
-    if (bothFor_ >= kHelpHold && !helpToggled_ && party_.info().helpButton) {
-      helpToggled_ = true;
-      party_.toggleHelp();
+    if (bothFor_ >= kOffHold && !offHeld_) {
+      offHeld_ = true;
+      buzz::play(fx::Buzz::Long);
+      platform::logf("both buttons held: turning off when let go");
     }
   } else {
+    if (bothFor_ >= kHelpHold && bothFor_ < kOffHold && party_.info().helpButton) party_.toggleHelp();
     bothFor_ = 0.0f;
-    helpToggled_ = false;
+    if (offHeld_ && !input.buttonA && !input.buttonB) offNow_ = true;
   }
 
   // The secret code, pressed on the Clock or in the menus.
@@ -1150,6 +1242,8 @@ void App::update() {
         stepApp(-1);
       } else if (nameTapped) {
         showNameEditor();
+      } else if (index_ == kDustyApp && DustyPattern::wantsName()) {
+        showPetNameEditor();  // update 13: just hatched, or Settings, Pet name
       }
       break;
     }
@@ -1179,12 +1273,15 @@ void App::update() {
         const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
         allPatterns()[kLostApp]->render(canvas_, info);
       } else {
+        const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
         if (menuKind_ == kGate) {
           codePad_.render(canvas_, os::themeFor(party_.info().lightTheme));
         } else if (menuKind_ == kHome) {
-          home_.render(canvas_, os::themeFor(party_.info().lightTheme), party_.info());
+          drawBackdrop(info);
+          home_.render(canvas_, os::themeFor(party_.info()), party_.info());
         } else {
-          menu_.render(canvas_, os::themeFor(party_.info().lightTheme), party_.info());
+          drawBackdrop(info);
+          menu_.render(canvas_, os::themeFor(party_.info()), party_.info());
         }
       }
       party_.drawAlerts(canvas_);
@@ -1206,6 +1303,7 @@ void App::update() {
         allPatterns()[kLostApp]->render(canvas_, info);
       } else {
         const uint32_t drawAt = platform::micros();
+        if (index_ == kClockApp) drawBackdrop(info);
         pattern_->render(canvas_, info);
         platform::benchFrame(index_, platform::micros() - drawAt + beginUs_);
         beginUs_ = 0;
@@ -1220,8 +1318,18 @@ void App::update() {
       break;
     }
   }
+#ifndef TOTEM_VISUALIZERS_ONLY
+  drawTurningOff();
+#endif
   platform::present(canvas_);
   ++frame_;
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (offNow_) {
+    offNow_ = offHeld_ = false;
+    platform::logf("turning off");
+    platform::powerOff();
+  }
+#endif
 
   const uint32_t spent = platform::millis() - now;
   logSpeed(now, spent);

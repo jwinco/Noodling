@@ -103,7 +103,7 @@ void PictureHome::render(M5Canvas& canvas, const os::Theme& theme, const PartyIn
   (void)info;
   size_ = canvas.height();
   const float R = canvas.height() * 0.5f;
-  canvas.fillScreen(theme.background);
+  if (!theme.painted) canvas.fillScreen(theme.background);  // else App drew a picture background
   const float br = bubbleRadius(R);
 
   for (int i = 0; i < count_; ++i) {

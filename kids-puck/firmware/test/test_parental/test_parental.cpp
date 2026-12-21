@@ -174,6 +174,37 @@ void test_saves_and_reads_back() {
   TEST_ASSERT_EQUAL(120, db.freeUntil);
 }
 
+// Update 13: the pet's bedtime, its own or the quiet hours'.
+void test_bedtime() {
+  ParentalRules r = rules();
+  TEST_ASSERT_FALSE(fx::parentalBedtime(r, true, 22 * 60));  // none set
+  r.quietFrom = 20 * 60, r.quietTo = 7 * 60;
+  TEST_ASSERT_TRUE(fx::parentalBedtime(r, true, 22 * 60));
+  TEST_ASSERT_FALSE(fx::parentalBedtime(r, true, 12 * 60));
+  TEST_ASSERT_FALSE(fx::parentalBedtime(r, false, 22 * 60));  // time unknown
+  r.bedFrom = 19 * 60 + 30, r.bedTo = 6 * 60 + 30;
+  TEST_ASSERT_TRUE(fx::parentalBedtime(r, true, 19 * 60 + 45));
+  TEST_ASSERT_FALSE(fx::parentalBedtime(r, true, 6 * 60 + 45));
+  TEST_ASSERT_TRUE(fx::parentalBedtime(r, true, 2 * 60));
+  char text[160];
+  fx::parentalEncodeRules(r, text, sizeof(text));
+  ParentalRules back;
+  TEST_ASSERT_TRUE(fx::parentalDecodeRules(text, back));
+  TEST_ASSERT_EQUAL(19 * 60 + 30, back.bedFrom);
+  TEST_ASSERT_EQUAL(6 * 60 + 30, back.bedTo);
+  TEST_ASSERT_EQUAL(20 * 60, back.quietFrom);
+}
+
+// A watch saved before update 13 keeps its rules, with no pet bedtime.
+void test_old_save_line_reads() {
+  ParentalRules back;
+  TEST_ASSERT_TRUE(fx::parentalDecodeRules("p1,45,1140,420,00000000000000000000000000000000,00000000000000000000000000000000,9753", back));
+  TEST_ASSERT_EQUAL(45, back.dailyMinutes);
+  TEST_ASSERT_EQUAL(1140, back.quietFrom);
+  TEST_ASSERT_EQUAL(-1, back.bedFrom);
+  TEST_ASSERT_EQUAL_STRING("9753", back.pin);
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_no_rules_never_rests);
@@ -186,5 +217,7 @@ int main(int, char**) {
   RUN_TEST(test_pin);
   RUN_TEST(test_parses_clocks_and_app_lists);
   RUN_TEST(test_saves_and_reads_back);
+  RUN_TEST(test_bedtime);
+  RUN_TEST(test_old_save_line_reads);
   return UNITY_END();
 }

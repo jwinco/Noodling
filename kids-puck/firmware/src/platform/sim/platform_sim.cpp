@@ -243,7 +243,7 @@ lgfx::LGFX_Device& display() { return simDisplay(); }
 
 // STOPWATCH_PRESS="<seconds>:<what>,...": presses at those times after start,
 // for recording the menus. <what> is B or A (a short press), HB or HA (a
-// hold), AB (both held for the help button), T<x>/<y> (a tap there),
+// hold), AB (both held for the help button; AB5 for 5 seconds, to turn off), T<x>/<y> (a tap there),
 // L<x>/<y> (a finger held there) or S<x0>/<y0>/<x1>/<y1> (a finger stroking
 // back and forth between two points for 2 seconds, as when petting).
 struct ScriptedPress {
@@ -273,10 +273,10 @@ void scriptedInput(Input* input) {
   const float now = (millis() - start) * 0.001f;
   for (const ScriptedPress& p : presses) {
     const bool hold = p.what[0] == 'H';
-    const bool both = std::strcmp(p.what, "AB") == 0;
+    const bool both = std::strncmp(p.what, "AB", 2) == 0;  // AB<seconds> holds them that long
     const bool longTouch = p.what[0] == 'L';
     const bool stroke = p.what[0] == 'S';
-    const float length = both ? 2.3f : (stroke ? 2.0f : (longTouch ? 1.3f : (hold ? 0.9f : 0.12f)));
+    const float length = both ? (p.what[2] != '\0' ? static_cast<float>(std::atof(p.what + 2)) : 2.3f) : (stroke ? 2.0f : (longTouch ? 1.3f : (hold ? 0.9f : 0.12f)));
     if (now < p.at || now > p.at + length) continue;
     const char key = hold ? p.what[1] : p.what[0];
     if (key == 'B' || both) input->buttonB = true;
@@ -321,6 +321,10 @@ void setBrightness(uint8_t level) {
 }
 
 int loadSetting(const char* key, int fallback) {
+  // STOPWATCH_SETTING_<key>=<n> (update 13): a saved setting for previews,
+  // such as STOPWATCH_SETTING_backdrop=6 for the Moon background.
+  const std::string env = std::string("STOPWATCH_SETTING_") + key;
+  if (const char* forced = std::getenv(env.c_str())) return static_cast<int>(std::strtol(forced, nullptr, 10));
   if (!settingsInUse()) return fallback;
   const auto settings = readSettings();
   const auto found = settings.find(key);

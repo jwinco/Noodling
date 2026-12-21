@@ -5,6 +5,7 @@
 
 #include "app/Buzz.h"
 #include "app/Sound.h"
+#include "fx/name.h"
 #include "platform/Platform.h"
 #include "patterns/DustyProps.h"
 #include "patterns/fastdraw.h"
@@ -233,6 +234,24 @@ void DustyPattern::begin(int width, int height) {
 }
 
 namespace {
+// Update 13: the pet's name, and whether the watch should ask for one.
+constexpr char kPetNameKey[] = "petName";
+char petNameText[fx::kMaxNameLength + 1] = "Dusty";
+bool petNameLoaded = false;
+bool petNamed = false;     // a name has been given (saved)
+float askNameIn = -1.0f;   // seconds until the name screen opens after hatching
+bool askNameNow = false;
+
+void loadPetName() {
+  if (petNameLoaded) return;
+  petNameLoaded = true;
+  char text[fx::kMaxNameLength + 1];
+  if (platform::loadText(kPetNameKey, text, sizeof(text)) && text[0] != '\0') {
+    std::snprintf(petNameText, sizeof(petNameText), "%s", text);
+    petNamed = true;
+  }
+}
+
 void saveCritter() {
   int64_t now = 0;
   if (!platform::clockNow(&now)) now = 0;
@@ -271,11 +290,11 @@ void DustyPattern::phoneStatus(char* out, size_t size) {
   const fx::CritterStage stage = fx::critterStage(critter);
   auto pc = [](float v) { return static_cast<int>(v * 100.0f + 0.5f); };
   std::snprintf(out, size,
-                "dusty stage=%s|days=%.1f|food=%d|water=%d|fun=%d|energy=%d|clean=%d|asleep=%d|tricks=%d|book=%d|lonely=%d",
+                "dusty stage=%s|days=%.1f|food=%d|water=%d|fun=%d|energy=%d|clean=%d|asleep=%d|tricks=%d|book=%d|lonely=%d|name=%s",
                 fx::critterStageName(stage), critter.hatched ? critter.age / kDay : 0.0f, pc(critter.food),
                 pc(critter.water), pc(critter.fun), pc(critter.energy), pc(critter.clean), critter.asleep ? 1 : 0,
                 critter.hatched ? fx::tricksKnown(critter.age) : 0, __builtin_popcount(life.reached),
-                fx::critterFeral(critter) ? 1 : 0);
+                fx::critterFeral(critter) ? 1 : 0, petName());
 }
 
 void DustyPattern::setAgeDays(float days) {
@@ -301,8 +320,38 @@ void DustyPattern::fillUp() {
   saveCritter();
 }
 
+const char* DustyPattern::petName() {
+  loadPetName();
+  return petNameText;
+}
+
+void DustyPattern::setPetName(const char* name) {
+  loadPetName();
+  char cleaned[fx::kMaxNameLength + 1];
+  if (name == nullptr || !fx::cleanName(name, cleaned)) {
+    std::snprintf(petNameText, sizeof(petNameText), "Dusty");
+    petNamed = false;
+    platform::saveText(kPetNameKey, "");
+  } else {
+    std::snprintf(petNameText, sizeof(petNameText), "%s", cleaned);
+    petNamed = true;
+    platform::saveText(kPetNameKey, petNameText);
+  }
+  std::snprintf(reactText, sizeof(reactText), "I'm %s!", petNameText);
+  phoneChanged = true;
+}
+
+bool DustyPattern::wantsName() {
+  const bool now = askNameNow;
+  askNameNow = false;
+  return now;
+}
+
+void DustyPattern::askForName() { askNameNow = true; }
+
 void DustyPattern::newEgg() {
   loadForGrownUps();
+  setPetName(nullptr);  // update 13: a new egg gets a new name when it hatches
   const uint32_t seed = critter.seed;
   critter = fx::Critter();
   critter.seed = seed;
@@ -359,6 +408,8 @@ void DustyPattern::react(fx::CritterReaction r) {
     case R::Hatch:
       std::snprintf(reactText, sizeof(reactText), "hello %s!", name_);
       hatchBurst_ = 0.001f;
+      loadPetName();
+      if (!petNamed) askNameIn = 5.0f;  // update 13: after the hello, ask for its name
       sound::play(Sound::Hatch, 1.3f);
       break;
     case R::Yum:
@@ -529,6 +580,11 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   music_ = music;
   danceT_ += dt * 2.2f;
   runVisits(frame);
+  runBedtime(frame);
+  if (askNameIn >= 0.0f) {
+    askNameIn -= dt;
+    if (askNameIn < 0.0f) askNameNow = true;
+  }
   // Update 10: a gentle double buzz when a need first runs low (the moment
   // its button starts to bounce), once until it is looked after again.
   {
@@ -1534,7 +1590,7 @@ void DustyPattern::startAct(Act a, int which) {
       for (Bubble& b : bubbles_) b.live = false;
       hideAt_ = static_cast<int>(hash(static_cast<uint32_t>(time_ * 1000.0f) + critter.seed) % 3);
       if (which == static_cast<int>(fx::PetGame::Peekaboo)) {
-        std::snprintf(reactText, sizeof(reactText), "where's Dusty?");
+        std::snprintf(reactText, sizeof(reactText), "where's %s?", petName());
       } else if (which == static_cast<int>(fx::PetGame::CatchBubbles)) {
         std::snprintf(reactText, sizeof(reactText), "pop the bubbles!");
         sound::play(Sound::Pop, voice);
@@ -1735,7 +1791,7 @@ void DustyPattern::runAct(float cx, float cy, float R, float* bx, float* by, flo
         if (roundT_ > 1.4f) *by -= std::fabs(std::sin((roundT_ - 1.4f) * 6.0f)) * *rb * 0.12f;
         if (roundT_ > 2.5f) {
           roundT_ = 0.0f;
-          std::snprintf(reactText, sizeof(reactText), "where's Dusty?");
+          std::snprintf(reactText, sizeof(reactText), "where's %s?", petName());
           if (++round_ >= kPeekRounds) {
             std::snprintf(reactText, sizeof(reactText), "again! again! hee hee");
             finish();
@@ -1940,7 +1996,11 @@ void DustyPattern::drawBook(M5Canvas& c, float cx, float cy, float R) {
   if (bookIdle_ > 40.0f) act_ = Act::None;
   fx::Milestone pages[fx::kMilestoneCount];
   const int n = fx::lifePages(life, pages, fx::kMilestoneCount);
-  os::text(c, &fonts::FreeSansBold12pt7b, os::hsv(0.92f, 0.5f, 1.0f), "Dusty's book", cx, cy - R * 0.78f);
+  {
+    char title[32];
+    std::snprintf(title, sizeof(title), "%s's book", petName());
+    os::text(c, &fonts::FreeSansBold12pt7b, os::hsv(0.92f, 0.5f, 1.0f), title, cx, cy - R * 0.78f);
+  }
   if (n == 0) {
     os::text(c, &fonts::FreeSans12pt7b, os::hsv(0.6f, 0.1f, 0.85f), "nothing yet!", cx, cy - R * 0.1f);
   } else {
@@ -2024,6 +2084,41 @@ float ageOfStage(uint8_t stage) {
 }
 
 }  // namespace
+
+// Update 13: bedtime (the grown-ups' pet bedtime, or the quiet hours). At
+// bedtime it yawns and goes to bed; woken, it yawns and goes back after a
+// little while; it stays asleep however rested it is; at wake-up time it
+// wakes with the sun. Not while it is visiting or still an egg.
+void DustyPattern::runBedtime(const FrameInfo& frame) {
+  const bool bedtime = frame.party != nullptr && frame.party->bedtime;
+  const bool home = critter.hatched && !petAway() && act_ != Act::Party;
+  if (bedtime && home) {
+    if (critter.asleep) {
+      awakeAtBedtime_ = 0.0f;
+      if (critter.energy > 0.95f) critter.energy = 0.95f;  // or critterPass would wake it
+    } else {
+      awakeAtBedtime_ += frame.dt;
+      if (!wasBedtime_ && awakeAtBedtime_ < 1.0f) {
+        std::snprintf(reactText, sizeof(reactText), "*yawn* bedtime!");
+        reaction_ = 2.0f;
+      }
+      // Asleep at once when bedtime comes on screen, else after 25 s awake.
+      if ((!wasBedtime_ || awakeAtBedtime_ > 25.0f) && act_ == Act::None && prop_ == Prop::None) {
+        awakeAtBedtime_ = 0.0f;
+        react(fx::critterSleep(critter));
+        std::snprintf(reactText, sizeof(reactText), "night night!");
+      } else if (awakeAtBedtime_ > 12.0f && awakeAtBedtime_ - frame.dt <= 12.0f) {
+        std::snprintf(reactText, sizeof(reactText), "*yawn* so sleepy...");
+        reaction_ = 2.0f;
+      }
+    }
+  } else if (!bedtime && wasBedtime_ && home && critter.asleep) {
+    critter.asleep = false;  // good morning: the sun comes up (sunT_)
+    std::snprintf(reactText, sizeof(reactText), "good morning!");
+    reaction_ = 2.5f;
+  }
+  wasBedtime_ = bedtime;
+}
 
 bool DustyPattern::petAway() const {
   return pets_ != nullptr && pets_->mine() == fx::PetLink::Mine::Away;

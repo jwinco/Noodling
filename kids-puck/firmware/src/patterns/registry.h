@@ -72,6 +72,9 @@ const std::vector<Category>& allCategories();
 // The first category holding `app`, or -1.
 int categoryOf(size_t app);
 
+// A picture background (update 13), or nullptr for none.
+Pattern* backdropPattern(int art);
+
 // The pattern number to tell the crew. Patterns 0 to 81 are shared by every
 // version of the Party Puck; ours from 82 on are sent as the nearest shared
 // one (Painted Bardo as Bardo, Sacred Lotus as Sri Yantra...), so a friend's

@@ -205,8 +205,11 @@ size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi);
 void phoneStart(const char* deviceName);
 // Turns Bluetooth off until the next phoneStart().
 void phoneStop();
-// Turns the watch off (update 12, from the Party Puck's update 50). A press
-// of the power button starts it again. The simulator just quits.
+// Turns the watch off (update 12): since update 13 the deepest sleep, with
+// the screen off, waiting for the top buttons to be let go; holding both
+// top buttons together for a second wakes it (the grip case covers the
+// power button, which still works as before).
+// The simulator just quits.
 void powerOff();
 
 bool phoneConnected();
@@ -245,6 +248,14 @@ bool clockNow(int64_t* utcSeconds);
 //           power chip M5Unified 0.2.29 may not know.
 //   sim:    a pretend battery slowly running down from 80%.
 int batteryPercent(bool* charging);
+// Fast charge (update 13, from the Party Puck's update 58): 425 mA in place
+// of the normal 185 mA. Party asks for it only while charging, below 80%,
+// with Features, Fast charge on.
+//   device: the M5PM1 power chip's GPIO3 (CHG_PROG), per M5Stack's StopWatch
+//           page: driven low for 425 mA, left floating for 185 mA. A restart
+//           puts it back to 185 mA by itself. Untested on a watch.
+//   sim:    logged only.
+void setFastCharge(bool on);
 void clockSet(int64_t utcSeconds);
 
 }  // namespace platform

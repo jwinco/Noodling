@@ -8,6 +8,9 @@
 #include <freertos/task.h>
 #include <esp_heap_caps.h>
 #include <esp_system.h>
+#include <esp_sleep.h>
+#include <driver/gpio.h>
+#include <driver/rtc_io.h>
 
 #include <cstdarg>
 #include <cstdio>
@@ -70,7 +73,75 @@ void runJobs(void*) {
 
 namespace platform {
 
+namespace {
+
+// Update 13: "off" is the deepest sleep, woken by the top buttons, because
+// the hand grip case covers the power button. Button A is GPIO 2 and B is
+// GPIO 1 (M5Unified reads them there, low when pressed), both straight to
+// the chip. Either wakes the chip, but it only stays on if both are held
+// together for a second (the owner: the same combination off and on). The
+// power button keeps working as it always did.
+constexpr gpio_num_t kWakeA = GPIO_NUM_2, kWakeB = GPIO_NUM_1;
+constexpr uint32_t kWakeHoldMs = 1000;    // both held together this long
+constexpr uint32_t kWakeWindowMs = 2500;  // to get both down and held
+
+bool buttonDown(gpio_num_t pin) { return gpio_get_level(pin) == 0; }
+
+void readButtonsDirectly() {
+  for (gpio_num_t pin : {kWakeA, kWakeB}) {
+    rtc_gpio_deinit(pin);
+    gpio_set_direction(pin, GPIO_MODE_INPUT);
+    gpio_set_pull_mode(pin, GPIO_PULLUP_ONLY);
+  }
+}
+
+[[noreturn]] void sleepUntilButton() {
+  readButtonsDirectly();
+  // Wait for both buttons to be let go, or they would wake it at once.
+  while (buttonDown(kWakeA) || buttonDown(kWakeB)) delay(10);
+  delay(80);
+  for (gpio_num_t pin : {kWakeA, kWakeB}) {
+    rtc_gpio_init(pin);
+    rtc_gpio_set_direction(pin, RTC_GPIO_MODE_INPUT_ONLY);
+    rtc_gpio_pullup_en(pin);
+    rtc_gpio_pulldown_dis(pin);
+  }
+  esp_sleep_enable_ext1_wakeup((1ULL << kWakeA) | (1ULL << kWakeB), ESP_EXT1_WAKEUP_ANY_LOW);
+  esp_deep_sleep_start();
+  for (;;) {}
+}
+
+}  // namespace
+
+void powerOff() {
+  soundStop();
+  M5.Power.setVibration(0);
+  M5.Display.setBrightness(0);
+  M5.Display.sleep();
+  sleepUntilButton();
+}
+
 void begin() {
+  // Woken by a top button: it only turns on if both are held together for
+  // a second, so one press or a knock in a pocket doesn't. Before M5.begin,
+  // so the screen stays dark if it goes back to sleep.
+  if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT1) {
+    readButtonsDirectly();
+    const uint32_t from = ::millis();
+    uint32_t bothSince = 0;
+    for (;;) {
+      const uint32_t now = ::millis();
+      if (buttonDown(kWakeA) && buttonDown(kWakeB)) {
+        if (bothSince == 0) bothSince = now;
+        if (now - bothSince >= kWakeHoldMs) break;  // on
+      } else {
+        bothSince = 0;
+        if (!buttonDown(kWakeA) && !buttonDown(kWakeB) && now - from > 300) sleepUntilButton();
+      }
+      if (now - from > kWakeWindowMs) sleepUntilButton();
+      delay(10);
+    }
+  }
   auto cfg = M5.config();
   // Kids Puck update 10: leave the side (Grove) socket's 5 V off. M5Unified
   // turns it on by default, and with nothing plugged in it only uses battery.

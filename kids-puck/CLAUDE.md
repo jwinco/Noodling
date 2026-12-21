@@ -307,6 +307,44 @@ erased).
 - Copy Me: each note plays once whatever the frame time (`played_`),
   taps ignored 0.25 s after the tune (`quiet_`), nearest pad wins.
 
+## Update 13: top-button power, fast charge, backgrounds, bedtime, pet name
+
+- **Power**: holding both top buttons 4 s (`kOffHold` in `App.cpp`;
+  `drawTurningOff`, a ring from 1 s) sets `offHeld_`; on release
+  `platform::powerOff()` turns the screen off and deep-sleeps with an
+  EXT1 wake on GPIO2 (A) and GPIO1 (B), both read directly, low when
+  pressed (`platform_device.cpp`). `begin()` goes back to sleep unless
+  both are held together 1 s within 2.5 s of waking. The power button is
+  untouched (the grip case covers it). Help (both buttons) now fires on
+  release between 2 and 4 s. Simulator: `STOPWATCH_PRESS="AB<seconds>"`.
+  Untested on a watch.
+- **Fast charge** from the Party Puck: `fx/fastcharge.h` (tested),
+  feature "fFast" off by default, brightness capped at 40 while it charges,
+  `platform::setFastCharge` (M5PM1 gpio3). Untested on a watch.
+- **Background and Colours** from Molly's build: `os/Looks.h` (6 colours, 7
+  pictures from the Party Puck's living art: Moon, Jellyfish, Moon Jelly,
+  Ornament, Disco Ball, Crystal Egg, Fireplace), `ArtPattern` copied,
+  kids' `ArtShows.cpp` has only `backdropRecipe()`. `themeFor(info)`,
+  `theme.painted` skips fills, `tintOr` colours the clock and menu titles.
+  Keys "backdrop", "palette". `STOPWATCH_SETTING_<key>=<n>` forces a saved
+  setting in the simulator. Kid pictures to come from ChatGPT into
+  `kids-puck/art/originals/` (its README holds the prompt); each costs
+  about 90 KB of flash.
+- **Bedtime**: `ParentalRules::bedFrom/bedTo` (-1 follows the screen lock
+  times, which the phone page now calls what quiet hours were), save line
+  "p2,..." (p1 still read), `parentalBedtime`, phone `bedtime HH:MM HH:MM
+  | off`, `PartyInfo::bedtime`. The clock draws night blue, stars, a
+  sleepy moon, Zzz and "Sleepy time"; `DustyPattern::runBedtime` puts the
+  pet to sleep (again 25 s after waking) and wakes it with the sun.
+- **Pet name**: saved as "petName" (empty means "Dusty"),
+  `DustyPattern::petName/setPetName/wantsName/askForName`. 5 s after the
+  hatch (when unnamed) App opens `NameEditScreen` with the prompt "Name
+  your pet" (`showPetNameEditor`, `namingPet_`). Settings, Pet name;
+  phone `parent <PIN> dusty name <text>` and the pet card's Name box; the
+  status line ends `|name=...`. `newEgg()` clears it.
+- Meditate (38) is back in Bedtime, "Namaste" now "Well done!".
+- `CREATURE-QUESTIONS.md`: the kids' questions for their own pets.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -358,3 +396,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-17 | Update 10: gentle buzzes, side socket power off | 23.3% | 29.1% |
 | 2026-12-17 | Update 11: Brush Teeth, Fish Tank, battery on the clock | 23.3% | 29.3% |
 | 2026-12-21 | Update 12: kids-only clean-up, speed, six Party Puck shows, name on clock, Turn off | 23.7% | 29.9% |
+| 2026-12-21 | Update 13: top-button power, fast charge, backgrounds and colours (7 pictures), bedtime, pet name | 25.9% | 35.2% |

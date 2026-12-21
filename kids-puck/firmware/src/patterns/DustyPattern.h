@@ -54,8 +54,16 @@ class DustyPattern : public Pattern {
   static void setAgeDays(float days);
   // Food, water, fun, rest and a clean diaper, and not lonely.
   static void fillUp();
-  // A new egg, to hatch again, with an empty book.
+  // A new egg, to hatch again, with an empty book (and no name yet).
   static void newEgg();
+
+  // Update 13: its name ("Dusty" until one is given), saved as "petName".
+  // The watch asks for one a few seconds after it hatches: App sees
+  // wantsName() once and opens the name screen, then calls setName.
+  static const char* petName();
+  static void setPetName(const char* name);  // empty: back to "Dusty"
+  static bool wantsName();                   // true once, when it's time to ask
+  static void askForName();                  // ask again (Settings, Pet name)
 
  private:
   void catchUp(const FrameInfo& frame);
@@ -127,6 +135,8 @@ class DustyPattern : public Pattern {
   float blanket_ = 0.0f;    // 0 off to 1 tucked in
   float sunT_ = 0.0f;       // seconds left of the morning sun
   bool wasAsleep_ = false;
+  bool wasBedtime_ = false;     // update 13: it was bedtime last frame
+  float awakeAtBedtime_ = 0.0f; // seconds awake during bedtime (it yawns, then goes back to bed)
 
   fx::BeatTracker beat_;
   fx::ShakeMeter shake_;
@@ -173,6 +183,7 @@ class DustyPattern : public Pattern {
   // stickers. Away, an empty nest (tap it to call it home); hosting, both
   // pets side by side, and care for the guest goes back to its own watch.
   void runVisits(const FrameInfo& frame);
+  void runBedtime(const FrameInfo& frame);  // update 13
   bool visitTouch(float tx, float ty, float cx, float cy, float R, float bx, float by, float rb);
   bool placeForVisit(float cx, float cy, float R, float* bx, float* by, float* rb);  // false: it's away
   void drawNest(M5Canvas& c, float cx, float cy, float R, float pulse);

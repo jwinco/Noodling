@@ -12,6 +12,7 @@
 #include "patterns/fastdraw.h"
 #include "fx/learn.h"
 #include "fx/name.h"
+#include "patterns/DustyProps.h"
 
 namespace {
 using shapes::kPi;
@@ -32,7 +33,7 @@ void timeInWordsLine(M5Canvas& c, const os::Theme& theme, int hour, int minute, 
   char words[48];
   fx::timeInWords(hour, minute, words, sizeof(words));
   c.setTextDatum(textdatum_t::middle_center);
-  c.setTextColor(theme.text);
+  c.setTextColor(os::tintOr(theme, theme.text));  // update 13: Settings, Colours
   c.setFont(&fonts::FreeSansBold12pt7b);
   if (c.textWidth(words) > width) c.setFont(&fonts::FreeSansBold9pt7b);
   c.drawString(words, static_cast<int>(x), static_cast<int>(y));
@@ -49,11 +50,25 @@ void ClockPattern::begin(int width, int height) {
 
 void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const PartyInfo& info = *frame.party;
-  const os::Theme theme = os::themeFor(info.lightTheme);
+  const os::Theme theme = os::themeFor(info);
   const float cx = canvas.width() * 0.5f;
   const float cy = canvas.height() * 0.5f;
   const float R = cx < cy ? cx : cy;
-  canvas.fillScreen(theme.background);
+  if (!theme.painted) canvas.fillScreen(theme.background);  // else App drew a picture background
+  // Update 13: at bedtime, a night sky: deep blue (over a plain background)
+  // and twinkling stars.
+  const bool bedtime = info.bedtime && info.timeKnown;
+  if (bedtime) {
+    if (!theme.painted && !theme.light) canvas.fillScreen(fx::hsv565(0.67f, 0.8f, 0.13f));
+    const float tnow = frame.timeMs * 0.001f;
+    for (int i = 0; i < 30; ++i) {
+      uint32_t h = static_cast<uint32_t>(i) * 2654435761u + 12345u;
+      h ^= h >> 15;
+      const float a = (h & 1023) / 1024.0f * kTwoPi, d = R * (0.1f + 0.85f * ((h >> 10) & 255) / 255.0f);
+      const float tw = 0.3f + 0.7f * std::fabs(std::sin(tnow * (0.6f + ((h >> 20) & 7) * 0.15f) + i));
+      fastdraw::circle(canvas, cx + std::cos(a) * d, cy + std::sin(a) * d, 1.0f + 1.5f * tw, fx::hsv565(0.13f, 0.25f, tw));
+    }
+  }
 
   // The Easter eggs, unless switched off in Settings.
   const bool eggs = info.easterEggs;
@@ -85,7 +100,7 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   canvas.setTextSize(1);
   char text[48];
   canvas.setFont(&fonts::FreeSans9pt7b);
-  canvas.setTextColor(theme.dim);
+  canvas.setTextColor(os::tintOr(theme, theme.dim, 0.75f));
   for (int m = 5; m < 60; m += 5) {
     const float a = -kPi * 0.5f + kTwoPi * m / 60.0f;
     std::snprintf(text, sizeof(text), "%d", m);
@@ -103,15 +118,27 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     os::text(canvas, &fonts::FreeSansBold12pt7b, theme.text, "Ask a grown-up", cx, cy - R * 0.08f);
     os::text(canvas, &fonts::FreeSansBold12pt7b, theme.text, "to set the time", cx, cy + R * 0.08f);
   } else {
-    // The time in words, at the top: the smaller writing if it is long.
-    timeInWordsLine(canvas, theme, t.hour, t.minute, cx, cy - R * 0.2f, R * 1.1f);
+    if (bedtime) {
+      // Update 13: bedtime. A sleepy moon with z's floating up, and the words.
+      const float tnow = frame.timeMs * 0.001f, mx = cx - R * 0.33f, my = cy - R * 0.2f;
+      dustyprops::sleepyMoon(canvas, mx, my, R * 0.1f, tnow);
+      for (int i = 0; i < 3; ++i) {
+        const float k = std::fmod(tnow * 0.3f + i / 3.0f, 1.0f);
+        os::text(canvas, k < 0.5f ? &fonts::FreeSans9pt7b : &fonts::FreeSans12pt7b, fx::hsv565(0.7f, 0.3f, 0.95f * (1.0f - k)),
+                 "z", mx + R * (0.08f + 0.12f * k), my - R * (0.06f + 0.16f * k));
+      }
+      os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565(0.13f, 0.4f, 1.0f), "Sleepy time", cx + R * 0.1f, my);
+    } else {
+      // The time in words, at the top: the smaller writing if it is long.
+      timeInWordsLine(canvas, theme, t.hour, t.minute, cx, cy - R * 0.2f, R * 1.1f);
+    }
 
     // The time in numbers, with a sun by day and a moon at night.
     const int hour12 = t.hour % 12 == 0 ? 12 : t.hour % 12;
     const int hour = info.clock24 ? t.hour : hour12;
     std::snprintf(text, sizeof(text), info.clock24 ? "%02d:%02d" : "%d:%02d", hour, t.minute);
     canvas.setFont(&fonts::FreeSansBold24pt7b);
-    canvas.setTextColor(theme.text);
+    canvas.setTextColor(os::tintOr(theme, theme.text));
     const float ty = cy + R * 0.33f;
     canvas.drawString(text, static_cast<int>(cx), static_cast<int>(ty));
     const float tw = canvas.textWidth(text) * 0.5f;

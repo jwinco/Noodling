@@ -9,6 +9,7 @@
 
 #include "fx/command.h"
 #include "fx/bounce.h"
+#include "fx/fastcharge.h"
 #include "fx/crew.h"
 #include "fx/fall.h"
 #include "fx/flight.h"
@@ -114,9 +115,11 @@ class Party {
   // Switches a feature on or off (Settings, Features), and saves it.
   enum class Feature {
     SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
-    RampageCues, Mistletoe, SpicyDares, NewYear
+    RampageCues, Mistletoe, SpicyDares, NewYear, FastCharge
   };
   void setFeature(Feature feature, bool on);
+  void setBackdrop(int backdrop);  // Settings, Background (update 13)
+  void setPalette(int palette);    // Settings, Colours
   bool sync() const { return crew_.sync(); }
   const char* crewCode() const { return crewCode_; }
   const char* wifiName(char* out, size_t size) const;
@@ -129,6 +132,7 @@ class Party {
   }
 
  private:
+  fx::FastCharge fastCharge_;  // Features, Fast charge (update 13)
   void listenToPhone(const char* name);
   void obey(const fx::Command& command, const char* name);
   void sendStatus(const char* name);

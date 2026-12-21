@@ -135,6 +135,11 @@ void NameEditScreen::render(M5Canvas& canvas) const {
   const int textHeight = canvas.fontHeight();
   canvas.setTextColor(TFT_WHITE);
   if (typed) canvas.drawString(entry_.text(), cx, textY);
+  if (!typed && prompt_ != nullptr) {
+    canvas.setFont(&fonts::DejaVu24);
+    canvas.setTextColor(kLabelColor);
+    canvas.drawString(prompt_, cx, textY);
+  }
   if (blink_ < kBlinkTime * 0.5f && !entry_.full()) {
     const int cursorHeight = textHeight * 3 / 4;
     canvas.fillRect(cx + textWidth / 2 + 3, textY - cursorHeight / 2, 3, cursorHeight, kAccentColor);

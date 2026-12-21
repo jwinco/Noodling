@@ -16,7 +16,9 @@ struct PartyInfo;
 // no PIN set yet, any PIN is taken and "pin" sets one:
 //   pin 2468            a new PIN, 4 to 8 digits
 //   daily 60            minutes of play a day; 0 for no limit
-//   quiet 19:30 7:00    quiet hours; "quiet off" for none
+//   quiet 19:30 7:00    quiet hours (the screen lock times); "quiet off" for none
+//   bedtime 19:30 7:00  the pet's bedtime and wake-up, and the sleepy look
+//                       (update 13); "bedtime off" follows the quiet hours
 //   restok 36,51        apps that still work while it rests
 //   block 44,57         apps that never work; "block" alone for none
 //   bonus 15            extra minutes today
@@ -26,7 +28,8 @@ struct PartyInfo;
 //   status              how it is set up (every command answers with this)
 //   dusty               Dusty's status ("dusty ..." line); "dusty age 3"
 //                       sets its age in days, "dusty fill" fills its needs,
-//                       "dusty egg" starts again from an egg (update 5)
+//                       "dusty egg" starts again from an egg (update 5),
+//                       "dusty name Sparkle" names it (update 13)
 //   touchreset          undo the Touch check's correction (update 6)
 class Parental {
  public:
