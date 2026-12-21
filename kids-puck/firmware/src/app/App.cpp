@@ -161,6 +161,9 @@ bool App::begin() {
 
 namespace {
 constexpr const char* kBootStepKey = "bootStep";
+constexpr const char* kOffByKey = "offBy";  // update 15: 1 both buttons, 2 Settings
+// Update 15: the top buttons can't turn the watch off in its first 15 s.
+constexpr uint32_t kNoOffBeforeMs = 15000;
 // What "bootStep" holds while start-up is under way; 0 once it went well.
 enum BootStep { kBootDone = 0, kBootBluetooth = 1, kBootCrewRadio = 2, kBootFirstSeconds = 3 };
 [[maybe_unused]] const char* bootStepName(int step) {
@@ -205,13 +208,22 @@ void App::beginWelcome() {
   const char* reason = platform::resetReason();
   const bool trouble = std::strcmp(reason, "crash") == 0 || std::strncmp(reason, "froze", 5) == 0 ||
                        std::strncmp(reason, "low power", 9) == 0;
-  if (trouble) addWelcomeLine(warnOrange(), "Last restart: %s", reason);
+  // Update 15: every reason shows (the owner's looping watch showed none,
+  // so it was not a crash), plus how the last run ended if it turned off.
+  addWelcomeLine(trouble ? warnOrange() : grey(), "Last restart: %s", reason);
+#ifndef TOTEM_VISUALIZERS_ONLY
+  const int offBy = platform::loadSetting(kOffByKey, 0);
+  if (offBy != 0) {
+    addWelcomeLine(grey(), "Last time: turned off by %s", offBy == 1 ? "both buttons" : "Settings");
+    platform::saveSetting(kOffByKey, 0);
+  }
+#endif
 #ifndef TOTEM_VISUALIZERS_ONLY
   const int last = platform::loadSetting(kBootStepKey, kBootDone);
   if (last != kBootDone) {
     safeStart_ = true;
-    addWelcomeLine(warnOrange(), "Last start stopped at %s", bootStepName(last));
-    addWelcomeLine(warnOrange(), "Safe start: radios and buzz off this time");
+    // One line, so the restart reason above stays on the screen.
+    addWelcomeLine(warnOrange(), "Stopped at %s: safe start", bootStepName(last));
     buzz::setOn(false);  // update 15: the motor is newer than update 5
   }
 #endif
@@ -680,6 +692,7 @@ void App::menuPicked(int row) {
       case kRowTurnOff:
         if (offArmed_) {
           platform::logf("turning off");
+          platform::saveSetting(kOffByKey, 2);
           platform::powerOff();
         }
         offArmed_ = true;
@@ -1098,7 +1111,7 @@ void App::update() {
   // Update 15: a hold only counts once both have been let go since start,
   // so the hold that woke the watch can't turn it straight off again.
   if (!input.buttonA && !input.buttonB) bothUpSinceStart_ = true;
-  if (input.buttonA && input.buttonB && bothUpSinceStart_) {
+  if (input.buttonA && input.buttonB && bothUpSinceStart_ && platform::millis() > kNoOffBeforeMs) {
     buttonA_.reset();
     buttonB_.reset();
     a = b = fx::ButtonEvent::None;
@@ -1330,6 +1343,7 @@ void App::update() {
   if (offNow_) {
     offNow_ = offHeld_ = false;
     platform::logf("turning off");
+    platform::saveSetting(kOffByKey, 1);
     platform::powerOff();
   }
 #endif

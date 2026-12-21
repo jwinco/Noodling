@@ -74,10 +74,11 @@ void drawWelcome(M5Canvas& canvas, float t, const char* subtitle, const WelcomeL
 
   // What start-up is doing: the last few lines.
   canvas.setFont(&fonts::Font2);
-  const int first = count > 3 ? count - 3 : 0;
+  // Four lines (update 15, so the restart reason fits with the rest).
+  const int first = count > 4 ? count - 4 : 0;
   for (int i = first; i < count; ++i) {
     canvas.setTextColor(lines[i].colour);
-    canvas.drawString(lines[i].text, cx, static_cast<int>((356 + 20 * (i - first)) * s));
+    canvas.drawString(lines[i].text, cx, static_cast<int>((348 + 18 * (i - first)) * s));
   }
 }
 

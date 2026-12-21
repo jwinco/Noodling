@@ -363,6 +363,14 @@ only turns off, and `info.toggleHelp` is ignored unless `helpButton`.
   `cfg.output_power = false` (now `M5.Power.setExtOutput(false)` after
   `M5.begin`, as the Party Puck), buzz off in a safe start. Fast charge
   touches the M5PM1 only when switched on.
+- Since then: the top buttons can't turn it off in the first 15 s
+  (`kNoOffBeforeMs`); the start screen always shows "Last restart: <reason>"
+  and, after a turn-off, "Last time: turned off by ..." (saved as "offBy",
+  1 both buttons, 2 Settings). The welcome shows its last four lines. The
+  owner's photos of update 13 showed no crash line, so the restart was
+  "power on", "restart", "woke from sleep" or "USB reset". The Party Puck
+  build ran fine on the same watch (owner, 21 December), so the watch is
+  fine and the cause is in Kids Puck code.
 - Recovery when a watch loops: USB plugged in, hold the power button until
   the green light blinks (download mode, M5Stack's docs), then install.
   The grip case covers that button.

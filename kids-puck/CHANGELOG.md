@@ -38,6 +38,12 @@ once. This update takes out or guards each new thing that runs at start.
   on a watch), not during start.
 - A safe start (after a start that didn't finish, or holding the top left
   button at power-on) now also turns the buzz off.
+- The top buttons can't turn the watch off in its first 15 seconds.
+- The start screen always says why the watch last restarted ("power on",
+  "woke from sleep", "restart", ...), not only after a crash, and "Last
+  time: turned off by both buttons" (or "by Settings") when that is how it
+  went off. It shows four lines now, so that fits; the safe start line is
+  one line ("Stopped at the first seconds: safe start").
 
 ## Update 14 - 21 December 2026: no help button
 
