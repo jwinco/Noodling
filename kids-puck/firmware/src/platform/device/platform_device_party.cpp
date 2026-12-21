@@ -264,6 +264,18 @@ void phoneStart(const char* deviceName) {
   adv->start();
 }
 
+void phoneRename(const char* deviceName) {
+  if (!NimBLEDevice::isInitialized()) return;
+  NimBLEDevice::setDeviceName(deviceName);
+  NimBLEAdvertising* adv = NimBLEDevice::getAdvertising();
+  const bool wasOn = adv->isAdvertising();
+  if (wasOn) adv->stop();
+  adv->setName(deviceName);
+  // While a phone is connected the watch doesn't advertise; it starts again
+  // with the new name once the phone lets go.
+  if (wasOn) adv->start();
+}
+
 void phoneStop() {
   NimBLEDevice::deinit(true);
   uartTx = nullptr;

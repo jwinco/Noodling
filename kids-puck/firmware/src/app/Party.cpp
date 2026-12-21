@@ -6,6 +6,8 @@
 #include <cstdio>
 #include <cstring>
 
+#include "fx/name.h"
+
 #include "fx/newyear.h"
 #include "fx/petlink.h"
 #include "fx/color.h"
@@ -161,7 +163,21 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.meet = meet_;
 
   // The phone finds the watch by this name.
-  std::snprintf(deviceName_, sizeof(deviceName_), "Kids Puck %s", name);
+  nameBluetooth(name);
+}
+
+// Update 15: "Kids Puck Bjorn" once the child's name is set, else "Kids
+// Puck". Renamed live when the name changes (on the watch or the phone).
+void Party::nameBluetooth(const char* name) {
+  const bool named = name != nullptr && name[0] != '\0' && std::strcmp(name, fx::kDefaultName) != 0;
+  std::snprintf(info_.kidName, sizeof(info_.kidName), "%s", named ? name : "");
+  if (named) {
+    std::snprintf(deviceName_, sizeof(deviceName_), "Kids Puck %s", name);
+  } else {
+    std::snprintf(deviceName_, sizeof(deviceName_), "Kids Puck");
+  }
+  if (phoneStarted_) platform::phoneRename(deviceName_);
+  platform::logf("Bluetooth name: %s", deviceName_);
 }
 
 void Party::startPhone() {
@@ -398,6 +414,10 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
   info_.justLanded = false;
   statusPattern_ = patternIndex;
 
+  {
+    const bool named = name != nullptr && std::strcmp(name, fx::kDefaultName) != 0;
+    if (std::strcmp(info_.kidName, named ? name : "") != 0) nameBluetooth(name);
+  }
   listenToPhone(name);
   runSafety(dt, gravity);
   radioFor_ -= dt;
@@ -1017,6 +1037,7 @@ void Party::obey(const fx::Command& c, const char* name) {
   // The parents' page: its own PIN, and it answers for itself.
   if (c.type == fx::CommandType::Parent) {
     parental_.obey(const_cast<char*>(c.text), info_);
+    if (const char* n = parental_.takeName()) asks_.name = n;  // update 15
     return;
   }
   // Locked: the phone may only unlock it (or set the clock, or ask how it is).

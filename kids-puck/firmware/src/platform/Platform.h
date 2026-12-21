@@ -203,6 +203,10 @@ size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi);
 //   sim:    no Bluetooth. STOPWATCH_PHONE holds lines, separated by ';',
 //           that arrive as if sent from the phone at start.
 void phoneStart(const char* deviceName);
+// Changes the name it advertises while Bluetooth is on (update 15, from the
+// Party Puck's update 50). A phone that already knows the watch may show the
+// old name until its own Bluetooth is turned off and on.
+void phoneRename(const char* deviceName);
 // Turns Bluetooth off until the next phoneStart().
 void phoneStop();
 // Turns the watch off (update 12): since update 13 the deepest sleep, with

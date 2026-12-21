@@ -352,6 +352,27 @@ with turning off. `Party::setFeatureField` forces `helpButton` off (like
 the Rampage switches), its Features row is gone, App's both-buttons hold
 only turns off, and `info.toggleHelp` is ignored unless `helpButton`.
 
+## Update 15: restart rescue, child's name from the phone
+
+- The owner's watch restarted every second after installing update 13
+  (from update 5; 6 to 13 never ran on a watch before). Cause unknown;
+  ask what the start screen says ("Last restart: ...", "Last start
+  stopped at ..."). Taken out or guarded: the EXT1 wake re-sleep check
+  (now just starts), the wake hold turning it off again
+  (`bothUpSinceStart_`), `sound::warm()` at start (code kept, not called),
+  `cfg.output_power = false` (now `M5.Power.setExtOutput(false)` after
+  `M5.begin`, as the Party Puck), buzz off in a safe start. Fast charge
+  touches the M5PM1 only when switched on.
+- Recovery when a watch loops: USB plugged in, hold the power button until
+  the green light blinks (download mode, M5Stack's docs), then install.
+  The grip case covers that button.
+- Child's name: `parent <PIN> name <text>` (`Parental::takeName`, Party
+  hands it to App as `asks_.name`); `Party::nameBluetooth` makes "Kids Puck
+  <name>" (or "Kids Puck") and calls `platform::phoneRename` whenever the
+  name changes; `PartyInfo::kidName`, status `|name=`. Phone card
+  "Child's name". The clock shows the name from the start, 18 pt when it
+  fits in 1.05 R.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -405,3 +426,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-21 | Update 12: kids-only clean-up, speed, six Party Puck shows, name on clock, Turn off | 23.7% | 29.9% |
 | 2026-12-21 | Update 13: top-button power, fast charge, backgrounds and colours (7 pictures), bedtime, pet name | 25.9% | 35.2% |
 | 2026-12-21 | Update 14: no help button | 25.9% | 35.2% |
+| 2026-12-21 | Update 15: restart rescue, child's name from the phone | 25.9% | 35.2% |

@@ -4,6 +4,41 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 15 - 21 December 2026: a rescue for the restarting watch, the child's name from the phone
+
+From the owner: after installing update 13 "it keeps resetting... after like
+a second it reboots. It won't connect to the Bluetooth app or computer to
+program either." And: "The website needs to have a naming function to name
+the Bluetooth and device name and device needs to have the kids name on the
+screen."
+
+The cause of the restarts is not known yet: the watch went from update 5
+straight to 13, so everything from updates 6 to 13 met a real watch at
+once. This update takes out or guards each new thing that runs at start.
+
+**New**
+- **Child's name on the phone page** (its own card at the top): sets the
+  name shown on the clock, and the watch's Bluetooth name becomes "Kids
+  Puck" and the name ("Kids Puck Bjorn"), changed at once. Phone command
+  `parent <PIN> name <name>`; the status line ends `|name=...`.
+- Bluetooth is "Kids Puck" until a name is set (was "Kids Puck Name").
+
+**Changed**
+- The name on the clock shows from the start (no "tap for games" first)
+  and big, smaller for long names.
+
+**Fixed (the restarts, not yet confirmed on a watch)**
+- Woken by the top buttons, the watch now simply starts. Update 13 went
+  back to sleep unless both were held a second, which could loop.
+- The hold that wakes it can't turn it straight off again: a hold counts
+  only once both buttons have been let go since it started.
+- No background sound warm-up at start (from update 12); each sound is made
+  when first played, as in update 5.
+- The side socket's power goes off after start the Party Puck's way (proven
+  on a watch), not during start.
+- A safe start (after a start that didn't finish, or holding the top left
+  button at power-on) now also turns the buzz off.
+
 ## Update 14 - 21 December 2026: no help button
 
 From the owner: "You can remove the call for help function on these. That

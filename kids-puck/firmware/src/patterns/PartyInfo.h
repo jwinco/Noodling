@@ -47,6 +47,8 @@ struct PartyInfo {
   // Update 13: bedtime (the pet's own bedtime, or the quiet hours): the pet
   // sleeps and the clock and rest screen look sleepy.
   bool bedtime = false;
+  // Update 15: the child's name ("" until one is set), for the phone's status.
+  char kidName[13] = "";
   const fx::ParentalRules* parental = nullptr;
 
   // The crew (fx/crew.h). The radio is on while sync is on or a pattern that

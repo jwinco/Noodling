@@ -125,28 +125,20 @@ void begin() {
   // Woken by a top button: it only turns on if both are held together for
   // a second, so one press or a knock in a pocket doesn't. Before M5.begin,
   // so the screen stays dark if it goes back to sleep.
+  // Update 15: woken by a top button, it simply starts. (Update 13 went
+  // back to sleep unless both were held for a second; if the buttons read
+  // differently asleep, that could loop, and a looping watch is the one
+  // thing that must never happen.)
   if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT1) {
-    readButtonsDirectly();
-    const uint32_t from = ::millis();
-    uint32_t bothSince = 0;
-    for (;;) {
-      const uint32_t now = ::millis();
-      if (buttonDown(kWakeA) && buttonDown(kWakeB)) {
-        if (bothSince == 0) bothSince = now;
-        if (now - bothSince >= kWakeHoldMs) break;  // on
-      } else {
-        bothSince = 0;
-        if (!buttonDown(kWakeA) && !buttonDown(kWakeB) && now - from > 300) sleepUntilButton();
-      }
-      if (now - from > kWakeWindowMs) sleepUntilButton();
-      delay(10);
-    }
+    for (gpio_num_t pin : {kWakeA, kWakeB}) rtc_gpio_deinit(pin);
   }
   auto cfg = M5.config();
   // Kids Puck update 10: leave the side (Grove) socket's 5 V off. M5Unified
   // turns it on by default, and with nothing plugged in it only uses battery.
-  cfg.output_power = false;
   M5.begin(cfg);
+  // Update 15: the Grove socket's 5 V goes off after start, as on the Party
+  // Puck (proven on a watch), not through cfg.output_power during it.
+  M5.Power.setExtOutput(false);
 }
 
 lgfx::LGFX_Device& display() { return M5.Display; }

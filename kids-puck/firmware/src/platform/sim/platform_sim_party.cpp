@@ -372,6 +372,8 @@ void phoneStart(const char*) {
 
 void phoneStop() {}
 
+void phoneRename(const char* deviceName) { std::printf("Bluetooth renamed: %s\n", deviceName); }
+
 void powerOff() {
   std::printf("Turned off\n");
   std::exit(0);

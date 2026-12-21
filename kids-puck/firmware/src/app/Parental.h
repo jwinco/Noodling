@@ -31,6 +31,8 @@ struct PartyInfo;
 //                       "dusty egg" starts again from an egg (update 5),
 //                       "dusty name Sparkle" names it (update 13)
 //   touchreset          undo the Touch check's correction (update 6)
+//   name Bjorn          the child's name: on the clock, and the watch's
+//                       Bluetooth name "Kids Puck Bjorn" (update 15)
 class Parental {
  public:
   void begin();
@@ -42,11 +44,18 @@ class Parental {
   bool resting() const { return rest_ != fx::RestReason::None; }
   // A "parent ..." line from the phone (what follows "parent ").
   void obey(char* text, const PartyInfo& info);
+  // A name the phone asked for (update 15), once, or nullptr. Party hands it
+  // to App, which saves it.
+  const char* takeName() {
+    if (!nameAsked_) return nullptr;
+    nameAsked_ = false;
+    return nameAsk_;
+  }
 
  private:
   void saveRules();
   void saveDay();
-  void sendStatus();
+  void sendStatus(const char* kidName);
 
   fx::ParentalRules rules_;
   fx::ParentalDay day_;
@@ -54,4 +63,6 @@ class Parental {
   float unsaved_ = 0.0f;  // play seconds not yet saved
   int minuteOfDay_ = 0;
   bool timeKnown_ = false;
+  char nameAsk_[13] = "";
+  bool nameAsked_ = false;
 };

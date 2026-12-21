@@ -178,6 +178,7 @@ class App {
   bool offArmed_ = false;      // Settings, Turn off: tapped once (update 12)
   bool startLast_ = false;     // start on the last app instead of the Clock
   fx::TapDetector clockTap_;   // taps on the Clock
+  bool bothUpSinceStart_ = false;  // update 15
   float bothFor_ = 0.0f;       // seconds A and B have both been held
   bool offHeld_ = false;       // both held long enough: off when let go (update 13)
   bool offNow_ = false;

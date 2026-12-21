@@ -1,5 +1,7 @@
 #include "app/Parental.h"
 
+#include "fx/name.h"
+
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -88,7 +90,6 @@ bool Parental::allows(int app) const {
 }
 
 void Parental::obey(char* text, const PartyInfo& info) {
-  (void)info;
   char* p = text;
   const char* pin = word(&p);
   if (!fx::parentalPinOk(rules_, pin)) {
@@ -170,6 +171,18 @@ void Parental::obey(char* text, const PartyInfo& info) {
     day_.usedSeconds = 0.0f;
     day_.bonusMinutes = 0;
     dayChanged = true;
+  } else if (std::strcmp(what, "name") == 0) {  // update 15: "name Bjorn"
+    while (*p == ' ') ++p;
+    if (fx::cleanName(p, nameAsk_)) {
+      nameAsked_ = true;
+      // The status below should already say the new name.
+      PartyInfo shown = info;
+      std::snprintf(shown.kidName, sizeof(shown.kidName), "%s", nameAsk_);
+      rest_ = fx::parentalRest(rules_, day_, timeKnown_, minuteOfDay_);
+      sendStatus(shown.kidName);
+      return;
+    }
+    error = "A name of 1 to 12 letters";
   } else if (std::strcmp(what, "touchreset") == 0) {
     // Update 6: undo the Touch check's correction from the phone.
     touchfix::reset();
@@ -216,10 +229,10 @@ void Parental::obey(char* text, const PartyInfo& info) {
     std::snprintf(line, sizeof(line), "parental error=%s", error);
     platform::phoneWrite(line);
   }
-  sendStatus();
+  sendStatus(info.kidName);
 }
 
-void Parental::sendStatus() {
+void Parental::sendStatus(const char* kidName) {
   char restOk[120], blocked[120], line[400];
   fx::parentalFormatApps(rules_.restOk, restOk, sizeof(restOk));
   fx::parentalFormatApps(rules_.blocked, blocked, sizeof(blocked));
@@ -234,10 +247,10 @@ void Parental::sendStatus() {
                   rules_.bedTo % 60);
   }
   std::snprintf(line, sizeof(line),
-                "parental pin=%d|daily=%d|used=%d|bonus=%d|left=%d|quiet=%s|bed=%s|restok=%s|block=%s|rest=%s|clock=%d",
+                "parental pin=%d|daily=%d|used=%d|bonus=%d|left=%d|quiet=%s|bed=%s|restok=%s|block=%s|rest=%s|clock=%d|name=%s",
                 rules_.pin[0] ? 1 : 0, rules_.dailyMinutes, static_cast<int>(day_.usedSeconds / 60.0f),
                 day_.bonusMinutes, fx::parentalMinutesLeft(rules_, day_), quiet, bed, restOk, blocked,
-                reasonName(rest_), timeKnown_ ? 1 : 0);
+                reasonName(rest_), timeKnown_ ? 1 : 0, kidName);
   platform::phoneWrite(line);
   // The apps, group by group, for the page's lists.
   for (const Category& c : allCategories()) {

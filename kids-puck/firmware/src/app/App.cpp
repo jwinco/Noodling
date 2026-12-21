@@ -144,7 +144,9 @@ bool App::begin() {
   loudness_ = platform::loadSetting(kLoudKey, 1);
   if (loudness_ < 0 || loudness_ > 2) loudness_ = 1;
   sound::setVolume(kLoudLevels[loudness_]);
-  sound::warm();  // update 12: every sound made ahead, in the background
+  // Update 15: no background sound warm-up at start (update 12) until the
+  // restart on the watch is understood; each sound is made when first played,
+  // as in update 5, which ran well on the watch.
   buzz::setOn(platform::loadSetting(kBuzzKey, 1) != 0);
   const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));
   selectPattern(startLast_ && last >= 0 && static_cast<size_t>(last) < allPatterns().size()
@@ -209,7 +211,8 @@ void App::beginWelcome() {
   if (last != kBootDone) {
     safeStart_ = true;
     addWelcomeLine(warnOrange(), "Last start stopped at %s", bootStepName(last));
-    addWelcomeLine(warnOrange(), "Safe start: radios off this time");
+    addWelcomeLine(warnOrange(), "Safe start: radios and buzz off this time");
+    buzz::setOn(false);  // update 15: the motor is newer than update 5
   }
 #endif
   if (!platform::showWelcome()) {
@@ -232,6 +235,7 @@ void App::runWelcome(float dt, const platform::Input& input) {
   if (welcomeFor_ < 0.6f && input.buttonA && !safeStart_) {
     safeStart_ = true;
     addWelcomeLine(warnOrange(), "A held: safe start, radios off");
+    buzz::setOn(false);
   }
   switch (welcomePhase_) {
     case 0:
@@ -1091,7 +1095,10 @@ void App::update() {
 #ifndef TOTEM_VISUALIZERS_ONLY
   // Both buttons held together: turning off (update 13; no help button since
   // update 14). Neither counts on its own until both are let go.
-  if (input.buttonA && input.buttonB) {
+  // Update 15: a hold only counts once both have been let go since start,
+  // so the hold that woke the watch can't turn it straight off again.
+  if (!input.buttonA && !input.buttonB) bothUpSinceStart_ = true;
+  if (input.buttonA && input.buttonB && bothUpSinceStart_) {
     buttonA_.reset();
     buttonB_.reset();
     a = b = fx::ButtonEvent::None;

@@ -181,6 +181,7 @@ class Party {
   bool answerRead_ = true;      // the last answer has been read
   float phonePlaneAge_ = 1e9f;  // seconds since the phone last sent a position
   char deviceName_[32] = "";
+  void nameBluetooth(const char* name);  // update 15
   fx::FlightWatch flightWatch_;
 
   fx::LineReader phone_;

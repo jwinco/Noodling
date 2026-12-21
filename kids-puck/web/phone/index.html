@@ -37,10 +37,18 @@
   <button id="connect" class="pink">Connect to the watch</button>
   <p id="status">Not connected.</p>
   <p class="note">On iPhone, open this page in the free <b>Bluefy</b> app; on Android use Chrome. The watch needs
-    Bluetooth on (Settings, Bluetooth). Its name starts with "Puck".</p>
+    Bluetooth on (Settings, Bluetooth). It shows as "Kids Puck" and the child's name once one is set, for example "Kids Puck Bjorn".</p>
 </div>
 
 <div id="controls" class="off">
+<div class="card">
+  <h2>Child's name</h2>
+  <p><input id="kidName" maxlength="12" placeholder="For example Bjorn"> <button id="saveKidName">Set name</button></p>
+  <p class="note">Shown on the watch's clock, and the watch's Bluetooth name becomes "Kids Puck" and this name, so you
+    can tell the two watches apart here. Up to 12 letters. A phone that already knows the watch may show the old name
+    until its Bluetooth is turned off and on.</p>
+</div>
+
 <div class="card">
   <h2>Grown-up PIN</h2>
   <p><input id="pin" type="password" inputmode="numeric" placeholder="PIN" size="8"> <button id="usePin">Use</button></p>
@@ -166,6 +174,7 @@ function heard(line) {
     $('today').textContent = `Played ${state.used} min today, ${left}` + (state.bonus !== '0' ? ` (with ${state.bonus} bonus)` : '') +
         `. Now ${rest}.`;
     $('daily').value = state.daily;
+    if (state.name !== undefined && document.activeElement !== $('kidName')) $('kidName').value = state.name;
     if (state.quiet && state.quiet !== 'off') {
       const [a, b] = state.quiet.split('-');
       $('quietFrom').value = toInput(a);
@@ -288,6 +297,11 @@ $('saveAge').onclick = () => {
 $('ageBaby').onclick = () => dustyAge(0.5);
 $('ageMoth').onclick = () => dustyAge(4);
 $('ageBig').onclick = () => dustyAge(14);
+$('saveKidName').onclick = () => {
+  const n = $('kidName').value.replace(/[^ -~]/g, '').trim().slice(0, 12);
+  if (!n) { say('Type a name first.'); return; }
+  parent('name ' + n);
+};
 $('saveName').onclick = () => {
   const n = $('petName').value.replace(/[^ -~]/g, '').trim().slice(0, 12);
   parent('dusty name ' + n);  // empty goes back to "Dusty"
