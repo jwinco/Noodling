@@ -136,6 +136,7 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
+- **Update 28**: the grown-ups' [Settings pages](previews/settings/update-28-settings-pages.gif) (open Screen, back, down to System checks).
 - **Update 27**, with sound: the bedtime routine with [Lady](previews/bedtime/lady-bedtime-routine.mp4),
   [Woodies](previews/bedtime/woodies-bedtime-routine.mp4), [Timber](previews/bedtime/timber-bedtime-routine.mp4),
   [Paws](previews/bedtime/paws-bedtime-routine.mp4) and [Dusty](previews/bedtime/dusty-bedtime-routine.mp4)
