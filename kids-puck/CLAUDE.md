@@ -747,6 +747,33 @@ Untested on a watch.
 - **Valentine's**: `holidayart` `cachedHeart` (10 PSRAM canvases by radius
   and hue): 5.7 ms to 0.2 ms (Countdown), 6.6 to 0.4 ms (Holidays).
 
+## Update 28: Settings by topic, no crew switches, Updates page
+
+- **Settings pages** (`App.cpp`): `SettingItem` (every row), `SettingPage`
+  and the `kPages` table (title, the row's second line on the top page,
+  hue, items); a row whose item is `kItPage + n` opens page n. One menu
+  kind, `kSettings`, with `settingsPage_` (App.h) saying which page;
+  `fillSettings`, `menuPicked` and `menuBack` work from the table;
+  `rowOf(page, item)` finds a row (hold A goes back to the row you came
+  from). `pagesFit()` checks every page against `MenuScreen::kMaxItems`.
+  Pages: Screen, Sound, Pet, Safety, Battery and power, Connections,
+  Extras, System checks (the owner's name for them). A new setting goes on
+  its topic's page; add an item, a `case` in both switches and a place in
+  `kPages`. Saved keys and phone commands unchanged.
+- **No crew things** (the owner): `Party::setFeatureField` keeps swarm
+  cues, follow the leader and the water reminder off; `setSync` and the
+  `sync` command keep crew sync off; a fall no longer calls `crew_.fell()`
+  (the Lost screen's clock and the phone alert still run). Pet visits,
+  Fireflies, Bees, Mood Ring and Hot Potato are kids' things and stay.
+- **Updates page**: `tools/make-updates-page.py` (a copy of the Party
+  Puck's, Kids Puck words and buttons; also shows notes like "Install
+  pages - date: title" with their own name) reads `CHANGELOG.md`. The
+  website job's step "Make the Kids Puck's Updates page" writes it to
+  `m5-stopwatch/web/kids/updates/index.html` (published at
+  `kids/updates/`; not committed). Keep changelog headings as
+  `## Update N - date: title`. Linked from the loading page and the phone
+  page.
+
 ## Install pages ask before erasing (22 December 2026)
 
 With `new_install_prompt_erase: false` ESP Web Tools erases every watch that
@@ -821,3 +848,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-22 | Update 25: Timber the right size on visits, both watches' touch fixes averaged in | 25.7% | 81.6% |
 | 2026-12-22 | Update 26: reveal sheets (~200 KB, old rug and boxes gone), naming question, sounds on the second core, speed check | 25.8% | 82.9% |
 | 2026-12-22 | Update 27: bedtime routine, clock pages (digital clock, calendar), turns itself off, good morning, code on the clock, faster Valentine's | 25.9% | 82.9% |
+| 2026-12-22 | Update 28: Settings grouped by topic, crew switches kept off, Updates page | 25.9% | 82.9% |

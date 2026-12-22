@@ -311,6 +311,13 @@ jobs:
           }
           JSON
           ls -laR
+      # The Kids Puck's Updates page (22 December 2026): its own copy of the
+      # script, reading kids-puck/CHANGELOG.md, published at /kids/updates/.
+      - name: Make the Kids Puck's Updates page
+        working-directory: kids-puck
+        run: |
+          mkdir -p ../m5-stopwatch/web/kids/updates
+          python3 tools/make-updates-page.py CHANGELOG.md ../m5-stopwatch/web/kids/updates/index.html
       # The guides the downloads job just made.
       - uses: actions/download-artifact@v4
         with:

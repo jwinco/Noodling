@@ -4,6 +4,48 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 28 - 22 December 2026: tidier grown-ups' Settings, an Updates page
+
+From the owner: "consider the most logical and organized menu layout and
+grouping for everything in the settings section", "Instead of checks it
+should be system checks", "I don't want all the crew stuff on the kids
+puck", and an Updates page for the Kids Puck like the Party Puck's.
+
+**New**
+- **Updates page** on the website (`kids/updates/`): every update in this
+  changelog, newest first, each a box you tap to open (the newest three
+  start open; a link ending in `#update-N` opens that one). GitHub makes it
+  from this file every time the site is published, so it never needs
+  editing by hand. Linked from the loading page ("What's new: every
+  update") and the grown-ups' phone page. Made by
+  `tools/make-updates-page.py`, a copy of the Party Puck's.
+
+**Changed**
+- **Settings is grouped by topic.** The grown-ups' Settings (code 1983) is
+  now nine rows: Brightness, Screen, Sound, Pet, Safety, Battery and
+  power, Connections, Extras, System checks. Each opens a short page with
+  its own switches, in place of one long Features list:
+  - Screen: Theme, Background, Colours, Clock, Start with, Show in menu;
+  - Sound: Sounds, Loudness, Buzz, Ear warnings, Silent;
+  - Pet: which pet, its name;
+  - Safety: Lost screen, Lost lock, Auto-lock;
+  - Battery and power: the battery now, Battery saver, Fast charge, Radio
+    always on, Turn off;
+  - Connections: Bluetooth, Wi-Fi;
+  - Extras: Flashlight shortcut, New Year countdown, Easter eggs;
+  - System checks: Touch check, Battery test, About.
+
+  Holding A goes back to the row you came from. Every setting keeps its
+  saved value and its phone command.
+- **No crew things from the Party Puck.** Crew sync (one watch changing
+  the other's screen), swarm cues, follow the leader and the water
+  reminder are gone from Settings and stay off, even if they were on
+  before. A dropped watch still shows If Lost and tells the phone, but no
+  longer pops up on the other child's watch. Pet visits and playing
+  together are unchanged.
+
+---
+
 ## Update 27 - 22 December 2026: bedtime with your pet, clock pages, turns itself off
 
 From the owner: "bed could be specific to their pet whichever is selected.
