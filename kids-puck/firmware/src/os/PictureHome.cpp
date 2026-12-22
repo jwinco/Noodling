@@ -160,19 +160,16 @@ void PictureHome::drawIcon(M5Canvas& c, Icon icon, float x, float y, float s, fl
       break;
     }
     case Moth: {
-      // Dusty: soft wings, a fluffy body, two big eyes.
-      const uint16_t wing = tint(0.08f, 0.35f, 0.95f);
-      fastdraw::circle(c, x - s * 0.5f, y - s * 0.12f, s * 0.42f, wing);
-      fastdraw::circle(c, x + s * 0.5f, y - s * 0.12f, s * 0.42f, wing);
-      fastdraw::circle(c, x - s * 0.38f, y + s * 0.32f, s * 0.26f, wing);
-      fastdraw::circle(c, x + s * 0.38f, y + s * 0.32f, s * 0.26f, wing);
-      fastdraw::wideLine(c, x - s * 0.1f, y - s * 0.4f, x - s * 0.32f, y - s * 0.85f, s * 0.06f, white);
-      fastdraw::wideLine(c, x + s * 0.1f, y - s * 0.4f, x + s * 0.32f, y - s * 0.85f, s * 0.06f, white);
-      fastdraw::circle(c, x, y + s * 0.08f, s * 0.42f, tint(0.1f, 0.25f, 0.85f));
-      fastdraw::circle(c, x - s * 0.16f, y - s * 0.02f, s * 0.12f, TFT_BLACK);
-      fastdraw::circle(c, x + s * 0.16f, y - s * 0.02f, s * 0.12f, TFT_BLACK);
-      fastdraw::circle(c, x - s * 0.13f, y - s * 0.06f, s * 0.04f, TFT_WHITE);
-      fastdraw::circle(c, x + s * 0.19f, y - s * 0.06f, s * 0.04f, TFT_WHITE);
+      // Update 26 (the owner: it should say "Pet" with an icon): a paw
+      // print, for whichever pet lives on this watch.
+      const uint16_t pad = tint(0.95f, 0.25f, 1.0f);
+      fastdraw::circle(c, x, y + s * 0.28f, s * 0.36f, pad);
+      fastdraw::circle(c, x - s * 0.22f, y + s * 0.4f, s * 0.26f, pad);
+      fastdraw::circle(c, x + s * 0.22f, y + s * 0.4f, s * 0.26f, pad);
+      fastdraw::circle(c, x - s * 0.55f, y - s * 0.12f, s * 0.19f, pad);
+      fastdraw::circle(c, x - s * 0.2f, y - s * 0.45f, s * 0.2f, pad);
+      fastdraw::circle(c, x + s * 0.2f, y - s * 0.45f, s * 0.2f, pad);
+      fastdraw::circle(c, x + s * 0.55f, y - s * 0.12f, s * 0.19f, pad);
       break;
     }
     case Learn: {

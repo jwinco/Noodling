@@ -1,7 +1,9 @@
 #include "app/Sound.h"
 
 #include <atomic>
+#include <cstdio>
 
+#include "fx/slow.h"
 #include "platform/Platform.h"
 
 namespace sound {
@@ -81,47 +83,163 @@ void warm() {
   platform::runInBackground(warmAll, nullptr);
 }
 
+// Update 26 (the owner: "big loading lags and freezes between button
+// presses"): a sound not made yet is made on the other core, and plays a
+// moment later from service(), so the screen never waits for it. Making a
+// song took a good part of a second on the watch's main core. One is made
+// at a time; asking for another meanwhile queues it (the newest wins).
+namespace {
+
+struct Request {
+  bool babble = false;
+  bool silent = false;  // prepare(): make and keep it, don't play it
+  fx::Sound sound = fx::Sound::Chirp;
+  float pitch = 1.0f;
+  uint32_t seed = 0;
+  char text[48] = "";
+};
+
+struct Making {
+  Request ask;
+  int16_t* out = nullptr;
+  size_t most = 0;
+  size_t length = 0;
+  Kept* keep = nullptr;  // where it is kept, or nullptr for the shared buffer
+  uint32_t startedMs = 0;
+};
+Making making;
+std::atomic<bool> busyMaking{false};
+std::atomic<bool> madeOne{false};
+bool queued = false;
+Request next;
+
+void makeInBackground(void*) {
+  Making& m = making;
+  m.length = m.ask.babble ? fx::renderBabble(m.ask.text, m.ask.pitch, m.out, m.most)
+                          : fx::renderSound(m.ask.sound, m.ask.pitch, m.ask.seed, m.out, m.most);
+  madeOne.store(true, std::memory_order_release);
+}
+
+void start(const Request& r) {
+  Making& m = making;
+  m = Making{};
+  m.ask = r;
+  const int key = pitchKey(r.pitch);
+  if (!r.babble) {
+    Kept* slot = nullptr;
+    size_t most = 0;
+    if (key == 1000 && r.seed == 0) {
+      Kept& k = warmSounds[static_cast<int>(r.sound)];
+      most = fx::soundLength(r.sound) + 64;
+      if (k.samples == nullptr) {
+        k.samples = static_cast<int16_t*>(platform::allocLarge(most * sizeof(int16_t), alignof(int16_t)));
+      }
+      if (k.samples != nullptr) slot = &k;
+    } else if (extraCount < kExtra) {
+      // Higher pitches run a little shorter, lower ones longer.
+      const float stretch = r.pitch < 1.0f ? 1.0f / (r.pitch > 0.25f ? r.pitch : 0.25f) : 1.0f;
+      most = static_cast<size_t>(fx::soundLength(r.sound) * stretch) + 64;
+      if (extraBytes + most * sizeof(int16_t) <= kExtraBudget) {
+        int16_t* out = static_cast<int16_t*>(platform::allocLarge(most * sizeof(int16_t), alignof(int16_t)));
+        if (out != nullptr) {
+          slot = &extra[extraCount++];
+          extraBytes += most * sizeof(int16_t);
+          slot->samples = out;
+        }
+      }
+    }
+    if (slot != nullptr) {
+      slot->sound = r.sound;
+      slot->pitch = key;
+      slot->seed = r.seed;
+      m.keep = slot;
+      m.out = slot->samples;
+      m.most = most;
+    }
+  }
+  if (m.out == nullptr) {
+    if (r.silent || !ready()) return;
+    platform::soundStop();  // the shared buffer is about to change under it
+    m.out = buffer;
+    m.most = capacity;
+  }
+  m.startedMs = platform::millis();
+  busyMaking.store(true);
+  madeOne.store(false);
+  platform::runInBackground(makeInBackground, nullptr);
+}
+
+void ask(const Request& r) {
+  if (busyMaking.load()) {
+    next = r;
+    queued = true;
+    return;
+  }
+  start(r);
+}
+
+}  // namespace
+
+void service() {
+  if (busyMaking.load() && madeOne.load(std::memory_order_acquire)) {
+    Making& m = making;
+    busyMaking.store(false);
+    const uint32_t took = platform::millis() - m.startedMs;
+    fx::noteSlow(fx::Slow::SoundMake, took);
+    if (took > 100) platform::logf("sound made in %u ms on the other core", static_cast<unsigned>(took));
+    if (m.keep != nullptr) {
+      m.keep->length = m.length;
+      m.keep->ready.store(true, std::memory_order_release);
+    }
+    // A sound that took long to make and has been overtaken stays kept for
+    // next time, but doesn't play late over the newer one.
+    if (!queued && soundOn && !m.ask.silent) {
+      platform::soundStop();
+      platform::soundPlay(m.out, m.length, fx::kSoundRate);
+    }
+  }
+  if (!busyMaking.load() && queued) {
+    queued = false;
+    const Request r = next;
+    if (const Kept* k = r.babble ? nullptr : find(r.sound, r.pitch, r.seed)) {
+      platform::soundStop();
+      platform::soundPlay(k->samples, k->length, fx::kSoundRate);
+    } else {
+      start(r);
+    }
+  }
+}
+
 void play(fx::Sound s, float pitch, uint32_t seed) {
   if (!soundOn) return;
   if (const Kept* k = find(s, pitch, seed)) {
+    queued = false;  // this one is newer than anything waiting
     platform::soundStop();
     platform::soundPlay(k->samples, k->length, fx::kSoundRate);
     return;
   }
-  // Not ready-made: keep it if it is a short one at another pitch, else make
-  // it into the shared buffer.
-  const bool usual = pitchKey(pitch) == 1000 && seed == 0;
-  if (!usual && extraCount < kExtra) {
-    // Higher pitches run a little shorter, lower ones longer.
-    const float stretch = pitch < 1.0f ? 1.0f / (pitch > 0.25f ? pitch : 0.25f) : 1.0f;
-    const size_t most = static_cast<size_t>(fx::soundLength(s) * stretch) + 64;
-    if (extraBytes + most * sizeof(int16_t) <= kExtraBudget) {
-      int16_t* out = static_cast<int16_t*>(platform::allocLarge(most * sizeof(int16_t), alignof(int16_t)));
-      if (out != nullptr) {
-        Kept& k = extra[extraCount++];
-        extraBytes += most * sizeof(int16_t);
-        k.sound = s;
-        k.pitch = pitchKey(pitch);
-        k.seed = seed;
-        k.samples = out;
-        k.length = fx::renderSound(s, pitch, seed, out, most);
-        platform::soundStop();
-        platform::soundPlay(k.samples, k.length, fx::kSoundRate);
-        return;
-      }
-    }
-  }
-  if (!ready()) return;
-  platform::soundStop();  // the buffer is about to change under it
-  const size_t n = fx::renderSound(s, pitch, seed, buffer, capacity);
-  platform::soundPlay(buffer, n, fx::kSoundRate);
+  Request r;
+  r.sound = s;
+  r.pitch = pitch;
+  r.seed = seed;
+  ask(r);
+}
+
+void prepare(fx::Sound s) {
+  if (find(s, 1.0f, 0) != nullptr || busyMaking.load()) return;
+  Request r;
+  r.sound = s;
+  r.silent = true;
+  start(r);
 }
 
 void say(const char* text, float pitch) {
-  if (!soundOn || !ready()) return;
-  platform::soundStop();
-  const size_t n = fx::renderBabble(text, pitch, buffer, capacity);
-  platform::soundPlay(buffer, n, fx::kSoundRate);
+  if (!soundOn || text == nullptr) return;
+  Request r;
+  r.babble = true;
+  r.pitch = pitch;
+  std::snprintf(r.text, sizeof(r.text), "%s", text);
+  ask(r);
 }
 
 bool busy() { return platform::soundBusy(); }

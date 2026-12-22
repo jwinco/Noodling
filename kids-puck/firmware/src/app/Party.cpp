@@ -948,7 +948,9 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
   const bool petNow = pets_.sendNow();
   if (pets_.active() && (petNow || petSendIn_ <= 0.0f)) {
     petSendIn_ = kPetSendEvery;
-    const fx::PetBeacon b = pets_.beacon(name, pets_.me.stage, pets_.me.hue, pets_.me.asleep, pets_.me.kind);
+    // Update 26: the child's name, or nothing (the friend's watch then says
+    // "a friend"); never the default "Name", which showed as "Name's".
+    const fx::PetBeacon b = pets_.beacon(info_.kidName, pets_.me.stage, pets_.me.hue, pets_.me.asleep, pets_.me.kind);
     const size_t n = fx::encodePet(b, data, sizeof(data));
     platform::crewSend(data, n);
   }

@@ -33,6 +33,16 @@ int zoneOf(int row, int i) {
   return i < 4 ? 3 : 2;
 }
 
+// Where tooth i (0 to 7, left to right) of a row (0 top) sits, as drawMouth
+// draws it.
+void toothAt(float cx, float cy, float R, int row, int i, float* x, float* y) {
+  const float mx = cx, my = cy + R * 0.3f, w = R * 0.62f, h = R * 0.36f;
+  const float t = (i + 0.5f) / 8.0f * 2.0f - 1.0f;
+  const float curve = 1.0f - t * t;
+  *x = mx + t * w * 0.8f;
+  *y = row == 0 ? my - h * (0.42f + 0.3f * curve) : my + h * (0.42f + 0.3f * curve);
+}
+
 }  // namespace
 
 void BrushTeethPattern::begin(int width, int height) {
@@ -44,6 +54,9 @@ void BrushTeethPattern::begin(int width, int height) {
   doneT_ = 0.0f;
   zoneFlash_ = 0.0f;
   tuneGap_ = 0.0f;
+  popped_ = 0;
+  pops_ = 0;
+  for (float& t : popT_) t = 9.0f;
   wasDown_ = true;
   if (stars_ < 0) stars_ = platform::loadSetting(kStarsKey, 0);
 }
@@ -169,6 +182,24 @@ void BrushTeethPattern::drawMouth(M5Canvas& c, float cx, float cy, float R) cons
       }
       c.fillRoundRect(static_cast<int>(tx - tw * 0.5f), static_cast<int>(ty - th * 0.5f), static_cast<int>(tw),
                       static_cast<int>(th), static_cast<int>(tw * 0.35f), col);
+      // Update 26: a crumb on each tooth still to brush in this corner, a
+      // different colour each, and a burst of bubbles where one popped.
+      const int bit = row * 8 + i;
+      if (now && !(popped_ & (1u << bit))) {
+        const uint32_t hc = hash(static_cast<uint32_t>(bit) * 131u + 7u);
+        const float wob = std::sin(time_ * 6.0f + bit) * R * 0.006f;
+        fastdraw::circle(c, tx + wob, ty, R * 0.045f, os::hsv((hc & 255) / 255.0f, 0.7f, 0.95f));
+        fastdraw::circle(c, tx + wob - R * 0.014f, ty - R * 0.014f, R * 0.013f, TFT_WHITE);
+      }
+      if (popT_[bit] < 0.6f) {
+        const float k = popT_[bit] / 0.6f;
+        for (int b = 0; b < 6; ++b) {
+          const float a = b * kPi / 3.0f + bit;
+          const float d = R * (0.03f + 0.12f * k);
+          fastdraw::circle(c, tx + std::cos(a) * d, ty + std::sin(a) * d, R * 0.022f * (1.0f - k) + 1.0f,
+                           os::hsv(0.55f, 0.25f, 1.0f - 0.5f * k));
+        }
+      }
       // Sparkles on clean teeth.
       const uint32_t hh = hash(static_cast<uint32_t>(row * 8 + i) + 31u);
       const float tw2 = std::sin(time_ * (2.0f + (hh & 3)) + (hh >> 8));
@@ -192,12 +223,16 @@ void BrushTeethPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // A tap starts (or, once done, starts again after a moment).
   const bool tap = frame.touch.down && !wasDown_;
   wasDown_ = frame.touch.down;
-  if (tap && (!timer_.started() || (timer_.done() && doneT_ > 2.0f))) {
+  // Update 26: it starts by itself after a second (no Start button to
+  // find); once done, a tap starts it again.
+  if ((!timer_.started() && time_ > 1.0f) || (tap && timer_.done() && doneT_ > 2.0f)) {
     timer_.start();
     shake_.reset();
     doneT_ = 0.0f;
     zoneFlash_ = 1.0f;
     tuneGap_ = 1.0f;
+    popped_ = 0;
+    pops_ = 0;
     sound::play(fx::Sound::Chirp, 1.1f);
     buzz::play(fx::Buzz::Tap);
   }
@@ -205,6 +240,7 @@ void BrushTeethPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   switch (timer_.update(dt, shake_.shake())) {
     case fx::BrushEvent::NextZone:
       zoneFlash_ = 1.0f;
+      popped_ = 0;
       tuneGap_ = 0.8f;
       sound::play(fx::Sound::Ding, 1.0f + 0.06f * timer_.zone());
       buzz::play(fx::Buzz::Tap);
@@ -229,6 +265,36 @@ void BrushTeethPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     } else {
       tuneGap_ -= dt;
       if (tuneGap_ <= 0.0f) sound::play(fx::Sound::Twinkle, 1.0f);
+    }
+  }
+
+  // Update 26: the crumbs on this corner's four teeth pop in turn as it is
+  // brushed (a fifth of the way, two fifths, ...), and a tap on one pops it
+  // at once. Each pop is a "pop!" and a burst of bubbles.
+  for (float& t : popT_) t += dt;
+  if (timer_.started() && !timer_.done()) {
+    const int z = timer_.zone();
+    int k = 0;
+    for (int row = 0; row < 2; ++row) {
+      for (int i = 0; i < 8; ++i) {
+        if (zoneOf(row, i) != z) continue;
+        const int bit = row * 8 + i;
+        const bool due = timer_.zoneProgress() > (k + 1) * 0.2f;
+        bool tapped = false;
+        if (tap) {
+          float tx, ty;
+          toothAt(cx, cy, R, row, i, &tx, &ty);
+          tapped = std::hypot(frame.touch.x - tx, frame.touch.y - ty) < R * 0.13f;
+        }
+        if (!(popped_ & (1u << bit)) && (due || tapped)) {
+          popped_ |= static_cast<uint16_t>(1u << bit);
+          popT_[bit] = 0.0f;
+          ++pops_;
+          sound::play(fx::Sound::Pop, 0.9f + 0.1f * k);
+          if (tapped) buzz::play(fx::Buzz::Tap);
+        }
+        ++k;
+      }
     }
   }
 

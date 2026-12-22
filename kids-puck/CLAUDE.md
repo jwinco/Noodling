@@ -664,6 +664,48 @@ Untested on a watch.
   4.8, 10.2 h). Radio off agrees across the two; radio on doesn't.
   18-minute stages at 3 to 11% each, so rough.
 
+## Update 26: the reveal, the naming question, sounds on the second core
+
+- **Reveal** (`src/patterns/HiddenStart.inc`, included after WoodiesPaint):
+  `drawHiddenStart` draws Lady's rug and Timber's and Woodies's boxes from
+  `reveal::kLady/kTimber/kWoodies` (4 frames: rest, wiggle, peek, out) made
+  by `tools/reveal_sprites.py` from the owner's `*/poses/hatching-reveal.png`
+  (never edited). Each frame is scaled so its base matches frame 0's and
+  stands on `k<Pet>Anchor` (the middle of the base; `Sprite::x/y` can't be
+  used, `blitSprite` treats them as offsets). Cracks 0 to 2: rest, the
+  wiggle frame while `wobble_` > 0.12; 3 peek; 4 out, then it hatches by
+  itself after `kComeOutFor` 1.6 s. The old `kRug`, `kBoxPeek`, `kBoxPop`,
+  `kBoxPaws`, `kBoxHop` and drawLadyRug/drawTimberBox/drawWoodiesBox are
+  deleted. Dusty and Paws keep their eggs.
+- **Naming**: 2.5 s after the hatch (unnamed) `nameQuestion` shows
+  `drawNameQuestion` (tick at cx - 0.3 R, cross at cx + 0.3 R, cy + 0.55 R;
+  simulator (163, 361) and (303, 361)); it takes every tap while up. Yes sets
+  `askNameNow` (App opens the name screen); no just closes. Only the Hatch
+  sets it, so it asks once. `name_` is "friend" while the child's name is
+  the default.
+- **Sounds** (`src/app/Sound.cpp`): a sound not kept is made with
+  `platform::runInBackground` on the other core and played from
+  `sound::service()` (App, once a frame); one at a time, newest queued.
+  `sound::prepare(s)` makes one silently; `runVisits` prepares the pet
+  screen's common sounds. `sound::warm()` is still not called (update 15).
+- **Speed check**: `fx/slow.h` (`noteSlow`, `slowLine`) records frame,
+  draw, sound making, Speaker begin/end and Mic end/start times; phone
+  `parent <PIN> speed` answers `parental speed=name:worst/newest/over,...`
+  (card "Speed check"). Ask the owner for that line: it says whether the
+  lag is the speaker/mic switching (untouched so far) or drawing.
+- Pet beacon owner is `info_.kidName` (was the frame name, "Name"); a
+  received "Name" is blanked in `decodePet`.
+- Home group "Dusty" renamed "Pet" (same place), paw-print icon.
+- Brush Teeth: `kBrushZoneSeconds` 15, starts after 1 s, crumbs per tooth
+  (`popped_`, `popT_`, `toothAt`), tap pops one.
+- Timber's catch on visits is `kTSit` with a hop (the ball picture looked odd).
+- Owner's ideas waiting (not built): clock pages (Timers, digital clock,
+  calendar), If Found out of Timers, A/B left and right with hold A for
+  home, Valentine's countdown slow, a pet's own bedtime routine (bathe,
+  brush teeth on the pet's face, book, bed, sheep) with ChatGPT prompts that
+  reference the original growth artwork, and keeping the speaker and
+  microphone from switching for every sound.
+
 ## Install pages ask before erasing (22 December 2026)
 
 With `new_install_prompt_erase: false` ESP Web Tools erases every watch that
@@ -736,3 +778,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-22 | Update 23: Holidays and Countdown apps, birthdays and countdown dates, spoken time, battery moved | 25.7% | 81.6% |
 | 2026-12-22 | Update 24: phone page replies sent whole | 25.7% | 81.6% |
 | 2026-12-22 | Update 25: Timber the right size on visits, both watches' touch fixes averaged in | 25.7% | 81.6% |
+| 2026-12-22 | Update 26: reveal sheets (~200 KB, old rug and boxes gone), naming question, sounds on the second core, speed check | 25.8% | 82.9% |

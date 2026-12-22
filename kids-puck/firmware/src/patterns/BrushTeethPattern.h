@@ -36,6 +36,11 @@ class BrushTeethPattern : public Pattern {
   float doneT_ = 0.0f;    // seconds since finishing
   float zoneFlash_ = 0.0f;  // a glow when a new corner starts
   float tuneGap_ = 0.0f;  // seconds before the tune starts again
+  // Update 26: a crumb on each tooth of the corner being brushed, popped
+  // one by one as it is brushed, or by a tap. Bit per tooth (row * 8 + i).
+  uint16_t popped_ = 0;
+  float popT_[16] = {};   // seconds since each popped, for its burst
+  int pops_ = 0;          // popped tonight, shown at the end
   int stars_ = -1;        // stars kept, loaded on first show
   bool wasDown_ = true;
 };

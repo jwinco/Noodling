@@ -20,6 +20,7 @@
 #include "patterns/DustyPattern.h"
 #include "app/Buzz.h"
 #include "app/Sound.h"
+#include "fx/slow.h"
 #include "patterns/newyear/NewYearDraw.h"
 #include "platform/Platform.h"
 #include "patterns/fastdraw.h"
@@ -66,7 +67,7 @@ enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu, kGate };
 PictureHome::Icon homeIcon(const char* name) {
   struct Pair { const char* name; PictureHome::Icon icon; };
   static constexpr Pair kIcons[] = {
-      {"Dusty", PictureHome::Moth},        {"Learn", PictureHome::Learn},
+      {"Pet", PictureHome::Moth},        {"Learn", PictureHome::Learn},
       {"Games", PictureHome::Games},       {"Holidays", PictureHome::Tree},
       {"Dance Party", PictureHome::Note},  {"Pretty Lights", PictureHome::Flower},
       {"Flashlight", PictureHome::Torch}, {"Bedtime", PictureHome::Moon},
@@ -1078,11 +1079,13 @@ void App::update() {
   }
 
   const uint32_t now = platform::millis();
+  const uint32_t workAt = platform::micros();  // update 26: fx/slow.h
   const float dt = (now - lastFrameMs_) * 0.001f;
   lastFrameMs_ = now;
 
   const platform::Input input = platform::pollInput();
   buzz::service();
+  sound::service();  // update 26: plays sounds made on the other core
 
   // The start counts as good once the watch has run a while: clear the note.
   if (!startGood_) {
@@ -1336,6 +1339,7 @@ void App::update() {
         const uint32_t drawAt = platform::micros();
         if (index_ == kClockApp) drawBackdrop(info);
         pattern_->render(canvas_, info);
+        fx::noteSlow(fx::Slow::Draw, (platform::micros() - drawAt) / 1000);
         platform::benchFrame(index_, platform::micros() - drawAt + beginUs_);
         beginUs_ = 0;
         if (micMissing_) drawNoMicrophone();
@@ -1353,6 +1357,7 @@ void App::update() {
   drawTurningOff();
 #endif
   platform::present(canvas_);
+  fx::noteSlow(fx::Slow::Frame, (platform::micros() - workAt) / 1000);
   ++frame_;
 #ifndef TOTEM_VISUALIZERS_ONLY
   if (offNow_) {

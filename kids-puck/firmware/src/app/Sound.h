@@ -21,6 +21,14 @@ void play(fx::Sound s, float pitch = 1.0f, uint32_t seed = 0);
 // it once at start; until a sound is ready, play() makes it as before.
 void warm();
 
+// Plays a sound once it has been made on the other core (update 26).
+// App calls it once a frame.
+void service();
+
+// Makes `s` at its usual pitch on the other core and keeps it, so a later
+// play() starts at once (update 26). Does nothing while another is made.
+void prepare(fx::Sound s);
+
 // Says `text` in creature babble, at `pitch`.
 void say(const char* text, float pitch = 1.0f);
 

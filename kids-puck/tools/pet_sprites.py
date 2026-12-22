@@ -154,7 +154,7 @@ def lady_config():
     CUDDLE = 252.0 / 450.0
 
     PICTURES = {
-        "rug": (growth, grow((31, 165, 615, 428)), 0.42),
+        # (The rug: since update 26, tools/reveal_sprites.py.)
         "kitten": (growth, grow((772, 40, 1081, 427)), KITTEN),
         "young": (growth, grow((69, 593, 575, 1094)), ADULT * 0.92),  # crouched, ready to pounce
         "adult": (growth, grow((711, 502, 1161, 1112)), ADULT),
@@ -213,8 +213,6 @@ def timber_config():
     PSHEET = PUPPY * 510.0 / 430.0
 
     PICTURES = {
-        "boxPeek": (puppy, grow((21, 218, 388, 537)), PSHEET),
-        "boxPop": (puppy, grow((449, 113, 804, 536)), PSHEET),
         "puppy": (growth, grow((687, 29, 1051, 527)), PUPPY),
         "young": (growth, grow((29, 623, 506, 1190)), ADULT * 0.86),
         "stand": (growth, grow((616, 580, 1231, 1203)), ADULT * 0.86),
@@ -293,10 +291,7 @@ def woodies_config():
     KSHEET = KITTEN * 405.0 / 440.0  # the kitten sheet draws him a little bigger
     BED = 0.4
     PICTURES = {
-        # Arriving: a kitten in his cardboard box (sheet 4, lined up on the box).
-        "boxPeek": (kit, (36, 56, 400, 538), KSHEET),
-        "boxPaws": (kit, (452, 56, 816, 538), KSHEET),
-        "boxHop": (kit, (859, 56, 1223, 538), KSHEET),
+        # (The box he arrived in: since update 26, tools/reveal_sprites.py.)
         # The growth sheet: kitten (rigged), juvenile, grown-up.
         "kitten": (growth, grow((803, 27, 1058, 432)), KITTEN),
         "young": (growth, grow((83, 542, 563, 1098)), ADULT * 0.82),

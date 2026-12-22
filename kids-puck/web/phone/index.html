@@ -142,6 +142,14 @@
 </div>
 
 <div class="card">
+  <h2>Speed check</h2>
+  <p class="note">If the watch lags or freezes: play with the pet for a few minutes (press the buttons, start a visit),
+    then tap below and send Claude the line it shows. It lists the slowest moments since the watch was turned on.</p>
+  <button id="speedShow">Show the speed check</button>
+  <p class="note" id="speedResult"></p>
+</div>
+
+<div class="card">
   <h2>Screen time</h2>
   <p><input id="daily" type="number" min="0" max="1440" step="5"> minutes a day <button id="saveDaily">Save</button></p>
   <p class="note">0 means no limit. The clock, the rest screen and the "still works" apps don't count. The count starts again
@@ -247,7 +255,7 @@ document.addEventListener('click', (e) => {
   }, 6000);
 }, true);
 // What a button needs: the update that brought it in.
-const needs = { touchShow: 18, battShow: 19, bdayAdd: 23, countAdd: 23 };
+const needs = { touchShow: 18, battShow: 19, bdayAdd: 23, countAdd: 23, speedShow: 26 };
 
 const clock = (m) => {
   const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0');
@@ -315,6 +323,15 @@ function heard(line) {
     const [code, own] = line.slice(15).split('|own=');
     $('touchCode').textContent = (own === '1' ? "This watch's own touch fix: " : 'Built-in touch fix (no Touch check done here): ') +
       code + '  - send this line to Claude to build it into every watch.';
+  } else if (line.startsWith('parental speed=')) {
+    // Update 26: "name:worst/newest/times over 50 ms,..." (fx/slow.h).
+    const words = { frame: 'Slowest screen', draw: 'Slowest drawing', make: 'Making a sound', spkOn: 'Speaker on',
+                    spkOff: 'Speaker off', micOff: 'Microphone off', micOn: 'Microphone back on' };
+    const out = line.slice(15).split(',').map(p => {
+      const [k, v] = p.split(':'); const [worst, last, over] = (v || '').split('/');
+      return (words[k] || k) + ': ' + worst + ' ms (' + over + ' slow)';
+    });
+    $('speedResult').textContent = out.join('; ') + '.  Line for Claude: ' + line.slice(15);
   } else if (line.startsWith('parental battery=')) {
     // Update 19: one entry per finished stage, "stage:minutes x10,mV/h x10,%/h x10,startMv,endMv,startPct,endPct".
     const names = ['Screen dark, radio on', 'Screen dark, radio off', 'Bright colours, radio off',
@@ -515,6 +532,7 @@ $('dustyEgg').onclick = () => {
 $('touchReset').onclick = () => parent('touchreset');
 $('touchShow').onclick = () => parent('touch');
 $('battShow').onclick = () => parent('battery');
+$('speedShow').onclick = () => parent('speed');
 $('saveApps').onclick = () => {
   const ok = [...document.querySelectorAll('[data-ok]:checked')].map((c) => c.dataset.ok);
   const no = [...document.querySelectorAll('[data-no]:checked')].map((c) => c.dataset.no);

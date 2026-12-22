@@ -344,34 +344,7 @@ void DustyPattern::drawWoodies(M5Canvas& c, float x, float y, float rb, float pu
   }
 }
 
-// Before he's "hatched": a kitten in a cardboard box (WOODIES.md). At first
-// just his ears and eyes over the edge; after a couple of taps his paws are
-// on the edge; on the last ones he hops out over it. The box wiggles more
-// with every tap. The three pictures are lined up on the box.
-void DustyPattern::drawWoodiesBox(M5Canvas& c, float x, float y, float r, float pulse) {
-  Pixels px = pixelsOf(c);
-  const float pushed = critter.cracks / static_cast<float>(fx::kCritterHatchTaps);
-  const float wig = std::sin(time_ * 2.0f) * 0.015f + std::sin(time_ * 23.0f) * (0.04f + 0.04f * pushed) * wobble_;
-  const woodies::Sprite& peek = woodies::kBoxPeek;
-  const float k = r * 2.4f / peek.w * (1.0f + 0.02f * pulse);
-  const float bottom = y + r * 1.1f;
-  const float ky = 1.0f + 0.03f * wobble_ * std::fabs(std::sin(time_ * 17.0f));
-  auto put = [&](const woodies::Sprite& s, float lo, float hi) {
-    blitSprite(px, s, x - k * s.w * 0.5f, bottom - k * ky * s.h, k, ky, wig, s.w * 0.5f, static_cast<float>(s.h), 1.0f,
-               lo, hi);
-  };
-  // Each step dissolves into the next over about a sixth of a tap.
-  const float paws = clamp01((pushed - 0.3f) * 6.0f), hop = clamp01((pushed - 0.7f) * 6.0f);
-  if (hop > 0.0f) {
-    if (hop < 1.0f) put(woodies::kBoxPaws, 0.0f, 1.0f - hop);
-    put(woodies::kBoxHop, hop < 1.0f ? 1.0f - hop : 0.0f, 2.0f);
-  } else if (paws > 0.0f) {
-    if (paws < 1.0f) put(peek, 0.0f, 1.0f - paws);
-    put(woodies::kBoxPaws, paws < 1.0f ? 1.0f - paws : 0.0f, 2.0f);
-  } else {
-    put(peek, 0.0f, 2.0f);
-  }
-}
+// (His box, before he is "hatched": HiddenStart.inc, since update 26.)
 
 // Found his yarn under the bush: a little pounce, then a gentle tap at it.
 void DustyPattern::drawWoodiesToy(M5Canvas& c, float x, float y, float size, float t) {

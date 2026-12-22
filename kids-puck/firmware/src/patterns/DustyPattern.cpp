@@ -16,6 +16,7 @@
 #include "patterns/lady/LadySprites.h"
 #include "patterns/timber/TimberSprites.h"
 #include "patterns/woodies/WoodiesSprites.h"
+#include "patterns/reveal/RevealSprites.h"
 
 namespace {
 
@@ -254,6 +255,10 @@ bool petNameLoaded = false;
 bool petNamed = false;     // a name has been given (saved)
 float askNameIn = -1.0f;   // seconds until the name screen opens after hatching
 bool askNameNow = false;
+// Update 26 (the owner: "remove name your pet as auto and just have it
+// question would you like to with yes or no at first"): after hatching the
+// pet asks, with a tick and a cross; only the tick opens the name screen.
+bool nameQuestion = false;
 
 // Update 16: which creature (DustyPattern::creature).
 constexpr char kCreatureKey[] = "creature";
@@ -375,6 +380,32 @@ bool DustyPattern::wantsName() {
 }
 
 void DustyPattern::askForName() { askNameNow = true; }
+
+// Update 26: "Would you like to name your pet?" over the bottom of the
+// screen, a green tick (yes) and a red cross (no), big enough for Bjorn.
+void DustyPattern::drawNameQuestion(M5Canvas& c, float cx, float cy, float R, float pulse) {
+  const float top = cy + R * 0.1f;
+  for (int y = static_cast<int>(top); y < c.height(); ++y) {
+    const float k = clamp01((y - top) / (R * 0.12f));
+    c.drawFastHLine(0, y, c.width(), os::hsv(0.72f, 0.5f, 0.12f * k));
+  }
+  os::text(c, &fonts::FreeSansBold12pt7b, TFT_WHITE, "Would you like to", cx, cy + R * 0.21f);
+  char line[40];
+  std::snprintf(line, sizeof(line), "name your %s?", "pet");
+  os::text(c, &fonts::FreeSansBold12pt7b, TFT_WHITE, line, cx, cy + R * 0.33f);
+  const float ay = cy + R * 0.55f, br = R * 0.14f * (1.0f + 0.04f * pulse);
+  const float yx = cx - R * 0.3f, nx = cx + R * 0.3f;
+  fastdraw::circle(c, yx, ay, br, os::hsv(0.33f, 0.75f, 0.75f));
+  fastdraw::circle(c, nx, ay, br, os::hsv(0.0f, 0.75f, 0.8f));
+  // The tick and the cross, thick white strokes.
+  const float w = br * 0.22f;
+  fastdraw::wideLine(c, yx - br * 0.45f, ay + br * 0.02f, yx - br * 0.1f, ay + br * 0.38f, w, TFT_WHITE);
+  fastdraw::wideLine(c, yx - br * 0.1f, ay + br * 0.38f, yx + br * 0.5f, ay - br * 0.36f, w, TFT_WHITE);
+  fastdraw::wideLine(c, nx - br * 0.4f, ay - br * 0.4f, nx + br * 0.4f, ay + br * 0.4f, w, TFT_WHITE);
+  fastdraw::wideLine(c, nx + br * 0.4f, ay - br * 0.4f, nx - br * 0.4f, ay + br * 0.4f, w, TFT_WHITE);
+  os::text(c, &fonts::FreeSans9pt7b, os::hsv(0.33f, 0.3f, 0.95f), "yes", yx, ay + br + R * 0.06f);
+  os::text(c, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.3f, 0.95f), "no", nx, ay + br + R * 0.06f);
+}
 
 int DustyPattern::creature() { return loadCreature(); }
 
@@ -498,7 +529,8 @@ void DustyPattern::react(fx::CritterReaction r) {
       std::snprintf(reactText, sizeof(reactText), "hello %s!", name_);
       hatchBurst_ = 0.001f;
       loadPetName();
-      if (!petNamed) askNameIn = 5.0f;  // update 13: after the hello, ask for its name
+      // Update 26: a moment after the hello, ask whether to name it (once).
+      if (!petNamed) askNameIn = 2.5f;
       sound::play(Sound::Hatch, 1.3f);
       break;
     case R::Yum:
@@ -574,6 +606,24 @@ void DustyPattern::react(fx::CritterReaction r) {
 
 void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float R, float bx, float by, float rb) {
   const TouchInfo& t = frame.touch;
+  if (nameQuestion) {
+    // Only the two answers count while the question shows.
+    if (touches_.tap()) {
+      const float tx = touches_.x(), ty = touches_.y();
+      const float ay = cy + R * 0.55f;
+      if (std::hypot(tx - (cx - R * 0.3f), ty - ay) < R * 0.24f) {
+        nameQuestion = false;
+        askNameNow = true;  // App opens the name screen
+        sound::play(fx::Sound::Ding, 1.0f);
+      } else if (std::hypot(tx - (cx + R * 0.3f), ty - ay) < R * 0.24f) {
+        nameQuestion = false;
+        sound::play(fx::Sound::Pop, 1.0f);
+      }
+    }
+    prevX_ = -1;
+    return;
+  }
+
   if (t.down) {
     idle_ = 0.0f;
     lookAt_ = 1.5f;
@@ -675,7 +725,9 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
   const float dt = frame.dt;
   dt_ = dt;
-  name_ = frame.name;
+  // Update 26: until the grown-ups give the child's name, the default
+  // "Name" read as "hello Name!"; say "friend" instead.
+  name_ = std::strcmp(frame.name, fx::kDefaultName) == 0 ? "friend" : frame.name;
   kind_ = static_cast<uint8_t>(loadCreature());
   time_ += dt;
   beat_.update(dt, frame.audio);
@@ -701,7 +753,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   runBedtime(frame);
   if (askNameIn >= 0.0f) {
     askNameIn -= dt;
-    if (askNameIn < 0.0f) askNameNow = true;
+    if (askNameIn < 0.0f) nameQuestion = true;
   }
   // Update 10: a gentle double buzz when a need first runs low (the moment
   // its button starts to bounce), once until it is looked after again.
@@ -929,6 +981,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     drawDisco(canvas, cx, cy, R, pulse, true);
   }
   drawVisitFront(canvas, cx, cy, R, pulse, critter.hatched ? lastGuestY_ : cy - R * 0.1f);
+  if (nameQuestion) drawNameQuestion(canvas, cx, cy, R, pulse);
 
   // What it says, quietly at the top: a reaction, or a mutter for a few
   // seconds after each new one.
@@ -937,8 +990,9 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (reaction_ > 0.0f) {
     says = reactText;
   } else if (!critter.hatched) {
-    says = kind_ == fx::kPetKindTimber || kind_ == fx::kPetKindWoodies ? (critter.cracks == 0 ? "tap the box" : "he's popping out!")
-         : kind_ == fx::kPetKindLady ? (critter.cracks == 0 ? "tap the rug" : "she's coming out!")
+    says = kind_ == fx::kPetKindTimber || kind_ == fx::kPetKindWoodies
+               ? (critter.cracks == 0 ? "tap the box" : critter.cracks < 3 ? "what's in there?" : critter.cracks == 3 ? "peekaboo!" : "he's popping out!")
+         : kind_ == fx::kPetKindLady ? (critter.cracks == 0 ? "tap the rug" : critter.cracks < 3 ? "what's under there?" : critter.cracks == 3 ? "peekaboo!" : "she's coming out!")
                                      : (critter.cracks == 0 ? "tap the egg" : "keep tapping");
   } else if (mutterAt_ - time_ > 7.0f) {
     says = doze_ > 0.5f ? "zzz" : petSays(mood, stage, mutter_);
@@ -1050,9 +1104,7 @@ void DustyPattern::drawIcon(M5Canvas& c, int which, float x, float y, float r, f
 
 void DustyPattern::drawEgg(M5Canvas& c, float x, float y, float r, float pulse) {
   if (kind_ == fx::kPetKindPaws) return drawPawsEgg(c, x, y, r, pulse);
-  if (kind_ == fx::kPetKindLady) return drawLadyRug(c, x, y, r, pulse);
-  if (kind_ == fx::kPetKindTimber) return drawTimberBox(c, x, y, r, pulse);
-  if (kind_ == fx::kPetKindWoodies) return drawWoodiesBox(c, x, y, r, pulse);
+  if (drawHiddenStart(c, x, y, r, pulse)) return;  // update 26: Lady's rug, Timber's and Woodies's boxes
   Pixels px = pixelsOf(c);
   const float tilt = std::sin(time_ * 2.2f) * 0.04f + std::sin(time_ * 23.0f) * 0.07f * wobble_;
   const float rx = r * 0.72f * (1.0f + 0.04f * pulse), ry = r * 0.95f * (1.0f - 0.03f * pulse);
@@ -2415,6 +2467,15 @@ bool DustyPattern::hosting() const {
 }
 
 void DustyPattern::runVisits(const FrameInfo& frame) {
+  // Update 26: the sounds the pet screen uses most, made ahead on the other
+  // core one at a time, so no button waits for its sound (the dance song
+  // first: made on the spot it froze the watch).
+  if (time_ > 1.5f) {
+    static const fx::Sound kAhead[] = {fx::Sound::Twinkle, fx::Sound::Ding, fx::Sound::Pop, fx::Sound::Sparkle,
+                                       fx::Sound::Munch, fx::Sound::Gulp, fx::Sound::Boing, fx::Sound::Tada,
+                                       fx::Sound::Yawn, fx::Sound::Crack, fx::Sound::Hatch};
+    for (fx::Sound s : kAhead) sound::prepare(s);
+  }
   pets_ = frame.party != nullptr ? frame.party->pets : nullptr;
   if (pets_ == nullptr) return;
   using Mine = fx::PetLink::Mine;
@@ -3155,3 +3216,4 @@ void DustyPattern::drawDisco(M5Canvas& c, float cx, float cy, float R, float pul
 #include "patterns/LadyPaint.inc"
 #include "patterns/TimberPaint.inc"
 #include "patterns/WoodiesPaint.inc"
+#include "patterns/HiddenStart.inc"

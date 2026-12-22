@@ -8,7 +8,6 @@ namespace lady {
 
 using Sprite = sheet::Sprite;
 
-extern const Sprite kRug;
 extern const Sprite kKitten;
 extern const Sprite kYoung;
 extern const Sprite kAdult;

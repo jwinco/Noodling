@@ -1,4 +1,5 @@
 #include "app/Parental.h"
+#include "fx/slow.h"
 
 #include "fx/name.h"
 
@@ -244,6 +245,12 @@ void Parental::obey(char* text, const PartyInfo& info) {
     char line[96], code[64];
     fx::touchCalEncode(touchfix::current(), code, sizeof(code));
     std::snprintf(line, sizeof(line), "parental touch=%s|own=%d", code, touchfix::ownFix() ? 1 : 0);
+    platform::phoneWrite(line);
+  } else if (std::strcmp(what, "speed") == 0) {
+    // Update 26: the slowest moments since start (fx/slow.h), to find the lag.
+    char line[240], stats[200];
+    fx::slowLine(stats, sizeof(stats));
+    std::snprintf(line, sizeof(line), "parental speed=%s", stats);
     platform::phoneWrite(line);
   } else if (std::strcmp(what, "battery") == 0) {
     // Update 19: the battery test's results (Settings, Battery).

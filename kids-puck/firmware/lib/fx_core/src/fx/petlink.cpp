@@ -75,6 +75,8 @@ bool decodePet(const uint8_t* data, size_t size, PetBeacon* b) {
     r.owner[i] = (ch >= 32 && ch < 127) ? ch : '\0';
   }
   r.owner[kCrewNameLength] = '\0';
+  // Update 26: watches before it sent the default name, "Name".
+  if (std::strcmp(r.owner, "Name") == 0) r.owner[0] = '\0';
   r.kind = *p++;
   r.stage = *p++;
   r.hue = *p++;

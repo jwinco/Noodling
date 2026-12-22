@@ -8,9 +8,6 @@ namespace woodies {
 
 using Sprite = sheet::Sprite;
 
-extern const Sprite kBoxPeek;
-extern const Sprite kBoxPaws;
-extern const Sprite kBoxHop;
 extern const Sprite kKitten;
 extern const Sprite kYoung;
 extern const Sprite kGrand;

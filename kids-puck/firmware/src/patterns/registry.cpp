@@ -156,7 +156,7 @@ const std::vector<Pattern*>& allPatterns() {
 // below MenuScreen::kMaxItems - 2 (22); the longest category must fit too.
 const std::vector<Category>& allCategories() {
   static const std::vector<Category> categories = {
-      {"Dusty", "Your pet moth", 0.80f, {92}},
+      {"Pet", "Your pet", 0.80f, {92}},  // update 26: was "Dusty"
       {"Learn", "Words, numbers, copy me", 0.13f, {94, 95, 96}},
       {"Games", "Tilt, shake, dance, catch", 0.30f, {8, 7, 33, 57, 6}},
       {"Holidays", "Countdowns, every holiday, Christmas", 0.99f, {108, 109, 101, 102, 103, 61, 62, 59, 63, 60, 66, 67, 68, 69, 78}},

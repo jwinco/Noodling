@@ -17,6 +17,7 @@
 
 #include "fx/sample_ring.h"
 #include "platform/Platform.h"
+#include "fx/slow.h"
 
 namespace {
 
@@ -157,11 +158,15 @@ lgfx::LGFX_Device& display() { return M5.Display; }
 
 void serviceSpeaker() {
   if (!speakerOn || M5.Speaker.isPlaying()) return;
+  uint32_t at = M5.millis();
   M5.Speaker.end();
+  fx::noteSlow(fx::Slow::SpeakerEnd, M5.millis() - at);
   speakerOn = false;
   if (micPaused) {
     micPaused = false;
+    at = M5.millis();
     platform::micStart(micRate);
+    fx::noteSlow(fx::Slow::MicStart, M5.millis() - at);
   }
 }
 
@@ -267,12 +272,17 @@ size_t micRead(int16_t* samples, size_t maxSamples) {
 bool soundPlay(const int16_t* samples, size_t count, uint32_t rate) {
   if (samples == nullptr || count == 0 || speakerVolume == 0) return false;
   if (micOn) {
+    const uint32_t at = M5.millis();
     M5.Mic.end();
+    fx::noteSlow(fx::Slow::MicStop, M5.millis() - at);
     micOn = false;
     micPaused = true;
   }
   if (!speakerOn) {
-    if (!M5.Speaker.begin()) {
+    const uint32_t at = M5.millis();
+    const bool started = M5.Speaker.begin();
+    fx::noteSlow(fx::Slow::SpeakerStart, M5.millis() - at);
+    if (!started) {
       logf("the speaker would not start");
       if (micPaused) {
         micPaused = false;

@@ -114,7 +114,7 @@ int DustyPattern::timberPoseNow() const {
   if (play_ >= 0) {
     // Update 25: on a visit he sits for the hug and catches a disc, his
     // fuller pictures, so he isn't skinny beside the others' big bodies.
-    static constexpr int kPlays[fx::kPetPlays] = {kTSit, kTDisc, kTBounce, kTChase};
+    static constexpr int kPlays[fx::kPetPlays] = {kTSit, kTSit, kTBounce, kTChase};
     return kPlays[play_ % fx::kPetPlays];
   }
   if (act_ != Act::None) return kTSit;
@@ -194,7 +194,7 @@ void DustyPattern::drawTimber(M5Canvas& c, float x, float y, float rb, float pul
     spFade_ = clamp01(spFade_ + dt_ / 0.2f);
   }
   // A visiting Timber joins in whatever the two pets play together.
-  static constexpr int kGuestPlays[fx::kPetPlays] = {kTSit, kTDisc, kTBounce, kTChase};
+  static constexpr int kGuestPlays[fx::kPetPlays] = {kTSit, kTSit, kTBounce, kTChase};
   const int guestPose = play_ >= 0 && !asleep ? kGuestPlays[play_ % fx::kPetPlays] : kTSit;
   const int now = drawingGuest_ ? guestPose : spPose_;
   const int was = drawingGuest_ ? guestPose : spFrom_;
@@ -311,32 +311,7 @@ void DustyPattern::drawTimber(M5Canvas& c, float x, float y, float rb, float pul
   }
 }
 
-// Before he's "hatched": a cardboard box with a puppy peeking over the top
-// (TIMBER.md). It wiggles, more with every tap, and halfway there he pops
-// up with his paws on the edge.
-void DustyPattern::drawTimberBox(M5Canvas& c, float x, float y, float r, float pulse) {
-  Pixels px = pixelsOf(c);
-  const float pushed = critter.cracks / static_cast<float>(fx::kCritterHatchTaps);
-  const float wig = std::sin(time_ * 2.0f) * 0.02f + std::sin(time_ * 23.0f) * (0.05f + 0.05f * pushed) * wobble_;
-  const timber::Sprite& peek = timber::kBoxPeek;
-  const float k = r * 3.0f / peek.w * (1.0f + 0.02f * pulse);
-  const float bottom = y + r * 1.1f;
-  const float ky = 1.0f + 0.04f * wobble_ * std::fabs(std::sin(time_ * 17.0f));
-  // Halfway: the peek dissolves into the pop over a third of a second.
-  const float pop = clamp01((pushed - 0.45f) * 6.0f);
-  auto put = [&](const timber::Sprite& s, float lo, float hi) {
-    blitSprite(px, s, x - k * s.w * 0.5f, bottom - k * ky * s.h, k, ky, wig, s.w * 0.5f, static_cast<float>(s.h), 1.0f,
-               lo, hi);
-  };
-  if (pop <= 0.0f) {
-    put(peek, 0.0f, 2.0f);
-  } else if (pop < 1.0f) {
-    put(peek, 0.0f, 1.0f - pop);
-    put(timber::kBoxPop, 1.0f - pop, 1.01f);
-  } else {
-    put(timber::kBoxPop, 0.0f, 2.0f);
-  }
-}
+// (His box, before he is "hatched": HiddenStart.inc, since update 26.)
 
 // Found his ball behind the bush: he dashes for it, and comes up with it.
 void DustyPattern::drawTimberFetch(M5Canvas& c, float x, float y, float size, float t) {

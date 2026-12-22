@@ -127,8 +127,8 @@ comes back with care. Time keeps counting while the watch is off.
 
 ## If the watch gets wiped
 
-Updating from the loading page keeps Dusty (say no if it asks about
-erasing). If Dusty is ever lost anyway, open the grown-ups' page on your
+Updating from the loading page keeps Dusty (leave **Erase device**
+unticked when it asks). If Dusty is ever lost anyway, open the grown-ups' page on your
 phone and set its age in days: its tricks, games and book pages come back
 for that age (without a party for each). **Fill up** tops up everything,
 and **Start again from an egg** is for Christmas morning. (Up to update 4
@@ -136,6 +136,9 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
+- **Update 26**, with sound: the new reveal, [Lady](previews/reveal/lady-reveal-and-yes.mp4)
+  (naming her: yes), [Timber](previews/reveal/timber-reveal-and-no.mp4) and
+  [Woodies](previews/reveal/woodies-reveal-and-no.mp4) (naming: no).
 - **Update 25**: [Timber on visits, now the same size as the others](previews/timber/update-25-visit-size.png).
 - **New in update 23**, with sound: [every holiday](previews/holidays/every-holiday.mp4),
   [the Countdown app](previews/holidays/countdown.mp4) (a birthday, Christmas, New Year,
@@ -413,6 +416,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 23 (22 December 2026) | 25.7% | 81.6% |
 | 24 (22 December 2026) | 25.7% | 81.6% |
 | 25 (22 December 2026) | 25.7% | 81.6% |
+| 26 (22 December 2026) | 25.8% | 82.9% |
 
 ## For builders
 

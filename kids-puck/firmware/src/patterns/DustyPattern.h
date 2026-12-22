@@ -223,7 +223,8 @@ class DustyPattern : public Pattern {
   // (a rigged picture, like Paws) and changes pose for what she's doing,
   // one pose dissolving into the next.
   void drawLady(M5Canvas& c, float x, float y, float rb, float pulse);
-  void drawLadyRug(M5Canvas& c, float x, float y, float r, float pulse);
+  void drawNameQuestion(M5Canvas& c, float cx, float cy, float R, float pulse);
+  bool drawHiddenStart(M5Canvas& c, float x, float y, float r, float pulse);  // HiddenStart.inc
   void drawLadyPounce(M5Canvas& c, float x, float y, float size, float t);
   bool drawLadyBedtime(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb, float pulse);
   int ladyPoseNow() const;
@@ -231,14 +232,12 @@ class DustyPattern : public Pattern {
   // a rigged sitting picture (ear perk and head tilt when he listens, jaw
   // for the "oo" and the howl) and 29 poses.
   void drawTimber(M5Canvas& c, float x, float y, float rb, float pulse);
-  void drawTimberBox(M5Canvas& c, float x, float y, float r, float pulse);
   void drawTimberFetch(M5Canvas& c, float x, float y, float size, float t);
   bool drawTimberBedtime(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb, float pulse);
   int timberPoseNow() const;
   // Update 22: Woodies (WoodiesPaint.inc), the family's black cat: a rigged
   // sit, the slow blink and meows on the same body, the blep, the couch.
   void drawWoodies(M5Canvas& c, float x, float y, float rb, float pulse);
-  void drawWoodiesBox(M5Canvas& c, float x, float y, float r, float pulse);
   void drawWoodiesToy(M5Canvas& c, float x, float y, float size, float t);
   bool drawWoodiesBedtime(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb, float pulse);
   int woodiesPoseNow() const;

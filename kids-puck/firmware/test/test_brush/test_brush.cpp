@@ -18,7 +18,7 @@ static void test_waits_for_a_tap() {
   TEST_ASSERT_EQUAL_FLOAT(0.0f, b.progress());
 }
 
-static void test_two_minutes_in_four_corners() {
+static void test_one_minute_in_four_corners() {
   BrushTimer b;
   b.start();
   int corners = 0, done = 0;
@@ -28,14 +28,14 @@ static void test_two_minutes_in_four_corners() {
     t += 0.02f;
     if (e == BrushEvent::NextZone) {
       ++corners;
-      TEST_ASSERT_FLOAT_WITHIN(0.05f, 30.0f * corners, t);
+      TEST_ASSERT_FLOAT_WITHIN(0.05f, fx::kBrushZoneSeconds * corners, t);
       TEST_ASSERT_EQUAL(corners, b.zone());
     }
     if (e == BrushEvent::Done) ++done;
   }
   TEST_ASSERT_EQUAL(3, corners);
   TEST_ASSERT_EQUAL(1, done);
-  TEST_ASSERT_FLOAT_WITHIN(0.05f, 120.0f, t);
+  TEST_ASSERT_FLOAT_WITHIN(0.05f, 4.0f * fx::kBrushZoneSeconds, t);
   TEST_ASSERT_EQUAL_FLOAT(1.0f, b.progress());
   TEST_ASSERT_EQUAL(static_cast<int>(BrushEvent::None), static_cast<int>(b.update(1.0f, 0.0f)));
 }
@@ -43,12 +43,13 @@ static void test_two_minutes_in_four_corners() {
 static void test_corners_shine_in_turn() {
   BrushTimer b;
   b.start();
-  for (int i = 0; i < 45 * 10; ++i) b.update(0.1f, 0.0f);  // 45 s
+  const int steps = static_cast<int>(fx::kBrushZoneSeconds * 1.5f * 10.0f + 0.5f);
+  for (int i = 0; i < steps; ++i) b.update(0.1f, 0.0f);  // a corner and a half
   TEST_ASSERT_EQUAL(1, b.zone());
   TEST_ASSERT_EQUAL_FLOAT(1.0f, b.clean(0));
   TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.5f, b.clean(1));
   TEST_ASSERT_EQUAL_FLOAT(0.0f, b.clean(2));
-  TEST_ASSERT_FLOAT_WITHIN(0.01f, 45.0f / 120.0f, b.progress());
+  TEST_ASSERT_FLOAT_WITHIN(0.01f, 1.5f / 4.0f, b.progress());
 }
 
 static void test_a_long_hitch_skips_no_corner() {
@@ -90,7 +91,7 @@ static void test_bad_input_changes_nothing() {
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_waits_for_a_tap);
-  RUN_TEST(test_two_minutes_in_four_corners);
+  RUN_TEST(test_one_minute_in_four_corners);
   RUN_TEST(test_corners_shine_in_turn);
   RUN_TEST(test_a_long_hitch_skips_no_corner);
   RUN_TEST(test_scrub_follows_the_brushing);

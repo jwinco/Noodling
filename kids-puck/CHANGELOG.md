@@ -4,6 +4,63 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 26 - 22 December 2026: the new pet reveal, a naming question, smoother sounds
+
+From the owner: "For Lady the hatching should have just a bump in the rug
+the first couple and then have her peep out. Same for Timber and Woodies, a
+closed wiggling box", "remove name your pet as auto and just have it
+question would you like to with yes or no", the owner's three redrawn
+reveal sheets, and what they found trying the watches: "Name's" over a
+visiting pet, a music button that did nothing, lag between presses, a
+"Dusty" bubble that should say "Pet", Timber's catch picture, and Brush
+Teeth taking too long with too many taps.
+
+**New**
+- **The pet reveal** for Lady, Timber and Woodies, from the owner's
+  four-frame sheets (`bjorn/`, `timber/` and `woodies/`
+  `poses/hatching-reveal.png`). Lady starts fully hidden under her blue
+  knitted rug, Timber and Woodies inside a closed box. The first two taps
+  wiggle the rug or box with nobody showing; the third, the pet peeks out;
+  the fourth, it comes out; a moment later it hatches into its baby
+  picture. Every frame is lined up on the middle of the rug's or box's
+  bottom edge and sized to the first frame's width, so it wiggles in place
+  without jumping or growing (`tools/reveal_sprites.py`).
+- **"Would you like to name your pet?"** a moment after the pet comes out,
+  with a green tick (yes) and a red cross (no). Yes opens the name screen;
+  no keeps the name it has. It asks once, for every kind of pet; Settings,
+  Pet name and the phone still name it later. The name screen no longer
+  opens by itself.
+- **Speed check** on the phone page: the watch keeps its slowest moments
+  since it was turned on (a whole screen, drawing, making a sound, the
+  speaker and microphone switching on and off), and the card shows them,
+  with a line to send to Claude. The first real measurement of the lag.
+
+**Changed**
+- **Sounds are made on the watch's second core**, so the screen no longer
+  stops while a sound is made (a song, like the dance song, took a good
+  part of a second). A sound made once is kept, and the pet screen makes
+  its common sounds ahead of time, one at a time.
+- **The pet's bubble** on the home screen says **Pet**, with a paw print,
+  for whichever pet lives on the watch.
+- **Brush Teeth** is one minute (15 seconds a corner, was 30) and starts by
+  itself, with no Start button. Each tooth in the corner being brushed has
+  a coloured crumb that pops with a "pop!" and bubbles as it is brushed,
+  or at once when tapped.
+- **Timber's catch** on a visit: he sits and hops for it, instead of the
+  picture of him with a ball.
+- The old rug and box pictures are gone (the reveal replaces them).
+
+**Fixed**
+- **"Name's" over a visiting pet**: the watch sent the default name "Name"
+  to its friend. Now it sends the child's name, or nothing (the friend's
+  watch then says "a friend"); a watch on an older update that still
+  sends "Name" is shown the same way.
+- **"hello Name!"** when a pet hatched on a watch with no child's name:
+  now "hello friend!".
+- **The music button on visits** seemed to do nothing: its song was being
+  made on the spot, which froze the watch for most of the dance. Now it is
+  made ahead.
+
 ## Update 25 - 22 December 2026: Timber the right size on visits, the real touch fix built in
 
 From the owner: "Timber is too small next to the other animals ... mostly

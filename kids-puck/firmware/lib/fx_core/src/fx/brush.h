@@ -9,7 +9,9 @@
 namespace fx {
 
 constexpr int kBrushZones = 4;           // top left, top right, bottom right, bottom left
-constexpr float kBrushZoneSeconds = 30.0f;
+// Update 26 (the owner: "takes too long and too many taps"): a minute in
+// all, 15 s a corner (was 30).
+constexpr float kBrushZoneSeconds = 15.0f;
 constexpr float kBrushMoving = 0.12f;    // a ShakeMeter reading above this is brushing
 
 enum class BrushEvent : uint8_t { None, NextZone, Done };

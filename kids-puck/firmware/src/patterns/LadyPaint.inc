@@ -254,19 +254,7 @@ void DustyPattern::drawLady(M5Canvas& c, float x, float y, float rb, float pulse
   }
 }
 
-// Before she's "hatched": a rug with her peeking out from under it (Bjorn's
-// idea). It wiggles, more with every tap, and lifts as she pushes up.
-void DustyPattern::drawLadyRug(M5Canvas& c, float x, float y, float r, float pulse) {
-  Pixels px = pixelsOf(c);
-  const lady::Sprite& s = lady::kRug;
-  const float pushed = critter.cracks / static_cast<float>(fx::kCritterHatchTaps);
-  const float wig = std::sin(time_ * 2.0f) * 0.02f + std::sin(time_ * 23.0f) * (0.05f + 0.05f * pushed) * wobble_;
-  const float k = r * 3.4f / s.w * (1.0f + 0.02f * pulse);
-  const float ky = 1.0f + 0.12f * pushed + 0.05f * wobble_ * std::fabs(std::sin(time_ * 17.0f));
-  const float bottom = y + r * 1.05f;
-  const float ox = x - k * s.w * 0.5f, oy = bottom - k * ky * s.h;
-  blitSprite(px, s, ox, oy, k, ky, wig, s.w * 0.5f, static_cast<float>(s.h), 1.0f);
-}
+// (Her rug, before she is "hatched": HiddenStart.inc, since update 26.)
 
 // Found the toy mouse: Lady crouches, springs, and lands with a paw on it.
 void DustyPattern::drawLadyPounce(M5Canvas& c, float x, float y, float size, float t) {
