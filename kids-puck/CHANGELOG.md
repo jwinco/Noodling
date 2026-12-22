@@ -42,6 +42,8 @@ Bluetooth code on the clock in place of the child's name.
   awake" and a ring running out for 20 seconds, with a yawn; then it turns
   off. While resting (screen lock) it goes after 2 minutes. It stays on
   for a running timer, a visit, both buttons held, and the battery test.
+  During the screen lock the screen is also dim (20%, 40% for a few
+  seconds after a tap or button), so it saves battery until it turns off.
   The phone page has a "Turns itself off" card: 5, 10, 20 or 30 minutes,
   or never. Turning back on is the same as before: hold both top buttons.
   The start screen then says "turned off by itself (nobody using it)".

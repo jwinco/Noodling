@@ -734,7 +734,8 @@ Untested on a watch.
   `kAutoOffWarn` 20 s) or TurnOff; movement is 0.08 g off a 0.5 s average.
   `App::runAutoOff` (kept on by non-pattern screens, the battery test, a
   sound except during the warning, both buttons, visits, running timers),
-  2 min while resting, `drawAutoOff`, "offBy" 3. Parental "autoOff" (10,
+  2 min while resting, `drawAutoOff`, "offBy" 3. While resting,
+  `runPower` caps brightness at 20 (40 for 5 s after input, `stillFor_`). Parental "autoOff" (10,
   0 = never), phone `autooff <min>|off`, status `|autooff=`, card "Turns
   itself off".
 - **Wake scene**: DustyPattern `wakeScene`, "wakeDay" (year*400 +

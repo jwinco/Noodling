@@ -943,6 +943,9 @@ void App::runPower() {
   if (screen_ == Screen::Pattern && pattern_ != nullptr && pattern_->brightnessOverride() >= 0) {
     level = pattern_->brightnessOverride();  // update 19: the battery test
   }
+  // Update 27: the screen is dim while the screen lock is on (the owner's plan:
+  // dim, then off after 2 minutes); a tap or button lights it a little more.
+  if (party_.parental().resting()) level = std::min(level, stillFor_ < 5.0f ? 40 : 20);
   // Update 27: dimming down while it says it's going to sleep.
   if (autoOffWarn_ > 0.0f) level = static_cast<int>(level * (1.0f - 0.7f * std::fmin(1.0f, autoOffWarn_ * 3.0f)));
   applyBrightness(level);
