@@ -43,9 +43,21 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 60</h2>
+  <h2>What's new in update 61</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 61: top buttons to sleep, a built-in touch fix, why it restarted</h3>
+  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
+    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/top-buttons.png" style="width:100%"><div class="cap">Hold A and B</div></div>
+    <p class="small" style="margin:0">Three things first tried on the kids' watches. <b>Hold both top buttons for 4 seconds and let go</b>:
+    the watch goes to sleep, and a press of either top button wakes it, so you don't need the power button under a case.
+    A ring fills round the edge while you hold and says what letting go will do. Help is now asked for when you let go
+    between 2 and 4 seconds. Not while the watch is locked, and not in its first 15 seconds. Turn it off in Settings,
+    Battery and power, <b>Top buttons sleep</b>. How much battery the sleep uses isn't measured yet: for a long time
+    in a drawer, turn it off properly. Every watch now starts with a <b>built-in touch fix</b> (measured on two of our
+    watches), so taps land where you aim without doing the Touch check first. The start screen always says
+    <b>why it last restarted</b>, and how it was turned off last time.</p>
+  </div>
   <h3>Update 60: Settings sorted into pages</h3>
   <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
     <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/settings.png" style="width:100%"><div class="cap">Settings</div></div>
@@ -64,15 +76,7 @@ const { chromium } = require('playwright');
   watch is plugged in and under 80%, it charges at 425 mA, more than twice the normal 185 mA, so a top-up before you go
   out takes about half as long. Above 80% it slows back down, and the screen dims while it fast charges, both to keep the
   battery cool. Charging every night? Leave it off: the normal rate is gentlest on the battery.</p>
-  <h3>Update 57: the Turntable</h3>
-  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.25in;text-align:center"><img class="watch" src="img/tap/turntable.png" style="width:100%"><div class="cap">Turntable</div></div>
-    <p class="small" style="margin:0"><b>Turntable</b>, in Light Shows, Just for Fun: a DJ's deck from above, the record turning
-    at a steady 33 1/3, its label reading DJ, strobe dots round the platter and the tone arm working inward. The grooves
-    already played glow with the music and every kick sends a ring of light out from the needle. Every 32 beats it changes:
-    black vinyl, see-through coloured vinyl lit by the bass, mids and highs, and a CD deck's jog wheel showing the tempo.</p>
-  </div>
-  <div class="foot"><span>TAP</span><span>2</span></div>`);
+<div class="foot"><span>TAP</span><span>2</span></div>`);
 
     // What it is.
     find('th', 'B14 friend build').textContent = 'TAP build (full)';

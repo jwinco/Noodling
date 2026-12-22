@@ -202,6 +202,10 @@ void phoneRename(const char* deviceName);
 // Turns the watch off (update 50), as a double-click of the power button
 // does. The simulator closes its window.
 void powerOff();
+// Update 61 (from the Kids Puck): the deepest sleep, woken by a press of
+// either top button, which then starts the watch afresh. For holding both
+// top buttons. Waits for both to be let go first. The simulator closes.
+void sleepUntilTopButton();
 bool phoneConnected();
 // Text received since the last call: copies up to `size` bytes and returns
 // how many.

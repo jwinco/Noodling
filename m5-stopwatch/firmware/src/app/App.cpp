@@ -10,6 +10,7 @@
 
 #include "app/Version.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -57,6 +58,12 @@ constexpr char kHiddenKey[] = "hideCats6";  // update 54: DJ Booth added
 
 // Holding A and B together this long asks the crew for help, or cancels it.
 constexpr float kHelpHold = 2.0f;
+// Update 61 (from the Kids Puck): held this long, both top buttons put the
+// watch to sleep when let go (Settings, Battery and power, "Top buttons
+// sleep"); then a help hold counts when they are let go before this.
+constexpr float kOffHold = 4.0f;
+constexpr float kOffShowAfter = 0.6f;     // the hold's ring shows after this
+constexpr uint32_t kNoOffBeforeMs = 15000;  // never in the first 15 s
 
 // The battery saver dims to this below kLowBattery percent.
 constexpr int kSaverBrightness = 30;
@@ -80,7 +87,7 @@ enum SettingItem {
   // Safety
   kItHelp, kItFall, kItLost, kItLock, kItAuto, kItWater,
   // Battery and power
-  kItBattery, kItSaver, kItFast, kItPort, kItTurnOff,
+  kItBattery, kItSaver, kItFast, kItPort, kItTopOff, kItTurnOff,
   // Connections
   kItBluetooth, kItWifi,
   // Gizmoth
@@ -122,8 +129,8 @@ constexpr SettingsPage kPages[kPageCount] = {
      {kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear, kItEnd}},
     {"Safety", "Help, falls, lost, lock, water", 0.02f,
      {kItHelp, kItFall, kItLost, kItLock, kItAuto, kItWater, kItEnd}},
-    {"Battery and power", "Saver, fast charge, turn off", 0.33f,
-     {kItBattery, kItSaver, kItFast, kItPort, kItTurnOff, kItEnd}},
+    {"Battery and power", "Saver, fast charge, sleep, off", 0.33f,
+     {kItBattery, kItSaver, kItFast, kItPort, kItTopOff, kItTurnOff, kItEnd}},
     {"Connections", "Bluetooth, Wi-Fi", 0.60f, {kItBluetooth, kItWifi, kItEnd}},
     {"Gizmoth", "Its stage, fill up, a new egg", 0.82f, {kItPetStage, kItPetFill, kItPetEgg, kItEnd}},
     {"Extras", "Surprises, flashlight, dares", 0.16f,
@@ -217,6 +224,9 @@ bool App::begin() {
 
 namespace {
 constexpr const char* kBootStepKey = "bootStep";
+// Update 61: how the watch was last turned off, shown on the next welcome:
+// 1 both top buttons, 2 Settings, Turn off.
+[[maybe_unused]] constexpr const char* kOffByKey = "offBy";
 // What "bootStep" holds while start-up is under way; 0 once it went well.
 enum BootStep { kBootDone = 0, kBootBluetooth = 1, kBootCrewRadio = 2, kBootFirstSeconds = 3 };
 [[maybe_unused]] const char* bootStepName(int step) {
@@ -261,8 +271,15 @@ void App::beginWelcome() {
   const char* reason = platform::resetReason();
   const bool trouble = std::strcmp(reason, "crash") == 0 || std::strncmp(reason, "froze", 5) == 0 ||
                        std::strncmp(reason, "low power", 9) == 0;
-  if (trouble) addWelcomeLine(warnOrange(), "Last restart: %s", reason);
+  // Update 61 (from the Kids Puck): always say why it last restarted,
+  // orange when that was trouble, and how it was turned off last time.
+  addWelcomeLine(trouble ? warnOrange() : grey(), "Last restart: %s", reason);
 #ifndef TOTEM_VISUALIZERS_ONLY
+  const int offBy = platform::loadSetting(kOffByKey, 0);
+  if (offBy != 0) {
+    addWelcomeLine(grey(), "Last time: turned off by %s", offBy == 1 ? "both top buttons" : "Settings");
+    platform::saveSetting(kOffByKey, 0);
+  }
   const int last = platform::loadSetting(kBootStepKey, kBootDone);
   if (last != kBootDone) {
     safeStart_ = true;
@@ -704,6 +721,11 @@ void App::fillSettings() {
         menu_.setItem(row, "Port power",
                       info.portPower ? "On - for an add-on (uses battery)" : "Off - nothing plugged in", 0.58f);
         break;
+      case kItTopOff:
+        // Update 61 (from the Kids Puck).
+        menu_.setItem(row, "Top buttons sleep",
+                      info.topButtonsSleep ? "On - hold both 4 s, let go" : "Off - top buttons stay awake", 0.62f);
+        break;
       case kItTurnOff:
         menu_.setItem(row, "Turn off", offArmed_ ? "Tap again to turn off" : "Tap twice to turn off", 0.02f);
         break;
@@ -753,9 +775,9 @@ void App::fillSettings() {
       // System checks
       case kItTouch: {
         // Update 56 (from the Kids Puck): tap five dots to fix where taps land.
-        const fx::TouchCal& cal = touchfix::current();
-        const bool fixed = cal.sx != 1.0f || cal.sy != 1.0f || cal.ox != 0.0f || cal.oy != 0.0f;
-        menu_.setItem(row, "Touch check", fixed ? "Fixed - tap to check again" : "Tap the dots to fix taps", 0.50f);
+        // Update 61: every watch starts on the built-in fix; "Own fix" once
+        // this watch's own Touch check has been saved.
+        menu_.setItem(row, "Touch check", touchfix::ownFix() ? "Own fix - tap to check again" : "Built-in fix - tap to check", 0.50f);
         break;
       }
       case kItAbout:
@@ -895,10 +917,12 @@ void App::menuPicked(int row) {
       case kItSaver: party_.setBatterySaver(!info.batterySaver); break;
       case kItFast: party_.setFeature(Party::Feature::FastCharge, !info.fastCharge); break;
       case kItPort: party_.setFeature(Party::Feature::PortPower, !info.portPower); break;
+      case kItTopOff: party_.setFeature(Party::Feature::TopButtonsSleep, !info.topButtonsSleep); break;
       case kItTurnOff:
         if (offArmed_) {
           // Saved settings are already saved; the pet saves itself now.
           platform::logf("turning off");
+          platform::saveSetting(kOffByKey, 2);
           platform::powerOff();
         }
         offArmed_ = true;
@@ -1128,6 +1152,41 @@ void App::drawNoMicrophone() {
 }
 
 #ifndef TOTEM_VISUALIZERS_ONLY
+// Update 61: while both top buttons are held (and may end in sleep), a ring
+// round the edge fills over 4 s and says what letting go will do.
+void App::drawTopButtonHold() {
+  if (!bothCanSleep_ || (bothFor_ < kOffShowAfter && !offHeld_)) return;
+  const PartyInfo& info = party_.info();
+  const int w = canvas_.width(), cx = w / 2, cy = canvas_.height() / 2;
+  const float share = std::min(1.0f, bothFor_ / kOffHold);
+  const bool help = bothFor_ >= kHelpHold && !offHeld_ && info.helpButton;
+  const uint16_t lit = offHeld_ ? lgfx::color565(90, 150, 255)
+                       : help   ? lgfx::color565(255, 150, 40)
+                                : lgfx::color565(150, 150, 160);
+  canvas_.fillCircle(cx, cy, w * 0.30f, TFT_BLACK);
+  canvas_.fillArc(cx, cy, w / 2, w / 2 - 16, 0, 360, lgfx::color565(40, 40, 48));
+  if (share > 0.0f) canvas_.fillArc(cx, cy, w / 2, w / 2 - 16, 270, 270 + 360.0f * share, lit);
+  canvas_.setTextDatum(middle_center);
+  canvas_.setTextColor(lit, TFT_BLACK);
+  canvas_.setFont(&fonts::FreeSansBold12pt7b);
+  if (offHeld_) {
+    canvas_.drawString("Let go to sleep", cx, cy - 16);
+    canvas_.setFont(&fonts::FreeSans9pt7b);
+    canvas_.setTextColor(TFT_WHITE, TFT_BLACK);
+    canvas_.drawString("A top button wakes it", cx, cy + 20);
+  } else if (help) {
+    canvas_.drawString(info.helpOn ? "Let go: stop help" : "Let go: call for help", cx, cy - 16);
+    canvas_.setFont(&fonts::FreeSans9pt7b);
+    canvas_.setTextColor(TFT_WHITE, TFT_BLACK);
+    canvas_.drawString("Keep holding to sleep", cx, cy + 20);
+  } else {
+    canvas_.drawString("Keep holding...", cx, cy - 16);
+    canvas_.setFont(&fonts::FreeSans9pt7b);
+    canvas_.setTextColor(TFT_WHITE, TFT_BLACK);
+    canvas_.drawString(info.helpButton ? "2 s help, 4 s sleep" : "4 s to sleep", cx, cy + 20);
+  }
+}
+
 // The panel's brightness each frame: full while strobing to be found, dimmed
 // by the battery saver when low, otherwise as set. Warns once at 10%.
 void App::runPower() {
@@ -1294,16 +1353,37 @@ void App::update() {
 #ifndef TOTEM_VISUALIZERS_ONLY
   // Both buttons held together: the help button. Neither counts on its own
   // until both are let go.
+  // Update 61 (from the Kids Puck): with "Top buttons sleep" on, help
+  // counts when they are let go between 2 and 4 s, and past 4 s letting go
+  // puts the watch to sleep (not while locked, nor in the first 15 s, nor
+  // before both have been up once since it started, so the press that woke
+  // it can't turn it off again).
+  if (!input.buttonA && !input.buttonB) bothUpSinceStart_ = true;
+  const bool canSleep = party_.info().topButtonsSleep && !party_.info().locked && bothUpSinceStart_ &&
+                        now > kNoOffBeforeMs;
   if (input.buttonA && input.buttonB) {
     buttonA_.reset();
     buttonB_.reset();
     a = b = fx::ButtonEvent::None;
     bothFor_ += dt;
-    if (bothFor_ >= kHelpHold && !helpToggled_ && party_.info().helpButton) {
+    bothCanSleep_ = canSleep;
+    if (!canSleep && bothFor_ >= kHelpHold && !helpToggled_ && party_.info().helpButton) {
       helpToggled_ = true;
       party_.toggleHelp();
     }
+    if (canSleep && bothFor_ >= kOffHold && !offHeld_) {
+      offHeld_ = true;
+      platform::logf("both top buttons held: going to sleep when let go");
+    }
   } else {
+    if (bothFor_ > 0.0f && !input.buttonA && !input.buttonB) {
+      if (offHeld_) {
+        sleepNow_ = true;
+      } else if (bothCanSleep_ && bothFor_ >= kHelpHold && !helpToggled_ && party_.info().helpButton) {
+        party_.toggleHelp();
+      }
+    }
+    if (!input.buttonA && !input.buttonB) offHeld_ = false;
     bothFor_ = 0.0f;
     helpToggled_ = false;
   }
@@ -1507,8 +1587,19 @@ void App::update() {
       break;
     }
   }
+#ifndef TOTEM_VISUALIZERS_ONLY
+  drawTopButtonHold();
+#endif
   platform::present(canvas_);
   ++frame_;
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (sleepNow_) {
+    sleepNow_ = false;
+    platform::saveSetting(kOffByKey, 1);
+    platform::logf("asleep until a top button");
+    platform::sleepUntilTopButton();
+  }
+#endif
 
   const uint32_t spent = platform::millis() - now;
   logSpeed(now, spent);

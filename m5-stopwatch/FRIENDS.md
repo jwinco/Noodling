@@ -86,8 +86,9 @@ It starts on the **clock**. Tap it, or press a button, for the menu.
   (the battery, fast charge, turn off), **Connections** (Bluetooth,
   Wi-Fi), **Gizmoth**, **Extras** and **System checks**. Each feature's
   on/off switch is on its topic's page. Hold A to go back.
-- **Hold A and B together for 2 seconds, anywhere, to ask your crew for
-  help.** Do it again to cancel.
+- **Hold A and B together for 2 seconds and let go, anywhere, to ask your
+  crew for help.** Do it again to cancel. Hold them **4 seconds** and let go
+  to put the watch to sleep; a press of either top button wakes it.
 - The phone remote can switch patterns too, and pick one from a list.
 
 The menu groups everything: Holiday, Santa Rampage, Beat Shows, Just for
@@ -172,7 +173,7 @@ radio hears ("Heard nothing" means the radios aren't reaching each other;
   Meet at camp, On my way, Need water, Leaving soon, Come dance!, Love you,
   Bathroom run) to one friend or everyone. Tap the top for who, the arrows
   for what, then SEND.
-- **Help:** hold **A and B together** for 2 seconds. Every crew watch in
+- **Help:** hold **A and B together** for 2 seconds and let go. Every crew watch in
   range shows "(your name) NEEDS HELP" and how close you are, even on Silent,
   until you hold A and B again. Open **Find** to walk toward someone who
   needs help.

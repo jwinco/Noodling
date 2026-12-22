@@ -48,10 +48,11 @@ constexpr const char* kDeepBassKey = "deepBass";
 constexpr const char* kKeepTimeKey = "keepTime";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
-                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort", "fDJ", "fName", "fFast"};
+                                        "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort", "fDJ", "fName", "fFast",
+                                        "fTopOff"};
 // Party mode, the accessory port's power and fast charge start off.
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0};
-constexpr int kFeatureCount = 19;
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1};
+constexpr int kFeatureCount = 20;
 // The battery timer's save line (update 53), written only when a run starts or ends.
 constexpr char kBatteryRunKey[] = "battRun";
 static_assert(sizeof(kFeatureKeys) / sizeof(kFeatureKeys[0]) == kFeatureCount, "one key per feature");
@@ -304,6 +305,7 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::DjBooth: info_.djBooth = on; break;
     case Feature::NameOnClock: info_.nameOnClock = on; break;
     case Feature::FastCharge: info_.fastCharge = on; break;  // Party::update applies it
+    case Feature::TopButtonsSleep: info_.topButtonsSleep = on; break;  // update 61, App reads it
     case Feature::PortPower:
       // Update 53: nothing uses the accessory port yet, so its 5 V stays off
       // unless switched on in Features (the boost behind it costs battery).
@@ -1115,7 +1117,7 @@ void Party::obey(const fx::Command& c, const char* name) {
     case fx::CommandType::TouchReset:
       // Update 56: undo the Settings Touch check's fix from the phone.
       touchfix::reset();
-      phoneAlert("Touch fix undone");
+      phoneAlert("Touch fix undone: back to the built-in fix");
       break;
     case fx::CommandType::Unlock:
       if (info_.locked) {

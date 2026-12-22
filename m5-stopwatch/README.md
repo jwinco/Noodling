@@ -392,7 +392,7 @@ ChatGPT's painting brought to life by Claude (83).
 | The clock | Opens the menu | Opens the menu | Brightness | **Flashlight** (can be switched off in Settings, Extras) |
 | A menu | Opens that row (or drag to scroll) | Moves down or up | Opens the highlighted row | Back |
 | An app or light show | Goes to the app (some react to touch) | Next or previous in its group | Brightness | Back to its menu |
-| Anywhere | | | Hold **A and B together** for 2 seconds: **ask the crew for help** (again to cancel) | |
+| Anywhere | | | Hold **A and B together**, let go after 2 seconds: **ask the crew for help** (again to cancel). Let go after 4 seconds: **sleep**, and a top button wakes it (update 61) | |
 
 Holding A from the home menu goes back to the clock. The watch starts on the
 clock; Settings can make it start on the last app instead.
@@ -436,7 +436,7 @@ saved as and the phone commands didn't change.
 | Sound and beat | Beat sensitivity, Deep bass mic, Keep time, Pet sounds, Meditation bell (Molly's edition), Ear warnings |
 | Crew | Silent, Crew sync, Crew messages, Swarm cues, Follow the leader, DJ booth, Rampage cues (Seasonal cues in TAP), New Year countdown |
 | Safety | Help button, Fall alert, Lost screen, Lost lock, Party mode auto-lock, Water reminder |
-| Battery and power | Battery, Battery saver, Fast charge, Port power, Turn off |
+| Battery and power | Battery, Battery saver, Fast charge, Port power, Top buttons sleep, Turn off |
 | Connections | Bluetooth, Wi-Fi |
 | Gizmoth | Stage, Fill up, New egg |
 | Extras | Easter eggs, Flashlight shortcut, Mistletoe, Spicy dares |
@@ -455,9 +455,9 @@ The rows that aren't on/off switches:
 | Bluetooth | On so the phone page can connect; off saves battery. Shows whether a phone is connected. |
 | Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
 | Battery | How full, and whether it's charging (also always in the top row). Since update 53 it times each run: "2h 40m off charger" while running, and while charging how long the last full run lasted. A run that started before the watch was turned on shows as "on for". |
-| **Touch check** | Update 56 (from the Kids Puck): tap five dots as they appear and the watch works out how far off its touch is and fixes it, says which dot was furthest off, then shows four bubbles where Gizmoth's buttons are to try it, with again and undo. The phone command `touchreset` undoes it. [Preview](previews/totem-os/132-touch-check.gif) |
+| **Touch check** | Update 56 (from the Kids Puck): tap five dots as they appear and the watch works out how far off its touch is and fixes it, says which dot was furthest off, then shows four bubbles where Gizmoth's buttons are to try it, with again and undo. The phone command `touchreset` undoes it. Since update 61 every watch starts with a built-in fix, the average of two of the owner's watches, and "undo" goes back to that. [Preview](previews/totem-os/132-touch-check.gif) |
 | About | Party Puck, on Justin Belcher's Stopwatch |
-| Turn off | Tap twice to turn the watch off |
+| Turn off | Tap twice to turn the watch off (a true power-off: the power button starts it again) |
 
 **Beat** (Settings, Sound and beat, since update 39), for when the lights miss kicks or
 flash on the wrong things. Try one change at a time during a song.
@@ -501,6 +501,7 @@ are remembered when the watch turns off.
 | New Year countdown (Crew) | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
 | Pet sounds (Sound and beat) | Gizmoth stops chirping through the speaker (Silent mode quiets it too) |
 | DJ booth (Crew) | On to start (update 54). Off, the DJ's phone can't switch your show or steer the DJ shows. Not in TAP |
+| Top buttons sleep (Battery and power) | On to start (update 61, from the Kids Puck). Holding both top buttons 4 seconds and letting go puts the watch in its deepest sleep; either top button wakes it. Not while locked or in the first 15 seconds. Off, holding both only asks for help, at 2 seconds as before. Sleep battery use unmeasured. [Preview](previews/totem-os/61-top-buttons-sleep.gif) |
 | Port power (Battery and power) | Off to start (update 53). On powers the accessory (Grove) port on the side for an add-on such as a light; it uses battery. Off, the watch switches the port's power off at start, since nothing uses it yet |
 | Name on clock (Screen) | On to start (update 56). Off, the clock doesn't show the watch's name under the battery |
 | Easter eggs (Extras) | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
@@ -553,7 +554,8 @@ through bodies and pockets.
 | 39 | [If Lost](previews/totem-os/lost.gif) | "If found, please return to": your name, phone, email and camp, typed on the phone page. It also shows by itself if the watch falls off (see the fall alert and Lost screen in Settings, Safety), and locks there if you set an unlock code (the lost lock). Not beat-reactive: it should be easy to read. |
 | 31 | [Crew](previews/party-tools/31-crew.gif) | **Find my crew**: a radar showing friends' names, closer to the middle the closer they are (it can tell how near, not which way). Tap **Call crew** at the top and every crew watch flashes "(your name) is looking for the crew!" Tap **Sync** at the bottom to turn **crew sync** on: then when anyone changes pattern, every crew watch with sync on changes too. The rings pulse on the beat. |
 
-**Help button**: hold A and B together for two seconds, anywhere. Every
+**Help button**: hold A and B together for two seconds, anywhere, and let go
+(since update 61; past four seconds it sleeps instead). Every
 crew watch in range shows "(your name) NEEDS HELP" with how close you are,
 again every 20 seconds and even on Silent, until you hold A and B again; a
 red ring shows on your own watch while it's on. Open **Find** to walk

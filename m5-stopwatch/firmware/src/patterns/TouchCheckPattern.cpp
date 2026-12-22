@@ -141,7 +141,7 @@ void TouchCheckPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     if (std::fabs(px - x) < R * 0.3f && std::fabs(py - y) < R * 0.15f) {
       if (i == 1) {
         touchfix::reset();
-        std::snprintf(result_, sizeof(result_), "Back to no fix");
+        std::snprintf(result_, sizeof(result_), "Back to the built-in fix");
         detail_[0] = '\0';
         fixed_ = false;
       } else {

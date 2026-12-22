@@ -59,15 +59,28 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <p class="sub">For the M5Stack StopWatch. Built on Justin Belcher's open-source Stopwatch firmware
   (github.com/jkbelcher/Stopwatch). Free to install, free to change.</p>
   <p class="sub" style="margin-top:10px;color:#9ff0ff"><b>To turn it off: double-click the power button.</b> Don't hold it:
-  holding it makes the green light blink (download mode) and the battery keeps draining.</p>
-  <p class="sub" style="margin-top:10px;color:#ffb6f0">Update 60 · December 2026</p>
+  holding it makes the green light blink (download mode) and the battery keeps draining. To sleep instead: hold both
+  top buttons for 4 seconds and let go; a top button wakes it.</p>
+  <p class="sub" style="margin-top:10px;color:#ffb6f0">Update 61 · December 2026</p>
 </div>
 
 <!-- what's new -->
 <div class="page">
-  <h2>What's new in update 60</h2>
+  <h2>What's new in update 61</h2>
   <p class="small">Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder);
   every past copy of this guide and the Windows simulators are on its <b>Releases</b> page.</p>
+  <h3>Update 61: top buttons to sleep, a built-in touch fix, why it restarted</h3>
+  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
+    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/top-buttons.png" style="width:100%"><div class="cap">Hold A and B</div></div>
+    <p class="small" style="margin:0">Three things first tried on the kids' watches. <b>Hold both top buttons for 4 seconds and let go</b>:
+    the watch goes to sleep, and a press of either top button wakes it, so you don't need the power button under a case.
+    A ring fills round the edge while you hold and says what letting go will do. Help is now asked for when you let go
+    between 2 and 4 seconds. Not while the watch is locked, and not in its first 15 seconds. Turn it off in Settings,
+    Battery and power, <b>Top buttons sleep</b>. How much battery the sleep uses isn't measured yet: for a long time
+    in a drawer, turn it off properly. Every watch now starts with a <b>built-in touch fix</b> (measured on two of our
+    watches), so taps land where you aim without doing the Touch check first. The start screen always says
+    <b>why it last restarted</b>, and how it was turned off last time.</p>
+  </div>
   <h3>Update 60: Settings sorted into pages</h3>
   <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
     <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/settings.png" style="width:100%"><div class="cap">Settings</div></div>
@@ -87,18 +100,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   watch is plugged in and under 80%, it charges at 425 mA, more than twice the normal 185 mA, so a top-up before you go
   out takes about half as long. Above 80% it slows back down, and the screen dims while it fast charges, both to keep the
   battery cool. Charging every night? Leave it off: the normal rate is gentlest on the battery.</p>
-  <h3>Update 57: the Turntable, and the DJ controls more shows</h3>
-  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.25in;text-align:center"><img class="watch" src="img/turntable.png" style="width:100%"><div class="cap">Turntable</div></div>
-    <p class="small" style="margin:0"><b>Turntable</b>, in Light Shows, DJ Booth: a DJ's deck from above, the record turning
-    at a steady 33 1/3, its label reading DJ, strobe dots round the platter and the tone arm working inward. The grooves
-    already played glow with the music and every kick sends a ring of light out from the needle. Three scenes: black vinyl,
-    see-through coloured vinyl lit by the bass, mids and highs, and a CD deck's jog wheel showing the tempo.
-    <b>The DJ booth</b> card on the phone page now opens Turntable, all nine of Celeste's piggy shows and fourteen party
-    picks (Snow Globe Rave, Ho Ho Ho's, Leg Lamp, Mirror Ball, Devin's Fun Meter and more), and <b>DROP</b>, <b>Strobe</b>,
-    <b>Breakdown</b> and the colours now work on <b>every</b> show, not only the DJ shows.</p>
-  </div>
-  <div class="foot"><span>Party Puck</span><span>2</span></div>
+<div class="foot"><span>Party Puck</span><span>2</span></div>
 </div>
 
 <!-- 2 what it is -->
@@ -120,7 +122,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <div><b>Crew radio.</b> Watches talk directly to each other, no phone signal or Wi-Fi needed.</div>
     <div><b>Find your friends.</b> A radar and a hotter / colder finder, plus SHOUT to make their watch strobe.</div>
     <div><b>Messages.</b> Ten ready-made messages to one friend or the whole crew.</div>
-    <div><b>Help button.</b> Hold both buttons for 2 seconds: every crew watch shows you need help.</div>
+    <div><b>Help button.</b> Hold both buttons for 2 seconds and let go: every crew watch shows you need help.</div>
     <div><b>Lost and found.</b> Notices a fall, tells the crew, then shows who to return it to.</div>
     <div><b>Swarm.</b> Every crew watch pulses, waves, counts down or glows one colour at once. Follow the leader, fireflies, hot potato, lighters up and more.</div>
     <div><b>Santa Rampage.</b> The bar crawl's route and countdowns, who's missing, North Pole cues, mistletoe, dares, coal and fourteen Christmas light shows.</div>
@@ -319,7 +321,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>The clock</td><td>Opens the menu</td><td>Opens the menu</td><td>Brightness</td><td>Flashlight</td></tr>
     <tr><td>A menu</td><td>Opens that row (drag to scroll)</td><td>Moves down or up</td><td>Opens the row</td><td>Back</td></tr>
     <tr><td>An app or show</td><td>Goes to the app</td><td>Next or previous in its group (in All Light Shows, every show)</td><td>Brightness</td><td>Back to its menu</td></tr>
-    <tr><td>Anywhere</td><td colspan="4"><b>Hold A and B together for 2 seconds to ask your crew for help.</b> Again to cancel.</td></tr>
+    <tr><td>Anywhere</td><td colspan="4"><b>Hold A and B, let go after 2 s: help</b> (again to cancel). <b>After 4 s: sleep</b> (a top button wakes it).</td></tr>
   </table>
   <h3>The menu</h3>
   <table class="tight">
@@ -338,12 +340,8 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td><b>Settings</b></td><td>Always the last row</td></tr>
   </table>
   <h3>Settings</h3>
-  <p class="small"><b>Brightness</b> first, then a page for each topic: <b>Screen</b> (theme, background, clock, name on clock,
-  start with, show in menu), <b>Sound and beat</b> (how easily the lights hit the kick, pet sounds, ear warnings),
-  <b>Crew</b> (Silent and the crew switches), <b>Safety</b> (help, falls, lost, lock, water), <b>Battery and power</b>
-  (battery, saver, fast charge, port power, <b>Turn off</b>), <b>Connections</b> (Bluetooth, Wi-Fi), <b>Gizmoth</b>,
-  <b>Extras</b> (Easter eggs, flashlight shortcut, mistletoe, dares) and <b>System checks</b> (Touch check, About).
-  Every row is listed under <b>Settings, every row</b>, further on.</p>
+  <p class="small"><b>Brightness</b>, then a page per topic (Screen, Sound and beat, Crew, Safety, Battery and power,
+  Connections, Gizmoth, Extras, System checks). Every row: <b>Settings, every row</b>, further on.</p>
   <div class="foot"><span>Party Puck</span><span>10</span></div>
 </div>
 
@@ -396,7 +394,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     Leaving soon, Come dance!, Love you, Bathroom run. Tap the top for who, the arrows for what, then SEND. Incoming
     messages pop up on any screen. Meet-up spots typed on the phone page go to the whole crew.</div></div>
   <div class="feat"><img class="watch" src="img/help.png"><div><h3>Help button</h3>
-    Hold <b>A and B together</b> for 2 seconds. Every crew watch in range shows "(your name) NEEDS HELP" with how close you
+    Hold <b>A and B together</b> for 2 seconds and let go (past 4 seconds it sleeps instead). Every crew watch in range shows "(your name) NEEDS HELP" with how close you
     are, every 20 seconds and even on Silent, until you hold A and B again. Your own watch shows a red ring while it's on.</div></div>
   <div class="foot"><span>Party Puck</span><span>12</span></div>
 </div>
@@ -494,6 +492,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Spicy dares</td><td>Naughty Dares deals only the mild deck (Extras)</td></tr>
     <tr><td>New Year countdown</td><td>Midnight no longer takes over your screen (Crew)</td></tr>
     <tr><td>Pet sounds</td><td>Gizmoth stops chirping (Sound and beat)</td></tr>
+    <tr><td>Top buttons sleep</td><td>Holding A and B no longer puts it to sleep; help comes at 2 s while held (Battery and power)</td></tr>
     <tr><td>Port power</td><td>(Off to start.) On powers the side port for an add-on (Battery and power)</td></tr>
     <tr><td>DJ booth</td><td>The DJ's phone can no longer switch or steer your show (Crew)</td></tr>
     <tr><td>Easter eggs</td><td>No secret code, fortunes, upside-down clock, 11:11, 14:14, burn night, hot dogs (Extras)</td></tr>
@@ -791,11 +790,11 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Sound and beat</td><td>Beat sensitivity 1 to 5 (3 is normal) · Deep bass mic · Keep time · Pet sounds · Ear warnings</td></tr>
     <tr><td>Crew</td><td>Silent (no pop-ups or cues) · crew sync · crew messages · swarm cues · follow the leader · DJ booth · Rampage cues · New Year</td></tr>
     <tr><td>Safety</td><td>Help button · fall alert · lost screen · lost lock · party mode auto-lock · water reminder</td></tr>
-    <tr><td>Battery and power</td><td>Battery (level, and how long each run lasts) · saver · fast charge · port power · Turn off (tap twice)</td></tr>
+    <tr><td>Battery and power</td><td>Battery (level, and how long each run lasts) · saver · fast charge · port power · top buttons sleep · Turn off (tap twice)</td></tr>
     <tr><td>Connections</td><td>Bluetooth (shows the name your phone lists) · Wi-Fi (only Boise Arrivals uses it)</td></tr>
     <tr><td>Gizmoth</td><td>Its stage (tap for the next), fill up all its needs, or a new egg (tap twice)</td></tr>
     <tr><td>Extras</td><td>Easter eggs · flashlight shortcut · mistletoe · spicy dares</td></tr>
-    <tr><td>System checks</td><td>Touch check (tap five dots to fix where taps land) · About</td></tr>
+    <tr><td>System checks</td><td>Touch check (tap five dots to fix where taps land; every watch starts with a built-in fix) · About</td></tr>
   </table>
   <div class="foot"><span>Party Puck</span><span>26</span></div>
 </div>
@@ -809,7 +808,8 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Press B / press A</td><td>Down or up in a menu, next or previous show in a group</td></tr>
     <tr><td>Hold B</td><td>Brightness (or opens a row in a menu)</td></tr>
     <tr><td>Hold A</td><td>Back; on the clock, the Flashlight</td></tr>
-    <tr><td>Hold A and B for 2 seconds</td><td>Ask your crew for help. Do it again to cancel</td></tr>
+    <tr><td>Hold A and B for 2 seconds, let go</td><td>Ask your crew for help. Do it again to cancel</td></tr>
+    <tr><td>Hold A and B for 4 seconds, let go</td><td>Sleep; a top button wakes it (Top buttons sleep, in Battery and power)</td></tr>
     <tr><td>Shake</td><td>A fortune on the clock, snow in Tumble, scatters the Bees, gutters the Lighter, throws the Hot Potato</td></tr>
     <tr><td>Tilt</td><td>Rolls the marble in Marble Maze, bends the Lighter's flame, drifts the Bees</td></tr>
     <tr><td>Turn it upside down</td><td>The clock flips so you can read it</td></tr>

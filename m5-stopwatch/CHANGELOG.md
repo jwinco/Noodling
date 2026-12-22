@@ -15,6 +15,67 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 61 - 22 December 2026: top buttons to sleep, a built-in touch fix, why it restarted
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-61/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-61/TAP-Guide.pdf)
+
+Items 1 to 3 from the Kids Puck's list for the Party Puck, which the owner
+said yes to, copied from the Kids Puck (its updates 13 to 18 and 25). In
+every full build (B14, Molly's and TAP); the built-in touch fix and "Last
+restart" are in the visualizers build too.
+
+**New**
+- **Top buttons to sleep.** Hold both top buttons for 4 seconds and let
+  go: the watch goes into its deepest sleep, and a press of either top
+  button wakes it (it then starts afresh, with the welcome). So it can be
+  put away without reaching the power button. A ring fills round the
+  edge while you hold, grey, then orange ("Let go: call for help"), then
+  blue ("Let go to sleep"). Never while the watch is locked, in its first
+  15 seconds, or before both buttons have been let go once since it
+  started (so the press that woke it can't send it back to sleep).
+  Before sleeping it turns off the screen, speaker, microphone, motion
+  sensor, accessory port and the power chip's green light. How much
+  battery the sleep uses is unmeasured; Settings, Turn off and the power
+  button are still a true power-off.
+- **Top buttons sleep** switch (Settings, Battery and power; on to start,
+  saved as "fTopOff"). Off, holding both buttons only asks for help, at 2
+  seconds while held, as before.
+- **Built-in touch fix.** Every watch starts with a touch correction
+  measured on two of the owner's watches (the average of their Touch
+  checks), so taps land where you aim before any Touch check is done. A
+  watch's own Touch check still replaces it, and "undo" (on the watch or
+  the phone page's "Undo the touch fix") goes back to the built-in fix,
+  not to none. On the watch only; the simulator's mouse needs no fix.
+- **Why it last restarted**, always on the welcome screen ("Last restart:
+  power on", "woke from sleep", "crash"...; orange when it was trouble),
+  and **how it was turned off** last time ("Last time: turned off by both
+  top buttons" or "by Settings"), shown once.
+- Simulator: `STOPWATCH_PRESS` takes `AB<seconds>` (for example `AB5.5`)
+  for a longer hold of both buttons, `STOPWATCH_RESET=<text>` pretends a
+  restart reason, and `STOPWATCH_SETTING_<key>=<n>` a saved setting.
+
+**Changed**
+- **Help** (holding A and B) is asked for when you let go between 2 and 4
+  seconds, while Top buttons sleep is on (it was the moment 2 seconds
+  passed). With the switch off, locked, or in the first 15 seconds, it
+  still comes at 2 seconds while held.
+- Settings, System checks, **Touch check** says "Built-in fix" or "Own
+  fix"; the Touch check's undo says "Back to the built-in fix".
+- The welcome screen shows its last four lines (was three).
+- Battery and power's description: "Saver, fast charge, sleep, off".
+- Guide: page 2 for update 61 (update 57 moved off it), the cover says
+  how to sleep, and the help wording, button tables, switch table and
+  every-row page now include the 4 second hold.
+- Docs: README (buttons, Settings, switch table, Touch check), FRIENDS.md
+  and the phone page's Touch card.
+
+**Fixed**
+- Guide page 10 ("Using the watch") ran a line past the bottom of the page
+  since update 60; its Settings paragraph is shorter now.
+
+---
+
 ## Update 60 - 22 December 2026: Settings sorted into pages
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-60/Party-Puck-Guide.pdf)

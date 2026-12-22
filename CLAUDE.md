@@ -242,7 +242,7 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   code B B A A B A on the clock or in the menus). The crew message is
   version 3 (`fx/crew.h`): help, lost, fun level, and counters for falls,
   shouts, notes, meet-ups and swarm cues; `Crew::nextEvent` reports them and
-  `Party::hearCrew` pops them up. Holding A and B together for 2 s is the
+  `Party::hearCrew` pops them up. Holding A and B together for 2 s (let go before 4 s since update 61) is the
   help button (`App::update`). The fall detector and Bounce counter are
   `fx/fall.h` and `fx/bounce.h`; timers `fx/timers.h`; sun, moon, birthdays,
   burn night and the secret code `fx/sky.h`. Apps that read B/A themselves
@@ -410,7 +410,15 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `App::update`, `os::Touches` 48 px wobble and long press as a tap
   (`longPressIsTap = false` in apps that use holds; set it in any new one),
   menu drags 20 px, Gizmoth's buttons reach 0.32 R off the pet, and
-  Settings, Touch check (132, crew 36; phone `touchreset`). Ear Guard's
+  Settings, Touch check (132, crew 36; phone `touchreset`). **Update 61** (Kids
+  Puck again): `touchfix::baseline()` (the owner's two watches averaged,
+  watch only; `reset()` returns to it), both top buttons held 4 s then let
+  go sleep the watch (`platform::sleepUntilTopButton`, EXT1 wake on GPIO 2
+  and 1, switch "Top buttons sleep" `fTopOff`; help now on release between
+  2 and 4 s; not locked, not in the first 15 s), and the welcome always
+  shows "Last restart" and "Last time: turned off by" ("offBy").
+  Simulator: `AB<seconds>` in `STOPWATCH_PRESS`, `STOPWATCH_RESET`,
+  `STOPWATCH_SETTING_<key>`. Ear Guard's
   default calibration is 98, measured by the owner against a phone meter.
 - **Update 57** (the owner): Turntable (133, `dj/TurntablePattern`, a
   `DjShow` with 3 scenes: vinyl, coloured vinyl, CDJ jog; DJ Booth and
@@ -752,3 +760,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-19 | Fast charge switch (update 58); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
 | 2026-12-22 | Phone answers sent whole, from the Kids Puck (update 59); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
 | 2026-12-22 | Settings sorted into pages, from the Kids Puck (update 60); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
+| 2026-12-22 | Top buttons to sleep, built-in touch fix, last restart, from the Kids Puck (update 61); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.1% |

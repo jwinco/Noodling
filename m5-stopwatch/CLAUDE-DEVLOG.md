@@ -3,6 +3,22 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-22 (update 61)
+- The Kids Puck learned (its update 15) that going back to sleep at
+  waking unless both buttons were held could loop if the pins read
+  differently asleep; a looping watch is the worst outcome, so a top
+  button simply wakes and starts it, and `bothUpSinceStart_` plus the
+  15 s guard stop the waking press from sleeping it again.
+- Help used to fire the moment 2 s passed. With a 4 s sleep on the same
+  buttons it has to wait for the let-go, or every sleep would also call
+  the crew. The ring says which one letting go will do.
+- Simulator screenshots ignore saved settings, so the welcome's "Last
+  time" line needed `STOPWATCH_SETTING_offBy=1` (copied from the Kids
+  Puck) and `STOPWATCH_RESET` to show.
+- Guide page 10 had run a line over since update 60 without anyone
+  noticing: check every page's footer number in `pdftotext` output, not
+  just page 2.
+
 ## 2026-12-22 (update 60)
 - Molly's Features page had 24 switches, `MenuScreen::kMaxItems`: no room
   for another. The Kids Puck had already grouped its Settings by topic
