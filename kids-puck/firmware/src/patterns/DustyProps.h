@@ -27,7 +27,11 @@ constexpr int kPawsFoods = 3;
 // (Bjorn's choice: "cat food, treats and water").
 constexpr int kLadyFood0 = kPawsFood0 + kPawsFoods;
 constexpr int kLadyFoods = 2;
-constexpr int kAllFoods = kFoods + kPawsFoods + kLadyFoods;
+// Update 21: Timber's: a bowl of dog food, a bone biscuit and a carrot
+// (TIMBER.md: "dog food, snacks, and carrots").
+constexpr int kTimberFood0 = kLadyFood0 + kLadyFoods;
+constexpr int kTimberFoods = 3;
+constexpr int kAllFoods = kFoods + kPawsFoods + kLadyFoods + kTimberFoods;
 
 // Food `id`, `r` across from the middle at (x, y), turned `angle` radians,
 // with `bites` (0 to 3) bitten out of its top; 3 bites leave nothing.

@@ -33,6 +33,7 @@ namespace fx {
 constexpr uint8_t kPetKindDusty = 0;
 constexpr uint8_t kPetKindPaws = 1;  // Kids Puck update 16: Artemis's cat with crow wings
 constexpr uint8_t kPetKindLady = 2;  // Kids Puck update 20: Bjorn's orange house cat
+constexpr uint8_t kPetKindTimber = 3;  // Kids Puck update 21: the family's dog Timber
 constexpr int kPetCareKinds = 4;  // food, water, play, a pat
 constexpr int kPetStickers = 4;   // heart, star, flower, rainbow
 // Kids Puck update 17: playing together during a visit, started from either

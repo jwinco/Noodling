@@ -20,67 +20,61 @@ namespace {
 // Her poses. The kitten has fewer pictures, so some share one.
 enum LadyPose : int {
   kLSit, kLEat, kLDrink, kLPurr, kLYawn, kLAsk, kLGroom, kLLeap, kLPounce, kLCatch, kLBatL, kLBatR, kLMeow,
-  kLStretch, kLRest, kLWalk, kLCount
+  kLStretch, kLRest, kLWalk, kLKiss, kLNibble, kLCurl, kLRub, kLCount
 };
 
+// Since update 21 she is drawn from the owner's stylized pictures, ten of
+// them; what has no picture of its own yet uses the nearest one, moved.
 const lady::Sprite& ladySprite(int pose, bool kitten) {
   if (kitten) {
     switch (pose) {
-      case kLEat:
-      case kLDrink: return lady::kKDrink;
-      case kLPurr:
-      case kLAsk:
-      case kLGroom:
-      case kLMeow: return lady::kKKiss;
-      case kLYawn: return lady::kKSleep;
-      case kLLeap:
-      case kLCatch: return lady::kKHop;
-      case kLPounce:
-      case kLBatL:
-      case kLBatR: return lady::kKYarn;
-      case kLStretch:
+      case kLYawn:
       case kLRest:
-      case kLWalk: return lady::kKWalk;
+      case kLCurl: return lady::kKBedSleep;  // curled on her blanket
       default: return lady::kKitten;
     }
   }
   switch (pose) {
-    case kLEat: return lady::kEat;
-    case kLDrink: return lady::kDrink;
-    case kLPurr: return lady::kPurr;
-    case kLYawn: return lady::kYawn;
-    case kLAsk: return lady::kAsk;
-    case kLGroom: return lady::kGroom;
-    case kLLeap: return lady::kLeap;
-    case kLPounce: return lady::kPounce;
-    case kLCatch: return lady::kCatch;
-    case kLBatL: return lady::kBatL;
-    case kLBatR: return lady::kBatR;
-    case kLMeow: return lady::kMeow;
-    case kLStretch: return lady::kStretch;
-    case kLRest: return lady::kRest;
-    case kLWalk: return lady::kYoung;
-    default: return lady::kAdult;
+    case kLPurr:
+    case kLRub:
+    case kLWalk: return lady::kRub;
+    case kLAsk:
+    case kLCatch:
+    case kLMeow:
+    case kLKiss: return lady::kKiss;
+    case kLLeap:
+    case kLPounce:
+    case kLBatL:
+    case kLBatR:
+    case kLStretch: return lady::kYoung;  // crouched, ready to spring
+    case kLNibble: return lady::kNibble;
+    case kLRest:
+    case kLCurl: return lady::kCurl;
+    default: return lady::kAdult;  // sitting (eating, drinking, grooming: the rig moves)
   }
 }
 
-// Where a pose's own dish sits, as a share of its picture (eating, drinking).
+// Where a pose's own food sits, as a share of its picture: the treat in
+// her paw. Her food and water now go to her mouth, like Paws's.
 bool ladyDish(int pose, bool kitten, float* u, float* v) {
-  if (pose != kLEat && pose != kLDrink) return false;
-  *u = kitten ? 0.24f : 0.2f, *v = kitten ? 0.88f : 0.92f;
-  return true;
+  if (pose == kLNibble && !kitten) {
+    *u = 0.66f, *v = 0.43f;
+    return true;
+  }
+  return false;
 }
 
 }  // namespace
 
 // What she's doing now, as a pose.
 int DustyPattern::ladyPoseNow() const {
-  if (critter.asleep) return kLSit;
+  if (critter.asleep) return kLCurl;  // a nap, curled up (bedtime has its own)
   switch (prop_) {
     case Prop::Food:
-      // Cat food from her bowl; a treat she asks for, paw up, then chews.
+      // Cat food from her bowl; a treat she asks for, paw up, then nibbles
+      // from her paw.
       if (propFood_ == dustyprops::kLadyFood0) return kLEat;
-      return propT_ < 0.8f ? kLAsk : kLSit;
+      return propT_ < 0.8f ? kLAsk : kLNibble;
     case Prop::Glass:
     case Prop::Bottle: return kLDrink;
     default: break;
@@ -90,7 +84,7 @@ int DustyPattern::ladyPoseNow() const {
     return kTricks[actWhich_ % 4];
   }
   if (play_ >= 0) {
-    static constexpr int kPlays[fx::kPetPlays] = {kLPurr, kLCatch, kLLeap, kLBatL};
+    static constexpr int kPlays[fx::kPetPlays] = {kLKiss, kLCatch, kLLeap, kLBatL};
     return kPlays[play_ % fx::kPetPlays];
   }
   if (act_ != Act::None) return kLSit;
@@ -106,10 +100,10 @@ int DustyPattern::ladyPoseNow() const {
     return kDance[static_cast<int>(std::floor(danceT_ / kPi)) & 3];
   }
   if (reaction_ > 0.0f && last_ == fx::CritterReaction::Giggle) return kLMeow;
-  if (happy_ > 0.35f) return kLPurr;
-  if (greet_ > 0.0f) return kLMeow;
+  if (happy_ > 0.35f) return kLRub;   // stroked: she rubs her cheek on you
+  if (greet_ > 0.0f) return kLKiss;   // hello with a kitty kiss
   if (doze_ > 0.5f) return std::fmod(time_, 9.0f) < 2.2f ? kLYawn : kLSit;
-  if (ladyIdle_ >= 0) return ladyIdle_;
+  if (spIdle_ >= 0) return spIdle_;
   return kLSit;
 }
 
@@ -131,28 +125,28 @@ void DustyPattern::drawLady(M5Canvas& c, float x, float y, float rb, float pulse
   // Pose changes, and now and then something to do on her own: grooming,
   // a stretch, a look about, a meow.
   if (!drawingGuest_) {
-    if (ladyIdle_ >= 0) {
-      ladyIdleT_ += dt_;
-      if (ladyIdleT_ > 3.2f) ladyIdle_ = -1;
-    } else if (time_ > ladyIdleAt_ && !music_ && act_ == Act::None && prop_ == Prop::None && !asleep) {
+    if (spIdle_ >= 0) {
+      spIdleT_ += dt_;
+      if (spIdleT_ > 3.2f) spIdle_ = -1;
+    } else if (time_ > spIdleAt_ && !music_ && act_ == Act::None && prop_ == Prop::None && !asleep) {
       static constexpr int kIdles[4] = {kLGroom, kLStretch, kLRest, kLGroom};
       const uint32_t h = hash(static_cast<uint32_t>(time_ * 10.0f) + critter.seed);
-      ladyIdle_ = kIdles[h % 4], ladyIdleT_ = 0.0f;
-      ladyIdleAt_ = time_ + 14.0f + (h >> 8) % 10;
+      spIdle_ = kIdles[h % 4], spIdleT_ = 0.0f;
+      spIdleAt_ = time_ + 14.0f + (h >> 8) % 10;
     }
     const int want = ladyPoseNow();
-    if (want != ladyPose_) {
-      ladyFrom_ = ladyFade_ >= 0.5f ? ladyPose_ : ladyFrom_;
-      ladyPose_ = want, ladyFade_ = 0.0f;
+    if (want != spPose_) {
+      spFrom_ = spFade_ >= 0.5f ? spPose_ : spFrom_;
+      spPose_ = want, spFade_ = 0.0f;
     }
-    ladyFade_ = clamp01(ladyFade_ + dt_ / 0.2f);
+    spFade_ = clamp01(spFade_ + dt_ / 0.2f);
   }
   // A visiting Lady joins in whatever the two pets play together.
-  static constexpr int kGuestPlays[fx::kPetPlays] = {kLPurr, kLCatch, kLLeap, kLBatL};
-  const int guestPose = play_ >= 0 && !asleep ? kGuestPlays[play_ % fx::kPetPlays] : kLSit;
-  const int now = drawingGuest_ ? guestPose : ladyPose_;
-  const int was = drawingGuest_ ? guestPose : ladyFrom_;
-  const float fade = drawingGuest_ ? 1.0f : ladyFade_;
+  static constexpr int kGuestPlays[fx::kPetPlays] = {kLKiss, kLCatch, kLLeap, kLBatL};
+  const int guestPose = asleep ? kLCurl : (play_ >= 0 ? kGuestPlays[play_ % fx::kPetPlays] : kLSit);
+  const int now = drawingGuest_ ? guestPose : spPose_;
+  const int was = drawingGuest_ ? guestPose : spFrom_;
+  const float fade = drawingGuest_ ? 1.0f : spFade_;
 
   // The sitting pose bends like Paws's: head toward what she looks at and
   // bobbing to the beat, ears that twitch, a tail that swishes, a jaw that
@@ -190,16 +184,20 @@ void DustyPattern::drawLady(M5Canvas& c, float x, float y, float rb, float pulse
     float ky = breathe, lift = 0.0f, ang = 0.0f;
     switch (p) {
       case kLLeap: lift = 0.25f * std::fabs(std::sin(time_ * 4.0f)); ky = 1.0f; break;  // springing about
+      case kLPounce: lift = 0.12f * std::fabs(std::sin(time_ * 5.0f)); ky = 1.0f - 0.03f * std::sin(time_ * 10.0f); break;
       case kLCatch: lift = 0.06f * std::fabs(std::sin(time_ * 6.0f)); break;
       case kLBatL:
       case kLBatR: ang = (p == kLBatL ? -0.05f : 0.05f) * std::sin(time_ * 7.0f); break;
       case kLPurr: ang = 0.03f * std::sin(time_ * 2.0f); break;
+      case kLRub: ang = 0.05f * std::sin(time_ * 3.0f); break;  // rubbing side to side
+      case kLKiss: ky = breathe + 0.02f * std::fabs(std::sin(time_ * 2.5f)); break;
+      case kLCurl: ky = 1.0f + 0.02f * std::sin(time_ * 1.4f); break;
       case kLMeow: ky = breathe + 0.03f * std::fabs(std::sin(time_ * 5.0f)); break;
       case kLGroom: ang = 0.02f * std::sin(time_ * 6.0f); break;
       default: break;
     }
     const float ox = x - k * s.w * 0.5f, oy = feetY - k * ky * s.h - lift * rb;
-    if (p == kLSit) {
+    if (&s == &sit) {
       blitRigged(px, s, rig, ox, oy, k, ky, pose, dim, lo, hi);
     } else {
       blitSprite(px, s, ox, oy, k, ky, ang, s.w * 0.5f, static_cast<float>(s.h), dim, lo, hi);
@@ -207,16 +205,17 @@ void DustyPattern::drawLady(M5Canvas& c, float x, float y, float rb, float pulse
     float u, v;
     if (ladyDish(p, kitten, &u, &v)) dish = true, dishX = ox + k * u * s.w, dishY = oy + k * ky * v * s.h;
   };
-  if (fade < 1.0f && was != now) {
+  if (fade < 1.0f && &ladySprite(was, kitten) != &ladySprite(now, kitten)) {
     drawPose(was, 0.0f, 1.0f - fade);
     drawPose(now, 1.0f - fade, 1.01f);
   } else {
     drawPose(now, 0.0f, 2.0f);
   }
-  if (!drawingGuest_) ladyBowl_ = dish && fade > 0.3f, ladyBowlX_ = dishX, ladyBowlY_ = dishY;
+  if (!drawingGuest_) spDish_ = dish && fade > 0.3f, spDishX_ = dishX, spDishY_ = dishY;
 
   // Her mouth, for the food and treats that go to it.
-  if (now == kLSit) {
+  const bool sitting = &ladySprite(now, kitten) == &sit && (fade >= 1.0f || &ladySprite(was, kitten) == &sit);
+  if (sitting) {
     float rx, ry;
     rigPoint(sit, rig, pose, face.mouthX, face.mouthY + pose.jawDY, &rx, &ry);
     mouthX_ = x - k * sit.w * 0.5f + k * rx, mouthY_ = feetY - k * breathe * sit.h + k * breathe * ry;
@@ -225,7 +224,7 @@ void DustyPattern::drawLady(M5Canvas& c, float x, float y, float rb, float pulse
   }
 
   // Eyes on the sitting pose: blinks, happy "^", dozy lids, shut asleep.
-  if (now != kLSit || fade < 1.0f) return;
+  if (!sitting) return;
   const float ox = x - k * sit.w * 0.5f, oy = feetY - k * breathe * sit.h;
   const float blink = blinkT_ >= 0.0f ? std::sin(clamp01(blinkT_ / 0.22f) * kPi) : 0.0f;
   const bool happyEyes = !asleep && (happy_ > 0.35f || giggle);
@@ -275,7 +274,7 @@ void DustyPattern::drawLadyPounce(M5Canvas& c, float x, float y, float size, flo
   const bool kitten = fx::critterStage(critter) == fx::CritterStage::Grub;
   const lady::Sprite& sit = kitten ? lady::kKitten : lady::kAdult;
   const float k = size / sit.h;
-  const int pose = t < 0.35f ? kLPounce : (t < 0.8f ? kLLeap : kLBatL);
+  const int pose = t < 0.35f ? kLPounce : (t < 0.8f ? kLLeap : kLRub);
   const lady::Sprite& s = ladySprite(pose, kitten);
   const float hop = pose == kLLeap ? std::sin(clamp01((t - 0.35f) / 0.45f) * kPi) : 0.0f;
   const float land = t > 0.8f ? std::exp(-(t - 0.8f) * 6.0f) * std::sin((t - 0.8f) * 20.0f) : 0.0f;
@@ -304,28 +303,31 @@ bool DustyPattern::drawLadyBedtime(M5Canvas& c, float cx, float cy, float R, flo
   if (t >= 0.0f && t < kLadyCrouch + kLadyLaunch + kLadyUp) {
     const float k = rb * (kitten ? 2.45f : 2.75f) / (kitten ? lady::kKitten.h : lady::kAdult.h);
     const float feetY = by + rb * 1.4f;
-    const lady::Sprite* s = &lady::kCrouch;
-    float x = bx, y = feetY, ky = 1.0f;
-    if (kitten) s = &lady::kKHop;
+    const lady::Sprite* s = kitten ? &lady::kKitten : &lady::kYoung;  // crouched, then springing
+    float x = bx, y = feetY, ky = 1.0f, spin = -0.1f;
     if (t < kLadyCrouch) {
       ky = 1.0f - 0.08f * ease(t / kLadyCrouch);  // getting ready
     } else if (t < kLadyCrouch + kLadyLaunch) {
       const float f = ease((t - kLadyCrouch) / kLadyLaunch);
-      if (!kitten) s = &lady::kLaunch;
-      x += f * R * 0.25f, y -= f * R * 0.35f;
+      x += f * R * 0.25f, y -= f * R * 0.35f, spin = -0.1f - 0.35f * f;
     } else {
       const float f = ease((t - kLadyCrouch - kLadyLaunch) / kLadyUp);
-      if (!kitten) s = &lady::kApex;
-      x += R * 0.25f + f * R * 0.35f, y -= R * 0.35f + f * R * 1.0f;
+      x += R * 0.25f + f * R * 0.35f, y -= R * 0.35f + f * R * 1.0f, spin = -0.45f;
     }
-    blitSprite(px, *s, x - k * s->w * 0.5f, y - k * ky * s->h, k, ky, -0.1f, s->w * 0.5f,
+    blitSprite(px, *s, x - k * s->w * 0.5f, y - k * ky * s->h, k, ky, spin, s->w * 0.5f,
                static_cast<float>(s->h), 1.0f);
     return true;
   }
   // On the bed: she drops in, a moment on her feet, then curls up asleep.
   const float since = t < 0.0f ? 99.0f : t - (kLadyCrouch + kLadyLaunch + kLadyUp);
   const float in = ease(clamp01(since / kLadyBedIn * 2.0f));
-  const float k = R * 1.35f / lady::kBedSleep.w;
+  // Update 21: the kitten has her own pictures, a hop onto the quilt and a
+  // smaller curl on it.
+  // Since update 21 both ages land on the blanket with the stylized
+  // pictures: the hop onto it, then curled up on it.
+  const lady::Sprite& jumpS = lady::kKBedHop;
+  const lady::Sprite& sleepS = lady::kKBedSleep;
+  const float k = R * (kitten ? 1.05f : 1.35f) / sleepS.w;
   const float breathe = 1.0f + 0.015f * std::sin(time_ * 1.4f) + 0.01f * pulse;
   const float bottom = cy + R * 0.45f;
   const float curl = clamp01((since - kLadyBedIn) / kLadyCurl);
@@ -335,16 +337,16 @@ bool DustyPattern::drawLadyBedtime(M5Canvas& c, float cx, float cy, float R, flo
   };
   const float drop = (1.0f - in) * R * 0.35f;
   if (curl <= 0.0f) {
-    put(lady::kBedJump, 1.0f, drop, 0.0f, 2.0f);
+    put(jumpS, 1.0f, drop, 0.0f, 2.0f);
   } else if (curl < 1.0f) {
-    put(lady::kBedJump, 1.0f, 0.0f, 0.0f, 1.0f - curl);
-    put(lady::kBedSleep, breathe, 0.0f, 1.0f - curl, 1.01f);
+    put(jumpS, 1.0f, 0.0f, 0.0f, 1.0f - curl);
+    put(sleepS, breathe, 0.0f, 1.0f - curl, 1.01f);
   } else {
-    put(lady::kBedSleep, breathe, 0.0f, 0.0f, 2.0f);
+    put(sleepS, breathe, 0.0f, 0.0f, 2.0f);
     for (int i = 0; i < 3; ++i) {
       const float w = std::fmod(time_ * 0.3f + i / 3.0f, 1.0f);
       os::text(c, w < 0.5f ? &fonts::FreeSans9pt7b : &fonts::FreeSans12pt7b, os::hsv(0.6f, 0.3f, 0.9f * (1.0f - w)),
-               "z", cx + R * (0.22f + 0.1f * w), bottom - k * lady::kBedSleep.h * 0.75f - R * 0.25f * w);
+               "z", cx + R * (0.22f + 0.1f * w), bottom - k * sleepS.h * 0.75f - R * 0.25f * w);
     }
   }
   return true;

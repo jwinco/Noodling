@@ -82,7 +82,7 @@
 <div class="card">
   <h2>The pet</h2>
   <p id="dusty">-</p>
-  <p>Which pet <select id="petKind"><option value="dusty">Dusty, the moth</option><option value="paws">Paws, Artemis's cat with crow wings</option><option value="lady">Lady, Bjorn's orange cat</option></select></p>
+  <p>Which pet <select id="petKind"><option value="dusty">Dusty, the moth</option><option value="paws">Paws, Artemis's cat with crow wings</option><option value="lady">Lady, Bjorn's orange cat</option><option value="timber">Timber, the family's dog</option></select></p>
   <p>Name <input id="petName" maxlength="12" placeholder="Dusty"> <button id="saveName">Set name</button></p>
   <p>Age <input id="dustyAge" type="number" min="0" max="365" step="0.5"> days <button id="saveAge">Set age</button></p>
   <p><button id="ageBaby">Baby (half a day)</button> <button id="ageMoth">Moth (4 days)</button>
@@ -303,7 +303,8 @@ function heard(line) {
   } else if (line.startsWith('dusty ')) {
     const d = Object.fromEntries(line.slice(6).split('|').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
     const cat = d.kind === 'paws' || d.kind === 'lady';
-    const stage = (d.kind === 'lady' ? { Egg: 'still under the rug', Baby: 'a kitten', Moth: 'a young cat', 'Big Moth': 'a grown-up cat' }
+    const stage = (d.kind === 'timber' ? { Egg: 'still in his box', Baby: 'a puppy', Moth: 'a young dog', 'Big Moth': 'a grown-up dog' }
+                 : d.kind === 'lady' ? { Egg: 'still under the rug', Baby: 'a kitten', Moth: 'a young cat', 'Big Moth': 'a grown-up cat' }
                  : cat ? { Egg: 'still an egg', Baby: 'a kitten', Moth: 'a young cat', 'Big Moth': 'a grown-up cat' }
                        : { Egg: 'still an egg', Baby: 'a baby', Moth: 'a moth', 'Big Moth': 'a big moth' })[d.stage] || d.stage;
     const pct = (v) => v + '%';

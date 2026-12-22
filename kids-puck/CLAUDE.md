@@ -500,7 +500,8 @@ When the owner sends one from a real watch, put it in `kBaseline`
   `PawsPaint.inc`'s `blitSprite`, `blitRigged`, `spriteColour` and
   `rigPoint` are templates over the sprite type (via `pick`), and take a
   dither range `[lo, hi)` (`bayer`) for dissolves. Lady's drawing is
-  `src/patterns/LadyPaint.inc` (after PawsPaint): `ladyPoseNow()` picks a
+  `src/patterns/LadyPaint.inc` (after PawsPaint; update 21 below changed
+  her pictures and the tool): `ladyPoseNow()` picks a
   pose from what she's doing (prop, trick, play together, song, disco,
   dance, stroke, doze, idle groom/stretch/look about every 14 to 24 s),
   `drawLady` dissolves the old pose into the new over 0.2 s, rigged when
@@ -524,6 +525,45 @@ When the owner sends one from a real watch, put it in `kBaseline`
 - Phone page: version line (status `|ver=`), error box, busy and tick on
   buttons; a `parental error=` reply is no longer overwritten.
 - Computer frame time with Lady about 16 ms (62 fps); watch unmeasured.
+
+## Update 21: Timber, stylized Lady
+
+- **Timber** (the family's dog; the owner's brief `timber/TIMBER.md`, six
+  sheets and `poses/sheet-5-listening-howl-and-rumpus.png` with its motion
+  notes, never edited): creature 3, `fx::kPetKindTimber`, phone `dusty
+  kind timber`, Settings Pet cycles `% 4`. Drawing in
+  `src/patterns/TimberPaint.inc` (after LadyPaint): `timberPoseNow()`,
+  `drawTimber`, `drawTimberBox` (box in place of the egg, peek dissolving
+  to pop halfway), `drawTimberFetch` (the hide-and-seek ball),
+  `drawTimberBedtime` (grown: fades onto his grey bed then curls; puppy
+  trots in onto a drawn bed). Listening (`listenT_`, `kListenFor` 2.6 s,
+  when music starts and as an idle): grown uses sheet 5's three keys
+  (relaxed is the rigged `kAdult`, then `kPerk`, `kTilt`), the puppy bends
+  its rig (ears up, then head to the viewer's right). Howl: `kTHush` 0.7 s
+  then `kTHowl` (sheet 5), as trick 2 (plays `Sound::Howl`) and when
+  `singAlong_`. Foods 20 dog food, 21 bone biscuit, 22 carrot
+  (`dustyprops::kTimberFood0`); eat, drink, carrot and snack poses have
+  their own item (`spDish_`), the puppy eats at its mouth. Sounds
+  `Woof`, `Ruff`, `Howl` (`voiced()`: Hello to Woof, Chirp and Giggle to
+  Ruff). His sheets are black on black: the tool lifts his darkest fur and
+  adds a faint rim (`lift_and_rim`, `dark_below=8`).
+- **Lady stylized** (the owner, update 21): `lady-growth-stylized.png` and
+  `poses/sheet-5-bedtime-and-affection-stylized.png` only, 10 pictures;
+  the realistic sheets stay in `bjorn/`, unused. `ladySprite` maps every
+  pose onto those (kiss for ask, catch, meow; young crouch for leaps and
+  pounces; rub for purr and walk; curl for rest and naps); eating and
+  drinking are the rigged sit with food at her mouth. Ask the owner for
+  stylized care, play, jumping and kitten sheets; then add them to
+  `lady_config()` and give the poses their own pictures again.
+- One tool, `tools/pet_sprites.py lady|timber` (`PET_PREVIEW=<folder>`),
+  one format `src/patterns/SheetSprite.h` (`sheet::Sprite`, `pick`).
+  Lady's and Timber's pose state is shared: `spPose_`, `spFrom_`,
+  `spFade_`, `spIdle*`, `spDish*`. `spritePet()` (Paws, Lady, Timber) is
+  what `cat()` used to mean for hide and seek, mouth food and labels;
+  `cat()` remains only for the bedtime purr.
+- All 16 host/guest pairings checked (`previews/timber/every-pet-visiting-every-pet.png`).
+  Not checked in the simulator: Timber's fetch game (as with Lady's
+  pounce). Flash 82.8%: about 1.1 MB left.
 
 ## Recording Dusty
 
@@ -584,3 +624,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-21 | Update 18: read a watch's touch fix, built-in touch fix | 25.9% | 61.1% |
 | 2026-12-21 | Update 19: radio only when needed, calm screens at 20 fps, battery test | 25.9% | 61.2% |
 | 2026-12-22 | Update 20: Lady (30 poses, ~0.8 MB), roomier visits, two meows, phone page errors | 25.9% | 74.4% |
+| 2026-12-22 | Update 21: Timber (30 poses, ~1 MB), stylized Lady (10 poses, ~0.3 MB), woof, ruff, howl | 25.9% | 82.8% |

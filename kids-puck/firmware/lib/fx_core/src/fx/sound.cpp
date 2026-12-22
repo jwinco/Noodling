@@ -202,6 +202,9 @@ float seconds(Sound s) {
     case Sound::Ding: return 0.75f;
     case Sound::Meow: return 0.75f;
     case Sound::MeowHello: return 0.85f;
+    case Sound::Woof: return 0.45f;
+    case Sound::Ruff: return 0.55f;
+    case Sound::Howl: return 2.2f;
     case Sound::UhOh: return 0.6f;
     case Sound::Tick: return 0.03f;
     case Sound::JingleBells:
@@ -411,6 +414,49 @@ void make(Mix& m, Sound s, float p, uint32_t seed) {
         hiss(m, at + 0.02f, len, 0.04f, 0.3f, 0.05f, 0.2f);
       }
       break;
+    case Sound::Woof:
+      // A friendly big dog: a low chesty voice that jumps up and drops,
+      // with a puff of breath at the start.
+      t.shape = Wave::Reed, t.amp = 0.5f, t.attack = 0.01f, t.release = 0.12f, t.vibrato = 0.0f;
+      t.f0 = 210 * p, t.f1 = 330 * p;
+      tone(m, 0.0f, 0.09f, t);
+      t.attack = 0.004f, t.f0 = 330 * p, t.f1 = 190 * p;
+      tone(m, 0.08f, 0.24f, t);
+      t.shape = Wave::Soft, t.amp = 0.25f, t.f0 = 640 * p, t.f1 = 420 * p, t.attack = 0.01f, t.release = 0.1f;
+      tone(m, 0.02f, 0.28f, t);
+      hiss(m, 0.0f, 0.12f, 0.18f, 0.5f, 0.005f, 0.08f);
+      break;
+    case Sound::Ruff:
+      // Two quick, higher happy barks.
+      for (int i = 0; i < 2; ++i) {
+        const float at = i * 0.24f, up = i == 0 ? 1.0f : 1.08f;
+        t.shape = Wave::Reed, t.amp = 0.42f, t.attack = 0.006f, t.release = 0.07f;
+        t.f0 = 300 * p * up, t.f1 = 460 * p * up;
+        tone(m, at, 0.06f, t);
+        t.f0 = 460 * p * up, t.f1 = 280 * p * up;
+        tone(m, at + 0.05f, 0.12f, t);
+        t.shape = Wave::Soft, t.amp = 0.2f, t.f0 = 900 * p * up, t.f1 = 600 * p * up;
+        tone(m, at, 0.16f, t);
+        hiss(m, at, 0.06f, 0.14f, 0.5f, 0.003f, 0.04f);
+      }
+      break;
+    case Sound::Howl:
+      // Timber's howl (the owner): his lips curl into a little "oo" first,
+      // then it opens up into a long rising "aroooo" that wavers and fades.
+      t.shape = Wave::Soft, t.amp = 0.3f, t.attack = 0.08f, t.release = 0.08f, t.vibrato = 0.1f, t.vibRate = 5.0f;
+      t.f0 = 300 * p, t.f1 = 360 * p;
+      tone(m, 0.0f, 0.35f, t);  // the little "oo"
+      t.shape = Wave::Reed, t.amp = 0.45f, t.attack = 0.15f, t.release = 0.7f, t.vibrato = 0.25f, t.vibRate = 5.5f;
+      t.f0 = 360 * p, t.f1 = 620 * p;
+      tone(m, 0.3f, 0.5f, t);  // opening up
+      t.attack = 0.02f, t.f0 = 620 * p, t.f1 = 520 * p;
+      tone(m, 0.78f, 1.4f, t);  // the long "rooooo"
+      t.shape = Wave::Soft, t.amp = 0.22f, t.attack = 0.15f, t.release = 0.7f, t.f0 = 720 * p, t.f1 = 1240 * p;
+      tone(m, 0.3f, 0.5f, t);
+      t.attack = 0.02f, t.f0 = 1240 * p, t.f1 = 1040 * p;
+      tone(m, 0.78f, 1.4f, t);
+      hiss(m, 0.3f, 1.6f, 0.025f, 0.3f, 0.2f, 0.6f);
+      break;
     case Sound::UhOh:
       t.shape = Wave::Soft, t.amp = 0.5f, t.attack = 0.02f, t.release = 0.08f, t.bend = 1.5f;
       t.f0 = t.f1 = midi(72) * p;
@@ -531,7 +577,7 @@ const char* soundName(Sound s) {
   static constexpr const char* kNames[] = {
       "chirp", "hello", "purr", "giggle", "munch", "gulp", "yawn", "snore", "boing", "crack", "hatch",
       "whimper", "dizzy", "pop", "sparkle", "tada", "uh-oh", "tick", "jingle bells", "twinkle", "lullaby", "birthday", "ding",
-      "meow", "hello meow",
+      "meow", "hello meow", "woof", "ruff ruff", "howl",
   };
   static_assert(sizeof(kNames) / sizeof(kNames[0]) == static_cast<size_t>(Sound::kCount), "a name for every sound");
   return s < Sound::kCount ? kNames[static_cast<int>(s)] : "";

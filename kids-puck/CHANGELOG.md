@@ -4,6 +4,85 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 21 - 22 December 2026: Timber the dog; Lady's new stylized look
+
+From the owner: "Added another pet", Timber, the family's dog, with six
+sheets and a design brief (`timber/TIMBER.md`), then a motion sheet for his
+ear perk, head tilt, "ooo" howl and deeper play bow; Lady's new sixth
+sheet (bedtime and affection), then Lady "stylized with softer, simpler
+fur, bigger green eyes, and more expressive poses".
+
+**New**
+- **Timber**, the family's dog, as a fourth pet: mostly black with tan
+  brows and cheeks, a cream chest and paws, floppy ears, brown eyes and
+  his red paisley bandanna at every age, drawn from his seven sheets (30
+  poses). Choose him in Settings, Pet (Dusty, Paws, Lady, Timber) or on
+  the phone's pet card ("Timber, the family's dog"; phone command
+  `parent <PIN> dusty kind timber`).
+  - He starts as a puppy peeking out of a **cardboard box** that wiggles
+    more with each tap; halfway there he pops up with his paws on the edge
+    ("tap the box", "he's popping out!").
+  - He sits as a picture that bends (head turning to look, bobbing to the
+    beat, ears, a tail that wags faster when he's happy, blinking, happy
+    closed eyes when stroked).
+  - **Listening**: when music starts, and now and then on his own, his
+    ear bases perk with the tips still floppy, then he tilts his head to
+    his own left (your right), torso still, then back. The grown-up uses
+    the owner's three keyframes; the puppy bends its own picture the same
+    way.
+  - **Howl**: one of his tricks, and whenever someone sings with no music
+    playing he howls along: first a small lip curl, then the round "ooo"
+    with his muzzle up. The trick plays his howl.
+  - His foods are **dog food** from his bowl, a **bone biscuit** he
+    catches out of the air, and a **carrot** he holds in his paws to chew.
+    He drinks from his water bowl. The puppy eats and drinks sitting up.
+  - Playing he goes **fetch**: running out, catching the ball, the flying
+    disc, carrying a stick back and dropping it. His tricks: paws up to
+    hold, the deep play bow, the howl, a disc catch. Dancing is his **wild
+    rumpus**: bouncing, the play bow, up on his hind legs. At the disco he
+    bounces on the beat. Now and then he stands for a look about, or puts
+    his front paws up on the couch.
+  - His game: find his **ball** (it peeks out from under a bush); found,
+    he dashes for it and comes up with it in his mouth.
+  - Hello is a jump up on his hind legs for you to hold his paws.
+  - **Bedtime**: grown up, he settles onto his big grey bed and curls up;
+    the puppy trots in and curls up on a little one.
+  - **Visits** work with every pet: all 16 host and guest pairings checked
+    (`previews/timber/every-pet-visiting-every-pet.png`). A watch on an
+    older update shows a visiting Timber as Dusty.
+- **His voice**: a friendly big-dog **woof** for hellos, **ruff ruff** for
+  chirps and giggles, and his **howl** (new sounds 25 to 27, in
+  `previews/sounds/`).
+- Lady's sixth sheet: a **kitty kiss** when she says hello and for "a big
+  hug" playing together, a **cheek rub** when stroked, **nibbling her fish
+  treat** from her paw, **curled up** when she naps, and her own hop onto
+  the blanket at bedtime.
+
+**Changed**
+- **Lady is stylized** (the owner's new pictures): softer, simpler fur,
+  bigger green eyes, the same orange coat and white chest blaze. She now
+  has 10 pictures: the rug, kitten, young (crouched to pounce), grown-up,
+  and the six from sheet 5. Until there are stylized pictures for the rest,
+  what she does uses the nearest one, moved: she eats and drinks sitting up
+  (food and water now go to her mouth, as with Paws), springs from her
+  crouch for leaps and pounces, asks and meows with the kiss picture, and
+  both ages hop onto the blue blanket at bedtime. The realistic sheets stay
+  in `bjorn/` unused, and update 20's previews are in
+  `previews/lady/update-20-realistic/`.
+- One picture tool for both pets, `tools/pet_sprites.py lady|timber` (was
+  `lady_sprites.py`); Lady's and Timber's pictures share one format
+  (`src/patterns/SheetSprite.h`). Timber's are mostly black on a black
+  screen, so his cut-outs get a faint rim of light and his darkest fur is
+  lifted a little.
+- Lady's and Timber's pose state is shared in the code (only one shows at
+  a time), and the checks that used to mean "a cat" now mean "a pet drawn
+  from pictures" where a dog belongs too (hide and seek, food to the mouth,
+  name labels on visits). Only the bedtime purr stays for cats.
+
+**Fixed**
+- Tapping Lady's rug or Timber's box said "*crack*", as for an egg; now
+  it's "*wiggle*" for the rug and "*rustle*" for the box.
+
 ## Update 20 - 22 December 2026: Lady, Bjorn's cat; roomier visits; a phone page that shows what happened
 
 From the owner: Bjorn's pet from his pictures, "make all the same kinds of

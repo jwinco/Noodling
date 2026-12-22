@@ -44,6 +44,9 @@ enum class Sound : uint8_t {
   Ding,       // "yes!": two bells, up, the second ringing on (update 16)
   Meow,       // "mee-ow": up, then a slide down (update 20, Lady)
   MeowHello,  // Lady's two-syllable "mow-mow" that sounds like "hel-lo"
+  Woof,       // a friendly big-dog "woof!" (update 21, Timber)
+  Ruff,       // two quick happy little barks, "ruff ruff!"
+  Howl,       // "ooo-AROOOO": starts in a little O, opens up, rises, fades
   kCount
 };
 

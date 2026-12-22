@@ -16,8 +16,8 @@
 
 namespace {
 
-// One pixel of a Paws sprite, 0 outside it (Lady's sprites have their own
-// pick() in LadySprites.h; the drawing below works for both).
+// One pixel of a Paws sprite, 0 outside it (Lady and Timber have their own
+// pick() in SheetSprite.h; the drawing below works for all three).
 inline uint16_t pick(const paws::Sprite& s, int x, int y) {
   if (static_cast<unsigned>(x) >= s.w || static_cast<unsigned>(y) >= s.h) return 0;
   return s.pixels[y * s.w + x];

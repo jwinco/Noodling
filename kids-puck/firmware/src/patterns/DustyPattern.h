@@ -200,9 +200,18 @@ class DustyPattern : public Pattern {
   float mouthX_ = 0.0f, mouthY_ = 0.0f;  // where Paws's mouth was last drawn, for its food
   bool drawPawsBedtime(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb, float pulse);
   bool cat() const { return kind_ == 1 || kind_ == 2; }  // Paws or Lady
+  // A pet drawn from a kid's pictures (Paws, Lady, Timber): it hides a toy
+  // in hide and seek and eats from its mouth, not Dusty's way.
+  bool spritePet() const { return kind_ >= 1 && kind_ <= 3; }
   // Lady's voice: her plain meow for chirps and giggles, her two-syllable
-  // "hello" meow for hellos (the owner: "2 different meows").
+  // "hello" meow for hellos (the owner: "2 different meows"). Timber's
+  // (update 21): a woof for hellos, "ruff ruff" for chirps and giggles.
   fx::Sound voiced(fx::Sound s) const {
+    if (kind_ == 3) {
+      if (s == fx::Sound::Hello) return fx::Sound::Woof;
+      if (s == fx::Sound::Chirp || s == fx::Sound::Giggle) return fx::Sound::Ruff;
+      return s;
+    }
     if (kind_ != 2) return s;
     if (s == fx::Sound::Hello) return fx::Sound::MeowHello;
     if (s == fx::Sound::Chirp || s == fx::Sound::Giggle) return fx::Sound::Meow;
@@ -217,13 +226,24 @@ class DustyPattern : public Pattern {
   void drawLadyPounce(M5Canvas& c, float x, float y, float size, float t);
   bool drawLadyBedtime(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb, float pulse);
   int ladyPoseNow() const;
-  int ladyPose_ = 0, ladyFrom_ = 0;  // her pose (lady::Pose), and the one fading out
-  float ladyFade_ = 1.0f;            // 0 just changed, 1 done
-  float ladyIdleAt_ = 14.0f;         // when she next grooms, stretches or walks about
-  int ladyIdle_ = -1;                // that idle pose, while it lasts
-  float ladyIdleT_ = 0.0f;
-  bool ladyBowl_ = false;            // her pose has its own dish (eating, drinking)
-  float ladyBowlX_ = 0.0f, ladyBowlY_ = 0.0f;
+  // Update 21: Timber (TimberPaint.inc), the family's dog, the same way:
+  // a rigged sitting picture (ear perk and head tilt when he listens, jaw
+  // for the "oo" and the howl) and 29 poses.
+  void drawTimber(M5Canvas& c, float x, float y, float rb, float pulse);
+  void drawTimberBox(M5Canvas& c, float x, float y, float r, float pulse);
+  void drawTimberFetch(M5Canvas& c, float x, float y, float size, float t);
+  bool drawTimberBedtime(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb, float pulse);
+  int timberPoseNow() const;
+  float listenT_ = -1.0f;            // seconds into a listen (ears up, head on one side), -1 none
+  bool heardMusic_ = false;          // music was on last frame: he listens when it starts
+  // Lady's and Timber's pose state (only one pet's shows at a time).
+  int spPose_ = 0, spFrom_ = 0;  // the pose, and the one fading out
+  float spFade_ = 1.0f;            // 0 just changed, 1 done
+  float spIdleAt_ = 14.0f;         // when she next grooms, stretches or walks about
+  int spIdle_ = -1;                // that idle pose, while it lasts
+  float spIdleT_ = 0.0f;
+  bool spDish_ = false;            // her pose has its own dish (eating, drinking)
+  float spDishX_ = 0.0f, spDishY_ = 0.0f;
   bool drawingGuest_ = false;        // drawing a visiting friend's pet: no pose changes
 
   // Update 8: visits with the other kid's watch (fx/petlink.h, run by

@@ -136,10 +136,17 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
-- **New in update 20**, with sound: Lady, Bjorn's cat, [from the rug to a
-  kitten](previews/lady/kitten-from-the-rug.mp4) and [grown up, with
-  bedtime](previews/lady/grown-up-care.mp4) (GIFs beside them),
-  [every pet visiting every pet](previews/lady/every-pet-visiting-every-pet.png),
+- **New in update 21**, with sound: Timber, the family's dog, [from the box
+  to a puppy](previews/timber/puppy-from-the-box.mp4), [grown up: food, a
+  carrot, water and bedtime](previews/timber/grown-up-care.mp4) and
+  [listening, then his wild rumpus to music](previews/timber/listening-and-rumpus.mp4)
+  (GIFs beside them), [every pet visiting every pet](previews/timber/every-pet-visiting-every-pet.png),
+  his [woof](previews/sounds/25-woof.mp3), ["ruff ruff"](previews/sounds/26-ruff-ruff.mp3)
+  and [howl](previews/sounds/27-howl.mp3); and Lady in her stylized look,
+  [from the rug](previews/lady/kitten-from-the-rug.mp4) and
+  [grown up: a cheek rub, a treat, bedtime](previews/lady/grown-up-care.mp4).
+- **New in update 20**, with sound: Lady, Bjorn's cat (her first, realistic
+  look, kept in [`previews/lady/update-20-realistic/`](previews/lady/update-20-realistic/)),
   her [meow](previews/sounds/23-meow.mp3) and ["hello" meow](previews/sounds/24-hello-meow.mp3),
   and visits with the play buttons at the bottom:
   [at my house](previews/together/playing-at-my-house.mp4) and
@@ -216,7 +223,7 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 | Flashlight | **Flashlight** | A night light (white or red); since update 7 it has a bubble of its own |
 | Moon | **Bedtime** | Brush Teeth (two minutes with Dusty), Sleepy Sheep (counting sheep to a lullaby), Breathe and Meditate |
 | Stopwatch | **Grown-ups** | Timers, Stopwatch, If Lost |
-| Gear | **Settings** | Behind the grown-ups' code, **1983**. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); under Features, **Fast charge**; **Background** (colours or moving pictures behind the clock and menus); **Colours** (the clock's words and numbers); **Touch check** (see below); **Pet** (Dusty the moth, Paws or Lady: tap to change); **Pet name**; **Turn off** (tap twice) |
+| Gear | **Settings** | Behind the grown-ups' code, **1983**. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); under Features, **Fast charge**; **Background** (colours or moving pictures behind the clock and menus); **Colours** (the clock's words and numbers); **Touch check** (see below); **Pet** (Dusty the moth, Paws, Lady or Timber: tap to change); **Pet name**; **Turn off** (tap twice) |
 
 **Turning it off and on** (update 13; the grip case covers the power
 button): hold **both top buttons** for 4 seconds. A ring fills round a
@@ -387,6 +394,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 18 (21 December 2026) | 25.9% | 61.1% |
 | 19 (21 December 2026) | 25.9% | 61.2% |
 | 20 (22 December 2026) | 25.9% | 74.4% |
+| 21 (22 December 2026) | 25.9% | 82.8% |
 
 ## For builders
 
@@ -421,5 +429,7 @@ credits).
 
 **Paws** is Artemis's own design (her answers and her concept pictures are in
 [`artemis/`](artemis/)); its watch pictures are made from those. **Lady** is
-Bjorn's (his answers and picture sheets are in [`bjorn/`](bjorn/)); her 30
-watch pictures are cut from those.
+Bjorn's (his answers and picture sheets are in [`bjorn/`](bjorn/)); since
+update 21 her 10 watch pictures are cut from the owner's stylized sheets.
+**Timber** is the family's dog (the owner's design brief and seven sheets are
+in [`timber/`](timber/)); his 30 watch pictures are cut from those.

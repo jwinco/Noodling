@@ -13,6 +13,7 @@
 #include "patterns/PartyInfo.h"
 #include "patterns/paws/PawsSprites.h"
 #include "patterns/lady/LadySprites.h"
+#include "patterns/timber/TimberSprites.h"
 
 namespace {
 
@@ -259,7 +260,7 @@ int creatureKind = -1;  // -1 until loaded
 int loadCreature() {
   if (creatureKind < 0) {
     const int k = platform::loadSetting(kCreatureKey, 0);
-    creatureKind = k == 1 || k == 2 ? k : 0;
+    creatureKind = k >= 1 && k <= 3 ? k : 0;
   }
   return creatureKind;
 }
@@ -318,7 +319,7 @@ void DustyPattern::phoneStatus(char* out, size_t size) {
                 fx::critterStageName(stage), critter.hatched ? critter.age / kDay : 0.0f, pc(critter.food),
                 pc(critter.water), pc(critter.fun), pc(critter.energy), pc(critter.clean), critter.asleep ? 1 : 0,
                 critter.hatched ? fx::tricksKnown(critter.age) : 0, __builtin_popcount(life.reached),
-                fx::critterFeral(critter) ? 1 : 0, petName(), creature() == 2 ? "lady" : (creature() == 1 ? "paws" : "dusty"));
+                fx::critterFeral(critter) ? 1 : 0, petName(), creature() == 3 ? "timber" : (creature() == 2 ? "lady" : (creature() == 1 ? "paws" : "dusty")));
 }
 
 void DustyPattern::setAgeDays(float days) {
@@ -377,6 +378,10 @@ int DustyPattern::creature() { return loadCreature(); }
 
 // Update 16: Paws eats Artemis's three foods in place of Dusty's fifteen.
 int DustyPattern::foodShown(int food) const {
+  if (kind_ == fx::kPetKindTimber) {
+    // Update 21: Timber's dog food, bone biscuit and carrot.
+    return dustyprops::kTimberFood0 + ((food % dustyprops::kTimberFoods) + dustyprops::kTimberFoods) % dustyprops::kTimberFoods;
+  }
   if (kind_ == fx::kPetKindLady) {
     // Update 20: Lady's cat food and fish treats (Bjorn's choice).
     return dustyprops::kLadyFood0 + ((food % dustyprops::kLadyFoods) + dustyprops::kLadyFoods) % dustyprops::kLadyFoods;
@@ -388,16 +393,21 @@ int DustyPattern::foodShown(int food) const {
 const char* DustyPattern::foodName() const {
   static const char* const kPawsFoodNames[dustyprops::kPawsFoods] = {"pineapple", "pepperoni", "cat food hoagie"};
   if (kind_ == fx::kPetKindLady) return foodShown(critter.lastFood) == dustyprops::kLadyFood0 ? "cat food" : "fish treat";
+  if (kind_ == fx::kPetKindTimber) {
+    static const char* const kTimberFoodNames[dustyprops::kTimberFoods] = {"dog food", "a bone biscuit", "a carrot"};
+    return kTimberFoodNames[foodShown(critter.lastFood) - dustyprops::kTimberFood0];
+  }
   if (kind_ != fx::kPetKindPaws) return fx::critterLastFood(critter);
   return kPawsFoodNames[foodShown(critter.lastFood) - dustyprops::kPawsFood0];
 }
 
 const char* DustyPattern::creatureName(int kind) {
+  if (kind == fx::kPetKindTimber) return "Timber";
   return kind == fx::kPetKindLady ? "Lady" : (kind == fx::kPetKindPaws ? "Paws" : "Dusty");
 }
 
 void DustyPattern::setCreature(int kind) {
-  kind = kind == fx::kPetKindPaws || kind == fx::kPetKindLady ? kind : 0;
+  kind = kind >= fx::kPetKindPaws && kind <= fx::kPetKindTimber ? kind : 0;
   loadPetName();
   const bool defaultName = !petNamed;
   creatureKind = kind;
@@ -459,7 +469,7 @@ void DustyPattern::react(fx::CritterReaction r) {
   const float voice = voiceOf(fx::critterStage(critter));
   switch (r) {
     case R::Crack:
-      std::snprintf(reactText, sizeof(reactText), "*crack*");
+      std::snprintf(reactText, sizeof(reactText), "%s", kind_ == fx::kPetKindTimber ? "*rustle*" : (kind_ == fx::kPetKindLady ? "*wiggle*" : "*crack*"));
       sound::play(Sound::Crack, 1.0f, critter.cracks);
       break;
     case R::Hatch:
@@ -855,12 +865,13 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     if (!here) drawNest(canvas, cx, cy, R, pulse);
     drawActBehind(canvas, cx, cy, R, bx, by, rb);
     const bool onLap = here && (drawPawsBedtime(canvas, cx, cy, R, bx, by, rb, pulse) ||
-                                drawLadyBedtime(canvas, cx, cy, R, bx, by, rb, pulse));
+                                drawLadyBedtime(canvas, cx, cy, R, bx, by, rb, pulse) ||
+                                drawTimberBedtime(canvas, cx, cy, R, bx, by, rb, pulse));
     inNest_ = act_ == Act::None && !hosting();
     if (here && !onLap && rb > 2.0f) drawDusty(canvas, bx, by, rb, pulse);
     inNest_ = false;
     // Paws's food and drink go to its mouth, wherever its picture puts it.
-    if (here && !onLap && cat() && rb > 2.0f) {
+    if (here && !onLap && spritePet() && rb > 2.0f) {
       drawProps(canvas, cx, cy, R, mouthX_, mouthY_ - rb * 0.4f, rb);
     } else if (here && !onLap) {
       drawProps(canvas, cx, cy, R, bx, by, rb);
@@ -903,7 +914,8 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (reaction_ > 0.0f) {
     says = reactText;
   } else if (!critter.hatched) {
-    says = kind_ == fx::kPetKindLady ? (critter.cracks == 0 ? "tap the rug" : "she's coming out!")
+    says = kind_ == fx::kPetKindTimber ? (critter.cracks == 0 ? "tap the box" : "he's popping out!")
+         : kind_ == fx::kPetKindLady ? (critter.cracks == 0 ? "tap the rug" : "she's coming out!")
                                      : (critter.cracks == 0 ? "tap the egg" : "keep tapping");
   } else if (mutterAt_ - time_ > 7.0f) {
     says = doze_ > 0.5f ? "zzz" : fx::critterSays(mood, stage, mutter_);
@@ -1016,6 +1028,7 @@ void DustyPattern::drawIcon(M5Canvas& c, int which, float x, float y, float r, f
 void DustyPattern::drawEgg(M5Canvas& c, float x, float y, float r, float pulse) {
   if (kind_ == fx::kPetKindPaws) return drawPawsEgg(c, x, y, r, pulse);
   if (kind_ == fx::kPetKindLady) return drawLadyRug(c, x, y, r, pulse);
+  if (kind_ == fx::kPetKindTimber) return drawTimberBox(c, x, y, r, pulse);
   Pixels px = pixelsOf(c);
   const float tilt = std::sin(time_ * 2.2f) * 0.04f + std::sin(time_ * 23.0f) * 0.07f * wobble_;
   const float rx = r * 0.72f * (1.0f + 0.04f * pulse), ry = r * 0.95f * (1.0f - 0.03f * pulse);
@@ -1498,14 +1511,14 @@ void DustyPattern::drawProps(M5Canvas& c, float cx, float cy, float R, float bx,
   if (prop_ == Prop::None) return;
   // Update 20: Lady eats and drinks from her own bowl (in her picture): the
   // food or water flies from its button into the bowl and is gone.
-  if (kind_ == fx::kPetKindLady && ladyBowl_ && (prop_ == Prop::Food || prop_ == Prop::Glass || prop_ == Prop::Bottle)) {
+  if ((kind_ == fx::kPetKindLady || kind_ == fx::kPetKindTimber) && spDish_ && (prop_ == Prop::Food || prop_ == Prop::Glass || prop_ == Prop::Bottle)) {
     if (propT_ > 0.55f) return;
     float fromX, fromY;
     const bool food = prop_ == Prop::Food;
     buttonAt(food || prop_ == Prop::Bottle ? 0 : 1, cx, cy, R, &fromX, &fromY);
     const float t = ease(propT_ / 0.5f);
-    const float x = fromX + (ladyBowlX_ - fromX) * t;
-    const float y = fromY + (ladyBowlY_ - fromY) * t - std::sin(t * kPi) * rb * 0.6f;
+    const float x = fromX + (spDishX_ - fromX) * t;
+    const float y = fromY + (spDishY_ - fromY) * t - std::sin(t * kPi) * rb * 0.6f;
     const float fade = clamp01((0.55f - propT_) / 0.15f);
     if (food) {
       dustyprops::food(c, propFood_, x, y, rb * 0.3f * (1.0f - 0.4f * t), 0, 0.0f, fade);
@@ -1681,6 +1694,7 @@ void drawRainbow(M5Canvas& c, float x, float y, float r, float k) {
 void DustyPattern::drawDusty(M5Canvas& c, float x, float y, float rb, float pulse) {
   if (kind_ == fx::kPetKindPaws) return drawPaws(c, x, y, rb, pulse);
   if (kind_ == fx::kPetKindLady) return drawLady(c, x, y, rb, pulse);
+  if (kind_ == fx::kPetKindTimber) return drawTimber(c, x, y, rb, pulse);
   drawMotes(c, x, y, rb, pulse);
   drawWings(c, x, y, rb, pulse);
   drawLegs(c, x, y, rb);
@@ -1728,7 +1742,9 @@ void DustyPattern::startAct(Act a, int which) {
       std::snprintf(reactText, sizeof(reactText), "watch me %s!", fx::trickName(t));
       static constexpr Sound kSounds[fx::kTrickCount] = {Sound::Giggle, Sound::Boing,   Sound::Pop,     Sound::Sparkle,
                                                          Sound::Chirp,  Sound::Sparkle, Sound::Sparkle, Sound::Sparkle};
-      sound::play(voiced(kSounds[which % fx::kTrickCount]), voice, critter.seed);
+      // Update 21: Timber's third trick is his howl (TimberPaint.inc).
+      const bool howl = kind_ == fx::kPetKindTimber && which % 4 == 2;
+      sound::play(howl ? Sound::Howl : voiced(kSounds[which % fx::kTrickCount]), voice, critter.seed);
       reaction_ = kTrickFor;
       break;
     }
@@ -1742,6 +1758,10 @@ void DustyPattern::startAct(Act a, int which) {
       } else if (which == static_cast<int>(fx::PetGame::CatchBubbles)) {
         std::snprintf(reactText, sizeof(reactText), "pop the bubbles!");
         sound::play(Sound::Pop, voice);
+      } else if (kind_ == fx::kPetKindTimber) {
+        // Update 21: Timber's game of fetch: find his ball.
+        std::snprintf(reactText, sizeof(reactText), "where's my ball?");
+        sound::play(fx::Sound::Woof, voice, critter.seed);
       } else if (kind_ == fx::kPetKindLady) {
         // Update 20: Lady's game of pounce: find her toy mouse.
         std::snprintf(reactText, sizeof(reactText), "where's my mouse?");
@@ -1760,7 +1780,7 @@ void DustyPattern::startAct(Act a, int which) {
     case Act::Party: {
       const auto m = static_cast<fx::Milestone>(which);
       fx::milestoneText(m, reactText, sizeof(reactText));
-      if (cat() && m == fx::Milestone::BigMoth) std::snprintf(reactText, sizeof(reactText), "I'm all grown up!");
+      if (spritePet() && m == fx::Milestone::BigMoth) std::snprintf(reactText, sizeof(reactText), "I'm all grown up!");
       const bool birthday = m == fx::Milestone::OneWeek || m == fx::Milestone::BigMoth;
       sound::play(birthday ? Sound::Birthday : Sound::Tada, birthday ? 1.0f : voice);
       reaction_ = kPartyFor;
@@ -1834,7 +1854,10 @@ bool DustyPattern::lifeTouch(float tx, float ty, float cx, float cy, float R, fl
         if (i == hideAt_) {
           found_ = true;
           roundT_ = 1.81f;
-          if (kind_ == fx::kPetKindLady) {
+          if (kind_ == fx::kPetKindTimber) {
+            std::snprintf(reactText, sizeof(reactText), "got it! my ball!");
+            sound::play(fx::Sound::Ruff, voice, critter.seed);
+          } else if (kind_ == fx::kPetKindLady) {
             std::snprintf(reactText, sizeof(reactText), "pounce! got my mouse!");
             sound::play(fx::Sound::Purr, voice);
           } else if (kind_ == fx::kPetKindPaws) {
@@ -1846,7 +1869,7 @@ bool DustyPattern::lifeTouch(float tx, float ty, float cx, float cy, float R, fl
           }
         } else {
           shook_ = i, shakeT_ = 0.5f;
-          std::snprintf(reactText, sizeof(reactText), cat() ? "not that bush!" : "not there!");
+          std::snprintf(reactText, sizeof(reactText), spritePet() ? "not that bush!" : "not there!");
           sound::play(fx::Sound::Boing, 1.2f);
         }
       }
@@ -1987,7 +2010,7 @@ void DustyPattern::runAct(float cx, float cy, float R, float* bx, float* by, flo
       } else {
         // Hide and seek: it shrinks away while counting, then hides behind
         // a bush with its antennae peeking out.
-        if (cat()) {
+        if (spritePet()) {
           // Paws sits up at the top, watching, and looks at the bush the
           // ball is behind: its special power. Found, it pounces (drawn by
           // the bush, with the ball).
@@ -2023,7 +2046,7 @@ void DustyPattern::runAct(float cx, float cy, float R, float* bx, float* by, flo
             sound::play(fx::Sound::Tada, voice);
             finish();
           } else {
-            std::snprintf(reactText, sizeof(reactText), "%s", cat() ? "again! I'll hide it..." : "again! one... two... three...");
+            std::snprintf(reactText, sizeof(reactText), "%s", spritePet() ? "again! I'll hide it..." : "again! one... two... three...");
           }
         }
       }
@@ -2123,14 +2146,16 @@ void DustyPattern::drawActFront(M5Canvas& c, float cx, float cy, float R, float 
         for (int i = 0; i < 3; ++i) {
           float x, y;
           bushAt(i, cx, cy, R, &x, &y);
-          if (i == hideAt_ && cat()) {
+          if (i == hideAt_ && spritePet()) {
             if (found_) {
               // The ball rolls out, and Paws pounces on it, purring.
               const float out = ease(clamp01((roundT_ - 1.8f) / 0.5f));
               drawBush(c, x, y, R * 0.2f);
               (void)out;
               // Update 16: Artemis's own picture of Paws pouncing on its yarn.
-              if (kind_ == fx::kPetKindLady) {
+              if (kind_ == fx::kPetKindTimber) {
+                drawTimberFetch(c, x, y + R * 0.24f, R * 0.55f, roundT_ - 1.8f);
+              } else if (kind_ == fx::kPetKindLady) {
                 drawLadyPounce(c, x, y + R * 0.24f, R * 0.55f, roundT_ - 1.8f);
               } else {
                 drawPawsPounce(c, x, y + R * 0.24f, R * 0.62f, roundT_ - 1.8f);
@@ -2138,7 +2163,10 @@ void DustyPattern::drawActFront(M5Canvas& c, float cx, float cy, float R, float 
               continue;
             }
             const float w = std::sin(time_ * 3.0f) * R * 0.01f;
-            if (kind_ == fx::kPetKindLady) {
+            if (kind_ == fx::kPetKindTimber) {
+              // His yellow-green ball peeks out from under its bush.
+              fastdraw::circle(c, x + R * 0.15f + w, y + R * 0.13f, R * 0.045f, os::hsv(0.2f, 0.75f, 0.95f));
+            } else if (kind_ == fx::kPetKindLady) {
               // The toy mouse's pink tail peeks out from under its bush.
               const uint16_t pink = os::hsv(0.95f, 0.45f, 0.95f);
               fastdraw::wideLine(c, x + R * 0.08f, y + R * 0.13f, x + R * 0.17f + w, y + R * 0.15f, 2.0f, pink);
@@ -2240,7 +2268,7 @@ void DustyPattern::drawBook(M5Canvas& c, float cx, float cy, float R) {
     }
     char text[64];
     fx::milestoneText(m, text, sizeof(text));
-    if (cat() && m == fx::Milestone::BigMoth) std::snprintf(text, sizeof(text), "I'm all grown up!");
+    if (spritePet() && m == fx::Milestone::BigMoth) std::snprintf(text, sizeof(text), "I'm all grown up!");
     os::text(c, &fonts::FreeSansBold12pt7b, TFT_WHITE, text, cx, cy + R * 0.08f);
     char when[48];
     if (life.date[i] >= 0) {
@@ -2568,7 +2596,7 @@ void DustyPattern::drawOtherPet(M5Canvas& c, float x, float y, float rb, float p
   wingsOpen_ = who.asleep ? 0.0f : 0.8f;
   const uint8_t savedKind = kind_;
   kind_ = who.kind;
-  if (cat()) heartHue_ = savedHue;  // a cat keeps its own coat
+  if (spritePet()) heartHue_ = savedHue;  // a picture pet keeps its own coat
   drawingGuest_ = true;
   drawDusty(c, x, y, rb, pulse);
   drawingGuest_ = false;
@@ -2665,7 +2693,7 @@ void DustyPattern::drawVisitFront(M5Canvas& c, float cx, float cy, float R, floa
       std::snprintf(line, sizeof(line), "%s's", g.owner);
       // (Update 20: just over its head, clear of the disco ball.)
       // A cat is taller, so its owner's name goes beside its head.
-      const bool tallGuest = g.kind == fx::kPetKindPaws || g.kind == fx::kPetKindLady;
+      const bool tallGuest = g.kind >= fx::kPetKindPaws && g.kind <= fx::kPetKindTimber;
       os::text(c, &fonts::FreeSans9pt7b, os::hsv(0.93f, 0.3f, 0.85f), line, gx + grb * (tallGuest ? 1.05f : 0.3f),
                lastGuestY_ - grb * (tallGuest ? 0.95f : 1.3f));
     }
@@ -3081,3 +3109,4 @@ void DustyPattern::drawDisco(M5Canvas& c, float cx, float cy, float R, float pul
 
 #include "patterns/PawsPaint.inc"
 #include "patterns/LadyPaint.inc"
+#include "patterns/TimberPaint.inc"
