@@ -25,6 +25,15 @@ after every firmware change). On top of them:
   and never merge either way automatically. Something good here (the sound)
   can be offered to the owner for the Party Puck.
 
+## Two separate projects (the owner, 22 December 2026)
+
+"Those are 2 separate projects I don't want mixed. Sometimes peeked at for
+ideas but no co-work." This chat is the Kids Puck's: it works only in
+`kids-puck/` (plus the Kids Puck steps of the shared website workflow).
+The Party Puck has its own session (`m5-stopwatch/FROM-THE-KIDS-PUCK.md`
+is its prompt) and never changes `kids-puck/`. Reading the Party Puck for
+ideas is fine; copying from it needs the owner's yes; never change it.
+
 ## Rules for the kids' build
 
 - **Nothing grown-up.** No Santa Rampage apps or adult shows, Mistletoe,

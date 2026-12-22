@@ -64,7 +64,9 @@ FETCH_HEAD:<path>`):
 - **Two separate projects** (the owner, 22 December 2026: "Those are 2
   separate projects I don't want mixed. Sometimes peeked at for ideas but
   no co-work."). The Kids Puck has its own session
-  (`kids-puck/HANDOFF-PROMPT.md`) and never changes `m5-stopwatch/`. You
+  (the one that wrote this prompt), which works only in `kids-puck/` and
+  never changes `m5-stopwatch/`. You are the Party Puck's session: work
+  only in `m5-stopwatch/`. You
   may read the Kids Puck for ideas and, with the owner's yes, copy code
   from it; never send work, fixes or suggestions into it yourself.
 - **Never change anything in `kids-puck/`.** Copy files or functions
