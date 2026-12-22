@@ -3,6 +3,35 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-22 (update 61)
+- The Kids Puck learned (its update 15) that going back to sleep at
+  waking unless both buttons were held could loop if the pins read
+  differently asleep; a looping watch is the worst outcome, so a top
+  button simply wakes and starts it, and `bothUpSinceStart_` plus the
+  15 s guard stop the waking press from sleeping it again.
+- Help used to fire the moment 2 s passed. With a 4 s sleep on the same
+  buttons it has to wait for the let-go, or every sleep would also call
+  the crew. The ring says which one letting go will do.
+- Simulator screenshots ignore saved settings, so the welcome's "Last
+  time" line needed `STOPWATCH_SETTING_offBy=1` (copied from the Kids
+  Puck) and `STOPWATCH_RESET` to show.
+- Guide page 10 had run a line over since update 60 without anyone
+  noticing: check every page's footer number in `pdftotext` output, not
+  just page 2.
+
+## 2026-12-22 (update 60)
+- Molly's Features page had 24 switches, `MenuScreen::kMaxItems`: no room
+  for another. The Kids Puck had already grouped its Settings by topic
+  (its update 28, prompt `FROM-THE-KIDS-PUCK.md` on its work branch), so
+  its table was copied: rows are items, not positions, which made the move
+  a matter of listing them per page.
+- `STOPWATCH_PRESS` holds last 0.9 s; a short press that starts while a
+  hold is still down counts as both buttons. Space presses at least a
+  second after a hold when scripting menu walks (4 s per page worked:
+  B, HB at +0.6, HA at +2.6).
+- The page lines on the top Settings page fit at about 30 characters in
+  the side rows; longer ones are cut at the screen's edge.
+
 ## 2026-12-22 (website: Updates page)
 - The owner asked for the update notes Justin suggested as a web page.
   `tools/make-updates-page.py` turns CHANGELOG.md into

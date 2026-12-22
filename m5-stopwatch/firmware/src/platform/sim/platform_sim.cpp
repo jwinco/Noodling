@@ -258,7 +258,7 @@ lgfx::LGFX_Device& display() { return simDisplay(); }
 
 // STOPWATCH_PRESS="<seconds>:<what>,...": presses at those times after start,
 // for recording the menus. <what> is B or A (a short press), HB or HA (a
-// hold), AB (both held for the help button), T<x>/<y> (a tap there),
+// hold), AB (both held for the help button; AB5 holds them 5 s, to sleep), T<x>/<y> (a tap there),
 // L<x>/<y> (a finger held there) or S<x0>/<y0>/<x1>/<y1> (a finger stroking
 // back and forth between two points for 2 seconds, as when petting) or
 // K<x0>/<y0>/<x1>/<y1> (quick little rubs for 2 seconds, a tickle).
@@ -289,11 +289,11 @@ void scriptedInput(Input* input) {
   const float now = (millis() - start) * 0.001f;
   for (const ScriptedPress& p : presses) {
     const bool hold = p.what[0] == 'H';
-    const bool both = std::strcmp(p.what, "AB") == 0;
+    const bool both = std::strncmp(p.what, "AB", 2) == 0;  // AB<seconds> holds them that long
     const bool longTouch = p.what[0] == 'L';
     const bool tickle = p.what[0] == 'K';
     const bool stroke = p.what[0] == 'S' || tickle;
-    const float length = both ? 2.3f : (stroke ? 2.0f : (longTouch ? 1.3f : (hold ? 0.9f : 0.12f)));
+    const float length = both ? (p.what[2] != '\0' ? static_cast<float>(std::atof(p.what + 2)) : 2.3f) : (stroke ? 2.0f : (longTouch ? 1.3f : (hold ? 0.9f : 0.12f)));
     if (now < p.at || now > p.at + length) continue;
     const char key = hold ? p.what[1] : p.what[0];
     if (key == 'B' || both) input->buttonB = true;
@@ -339,6 +339,10 @@ void setBrightness(uint8_t level) {
 }
 
 int loadSetting(const char* key, int fallback) {
+  // STOPWATCH_SETTING_<key>=<n> pretends that is saved, even in screenshots
+  // (update 61, from the Kids Puck).
+  const std::string forced = std::string("STOPWATCH_SETTING_") + key;
+  if (const char* value = std::getenv(forced.c_str())) return static_cast<int>(std::strtol(value, nullptr, 10));
   if (!settingsInUse()) return fallback;
   const auto settings = readSettings();
   const auto found = settings.find(key);
@@ -677,7 +681,18 @@ void delay(uint32_t ms) { lgfx::delay(ms); }
 
 int freeInternalKB() { return -1; }
 int freePsramKB() { return -1; }
-const char* resetReason() { return "power on"; }
+// STOPWATCH_RESET=<text> pretends the last restart was that (update 61, to
+// check the welcome screen's "Last restart" line).
+const char* resetReason() {
+  const char* pretend = std::getenv("STOPWATCH_RESET");
+  return pretend != nullptr && pretend[0] != '\0' ? pretend : "power on";
+}
+
+void sleepUntilTopButton() {
+  std::printf("Asleep until a top button (the simulator closes)\n");
+  std::fflush(stdout);
+  std::exit(0);
+}
 
 void* allocLarge(size_t size, size_t align) {
   return ::operator new(size, std::align_val_t(align < alignof(std::max_align_t) ? alignof(std::max_align_t) : align));

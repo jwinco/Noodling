@@ -15,6 +15,127 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 61 - 22 December 2026: top buttons to sleep, a built-in touch fix, why it restarted
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-61/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-61/TAP-Guide.pdf)
+
+Items 1 to 3 from the Kids Puck's list for the Party Puck, which the owner
+said yes to, copied from the Kids Puck (its updates 13 to 18 and 25). In
+every full build (B14, Molly's and TAP); the built-in touch fix and "Last
+restart" are in the visualizers build too.
+
+**New**
+- **Top buttons to sleep.** Hold both top buttons for 4 seconds and let
+  go: the watch goes into its deepest sleep, and a press of either top
+  button wakes it (it then starts afresh, with the welcome). So it can be
+  put away without reaching the power button. A ring fills round the
+  edge while you hold, grey, then orange ("Let go: call for help"), then
+  blue ("Let go to sleep"). Never while the watch is locked, in its first
+  15 seconds, or before both buttons have been let go once since it
+  started (so the press that woke it can't send it back to sleep).
+  Before sleeping it turns off the screen, speaker, microphone, motion
+  sensor, accessory port and the power chip's green light. How much
+  battery the sleep uses is unmeasured; Settings, Turn off and the power
+  button are still a true power-off.
+- **Top buttons sleep** switch (Settings, Battery and power; on to start,
+  saved as "fTopOff"). Off, holding both buttons only asks for help, at 2
+  seconds while held, as before.
+- **Built-in touch fix.** Every watch starts with a touch correction
+  measured on two of the owner's watches (the average of their Touch
+  checks), so taps land where you aim before any Touch check is done. A
+  watch's own Touch check still replaces it, and "undo" (on the watch or
+  the phone page's "Undo the touch fix") goes back to the built-in fix,
+  not to none. On the watch only; the simulator's mouse needs no fix.
+- **Why it last restarted**, always on the welcome screen ("Last restart:
+  power on", "woke from sleep", "crash"...; orange when it was trouble),
+  and **how it was turned off** last time ("Last time: turned off by both
+  top buttons" or "by Settings"), shown once.
+- Simulator: `STOPWATCH_PRESS` takes `AB<seconds>` (for example `AB5.5`)
+  for a longer hold of both buttons, `STOPWATCH_RESET=<text>` pretends a
+  restart reason, and `STOPWATCH_SETTING_<key>=<n>` a saved setting.
+
+**Changed**
+- **Help** (holding A and B) is asked for when you let go between 2 and 4
+  seconds, while Top buttons sleep is on (it was the moment 2 seconds
+  passed). With the switch off, locked, or in the first 15 seconds, it
+  still comes at 2 seconds while held.
+- Settings, System checks, **Touch check** says "Built-in fix" or "Own
+  fix"; the Touch check's undo says "Back to the built-in fix".
+- The welcome screen shows its last four lines (was three).
+- Battery and power's description: "Saver, fast charge, sleep, off".
+- Guide: page 2 for update 61 (update 57 moved off it), the cover says
+  how to sleep, and the help wording, button tables, switch table and
+  every-row page now include the 4 second hold.
+- Docs: README (buttons, Settings, switch table, Touch check), FRIENDS.md
+  and the phone page's Touch card.
+
+**Fixed**
+- Guide page 10 ("Using the watch") ran a line past the bottom of the page
+  since update 60; its Settings paragraph is shorter now.
+
+---
+
+## Update 60 - 22 December 2026: Settings sorted into pages
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-60/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-60/TAP-Guide.pdf)
+
+The first item from the Kids Puck's list for the Party Puck, which the
+owner said yes to: Settings grouped by topic, copied from the Kids Puck's
+update 28. In every full build (B14, Molly's and TAP); the visualizers
+build has no Settings.
+
+**New**
+- **Settings pages.** Settings is now ten rows: **Brightness**, then a page
+  for each topic:
+  - **Screen**: Theme, Background, Colours (Molly's edition), Clock, Name
+    on clock, Start with, Show in menu
+  - **Sound and beat**: Beat sensitivity, Deep bass mic, Keep time, Pet
+    sounds, Meditation bell (Molly's edition), Ear warnings
+  - **Crew**: Silent, Crew sync, Crew messages, Swarm cues, Follow the
+    leader, DJ booth, Rampage cues (Seasonal cues in TAP), New Year
+    countdown
+  - **Safety**: Help button, Fall alert, Lost screen, Lost lock, Party
+    mode auto-lock, Water reminder
+  - **Battery and power**: Battery, Battery saver, Fast charge, Port
+    power, Turn off
+  - **Connections**: Bluetooth, Wi-Fi
+  - **Gizmoth**: Stage, Fill up, New egg
+  - **Extras**: Easter eggs, Flashlight shortcut, Mistletoe, Spicy dares
+  - **System checks**: Touch check, About
+- Hold A on a page goes back to Settings, on the row you came from.
+- A GIF of a walk through every page:
+  [previews/totem-os/60-settings-pages.gif](previews/totem-os/60-settings-pages.gif).
+
+**Changed**
+- The **Features** page and the separate **Beat** page are gone; their
+  rows are on the pages above. Every switch is saved as before and does
+  the same thing, the phone commands are unchanged, and a watch updated
+  from 59 keeps every setting it had.
+- The **Beat** page's "Sensitivity" row is now called **Beat sensitivity**,
+  since it shares a page with other sound rows.
+- Each page can hold up to 24 rows (the fullest has 8), so new switches
+  have room. Molly's Features page had reached 24, the most a list can
+  show.
+- Both guides: page 2 has update 60 (update 56 moved off it), the cover
+  says update 60, and every "Settings, Features" now names the right page.
+  The Settings pages are pictured (`guide-source/img/settings.png`,
+  `settings-crew.png`, `settings-safety.png`, `settings-sound.png`,
+  `settings-power.png`), and "Settings, every row" is listed by page.
+- README and the friends' guide (FRIENDS.md): the Settings section lists
+  the pages, and each switch says which page it is on.
+- Phone page: the DJ booth and cue cards say the switches are in
+  Settings, Crew.
+
+**Fixed**
+- **Guide: "Settings, every row" ran off the bottom of page 25** (it was
+  cut off after "Start with" since before this update). It has a page of
+  its own now, so the guide is 35 pages (TAP's 33) and the pages after it
+  moved up one.
+
+---
+
 ## Update 59 - 22 December 2026: phone answers arrive whole
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-59/Party-Puck-Guide.pdf)

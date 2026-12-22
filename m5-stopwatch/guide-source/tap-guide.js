@@ -43,37 +43,40 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 59</h2>
+  <h2>What's new in update 61</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 61: top buttons to sleep, a built-in touch fix, why it restarted</h3>
+  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
+    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/top-buttons.png" style="width:100%"><div class="cap">Hold A and B</div></div>
+    <p class="small" style="margin:0">Three things first tried on the kids' watches. <b>Hold both top buttons for 4 seconds and let go</b>:
+    the watch goes to sleep, and a press of either top button wakes it, so you don't need the power button under a case.
+    A ring fills round the edge while you hold and says what letting go will do. Help is now asked for when you let go
+    between 2 and 4 seconds. Not while the watch is locked, and not in its first 15 seconds. Turn it off in Settings,
+    Battery and power, <b>Top buttons sleep</b>. How much battery the sleep uses isn't measured yet: for a long time
+    in a drawer, turn it off properly. Every watch now starts with a <b>built-in touch fix</b> (measured on two of our
+    watches), so taps land where you aim without doing the Touch check first. The start screen always says
+    <b>why it last restarted</b>, and how it was turned off last time.</p>
+  </div>
+  <h3>Update 60: Settings sorted into pages</h3>
+  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
+    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/settings.png" style="width:100%"><div class="cap">Settings</div></div>
+    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/settings-crew.png" style="width:100%"><div class="cap">Settings, Crew</div></div>
+    <p class="small" style="margin:0">Settings had grown into one long list, and the <b>Features</b> page of switches was full.
+    Now Settings is ten rows: <b>Brightness</b> first, then a page for each topic: <b>Screen</b>, <b>Sound and beat</b>,
+    <b>Crew</b>, <b>Safety</b>, <b>Battery and power</b>, <b>Connections</b>, <b>Gizmoth</b>, <b>Extras</b> and
+    <b>System checks</b>. Each switch moved to its topic's page; nothing about the switches changed, and your watch keeps
+    every setting it had. Hold A to go back from a page.</p>
+  </div>
   <h3>Update 59: the phone page hears the whole answer</h3>
   <p class="small" style="margin:0 0 4px">Long answers from the watch to the phone page could arrive with pieces missing,
   or not at all. Each piece is now sent as soon as it is made. Nothing to change on your side.</p>
   <h3>Update 58: Fast charge</h3>
-  <p class="small" style="margin:0 0 4px"><b>Fast charge</b>, in Settings, Features (off unless you turn it on): while the
+  <p class="small" style="margin:0 0 4px"><b>Fast charge</b>, in Settings, Battery and power (off unless you turn it on): while the
   watch is plugged in and under 80%, it charges at 425 mA, more than twice the normal 185 mA, so a top-up before you go
   out takes about half as long. Above 80% it slows back down, and the screen dims while it fast charges, both to keep the
   battery cool. Charging every night? Leave it off: the normal rate is gentlest on the battery.</p>
-  <h3>Update 57: the Turntable</h3>
-  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.25in;text-align:center"><img class="watch" src="img/tap/turntable.png" style="width:100%"><div class="cap">Turntable</div></div>
-    <p class="small" style="margin:0"><b>Turntable</b>, in Light Shows, Just for Fun: a DJ's deck from above, the record turning
-    at a steady 33 1/3, its label reading DJ, strobe dots round the platter and the tone arm working inward. The grooves
-    already played glow with the music and every kick sends a ring of light out from the needle. Every 32 beats it changes:
-    black vinyl, see-through coloured vinyl lit by the bass, mids and highs, and a CD deck's jog wheel showing the tempo.</p>
-  </div>
-  <h3>Update 56: your name on the clock, easier taps, ear guard at 98</h3>
-  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/tap/clockname.png" style="width:100%"><div class="cap">Your name</div></div>
-    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/touchcheck.png" style="width:100%"><div class="cap">Touch check</div></div>
-    <p class="small" style="margin:0"><b>Your watch's name on the clock</b>, under the battery, so you can tell whose is whose
-    ("TAP Justin"). It is the name the phone page lists; until you set one it shows a code like "TAP 3F7A". Turn it off in
-    Settings, Features, <b>Name on clock</b>. <b>Easier taps</b>, near the bottom edge most of all: a wobble or a slow press
-    still counts, and Gizmoth's care buttons can be hit from further away. <b>Settings, Touch check</b>: tap five dots and
-    the watch fixes where its taps land, then try it on four bubbles (<b>undo</b> puts it back). <b>Ear Guard</b> now starts
-    at 98, which matched a phone's sound meter, and <b>Ear warnings</b> can be turned on in Settings, Features.</p>
-  </div>
-  <div class="foot"><span>TAP</span><span>2</span></div>`);
+<div class="foot"><span>TAP</span><span>2</span></div>`);
 
     // What it is.
     find('th', 'B14 friend build').textContent = 'TAP build (full)';
@@ -88,7 +91,7 @@ const { chromium } = require('playwright');
     find('.pfeat', 'Mistletoe').querySelector('div').innerHTML = '<h3>Mistletoe</h3>' +
       'Open it and hold it up. When someone in the crew also has Mistletoe open and comes right up close, it drops on both ' +
       'screens with floating hearts: "You and Molly. Kiss, hug or high five: your call. Ask first." Tap to wave it off with ' +
-      'them for two minutes. Can be switched off: Settings, Features, <b>Mistletoe</b>.';
+      'them for two minutes. Can be switched off: Settings, Extras, <b>Mistletoe</b>.';
     find('h2', 'North Pole Control: the Rampage cues').textContent = 'North Pole Control: the seasonal cues';
     find('.pfeat', 'On the phone page, for the DJ booth').querySelector('div').innerHTML =
       '<h3 style="margin-top:0">On the phone page, for the DJ booth</h3>' +
@@ -111,7 +114,7 @@ const { chromium } = require('playwright');
     drop('tr', 'For Celeste');
     drop('tr', 'Rampage DJ and Santa Strip');  // update 54: the DJ booth is the B14 crew's
     drop('tr', 'Rampage DJ: six');
-    drop('tr', 'the DJ\'s phone can switch');
+    drop('tr', 'phone can no longer switch or steer');
     drop('tr', 'Boise Arrivals (live flight tracker)');
 
     // The light shows page.
@@ -129,7 +132,7 @@ const { chromium } = require('playwright');
     drop('.feat', 'Boise Arrivals');
     find('tr', '14:14').innerHTML = '<td style="width:30%"><b>14:14</b></td><td>The clock pops a cork: TAP, pop o\'clock.</td>';
     find('tr', 'Rampage cues').innerHTML = '<td>Seasonal cues</td><td>Friends\' seasonal cues (Ho Ho Ho, Snowstorm and the rest) ' +
-      'stop playing on your watch</td>';
+      'stop playing on your watch (Crew)</td>';
 
     // Phone remote: no flights in TAP.
     const flights = find('.pfeat', 'Follow a flight into Boise');
@@ -146,7 +149,8 @@ const { chromium } = require('playwright');
       'Christmas light shows</td>';
     drop('tr', 'an arrivals board that follows');
     drop('tr', 'Laser Piggy');
-    find('tr', 'only Boise Arrivals uses it').innerHTML = '<td>Wi-Fi</td><td>Allows Wi-Fi (nothing in TAP needs it; leave it off)</td>';
+    find('tr', 'only Boise Arrivals uses it').innerHTML = '<td>Connections</td><td>Bluetooth (shows the name your phone ' +
+      'lists) · Wi-Fi (nothing in TAP needs it; leave it off)</td>';
     drop('tr', 'Boise flight');
 
     // Getting it on your watch.

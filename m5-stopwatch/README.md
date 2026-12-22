@@ -170,7 +170,7 @@ Easter eggs.
 | ![Bees](previews/totem-os/bees.gif) | ![Flashlight](previews/totem-os/flashlight.gif) |
 | **Bees**: a swarm with a big bee for each friend, scattered by a shake. | **Flashlight**: white at full brightness, tap for red. |
 | ![Features](previews/totem-os/features.gif) | ![Follow the Leader](previews/totem-os/follow-the-leader.gif) |
-| **Features and Show in menu**: turning off swarm cues, then hiding two groups from the menu. | **Follow the Leader**: Molly leads, so this watch follows her. |
+| **Features and Show in menu** (before update 60, when the switches were one Features page): turning off swarm cues, then hiding two groups from the menu. | **Follow the Leader**: Molly leads, so this watch follows her. |
 | ![Fireflies](previews/totem-os/fireflies.gif) | ![Heartbeat](previews/totem-os/heartbeat.gif) |
 | **Fireflies**: three watches blinking out of step fall into blinking together. | **Heartbeat**: one heart at the crew's average tempo. |
 | ![Mood Ring](previews/totem-os/mood-ring.gif) | ![Constellation](previews/totem-os/constellation.gif) |
@@ -302,7 +302,7 @@ connects).
 **Every Puck at once:** for the last ten seconds and the first minute of the
 year, every Puck with its clock set shows the countdown and the fireworks
 over whatever it was showing, so the whole crew counts down together.
-Silent mode keeps it away, and Settings, Features, **New Year countdown**
+Silent mode keeps it away, and Settings, Crew, **New Year countdown**
 switches it off.
 
 ### Living Art
@@ -389,10 +389,10 @@ ChatGPT's painting brought to life by Claude (83).
 
 | On | Tap the screen | Press B (top right) or A | Hold B | Hold A |
 |---|---|---|---|---|
-| The clock | Opens the menu | Opens the menu | Brightness | **Flashlight** (can be switched off in Features) |
+| The clock | Opens the menu | Opens the menu | Brightness | **Flashlight** (can be switched off in Settings, Extras) |
 | A menu | Opens that row (or drag to scroll) | Moves down or up | Opens the highlighted row | Back |
 | An app or light show | Goes to the app (some react to touch) | Next or previous in its group | Brightness | Back to its menu |
-| Anywhere | | | Hold **A and B together** for 2 seconds: **ask the crew for help** (again to cancel) | |
+| Anywhere | | | Hold **A and B together**, let go after 2 seconds: **ask the crew for help** (again to cancel). Let go after 4 seconds: **sleep**, and a top button wakes it (update 61) | |
 
 Holding A from the home menu goes back to the clock. The watch starts on the
 clock; Settings can make it start on the last app instead.
@@ -424,24 +424,42 @@ and **Settings is always the last row**. Holding A goes back one level.
 
 ### Settings
 
-| Setting | What it does |
+Since update 60 (copied from the Kids Puck's update 28) Settings is ten
+rows: Brightness, then a page for each topic. Tap a page to open it, hold A
+to go back. Each switch is on its topic's page; the switches, what they're
+saved as and the phone commands didn't change.
+
+| Page | What's on it |
 |---|---|
 | Brightness | Opens the brightness screen |
-| **Beat** | How the light shows find the kick drum, below |
+| Screen | Theme, Background, Colours (Molly's edition), Clock, Name on clock, Start with, Show in menu |
+| Sound and beat | Beat sensitivity, Deep bass mic, Keep time, Pet sounds, Meditation bell (Molly's edition), Ear warnings |
+| Crew | Silent, Crew sync, Crew messages, Swarm cues, Follow the leader, DJ booth, Rampage cues (Seasonal cues in TAP), New Year countdown |
+| Safety | Help button, Fall alert, Lost screen, Lost lock, Party mode auto-lock, Water reminder |
+| Battery and power | Battery, Battery saver, Fast charge, Port power, Top buttons sleep, Turn off |
+| Connections | Bluetooth, Wi-Fi |
+| Gizmoth | Stage, Fill up, New egg |
+| Extras | Easter eggs, Flashlight shortcut, Mistletoe, Spicy dares |
+| System checks | Touch check, About |
+
+The rows that aren't on/off switches:
+
+| Row | What it does |
+|---|---|
 | Theme | Dark (the default, kind to the battery) or Light, for the clock and menus. The light shows stay as they are. |
 | Background | Behind the clock and menus: Black (the default), Midnight, Plum, Teal, Wine or Forest, pale versions with the light theme. Tap to step through (update 44). The light shows stay on black. |
+| Clock | 12-hour or 24-hour |
+| Start with | The clock, or the last app |
+| **Show in menu** | Hide any group (Beat Shows, Crew, Holiday Lights, ...). Tap a group to switch between Shown and Hidden. A hidden light show group also leaves All Light Shows. Update 52 reset everyone's choices to all shown. |
 | Silent | No pop-ups over the patterns (crew calls, ear warnings) and no swarm cues |
 | Bluetooth | On so the phone page can connect; off saves battery. Shows whether a phone is connected. |
 | Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
-| Clock | 12-hour or 24-hour |
-| Start with | The clock, or the last app |
-| **Features** | A page of on/off switches, below, for anything someone doesn't like or that misbehaves |
-| **Show in menu** | Hide any group (Beat Shows, Crew, Holiday Lights, ...). Tap a group to switch between Shown and Hidden. A hidden light show group also leaves All Light Shows. Update 52 reset everyone's choices to all shown. |
-| **Touch check** | Update 56 (from the Kids Puck): tap five dots as they appear and the watch works out how far off its touch is and fixes it, says which dot was furthest off, then shows four bubbles where Gizmoth's buttons are to try it, with again and undo. The phone command `touchreset` undoes it. [Preview](previews/totem-os/132-touch-check.gif) |
 | Battery | How full, and whether it's charging (also always in the top row). Since update 53 it times each run: "2h 40m off charger" while running, and while charging how long the last full run lasted. A run that started before the watch was turned on shows as "on for". |
+| **Touch check** | Update 56 (from the Kids Puck): tap five dots as they appear and the watch works out how far off its touch is and fixes it, says which dot was furthest off, then shows four bubbles where Gizmoth's buttons are to try it, with again and undo. The phone command `touchreset` undoes it. Since update 61 every watch starts with a built-in fix, the average of two of the owner's watches, and "undo" goes back to that. [Preview](previews/totem-os/132-touch-check.gif) |
 | About | Party Puck, on Justin Belcher's Stopwatch |
+| Turn off | Tap twice to turn the watch off (a true power-off: the power button starts it again) |
 
-**Beat** (Settings, then Beat, update 39), for when the lights miss kicks or
+**Beat** (Settings, Sound and beat, since update 39), for when the lights miss kicks or
 flash on the wrong things. Try one change at a time during a song.
 
 | Row | What it does |
@@ -453,36 +471,40 @@ flash on the wrong things. Try one change at a time during a song.
 The light shows build (the visualizers) has no Settings, so it always uses
 3, with both switches off.
 
-![Settings, Beat](previews/totem-os/39-settings-beat.gif)
+![Settings, Beat](previews/totem-os/39-settings-beat.gif) (recorded before update 60, when these were their own Beat page)
 
-**Features** (Settings, then Features). Each is on to start with; tap one to
-turn it off or on again. All are remembered when the watch turns off.
+![Settings, every page](previews/totem-os/60-settings-pages.gif)
 
-| Feature | What turning it off does |
+**The switches** (each on its page of Settings, in brackets). Each is on to
+start with unless it says otherwise; tap one to turn it off or on again. All
+are remembered when the watch turns off.
+
+| Switch | What turning it off does |
 |---|---|
-| Crew sync | Your lights stop changing with the crew's (shows the crew code) |
-| Crew messages | The crew radio only runs in the crew apps: messages, help calls, meet-up spots and swarm cues only reach you there. Saves battery. |
-| Swarm cues | Friends' cues (pulse, wave, countdown, lighters, bees, colour) no longer play on your watch. You can still send them. |
-| Follow the leader | Your watch no longer copies a crew leader's pattern. You can still lead. |
-| Help button | Holding A and B does nothing (if help is on, it's cancelled) |
-| Fall alert | A drop no longer tells the crew or the phone page |
-| Lost screen | The If Lost screen no longer comes up by itself after a fall (the If Lost app still works) |
-| Ear warnings | No "earplugs?" warnings. Off to start; since update 56 it can be turned on here without the phone page (set for 98, which matched a phone) |
-| Water reminder | No hourly nudge from Tally to drink water |
-| Battery saver | The screen no longer dims below 20% battery |
-| Fast charge | Off to start (update 58). On, the watch charges at 425 mA (normal is 185 mA) while plugged in and under 80%, and dims its screen meanwhile to stay cool; Settings, Battery says "fast charging". A quick top-up before a night out; leave it off for everyday charging |
-| Flashlight shortcut | Holding A on the clock opens the menu instead of the Flashlight |
-| Lost lock | Lost mode no longer locks the watch, even with an unlock code set |
-| Party mode auto-lock | Off to start. On, the watch locks after lying still with no phone connected for the time chosen on the phone page (15 to 120 minutes) |
-| Rampage cues | Friends' Santa Rampage cues (Ho Ho Ho, Snowstorm, ...) and the "Sleigh leaves in 10" pop-ups no longer play on your watch |
-| Mistletoe | Mistletoe never drops on your watch, whoever comes close |
-| Spicy dares | Naughty Dares deals only the bar-friendly deck |
-| New Year countdown | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
-| Pet sounds | Gizmoth stops chirping through the speaker (Silent mode quiets it too) |
-| DJ booth | On to start (update 54). Off, the DJ's phone can't switch your show or steer the DJ shows. Not in TAP |
-| Port power | Off to start (update 53). On powers the accessory (Grove) port on the side for an add-on such as a light; it uses battery. Off, the watch switches the port's power off at start, since nothing uses it yet |
-| Name on clock | On to start (update 56). Off, the clock doesn't show the watch's name under the battery |
-| Easter eggs | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
+| Crew sync (Crew) | Your lights stop changing with the crew's (shows the crew code) |
+| Crew messages (Crew) | The crew radio only runs in the crew apps: messages, help calls, meet-up spots and swarm cues only reach you there. Saves battery. |
+| Swarm cues (Crew) | Friends' cues (pulse, wave, countdown, lighters, bees, colour) no longer play on your watch. You can still send them. |
+| Follow the leader (Crew) | Your watch no longer copies a crew leader's pattern. You can still lead. |
+| Help button (Safety) | Holding A and B does nothing (if help is on, it's cancelled) |
+| Fall alert (Safety) | A drop no longer tells the crew or the phone page |
+| Lost screen (Safety) | The If Lost screen no longer comes up by itself after a fall (the If Lost app still works) |
+| Ear warnings (Sound and beat) | No "earplugs?" warnings. Off to start; since update 56 it can be turned on here without the phone page (set for 98, which matched a phone) |
+| Water reminder (Safety) | No hourly nudge from Tally to drink water |
+| Battery saver (Battery and power) | The screen no longer dims below 20% battery |
+| Fast charge (Battery and power) | Off to start (update 58). On, the watch charges at 425 mA (normal is 185 mA) while plugged in and under 80%, and dims its screen meanwhile to stay cool; Settings, Battery says "fast charging". A quick top-up before a night out; leave it off for everyday charging |
+| Flashlight shortcut (Extras) | Holding A on the clock opens the menu instead of the Flashlight |
+| Lost lock (Safety) | Lost mode no longer locks the watch, even with an unlock code set |
+| Party mode auto-lock (Safety) | Off to start. On, the watch locks after lying still with no phone connected for the time chosen on the phone page (15 to 120 minutes) |
+| Rampage cues (Crew) | Friends' Santa Rampage cues (Ho Ho Ho, Snowstorm, ...) and the "Sleigh leaves in 10" pop-ups no longer play on your watch |
+| Mistletoe (Extras) | Mistletoe never drops on your watch, whoever comes close |
+| Spicy dares (Extras) | Naughty Dares deals only the bar-friendly deck |
+| New Year countdown (Crew) | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
+| Pet sounds (Sound and beat) | Gizmoth stops chirping through the speaker (Silent mode quiets it too) |
+| DJ booth (Crew) | On to start (update 54). Off, the DJ's phone can't switch your show or steer the DJ shows. Not in TAP |
+| Top buttons sleep (Battery and power) | On to start (update 61, from the Kids Puck). Holding both top buttons 4 seconds and letting go puts the watch in its deepest sleep; either top button wakes it. Not while locked or in the first 15 seconds. Off, holding both only asks for help, at 2 seconds as before. Sleep battery use unmeasured. [Preview](previews/totem-os/61-top-buttons-sleep.gif) |
+| Port power (Battery and power) | Off to start (update 53). On powers the accessory (Grove) port on the side for an add-on such as a light; it uses battery. Off, the watch switches the port's power off at start, since nothing uses it yet |
+| Name on clock (Screen) | On to start (update 56). Off, the clock doesn't show the watch's name under the battery |
+| Easter eggs (Extras) | No secret code, fortunes, upside-down view, 11:11, 14:14, burn night or July 4th hot dogs. Birthdays still show. |
 
 The top row of the clock and menus shows Bluetooth, Wi-Fi, how many of the
 crew are near, a crossed-out bell when silent, and the battery.
@@ -504,11 +526,11 @@ music and keep the microphone off. Everything else reacts to the beat.
 | 92 | [Gizmoth](previews/totem-os/92-dusty.gif) (called Dusty until update 34) | A pet that lives on the watch: a fluffy, glowing playa dust moth, painted pixel by pixel for the OLED. Its fur is lit like a real ball of fluff, with glowing tips that shift colour; its eyes are big, deep and glossy, with real highlights. Cute at first glance, then a little off: the eyes don't match and one wanders, now and then it blinks sideways with a milky inner lid, its legs have one joint too many, its wings have eyes on them, and sometimes it smiles with far too many tiny teeth. Tap the egg five times to hatch it; it grows from **Grub** to **Dust Moth** (after 6 hours, with wings and feathery antennae) to **Elder** (after 3 days: silver fur, and a third eye on its cheek). Its eyes follow your finger. **Stroke** it and it purrs, squints and blushes, its fur rippling; **tap** it to pet it (now and then it nips). Tilt the watch and it walks to the low side; shake it and its eyes spin. Music makes it dance: a steady sway and fluttering wings, with its fur tips, antennae and pupils flaring on the beat. In a quiet room it dozes off. Its care buttons are always there in an arc at the bottom (since update 50, ideas from the Kids Puck): **Feed** (a burrito; you see the snack, a sequin, half a burrito, a lost earring, eaten in three bites), **Water** (a glass it tips up and drains), **Play** (a beach ball bounces on its head) and **Sleep** (a quilt, moon and stars; a sun to wake it). The ring round each shows how full that need is, and a needed one bounces and flashes. A tap anywhere else pets it (hearts float up). Settings, Gizmoth sets its stage, fills it up or starts a new egg. [Care buttons](previews/totem-os/92-gizmoth-care.gif). It never dies: neglected, it sulks (matted fur, more nipping) until it's looked after. Back after an hour or more away, it hops and greets you. [Dust Moth](previews/totem-os/92-dusty-dust-moth.gif), [Elder](previews/totem-os/92-dusty-elder.gif). Since update 34 it has three rules. Fed between midnight and 6 am it turns into a **gremlin** for about 45 minutes (green, spiky, red-eyed, rude, headbanging; strokes and light calm it). Hold a finger on the empty space round it for a **camera flash**: it hides its eyes. **Water** it when it's full and little fuzzballs pop out; tap them to pop them. Santa hat in December. [Gremlin rules](previews/totem-os/92-gizmoth-gremlin.gif). The first, cartoon Dusty (update 27) is kept in `previews/totem-os/dusty-update-27-cartoon/`. |
 | 45 | [Stopwatch](previews/totem-os/stopwatch.gif) | Tap the middle to start and stop, the bottom for a lap or to reset. Keeps running in other apps. The ring pulses on the beat. |
 | 46 | [Tally](previews/totem-os/tally.gif) | Four counters for the night: water, drinks, gifts given, gifts got. Tap to add one, hold to take one off. If no water's been counted for an hour it reminds you to drink some. Resets 12 hours after the last change. |
-| 48 | [Swarm Cues](previews/totem-os/swarm.gif) | Tap a cue and every crew watch in range does it at the same moment: **Pulse** (four flashes together), **Wave** (a flash that goes round the crew three times), **Countdown** (3, 2, 1, then a big flash, for the drop), **Lighters up** (everyone's watch opens the Lighter), **Bees** (everyone's opens the Bees) and **Colour** (every screen glows the colour the button shows when you tap it). It shows who started it. Friends' watches join in while their crew radio is on (Crew messages or Crew sync on in Settings, Features, plus Swarm cues on and Silent off). The radio can't tell where people stand, so the wave goes round in a fixed order rather than across the room. Also on the phone page. |
+| 48 | [Swarm Cues](previews/totem-os/swarm.gif) | Tap a cue and every crew watch in range does it at the same moment: **Pulse** (four flashes together), **Wave** (a flash that goes round the crew three times), **Countdown** (3, 2, 1, then a big flash, for the drop), **Lighters up** (everyone's watch opens the Lighter), **Bees** (everyone's opens the Bees) and **Colour** (every screen glows the colour the button shows when you tap it). It shows who started it. Friends' watches join in while their crew radio is on (Crew messages or Crew sync on, plus Swarm cues on and Silent off, all in Settings, Crew). The radio can't tell where people stand, so the wave goes round in a fixed order rather than across the room. Also on the phone page. |
 | 49 | [Lighter](previews/totem-os/lighter.gif) | Hold it up. The flame always burns upward whichever way the watch is tilted, and trails behind and swings back when you wave it. It flares and throws sparks on the beat, gutters when shaken, and a tap snaps it off and on. Each crew member with their Lighter up makes yours burn taller ("+2 lighters"). |
 | 50 | [Bees](previews/totem-os/bees.gif) | A swarm over a honeycomb: a dozen bees of your own and five more for each crew member in range, with each friend as a big bee carrying their name. The swarm bursts out and the comb glows on every beat; a shake scatters them, a finger leads them, and tilting the watch sideways drifts them. |
 | 51 | [Flashlight](previews/totem-os/flashlight.gif) | The whole screen white at full brightness, whatever the brightness setting; tap for red (easier on eyes used to the dark) and back. Brightness goes back to normal when you leave. Steady on purpose, not beat-reactive: a light to see by. In Tools, and **holding A on the clock** opens it straight away. Full white is the biggest battery drain there is. |
-| 52 | [Follow the Leader](previews/totem-os/follow-the-leader.gif) | Tap **LEAD** and every crew watch in range switches to whatever you pick, as you pick it, until you tap **STOP**. Followers see "Following (name)". Someone who changes pattern by hand stops following until the leader leads again, or until they tap **FOLLOW** here. Rings pulse and names bob on the beat. Needs "Follow the leader" and "Swarm cues" on in Features. |
+| 52 | [Follow the Leader](previews/totem-os/follow-the-leader.gif) | Tap **LEAD** and every crew watch in range switches to whatever you pick, as you pick it, until you tap **STOP**. Followers see "Following (name)". Someone who changes pattern by hand stops following until the leader leads again, or until they tap **FOLLOW** here. Rings pulse and names bob on the beat. Needs "Follow the leader" and "Swarm cues" on in Settings, Crew. |
 | 53 | [Fireflies](previews/totem-os/fireflies.gif) | A meadow at night. Your firefly blinks in the middle on its own clock; each friend on Fireflies blinks around it on theirs. Every watch nudges its clock toward the blinks it hears, so within half a minute the whole crew blinks as one, the way real fireflies do. A bar shows how in sync you are; the grass sways and little fireflies spark on the beat. |
 | 54 | [Heartbeat](previews/totem-os/heartbeat.gif) | Finds the music's tempo (BPM) and shares it. The big heart beats at the average of everyone on Heartbeat, with each friend's tempo in a small heart below, and jumps on every kick. |
 | 55 | [Mood Ring](previews/totem-os/mood-ring.gif) | Tap a colour on the ring for your mood; the crew sees it. Friends' moods are dots with names, and the middle glows everyone's blended: a strong colour when the crew agrees, pale when it doesn't. Tap the middle to clear yours. Throbs on the beat. |
@@ -529,10 +551,11 @@ through bodies and pockets.
 |---|---|---|
 | 40 | [Find](previews/totem-os/find.gif) | **Hot and cold** for one crew member: the arc fills and turns from blue to red as you get closer (from their radio signal, so it's rough and can't tell which way). Tap the left or right to choose who. **SHOUT** makes their watch strobe and flash HERE! for 30 seconds; a tap or either button on their watch stops it ([GIF](previews/totem-os/41-shout-tap-to-stop.gif)). Anyone who has asked for help, or whose watch is lost, comes first. |
 | 41 | [Messages](previews/totem-os/messages.gif) | Ready-made messages to one friend or the whole crew: Where are you?, I'm OK, You OK?, Meet at camp, On my way, Need water, Leaving soon, Come dance!, Love you, Bathroom run. Tap the top to choose who, the arrows for the message, SEND. What comes in pops up on any app and is listed below. |
-| 39 | [If Lost](previews/totem-os/lost.gif) | "If found, please return to": your name, phone, email and camp, typed on the phone page. It also shows by itself if the watch falls off (see the fall alert and Lost screen in Settings, Features), and locks there if you set an unlock code (the lost lock). Not beat-reactive: it should be easy to read. |
+| 39 | [If Lost](previews/totem-os/lost.gif) | "If found, please return to": your name, phone, email and camp, typed on the phone page. It also shows by itself if the watch falls off (see the fall alert and Lost screen in Settings, Safety), and locks there if you set an unlock code (the lost lock). Not beat-reactive: it should be easy to read. |
 | 31 | [Crew](previews/party-tools/31-crew.gif) | **Find my crew**: a radar showing friends' names, closer to the middle the closer they are (it can tell how near, not which way). Tap **Call crew** at the top and every crew watch flashes "(your name) is looking for the crew!" Tap **Sync** at the bottom to turn **crew sync** on: then when anyone changes pattern, every crew watch with sync on changes too. The rings pulse on the beat. |
 
-**Help button**: hold A and B together for two seconds, anywhere. Every
+**Help button**: hold A and B together for two seconds, anywhere, and let go
+(since update 61; past four seconds it sleeps instead). Every
 crew watch in range shows "(your name) NEEDS HELP" with how close you are,
 again every 20 seconds and even on Silent, until you hold A and B again; a
 red ring shows on your own watch while it's on. Open **Find** to walk
@@ -544,7 +567,7 @@ watch.
 **Fall alert**: if the watch drops (a moment of falling, a knock, then lying
 still), the crew's watches say so, and the phone page if it's open. After a
 minute lying still it shows the If Lost screen until a button is pressed.
-It can be fooled, so it can be turned off in Settings, Features (and the
+It can be fooled, so it can be turned off in Settings, Safety (and the
 Lost screen separately).
 
 **Lost lock** (update 15): choose an unlock code of 4 to 8 presses of A and
@@ -642,7 +665,7 @@ friends' builds.
   (North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal),
   and Holly, Candle, Ornament, Fireplace, Snowman Globe and the fourteen
   Christmas light shows are in Light Shows, **Seasonal Lights**. The cues
-  are "Seasonal cues" in Features, and Spell it out spells TAP, POP and
+  are "Seasonal cues" in Settings, Crew, and Spell it out spells TAP, POP and
   CHEERS instead of B14, RAMPAGE and BOISE.
 - **Its own guide**: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/latest/download/TAP-Guide.pdf), made from the
   friends' guide by `guide-source/tap-guide.js` with TAP's pictures
@@ -689,7 +712,7 @@ has an edition of her own: everything in the full build, plus
 - **Her own Meditate** (app 38, Wellness; update 51): 1 to 60 minutes over
   her Background painting, which glows softly once a second; a ring of the
   time left; a gentle prompt every 45 seconds; tap to pause, hold 2 seconds
-  to finish early; a singing bowl at the start and end (Settings, Features,
+  to finish early; a singing bowl at the start and end (Settings, Sound and beat,
   Meditation bell; hear it in [previews/sounds/meditate/](previews/sounds/meditate/));
   and her streak (days in a row), best run and minutes in all, saved.
   [Preview](previews/for-molly/38-molly-meditate.gif). Calm on purpose: no

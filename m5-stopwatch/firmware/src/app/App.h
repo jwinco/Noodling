@@ -158,6 +158,7 @@ class App {
   int menuKind_ = 0;           // which list the menu shows (App.cpp)
   bool eggArmed_ = false;      // Settings, Gizmoth: New egg tapped once
   bool offArmed_ = false;      // Settings: Turn off tapped once
+  int settingsPage_ = 0;       // which Settings page shows (App.cpp, update 60)
   int category_ = -1;          // the category the app showing was opened from
   int hiddenCats_ = 0;         // menu groups hidden from home (Settings, Show in menu), a bit each
   int homeCats_[32] = {};      // the categories home lists, in order
@@ -180,6 +181,12 @@ class App {
   float bothFor_ = 0.0f;       // seconds A and B have both been held
   bool ignoreTouch_ = false;   // a touch that stopped the strobe, until lifted
   bool helpToggled_ = false;   // this hold of both has already asked for help
+  // Update 61: both top buttons put it to sleep (from the Kids Puck).
+  bool bothUpSinceStart_ = false;  // both let go at least once since starting
+  bool bothCanSleep_ = false;      // this hold of both can end in sleep
+  bool offHeld_ = false;           // held past kOffHold: sleeps when let go
+  bool sleepNow_ = false;          // let go: sleep after this frame
+  void drawTopButtonHold();
   char presses_[8] = "";       // the latest presses, for the secret code
   bool wasLost_ = false;
   int backdropLoaded_ = -1;  // which living art background is open, or -1

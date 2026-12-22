@@ -10,6 +10,39 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 61: top buttons to sleep, built-in touch fix, last restart (22 December 2026)
+
+- From the Kids Puck again. `platform::sleepUntilTopButton()` (device:
+  screen, speaker, mic, IMU, Grove 5 V and the M5PM1's LED off, waits for
+  both buttons up, GPIO 2 (A) and 1 (B) as RTC inputs with pull-ups,
+  `esp_sleep_enable_ext1_wakeup(..., ESP_EXT1_WAKEUP_ANY_LOW)`, deep
+  sleep; `begin()` deinits the RTC pins after an EXT1 wake). App: both
+  held 4 s (`kOffHold`) then let go sleeps; help moved to release between
+  2 and 4 s; never locked, in the first 15 s, or before both were up once
+  since start. Switch "fTopOff" (Battery and power). `platform::powerOff`
+  (Settings, Turn off) is still the full power-off.
+- `touchfix::baseline()` {0.8483, 27.47, 0.8786, 12.90} on the watch only
+  (`#ifdef ARDUINO`); `reset()` goes back to it; `ownFix()` says whether
+  a watch saved its own. An own fix already includes the baseline (the
+  Touch check chains onto the current one): never apply both.
+- Welcome always shows "Last restart: <reason>" and, once, "Last time:
+  turned off by ..." ("offBy": 1 top buttons, 2 Settings). Four lines.
+
+## Update 60: Settings sorted into pages (22 December 2026)
+
+- Settings in `App.cpp` is one table now, `kPages` (from the Kids Puck's
+  update 28): a `SettingItem` per row, a `SettingPage` per page, each page
+  a title, a second line for its row on the top page, a colour and its
+  items ending in `kItEnd`; `kItPage + n` is a row that opens page n.
+  `fillSettings` and `menuPicked` switch on the item, not the row, so a row
+  can move between pages without touching its code. `settingsPage_` (App.h)
+  says which page shows; `rowOf` and `pageOf` find rows; `pagesFit()`
+  checks every page against `MenuScreen::kMaxItems` at compile time.
+  Pages: Brightness, Screen, Sound and beat, Crew, Safety, Battery and
+  power, Connections, Gizmoth, Extras, System checks. MenuKind lost
+  kFeatures, kBeatMenu and kPetMenu. Saved keys and phone commands are
+  unchanged. Worth a look if your Settings list is long too.
+
 ## Update 59: phone answers arrive whole (22 December 2026)
 
 - `platform::phoneWrite` (device) sends each piece with

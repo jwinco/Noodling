@@ -77,15 +77,18 @@ It starts on the **clock**. Tap it, or press a button, for the menu.
 - **In a light show or app:** **B** and **A** flip through the others in
   its group. **Hold A** goes back to the menu. **Hold B** is brightness.
 - **On the clock, hold A** for the **Flashlight**.
-- **Settings** (at the bottom of the menu): brightness, **Beat** (how
-  easily the lights flash on the kick drum, 1 to 5, plus two switches to
-  try), dark or light look,
-  silent (no pop-ups), Bluetooth, Wi-Fi, 12 or 24 hour clock, whether to
-  start on the clock or the last app, **Features** (an on/off switch for
-  each feature) and **Show in menu** (hide groups you don't use), and the
-  battery.
-- **Hold A and B together for 2 seconds, anywhere, to ask your crew for
-  help.** Do it again to cancel.
+- **Settings** (at the bottom of the menu): brightness, then a page for
+  each topic: **Screen** (dark or light look, background, 12 or 24 hour
+  clock, start on the clock or the last app, **Show in menu** to hide
+  groups you don't use), **Sound and beat** (how easily the lights flash
+  on the kick drum, 1 to 5, plus two switches to try), **Crew** (silent,
+  no pop-ups, and the crew switches), **Safety**, **Battery and power**
+  (the battery, fast charge, turn off), **Connections** (Bluetooth,
+  Wi-Fi), **Gizmoth**, **Extras** and **System checks**. Each feature's
+  on/off switch is on its topic's page. Hold A to go back.
+- **Hold A and B together for 2 seconds and let go, anywhere, to ask your
+  crew for help.** Do it again to cancel. Hold them **4 seconds** and let go
+  to put the watch to sleep; a press of either top button wakes it.
 - The phone remote can switch patterns too, and pick one from a list.
 
 The menu groups everything: Holiday, Santa Rampage, Beat Shows, Just for
@@ -133,21 +136,21 @@ dare). **Naughty Lights**: fourteen Christmas light shows, from Ho Ho Ho's, Leg 
 to Reindeer Stampede. The phone page's **North Pole Control** card sends the
 same cues, plus "3, 2, 1, Snowstorm" for the drop. Ten minutes before each
 move, every Puck says "Sleigh leaves in 10!". Don't want some of it?
-Settings, Features: **Rampage cues**, **Mistletoe**, **Spicy dares**.
+Settings, Crew: **Rampage cues**; Settings, Extras: **Mistletoe**, **Spicy dares**.
 
 **New Year's Eve**: the **New Year** app (in Festival) counts down to
 midnight from the time now, then fireworks, 2027 and a midnight kiss (ask
 first). For the last ten seconds and the first minute of the year, every
 Puck with its clock set does it over whatever it's showing, so the crew
 counts down together. Open the phone page once that day so the clock is
-right. Settings, Features, **New Year countdown** turns the takeover off.
+right. Settings, Crew, **New Year countdown** turns the takeover off.
 
 ## Your crew
 
 Everyone in your crew types the **same crew code** on the phone page (it
 starts as **B14**, so if you all leave it alone, you're already a crew).
 The watches talk to each other directly, over their own radio, with no
-pairing, Wi-Fi or phone signal needed. Crew messages (Settings, Features)
+pairing, Wi-Fi or phone signal needed. Crew messages (Settings, Crew)
 must be on, as it is to start with. If friends don't show up, open
 **Crew**: under "Looking for the crew..." it shows your code and what the
 radio hears ("Heard nothing" means the radios aren't reaching each other;
@@ -170,7 +173,7 @@ radio hears ("Heard nothing" means the radios aren't reaching each other;
   Meet at camp, On my way, Need water, Leaving soon, Come dance!, Love you,
   Bathroom run) to one friend or everyone. Tap the top for who, the arrows
   for what, then SEND.
-- **Help:** hold **A and B together** for 2 seconds. Every crew watch in
+- **Help:** hold **A and B together** for 2 seconds and let go. Every crew watch in
   range shows "(your name) NEEDS HELP" and how close you are, even on Silent,
   until you hold A and B again. Open **Find** to walk toward someone who
   needs help.
@@ -196,7 +199,7 @@ same moment. Tap one:
   the button shows when you tap it, or pick any colour on the phone page).
 
 Your friends' watches join in as long as **Crew messages** or **Crew sync**
-and **Swarm cues** are on (Settings, Features) and **Silent** is off. The phone page has the same buttons.
+and **Swarm cues** are on (Settings, Crew) and **Silent** is off. The phone page has the same buttons.
 
 The rest of the Swarm group:
 
@@ -221,12 +224,15 @@ The rest of the Swarm group:
 
 ## Turning things off
 
-Don't like something, or it's acting up? **Settings, Features** has an
-on/off switch for each feature: crew sync, crew messages, swarm cues,
-follow the leader, the help button, the fall alert, the lost screen, ear
-warnings, the water reminder, the battery saver, the flashlight shortcut,
-the lost lock, party mode auto-lock and the Easter eggs. Tap one to switch it.
-**Settings, Show in menu** hides whole groups you don't use (tap a group to
+Don't like something, or it's acting up? Every feature has an on/off
+switch, on its topic's page in Settings: **Crew** (crew sync, crew
+messages, swarm cues, follow the leader, DJ booth, cues, New Year),
+**Safety** (the help button, the fall alert, the lost screen, the lost
+lock, party mode auto-lock, the water reminder), **Sound and beat** (pet
+sounds, ear warnings), **Battery and power** (the battery saver, fast
+charge, port power) and **Extras** (the Easter eggs, the flashlight
+shortcut, mistletoe, spicy dares). Tap one to switch it.
+**Settings, Screen, Show in menu** hides whole groups you don't use (tap a group to
 hide it, again to show it). Everything is remembered.
 
 ## Flashlight
@@ -278,7 +284,7 @@ off!".
 **SHOUT** on a friend's **Find**, makes it strobe. Holding A and B for 2
 seconds still asks the crew for help, even when locked.
 
-**Switches** (Settings, Features): **Fall alert** (the crew and phone
+**Switches** (Settings, Safety): **Fall alert** (the crew and phone
 alerts), **Lost screen** (the If Lost screen coming up by itself), **Lost
 lock**, and **Party mode auto-lock**. The fall alert can be fooled now and
 then; turn it off if it bothers you.
@@ -312,7 +318,7 @@ buttons is the safer key.
 - **Ear Guard** shows how loud it is and how much of tonight's safe sound
   dose you've used. It starts set to 98, which matched a phone's sound
   meter on a real watch. Its "earplugs?" warnings start off: turn them on in
-  Settings, Features, Ear warnings, or on the phone page. To check your own
+  Settings, Sound and beat, Ear warnings, or on the phone page. To check your own
   watch, put a sound-meter phone app (such as NIOSH SLM) next to it on Ear
   Guard with music playing, compare the two, and type the corrected number
   on the phone page (the page explains).

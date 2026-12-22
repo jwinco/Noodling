@@ -10,6 +10,7 @@
 
 #include "app/Version.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -57,42 +58,114 @@ constexpr char kHiddenKey[] = "hideCats6";  // update 54: DJ Booth added
 
 // Holding A and B together this long asks the crew for help, or cancels it.
 constexpr float kHelpHold = 2.0f;
+// Update 61 (from the Kids Puck): held this long, both top buttons put the
+// watch to sleep when let go (Settings, Battery and power, "Top buttons
+// sleep"); then a help hold counts when they are let go before this.
+constexpr float kOffHold = 4.0f;
+constexpr float kOffShowAfter = 0.6f;     // the hold's ring shows after this
+constexpr uint32_t kNoOffBeforeMs = 15000;  // never in the first 15 s
 
 // The battery saver dims to this below kLowBattery percent.
 constexpr int kSaverBrightness = 30;
 constexpr int kFastChargeBrightness = 40;  // the most while fast charging (update 58)
 constexpr int kLowBattery = 20;
 
-// The menu's lists, and the rows of Settings.
-enum MenuKind { kHome, kCategoryMenu, kSettings, kFeatures, kShowMenu, kBeatMenu, kPetMenu, kFolderMenu };
-enum SettingRow {
-  kRowBrightness, kRowBeat, kRowTheme, kRowBackdrop,
-#ifdef TOTEM_MOLLY
-  kRowPalette,
-#endif
-  kRowSilent, kRowBluetooth, kRowWifi, kRowClock, kRowStart,
-  kRowFeatures, kRowShowMenu, kRowPet, kRowTouch, kRowBattery, kRowAbout, kRowTurnOff, kSettingRows
+// The menu's lists. kSettings shows page settingsPage_ of kPages.
+enum MenuKind { kHome, kCategoryMenu, kSettings, kShowMenu, kFolderMenu };
+// Update 60 (from the Kids Puck's update 28): Settings grouped by topic,
+// each page holding its own switches, in place of one long Features page
+// that had filled up (24 rows in Molly's edition). The saved keys,
+// defaults and phone commands are unchanged; only where each row shows.
+enum SettingItem {
+  kItBrightness,
+  // Screen
+  kItTheme, kItBackdrop, kItPalette, kItClock, kItName, kItStart, kItShowMenu,
+  // Sound and beat
+  kItSensitivity, kItDeepBass, kItKeepTime, kItPetSounds, kItBell, kItEars,
+  // Crew
+  kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear,
+  // Safety
+  kItHelp, kItFall, kItLost, kItLock, kItAuto, kItWater,
+  // Battery and power
+  kItBattery, kItSaver, kItFast, kItPort, kItTopOff, kItTurnOff,
+  // Connections
+  kItBluetooth, kItWifi,
+  // Gizmoth
+  kItPetStage, kItPetFill, kItPetEgg,
+  // Extras
+  kItEggs, kItTorch, kItMistletoe, kItSpicy,
+  // System checks
+  kItTouch, kItAbout,
+  kItEnd,   // ends a page's list
+  kItPage,  // + a page number: a row that opens that page
 };
-// Settings, Gizmoth (update 50): its stage, a fill-up and a new egg, for
-// after the watch has been wiped or to skip ahead.
-enum PetRow { kPetStage, kPetFill, kPetEgg, kPetRows };
-// Settings, Features: everything that can be switched off, in case someone
-// doesn't like it or it misbehaves.
-enum FeatureRow {
-  kFeatSync, kFeatCrewAlerts, kFeatSwarm, kFeatFollow, kFeatHelp, kFeatFall, kFeatLost, kFeatEars, kFeatWater,
-  kFeatSaver, kFeatFast, kFeatTorch, kFeatLock, kFeatAuto, kFeatRampage, kFeatMistletoe, kFeatSpicy, kFeatNewYear, kFeatPetSounds,
-#ifdef TOTEM_MOLLY
-  kFeatBell,  // Molly's Meditate (update 51)
-#endif
-  kFeatPort,  // the accessory port's 5 V (update 53)
-  kFeatDj,    // the DJ booth (update 54)
-  kFeatName,  // the watch's name on the clock (update 56)
-  kFeatEggs, kFeatureRows
+enum SettingPage {
+  kPgTop, kPgScreen, kPgSound, kPgCrew, kPgSafety, kPgPower, kPgConnect, kPgPet, kPgExtras, kPgChecks, kPageCount
 };
-// Settings, Beat: how the light shows find the kick drum (update 39).
-enum BeatRow { kBeatSensitivity, kBeatDeepBass, kBeatKeepTime, kBeatRows };
-static_assert(kFeatureRows <= MenuScreen::kMaxItems, "Features has more rows than a menu can show");
-static_assert(kSettingRows <= MenuScreen::kMaxItems, "Settings has more rows than a menu can show");
+constexpr int kMaxPageRows = 16;
+struct SettingsPage {
+  const char* title;
+  const char* about;  // its row's second line on the top page
+  float hue;
+  int items[kMaxPageRows];  // ends with kItEnd
+};
+constexpr SettingsPage kPages[kPageCount] = {
+    {"Settings", "", 0.0f,
+     {kItBrightness, kItPage + kPgScreen, kItPage + kPgSound, kItPage + kPgCrew, kItPage + kPgSafety,
+      kItPage + kPgPower, kItPage + kPgConnect, kItPage + kPgPet, kItPage + kPgExtras, kItPage + kPgChecks, kItEnd}},
+    {"Screen", "Theme, background, clock, menu", 0.70f,
+     {kItTheme, kItBackdrop,
+#ifdef TOTEM_MOLLY
+      kItPalette,
+#endif
+      kItClock, kItName, kItStart, kItShowMenu, kItEnd}},
+    {"Sound and beat", "Beat, pet sounds, ear warnings", 0.92f,
+     {kItSensitivity, kItDeepBass, kItKeepTime, kItPetSounds,
+#ifdef TOTEM_MOLLY
+      kItBell,
+#endif
+      kItEars, kItEnd}},
+    {"Crew", "Silent, sync, cues, DJ booth", 0.45f,
+     {kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear, kItEnd}},
+    {"Safety", "Help, falls, lost, lock, water", 0.02f,
+     {kItHelp, kItFall, kItLost, kItLock, kItAuto, kItWater, kItEnd}},
+    {"Battery and power", "Saver, fast charge, sleep, off", 0.33f,
+     {kItBattery, kItSaver, kItFast, kItPort, kItTopOff, kItTurnOff, kItEnd}},
+    {"Connections", "Bluetooth, Wi-Fi", 0.60f, {kItBluetooth, kItWifi, kItEnd}},
+    {"Gizmoth", "Its stage, fill up, a new egg", 0.82f, {kItPetStage, kItPetFill, kItPetEgg, kItEnd}},
+    {"Extras", "Surprises, flashlight, dares", 0.16f,
+     {kItEggs, kItTorch, kItMistletoe, kItSpicy, kItEnd}},
+    {"System checks", "Touch check, about", 0.50f, {kItTouch, kItAbout, kItEnd}},
+};
+// How many rows page `page` has.
+constexpr int pageRows(int page) {
+  int n = 0;
+  while (n < kMaxPageRows && kPages[page].items[n] != kItEnd) ++n;
+  return n;
+}
+constexpr bool pagesFit() {
+  for (int p = 0; p < kPageCount; ++p) {
+    if (pageRows(p) >= kMaxPageRows || pageRows(p) > MenuScreen::kMaxItems) return false;
+  }
+  return true;
+}
+static_assert(pagesFit(), "A Settings page has more rows than a menu can show");
+// The row of page `page` that shows `item`, or 0.
+int rowOf(int page, int item) {
+  for (int r = 0; r < pageRows(page); ++r) {
+    if (kPages[page].items[r] == item) return r;
+  }
+  return 0;
+}
+// The page that holds `item`, for going back to it.
+int pageOf(int item) {
+  for (int p = 0; p < kPageCount; ++p) {
+    for (int r = 0; r < pageRows(p); ++r) {
+      if (kPages[p].items[r] == item) return p;
+    }
+  }
+  return kPgTop;
+}
 }  // namespace
 
 App& app() {
@@ -151,6 +224,9 @@ bool App::begin() {
 
 namespace {
 constexpr const char* kBootStepKey = "bootStep";
+// Update 61: how the watch was last turned off, shown on the next welcome:
+// 1 both top buttons, 2 Settings, Turn off.
+[[maybe_unused]] constexpr const char* kOffByKey = "offBy";
 // What "bootStep" holds while start-up is under way; 0 once it went well.
 enum BootStep { kBootDone = 0, kBootBluetooth = 1, kBootCrewRadio = 2, kBootFirstSeconds = 3 };
 [[maybe_unused]] const char* bootStepName(int step) {
@@ -195,8 +271,15 @@ void App::beginWelcome() {
   const char* reason = platform::resetReason();
   const bool trouble = std::strcmp(reason, "crash") == 0 || std::strncmp(reason, "froze", 5) == 0 ||
                        std::strncmp(reason, "low power", 9) == 0;
-  if (trouble) addWelcomeLine(warnOrange(), "Last restart: %s", reason);
+  // Update 61 (from the Kids Puck): always say why it last restarted,
+  // orange when that was trouble, and how it was turned off last time.
+  addWelcomeLine(trouble ? warnOrange() : grey(), "Last restart: %s", reason);
 #ifndef TOTEM_VISUALIZERS_ONLY
+  const int offBy = platform::loadSetting(kOffByKey, 0);
+  if (offBy != 0) {
+    addWelcomeLine(grey(), "Last time: turned off by %s", offBy == 1 ? "both top buttons" : "Settings");
+    platform::saveSetting(kOffByKey, 0);
+  }
   const int last = platform::loadSetting(kBootStepKey, kBootDone);
   if (last != kBootDone) {
     safeStart_ = true;
@@ -389,16 +472,6 @@ void App::openMenu(int kind, int highlight) {
       const Pattern* p = allPatterns()[c.apps[i]];
       menu_.setItem(static_cast<int>(i), p->name(), "", c.hue + 0.03f * i);
     }
-  } else if (kind == kFeatures) {
-    menu_.open("Features", kFeatureRows, highlight);
-    fillSettings();
-  } else if (kind == kBeatMenu) {
-    menu_.open("Beat", kBeatRows, highlight);
-    fillSettings();
-  } else if (kind == kPetMenu) {
-    eggArmed_ = false;
-    menu_.open("Gizmoth", kPetRows, highlight);
-    fillSettings();
   } else if (kind == kShowMenu) {
     // Every group and folder but All Light Shows, which shows what the rest do.
     showCount_ = 0;
@@ -409,7 +482,8 @@ void App::openMenu(int kind, int highlight) {
     fillSettings();
   } else {
     offArmed_ = false;
-    menu_.open("Settings", kSettingRows, highlight);
+    eggArmed_ = false;
+    menu_.open(kPages[settingsPage_].title, pageRows(settingsPage_), highlight);
     fillSettings();
   }
 }
@@ -488,63 +562,6 @@ void App::openGroup(int category) {
 void App::fillSettings() {
   const PartyInfo& info = party_.info();
   char text[48];
-  if (menuKind_ == kFeatures) {
-    auto onOff = [](bool on, const char* what) { return on ? what : "Off"; };
-    menu_.setItem(kFeatSync, "Crew sync", party_.sync() ? "On - lights change with the crew" : "Off", 0.45f);
-    menu_.setItem(kFeatCrewAlerts, "Crew messages",
-                  info.crewAlerts ? "On - radio stays on (uses battery)" : "Off - only in crew apps", 0.42f);
-    menu_.setItem(kFeatSwarm, "Swarm cues", onOff(info.swarmCues, "On - join the crew's cues"), 0.13f);
-    menu_.setItem(kFeatFollow, "Follow the leader", onOff(info.followLeader, "On - copy the crew's leader"), 0.10f);
-    menu_.setItem(kFeatHelp, "Help button", onOff(info.helpButton, "On - hold A + B for help"), 0.0f);
-    menu_.setItem(kFeatFall, "Fall alert", onOff(info.fallAlert, "On - tells the crew if it falls"), 0.02f);
-    menu_.setItem(kFeatLost, "Lost screen", onOff(info.lostScreen, "On - shows If Lost after a fall"), 0.08f);
-    menu_.setItem(kFeatEars, "Ear warnings",
-                  info.earAlerts ? "On - \"earplugs?\" when it's loud"
-                                 : (party_.earCalibrated() ? "Off" : "Off - set for 98, as a phone reads"), 0.58f);
-    menu_.setItem(kFeatWater, "Water reminder", onOff(info.waterReminder, "On - every hour"), 0.55f);
-    menu_.setItem(kFeatSaver, "Battery saver", onOff(info.batterySaver, "On - dims below 20%"), 0.36f);
-    menu_.setItem(kFeatFast, "Fast charge",
-                  info.fastCharging ? "On - fast charging now"
-                  : info.fastCharge ? "On - faster to 80%, dims while charging"
-                                    : "Off - normal, gentlest on the battery",
-                  0.30f);
-    menu_.setItem(kFeatTorch, "Flashlight shortcut", onOff(info.flashlightKey, "On - hold A on the clock"), 0.16f);
-    menu_.setItem(kFeatLock, "Lost lock",
-                  !info.lostLock ? "Off" : (info.lockCodeSet ? "On - locks until your code" : "On - set a code on the phone"),
-                  0.62f);
-    std::snprintf(text, sizeof(text), "On - locks after %d min still", info.autoLockMinutes);
-    menu_.setItem(kFeatAuto, "Party mode auto-lock", info.autoLock ? text : "Off", 0.70f);
-    menu_.setItem(kFeatRampage, PUCK_CUES_WORD " cues", onOff(info.rampageCues, "On - Ho Ho Ho, Snowstorm, ..."), 0.98f);
-    menu_.setItem(kFeatMistletoe, "Mistletoe", onOff(info.mistletoe, "On - drops on two close " PUCK_WORDS), 0.36f);
-    menu_.setItem(kFeatSpicy, "Spicy dares", info.spicyDares ? "On - naughty deck in" : "Off - mild dares only", 0.94f);
-    menu_.setItem(kFeatNewYear, "New Year countdown", onOff(info.newYearPopUp, "On - every " PUCK_WORD " at midnight"), 0.13f);
-    menu_.setItem(kFeatPetSounds, "Pet sounds", onOff(info.petSounds, "On - Gizmoth chirps (not when Silent)"), 0.30f);
-#ifdef TOTEM_MOLLY
-    menu_.setItem(kFeatBell, "Meditation bell", onOff(info.meditationBell, "On - a bowl rings (not when Silent)"), 0.80f);
-#endif
-    menu_.setItem(kFeatPort, "Port power", info.portPower ? "On - for an add-on (uses battery)" : "Off - nothing plugged in",
-                  0.58f);
-    menu_.setItem(kFeatDj, "DJ booth", onOff(info.djBooth, "On - the DJ can change shows"), 0.88f);
-    menu_.setItem(kFeatName, "Name on clock", onOff(info.nameOnClock, "On - see whose watch it is"), 0.60f);
-    menu_.setItem(kFeatEggs, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f);
-    return;
-  }
-  if (menuKind_ == kBeatMenu) {
-    static constexpr const char* kLevelWords[] = {"", "fewest flashes", "fewer flashes", "normal", "more flashes",
-                                                  "most flashes"};
-    std::snprintf(text, sizeof(text), "%d of 5 - %s", info.beatSensitivity, kLevelWords[info.beatSensitivity]);
-    menu_.setItem(kBeatSensitivity, "Sensitivity", text, 0.92f);
-    menu_.setItem(kBeatDeepBass, "Deep bass mic", info.deepBass ? "On - hears under 200 Hz" : "Off - normal", 0.70f);
-    menu_.setItem(kBeatKeepTime, "Keep time", info.keepTime ? "On - fills missed kicks" : "Off - normal", 0.50f);
-    return;
-  }
-  if (menuKind_ == kPetMenu) {
-    DustyPattern::describe(text, sizeof(text));
-    menu_.setItem(kPetStage, "Stage", text, 0.80f);
-    menu_.setItem(kPetFill, "Fill up", "Food, water, fun and rest all full", 0.33f);
-    menu_.setItem(kPetEgg, "New egg", eggArmed_ ? "Tap again to start over" : "Start again from an egg", 0.0f);
-    return;
-  }
   if (menuKind_ == kShowMenu) {
     const auto& categories = allCategories();
     for (int r = 0; r < showCount_; ++r) {
@@ -559,88 +576,222 @@ void App::fillSettings() {
     }
     return;
   }
-  std::snprintf(text, sizeof(text), "%d%% - tap to change", savedBrightness_);
-  menu_.setItem(kRowBrightness, "Brightness", text, 0.14f);
-  std::snprintf(text, sizeof(text), "Sensitivity %d of 5%s%s", info.beatSensitivity, info.deepBass ? ", deep bass" : "",
-                info.keepTime ? ", keep time" : "");
-  menu_.setItem(kRowBeat, "Beat", text, 0.92f);
-  menu_.setItem(kRowTheme, "Theme", info.lightTheme ? "Light" : "Dark", 0.70f);
-  // Update 44: the background behind the menus and clock (and in Molly's
-  // edition living art ones), and Molly's colours.
-  const os::Backdrop& backdrop = os::kBackdrops[info.backdrop];
-  std::snprintf(text, sizeof(text), "%s%s - tap to change", backdrop.name, backdrop.art >= 0 ? " (living art)" : "");
-  menu_.setItem(kRowBackdrop, "Background", text, backdrop.art >= 0 || backdrop.sat > 0.0f ? backdrop.hue : 0.6f);
-#ifdef TOTEM_MOLLY
-  std::snprintf(text, sizeof(text), "%s - tap to change", os::kPalettes[info.palette].name);
-  menu_.setItem(kRowPalette, "Colours", text, os::kPalettes[info.palette].hue);
-#endif
-  menu_.setItem(kRowSilent, "Silent", info.silent ? "On - no pop-ups or cues" : "Off - crew calls pop up", 0.95f);
-  if (!info.phoneOn) {
-    std::snprintf(text, sizeof(text), "Off");
-  } else {
-    // Its name, so you know which one to pick on the phone (update 50).
-    std::snprintf(text, sizeof(text), "%s - %s", party_.bluetoothName(), info.phoneConnected ? "connected" : "on");
-  }
-  menu_.setItem(kRowBluetooth, "Bluetooth", text, 0.60f);
-  char network[40];
-  party_.wifiName(network, sizeof(network));
-  if (!info.wifiAllowed) {
-    std::snprintf(text, sizeof(text), "Off");
-  } else if (network[0] == '\0') {
-    std::snprintf(text, sizeof(text), "On - none set up yet");
-  } else {
-    std::snprintf(text, sizeof(text), "On - %s", network);
-  }
-  menu_.setItem(kRowWifi, "Wi-Fi", text, 0.50f);
-  menu_.setItem(kRowClock, "Clock", info.clock24 ? "24-hour" : "12-hour", 0.55f);
-  menu_.setItem(kRowStart, "Start with", startLast_ ? "The last app" : "The Clock", 0.30f);
-  menu_.setItem(kRowFeatures, "Features", "Turn things on and off", 0.13f);
-  int shown = 0;
-  int groups = 0;
-  for (size_t i = 0; i < allCategories().size(); ++i) {
-    if (allCategories()[i].all) continue;
-    ++groups;
-    shown += hidden(static_cast<int>(i)) ? 0 : 1;
-  }
-  std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, groups);
-  menu_.setItem(kRowShowMenu, "Show in menu", text, 0.75f);
-  menu_.setItem(kRowPet, "Gizmoth", "Its stage, fill up, a new egg", 0.82f);
-  {
-    // Update 56 (from the Kids Puck): tap five dots to fix where taps land.
-    const fx::TouchCal& cal = touchfix::current();
-    const bool fixed = cal.sx != 1.0f || cal.sy != 1.0f || cal.ox != 0.0f || cal.oy != 0.0f;
-    menu_.setItem(kRowTouch, "Touch check", fixed ? "Fixed - tap to check again" : "Tap the dots to fix taps", 0.50f);
-  }
-  menu_.setItem(kRowTurnOff, "Turn off", offArmed_ ? "Tap again to turn off" : "Tap twice to turn off",
-                0.02f);
-  if (info.battery < 0) {
-    std::snprintf(text, sizeof(text), "Unknown");
-  } else {
-    // The battery timer (update 53): how long since it came off the
-    // charger, or while charging how long the last full run lasted.
-    char run[16];
-    if (info.charging) {
-      if (info.lastBatteryRun > 0) {
-        fx::formatRunTime(info.lastBatteryRun, run, sizeof(run));
-        std::snprintf(text, sizeof(text), "%d%% - charging, last run %s", info.battery, run);
-      } else {
-        std::snprintf(text, sizeof(text), info.fastCharging ? "%d%% - fast charging" : "%d%% - charging", info.battery);
+  auto onOff = [](bool on, const char* what) { return on ? what : "Off"; };
+  const SettingsPage& page = kPages[settingsPage_];
+  for (int row = 0; row < pageRows(settingsPage_); ++row) {
+    const int item = page.items[row];
+    if (item >= kItPage) {
+      const SettingsPage& sub = kPages[item - kItPage];
+      menu_.setItem(row, sub.title, sub.about, sub.hue);
+      continue;
+    }
+    switch (item) {
+      case kItBrightness:
+        std::snprintf(text, sizeof(text), "%d%% - tap to change", savedBrightness_);
+        menu_.setItem(row, "Brightness", text, 0.14f);
+        break;
+      // Screen
+      case kItTheme: menu_.setItem(row, "Theme", info.lightTheme ? "Light" : "Dark", 0.70f); break;
+      case kItBackdrop: {
+        // Update 44: the background behind the menus and clock (and in
+        // Molly's edition living art ones), and Molly's colours.
+        const os::Backdrop& backdrop = os::kBackdrops[info.backdrop];
+        std::snprintf(text, sizeof(text), "%s%s - tap to change", backdrop.name, backdrop.art >= 0 ? " (living art)" : "");
+        menu_.setItem(row, "Background", text, backdrop.art >= 0 || backdrop.sat > 0.0f ? backdrop.hue : 0.6f);
+        break;
       }
-    } else if (info.batteryRun > 0) {
-      fx::formatRunTime(info.batteryRun, run, sizeof(run));
-      std::snprintf(text, sizeof(text), info.batteryRunFromStart ? "%d%% - on for %s" : "%d%% - %s off charger",
-                    info.battery, run);
-    } else {
-      std::snprintf(text, sizeof(text), "%d%%", info.battery);
+      case kItPalette:
+        std::snprintf(text, sizeof(text), "%s - tap to change", os::kPalettes[info.palette].name);
+        menu_.setItem(row, "Colours", text, os::kPalettes[info.palette].hue);
+        break;
+      case kItClock: menu_.setItem(row, "Clock", info.clock24 ? "24-hour" : "12-hour", 0.55f); break;
+      case kItName: menu_.setItem(row, "Name on clock", onOff(info.nameOnClock, "On - see whose watch it is"), 0.60f); break;
+      case kItStart: menu_.setItem(row, "Start with", startLast_ ? "The last app" : "The Clock", 0.30f); break;
+      case kItShowMenu: {
+        int shown = 0;
+        int groups = 0;
+        for (size_t c = 0; c < allCategories().size(); ++c) {
+          if (allCategories()[c].all) continue;
+          ++groups;
+          shown += hidden(static_cast<int>(c)) ? 0 : 1;
+        }
+        std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, groups);
+        menu_.setItem(row, "Show in menu", text, 0.75f);
+        break;
+      }
+      // Sound and beat
+      case kItSensitivity: {
+        static constexpr const char* kLevelWords[] = {"", "fewest flashes", "fewer flashes", "normal", "more flashes",
+                                                      "most flashes"};
+        std::snprintf(text, sizeof(text), "%d of 5 - %s", info.beatSensitivity, kLevelWords[info.beatSensitivity]);
+        menu_.setItem(row, "Beat sensitivity", text, 0.92f);
+        break;
+      }
+      case kItDeepBass:
+        menu_.setItem(row, "Deep bass mic", info.deepBass ? "On - hears under 200 Hz" : "Off - normal", 0.70f);
+        break;
+      case kItKeepTime:
+        menu_.setItem(row, "Keep time", info.keepTime ? "On - fills missed kicks" : "Off - normal", 0.50f);
+        break;
+      case kItPetSounds:
+        menu_.setItem(row, "Pet sounds", onOff(info.petSounds, "On - Gizmoth chirps (not when Silent)"), 0.30f);
+        break;
+      case kItBell:
+        menu_.setItem(row, "Meditation bell", onOff(info.meditationBell, "On - a bowl rings (not when Silent)"), 0.80f);
+        break;
+      case kItEars:
+        menu_.setItem(row, "Ear warnings",
+                      info.earAlerts ? "On - \"earplugs?\" when it's loud"
+                                     : (party_.earCalibrated() ? "Off" : "Off - set for 98, as a phone reads"),
+                      0.58f);
+        break;
+      // Crew
+      case kItSilent:
+        menu_.setItem(row, "Silent", info.silent ? "On - no pop-ups or cues" : "Off - crew calls pop up", 0.95f);
+        break;
+      case kItSync:
+        menu_.setItem(row, "Crew sync", party_.sync() ? "On - lights change with the crew" : "Off", 0.45f);
+        break;
+      case kItCrewAlerts:
+        menu_.setItem(row, "Crew messages",
+                      info.crewAlerts ? "On - radio stays on (uses battery)" : "Off - only in crew apps", 0.42f);
+        break;
+      case kItSwarm: menu_.setItem(row, "Swarm cues", onOff(info.swarmCues, "On - join the crew's cues"), 0.13f); break;
+      case kItFollow:
+        menu_.setItem(row, "Follow the leader", onOff(info.followLeader, "On - copy the crew's leader"), 0.10f);
+        break;
+      case kItDj: menu_.setItem(row, "DJ booth", onOff(info.djBooth, "On - the DJ can change shows"), 0.88f); break;
+      case kItRampage:
+        menu_.setItem(row, PUCK_CUES_WORD " cues", onOff(info.rampageCues, "On - Ho Ho Ho, Snowstorm, ..."), 0.98f);
+        break;
+      case kItNewYear:
+        menu_.setItem(row, "New Year countdown", onOff(info.newYearPopUp, "On - every " PUCK_WORD " at midnight"), 0.13f);
+        break;
+      // Safety
+      case kItHelp: menu_.setItem(row, "Help button", onOff(info.helpButton, "On - hold A + B for help"), 0.0f); break;
+      case kItFall: menu_.setItem(row, "Fall alert", onOff(info.fallAlert, "On - tells the crew if it falls"), 0.02f); break;
+      case kItLost:
+        menu_.setItem(row, "Lost screen", onOff(info.lostScreen, "On - shows If Lost after a fall"), 0.08f);
+        break;
+      case kItLock:
+        menu_.setItem(row, "Lost lock",
+                      !info.lostLock ? "Off" : (info.lockCodeSet ? "On - locks until your code" : "On - set a code on the phone"),
+                      0.62f);
+        break;
+      case kItAuto:
+        std::snprintf(text, sizeof(text), "On - locks after %d min still", info.autoLockMinutes);
+        menu_.setItem(row, "Party mode auto-lock", info.autoLock ? text : "Off", 0.70f);
+        break;
+      case kItWater: menu_.setItem(row, "Water reminder", onOff(info.waterReminder, "On - every hour"), 0.55f); break;
+      // Battery and power
+      case kItBattery:
+        if (info.battery < 0) {
+          std::snprintf(text, sizeof(text), "Unknown");
+        } else {
+          // The battery timer (update 53): how long since it came off the
+          // charger, or while charging how long the last full run lasted.
+          char run[16];
+          if (info.charging) {
+            if (info.lastBatteryRun > 0) {
+              fx::formatRunTime(info.lastBatteryRun, run, sizeof(run));
+              std::snprintf(text, sizeof(text), "%d%% - charging, last run %s", info.battery, run);
+            } else {
+              std::snprintf(text, sizeof(text), info.fastCharging ? "%d%% - fast charging" : "%d%% - charging",
+                            info.battery);
+            }
+          } else if (info.batteryRun > 0) {
+            fx::formatRunTime(info.batteryRun, run, sizeof(run));
+            std::snprintf(text, sizeof(text), info.batteryRunFromStart ? "%d%% - on for %s" : "%d%% - %s off charger",
+                          info.battery, run);
+          } else {
+            std::snprintf(text, sizeof(text), "%d%%", info.battery);
+          }
+        }
+        menu_.setItem(row, "Battery", text, 0.33f);
+        break;
+      case kItSaver: menu_.setItem(row, "Battery saver", onOff(info.batterySaver, "On - dims below 20%"), 0.36f); break;
+      case kItFast:
+        menu_.setItem(row, "Fast charge",
+                      info.fastCharging ? "On - fast charging now"
+                      : info.fastCharge ? "On - faster to 80%, dims while charging"
+                                        : "Off - normal, gentlest on the battery",
+                      0.30f);
+        break;
+      case kItPort:
+        menu_.setItem(row, "Port power",
+                      info.portPower ? "On - for an add-on (uses battery)" : "Off - nothing plugged in", 0.58f);
+        break;
+      case kItTopOff:
+        // Update 61 (from the Kids Puck).
+        menu_.setItem(row, "Top buttons sleep",
+                      info.topButtonsSleep ? "On - hold both 4 s, let go" : "Off - top buttons stay awake", 0.62f);
+        break;
+      case kItTurnOff:
+        menu_.setItem(row, "Turn off", offArmed_ ? "Tap again to turn off" : "Tap twice to turn off", 0.02f);
+        break;
+      // Connections
+      case kItBluetooth:
+        if (!info.phoneOn) {
+          std::snprintf(text, sizeof(text), "Off");
+        } else {
+          // Its name, so you know which one to pick on the phone (update 50).
+          std::snprintf(text, sizeof(text), "%s - %s", party_.bluetoothName(), info.phoneConnected ? "connected" : "on");
+        }
+        menu_.setItem(row, "Bluetooth", text, 0.60f);
+        break;
+      case kItWifi: {
+        char network[40];
+        party_.wifiName(network, sizeof(network));
+        if (!info.wifiAllowed) {
+          std::snprintf(text, sizeof(text), "Off");
+        } else if (network[0] == '\0') {
+          std::snprintf(text, sizeof(text), "On - none set up yet");
+        } else {
+          std::snprintf(text, sizeof(text), "On - %s", network);
+        }
+        menu_.setItem(row, "Wi-Fi", text, 0.50f);
+        break;
+      }
+      // Gizmoth (update 50)
+      case kItPetStage:
+        DustyPattern::describe(text, sizeof(text));
+        menu_.setItem(row, "Stage", text, 0.80f);
+        break;
+      case kItPetFill: menu_.setItem(row, "Fill up", "Food, water, fun and rest all full", 0.33f); break;
+      case kItPetEgg:
+        menu_.setItem(row, "New egg", eggArmed_ ? "Tap again to start over" : "Start again from an egg", 0.0f);
+        break;
+      // Extras
+      case kItEggs: menu_.setItem(row, "Easter eggs", onOff(info.easterEggs, "On - surprises"), 0.83f); break;
+      case kItTorch:
+        menu_.setItem(row, "Flashlight shortcut", onOff(info.flashlightKey, "On - hold A on the clock"), 0.16f);
+        break;
+      case kItMistletoe:
+        menu_.setItem(row, "Mistletoe", onOff(info.mistletoe, "On - drops on two close " PUCK_WORDS), 0.36f);
+        break;
+      case kItSpicy:
+        menu_.setItem(row, "Spicy dares", info.spicyDares ? "On - naughty deck in" : "Off - mild dares only", 0.94f);
+        break;
+      // System checks
+      case kItTouch: {
+        // Update 56 (from the Kids Puck): tap five dots to fix where taps land.
+        // Update 61: every watch starts on the built-in fix; "Own fix" once
+        // this watch's own Touch check has been saved.
+        menu_.setItem(row, "Touch check", touchfix::ownFix() ? "Own fix - tap to check again" : "Built-in fix - tap to check", 0.50f);
+        break;
+      }
+      case kItAbout:
+#ifdef TOTEM_MOLLY
+        menu_.setItem(row, "About", "Made for Molly, on Justin's Stopwatch", 0.48f);
+#else
+        menu_.setItem(row, "About", PARTY_PUCK_EDITION ", on Justin's Stopwatch", 0.83f);
+#endif
+        break;
+      default: break;
     }
   }
-  menu_.setItem(kRowBattery, "Battery", text, 0.33f);
-#ifdef TOTEM_MOLLY
-  menu_.setItem(kRowAbout, "About", "Made for Molly, on Justin's Stopwatch", 0.48f);
-#else
-  menu_.setItem(kRowAbout, "About", PARTY_PUCK_EDITION ", on Justin's Stopwatch", 0.83f);
-#endif
 }
+
 
 void App::showHome() {
   if (!ready_) return;
@@ -650,6 +801,7 @@ void App::showHome() {
 
 void App::showSettings() {
   if (!ready_) return;
+  settingsPage_ = kPgTop;
   openMenu(kSettings, 0);
 }
 
@@ -682,6 +834,7 @@ void App::menuPicked(int row) {
       category_ = -1;
       selectPattern(kClockApp, true);
     } else if (row == homeCount_ + 1) {
+      settingsPage_ = kPgTop;
       openMenu(kSettings, 0);
     } else {
       const int picked = homeCats_[row - 1];
@@ -696,67 +849,6 @@ void App::menuPicked(int row) {
     openGroup(folderCats_[row]);
   } else if (menuKind_ == kCategoryMenu) {
     selectPattern(appsOf(category_)[row], true);
-  } else if (menuKind_ == kFeatures) {
-    PartyInfo& info = party_.info();
-    switch (row) {
-      case kFeatSync: party_.setSync(!party_.sync()); break;
-      case kFeatCrewAlerts: party_.setCrewAlerts(!info.crewAlerts); break;
-      case kFeatSwarm: party_.setFeature(Party::Feature::SwarmCues, !info.swarmCues); break;
-      case kFeatFollow: party_.setFeature(Party::Feature::FollowLeader, !info.followLeader); break;
-      case kFeatHelp: party_.setFeature(Party::Feature::HelpButton, !info.helpButton); break;
-      case kFeatFall: party_.setFallAlert(!info.fallAlert); break;
-      case kFeatLost: party_.setFeature(Party::Feature::LostScreen, !info.lostScreen); break;
-      case kFeatEars:
-        // Update 56: 98 matched a phone's meter, so warnings can go on
-        // without setting it on the phone page first.
-        party_.setEarAlerts(!info.earAlerts);
-        break;
-      case kFeatWater: party_.setFeature(Party::Feature::WaterReminder, !info.waterReminder); break;
-      case kFeatSaver: party_.setBatterySaver(!info.batterySaver); break;
-      case kFeatFast: party_.setFeature(Party::Feature::FastCharge, !info.fastCharge); break;
-      case kFeatTorch: party_.setFeature(Party::Feature::FlashlightKey, !info.flashlightKey); break;
-      case kFeatLock: party_.setFeature(Party::Feature::LostLock, !info.lostLock); break;
-      case kFeatAuto: party_.setFeature(Party::Feature::AutoLock, !info.autoLock); break;
-      case kFeatRampage: party_.setFeature(Party::Feature::RampageCues, !info.rampageCues); break;
-      case kFeatMistletoe: party_.setFeature(Party::Feature::Mistletoe, !info.mistletoe); break;
-      case kFeatSpicy: party_.setFeature(Party::Feature::SpicyDares, !info.spicyDares); break;
-      case kFeatNewYear: party_.setFeature(Party::Feature::NewYear, !info.newYearPopUp); break;
-      case kFeatPetSounds: party_.setFeature(Party::Feature::PetSounds, !info.petSounds); break;
-#ifdef TOTEM_MOLLY
-      case kFeatBell: party_.setFeature(Party::Feature::MeditationBell, !info.meditationBell); break;
-#endif
-      case kFeatPort: party_.setFeature(Party::Feature::PortPower, !info.portPower); break;
-      case kFeatDj: party_.setFeature(Party::Feature::DjBooth, !info.djBooth); break;
-      case kFeatName: party_.setFeature(Party::Feature::NameOnClock, !info.nameOnClock); break;
-      case kFeatEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
-      default: break;
-    }
-    fillSettings();
-  } else if (menuKind_ == kBeatMenu) {
-    PartyInfo& info = party_.info();
-    switch (row) {
-      case kBeatSensitivity: party_.setBeatSensitivity(info.beatSensitivity % fx::kBeatSensitivityLevels + 1); break;
-      case kBeatDeepBass: party_.setDeepBass(!info.deepBass); break;
-      case kBeatKeepTime: party_.setKeepTime(!info.keepTime); break;
-      default: break;
-    }
-    fillSettings();
-  } else if (menuKind_ == kPetMenu) {
-    switch (row) {
-      case kPetStage: DustyPattern::nextStage(); break;
-      case kPetFill: DustyPattern::fillUp(); break;
-      case kPetEgg:
-        if (eggArmed_) {
-          DustyPattern::newEgg();
-          eggArmed_ = false;
-        } else {
-          eggArmed_ = true;
-        }
-        break;
-      default: break;
-    }
-    if (row != kPetEgg) eggArmed_ = false;
-    fillSettings();
   } else if (menuKind_ == kShowMenu) {
     hiddenCats_ ^= 1 << showCats_[row];
     platform::saveSetting(kHiddenKey, hiddenCats_);
@@ -764,44 +856,101 @@ void App::menuPicked(int row) {
     fillSettings();
   } else {
     PartyInfo& info = party_.info();
-    if (row != kRowTurnOff) offArmed_ = false;
-    switch (row) {
-      case kRowBrightness:
+    const int item = kPages[settingsPage_].items[row];
+    if (item != kItTurnOff) offArmed_ = false;
+    if (item != kItPetEgg) eggArmed_ = false;
+    if (item >= kItPage) {
+      settingsPage_ = item - kItPage;
+      openMenu(kSettings, 0);
+      return;
+    }
+    switch (item) {
+      case kItBrightness:
         brightnessFromMenu_ = true;
         screen_ = Screen::Pattern;  // showBrightness opens from a pattern
         showBrightness();
         return;
-      case kRowTheme: party_.setLightTheme(!info.lightTheme); break;
-      case kRowBackdrop: party_.setBackdrop((info.backdrop + 1) % os::kBackdropCount); break;
+      // Screen
+      case kItTheme: party_.setLightTheme(!info.lightTheme); break;
+      case kItBackdrop: party_.setBackdrop((info.backdrop + 1) % os::kBackdropCount); break;
 #ifdef TOTEM_MOLLY
-      case kRowPalette: party_.setPalette((info.palette + 1) % os::kPaletteCount); break;
+      case kItPalette: party_.setPalette((info.palette + 1) % os::kPaletteCount); break;
 #endif
-      case kRowSilent: party_.setSilent(!info.silent); break;
-      case kRowBluetooth: party_.setPhoneOn(!info.phoneOn); break;
-      case kRowWifi: party_.setWifiAllowed(!info.wifiAllowed); break;
-      case kRowClock: party_.setClock24(!info.clock24); break;
-      case kRowFeatures: openMenu(kFeatures, 0); return;
-      case kRowBeat: openMenu(kBeatMenu, 0); return;
-      case kRowShowMenu: openMenu(kShowMenu, 0); return;
-      case kRowPet: openMenu(kPetMenu, 0); return;
-      case kRowTouch:
-        category_ = -1;
-        selectPattern(kTouchCheckApp, true);
-        return;
-      case kRowTurnOff:
-        if (offArmed_) {
-          // Saved settings are already saved; the pet saves itself now.
-          platform::logf("turning off");
-          platform::powerOff();
-        }
-        offArmed_ = true;
-        fillSettings();
-        return;
-      case kRowStart:
+      case kItClock: party_.setClock24(!info.clock24); break;
+      case kItName: party_.setFeature(Party::Feature::NameOnClock, !info.nameOnClock); break;
+      case kItStart:
         startLast_ = !startLast_;
         platform::saveSetting(kStartLastKey, startLast_ ? 1 : 0);
         if (startLast_) platform::saveSetting(kLastAppKey, static_cast<int>(index_));
         break;
+      case kItShowMenu: openMenu(kShowMenu, 0); return;
+      // Sound and beat
+      case kItSensitivity: party_.setBeatSensitivity(info.beatSensitivity % fx::kBeatSensitivityLevels + 1); break;
+      case kItDeepBass: party_.setDeepBass(!info.deepBass); break;
+      case kItKeepTime: party_.setKeepTime(!info.keepTime); break;
+      case kItPetSounds: party_.setFeature(Party::Feature::PetSounds, !info.petSounds); break;
+#ifdef TOTEM_MOLLY
+      case kItBell: party_.setFeature(Party::Feature::MeditationBell, !info.meditationBell); break;
+#endif
+      case kItEars:
+        // Update 56: 98 matched a phone's meter, so warnings can go on
+        // without setting it on the phone page first.
+        party_.setEarAlerts(!info.earAlerts);
+        break;
+      // Crew
+      case kItSilent: party_.setSilent(!info.silent); break;
+      case kItSync: party_.setSync(!party_.sync()); break;
+      case kItCrewAlerts: party_.setCrewAlerts(!info.crewAlerts); break;
+      case kItSwarm: party_.setFeature(Party::Feature::SwarmCues, !info.swarmCues); break;
+      case kItFollow: party_.setFeature(Party::Feature::FollowLeader, !info.followLeader); break;
+      case kItDj: party_.setFeature(Party::Feature::DjBooth, !info.djBooth); break;
+      case kItRampage: party_.setFeature(Party::Feature::RampageCues, !info.rampageCues); break;
+      case kItNewYear: party_.setFeature(Party::Feature::NewYear, !info.newYearPopUp); break;
+      // Safety
+      case kItHelp: party_.setFeature(Party::Feature::HelpButton, !info.helpButton); break;
+      case kItFall: party_.setFallAlert(!info.fallAlert); break;
+      case kItLost: party_.setFeature(Party::Feature::LostScreen, !info.lostScreen); break;
+      case kItLock: party_.setFeature(Party::Feature::LostLock, !info.lostLock); break;
+      case kItAuto: party_.setFeature(Party::Feature::AutoLock, !info.autoLock); break;
+      case kItWater: party_.setFeature(Party::Feature::WaterReminder, !info.waterReminder); break;
+      // Battery and power
+      case kItSaver: party_.setBatterySaver(!info.batterySaver); break;
+      case kItFast: party_.setFeature(Party::Feature::FastCharge, !info.fastCharge); break;
+      case kItPort: party_.setFeature(Party::Feature::PortPower, !info.portPower); break;
+      case kItTopOff: party_.setFeature(Party::Feature::TopButtonsSleep, !info.topButtonsSleep); break;
+      case kItTurnOff:
+        if (offArmed_) {
+          // Saved settings are already saved; the pet saves itself now.
+          platform::logf("turning off");
+          platform::saveSetting(kOffByKey, 2);
+          platform::powerOff();
+        }
+        offArmed_ = true;
+        break;
+      // Connections
+      case kItBluetooth: party_.setPhoneOn(!info.phoneOn); break;
+      case kItWifi: party_.setWifiAllowed(!info.wifiAllowed); break;
+      // Gizmoth
+      case kItPetStage: DustyPattern::nextStage(); break;
+      case kItPetFill: DustyPattern::fillUp(); break;
+      case kItPetEgg:
+        if (eggArmed_) {
+          DustyPattern::newEgg();
+          eggArmed_ = false;
+        } else {
+          eggArmed_ = true;
+        }
+        break;
+      // Extras
+      case kItEggs: party_.setFeature(Party::Feature::EasterEggs, !info.easterEggs); break;
+      case kItTorch: party_.setFeature(Party::Feature::FlashlightKey, !info.flashlightKey); break;
+      case kItMistletoe: party_.setFeature(Party::Feature::Mistletoe, !info.mistletoe); break;
+      case kItSpicy: party_.setFeature(Party::Feature::SpicyDares, !info.spicyDares); break;
+      // System checks
+      case kItTouch:
+        category_ = -1;
+        selectPattern(kTouchCheckApp, true);
+        return;
       default: break;
     }
     fillSettings();
@@ -809,21 +958,22 @@ void App::menuPicked(int row) {
 }
 
 // Hold A: back one level. A group goes back to its folder (Light Shows) or
-// home, a folder and Settings to home, home to the Clock.
+// home, a Settings page to Settings, a folder and Settings to home, home to
+// the Clock.
 void App::menuBack() {
   if (menuKind_ == kHome) {
     category_ = -1;
     selectPattern(kClockApp, true);
+  } else if (menuKind_ == kSettings && settingsPage_ != kPgTop) {
+    // A page goes back to Settings, on the row that opened it.
+    const int from = settingsPage_;
+    settingsPage_ = kPgTop;
+    openMenu(kSettings, rowOf(kPgTop, kItPage + from));
   } else if (menuKind_ == kSettings) {
     openMenu(kHome, homeCount_ + 1);
-  } else if (menuKind_ == kFeatures) {
-    openMenu(kSettings, kRowFeatures);
   } else if (menuKind_ == kShowMenu) {
-    openMenu(kSettings, kRowShowMenu);
-  } else if (menuKind_ == kBeatMenu) {
-    openMenu(kSettings, kRowBeat);
-  } else if (menuKind_ == kPetMenu) {
-    openMenu(kSettings, kRowPet);
+    settingsPage_ = kPgScreen;
+    openMenu(kSettings, rowOf(kPgScreen, kItShowMenu));
   } else if (menuKind_ == kFolderMenu) {
     openMenu(kHome, homeRowOf(folder_));
   } else if (category_ >= 0 && allCategories()[category_].parent >= 0) {
@@ -950,7 +1100,8 @@ void App::closeBrightness() {
 #ifndef TOTEM_VISUALIZERS_ONLY
   if (brightnessFromMenu_) {
     brightnessFromMenu_ = false;
-    openMenu(kSettings, kRowBrightness);
+    settingsPage_ = kPgTop;
+    openMenu(kSettings, rowOf(kPgTop, kItBrightness));
     return;
   }
 #endif
@@ -1001,6 +1152,41 @@ void App::drawNoMicrophone() {
 }
 
 #ifndef TOTEM_VISUALIZERS_ONLY
+// Update 61: while both top buttons are held (and may end in sleep), a ring
+// round the edge fills over 4 s and says what letting go will do.
+void App::drawTopButtonHold() {
+  if (!bothCanSleep_ || (bothFor_ < kOffShowAfter && !offHeld_)) return;
+  const PartyInfo& info = party_.info();
+  const int w = canvas_.width(), cx = w / 2, cy = canvas_.height() / 2;
+  const float share = std::min(1.0f, bothFor_ / kOffHold);
+  const bool help = bothFor_ >= kHelpHold && !offHeld_ && info.helpButton;
+  const uint16_t lit = offHeld_ ? lgfx::color565(90, 150, 255)
+                       : help   ? lgfx::color565(255, 150, 40)
+                                : lgfx::color565(150, 150, 160);
+  canvas_.fillCircle(cx, cy, w * 0.30f, TFT_BLACK);
+  canvas_.fillArc(cx, cy, w / 2, w / 2 - 16, 0, 360, lgfx::color565(40, 40, 48));
+  if (share > 0.0f) canvas_.fillArc(cx, cy, w / 2, w / 2 - 16, 270, 270 + 360.0f * share, lit);
+  canvas_.setTextDatum(middle_center);
+  canvas_.setTextColor(lit, TFT_BLACK);
+  canvas_.setFont(&fonts::FreeSansBold12pt7b);
+  if (offHeld_) {
+    canvas_.drawString("Let go to sleep", cx, cy - 16);
+    canvas_.setFont(&fonts::FreeSans9pt7b);
+    canvas_.setTextColor(TFT_WHITE, TFT_BLACK);
+    canvas_.drawString("A top button wakes it", cx, cy + 20);
+  } else if (help) {
+    canvas_.drawString(info.helpOn ? "Let go: stop help" : "Let go: call for help", cx, cy - 16);
+    canvas_.setFont(&fonts::FreeSans9pt7b);
+    canvas_.setTextColor(TFT_WHITE, TFT_BLACK);
+    canvas_.drawString("Keep holding to sleep", cx, cy + 20);
+  } else {
+    canvas_.drawString("Keep holding...", cx, cy - 16);
+    canvas_.setFont(&fonts::FreeSans9pt7b);
+    canvas_.setTextColor(TFT_WHITE, TFT_BLACK);
+    canvas_.drawString(info.helpButton ? "2 s help, 4 s sleep" : "4 s to sleep", cx, cy + 20);
+  }
+}
+
 // The panel's brightness each frame: full while strobing to be found, dimmed
 // by the battery saver when low, otherwise as set. Warns once at 10%.
 void App::runPower() {
@@ -1167,16 +1353,37 @@ void App::update() {
 #ifndef TOTEM_VISUALIZERS_ONLY
   // Both buttons held together: the help button. Neither counts on its own
   // until both are let go.
+  // Update 61 (from the Kids Puck): with "Top buttons sleep" on, help
+  // counts when they are let go between 2 and 4 s, and past 4 s letting go
+  // puts the watch to sleep (not while locked, nor in the first 15 s, nor
+  // before both have been up once since it started, so the press that woke
+  // it can't turn it off again).
+  if (!input.buttonA && !input.buttonB) bothUpSinceStart_ = true;
+  const bool canSleep = party_.info().topButtonsSleep && !party_.info().locked && bothUpSinceStart_ &&
+                        now > kNoOffBeforeMs;
   if (input.buttonA && input.buttonB) {
     buttonA_.reset();
     buttonB_.reset();
     a = b = fx::ButtonEvent::None;
     bothFor_ += dt;
-    if (bothFor_ >= kHelpHold && !helpToggled_ && party_.info().helpButton) {
+    bothCanSleep_ = canSleep;
+    if (!canSleep && bothFor_ >= kHelpHold && !helpToggled_ && party_.info().helpButton) {
       helpToggled_ = true;
       party_.toggleHelp();
     }
+    if (canSleep && bothFor_ >= kOffHold && !offHeld_) {
+      offHeld_ = true;
+      platform::logf("both top buttons held: going to sleep when let go");
+    }
   } else {
+    if (bothFor_ > 0.0f && !input.buttonA && !input.buttonB) {
+      if (offHeld_) {
+        sleepNow_ = true;
+      } else if (bothCanSleep_ && bothFor_ >= kHelpHold && !helpToggled_ && party_.info().helpButton) {
+        party_.toggleHelp();
+      }
+    }
+    if (!input.buttonA && !input.buttonB) offHeld_ = false;
     bothFor_ = 0.0f;
     helpToggled_ = false;
   }
@@ -1380,8 +1587,19 @@ void App::update() {
       break;
     }
   }
+#ifndef TOTEM_VISUALIZERS_ONLY
+  drawTopButtonHold();
+#endif
   platform::present(canvas_);
   ++frame_;
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (sleepNow_) {
+    sleepNow_ = false;
+    platform::saveSetting(kOffByKey, 1);
+    platform::logf("asleep until a top button");
+    platform::sleepUntilTopButton();
+  }
+#endif
 
   const uint32_t spent = platform::millis() - now;
   logSpeed(now, spent);

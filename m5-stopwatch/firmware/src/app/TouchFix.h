@@ -9,6 +9,10 @@ namespace touchfix {
 
 const fx::TouchCal& current();
 void set(const fx::TouchCal& cal);  // and saves it
-void reset();                       // back to no correction, saved
+void reset();                       // back to the built-in fix, saved
+// Update 61: the built-in fix every watch starts with (from the Kids Puck),
+// and whether this watch has saved its own (which already includes it).
+const fx::TouchCal& baseline();
+bool ownFix();
 
 }  // namespace touchfix

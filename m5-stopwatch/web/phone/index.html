@@ -93,7 +93,7 @@ if (!navigator.bluetooth) {
 <div class="card" id="djCard">
   <h2>DJ Booth</h2>
   <p class="note">For the DJ: every crew Puck in range of your watch switches to the show you pick, at once.
-    Friends need <b>DJ booth</b> on (Settings, Features) and Silent off.</p>
+    Friends need <b>DJ booth</b> on (Settings, Crew) and Silent off.</p>
   <p class="note">The DJ shows:</p>
   <div class="row">
     <button class="go dj" data-show="126"><i class="th" style="background-position:-0px 0"></i>N2N</button>
@@ -174,7 +174,7 @@ if (!navigator.bluetooth) {
 <div class="card" id="northCard">
   <h2>North Pole Control</h2>
   <p class="note" id="northNote">The Santa Rampage cues, for the crew or the DJ booth: every crew Puck in range of your watch does it
-    at once. Friends need <b>Rampage cues</b> on (Settings, Features) and Silent off.</p>
+    at once. Friends need <b>Rampage cues</b> on (Settings, Crew) and Silent off.</p>
   <div class="row">
     <button class="go" data-cue="hohoho">Ho Ho Ho</button>
     <button class="go" data-cue="snowstorm">Snowstorm</button>
@@ -420,7 +420,7 @@ if (!navigator.bluetooth) {
 <div class="card">
   <h2>Touch</h2>
   <p class="note">If taps land in the wrong place, run <b>Settings, Touch check</b> on the watch: tap the five dots and it
-    fixes itself. If the fix ever makes things worse, undo it here.</p>
+    fixes itself. If the fix ever makes things worse, undo it here: the watch goes back to its built-in fix.</p>
   <button class="go" id="touchReset">Undo the touch fix</button>
 </div>
 
@@ -451,7 +451,7 @@ if (new URLSearchParams(location.search).has('tap')) {
   });
   // Update 49: TAP has the seasonal cues and apps, without the Rampage name.
   document.getElementById('northNote').innerHTML = 'The seasonal cues, for the crew or the DJ booth: every crew watch in range ' +
-    'of yours does it at once. Friends need <b>Seasonal cues</b> on (Settings, Features) and Silent off.';
+    'of yours does it at once. Friends need <b>Seasonal cues</b> on (Settings, Crew) and Silent off.';
   document.getElementById('guideLink').href = '../guide/TAP-Guide.pdf';
   document.getElementById('northOpen').textContent = 'Open a Seasonal app on your watch:';
   const words = { 1: 'POP', 6: 'CHEERS', 7: 'TAP' };

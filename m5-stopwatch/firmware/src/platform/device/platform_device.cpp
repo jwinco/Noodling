@@ -8,6 +8,9 @@
 #include <freertos/task.h>
 #include <esp_heap_caps.h>
 #include <esp_system.h>
+#include <esp_sleep.h>
+#include <driver/gpio.h>
+#include <driver/rtc_io.h>
 
 #include <cstdarg>
 #include <cstdio>
@@ -66,7 +69,56 @@ void finishSound();
 void applyBassFilter();
 }  // namespace
 
+namespace {
+// Update 61 (copied from the Kids Puck's updates 13 to 16, never shared):
+// holding both top buttons puts the watch in its deepest sleep, and a top
+// button wakes it. Button A is GPIO 2 and B is GPIO 1 (M5Unified reads them
+// there, low when pressed), both straight to the chip.
+constexpr gpio_num_t kWakeA = GPIO_NUM_2, kWakeB = GPIO_NUM_1;
+
+bool wakeButtonDown(gpio_num_t pin) { return gpio_get_level(pin) == 0; }
+}  // namespace
+
+void sleepUntilTopButton() {
+  M5.Speaker.stop();
+  M5.Speaker.end();
+  M5.Power.setVibration(0);
+  M5.Display.setBrightness(0);
+  M5.Display.sleep();
+  // The power chip has to stay on to wake the watch from a top button, so
+  // turn off what can safely go: its green light, the microphone, the
+  // motion sensor and the accessory port. M5.begin turns them all back on
+  // at waking. The sleeping current is unmeasured.
+  M5.Mic.end();
+  M5.Imu.sleep();
+  M5.Power.setExtOutput(false);
+  M5.Power.M5pm1.setLedEnLevel(false);
+  delay(20);
+  for (gpio_num_t pin : {kWakeA, kWakeB}) {
+    rtc_gpio_deinit(pin);
+    gpio_set_direction(pin, GPIO_MODE_INPUT);
+    gpio_set_pull_mode(pin, GPIO_PULLUP_ONLY);
+  }
+  // Wait for both buttons to be let go, or they would wake it at once.
+  while (wakeButtonDown(kWakeA) || wakeButtonDown(kWakeB)) delay(10);
+  delay(80);
+  for (gpio_num_t pin : {kWakeA, kWakeB}) {
+    rtc_gpio_init(pin);
+    rtc_gpio_set_direction(pin, RTC_GPIO_MODE_INPUT_ONLY);
+    rtc_gpio_pullup_en(pin);
+    rtc_gpio_pulldown_dis(pin);
+  }
+  esp_sleep_enable_ext1_wakeup((1ULL << kWakeA) | (1ULL << kWakeB), ESP_EXT1_WAKEUP_ANY_LOW);
+  esp_deep_sleep_start();
+}
+
 void begin() {
+  // Update 61: woken by a top button, it simply starts (the Kids Puck
+  // found that asking for a second hold at waking risks a restart loop).
+  // Hand the two pins back from the sleep's wake circuit first.
+  if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT1) {
+    for (gpio_num_t pin : {kWakeA, kWakeB}) rtc_gpio_deinit(pin);
+  }
   auto cfg = M5.config();
   M5.begin(cfg);
   // Update 53: the accessory port's 5 V boost, on or off after M5.begin()
