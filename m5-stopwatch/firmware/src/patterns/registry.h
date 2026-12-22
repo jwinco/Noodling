@@ -15,9 +15,9 @@ const std::vector<Pattern*>& allPatterns();
 
 // The light shows come first: patterns 0 to 30.
 constexpr size_t kLightShowCount = 31;
-// The visualizers build has 21 of them: Molly's ten (16 to 25) are in her
-// edition only since update 44.
-constexpr size_t kVisualizerShows = 21;
+// The visualizers build has 21 of them (Molly's ten, 16 to 25, are in her
+// edition only since update 44), plus Devin's Fun Meter last (update 64).
+constexpr size_t kVisualizerShows = 22;
 
 // Where some of the apps are in allPatterns().
 constexpr size_t kClockApp = 36;

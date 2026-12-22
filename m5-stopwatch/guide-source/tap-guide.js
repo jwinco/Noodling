@@ -43,9 +43,12 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 63</h2>
+  <h2>What's new in update 64</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 64: Devin's Fun Meter in the visualizers build</h3>
+  <p class="small" style="margin:0 0 4px">The <b>Visualizers only</b> install has Devin's Fun Meter too now, last in the list:
+  press A once from the first show to reach it. Nothing else changed.</p>
   <h3>Update 63: Devin's Fun Meter, newest dial, now with the light shows</h3>
   <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
     <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/devin-meter.png" style="width:100%"><div class="cap">Devin's Fun Meter</div></div>
@@ -73,16 +76,6 @@ const { chromium } = require('playwright');
     in a drawer, turn it off properly. Every watch now starts with a <b>built-in touch fix</b> (measured on two of our
     watches), so taps land where you aim without doing the Touch check first. The start screen always says
     <b>why it last restarted</b>, and how it was turned off last time.</p>
-  </div>
-  <h3>Update 60: Settings sorted into pages</h3>
-  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/settings.png" style="width:100%"><div class="cap">Settings</div></div>
-    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/settings-crew.png" style="width:100%"><div class="cap">Settings, Crew</div></div>
-    <p class="small" style="margin:0">Settings had grown into one long list, and the <b>Features</b> page of switches was full.
-    Now Settings is ten rows: <b>Brightness</b> first, then a page for each topic: <b>Screen</b>, <b>Sound and beat</b>,
-    <b>Crew</b>, <b>Safety</b>, <b>Battery and power</b>, <b>Connections</b>, <b>Gizmoth</b>, <b>Extras</b> and
-    <b>System checks</b>. Each switch moved to its topic's page; nothing about the switches changed, and your watch keeps
-    every setting it had. Hold A to go back from a page.</p>
   </div>
 <div class="foot"><span>TAP</span><span>2</span></div>`);
 

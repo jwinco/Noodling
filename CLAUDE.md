@@ -82,7 +82,8 @@ branch, `gpt-party-puck`, with a copy of the update 24 project in
   editions; each edition's own patterns from 82 up mean different things.
   Ours go out as the nearest shared pattern (`crewPatternId()` in
   `registry.cpp`; add a row there for every new pattern). Never send 82 or
-  up raw. The visualizers build lists its 21 shows by hand in
+  up raw. The visualizers build lists its 22 shows by hand (21, plus Devin's Fun Meter
+  last since update 64) in
   `allPatterns()` so nothing else is linked in; keep new full-build-only
   global objects inside `#ifndef TOTEM_VISUALIZERS_ONLY`.
 
@@ -776,3 +777,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-22 | Top buttons to sleep, built-in touch fix, last restart, from the Kids Puck (update 61); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.1% |
 | 2026-12-22 | Seasonal folder: holidays and Santa Rampage out of the everyday menus (update 62); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |
 | 2026-12-22 | Devin's newest Fun Meter dial, in Beat Shows too (update 63); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |
+| 2026-12-22 | Devin's Fun Meter in the visualizers build (update 64); visualizers 12.0% / 20.2%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |

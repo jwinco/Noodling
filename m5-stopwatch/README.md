@@ -100,6 +100,16 @@ Gate B14 is the inside joke: partying at gate B14 in Boise airport.
 | 7 | [Tumble](previews/justin-original/7-tumble.gif) | Motion (tilt and shake); the squares swell on the beat |
 | 8 | [Marble Maze](previews/justin-original/8-marble-maze.gif) | Motion (a tilt maze game) |
 
+### Devin's Fun Meter
+
+Last in the visualizers build since update 64 (in the full builds it is number 131, in Light Shows,
+Beat Shows and in Party). By our friend Devin Throngard, from his PartyPack branch of Justin's
+Stopwatch ([deeveaux/Stopwatch](https://github.com/deeveaux/Stopwatch/tree/PartyPack)).
+
+| # | Pattern | Driven by |
+|---|---|---|
+| 21 in the visualizers build | [Devin's Fun Meter](previews/party-tools/131-devins-fun-meter.gif) | Sound and motion: an old-style dial that measures laughs, the beat and dancing, 0 to 100. Tap to switch between the best 3-second average, live and the peak. Records nothing. |
+
 ### Try the visualizers on a Windows PC
 
 The simulator shows the watch face in a window on your computer. Nothing to
@@ -788,7 +798,7 @@ original code can always be recovered.
 Molly's edition is the full build with `TOTEM_MOLLY` set (update 44): her
 shows, colours and backgrounds; everyone else's builds leave her shows out.
 The visualizers build is the same code with `TOTEM_VISUALIZERS_ONLY` set:
-the 21 light shows 0 to 15 and 26 to 30, no menus, and none of the night-out features. The
+the 21 light shows 0 to 15 and 26 to 30 plus Devin's Fun Meter (update 64), no menus, and none of the night-out features. The
 menu's groups are in [`registry.cpp`](firmware/src/patterns/registry.cpp);
 the menus themselves in [`src/os/`](firmware/src/os) and `App.cpp`.
 

@@ -137,13 +137,16 @@ const std::vector<Pattern*>& allPatterns() {
 #ifdef TOTEM_VISUALIZERS_ONLY
   // Only the light shows. Leaving the rest unmentioned keeps their code,
   // buffers and paintings out of this build altogether.
+  // Devin's Fun Meter (update 64, the owner asked): last, so the others keep their places.
+  static DevinFunMeterPattern& devinMeter = made<DevinFunMeterPattern>();
   static const std::vector<Pattern*> shows = {
       &orbits,       &plasma,      &discoBall,     &vuMeter,      &analogVu,       &starField,    &namePlinko,
       &tumble,       &marbleMaze,  &warpTunnel,    &mandala,      &acidRings,      &fireworks,    &spiralVortex,
       &laserFan,     &sacredGeometry, &theBurn,    &banana,       &hotDog,         &gateB14,      &eye,
+      &devinMeter,
   };
   // Update 44 took Molly's ten (16 to 25) out: they are in her edition only.
-  static_assert(kVisualizerShows == 21, "the visualizers build lists the light shows by hand");
+  static_assert(kVisualizerShows == 22, "the visualizers build lists the light shows by hand");
   return shows;
 #else
   static CrewPattern& crew = made<CrewPattern>();

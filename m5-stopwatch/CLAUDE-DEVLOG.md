@@ -3,6 +3,11 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-22 (update 64)
+- The visualizers build had no trouble with Devin's meter: it reads only
+  sound, motion and touch, never `FrameInfo::party`, and `audioBlock` is fed
+  in every build. Its dial art is what costs the flash (12.9% to 20.2%).
+
 ## 2026-12-22 (update 63)
 - Checking a friend's update: compare each file with `git show
   FETCH_HEAD:<path> | cmp - <ours>`. For Devin's meter only the artwork had

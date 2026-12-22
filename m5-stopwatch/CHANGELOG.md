@@ -15,6 +15,28 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 64 - 22 December 2026: Devin's Fun Meter in the visualizers build
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-64/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-64/TAP-Guide.pdf)
+
+The owner asked for Devin Throngard's Fun Meter in the visualizers-only
+build as well.
+
+**New**
+- **Devin's Fun Meter in the Visualizers only install**, last in the list
+  (number 21 there), so every other show keeps its place. Press A once from
+  the first show to reach it. It needs about 470 KB more space in that
+  build (12.9% to 20.2% of the room for programs).
+
+**Changed**
+- Guides and README: the visualizers build lists Devin's Fun Meter.
+
+**Fixed**
+- Nothing this time.
+
+---
+
 ## Update 63 - 22 December 2026: Devin's Fun Meter, newest dial, with the light shows
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-63/Party-Puck-Guide.pdf)

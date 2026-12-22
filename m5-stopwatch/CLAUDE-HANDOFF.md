@@ -10,6 +10,11 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 64: Devin's meter in the visualizers build (22 December 2026)
+
+- `TOTEM_VISUALIZERS_ONLY` lists 22 shows: Devin's Fun Meter is index 21
+  there (`kVisualizerShows` 22). Full builds unchanged.
+
 ## Update 63: Devin's newest Fun Meter dial (22 December 2026)
 
 - Devin's 131 also sits in Beat Shows (after 125). Crew number unchanged
