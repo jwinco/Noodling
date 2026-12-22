@@ -6,5 +6,8 @@
 # Name,   Type, SubType, Offset,  Size, Flags
 nvs,      data, nvs,     0x9000,  0x5000,
 otadata,  data, ota,     0xe000,  0x2000,
-app0,     app,  ota_0,   0x10000, 0xFE0000,
+app0,     app,  ota_0,   0x10000, 0xDE0000,
+# 2 MB kept free for later (the owner, update 30): a bigger settings store,
+# saved drawings or longer logs, without moving anything else. Unused.
+spare,    data, spiffs,  0xDF0000,0x200000,
 coredump, data, coredump,0xFF0000,0x10000,

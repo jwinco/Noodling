@@ -15,8 +15,10 @@ bigger ... the small ones are tiny targets to hit with your fingers".
   storage was split into two 6.25 MB program areas (the second only for
   updates over the air, which the Kids Puck never uses), an unused 3.4 MB
   file area, and the small areas at the start. Now there is one program
-  area of 15.9 MB: the program uses 32.7% of it (it was 83% of the old
-  one), so about 10.7 MB is free in place of 1.1 MB. The area that holds
+  area of 13.9 MB, plus 2 MB kept free for later (a bigger settings
+  store, saved drawings or longer logs, the owner's idea): the program
+  uses 37.4% of its area (it was 83% of the old one), so about 8.7 MB is
+  free in place of 1.1 MB. The area that holds
   the saved settings, pets, PIN and names, and the one that says which
   program to start, stay exactly where they were and the same size, so
   installing this (with "Erase device" unticked) keeps them. Untested on

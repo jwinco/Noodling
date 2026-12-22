@@ -827,11 +827,12 @@ Untested on a watch.
 - `firmware/partitions-kids.csv` (`board_build.partitions` in
   `platformio.ini`'s stopwatch env): nvs 0x9000 0x5000 and otadata 0xE000
   0x2000 exactly as `default_16MB.csv`, then one `ota_0` app at 0x10000 of
-  0xFE0000 (15.9 MB) and coredump at 0xFF0000 0x10000 (the Watch log reads
-  it). app1 and spiffs are gone (nothing used them). The installers write
+  0xDE0000 (13.9 MB), `spare` (data, spiffs subtype, unused) at 0xDF0000 of
+  2 MB kept free for later (the owner), and coredump at 0xFF0000 0x10000
+  (the Watch log reads it). app1 and spiffs are gone (nothing used them). The installers write
   bootloader 0x0, partitions 0x8000, boot_app0 0xE000 and firmware
   0x10000, never 0x9000, so NVS survives an install without "Erase
-  device". Flash 32.7% after (83.0% before). Keep nvs and otadata as they
+  device". Flash 37.4% after (83.0% before). Keep nvs and otadata as they
   are in any later change. Limit to remember: on the S3 the program's
   read-only data and the 8 MB PSRAM share one 32 MB address window, so
   the program can grow to about 20 MB of data at most; far off.
@@ -916,4 +917,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-22 | Update 27: bedtime routine, clock pages (digital clock, calendar), turns itself off, good morning, code on the clock, faster Valentine's | 25.9% | 82.9% |
 | 2026-12-22 | Update 28: Settings grouped by topic, crew switches kept off, Updates page | 25.9% | 82.9% |
 | 2026-12-22 | Update 29: Watch log (crash trail, core dump summary), speaker stays on between sounds, turning off fixes, deeper bath | 25.9% | 83.0% |
-| 2026-12-22 | Update 30: one 15.9 MB program area (was 6.25 MB; settings area unchanged), bigger bath bubbles | 25.9% | 32.7% |
+| 2026-12-22 | Update 30: one 13.9 MB program area (was 6.25 MB) and 2 MB spare, settings area unchanged; bigger bath bubbles | 25.9% | 37.4% |
