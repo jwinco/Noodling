@@ -4,6 +4,69 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 22 - 22 December 2026: Woodies the black cat; room to grow; new backgrounds
+
+From the owner: "One more pet": Woodies, the family's black cat, from his
+seven sheets and brief (`woodies/WOODIES.md`); then "pare down the
+background images ... optimize memory", "remove any that don't look good
+behind the watch face", and which backgrounds Bjorn wants.
+
+**New**
+- **Woodies**, the family's black cat, as a fifth pet: sleek short black
+  fur, tall pointed ears, a long tail and green eyes, in the same painted
+  look as Lady, with soft charcoal highlights so he shows on the black
+  screen (31 poses from his sheets). Choose him in Settings, Pet (Dusty,
+  Paws, Lady, Timber, Woodies) or on the phone's pet card ("Woodies, the
+  family's black cat"; phone command `parent <PIN> dusty kind woodies`).
+  - He arrives as a kitten in a **cardboard box**: at first just his ears
+    and eyes over the edge, then his paws on the edge, then he hops out
+    ("tap the box", "he's popping out!").
+  - Kitten, juvenile and grown-up from the growth sheet. He sits as a
+    picture that bends a little (head, ear twitches, the tip of his tail,
+    blinks).
+  - **Canned cat food** from his dish (looking, then eyes shut eating,
+    then a lick of his lips), and now and then a fish treat. For water he
+    hops up on the **bathroom sink** and laps from the faucet.
+  - **Slow blink** (one of his tricks, and an idle): his body stays still
+    while his eyes go half shut, shut, and open again.
+  - **The blep**, now and then when he's left alone: lying relaxed with
+    his sleepy half-shut eyes, the tip of his pink tongue peeks out, he
+    slow-blinks with it still out, then it goes back in. Body still.
+  - On his own he also naps in the sun on the **back of the couch**,
+    grooms, stretches, stands to look about, and **meows a lot** (his two
+    meows, as Lady's).
+  - He doesn't play much: a song is a gentle tap at his yarn and a groom;
+    his tricks are a stretch, a slow blink, a meow and a tap at his yarn;
+    stroking him gets a **cheek rub** and contented half-shut eyes. Hide
+    and seek: find his red yarn ball under a bush.
+  - **Bedtime**: he steps onto the pillow and curls up there asleep. The
+    kitten walks in and curls up on a small pillow.
+  - Visits and play together work with every pet (all 25 pairings
+    checked; a hug is his contented half-shut look).
+- **Pet backgrounds**: one of each pet (Dusty, Paws, Lady, Timber,
+  Woodies) in Settings, Background. The dark pets get their shadows lifted
+  and a soft glow so they show behind the clock.
+
+**Changed**
+- **More room on the watch.** Paws's pictures are now stored the way
+  Lady's and Timber's are (a palette of colours and only the visible part
+  of each row): the same pictures in about a third of the space (793 KB
+  down to 287 KB).
+- **Backgrounds** (the owner's picks): kept Rainbow, Unicorn, Butterfly,
+  Mermaid Shell, Garbage Truck, Fire Engine (Bjorn's), Digger, Rocket and
+  the Moon, and added the five pets. Taken out: Fairy, Kitten, Puppy,
+  Dinosaur and Owl (the owner), Castle, Forest and Night Sky (busy or dark
+  behind the clock: the numbers and hands got lost), and six grown-up
+  Party Puck pictures (Jellyfish, Moon Jelly, Ornament, Disco Ball,
+  Crystal Egg, Fireplace). A watch that had one of the removed backgrounds
+  chosen may show a different one; choose again in Settings, Background.
+- Settings, Pet now cycles through five pets.
+
+**Fixed**
+- Pets with no wings (Lady, Timber, Woodies) no longer say Dusty's moth
+  lines ("my wings are sparkly", "I can fly! a little.", "I ate a
+  moonbeam").
+
 ## Update 21 - 22 December 2026: Timber the dog; Lady's new stylized look
 
 From the owner: "Added another pet", Timber, the family's dog, with six

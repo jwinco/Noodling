@@ -575,9 +575,9 @@ void App::fillSettings() {
     const bool fixed = cal.sx != 1.0f || cal.sy != 1.0f || cal.ox != 0.0f || cal.oy != 0.0f;
     menu_.setItem(kRowTouch, "Touch check", fixed ? "Fixed - tap to check again" : "Tap the dots to fix taps", 0.50f);
   }
-  static const char* const kPets[4] = {"Dusty, the moth", "Paws, the cat with crow wings", "Lady, the orange cat",
-                                         "Timber, the dog"};
-  menu_.setItem(kRowPet, "Pet", kPets[DustyPattern::creature() % 4], 0.03f);
+  static const char* const kPets[5] = {"Dusty, the moth", "Paws, the cat with crow wings", "Lady, the orange cat",
+                                         "Timber, the dog", "Woodies, the black cat"};
+  menu_.setItem(kRowPet, "Pet", kPets[DustyPattern::creature() % 5], 0.03f);
   menu_.setItem(kRowPetName, "Pet name", DustyPattern::petName(), 0.08f);
   menu_.setItem(kRowBattery, "Battery", text, 0.33f);
   menu_.setItem(kRowTurnOff, "Turn off", offArmed_ ? "Tap again to turn off" : "Tap twice. Hold both top buttons to wake", 0.0f);
@@ -694,7 +694,7 @@ void App::menuPicked(int row) {
         selectPattern(kBatteryTestApp, true);
         return;
       case kRowPet:  // update 16: Dusty or Paws (Artemis's own); update 20 Lady (Bjorn's); update 21 Timber
-        DustyPattern::setCreature((DustyPattern::creature() + 1) % 4);  // Dusty, Paws, Lady, Timber
+        DustyPattern::setCreature((DustyPattern::creature() + 1) % 5);  // Dusty, Paws, Lady, Timber, Woodies
         break;
       case kRowPetName:
         category_ = -1;

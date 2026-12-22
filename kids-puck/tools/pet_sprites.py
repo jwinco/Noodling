@@ -3,6 +3,7 @@
 
     python3 tools/pet_sprites.py lady      # Bjorn's cat, from bjorn/
     python3 tools/pet_sprites.py timber    # the family's dog Timber, from timber/
+    python3 tools/pet_sprites.py woodies   # the family's cat Woodies, from woodies/
 
 Run from kids-puck/. Reads the pet's sheets (never changed), cuts each pose
 out of its black background and writes
@@ -275,6 +276,94 @@ def timber_config():
                 dark_below=8, rim=(70, 62, 58))
 
 
+def woodies_config():
+    """Woodies, the family's black cat (update 22; woodies/WOODIES.md).
+    Stylized like Lady, black on black like Timber, so his cut-outs get the
+    same lift and a charcoal rim. Frames that must hold the body still (the
+    slow blink, the meows, the blep, the box) are cut with windows of the same
+    size, lined up on the body so only the face changes."""
+    def sheet_(n):
+        return sheet("woodies", n)
+
+    growth, bedtime = sheet_("woodies-growth.png"), sheet_("woodies-bedtime.png")
+    care, blink = sheet_("poses/sheet-1-care.png"), sheet_("poses/sheet-2-slow-blink-and-meow.png")
+    lounge, kit = sheet_("poses/sheet-3-lounging-and-affection.png"), sheet_("poses/sheet-4-kitten.png")
+    blep = sheet_("poses/sheet-5-relaxed-blep.png")
+    ADULT, KITTEN = 280.0 / 541.0, 200.0 / 417.0
+    KSHEET = KITTEN * 405.0 / 440.0  # the kitten sheet draws him a little bigger
+    BED = 0.4
+    PICTURES = {
+        # Arriving: a kitten in his cardboard box (sheet 4, lined up on the box).
+        "boxPeek": (kit, (36, 56, 400, 538), KSHEET),
+        "boxPaws": (kit, (452, 56, 816, 538), KSHEET),
+        "boxHop": (kit, (859, 56, 1223, 538), KSHEET),
+        # The growth sheet: kitten (rigged), juvenile, grown-up.
+        "kitten": (growth, grow((803, 27, 1058, 432)), KITTEN),
+        "young": (growth, grow((83, 542, 563, 1098)), ADULT * 0.82),
+        "grand": (growth, grow((734, 477, 1166, 1142)), ADULT * 0.82),
+        "kWalk": (kit, grow((47, 737, 414, 1119)), KSHEET),
+        "kMeow": (kit, grow((490, 683, 732, 1123)), KSHEET),
+        "kSleep": (kit, grow((846, 855, 1229, 1120)), KSHEET),
+        # Sheet 2: the rigged sit, and the slow blink and meows on the same body.
+        "adult": (blink, (58, 36, 392, 577), ADULT),
+        "half": (blink, (476, 36, 810, 577), ADULT),
+        "closed": (blink, (894, 36, 1228, 577), ADULT),
+        "meowA": (blink, (476, 663, 810, 1204), ADULT),
+        "meowB": (blink, (894, 663, 1228, 1204), ADULT),
+        # Sheet 1: canned food, the bathroom faucet, grooming.
+        "eat": (care, grow((36, 94, 420, 541)), ADULT),
+        "eatClose": (care, grow((469, 96, 792, 549)), ADULT),
+        "lick": (care, grow((901, 48, 1189, 550)), ADULT),
+        "faucet": (care, grow((22, 637, 409, 1187)), ADULT),
+        "faucetDrink": (care, grow((438, 758, 837, 1183)), ADULT),
+        "groom": (care, grow((945, 647, 1228, 1157)), ADULT),
+        # Sheet 3: the couch back in the sun, stretch, cheek rub, toy tap.
+        "climb": (lounge, (16, 141, 422, 560), ADULT),
+        "lie": (lounge, (439, 155, 824, 560), ADULT),
+        "nap": (lounge, (841, 224, 1239, 560), ADULT),
+        "stretch": (lounge, grow((22, 665, 427, 1094)), ADULT),
+        "rub": (lounge, grow((472, 633, 816, 1085)), ADULT),
+        "toy": (lounge, grow((842, 675, 1239, 1102)), ADULT),
+        # Sheet 5: the relaxed blep, three keys on one still body.
+        "relax": (blep, (15, 359, 420, 870), ADULT * 0.95),
+        "blep": (blep, (414, 358, 819, 869), ADULT * 0.95),
+        "blepBlink": (blep, (822, 359, 1227, 870), ADULT * 0.95),
+        # Bedtime: onto the pillow, then curled up (pillows sized to match).
+        "bedStand": (bedtime, grow((63, 64, 852, 828)), BED),
+        "bedSleep": (bedtime, grow((924, 336, 1731, 829)), BED * 692.0 / 792.0),
+    }
+    FACES = {
+        "kitten": ([(50, 142, 13, 14), (116, 159, 19, 15)], (69, 195)),
+        "adult": ([(74, 128, 13, 11), (146, 136, 18, 15)], (100, 171)),
+    }
+    RIGS = {
+        "kitten": {
+            "neck": (95, 235),
+            "head": lambda x, y: ramp(y, 252, 215),
+            "parts": {
+                "earL": (lambda x, y: ell(x, y, 62, 50, 25, 45), (65, 92)),
+                "earR": (lambda x, y: ell(x, y, 190, 80, 30, 40), (165, 108)),
+                "jaw": (lambda x, y: ell(x, y, 69, 199, 18, 9), (69, 192)),
+                "tail": (lambda x, y: (x > 175) * (y > 345) * 1.0, (175, 372)),
+            },
+        },
+        "adult": {
+            "neck": (115, 205),
+            "head": lambda x, y: ramp(y, 222, 190),
+            "parts": {
+                "earL": (lambda x, y: ell(x, y, 82, 48, 24, 44), (90, 86)),
+                "earR": (lambda x, y: ell(x, y, 195, 55, 28, 40), (180, 88)),
+                "jaw": (lambda x, y: ell(x, y, 100, 175, 22, 10), (100, 167)),
+                "tail": (lambda x, y: (x > 270) * (y > 430) * 1.0, (270, 470)),
+            },
+        },
+    }
+    # The couch, a sink and a leg reach the edge of their pictures: fade them into the black.
+    return dict(name="woodies", who="the family's cat Woodies", pictures=PICTURES, faces=FACES, rigs=RIGS,
+                dark_below=8, rim=(62, 62, 70), fade={"climb", "lie", "nap", "faucet", "rub"},
+                pink={"blep", "blepBlink"})  # the tongue tip, brighter so it shows at watch size
+
+
 def lift_and_rim(small, rim):
     """For a dark pet on a black screen: lift the darkest fur a little and add
     a soft rim of light two pixels wide round the outside."""
@@ -296,6 +385,34 @@ def lift_and_rim(small, rim):
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
+def fade_edges(small, share=0.12):
+    """Darken toward any side where the picture runs into its crop's edge,
+    so a cut-off couch fades into the black screen."""
+    h, w, _ = small.shape
+    out = small.astype(float)
+    seen = small[..., 3] >= 128
+    ys, xs = np.mgrid[0:h, 0:w]
+    k = np.ones((h, w))
+    for touch, d, n in ((seen[:, 3].mean() > 0.15, xs, w), (seen[:, -4].mean() > 0.15, w - 1 - xs, w),
+                        (seen[-4, :].mean() > 0.3, h - 1 - ys, h), (seen[3, :].mean() > 0.04, ys, h)):
+        if touch:
+            k *= np.clip(d / (share * n), 0, 1) ** 0.8
+    for i in range(3):
+        out[..., i] *= k
+    out[..., 3] = np.where(k < 0.04, 0, out[..., 3])
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def brighter_pink(small):
+    """Lift the pink of a small tongue so it reads on a small screen."""
+    out = small.astype(float)
+    r, g, b = out[..., 0], out[..., 1], out[..., 2]
+    pink = (r > g + 35) & (r > b + 15) & (small[..., 3] >= 128)
+    for i, gain in enumerate((1.45, 1.25, 1.3)):
+        out[..., i] = np.where(pink, out[..., i] * gain + 12, out[..., i])
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
 def build(cfg):
     pet, Pet = cfg["name"], cname(cfg["name"])
     out_dir = os.path.join(ROOT, "firmware", "src", "patterns", pet)
@@ -306,6 +423,10 @@ def build(cfg):
         small = shrink(rgba, scale)
         if cfg["rim"]:
             small = lift_and_rim(small, cfg["rim"])
+        if name in cfg.get("fade", ()):
+            small = fade_edges(small)
+        if name in cfg.get("pink", ()):
+            small = brighter_pink(small)
         palette, data, rows = pack(small)
         sprites.append((name, small.shape[1], small.shape[0], palette, data, rows))
         if name in cfg["faces"]:
@@ -376,7 +497,7 @@ def build(cfg):
                 os.path.join(preview, f"rig-{name}.png"))
 
 
-PETS = {"lady": lady_config, "timber": timber_config}
+PETS = {"lady": lady_config, "timber": timber_config, "woodies": woodies_config}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in PETS:

@@ -6,8 +6,9 @@
 Run from kids-puck/. Reads artemis/paws-growth.png and artemis/paws-bedtime.png
 (never changed), cuts each drawing out of its black background, splits the
 wings off the flying picture so they can flap, shrinks each to watch size and
-writes firmware/src/patterns/paws/PawsSprites.cpp/.h: RGB565 pixels in the
-canvas's byte order, 0 for see-through. Needs Pillow and numpy.
+writes firmware/src/patterns/paws/PawsSprites.cpp/.h: since update 22 a
+palette of 255 colours and each row's visible run (as Lady and Timber), about
+a third of the flash the plain RGB565 pixels took. Needs Pillow and numpy.
 
 The sitting baby and grown-up also get a rig (the owner, after the first
 try: "you're using the paws art too literally ... make it smoother"): soft
@@ -88,13 +89,31 @@ def shrink(rgba, scale):
     return small
 
 
-def to565(small):
-    r, g, b, a = (small[..., i] for i in range(4))
+def pack(small):
+    """Update 22, to save flash: the format of Lady and Timber (SheetSprite.h),
+    a palette of 255 colours (RGB565 in the canvas's byte order) and each row's
+    visible run; index 0 is see-through."""
+    h, w, _ = small.shape
+    seen = small[..., 3] >= 128
+    rgb = Image.fromarray(np.ascontiguousarray(small[..., :3]).astype(np.uint8), "RGB")
+    q = rgb.quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    pal = np.array(q.getpalette()[: 255 * 3]).reshape(-1, 3)
+    idx = np.where(seen, np.asarray(q).astype(int) + 1, 0)
+    r, g, b = pal[:, 0], pal[:, 1], pal[:, 2]
     v = ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3)
     v = np.where(v == 0, 0x0020, v)  # real black stays visible
-    v = np.where(a < 128, 0, v)
-    v = ((v & 0xFF) << 8) | (v >> 8)  # the canvas keeps its two bytes swapped
-    return v.astype(np.uint16)
+    v = ((v & 0xFF) << 8) | (v >> 8)
+    palette = [0] + [int(c) for c in v] + [0] * (255 - len(v))
+    data, rows = [], []
+    for y in range(h):
+        xs = np.where(idx[y] > 0)[0]
+        if len(xs) == 0:
+            rows.append((len(data), 0, 0))
+            continue
+        x0, x1 = int(xs.min()), int(xs.max()) + 1
+        rows.append((len(data), x0, x1 - x0))
+        data.extend(int(i) for i in idx[y, x0:x1])
+    return palette, data, rows
 
 
 def bbox(mask):
@@ -189,10 +208,10 @@ for name, (sheet, box, height, eyes, mouth) in PICTURES.items():
         body[mask, 3] = 0
         x0, y0, x1, y1 = bbox(mask)
         small = shrink(part[y0:y1, x0:x1], scale)
-        sprites.append((f"{name}Wing{i}", small.shape[1], small.shape[0], to565(small),
+        sprites.append((f"{name}Wing{i}", small.shape[1], small.shape[0], pack(small),
                         round(x0 * scale), round(y0 * scale), round(pivot[0] * scale), round(pivot[1] * scale)))
     small = shrink(body, scale)
-    sprites.append((name, small.shape[1], small.shape[0], to565(small), 0, 0, 0, 0))
+    sprites.append((name, small.shape[1], small.shape[0], pack(small), 0, 0, 0, 0))
     anchors[name] = (scale, eyes, mouth)
     if name in RIGS:
         rigs[name] = (scale,) + make_rig(name, rgba.shape[0], rgba.shape[1], scale)
@@ -201,9 +220,13 @@ os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, "PawsSprites.h"), "w") as f:
     f.write("#pragma once\n// Made by kids-puck/tools/paws_sprites.py from Artemis's Paws pictures: don't edit.\n\n")
     f.write("#include <cstdint>\n\nnamespace paws {\n\n")
-    f.write("// RGB565 in the canvas's byte order, 0 see-through. x, y: where it sits in its\n"
-            "// whole picture (wings); px, py: the point a wing turns about, in that picture.\n")
-    f.write("struct Sprite {\n  uint16_t w, h;\n  const uint16_t* pixels;\n  int16_t x, y, px, py;\n};\n\n")
+    f.write("// 255 colours: palette[0] is see-through; each row keeps only rowLen[y]\n"
+            "// pixels from rowX0[y], starting at rowAt[y] in data (as SheetSprite.h).\n"
+            "// x, y: where it sits in its whole picture (wings); px, py: the point a\n"
+            "// wing turns about, in that picture.\n")
+    f.write("struct Sprite {\n  uint16_t w, h;\n  const uint16_t* palette;\n  const uint8_t* data;\n"
+            "  const uint32_t* rowAt;\n  const uint16_t* rowX0;\n  const uint16_t* rowLen;\n"
+            "  int16_t x, y, px, py;\n};\n\n")
     f.write("struct Face {\n  float eyeX[2], eyeY[2], eyeRX[2], eyeRY[2];\n  float mouthX, mouthY;\n};\n\n")
     f.write("// How the picture bends (see paws_sprites.py). Maps are mw x mh, half the\n"
             "// sprite's size: head weight 0-255, and part (1 earL, 2 earR, 3 jaw, 4 tail,\n"
@@ -222,12 +245,18 @@ with open(os.path.join(OUT, "PawsSprites.h"), "w") as f:
 with open(os.path.join(OUT, "PawsSprites.cpp"), "w") as f:
     f.write("// Made by kids-puck/tools/paws_sprites.py from Artemis's Paws pictures: don't edit.\n")
     f.write('#include "patterns/paws/PawsSprites.h"\n\nnamespace paws {\nnamespace {\n')
-    for s in sprites:
-        vals = s[3].flatten()
-        f.write(f"const uint16_t k{s[0]}Pixels[{len(vals)}] = {{\n")
-        for i in range(0, len(vals), 24):
-            f.write(",".join(str(int(v)) for v in vals[i:i + 24]) + ",\n")
+    def arr(f, t, name, vals, per):
+        f.write(f"const {t} {name}[{len(vals)}] = {{\n")
+        for i in range(0, len(vals), per):
+            f.write(",".join(str(int(v)) for v in vals[i:i + per]) + ",\n")
         f.write("};\n")
+    for s in sprites:
+        palette, data, rows = s[3]
+        arr(f, "uint16_t", f"k{s[0]}Palette", palette, 16)
+        arr(f, "uint8_t", f"k{s[0]}Data", data, 40)
+        arr(f, "uint32_t", f"k{s[0]}RowAt", [r[0] for r in rows], 16)
+        arr(f, "uint16_t", f"k{s[0]}RowX0", [r[1] for r in rows], 24)
+        arr(f, "uint16_t", f"k{s[0]}RowLen", [r[2] for r in rows], 24)
     for name, (scale, mw, mh, head, part, neck, pivots) in rigs.items():
         for label, arr in (("Head", head), ("Part", part)):
             vals = arr.flatten()
@@ -238,7 +267,7 @@ with open(os.path.join(OUT, "PawsSprites.cpp"), "w") as f:
     f.write("}  // namespace\n\n")
     for s in sprites:
         cname = s[0][0].upper() + s[0][1:]
-        f.write(f"const Sprite k{cname} = {{{s[1]}, {s[2]}, k{s[0]}Pixels, {s[4]}, {s[5]}, {s[6]}, {s[7]}}};\n")
+        f.write(f"const Sprite k{cname} = {{{s[1]}, {s[2]}, k{s[0]}Palette, k{s[0]}Data, k{s[0]}RowAt, k{s[0]}RowX0, k{s[0]}RowLen, {s[4]}, {s[5]}, {s[6]}, {s[7]}}};\n")
     for name, (scale, eyes, mouth) in anchors.items():
         if eyes:
             e = [(x * scale, y * scale, rx * scale, ry * scale) for x, y, rx, ry in eyes]
@@ -252,9 +281,9 @@ with open(os.path.join(OUT, "PawsSprites.cpp"), "w") as f:
         f.write(f"const Rig k{name[0].upper() + name[1:]}Rig = {{{mw}, {mh}, k{name}HeadMap, k{name}PartMap, "
                 f"{neck[0] * scale:.1f}f, {neck[1] * scale:.1f}f, {{{px}}}, {{{py}}}}};\n")
     f.write("\n}  // namespace paws\n")
-total = sum(s[1] * s[2] for s in sprites)
+total = sum(len(s[3][1]) + 510 + 8 * s[2] for s in sprites)
 rigBytes = sum(2 * r[1] * r[2] for r in rigs.values())
-print(f"{len(sprites)} sprites, {total} pixels, {total * 2 // 1024} KB; rigs {rigBytes // 1024} KB")
+print(f"{len(sprites)} sprites, {total // 1024} KB; rigs {rigBytes // 1024} KB")
 # Previews of the rigs, to check the regions by eye.
 for name, (scale, mw, mh, head, part, neck, pivots) in rigs.items():
     hue = np.array([[0, 0, 0], [255, 80, 80], [255, 160, 60], [80, 255, 80], [80, 200, 255], [180, 80, 255],

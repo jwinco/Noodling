@@ -565,6 +565,38 @@ When the owner sends one from a real watch, put it in `kBaseline`
   Not checked in the simulator: Timber's fetch game (as with Lady's
   pounce). Flash 82.8%: about 1.1 MB left.
 
+## Update 22: Woodies, smaller Paws, pet backgrounds
+
+- **Woodies** (the family's black cat; the owner's brief
+  `woodies/WOODIES.md` and seven sheets, never edited): creature 4,
+  `fx::kPetKindWoodies`, phone `dusty kind woodies`, Settings Pet `% 5`.
+  `tools/pet_sprites.py woodies` (31 pictures, about 1 MB, rigs for the
+  kitten and the adult sit; `fade` darkens the edges of pictures cut at the
+  sheet's edge, couch, sink, leg; `pink` brightens the blep's tongue).
+  Drawing in `src/patterns/WoodiesPaint.inc` (after TimberPaint):
+  `woodiesPoseNow()`, idle routines (`kIdles`: blep 6.4 s, couch nap, slow
+  blink, groom, meow, stretch, stand; every 12 to 20 s, the kitten blinks
+  in place of the blep), `drawWoodiesBox` (peek, paws, hop), canned food
+  23 (eat, eat eyes shut, lick) two times in three, fish treat 24
+  (`paintFood(19)`), faucet drink for water, bedtime on the pillow.
+  Simulator `STOPWATCH_SETTING_woodIdle=<n>` starts the idles from
+  `kIdles[n]` at 3 s (2: blink, groom, meow, blep).
+- `DustyPattern::petSays` skips Dusty's wing, fly and moonbeam lines for
+  pets without wings.
+- **Paws** now uses the palette and row-run format (`tools/paws_sprites.py`
+  `pack()`): 793 KB to 287 KB.
+- **Backgrounds**: 6 colours, then Rainbow, Unicorn, Butterfly, Mermaid
+  Shell, the five pets, Garbage Truck, Fire Engine, Digger, Rocket, Moon
+  (`kBackdropPieces` 14). Pet pictures: `tools/make_pet_backdrops.py`
+  (cut from each pet's sheet; Dusty's from a simulator picture with the
+  buttons hidden, `art/updated/pets/dusty-from-the-simulator.png`; dark
+  pets get lifted shadows and a soft glow) into `art/updated/pets/`, then
+  `art_to_header.py ... kid_pet_<pet> 85`. Removed: Fairy, Kitten, Puppy,
+  Dinosaur, Owl (the owner), Castle, Forest, Night Sky, and six Party
+  Puck pictures. A saved removed background is clamped by Party.cpp.
+- All 25 visit pairings checked (`previews/woodies/every-pet-visiting-every-pet.png`).
+  Flash 81.2%: about 1.2 MB left.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -625,3 +657,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-21 | Update 19: radio only when needed, calm screens at 20 fps, battery test | 25.9% | 61.2% |
 | 2026-12-22 | Update 20: Lady (30 poses, ~0.8 MB), roomier visits, two meows, phone page errors | 25.9% | 74.4% |
 | 2026-12-22 | Update 21: Timber (30 poses, ~1 MB), stylized Lady (10 poses, ~0.3 MB), woof, ruff, howl | 25.9% | 82.8% |
+| 2026-12-22 | Update 22: Woodies (31 poses, ~1 MB), Paws packed (-0.5 MB), backgrounds trimmed, one of each pet | 25.7% | 81.2% |

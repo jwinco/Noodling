@@ -199,10 +199,11 @@ class DustyPattern : public Pattern {
   void drawPawsPounce(M5Canvas& c, float x, float y, float size, float t);
   float mouthX_ = 0.0f, mouthY_ = 0.0f;  // where Paws's mouth was last drawn, for its food
   bool drawPawsBedtime(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb, float pulse);
-  bool cat() const { return kind_ == 1 || kind_ == 2; }  // Paws or Lady
-  // A pet drawn from a kid's pictures (Paws, Lady, Timber): it hides a toy
+  bool cat() const { return kind_ == 1 || kind_ == 2 || kind_ == 4; }  // Paws, Lady or Woodies
+  // A pet drawn from a kid's pictures (Paws, Lady, Timber, Woodies): it hides a toy
   // in hide and seek and eats from its mouth, not Dusty's way.
-  bool spritePet() const { return kind_ >= 1 && kind_ <= 3; }
+  const char* petSays(fx::CritterMood mood, fx::CritterStage stage, uint32_t n) const;
+  bool spritePet() const { return kind_ >= 1 && kind_ <= 4; }
   // Lady's voice: her plain meow for chirps and giggles, her two-syllable
   // "hello" meow for hellos (the owner: "2 different meows"). Timber's
   // (update 21): a woof for hellos, "ruff ruff" for chirps and giggles.
@@ -212,7 +213,7 @@ class DustyPattern : public Pattern {
       if (s == fx::Sound::Chirp || s == fx::Sound::Giggle) return fx::Sound::Ruff;
       return s;
     }
-    if (kind_ != 2) return s;
+    if (kind_ != 2 && kind_ != 4) return s;  // Woodies (update 22) meows too, a lot
     if (s == fx::Sound::Hello) return fx::Sound::MeowHello;
     if (s == fx::Sound::Chirp || s == fx::Sound::Giggle) return fx::Sound::Meow;
     return s;
@@ -234,6 +235,13 @@ class DustyPattern : public Pattern {
   void drawTimberFetch(M5Canvas& c, float x, float y, float size, float t);
   bool drawTimberBedtime(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb, float pulse);
   int timberPoseNow() const;
+  // Update 22: Woodies (WoodiesPaint.inc), the family's black cat: a rigged
+  // sit, the slow blink and meows on the same body, the blep, the couch.
+  void drawWoodies(M5Canvas& c, float x, float y, float rb, float pulse);
+  void drawWoodiesBox(M5Canvas& c, float x, float y, float r, float pulse);
+  void drawWoodiesToy(M5Canvas& c, float x, float y, float size, float t);
+  bool drawWoodiesBedtime(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb, float pulse);
+  int woodiesPoseNow() const;
   float listenT_ = -1.0f;            // seconds into a listen (ears up, head on one side), -1 none
   bool heardMusic_ = false;          // music was on last frame: he listens when it starts
   // Lady's and Timber's pose state (only one pet's shows at a time).

@@ -31,7 +31,10 @@ constexpr int kLadyFoods = 2;
 // (TIMBER.md: "dog food, snacks, and carrots").
 constexpr int kTimberFood0 = kLadyFood0 + kLadyFoods;
 constexpr int kTimberFoods = 3;
-constexpr int kAllFoods = kFoods + kPawsFoods + kLadyFoods + kTimberFoods;
+// Update 22: Woodies's: canned cat food (WOODIES.md) and a fish treat.
+constexpr int kWoodiesFood0 = kTimberFood0 + kTimberFoods;
+constexpr int kWoodiesFoods = 2;
+constexpr int kAllFoods = kFoods + kPawsFoods + kLadyFoods + kTimberFoods + kWoodiesFoods;
 
 // Food `id`, `r` across from the middle at (x, y), turned `angle` radians,
 // with `bites` (0 to 3) bitten out of its top; 3 bites leave nothing.

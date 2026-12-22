@@ -136,6 +136,15 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
+- **New in update 22**, with sound: Woodies, the family's black cat,
+  [peeking out of his box and popping out](previews/woodies/kitten-from-the-box.mp4),
+  [canned food, then a drink from the faucet](previews/woodies/faucet-and-canned-food.mp4),
+  [a slow blink and his blep](previews/woodies/slow-blink-and-blep.mp4) and
+  [bedtime on the pillow](previews/woodies/bedtime-on-the-pillow.mp4)
+  (GIFs beside them), [every pet visiting every pet](previews/woodies/every-pet-visiting-every-pet.png),
+  and [the backgrounds now](previews/backgrounds/update-22-backgrounds.png)
+  (Rainbow, Unicorn, Butterfly, Mermaid Shell, Dusty, Paws, Lady, Timber,
+  Woodies, Garbage Truck, Fire Engine, Digger, Rocket, Moon).
 - **New in update 21**, with sound: Timber, the family's dog, [from the box
   to a puppy](previews/timber/puppy-from-the-box.mp4), [grown up: food, a
   carrot, water and bedtime](previews/timber/grown-up-care.mp4) and
@@ -223,7 +232,7 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 | Flashlight | **Flashlight** | A night light (white or red); since update 7 it has a bubble of its own |
 | Moon | **Bedtime** | Brush Teeth (two minutes with Dusty), Sleepy Sheep (counting sheep to a lullaby), Breathe and Meditate |
 | Stopwatch | **Grown-ups** | Timers, Stopwatch, If Lost |
-| Gear | **Settings** | Behind the grown-ups' code, **1983**. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); under Features, **Fast charge**; **Background** (colours or moving pictures behind the clock and menus); **Colours** (the clock's words and numbers); **Touch check** (see below); **Pet** (Dusty the moth, Paws, Lady or Timber: tap to change); **Pet name**; **Turn off** (tap twice) |
+| Gear | **Settings** | Behind the grown-ups' code, **1983**. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); under Features, **Fast charge**; **Background** (colours or moving pictures behind the clock and menus); **Colours** (the clock's words and numbers); **Touch check** (see below); **Pet** (Dusty the moth, Paws, Lady, Timber or Woodies: tap to change); **Pet name**; **Turn off** (tap twice) |
 
 **Turning it off and on** (update 13; the grip case covers the power
 button): hold **both top buttons** for 4 seconds. A ring fills round a
@@ -395,6 +404,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 19 (21 December 2026) | 25.9% | 61.2% |
 | 20 (22 December 2026) | 25.9% | 74.4% |
 | 21 (22 December 2026) | 25.9% | 82.8% |
+| 22 (22 December 2026) | 25.7% | 81.2% |
 
 ## For builders
 
@@ -433,3 +443,5 @@ Bjorn's (his answers and picture sheets are in [`bjorn/`](bjorn/)); since
 update 21 her 10 watch pictures are cut from the owner's stylized sheets.
 **Timber** is the family's dog (the owner's design brief and seven sheets are
 in [`timber/`](timber/)); his 30 watch pictures are cut from those.
+**Woodies** is the family's black cat (the owner's brief and seven sheets are
+in [`woodies/`](woodies/)); his 31 watch pictures are cut from those.

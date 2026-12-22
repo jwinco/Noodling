@@ -167,7 +167,7 @@ const Rgb kCrumbs[kAllFoods] = {
     {1.0f, 0.95f, 0.6f},  {0.8f, 0.9f, 1.0f},   {0.7f, 0.4f, 0.2f},  {1.0f, 0.7f, 0.1f},  {1.0f, 0.3f, 0.3f},
     {1.0f, 0.85f, 0.4f},  {0.6f, 0.25f, 0.8f},  {1.0f, 0.85f, 0.2f}, {1.0f, 0.9f, 0.3f},  {0.7f, 0.3f, 0.75f},
     {1.0f, 0.85f, 0.25f}, {0.8f, 0.2f, 0.12f},  {0.9f, 0.65f, 0.35f}, {0.6f, 0.35f, 0.15f}, {0.95f, 0.6f, 0.3f},
-    {0.5f, 0.3f, 0.15f},  {0.9f, 0.7f, 0.4f},   {1.0f, 0.5f, 0.1f},
+    {0.5f, 0.3f, 0.15f},  {0.9f, 0.7f, 0.4f},   {1.0f, 0.5f, 0.1f},  {0.75f, 0.45f, 0.35f}, {0.95f, 0.6f, 0.3f},
 };
 
 void paintFood(int id, float u, float v, Paint& p) {
@@ -393,6 +393,20 @@ void paintFood(int id, float u, float v, Paint& p) {
       break;
     }
     case 22: return paintFood(4, u, v, p);  // a carrot, as Dusty's
+    case 23: {  // canned cat food: an opened tin, its lid curled back, pink-brown pate inside
+      p.put(sdBox(u, v, 0.0f, 0.3f, 0.78f, 0.38f, 0.06f), scale({0.72f, 0.75f, 0.8f}, 0.75f + 0.4f * clamp01(-u * 0.8f + 0.3f)));
+      p.put(sdBox(u, v, 0.0f, 0.15f, 0.8f, 0.03f, 0.02f), {0.92f, 0.94f, 0.97f});  // a ridge round the tin
+      p.put(sdBox(u, v, 0.0f, 0.42f, 0.8f, 0.12f, 0.03f), {0.35f, 0.65f, 0.9f});   // its blue label
+      p.put(sdEllipse(u, v, -0.2f, 0.42f, 0.14f, 0.07f), {1.0f, 1.0f, 1.0f});      // a white fish on it
+      p.put(sdEllipse(u, v, 0.0f, -0.08f, 0.8f, 0.2f), {0.85f, 0.87f, 0.9f});      // the rim
+      const float pate = sdEllipse(u, v, 0.0f, -0.12f, 0.68f, 0.17f);
+      p.put(pate, scale({0.72f, 0.42f, 0.34f}, 0.85f + 0.3f * clamp01(-(u + 0.2f))));
+      for (int k = 0; k < 5; ++k) p.put(sdCircle(u, v, -0.45f + k * 0.22f, -0.15f + 0.04f * (k % 2), 0.06f), {0.82f, 0.5f, 0.4f});
+      p.put(sdEllipse(u, v, 0.35f, -0.55f, 0.42f, 0.14f), {0.78f, 0.8f, 0.85f});   // the lid, curled up behind
+      p.put(sdSeg(u, v, 0.55f, -0.5f, 0.62f, -0.2f, 0.04f), {0.65f, 0.67f, 0.72f});
+      break;
+    }
+    case 24: return paintFood(19, u, v, p);  // a fish treat, as Lady's
     default: {  // a sugar plum, sparkling with sugar
       p.put(sdEllipse(u, v, 0.3f, -0.72f, 0.26f, 0.11f), {0.3f, 0.75f, 0.3f});
       const float d = sdCircle(u, v, 0.0f, 0.1f, 0.75f);

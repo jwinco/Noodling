@@ -5,11 +5,17 @@
 
 namespace paws {
 
-// RGB565 in the canvas's byte order, 0 see-through. x, y: where it sits in its
-// whole picture (wings); px, py: the point a wing turns about, in that picture.
+// 255 colours: palette[0] is see-through; each row keeps only rowLen[y]
+// pixels from rowX0[y], starting at rowAt[y] in data (as SheetSprite.h).
+// x, y: where it sits in its whole picture (wings); px, py: the point a
+// wing turns about, in that picture.
 struct Sprite {
   uint16_t w, h;
-  const uint16_t* pixels;
+  const uint16_t* palette;
+  const uint8_t* data;
+  const uint32_t* rowAt;
+  const uint16_t* rowX0;
+  const uint16_t* rowLen;
   int16_t x, y, px, py;
 };
 

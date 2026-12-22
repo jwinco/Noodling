@@ -17,10 +17,13 @@
 namespace {
 
 // One pixel of a Paws sprite, 0 outside it (Lady and Timber have their own
-// pick() in SheetSprite.h; the drawing below works for all three).
+// pick() in SheetSprite.h; the drawing below works for all of them). Since
+// update 22 Paws is stored the same way, palette and row runs, to save flash.
 inline uint16_t pick(const paws::Sprite& s, int x, int y) {
-  if (static_cast<unsigned>(x) >= s.w || static_cast<unsigned>(y) >= s.h) return 0;
-  return s.pixels[y * s.w + x];
+  if (static_cast<unsigned>(y) >= s.h) return 0;
+  const int dx = x - s.rowX0[y];
+  if (static_cast<unsigned>(dx) >= s.rowLen[y]) return 0;
+  return s.palette[s.data[s.rowAt[y] + dx]];
 }
 
 // A 4 x 4 ordered dither, 0 to 15/16: two pictures drawn with opposite
