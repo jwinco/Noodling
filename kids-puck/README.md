@@ -136,6 +136,14 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
+- **New in update 20**, with sound: Lady, Bjorn's cat, [from the rug to a
+  kitten](previews/lady/kitten-from-the-rug.mp4) and [grown up, with
+  bedtime](previews/lady/grown-up-care.mp4) (GIFs beside them),
+  [every pet visiting every pet](previews/lady/every-pet-visiting-every-pet.png),
+  her [meow](previews/sounds/23-meow.mp3) and ["hello" meow](previews/sounds/24-hello-meow.mp3),
+  and visits with the play buttons at the bottom:
+  [at my house](previews/together/playing-at-my-house.mp4) and
+  [at theirs](previews/together/playing-at-their-house.mp4).
 - **New in update 19**: the [battery test's start](previews/battery/battery-test-start.png),
   [a part running](previews/battery/battery-test-running.png) and [its results](previews/battery/battery-test-results-simulator.png)
   (pretend numbers from the simulator).
@@ -208,7 +216,7 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 | Flashlight | **Flashlight** | A night light (white or red); since update 7 it has a bubble of its own |
 | Moon | **Bedtime** | Brush Teeth (two minutes with Dusty), Sleepy Sheep (counting sheep to a lullaby), Breathe and Meditate |
 | Stopwatch | **Grown-ups** | Timers, Stopwatch, If Lost |
-| Gear | **Settings** | Behind the grown-ups' code, **1983**. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); under Features, **Fast charge**; **Background** (colours or moving pictures behind the clock and menus); **Colours** (the clock's words and numbers); **Touch check** (see below); **Pet name**; **Turn off** (tap twice) |
+| Gear | **Settings** | Behind the grown-ups' code, **1983**. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); under Features, **Fast charge**; **Background** (colours or moving pictures behind the clock and menus); **Colours** (the clock's words and numbers); **Touch check** (see below); **Pet** (Dusty the moth, Paws or Lady: tap to change); **Pet name**; **Turn off** (tap twice) |
 
 **Turning it off and on** (update 13; the grip case covers the power
 button): hold **both top buttons** for 4 seconds. A ring fills round a
@@ -378,6 +386,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 17 (21 December 2026) | 25.9% | 61.1% |
 | 18 (21 December 2026) | 25.9% | 61.1% |
 | 19 (21 December 2026) | 25.9% | 61.2% |
+| 20 (22 December 2026) | 25.9% | 74.4% |
 
 ## For builders
 
@@ -411,4 +420,6 @@ tools. Everything else comes from the Party Puck
 credits).
 
 **Paws** is Artemis's own design (her answers and her concept pictures are in
-[`artemis/`](artemis/)); its watch pictures are made from those.
+[`artemis/`](artemis/)); its watch pictures are made from those. **Lady** is
+Bjorn's (his answers and picture sheets are in [`bjorn/`](bjorn/)); her 30
+watch pictures are cut from those.

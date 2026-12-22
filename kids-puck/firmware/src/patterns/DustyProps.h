@@ -23,7 +23,11 @@ constexpr int kFoods = 15;
 // a cat food hoagie (Artemis's choices).
 constexpr int kPawsFood0 = 15;
 constexpr int kPawsFoods = 3;
-constexpr int kAllFoods = kFoods + kPawsFoods;
+// Update 20: Lady's, after those: a bowl of cat food and a fish treat
+// (Bjorn's choice: "cat food, treats and water").
+constexpr int kLadyFood0 = kPawsFood0 + kPawsFoods;
+constexpr int kLadyFoods = 2;
+constexpr int kAllFoods = kFoods + kPawsFoods + kLadyFoods;
 
 // Food `id`, `r` across from the middle at (x, y), turned `angle` radians,
 // with `bites` (0 to 3) bitten out of its top; 3 bites leave nothing.

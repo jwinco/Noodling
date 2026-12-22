@@ -7,6 +7,7 @@
 #include <cstring>
 
 #include "app/TouchFix.h"
+#include "app/Version.h"
 #include "patterns/BatteryTestPattern.h"
 #include "patterns/DustyPattern.h"
 #include "patterns/PartyInfo.h"
@@ -219,14 +220,16 @@ void Parental::obey(char* text, const PartyInfo& info) {
     } else if (std::strcmp(sub, "name") == 0) {  // update 13: "dusty name Sparkle"
       while (*p == ' ') ++p;
       DustyPattern::setPetName(p);
-    } else if (std::strcmp(sub, "kind") == 0) {  // update 16: "dusty kind paws" or "dusty kind dusty"
+    } else if (std::strcmp(sub, "kind") == 0) {  // update 16: "dusty kind paws", "lady" (update 20) or "dusty"
       const char* k = word(&p);
       if (std::strcmp(k, "paws") == 0) {
         DustyPattern::setCreature(1);
+      } else if (std::strcmp(k, "lady") == 0) {  // update 20: Bjorn's cat
+        DustyPattern::setCreature(2);
       } else if (std::strcmp(k, "dusty") == 0) {
         DustyPattern::setCreature(0);
       } else {
-        error = "Pet kind: paws or dusty";
+        error = "Pet kind: lady, paws or dusty";
       }
     } else if (sub[0] != '\0') {
       error = "Unknown Dusty command";
@@ -269,10 +272,10 @@ void Parental::sendStatus(const char* kidName) {
                   rules_.bedTo % 60);
   }
   std::snprintf(line, sizeof(line),
-                "parental pin=%d|daily=%d|used=%d|bonus=%d|left=%d|quiet=%s|bed=%s|restok=%s|block=%s|rest=%s|clock=%d|name=%s",
+                "parental pin=%d|daily=%d|used=%d|bonus=%d|left=%d|quiet=%s|bed=%s|restok=%s|block=%s|rest=%s|clock=%d|name=%s|ver=%d",
                 rules_.pin[0] ? 1 : 0, rules_.dailyMinutes, static_cast<int>(day_.usedSeconds / 60.0f),
                 day_.bonusMinutes, fx::parentalMinutesLeft(rules_, day_), quiet, bed, restOk, blocked,
-                reasonName(rest_), timeKnown_ ? 1 : 0, kidName);
+                reasonName(rest_), timeKnown_ ? 1 : 0, kidName, PARTY_PUCK_UPDATE);  // ver: update 20
   platform::phoneWrite(line);
   // The apps, group by group, for the page's lists.
   for (const Category& c : allCategories()) {

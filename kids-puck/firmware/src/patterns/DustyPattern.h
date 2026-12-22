@@ -5,6 +5,7 @@
 #include "fx/dustylife.h"
 #include "fx/petlink.h"
 #include "fx/shake.h"
+#include "fx/sound.h"
 #include "os/AppKit.h"
 #include "patterns/Pattern.h"
 
@@ -66,7 +67,8 @@ class DustyPattern : public Pattern {
   static void askForName();                  // ask again (Settings, Pet name)
 
   // Update 16: which creature this watch has, saved as "creature": 0 Dusty
-  // the moth, 1 Paws (Artemis's cat with crow wings). Same life underneath.
+  // the moth, 1 Paws (Artemis's cat with crow wings), 2 Lady (Bjorn's
+  // orange cat, update 20). Same life underneath.
   static int creature();
   static void setCreature(int kind);
   static const char* creatureName(int kind);
@@ -197,6 +199,32 @@ class DustyPattern : public Pattern {
   void drawPawsPounce(M5Canvas& c, float x, float y, float size, float t);
   float mouthX_ = 0.0f, mouthY_ = 0.0f;  // where Paws's mouth was last drawn, for its food
   bool drawPawsBedtime(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb, float pulse);
+  bool cat() const { return kind_ == 1 || kind_ == 2; }  // Paws or Lady
+  // Lady's voice: her plain meow for chirps and giggles, her two-syllable
+  // "hello" meow for hellos (the owner: "2 different meows").
+  fx::Sound voiced(fx::Sound s) const {
+    if (kind_ != 2) return s;
+    if (s == fx::Sound::Hello) return fx::Sound::MeowHello;
+    if (s == fx::Sound::Chirp || s == fx::Sound::Giggle) return fx::Sound::Meow;
+    return s;
+  }
+
+  // Update 20: Lady (LadyPaint.inc), from Bjorn's 30 pictures. She sits
+  // (a rigged picture, like Paws) and changes pose for what she's doing,
+  // one pose dissolving into the next.
+  void drawLady(M5Canvas& c, float x, float y, float rb, float pulse);
+  void drawLadyRug(M5Canvas& c, float x, float y, float r, float pulse);
+  void drawLadyPounce(M5Canvas& c, float x, float y, float size, float t);
+  bool drawLadyBedtime(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb, float pulse);
+  int ladyPoseNow() const;
+  int ladyPose_ = 0, ladyFrom_ = 0;  // her pose (lady::Pose), and the one fading out
+  float ladyFade_ = 1.0f;            // 0 just changed, 1 done
+  float ladyIdleAt_ = 14.0f;         // when she next grooms, stretches or walks about
+  int ladyIdle_ = -1;                // that idle pose, while it lasts
+  float ladyIdleT_ = 0.0f;
+  bool ladyBowl_ = false;            // her pose has its own dish (eating, drinking)
+  float ladyBowlX_ = 0.0f, ladyBowlY_ = 0.0f;
+  bool drawingGuest_ = false;        // drawing a visiting friend's pet: no pose changes
 
   // Update 8: visits with the other kid's watch (fx/petlink.h, run by
   // Party). A friend bubble on the left when their watch is close and on

@@ -16,11 +16,27 @@
 
 namespace {
 
+// One pixel of a Paws sprite, 0 outside it (Lady's sprites have their own
+// pick() in LadySprites.h; the drawing below works for both).
+inline uint16_t pick(const paws::Sprite& s, int x, int y) {
+  if (static_cast<unsigned>(x) >= s.w || static_cast<unsigned>(y) >= s.h) return 0;
+  return s.pixels[y * s.w + x];
+}
+
+// A 4 x 4 ordered dither, 0 to 15/16: two pictures drawn with opposite
+// ranges of it dissolve smoothly into each other (Lady's pose changes).
+inline float bayer(int x, int y) {
+  static constexpr uint8_t kB[16] = {0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5};
+  return kB[(y & 3) * 4 + (x & 3)] * (1.0f / 16.0f);
+}
+
 // Draws a sprite: picture point P lands on the screen at
 //   O + k * (rotate(ang) * (P - pivot) + pivot), its height also times ky.
 // Nearest pixel, see-through where the sprite is 0. dim darkens it.
-void blitSprite(Pixels& px, const paws::Sprite& s, float ox, float oy, float k, float ky, float ang, float pivX,
-                float pivY, float dim) {
+// Only pixels whose bayer() is in [lo, hi) are drawn.
+template <class S>
+void blitSprite(Pixels& px, const S& s, float ox, float oy, float k, float ky, float ang, float pivX, float pivY,
+                float dim, float lo = 0.0f, float hi = 2.0f) {
   if (k <= 0.01f) return;
   const float ca = std::cos(ang), sa = std::sin(ang);
   float minX = 1e9f, minY = 1e9f, maxX = -1e9f, maxY = -1e9f;
@@ -40,9 +56,12 @@ void blitSprite(Pixels& px, const paws::Sprite& s, float ox, float oy, float k, 
       const float qx = (x + 0.5f - ox) * ik - pivX;
       const int sx = static_cast<int>(std::floor(ca * qx + sa * qy + pivX)) - s.x;
       const int sy = static_cast<int>(std::floor(-sa * qx + ca * qy + pivY)) - s.y;
-      if (static_cast<unsigned>(sx) >= s.w || static_cast<unsigned>(sy) >= s.h) continue;
-      const uint16_t v = s.pixels[sy * s.w + sx];
+      const uint16_t v = pick(s, sx, sy);
       if (v == 0) continue;
+      if (hi < 1.5f) {
+        const float b = bayer(x, y);
+        if (b < lo || b >= hi) continue;
+      }
       if (full) {
         row[x] = v;
       } else {
@@ -56,10 +75,9 @@ void blitSprite(Pixels& px, const paws::Sprite& s, float ox, float oy, float k, 
 }
 
 // The colour of a sprite's pixel (its fur round the eyes, for blinking).
-Rgb spriteColour(const paws::Sprite& s, float x, float y) {
-  const int sx = static_cast<int>(x) - s.x, sy = static_cast<int>(y) - s.y;
-  if (sx < 0 || sy < 0 || sx >= s.w || sy >= s.h) return {0.9f, 0.85f, 0.8f};
-  const uint16_t c = swap16(s.pixels[sy * s.w + sx]);
+template <class S>
+Rgb spriteColour(const S& s, float x, float y) {
+  const uint16_t c = swap16(pick(s, static_cast<int>(x) - s.x, static_cast<int>(y) - s.y));
   if (c == 0) return {0.9f, 0.85f, 0.8f};
   return {(c >> 11) / 31.0f, ((c >> 5) & 63) / 63.0f, (c & 31) / 31.0f};
 }
@@ -92,8 +110,9 @@ namespace {
 // Draws a rigged sprite bent by `pose`: each screen pixel looks back into the
 // picture through the head's and its part's turns, weighted by the rig's soft
 // maps, so everything bends smoothly with no seams (update 16).
-void blitRigged(Pixels& px, const paws::Sprite& s, const paws::Rig& rig, float ox, float oy, float k, float ky,
-                const PawsPose& pose, float dim) {
+template <class S>
+void blitRigged(Pixels& px, const S& s, const paws::Rig& rig, float ox, float oy, float k, float ky,
+                const PawsPose& pose, float dim, float lo = 0.0f, float hi = 2.0f) {
   const float footX = s.w * 0.5f, footY = static_cast<float>(s.h);
   const float cs = std::cos(pose.sway), ss = std::sin(pose.sway);
   const float ch = std::cos(pose.headAng), sh = std::sin(pose.headAng);
@@ -135,10 +154,12 @@ void blitRigged(Pixels& px, const paws::Sprite& s, const paws::Rig& rig, float o
           }
         }
       }
-      const int sx = static_cast<int>(std::floor(qx)), sy = static_cast<int>(std::floor(qy));
-      if (static_cast<unsigned>(sx) >= s.w || static_cast<unsigned>(sy) >= s.h) continue;
-      const uint16_t v = s.pixels[sy * s.w + sx];
+      const uint16_t v = pick(s, static_cast<int>(std::floor(qx)), static_cast<int>(std::floor(qy)));
       if (v == 0) continue;
+      if (hi < 1.5f) {
+        const float b = bayer(x, y);
+        if (b < lo || b >= hi) continue;
+      }
       if (full) {
         row[x] = v;
       } else {
@@ -153,7 +174,8 @@ void blitRigged(Pixels& px, const paws::Sprite& s, const paws::Rig& rig, float o
 
 // Where a point of the picture lands after the head's turn and the lean
 // (for the eyes, drawn on top).
-void rigPoint(const paws::Sprite& s, const paws::Rig& rig, const PawsPose& pose, float x, float y, float* ox,
+template <class S>
+void rigPoint(const S& s, const paws::Rig& rig, const PawsPose& pose, float x, float y, float* ox,
               float* oy) {
   const float dx = x - rig.neckX, dy = y - rig.neckY;
   const float ch = std::cos(pose.headAng), sh = std::sin(pose.headAng);

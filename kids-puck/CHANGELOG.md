@@ -4,6 +4,70 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 20 - 22 December 2026: Lady, Bjorn's cat; roomier visits; a phone page that shows what happened
+
+From the owner: Bjorn's pet from his pictures, "make all the same kinds of
+edits you made for Artemis's pet", "give her 2 different meows. Standard
+and hello", "make sure you have the interactions mapped between all
+combinations of pets so all 3 are viable options"; on visits, "swap the
+single pet controls for the shared pet controls"; and on the phone page,
+"it doesn't show up on the app. The app should show when there is an
+error" and that a button should show it has been pressed.
+
+**New**
+- **Lady**, Bjorn's own pet: an orange house cat, lighter as a kitten and
+  darker grown up, with a white chest blaze and green eyes, drawn from his
+  six picture sheets (30 poses). Choose her in Settings, Pet (it now goes
+  Dusty, Paws, Lady) or on the phone's pet card ("Lady, Bjorn's orange
+  cat"; phone command `parent <PIN> dusty kind lady`).
+  - She starts under a **rug** that wiggles more with each tap, then pops
+    out ("tap the rug", "she's coming out!").
+  - She sits as a picture that bends smoothly (head turning to look,
+    bobbing to the beat, ears twitching, tail swishing, blinking, happy
+    closed eyes and a blush when stroked), like Paws.
+  - For what she does she **changes pose**, one pose dissolving into the
+    next: eating cat food from her bowl, drinking from her water bowl (a
+    kitten drinks milk), asking for a treat with a paw up, purring with her
+    eyes shut when stroked, a meow, yawning when sleepy, and on her own
+    every so often licking her fur, stretching or looking about. Playing,
+    she bats her toy mouse and reaches up for the ball; dancing she puts
+    out a paw to the left, then the right; at the disco she jumps on the
+    beat; her tricks are a leap, a pounce, a stretch and a catch.
+  - Her foods are **cat food** and a **fish treat** (the food and water
+    fly from their buttons into her bowl).
+  - Her game is **pounce**: find her toy mouse (its pink tail peeks out
+    from under a bush); found, she crouches, springs and lands on it.
+  - **Bedtime**: she crouches, jumps off the top of the watch, lands on the
+    bed and curls up asleep on the blue quilt over Bjorn's legs, purring.
+  - At home she sits on the cushion of her cat tower.
+- **Two meows**: a plain "mee-ow", and Lady's two-syllable "mow-mow" that
+  sounds like "hello", used when she greets you. Hear them:
+  `previews/sounds/23-meow.mp3` and `24-hello-meow.mp3`.
+- **Every pet with every pet**: Dusty, Paws and Lady can each visit and
+  play with any of the others, or with one of their own kind. A visiting
+  Lady joins in hug, catch, dance and bubbles with her own poses.
+- Phone page: it says which update the watch has, and a box shows any
+  error the watch sends back (or "No answer from the watch" after 6
+  seconds). Every button dims with "..." while it waits and shows a tick
+  when the watch answers.
+
+**Changed**
+- **Visits have more room** (the owner's idea): while friends are together
+  the four play-together buttons (hug, catch, dance, bubbles) take the care
+  buttons' place at the bottom, so the top is free for the disco ball and
+  games, and both pets are drawn bigger. The disco ball now works with a
+  guest too, and the guest hops to the beat with its host. Away, the
+  thought bubble is bigger.
+- A visiting cat's owner's name sits beside its head, not on it.
+- The watch's status line to the phone now ends with its update number.
+
+**Fixed**
+- **"Show the touch fix" and "Show the battery test" seemed to do
+  nothing.** On a watch older than update 18 (touch) or 19 (battery) the
+  watch answered with an error, but the next line it sent wiped it off the
+  page. The page now keeps the error and explains that the watch needs a
+  newer update from the loading page.
+
 ## Update 19 - 21 December 2026: longer battery, and a battery test
 
 From the owner: "We also need to analyze for what's pushing the battery down

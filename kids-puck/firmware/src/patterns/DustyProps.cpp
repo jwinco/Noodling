@@ -166,7 +166,7 @@ const Rgb kCrumbs[kAllFoods] = {
     {0.95f, 0.15f, 0.2f}, {0.8f, 0.55f, 0.25f}, {0.3f, 0.4f, 0.95f}, {0.9f, 0.65f, 0.3f}, {1.0f, 0.5f, 0.1f},
     {1.0f, 0.95f, 0.6f},  {0.8f, 0.9f, 1.0f},   {0.7f, 0.4f, 0.2f},  {1.0f, 0.7f, 0.1f},  {1.0f, 0.3f, 0.3f},
     {1.0f, 0.85f, 0.4f},  {0.6f, 0.25f, 0.8f},  {1.0f, 0.85f, 0.2f}, {1.0f, 0.9f, 0.3f},  {0.7f, 0.3f, 0.75f},
-    {1.0f, 0.85f, 0.25f}, {0.8f, 0.2f, 0.12f},  {0.9f, 0.65f, 0.35f},
+    {1.0f, 0.85f, 0.25f}, {0.8f, 0.2f, 0.12f},  {0.9f, 0.65f, 0.35f}, {0.6f, 0.35f, 0.15f}, {0.95f, 0.6f, 0.3f},
 };
 
 void paintFood(int id, float u, float v, Paint& p) {
@@ -345,6 +345,27 @@ void paintFood(int id, float u, float v, Paint& p) {
       p.put(sdSeg(u, v, 0.55f, -0.6f, 0.55f, -0.95f, 0.025f), {0.8f, 0.8f, 0.8f});
       p.put(sdEllipse(u, v, 0.72f, -0.88f, 0.15f, 0.08f), {0.4f, 0.7f, 1.0f});
       p.put(sdTri(u, v, 0.85f, -0.88f, 0.98f, -0.97f, 0.98f, -0.79f), {0.4f, 0.7f, 1.0f});
+      break;
+    }
+    case 18: {  // a bowl of cat food: a cream dish heaped with brown kibble
+      const float dish = sdBox(u, v, 0.0f, 0.38f, 0.82f, 0.26f, 0.2f);
+      p.put(dish, scale({0.95f, 0.9f, 0.8f}, 0.85f + 0.2f * clamp01(-(v - 0.3f) * 3.0f)));
+      p.put(sdBox(u, v, 0.0f, 0.42f, 0.82f, 0.03f, 0.02f), {0.75f, 0.45f, 0.3f});  // a stripe round it
+      for (int k = 0; k < 14; ++k) {
+        const float ku = -0.6f + (k % 7) * 0.2f + (k / 7) * 0.1f, kv = 0.04f - (k / 7) * 0.16f - 0.06f * (1.0f - ku * ku);
+        const float d = sdCircle(u, v, ku, kv, 0.13f);
+        p.put(d, scale({0.55f, 0.32f, 0.14f}, lit(u, v, ku, kv, 0.13f)));
+      }
+      break;
+    }
+    case 19: {  // a fish treat: a little orange fish-shaped biscuit
+      const float body = sdEllipse(u, v, -0.12f, 0.0f, 0.62f, 0.4f);
+      const float tail = sdTri(u, v, 0.42f, 0.0f, 0.9f, -0.38f, 0.9f, 0.38f);
+      const float d = std::fmin(body, tail);
+      p.put(d, {0.7f, 0.38f, 0.15f});
+      p.put(d + 0.06f, scale({0.98f, 0.62f, 0.28f}, lit(u, v, -0.12f, 0.0f, 0.6f)));
+      p.put(sdCircle(u, v, -0.45f, -0.08f, 0.07f), {0.35f, 0.18f, 0.08f});  // its eye
+      for (int k = 0; k < 3; ++k) p.put(sdSeg(u, v, -0.1f + k * 0.16f, -0.22f, -0.02f + k * 0.16f, 0.22f, 0.025f), {0.8f, 0.45f, 0.18f});
       break;
     }
     default: {  // a sugar plum, sparkling with sugar

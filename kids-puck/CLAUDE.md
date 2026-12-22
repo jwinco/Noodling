@@ -487,6 +487,44 @@ When the owner sends one from a real watch, put it in `kBaseline`
   real watch: none yet. To check in the simulator, shorten the stage
   constants for a run and put them back.
 
+## Update 20: Lady, roomier visits, phone page errors
+
+- **Lady** (Bjorn's pet; his answers and six sheets in `bjorn/`, never
+  edited): creature 2, `fx::kPetKindLady`, phone `dusty kind lady`,
+  Settings Pet cycles Dusty, Paws, Lady (`(creature() + 1) % 3`).
+  `tools/lady_sprites.py` (run from `kids-puck/`) writes
+  `src/patterns/lady/LadySprites.*`: 30 poses, each with its own 255-colour
+  palette and only each row's visible run (`lady::pick`), about 0.8 MB;
+  rigs for `kKitten` and `kAdult` (head, ears, jaw, tail) as Paws's.
+  `LADY_PREVIEW=<folder>` writes each cut-out and the rig maps.
+  `PawsPaint.inc`'s `blitSprite`, `blitRigged`, `spriteColour` and
+  `rigPoint` are templates over the sprite type (via `pick`), and take a
+  dither range `[lo, hi)` (`bayer`) for dissolves. Lady's drawing is
+  `src/patterns/LadyPaint.inc` (after PawsPaint): `ladyPoseNow()` picks a
+  pose from what she's doing (prop, trick, play together, song, disco,
+  dance, stroke, doze, idle groom/stretch/look about every 14 to 24 s),
+  `drawLady` dissolves the old pose into the new over 0.2 s, rigged when
+  sitting (eyes, lids and blush only then). Baby uses the kitten sheet,
+  growing and grown the adult ones (2.45, 2.5, 2.75 rb tall). Rug in place
+  of the egg (`drawLadyRug`), toy-mouse pounce (`drawLadyPounce`, in the
+  hide-and-seek game), bedtime jump to the quilt (`drawLadyBedtime`).
+  Foods 18 cat food, 19 fish treat (`dustyprops::kLadyFood0`); eating and
+  drinking poses have their own bowl (`ladyBowl_`), so the prop only flies
+  in. `drawingGuest_`: a visiting Lady takes the play-together pose, no
+  fades. `cat()` is Paws or Lady; `voiced()` turns Chirp and Giggle into
+  `Sound::Meow` and Hello into `Sound::MeowHello` for her (the owner: two
+  meows, "standard and hello").
+- All nine host/guest pairings checked in the simulator
+  (`previews/lady/every-pet-visiting-every-pet.png`;
+  `STOPWATCH_SIBLING_KIND=0|1|2`). An older watch shows a Lady guest as
+  Dusty.
+- Visits: the play buttons take the care buttons' place (`buttonAt`,
+  same size and reach), pets bigger (`kHostShrink`, `kHostX`, `kGuestX`),
+  disco on with a guest, guest hop.
+- Phone page: version line (status `|ver=`), error box, busy and tick on
+  buttons; a `parental error=` reply is no longer overwritten.
+- Computer frame time with Lady about 16 ms (62 fps); watch unmeasured.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -545,3 +583,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-21 | Update 17: play together on visits, disco party, egg swipes, 16 kids' backgrounds (~800 KB) | 25.9% | 61.1% |
 | 2026-12-21 | Update 18: read a watch's touch fix, built-in touch fix | 25.9% | 61.1% |
 | 2026-12-21 | Update 19: radio only when needed, calm screens at 20 fps, battery test | 25.9% | 61.2% |
+| 2026-12-22 | Update 20: Lady (30 poses, ~0.8 MB), roomier visits, two meows, phone page errors | 25.9% | 74.4% |

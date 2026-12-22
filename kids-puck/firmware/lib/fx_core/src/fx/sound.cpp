@@ -200,6 +200,8 @@ float seconds(Sound s) {
     case Sound::Sparkle: return 0.8f;
     case Sound::Tada: return 1.3f;
     case Sound::Ding: return 0.75f;
+    case Sound::Meow: return 0.75f;
+    case Sound::MeowHello: return 0.85f;
     case Sound::UhOh: return 0.6f;
     case Sound::Tick: return 0.03f;
     case Sound::JingleBells:
@@ -373,6 +375,42 @@ void make(Mix& m, Sound s, float p, uint32_t seed) {
       t.amp = 0.18f, t.f0 = t.f1 = midi(100) * p;
       tone(m, 0.09f, 0.4f, t);
       break;
+    case Sound::Meow:
+      // A plain cat's "mee-ow": a reedy voice that opens up, then slides
+      // down, with a softer top and a little breath.
+      t.shape = Wave::Reed, t.amp = 0.42f, t.attack = 0.04f, t.release = 0.08f, t.vibrato = 0.2f, t.vibRate = 7.0f;
+      t.f0 = 620 * p, t.f1 = 900 * p;
+      tone(m, 0.0f, 0.22f, t);
+      t.attack = 0.01f, t.release = 0.25f, t.f0 = 900 * p, t.f1 = 480 * p;
+      tone(m, 0.2f, 0.45f, t);
+      t.shape = Wave::Soft, t.amp = 0.22f, t.f0 = 1240 * p, t.f1 = 1800 * p, t.attack = 0.04f, t.release = 0.05f;
+      tone(m, 0.0f, 0.22f, t);
+      t.f0 = 1800 * p, t.f1 = 960 * p, t.release = 0.25f;
+      tone(m, 0.2f, 0.45f, t);
+      hiss(m, 0.05f, 0.55f, 0.04f, 0.3f, 0.1f, 0.3f);
+      break;
+    case Sound::MeowHello:
+      // Lady's two-syllable "mow-mow" that sounds almost like "hel-lo" (the
+      // owner, update 20): a short first "mow" that lifts a little, a tiny
+      // gap, then a longer second one that rises and falls away, as "lo"
+      // does. A reedy voice with a softer top and a little breath.
+      for (int part = 0; part < 2; ++part) {
+        const float at = part == 0 ? 0.0f : 0.24f, len = part == 0 ? 0.17f : 0.4f;
+        const float a0 = part == 0 ? 560.0f : 700.0f, peak = part == 0 ? 720.0f : 960.0f, end = part == 0 ? 690.0f : 520.0f;
+        // Up to the peak, then down to the end; the "m" opens with a soft start.
+        t.shape = Wave::Reed, t.amp = part == 0 ? 0.36f : 0.42f, t.attack = 0.03f, t.release = 0.03f;
+        t.vibrato = 0.15f, t.vibRate = 7.0f, t.f0 = a0 * p, t.f1 = peak * p;
+        tone(m, at, len * 0.4f, t);
+        t.attack = 0.005f, t.release = part == 0 ? 0.05f : 0.2f, t.f0 = peak * p, t.f1 = end * p;
+        tone(m, at + len * 0.38f, len * 0.62f, t);
+        t.shape = Wave::Soft, t.amp = 0.2f, t.attack = 0.03f, t.release = 0.03f, t.f0 = a0 * 2.0f * p,
+        t.f1 = peak * 2.0f * p;
+        tone(m, at, len * 0.4f, t);
+        t.attack = 0.005f, t.release = part == 0 ? 0.05f : 0.2f, t.f0 = peak * 2.0f * p, t.f1 = end * 2.0f * p;
+        tone(m, at + len * 0.38f, len * 0.62f, t);
+        hiss(m, at + 0.02f, len, 0.04f, 0.3f, 0.05f, 0.2f);
+      }
+      break;
     case Sound::UhOh:
       t.shape = Wave::Soft, t.amp = 0.5f, t.attack = 0.02f, t.release = 0.08f, t.bend = 1.5f;
       t.f0 = t.f1 = midi(72) * p;
@@ -493,6 +531,7 @@ const char* soundName(Sound s) {
   static constexpr const char* kNames[] = {
       "chirp", "hello", "purr", "giggle", "munch", "gulp", "yawn", "snore", "boing", "crack", "hatch",
       "whimper", "dizzy", "pop", "sparkle", "tada", "uh-oh", "tick", "jingle bells", "twinkle", "lullaby", "birthday", "ding",
+      "meow", "hello meow",
   };
   static_assert(sizeof(kNames) / sizeof(kNames[0]) == static_cast<size_t>(Sound::kCount), "a name for every sound");
   return s < Sound::kCount ? kNames[static_cast<int>(s)] : "";

@@ -26,6 +26,13 @@
   th { text-align: left; color: var(--blue); font-weight: 600; padding: 10px 0 4px; }
   td { padding: 4px 0; border-top: 1px solid #223; }
   td.c { text-align: center; width: 5.5em; }
+  /* Update 20: a pressed button shows it is waiting, and errors stay put. */
+  button.busy { filter: brightness(0.6); }
+  button.busy::after { content: ' ...'; }
+  button.done::after { content: ' \2713'; }
+  .err { background: #4a1020; color: #ffd0dc; border-radius: 10px; padding: 8px 12px; margin: 8px 0; font-weight: 600; }
+  .err:empty { display: none; }
+  #ver { color: #aab; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -36,6 +43,8 @@
 <div class="card">
   <button id="connect" class="pink">Connect to the watch</button>
   <p id="status">Not connected.</p>
+  <p id="ver"></p>
+  <p class="err" id="error"></p>
   <p class="note">On iPhone, open this page in the free <b>Bluefy</b> app; on Android use Chrome. The watch needs
     Bluetooth on (Settings, Bluetooth). It shows as "Kids Puck" and the child's name once one is set, for example "Kids Puck Bjorn".</p>
 </div>
@@ -73,7 +82,7 @@
 <div class="card">
   <h2>The pet</h2>
   <p id="dusty">-</p>
-  <p>Which pet <select id="petKind"><option value="dusty">Dusty, the moth</option><option value="paws">Paws, Artemis's cat with crow wings</option></select></p>
+  <p>Which pet <select id="petKind"><option value="dusty">Dusty, the moth</option><option value="paws">Paws, Artemis's cat with crow wings</option><option value="lady">Lady, Bjorn's orange cat</option></select></p>
   <p>Name <input id="petName" maxlength="12" placeholder="Dusty"> <button id="saveName">Set name</button></p>
   <p>Age <input id="dustyAge" type="number" min="0" max="365" step="0.5"> days <button id="saveAge">Set age</button></p>
   <p><button id="ageBaby">Baby (half a day)</button> <button id="ageMoth">Moth (4 days)</button>
@@ -155,12 +164,62 @@ const pin = () => ($('pin').value.trim() || '0');
 let queue = Promise.resolve();
 function send(line) {
   if (!rx) return;
+  sentSincePress = true;
   const bytes = new TextEncoder().encode(line + '\n');
   queue = queue.then(async () => {
     for (let i = 0; i < bytes.length; i += 20) await rx.writeValueWithResponse(bytes.slice(i, i + 20));
   }).catch((e) => say('Send failed: ' + e.message));
 }
 const parent = (what) => send('parent ' + pin() + ' ' + what);
+
+// Update 20: the button last pressed shows "..." until the watch answers,
+// then a tick; with no answer in 6 seconds it says so. A watch's error stays
+// on screen (at the top and in the card of the button pressed) until the
+// next button, instead of being hidden by the status line that follows it.
+let pressed = null, pressedTimer = 0, watchVer = 0, sentSincePress = false;
+function showError(text) {
+  $('error').textContent = text;
+  if (pressed) {
+    let box = pressed.parentElement.querySelector('.err.local');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'err local';
+      pressed.parentElement.appendChild(box);
+    }
+    box.textContent = text;
+  }
+}
+function answered() {
+  if (!pressed) return;
+  const b = pressed;
+  clearTimeout(pressedTimer);
+  b.classList.remove('busy');
+  b.classList.add('done');
+  setTimeout(() => b.classList.remove('done'), 1500);
+  pressed = null;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('#controls button');
+  if (!b) return;
+  if (pressed) pressed.classList.remove('busy');
+  document.querySelectorAll('.err').forEach((el) => { el.textContent = ''; });
+  pressed = b;
+  sentSincePress = false;
+  b.classList.remove('done');
+  b.classList.add('busy');
+  clearTimeout(pressedTimer);
+  pressedTimer = setTimeout(() => {
+    if (pressed !== b) return;
+    b.classList.remove('busy');
+    pressed = null;
+    if (!sentSincePress) return;  // the page itself said why (a bad entry)
+    pressed = b;
+    showError('No answer from the watch. Is it still connected and awake?');
+    pressed = null;
+  }, 6000);
+}, true);
+// What a button needs: the update that brought it in.
+const needs = { touchShow: 18, battShow: 19 };
 
 const clock = (m) => {
   const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0');
@@ -172,6 +231,21 @@ const toInput = (text) => {
 };
 
 function heard(line) {
+  if (line.startsWith('parental error=')) {
+    let why = line.slice(15);
+    if (why === 'Unknown parent command' && pressed && needs[pressed.id] && watchVer < needs[pressed.id]) {
+      why = 'This watch has an older update' + (watchVer ? ' (' + watchVer + ')' : '') + ' that cannot do this yet. ' +
+            'Install the latest from the loading page (needs update ' + needs[pressed.id] + ' or newer).';
+    }
+    showError('The watch said: ' + why);
+    if (pressed) {
+      pressed.classList.remove('busy');
+      clearTimeout(pressedTimer);
+      pressed = null;
+    }
+    return;
+  }
+  if (line.startsWith('parental ') || line.startsWith('dusty ')) answered();
   if (line === 'parental touch=reset') {
     say('Touch is back to how it came.');
   } else if (line.startsWith('parental touch=')) {
@@ -199,8 +273,6 @@ function heard(line) {
         '<th>Battery</th></tr>' + rows.join('') + '</table><p>Send these, or the line below, to Claude.</p><code>' +
         line.slice(17) + '</code>';
     }
-  } else if (line.startsWith('parental error=')) {
-    say('The watch said: ' + line.slice(15));
   } else if (line.startsWith('parental ')) {
     state = Object.fromEntries(line.slice(9).split('|').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
     groups = [];
@@ -225,10 +297,14 @@ function heard(line) {
       $('bedTo').value = '';
     }
     say(state.pin === '1' ? 'Connected. Your PIN is set.' : 'Connected. No PIN yet: set one below.');
+    watchVer = Number(state.ver || 0);
+    $('ver').textContent = watchVer ? 'This watch has Kids Puck update ' + watchVer + '.'
+                                    : 'This watch has an update older than 20. The latest is on the loading page.';
   } else if (line.startsWith('dusty ')) {
     const d = Object.fromEntries(line.slice(6).split('|').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
-    const cat = d.kind === 'paws';
-    const stage = (cat ? { Egg: 'still an egg', Baby: 'a kitten', Moth: 'a young cat', 'Big Moth': 'a grown-up cat' }
+    const cat = d.kind === 'paws' || d.kind === 'lady';
+    const stage = (d.kind === 'lady' ? { Egg: 'still under the rug', Baby: 'a kitten', Moth: 'a young cat', 'Big Moth': 'a grown-up cat' }
+                 : cat ? { Egg: 'still an egg', Baby: 'a kitten', Moth: 'a young cat', 'Big Moth': 'a grown-up cat' }
                        : { Egg: 'still an egg', Baby: 'a baby', Moth: 'a moth', 'Big Moth': 'a big moth' })[d.stage] || d.stage;
     const pct = (v) => v + '%';
     const who = d.name || 'Dusty';

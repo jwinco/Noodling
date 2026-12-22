@@ -42,6 +42,8 @@ enum class Sound : uint8_t {
   Lullaby,
   Birthday,
   Ding,       // "yes!": two bells, up, the second ringing on (update 16)
+  Meow,       // "mee-ow": up, then a slide down (update 20, Lady)
+  MeowHello,  // Lady's two-syllable "mow-mow" that sounds like "hel-lo"
   kCount
 };
 
