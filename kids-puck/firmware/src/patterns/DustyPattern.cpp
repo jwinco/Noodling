@@ -10,6 +10,7 @@
 #include "fx/name.h"
 #include "platform/Platform.h"
 #include "patterns/DustyProps.h"
+#include "patterns/holiday/HolidayArt.h"
 #include "patterns/fastdraw.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/paws/PawsSprites.h"
@@ -259,6 +260,12 @@ bool askNameNow = false;
 // question would you like to with yes or no at first"): after hatching the
 // pet asks, with a tick and a cross; only the tick opens the name screen.
 bool nameQuestion = false;
+// Update 27 (the owner: "the first log in to the pet app each day can have a
+// wake scene"): the first time the pet screen opens on a new day, the pet is
+// still tucked up asleep, then yawns and wakes as the sun comes up.
+float wakeScene = 0.0f;    // seconds of it left
+float wakeEnergy = 1.0f;   // its energy, put back when it wakes
+int wakeDay = -1;          // the day it last woke on screen (saved "wakeDay")
 
 // Update 16: which creature (DustyPattern::creature).
 constexpr char kCreatureKey[] = "creature";
@@ -606,6 +613,15 @@ void DustyPattern::react(fx::CritterReaction r) {
 
 void DustyPattern::handleTouch(const FrameInfo& frame, float cx, float cy, float R, float bx, float by, float rb) {
   const TouchInfo& t = frame.touch;
+  if (act_ == Act::Routine && !nameQuestion) {  // update 27: the bedtime routine takes every touch
+    routineTouch(frame, cx, cy, R, bx, by, rb);
+    if (t.down) {
+      prevX_ = t.x, prevY_ = t.y;
+    } else {
+      prevX_ = -1;
+    }
+    return;
+  }
   if (nameQuestion) {
     // Only the two answers count while the question shows.
     if (touches_.tap()) {
@@ -746,6 +762,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     prop_ = Prop::None;
     reaction_ = 0.0f;
   }
+  runRoutineAsk();  // update 27
   runLife(frame);
   music_ = music;
   danceT_ += dt * 2.2f;
@@ -798,8 +815,10 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   float bx = cx + posX_, by = cy - R * 0.1f;
   handleTouch(frame, cx, cy, R, bx, by, rb);
 
-  // Shaken: dizzy for a bit.
-  if (shake_.update(dt, frame.gravity) > 0.6f && critter.hatched) {
+  // Shaken: dizzy for a bit (not while brushing: a wiggle brushes, update 27).
+  const float shook = shake_.update(dt, frame.gravity);
+  moved_ = shook > 0.25f ? 0.2f : std::fmax(0.0f, moved_ - dt);
+  if (shook > 0.6f && critter.hatched && act_ != Act::Routine) {
     if (dizzy_ <= 0.0f) {
       std::snprintf(reactText, sizeof(reactText), "%s", critter.asleep ? "huh? what?" : "whoa! wheee!");
       sound::play(fx::Sound::Dizzy, voiceOf(stage));
@@ -826,6 +845,37 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   down(hop_, 3.0f);
   if (hatchBurst_ > 0.0f) hatchBurst_ = hatchBurst_ < 1.4f ? hatchBurst_ + dt : 0.0f;
   down(sunT_);
+  {
+    const PartyInfo* info = frame.party;
+    if (wakeDay < 0) wakeDay = platform::loadSetting("wakeDay", 0);
+    if (info != nullptr && info->timeKnown && wakeScene <= 0.0f) {
+      const int today = info->local.year * 400 + info->local.month * 32 + info->local.day;
+      if (today != wakeDay) {
+        wakeDay = today;
+        platform::saveSetting("wakeDay", today);
+        if (critter.hatched && !critter.asleep && !info->bedtime && !petAway() && !hosting() && act_ == Act::None &&
+            info->local.hour >= 5) {
+          wakeScene = 2.8f;
+          wakeEnergy = critter.energy;
+          critter.asleep = true;
+          wasAsleep_ = true;
+          blanket_ = 1.0f;
+        }
+      }
+    }
+    if (wakeScene > 0.0f) {
+      wakeScene -= dt;
+      critter.asleep = true;
+      if (critter.energy > 0.9f) critter.energy = 0.9f;  // or it would wake by itself
+      if (wakeScene <= 0.0f) {
+        critter.asleep = false;
+        critter.energy = wakeEnergy;
+        std::snprintf(reactText, sizeof(reactText), "*yawn* good morning!");
+        reaction_ = 2.5f;
+        sound::play(fx::Sound::Yawn, voiceOf(stage));
+      }
+    }
+  }
   if (wasAsleep_ && !critter.asleep) sunT_ = 3.0f;  // good morning!
   // Update 16: Paws flies off to the lap as it falls asleep on screen, and
   // purrs once it has settled there.
@@ -933,6 +983,13 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       drawBook(canvas, cx, cy, R);
       return;
     }
+    if (act_ == Act::Routine && actWhich_ == 2) {  // update 27: the bedtime story
+      runAct(cx, cy, R, &bx, &by, &rb);  // its pages turn here
+      if (act_ == Act::Routine && actWhich_ == 2) {
+        drawStory(canvas, cx, cy, R);
+        return;
+      }
+    }
     runAct(cx, cy, R, &bx, &by, &rb);
     const float baseY = by;
     const bool here = placeForVisit(cx, cy, R, &bx, &by, &rb);
@@ -952,6 +1009,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       drawProps(canvas, cx, cy, R, bx, by, rb);
     }
     drawActFront(canvas, cx, cy, R, bx, by, rb);
+    if (act_ == Act::Routine && here) drawRoutineFront(canvas, cx, cy, R, bx, by, rb);
     lastGuestY_ = baseY;
     if (hatchBurst_ > 0.0f) {
       Pixels px = pixelsOf(canvas);
@@ -974,11 +1032,11 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     // Update 20 (the owner's idea): during a visit the four play-together
     // buttons take the care buttons' place at the bottom, leaving the top
     // free for the disco ball and room for bigger pets.
-    if (!petAway()) {
+    if (!petAway() && act_ != Act::Routine) {  // update 27: not during the bedtime routine
       if (!playShowing()) drawButtons(canvas, cx, cy, R, pulse);
       if (!hosting()) drawLifeButtons(canvas, cx, cy, R, bx, by, rb);
     }
-    drawDisco(canvas, cx, cy, R, pulse, true);
+    if (act_ != Act::Routine) drawDisco(canvas, cx, cy, R, pulse, true);
   }
   drawVisitFront(canvas, cx, cy, R, pulse, critter.hatched ? lastGuestY_ : cy - R * 0.1f);
   if (nameQuestion) drawNameQuestion(canvas, cx, cy, R, pulse);
@@ -987,7 +1045,7 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // seconds after each new one.
   const fx::CritterMood mood = fx::critterMood(critter);
   const char* says = nullptr;
-  if (reaction_ > 0.0f) {
+  if (reaction_ > 0.0f || act_ == Act::Routine) {  // update 27: the routine's words stay up
     says = reactText;
   } else if (!critter.hatched) {
     says = kind_ == fx::kPetKindTimber || kind_ == fx::kPetKindWoodies
@@ -2006,6 +2064,10 @@ void DustyPattern::runAct(float cx, float cy, float R, float* bx, float* by, flo
     saveLife();
   };
   switch (act_) {
+    case Act::Routine:
+      runRoutine(brushRub_ > 0.0f || moved_ > 0.0f ? 1.0f : 0.0f);
+      brushRub_ = std::fmax(0.0f, brushRub_ - dt_);
+      return;
     case Act::Trick: {
       const auto trick = static_cast<fx::Trick>(actWhich_);
       const float k = clamp01(t / kTrickFor);
@@ -3217,3 +3279,4 @@ void DustyPattern::drawDisco(M5Canvas& c, float cx, float cy, float R, float pul
 #include "patterns/TimberPaint.inc"
 #include "patterns/WoodiesPaint.inc"
 #include "patterns/HiddenStart.inc"
+#include "patterns/RoutinePaint.inc"

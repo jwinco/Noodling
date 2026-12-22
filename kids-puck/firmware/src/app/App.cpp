@@ -166,6 +166,7 @@ constexpr const char* kBootStepKey = "bootStep";
 constexpr const char* kOffByKey = "offBy";  // update 15: 1 both buttons, 2 Settings
 // Update 15: the top buttons can't turn the watch off in its first 15 s.
 constexpr uint32_t kNoOffBeforeMs = 15000;
+constexpr float kDoubleWindow = 0.35f;  // update 27: seconds for a second press of A
 // What "bootStep" holds while start-up is under way; 0 once it went well.
 enum BootStep { kBootDone = 0, kBootBluetooth = 1, kBootCrewRadio = 2, kBootFirstSeconds = 3 };
 [[maybe_unused]] const char* bootStepName(int step) {
@@ -216,7 +217,8 @@ void App::beginWelcome() {
 #ifndef TOTEM_VISUALIZERS_ONLY
   const int offBy = platform::loadSetting(kOffByKey, 0);
   if (offBy != 0) {
-    addWelcomeLine(grey(), "Last time: turned off by %s", offBy == 1 ? "both buttons" : "Settings");
+    addWelcomeLine(grey(), "Last time: turned off by %s",
+                   offBy == 1 ? "both buttons" : offBy == 2 ? "Settings" : "itself (nobody using it)");
     platform::saveSetting(kOffByKey, 0);
   }
 #endif
@@ -322,6 +324,7 @@ void App::runWelcome(float dt, const platform::Input& input) {
 void App::selectPattern(size_t index, bool byHand) {
   const auto& patterns = allPatterns();
   if (!ready_ || patterns.empty()) return;
+  swipeArmed_ = false;  // update 27: see clockSwipe
 
 #ifndef TOTEM_VISUALIZERS_ONLY
   // Kids Puck: an app the parental controls don't allow doesn't open. While
@@ -357,6 +360,10 @@ void App::selectPattern(size_t index, bool byHand) {
   pattern_->begin(canvas_.width(), canvas_.height());
   beginUs_ = platform::micros() - beginAt;  // counted into its first frame's time
 #ifndef TOTEM_VISUALIZERS_ONLY
+  // Update 27: Bedtime (112) and Brush Teeth (99) are the pet itself, doing
+  // its bedtime routine or just brushing its teeth.
+  if (index_ == kRoutineApp) DustyPattern::startRoutine(false);
+  if (index_ == kBrushApp) DustyPattern::startRoutine(true);
   if (byHand) party_.changedPattern(static_cast<uint16_t>(index_));
 #else
   (void)byHand;
@@ -451,6 +458,7 @@ void App::openMenu(int kind, int highlight) {
     // The Clock, the categories not hidden, then Settings.
     homeCount_ = 0;
     for (size_t i = 0; i < categories.size(); ++i) {
+      if (static_cast<int>(i) == kClockCategory) continue;  // update 27: the Clock's pages
       if (!hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
     }
     const int count = homeCount_ + 2;
@@ -469,7 +477,7 @@ void App::openMenu(int kind, int highlight) {
     menu_.open("Features", kFeatureRows, highlight);
     fillSettings();
   } else if (kind == kShowMenu) {
-    menu_.open("Show in menu", static_cast<int>(categories.size()), highlight);
+    menu_.open("Show in menu", kClockCategory, highlight);  // update 27: not the Clock's pages
     fillSettings();
   } else if (kind == kGate) {
     // Update 7: a code, 1983, on a number pad (it was a times sum).
@@ -528,7 +536,7 @@ void App::fillSettings() {
   }
   if (menuKind_ == kShowMenu) {
     const auto& categories = allCategories();
-    for (size_t i = 0; i < categories.size(); ++i) {
+    for (size_t i = 0; i < static_cast<size_t>(kClockCategory); ++i) {
       menu_.setItem(static_cast<int>(i), categories[i].name, hidden(static_cast<int>(i)) ? "Hidden" : "Shown",
                     categories[i].hue);
     }
@@ -562,8 +570,8 @@ void App::fillSettings() {
   menu_.setItem(kRowStart, "Start with", startLast_ ? "The last app" : "The Clock", 0.30f);
   menu_.setItem(kRowFeatures, "Features", "Turn things on and off", 0.13f);
   int shown = 0;
-  for (size_t i = 0; i < allCategories().size(); ++i) shown += hidden(static_cast<int>(i)) ? 0 : 1;
-  std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, static_cast<int>(allCategories().size()));
+  for (int i = 0; i < kClockCategory; ++i) shown += hidden(i) ? 0 : 1;
+  std::snprintf(text, sizeof(text), "%d of %d groups shown", shown, kClockCategory);
   menu_.setItem(kRowShowMenu, "Show in menu", text, 0.75f);
   if (info.battery < 0) {
     std::snprintf(text, sizeof(text), "Unknown - tap for the battery test");
@@ -616,7 +624,7 @@ void App::menuPicked(int row) {
   const auto& categories = allCategories();
   if (menuKind_ == kHome) {
     if (row == 0) {
-      category_ = -1;
+      category_ = kClockCategory;  // update 27: its pages
       selectPattern(kClockApp, true);
     } else if (row == homeCount_ + 1) {
       openMenu(kGate, kSettings);  // Settings is for grown-ups
@@ -935,6 +943,8 @@ void App::runPower() {
   if (screen_ == Screen::Pattern && pattern_ != nullptr && pattern_->brightnessOverride() >= 0) {
     level = pattern_->brightnessOverride();  // update 19: the battery test
   }
+  // Update 27: dimming down while it says it's going to sleep.
+  if (autoOffWarn_ > 0.0f) level = static_cast<int>(level * (1.0f - 0.7f * std::fmin(1.0f, autoOffWarn_ * 3.0f)));
   applyBrightness(level);
   if (info.battery >= 0 && info.battery <= 10 && !info.charging) {
     if (!lowWarned_) party_.showAlert("Battery 10%", "Charge me soon", os::hsv(0.0f, 0.9f, 0.8f));
@@ -1011,6 +1021,107 @@ void App::drawTurningOff() {
     canvas_.setFont(&fonts::FreeSansBold12pt7b);
     canvas_.setTextColor(TFT_WHITE);
     canvas_.drawString("Zzz", static_cast<int>(cx + R * 0.16f), static_cast<int>(cy - R * 0.2f));
+  }
+}
+
+// Update 27 (the owner: "no activity or physical movement for like 10
+// minutes it turns off"; during the screen lock, 2 minutes). Nothing keeps
+// counting while something must not be cut off: a visit, a running timer, a
+// sound playing, the battery test. A top button wakes it, as after the
+// both-buttons turn-off.
+void App::runAutoOff(float dt, bool active) {
+  const PartyInfo& info = party_.info();
+  bool keep = screen_ != Screen::Pattern && screen_ != Screen::Menu;  // name screens, the code pad
+  // (Its own yawn mustn't count as a sound playing.)
+  keep = keep || index_ == kBatteryTestApp || (platform::soundBusy() && autoOffWarn_ <= 0.0f) || offHeld_ ||
+         bothFor_ > 0.0f;
+  if (info.pets != nullptr && (info.pets->visitOn() || info.pets->mine() != fx::PetLink::Mine::Home)) keep = true;
+  if (info.timers != nullptr) {
+    for (int i = 0; i < info.timers->count(); ++i) keep = keep || info.timers->timer(i).running;
+  }
+  const int minutes = party_.parental().autoOffMinutes();
+  float limit = minutes * 60.0f;
+  if (minutes > 0 && party_.parental().resting()) limit = fx::kAutoOffRestMin * 60.0f;
+  const bool wasWarning = autoOffWarn_ > 0.0f;
+  const fx::AutoOffState st = autoOff_.update(dt, limit, active, keep, gravity_.x, gravity_.y, gravity_.z);
+  autoOffWarn_ = st == fx::AutoOffState::Warning ? std::fmax(0.001f, autoOff_.warning(limit)) : 0.0f;
+  if (autoOffWarn_ > 0.0f && !wasWarning) {
+    platform::logf("going to sleep in %d s unless something happens", static_cast<int>(fx::kAutoOffWarn));
+    sound::play(fx::Sound::Yawn, 1.0f);
+  }
+  if (st == fx::AutoOffState::TurnOff) autoOffNow_ = true;
+}
+
+// The warning: a sleepy moon and "going to sleep", a ring running out.
+void App::drawAutoOff() {
+  if (autoOffWarn_ <= 0.0f) return;
+  const float cx = canvas_.width() * 0.5f, cy = canvas_.height() * 0.5f, R = cx < cy ? cx : cy;
+  const float p = autoOffWarn_;
+  fastdraw::circle(canvas_, cx, cy, R * 0.62f, fx::hsv565(0.66f, 0.6f, 0.12f));
+  constexpr int kDots = 48;
+  for (int i = 0; i < kDots; ++i) {
+    const float a = -1.5707963f + 6.2831853f * i / kDots;
+    const bool left = static_cast<float>(i) / kDots >= p;
+    fastdraw::circle(canvas_, cx + std::cos(a) * R * 0.52f, cy + std::sin(a) * R * 0.52f, left ? R * 0.03f : R * 0.015f,
+                     left ? fx::hsv565(0.14f, 0.5f, 1.0f) : fx::hsv565(0.66f, 0.3f, 0.35f));
+  }
+  const float mr = R * 0.2f, my = cy - R * 0.12f;
+  fastdraw::circle(canvas_, cx, my, mr, fx::hsv565(0.13f, 0.35f, 1.0f));
+  fastdraw::circle(canvas_, cx + mr * 0.55f, my - mr * 0.35f, mr * 0.85f, fx::hsv565(0.66f, 0.6f, 0.12f));
+  canvas_.setTextDatum(middle_center);
+  canvas_.setTextColor(TFT_WHITE);
+  canvas_.setFont(&fonts::FreeSansBold12pt7b);
+  canvas_.drawString("Zzz", static_cast<int>(cx + R * 0.16f), static_cast<int>(my - R * 0.12f));
+  canvas_.setFont(&fonts::FreeSans12pt7b);
+  canvas_.drawString("Going to sleep", static_cast<int>(cx), static_cast<int>(cy + R * 0.2f));
+  canvas_.setFont(&fonts::FreeSans9pt7b);
+  canvas_.setTextColor(fx::hsv565(0.6f, 0.2f, 0.8f));
+  canvas_.drawString("tap to stay awake", static_cast<int>(cx), static_cast<int>(cy + R * 0.34f));
+}
+
+// Update 27: a sideways swipe on the Clock's pages: +1 to the next (finger
+// moved left), -1 to the one before, 2 for a tap, 0 for none. Read when the
+// finger lifts; a swipe is never also a tap.
+int App::clockSwipe(const TouchInfo& touch) {
+  int result = 0;
+  // A finger already down when the page opened (the tap that chose it in
+  // the menu) counts for nothing until it lifts.
+  if (!touch.down) swipeArmed_ = true;
+  if (!swipeArmed_) {
+    swipeDown_ = false;
+    return 0;
+  }
+  if (touch.down && !swipeDown_) {
+    swipeDown_ = true;
+    swipeX0_ = swipeX1_ = touch.x, swipeY0_ = swipeY1_ = touch.y;
+    swipedOff_ = false;
+  } else if (touch.down) {
+    swipeX1_ = touch.x, swipeY1_ = touch.y;
+    const float dx = swipeX1_ - swipeX0_, dy = swipeY1_ - swipeY0_;
+    if (std::fabs(dx) > 40.0f || std::fabs(dy) > 40.0f) swipedOff_ = true;  // too far for a tap
+  } else if (swipeDown_) {
+    swipeDown_ = false;
+    const float dx = swipeX1_ - swipeX0_, dy = swipeY1_ - swipeY0_;
+    if (std::fabs(dx) > 80.0f && std::fabs(dx) > 2.0f * std::fabs(dy)) {
+      result = dx < 0 ? 1 : -1;
+    } else if (!swipedOff_) {
+      result = 2;
+    }
+    swipeX1_ = swipeX0_, swipeY1_ = swipeY0_;
+  }
+  return result;
+}
+
+// Update 27: which of the Clock's pages this is, as dots along the bottom.
+void App::drawClockDots() {
+  if (screen_ != Screen::Pattern || category_ != kClockCategory) return;
+  const std::vector<size_t>& apps = allCategories()[kClockCategory].apps;
+  const float cx = canvas_.width() * 0.5f, R = canvas_.width() * 0.5f, y = canvas_.height() * 0.5f + R * 0.94f;
+  const int n = static_cast<int>(apps.size());
+  for (int i = 0; i < n; ++i) {
+    const bool here = apps[i] == index_;
+    fastdraw::circle(canvas_, cx + (i - (n - 1) * 0.5f) * R * 0.075f, y, here ? R * 0.022f : R * 0.012f,
+                     here ? fx::hsv565(0.12f, 0.6f, 1.0f) : fx::hsv565(0.6f, 0.15f, 0.5f));
   }
 }
 
@@ -1240,8 +1351,25 @@ void App::update() {
         selectPattern(kClockApp, true);
         break;
       }
-      // On the Clock (and the rest screen) a tap or a press opens home.
-      const bool clockTapped = (index_ == kClockApp || index_ == kRestApp) && clockTap_.update(dt, touch.down);
+      // Update 27: the Clock's pages (face, digital, calendar, Timers,
+      // Stopwatch) are a group of their own, whichever way they were opened.
+      const bool clockPage = categoryOf(index_) == kClockCategory;
+      if (clockPage && category_ < 0) category_ = kClockCategory;
+      // A swipe sideways on them turns the page (the owner: "a digital clock
+      // section you could scroll to"). On the three faces a tap (counted as
+      // the finger lifts, so it can't be the start of a swipe) opens home.
+      const bool faceTap = index_ == kClockApp || index_ == kDigitalClockApp || index_ == kCalendarApp;
+      bool clockTapped = false;
+      if (category_ == kClockCategory) {
+        const int swipe = clockSwipe(touch);
+        if (swipe == 1 || swipe == -1) {
+          stepApp(swipe);
+          break;
+        }
+        clockTapped = faceTap && swipe == 2;
+      }
+      // The rest screen: a tap, as it lands.
+      if (index_ == kRestApp) clockTapped = clockTap_.update(dt, touch.down);
       // Holding A on the Clock: the Flashlight, in a hurry.
       if (index_ == kClockApp && a == fx::ButtonEvent::Hold && party_.info().flashlightKey) {
         category_ = -1;
@@ -1254,15 +1382,38 @@ void App::update() {
         selectPattern(kFlashlightApp, true);
         break;
       }
-      if ((index_ == kClockApp || index_ == kRestApp) && b != fx::ButtonEvent::Hold &&
+      if (index_ == kRestApp && b != fx::ButtonEvent::Hold &&
           (clockTapped || a != fx::ButtonEvent::None || b == fx::ButtonEvent::Click)) {
         showHome();
         break;
       }
-      // Kids Puck: A, pressed or held, always goes home; B is the next one.
-      if (a != fx::ButtonEvent::None) {
+      if (clockTapped) {
         showHome();
         break;
+      }
+      // Update 27 (the owner: "single click a or b to scroll left or right
+      // and double click a (yellow) OR hold to go back to home"): holding A
+      // goes home; one press of A waits a moment for a second, which also
+      // goes home, else it's the one before. B is the next one at once.
+      if (a == fx::ButtonEvent::Hold) {
+        aPending_ = 0.0f;
+        showHome();
+        break;
+      }
+      if (a == fx::ButtonEvent::Click) {
+        if (aPending_ > 0.0f) {
+          aPending_ = 0.0f;
+          showHome();
+          break;
+        }
+        aPending_ = kDoubleWindow;
+        a = fx::ButtonEvent::None;
+      } else if (aPending_ > 0.0f) {
+        aPending_ -= dt;
+        if (aPending_ <= 0.0f) {
+          aPending_ = 0.0f;
+          a = fx::ButtonEvent::Click;  // just the one: the one before
+        }
       }
 #endif
       if (b == fx::ButtonEvent::Hold) {
@@ -1276,6 +1427,8 @@ void App::update() {
         stepApp(-1);
       } else if (nameTapped) {
         showNameEditor();
+      } else if (pattern_ == allPatterns()[kDustyApp] && DustyPattern::wantsSheep()) {
+        selectPattern(kSleepySheepApp, true);  // update 27: the routine ends counting sheep
       } else if (index_ == kDustyApp && DustyPattern::wantsName()) {
         showPetNameEditor();  // update 13: just hatched, or Settings, Pet name
       }
@@ -1286,6 +1439,7 @@ void App::update() {
   if (listening_ && screen_ == Screen::Pattern) hear();
   runParty(dt);
 #ifndef TOTEM_VISUALIZERS_ONLY
+  runAutoOff(dt, input.touching || input.buttonA || input.buttonB);
   runPower();
   const bool lost = party_.info().lostMode;
   if (lost && !wasLost_) allPatterns()[kLostApp]->begin(canvas_.width(), canvas_.height());
@@ -1354,6 +1508,8 @@ void App::update() {
     }
   }
 #ifndef TOTEM_VISUALIZERS_ONLY
+  drawClockDots();
+  drawAutoOff();
   drawTurningOff();
 #endif
   platform::present(canvas_);
@@ -1364,6 +1520,13 @@ void App::update() {
     offNow_ = offHeld_ = false;
     platform::logf("turning off");
     platform::saveSetting(kOffByKey, 1);
+    platform::powerOff();
+  }
+  if (autoOffNow_) {
+    autoOffNow_ = false;
+    autoOff_.reset();
+    platform::logf("turning off: nothing happened for a while");
+    platform::saveSetting(kOffByKey, 3);
     platform::powerOff();
   }
 #endif

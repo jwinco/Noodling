@@ -1,3 +1,4 @@
+#include "fx/autooff.h"
 #include "app/Parental.h"
 #include "fx/slow.h"
 
@@ -54,6 +55,7 @@ void Parental::begin() {
   platform::loadText(kBirthdaysKey, birthdays_, sizeof(birthdays_));
   platform::loadText(kDatesKey, dates_, sizeof(dates_));
   fx::parentalDefaults(rules_);
+  autoOffMin_ = platform::loadSetting("autoOff", fx::kAutoOffDefaultMin);
   char text[160];
   if (platform::loadText(kRulesKey, text, sizeof(text))) fx::parentalDecodeRules(text, rules_);
   if (platform::loadText(kDayKey, text, sizeof(text))) fx::parentalDecodeDay(text, day_);
@@ -252,6 +254,16 @@ void Parental::obey(char* text, const PartyInfo& info) {
     fx::slowLine(stats, sizeof(stats));
     std::snprintf(line, sizeof(line), "parental speed=%s", stats);
     platform::phoneWrite(line);
+  } else if (std::strcmp(what, "autooff") == 0) {
+    // Update 27: turn off after this many minutes with nothing happening.
+    const char* m = word(&p);
+    const int n = std::strcmp(m, "off") == 0 ? 0 : std::atoi(m);
+    if ((n == 0 && std::strcmp(m, "off") != 0 && std::strcmp(m, "0") != 0) || n < 0 || n > 120) {
+      error = "Minutes, 1 to 120, or off";
+    } else {
+      autoOffMin_ = n;
+      platform::saveSetting("autoOff", n);
+    }
   } else if (std::strcmp(what, "battery") == 0) {
     // Update 19: the battery test's results (Settings, Battery).
     char line[240], saved[200];
@@ -333,10 +345,10 @@ void Parental::sendStatus(const char* kidName) {
                   rules_.bedTo % 60);
   }
   std::snprintf(line, sizeof(line),
-                "parental pin=%d|daily=%d|used=%d|bonus=%d|left=%d|quiet=%s|bed=%s|restok=%s|block=%s|rest=%s|clock=%d|name=%s|ver=%d",
+                "parental pin=%d|daily=%d|used=%d|bonus=%d|left=%d|quiet=%s|bed=%s|restok=%s|block=%s|rest=%s|clock=%d|name=%s|ver=%d|autooff=%d",
                 rules_.pin[0] ? 1 : 0, rules_.dailyMinutes, static_cast<int>(day_.usedSeconds / 60.0f),
                 day_.bonusMinutes, fx::parentalMinutesLeft(rules_, day_), quiet, bed, restOk, blocked,
-                reasonName(rest_), timeKnown_ ? 1 : 0, kidName, PARTY_PUCK_UPDATE);  // ver: update 20
+                reasonName(rest_), timeKnown_ ? 1 : 0, kidName, PARTY_PUCK_UPDATE, autoOffMin_);  // ver: update 20
   platform::phoneWrite(line);
   // The apps, group by group, for the page's lists.
   for (const Category& c : allCategories()) {

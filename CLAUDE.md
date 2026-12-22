@@ -741,3 +741,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-19 | Name on the clock, touch fix and Touch check, ear guard 98 (update 56); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 67.7%; TAP 26.0% / 57.3% | 26.1% | 64.9% |
 | 2026-12-19 | Turntable, DJ booth over every show (update 57); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 67.9%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
 | 2026-12-19 | Fast charge switch (update 58); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
+| 2026-12-22 | Phone answers sent whole, from the Kids Puck (update 59); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |

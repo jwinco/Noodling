@@ -192,20 +192,30 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       const float w = canvas.textWidth(text);
       holidayart::cake(canvas, cx - w * 0.5f - R * 0.08f, y1 + R * 0.01f, R * 0.055f, now);
       os::text(canvas, &fonts::FreeSansBold9pt7b, fx::hsv565(0.92f, 0.45f, 1.0f), text, cx, y1);
-    } else if (frame.name != nullptr && std::strcmp(frame.name, fx::kDefaultName) != 0) {
-      // Update 12 (the Party Puck's update 56): whose watch this is, in a
-      // colour of its own, so Bjorn's and Artemis's are easy to tell apart.
-      // Update 15: always there (no hint first), and big when it fits.
-      uint32_t h = 7;
-      for (const char* p = frame.name; *p != '\0'; ++p) h = h * 31 + static_cast<uint8_t>(*p);
-      canvas.setFont(&fonts::FreeSansBold18pt7b);
-      const bool big = canvas.textWidth(frame.name) < static_cast<int>(R * 1.05f);
-      os::text(canvas, big ? &fonts::FreeSansBold18pt7b : &fonts::FreeSansBold12pt7b,
-               fx::hsv565((h % 360) / 360.0f, 0.6f, 1.0f), frame.name, cx, y1 + (big ? R * 0.02f : 0.0f));
     } else if (frame.timeMs < 6000) {  // a hint for the first few seconds
       os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "tap for games", cx, y1);
-    } else {
-      os::drawStatus(canvas, theme, info, static_cast<int>(y1));
+    }
+    // (Update 27: nothing else there; the battery is beside the middle.)
+
+    // Update 27 (the owner): whose watch it is, left of the middle across
+    // from the battery: the child's name in a colour of its own, or until
+    // one is set the watch's code (as in its Bluetooth name, "Kids Puck
+    // 3F7A"), so two watches are easy to tell apart. It was under the time.
+    {
+      const bool named = frame.name != nullptr && std::strcmp(frame.name, fx::kDefaultName) != 0;
+      const char* who = named ? frame.name : info.puckCode;
+      if (who[0] != '\0') {
+        uint32_t h = 7;
+        for (const char* p = who; *p != '\0'; ++p) h = h * 31 + static_cast<uint8_t>(*p);
+        const float room = R * 0.5f;
+        const lgfx::GFXfont* font = &fonts::FreeSansBold12pt7b;
+        canvas.setFont(font);
+        if (canvas.textWidth(who) > room) font = &fonts::FreeSansBold9pt7b;
+        canvas.setFont(font);
+        const float w = canvas.textWidth(who);
+        os::text(canvas, font, named ? fx::hsv565((h % 360) / 360.0f, 0.6f, 1.0f) : theme.dim, who,
+                 cx - R * 0.16f - std::fmin(w, room) * 0.5f - R * 0.04f, cy);
+      }
     }
 
     // Update 11: a battery to read without words: green when full, orange

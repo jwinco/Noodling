@@ -46,6 +46,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-19 | 56 Name on the clock, touch fix and Touch check, ear guard 98. TAP 26.0% (85,260 B) RAM, 57.3% (3,755,075 B) flash. Molly's edition: 29.6% (97,004 B), 67.7% (4,439,679 B) | 26.1% (85,500 B) | 64.9% (4,250,999 B) | 12.0% (39,356 B) | 12.9% (845,759 B) |
 | 2026-12-19 | 57 Turntable, DJ commands over every show. TAP 26.0% (85,276 B) RAM, 57.5% (3,769,075 B) flash. Molly's edition: 29.6% (97,020 B), 67.9% (4,452,671 B) | 26.1% (85,516 B) | 65.1% (4,263,891 B) | 12.0% (39,356 B) | 12.9% (845,871 B) |
 | 2026-12-19 | 58 Fast charge. TAP 26.0% (85,276 B) RAM, 57.5% (3,769,715 B) flash. Molly's edition: 29.6% (97,020 B), 68.0% (4,453,251 B) | 26.1% (85,516 B) | 65.1% (4,264,495 B) | 12.0% (39,356 B) | 12.9% (845,871 B) |
+| 2026-12-22 | 59 phone answers sent whole (Molly 29.6% / 68.0%, TAP 26.0% / 57.5%) | 26.1% (85,516 B) | 65.1% (4,264,703 B) | 12.0% (39,356 B) | 12.9% (845,871 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

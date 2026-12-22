@@ -68,6 +68,16 @@
 </div>
 
 <div class="card">
+  <h2>Turns itself off</h2>
+  <p><select id="autoOff"><option value="5">after 5 minutes</option><option value="10">after 10 minutes</option>
+    <option value="20">after 20 minutes</option><option value="30">after 30 minutes</option>
+    <option value="off">never</option></select> <button id="saveAutoOff">Set</button></p>
+  <p class="note">With nobody touching it, no buttons and no movement for that long, the watch says "Going to sleep"
+    for 20 seconds and turns off (any tap keeps it on). During the screen lock it goes after 2 minutes. Not during a
+    visit, a running timer, a song or the battery test. A top button turns it back on. Update 27 and later.</p>
+</div>
+
+<div class="card">
   <h2>Birthdays</h2>
   <p><input id="bdayName" maxlength="20" placeholder="For example Grandma">
     <input id="bdayDate" type="date"> <button id="bdayAdd">Add birthday</button></p>
@@ -380,6 +390,9 @@ function heard(line) {
     }
     say(state.pin === '1' ? 'Connected. Your PIN is set.' : 'Connected. No PIN yet: set one below.');
     watchVer = Number(state.ver || 0);
+    if (state.autooff !== undefined && document.activeElement !== $('autoOff')) {
+      $('autoOff').value = state.autooff === '0' ? 'off' : state.autooff;
+    }
     $('ver').textContent = watchVer ? 'This watch has Kids Puck update ' + watchVer + '.'
                                     : 'This watch has an update older than 20. The latest is on the loading page.';
   } else if (line.startsWith('dusty ')) {
@@ -520,6 +533,7 @@ $('saveKidName').onclick = () => {
   if (!n) { say('Type a name first.'); return; }
   parent('name ' + n);
 };
+$('saveAutoOff').onclick = () => parent('autooff ' + $('autoOff').value);
 $('petKind').onchange = () => parent('dusty kind ' + $('petKind').value);
 $('saveName').onclick = () => {
   const n = $('petName').value.replace(/[^ -~]/g, '').trim().slice(0, 12);

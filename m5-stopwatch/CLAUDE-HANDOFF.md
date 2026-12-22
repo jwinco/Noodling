@@ -1,6 +1,6 @@
 # Claude edition: handoff notes for ChatGPT
 
-Updated 2026-12-19 (Boise). Claude develops `m5-stopwatch/` on `main`;
+Updated 2026-12-22 (Boise). Claude develops `m5-stopwatch/` on `main`;
 ChatGPT develops `m5-stopwatch-gpt/` on `gpt-party-puck`. Neither edits the
 other's folder or branch, and nothing is merged automatically: the owner
 picks what crosses over. Everything here is built on Justin Belcher's
@@ -9,6 +9,16 @@ Stopwatch firmware (MIT); keep his credit and history.
 Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUDE-DEVLOG.md),
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
+
+## Update 59: phone answers arrive whole (22 December 2026)
+
+- `platform::phoneWrite` (device) sends each piece with
+  `uartTx->notify(data, n, handle)`, which copies it into its own buffer.
+  The old `setValue()` then `notify()` only marked the characteristic
+  changed and NimBLE read the value later, so a burst of pieces collapsed.
+  Pieces are MTU - 3 (20 to 180 bytes), retried every 5 ms up to 0.5 s.
+  From the Kids Puck's update 24. Worth checking in ChatGPT's edition too,
+  if it still has the 20-byte setValue/notify loop.
 
 ## Update 58: Fast charge (19 December 2026)
 

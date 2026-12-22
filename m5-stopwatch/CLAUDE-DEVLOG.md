@@ -3,6 +3,14 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-22 (update 59)
+- NimBLE's `NimBLECharacteristic::notify()` with no data only marks the
+  value changed (`ble_gatts_chr_updated`); the host task sends it later,
+  reading the value then. Several `setValue()` + `notify()` in a row send
+  the last value a few times. `notify(data, len, connHandle)` makes its
+  own mbuf and sends at once; it returns false when the 12 mbufs are in
+  use, so retry. Found on the Kids Puck (its update 24).
+
 ## 2026-12-19 (update 58)
 - M5Stack's StopWatch page: the charger's PROG pin is the M5PM1's GPIO3.
   Driven low it charges at 425 mA; floating (input, no pull) at 185 mA,

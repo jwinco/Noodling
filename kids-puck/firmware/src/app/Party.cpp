@@ -172,10 +172,13 @@ void Party::begin(const char* name, uint16_t pattern) {
 void Party::nameBluetooth(const char* name) {
   const bool named = name != nullptr && name[0] != '\0' && std::strcmp(name, fx::kDefaultName) != 0;
   std::snprintf(info_.kidName, sizeof(info_.kidName), "%s", named ? name : "");
+  // Update 27: until a name is set, the watch's own code tells two apart
+  // ("Kids Puck 3F7A", the same code as on its clock).
+  std::snprintf(info_.puckCode, sizeof(info_.puckCode), "%02X%02X", ownId_[4], ownId_[5]);
   if (named) {
     std::snprintf(deviceName_, sizeof(deviceName_), "Kids Puck %s", name);
   } else {
-    std::snprintf(deviceName_, sizeof(deviceName_), "Kids Puck");
+    std::snprintf(deviceName_, sizeof(deviceName_), "Kids Puck %s", info_.puckCode);
   }
   if (phoneStarted_) platform::phoneRename(deviceName_);
   platform::logf("Bluetooth name: %s", deviceName_);

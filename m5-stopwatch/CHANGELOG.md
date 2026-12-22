@@ -15,6 +15,37 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 59 - 22 December 2026: phone answers arrive whole
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-59/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-59/TAP-Guide.pdf)
+
+The owner said yes to bringing over the Kids Puck's phone fix (its update
+24). In every full build (B14, Molly's and TAP) and the visualizers build.
+
+**New**
+- Nothing this time.
+
+**Changed**
+- Answers to the phone page go out in pieces as big as the phone's link
+  allows (up to 180 bytes, 20 on the oldest phones), so long answers
+  arrive faster.
+- Both guides: page 2 has update 59.
+
+**Fixed**
+- **Long answers from the watch could go missing on the phone page.**
+  Each piece of an answer was put in the Bluetooth characteristic and
+  "notified", but the Bluetooth stack sends that kind of notification a
+  moment later, reading the characteristic then; by that time the next
+  pieces had replaced it, so the phone got a few pieces of the end and
+  never a whole line. Each piece now goes out with its own copy, and a
+  piece the stack has no room for yet is tried again for up to half a
+  second. Found on the Kids Puck, where the owner saw "No answer from the
+  watch".
+
+Untested on a real watch: connect the phone page and check the status
+and crew cards fill in.
+
 ## Install pages - 22 December 2026: they ask before erasing
 
 No new firmware. **Fixed**: every install page (B14 friend build, TAP,

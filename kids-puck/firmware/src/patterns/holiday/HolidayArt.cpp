@@ -189,6 +189,52 @@ void burst(M5Canvas& c, float x, float y, float r, float k, float hue) {
   }
 }
 
+// Update 27 (the owner: "valentines sleeps is slow"): the heart was painted
+// pixel by pixel every frame, at 1.9 times the icon's size (a third of the
+// screen): 33 times the work of the Christmas tree. Now it is painted once
+// for each size into a kept picture and copied, and drawn smaller so it
+// no longer covers the title.
+static void cachedHeart(M5Canvas& c, float x, float y, float r, float hue = 0.97f) {
+  struct Slot {
+    M5Canvas* spr = nullptr;
+    int r = 0;
+    float hue = 0.0f;
+    uint32_t used = 0;
+  };
+  static Slot slots[10];
+  static uint32_t tick = 0;
+  const int rr = static_cast<int>(r + 0.5f);
+  if (rr < 2) return;
+  Slot* slot = nullptr;
+  for (Slot& s : slots) {
+    if (s.spr != nullptr && s.r == rr && s.hue == hue) slot = &s;
+  }
+  if (slot == nullptr) {
+    slot = &slots[0];
+    for (Slot& s : slots) {
+      if (s.used < slot->used) slot = &s;
+    }
+    if (slot->spr == nullptr) {
+      slot->spr = new M5Canvas(&c);
+      slot->spr->setPsram(true);
+      slot->spr->setColorDepth(16);
+    }
+    const int side = static_cast<int>(rr * 3.0f) + 4;
+    slot->spr->deleteSprite();
+    if (slot->spr->createSprite(side, side) == nullptr) {
+      dustyprops::heart(c, x, y, r, hue, 1.0f);
+      return;
+    }
+    slot->spr->fillSprite(TFT_BLACK);
+    dustyprops::heart(*slot->spr, side * 0.5f, side * 0.5f, static_cast<float>(rr), hue, 1.0f);
+    slot->r = rr;
+    slot->hue = hue;
+  }
+  slot->used = ++tick;
+  const int side = slot->spr->width();
+  slot->spr->pushSprite(&c, static_cast<int>(x) - side / 2, static_cast<int>(y) - side / 2, TFT_BLACK);
+}
+
 void icon(M5Canvas& c, int holiday, float x, float y, float r, float t) {
   using H = fx::Holiday;
   switch (static_cast<H>(holiday)) {
@@ -196,7 +242,7 @@ void icon(M5Canvas& c, int holiday, float x, float y, float r, float t) {
       for (int i = 0; i < 3; ++i) burst(c, x + (i - 1) * r * 0.5f, y - r * 0.2f * (i % 2), r * 0.7f, std::fmod(t * 0.6f + i * 0.33f, 1.0f), i * 0.33f);
       star(c, x, y + r * 0.35f, r * 0.45f, std::sin(t) * 0.2f, hsv(0.13f, 0.8f, 1.0f));
       break;
-    case H::Valentine: dustyprops::heart(c, x, y, r * 1.9f, 0.97f, 1.0f); break;
+    case H::Valentine: cachedHeart(c, x, y, std::round(r * 1.25f / 3.0f) * 3.0f); break;
     case H::StPatrick:
       shamrock(c, x - r * 0.1f, y - r * 0.1f, r * 0.95f, 0.0f);
       coin(c, x + r * 0.6f, y + r * 0.6f, r * 0.28f, t * 2.0f);
@@ -233,7 +279,7 @@ void floater(M5Canvas& c, int holiday, int variant, float x, float y, float r, f
       wideLine(c, x - dx, y - dy, x + dx, y + dy, r * 0.6f, hsv(hue, 0.7f, 1.0f));
       break;
     }
-    case H::Valentine: dustyprops::heart(c, x, y, r * 1.8f, variant % 2 ? 0.95f : 0.88f, 1.0f); break;
+    case H::Valentine: cachedHeart(c, x, y, std::round(r * 1.8f / 4.0f) * 4.0f, variant % 2 ? 0.95f : 0.88f); break;
     case H::StPatrick:
       if (variant % 2) {
         coin(c, x, y, r * 0.7f, spin);

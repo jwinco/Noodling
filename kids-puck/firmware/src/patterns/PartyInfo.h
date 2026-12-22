@@ -49,6 +49,9 @@ struct PartyInfo {
   bool bedtime = false;
   // Update 15: the child's name ("" until one is set), for the phone's status.
   char kidName[13] = "";
+  // Update 27: this watch's own code (the last of its radio address, as
+  // "3F7A"), on the clock and in its Bluetooth name until a name is set.
+  char puckCode[5] = "";
   const fx::ParentalRules* parental = nullptr;
 
   // The crew (fx/crew.h). The radio is on while sync is on or a pattern that

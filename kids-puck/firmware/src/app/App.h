@@ -1,5 +1,6 @@
 #pragma once
 
+#include "fx/autooff.h"
 #include <M5GFX.h>
 
 #include <cstddef>
@@ -122,6 +123,10 @@ class App {
   void drawSwarmCue();
   void drawNewYear();
   void drawTurningOff();
+  void runAutoOff(float dt, bool active);  // update 27
+  void drawAutoOff();
+  int clockSwipe(const TouchInfo& touch);  // update 27: the Clock's pages
+  void drawClockDots();
   void drawBackdrop(const FrameInfo& frame);
   int backdropLoaded_ = -1;  // the picture background opened last (update 13)
 
@@ -183,6 +188,12 @@ class App {
   float bothFor_ = 0.0f;       // seconds A and B have both been held
   bool offHeld_ = false;       // both held long enough: off when let go (update 13)
   bool offNow_ = false;
+  fx::AutoOff autoOff_;       // update 27: turns off after 10 minutes of nothing
+  float autoOffWarn_ = 0.0f;   // 0 to 1 through the "going to sleep" warning
+  bool autoOffNow_ = false;
+  float aPending_ = 0.0f;      // update 27: waiting this long for a second press of A
+  bool swipeDown_ = false, swipedOff_ = false, swipeArmed_ = false;
+  float swipeX0_ = 0, swipeY0_ = 0, swipeX1_ = 0, swipeY1_ = 0;
   char presses_[8] = "";       // the latest presses, for the secret code
   bool wasLost_ = false;
   bool lowWarned_ = false;     // the 10% battery warning has shown

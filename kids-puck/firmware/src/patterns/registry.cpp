@@ -11,6 +11,7 @@
 #include "patterns/AnalogVuPattern.h"
 #include "patterns/BreathePattern.h"
 #include "patterns/ClockPattern.h"
+#include "patterns/ClockPages.h"
 #include "patterns/DanceScorePattern.h"
 #include "patterns/TouchCheckPattern.h"
 #include "patterns/BatteryTestPattern.h"
@@ -114,7 +115,7 @@ const std::vector<Pattern*>& allPatterns() {
   static CopyMePattern& copyMe = made<CopyMePattern>();
   static TouchCheckPattern& touchCheck = made<TouchCheckPattern>();
   static SleepySheepPattern& sleepySheep = made<SleepySheepPattern>();
-  static BrushTeethPattern& brushTeeth = made<BrushTeethPattern>();
+  // Update 27: Brush Teeth (99) is now the pet itself (RoutinePaint.inc).
   static FishTankPattern& fishTank = made<FishTankPattern>();
   // Update 12: from the Party Puck (its updates 33, 42, 53, 54).
   static SnowmanGlobePattern& snowmanGlobe = made<SnowmanGlobePattern>();
@@ -126,6 +127,8 @@ const std::vector<Pattern*>& allPatterns() {
   static BatteryTestPattern& batteryTest = made<BatteryTestPattern>();
   static CountdownPattern& countdown = made<CountdownPattern>();  // update 23
   static HolidaysPattern& holidays = made<HolidaysPattern>();
+  static DigitalClockPattern& digitalClock = made<DigitalClockPattern>();  // update 27
+  static CalendarPattern& calendar = made<CalendarPattern>();
   Pattern* const none = &orbits;  // a number not on this watch
 
   static const std::vector<Pattern*> patterns = {
@@ -144,10 +147,12 @@ const std::vector<Pattern*>& allPatterns() {
       &rest, &words, &numbers, &copyMe,                                                                // 93-96 (Kids Puck)
       &touchCheck,                                                                                     // 97 (update 6)
       &sleepySheep,                                                                                    // 98 (update 7)
-      &brushTeeth, &fishTank,                                                                          // 99-100 (update 11)
+      &dusty, &fishTank,  // 99 Brush Teeth (update 27: the pet with a toothbrush; App starts it), 100 (update 11)
       &snowmanGlobe, &holly, &candle, &liquidLight, &fireflyJar, &koiPond,                             // 101-106 (update 12)
       &batteryTest,                                                                                    // 107 (update 19)
       &countdown, &holidays,                                                                           // 108-109 (update 23)
+      &digitalClock, &calendar,                                                                        // 110-111 (update 27)
+      &dusty,  // 112 Bedtime: the pet's bedtime routine (update 27; App starts it)
   };
   return patterns;
 }
@@ -163,8 +168,11 @@ const std::vector<Category>& allCategories() {
       {"Dance Party", "Lights that dance to music", 0.83f, {9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5}},
       {"Pretty Lights", "Fish, koi, fireflies, roses", 0.93f, {100, 106, 105, 104, 16, 21, 53, 50, 55}},
       {"Flashlight", "A night light", 0.14f, {51}},  // update 7: in Silly's place, so saved menu bits line up
-      {"Bedtime", "Brush teeth, counting sheep, breathing", 0.62f, {99, 98, 37, 38}},
-      {"Grown-ups", "Timers, stopwatch, if lost", 0.45f, {42, 45, 39}},
+      {"Bedtime", "Bath, brush, story, bed, sheep", 0.62f, {112, 99, 98, 37, 38}},
+      // Update 27: Timers and Stopwatch moved to the Clock's pages.
+      {"Grown-ups", "If lost", 0.45f, {39}},
+      // Update 27: the Clock's pages (not on the home screen: the Clock is).
+      {"Clock", "Clock, digital, calendar, timers", 0.58f, {36, 110, 111, 42, 45}},
   };
   return categories;
 }
@@ -174,8 +182,8 @@ size_t crewPatternId(size_t local) {
   // rest screen, 94 to 96 the learning games, 97 the Touch check, 98 Sleepy Sheep and 99 Brush Teeth, sent as the Clock; 100 Fish Tank as Fireflies;
   // update 12, from the Party Puck: 101 Snowman Globe as Tumble, 102 Holly as Light Strand,
   // 103 Candle as Yule Log, 104 Liquid Light as Plasma, 105 Firefly Jar as Fireflies, 106 Koi Pond as Star Field; 107 the battery test as the Clock;
-  // update 23: 108 Countdown as the Clock, 109 Holidays as Fireworks.
-  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 36, 36, 36, 36, 36, 36, 36, 53, 7, 62, 60, 1, 53, 5, 36, 36, 12};
+  // update 23: 108 Countdown as the Clock, 109 Holidays as Fireworks; update 27: 110 and 111, the Clock pages, and 112 the bedtime routine, as the Clock.
+  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 36, 36, 36, 36, 36, 36, 36, 53, 7, 62, 60, 1, 53, 5, 36, 36, 12, 36, 36, 36};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;

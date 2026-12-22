@@ -1,4 +1,4 @@
-// The TAP guide (update 49; update 58's news): guide.html, retold for the TAP build. TAP has
+// The TAP guide (update 49; update 59's news): guide.html, retold for the TAP build. TAP has
 // nothing of Boise, B14, Santa Rampage or Celeste, and its seasonal shows and
 // apps sit in one Seasonal group. This loads guide.html, makes those changes
 // in the page, then prints the PDF, so the two guides never drift apart.
@@ -43,9 +43,12 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 58</h2>
+  <h2>What's new in update 59</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 59: the phone page hears the whole answer</h3>
+  <p class="small" style="margin:0 0 4px">Long answers from the watch to the phone page could arrive with pieces missing,
+  or not at all. Each piece is now sent as soon as it is made. Nothing to change on your side.</p>
   <h3>Update 58: Fast charge</h3>
   <p class="small" style="margin:0 0 4px"><b>Fast charge</b>, in Settings, Features (off unless you turn it on): while the
   watch is plugged in and under 80%, it charges at 425 mA, more than twice the normal 185 mA, so a top-up before you go

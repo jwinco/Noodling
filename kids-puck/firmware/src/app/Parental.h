@@ -33,6 +33,7 @@ struct PartyInfo;
 //                       "dusty name Sparkle" names it (update 13)
 //   touchreset          undo the Touch check's correction (update 6)
 //   battery             the battery test's results (update 19)
+//   autooff 10|off      minutes still before it turns itself off (update 27)
 //   name Bjorn          the child's name: on the clock, and the watch's
 //                       Bluetooth name "Kids Puck Bjorn" (update 15)
 //   bday add 12-24 Grandma   a birthday (update 23; up to 24); "bday del 2"
@@ -56,6 +57,8 @@ class Parental {
   // A name the phone asked for (update 15), once, or nullptr. Party hands it
   // to App, which saves it.
   // Update 23: the birthdays and the grown-ups' countdown dates.
+  // Update 27: minutes with nothing happening before it turns off (0 never).
+  int autoOffMinutes() const { return autoOffMin_; }
   const char* birthdays() const { return birthdays_; }
   const char* countdowns() const { return dates_; }
   void setBirthdays(const char* list);
@@ -80,4 +83,5 @@ class Parental {
   char birthdays_[fx::kBirthdayListSize] = "";
   char dates_[fx::kCountdownListSize] = "";
   bool nameAsked_ = false;
+  int autoOffMin_ = 10;
 };

@@ -276,7 +276,8 @@ void scriptedInput(Input* input) {
     const bool both = std::strncmp(p.what, "AB", 2) == 0;  // AB<seconds> holds them that long
     const bool longTouch = p.what[0] == 'L';
     const bool stroke = p.what[0] == 'S';
-    const float length = both ? (p.what[2] != '\0' ? static_cast<float>(std::atof(p.what + 2)) : 2.3f) : (stroke ? 2.0f : (longTouch ? 1.3f : (hold ? 0.9f : 0.12f)));
+    const bool wipe = p.what[0] == 'W';  // update 27: one swipe, start to end in 0.3 s
+    const float length = both ? (p.what[2] != '\0' ? static_cast<float>(std::atof(p.what + 2)) : 2.3f) : (stroke ? 2.0f : wipe ? 0.3f : (longTouch ? 1.3f : (hold ? 0.9f : 0.12f)));
     if (now < p.at || now > p.at + length) continue;
     const char key = hold ? p.what[1] : p.what[0];
     if (key == 'B' || both) input->buttonB = true;
@@ -284,6 +285,12 @@ void scriptedInput(Input* input) {
     int x = 0, y = 0, x1 = 0, y1 = 0;
     if (stroke && std::sscanf(p.what + 1, "%d/%d/%d/%d", &x, &y, &x1, &y1) == 4) {
       const float k = 0.5f - 0.5f * std::cos((now - p.at) * 6.2831853f / 0.8f);  // there and back every 0.8 s
+      input->touching = true;
+      input->touchX = static_cast<int>(x + (x1 - x) * k);
+      input->touchY = static_cast<int>(y + (y1 - y) * k);
+    }
+    if (wipe && std::sscanf(p.what + 1, "%d/%d/%d/%d", &x, &y, &x1, &y1) == 4) {
+      const float k = (now - p.at) / 0.3f;
       input->touching = true;
       input->touchX = static_cast<int>(x + (x1 - x) * k);
       input->touchY = static_cast<int>(y + (y1 - y) * k);

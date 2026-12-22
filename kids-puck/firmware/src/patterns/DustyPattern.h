@@ -65,6 +65,10 @@ class DustyPattern : public Pattern {
   static void setPetName(const char* name);  // empty: back to "Dusty"
   static bool wantsName();                   // true once, when it's time to ask
   static void askForName();                  // ask again (Settings, Pet name)
+  // Update 27: the bedtime routine (RoutinePaint.inc): bath, brush, story,
+  // bed, then Sleepy Sheep; or only the brushing (Brush Teeth).
+  static void startRoutine(bool brushOnly);
+  static bool wantsSheep();                  // true once, when the routine is done
 
   // Update 16: which creature this watch has, saved as "creature": 0 Dusty
   // the moth, 1 Paws (Artemis's cat with crow wings), 2 Lady (Bjorn's
@@ -95,7 +99,7 @@ class DustyPattern : public Pattern {
   // besides being looked after: a trick (the star button), a game (the play
   // button, taking turns with songs), a party for a milestone, opening the
   // day's surprise (the present), or showing its book (the book button).
-  enum class Act : uint8_t { None, Trick, Game, Party, Surprise, Book };
+  enum class Act : uint8_t { None, Trick, Game, Party, Surprise, Book, Routine };  // Routine: update 27
   void startAct(Act a, int which);
   void runLife(const FrameInfo& frame);
   bool lifeTouch(float tx, float ty, float cx, float cy, float R, float bx, float by, float rb);
@@ -104,6 +108,15 @@ class DustyPattern : public Pattern {
   void drawActFront(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb);
   void drawLifeButtons(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb);
   void drawBook(M5Canvas& c, float cx, float cy, float R);
+  void runRoutineAsk();
+  void startRoutineStep(int step);
+  void nextRoutineStep();
+  void runRoutine(float moved);
+  bool routineTouch(const FrameInfo& frame, float cx, float cy, float R, float bx, float by, float rb);
+  void drawRoutineFront(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb);
+  void drawStory(M5Canvas& c, float cx, float cy, float R);
+  float brushRub_ = 0.0f;   // seconds since the finger last scrubbed
+  float moved_ = 0.0f;      // the watch was wiggled just now
   void drawDusty(M5Canvas& c, float x, float y, float rb, float pulse);
   Act act_ = Act::None;
   float actT_ = 0.0f;       // seconds into it

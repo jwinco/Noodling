@@ -4,6 +4,79 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 27 - 22 December 2026: bedtime with your pet, clock pages, turns itself off
+
+From the owner: "bed could be specific to their pet whichever is selected.
+Bathe, brush teeth, read book, bed, count sheep", "the tooth brushing could
+just be a toothbrush on the face of the pet", "the whole thing should have
+a time-out where no activity or physical movement for like 10 minutes it
+turns off", "the first log in to the pet app each day can have a wake
+scene", "Timers should be an extra tab under clock", a digital clock and a
+calendar, "single click a or b to scroll left or right and double click a
+OR hold to go back", Valentine's being slow, and showing the watch's
+Bluetooth code on the clock in place of the child's name.
+
+**New**
+- **Bedtime** (first in the Bedtime group, moon and pet bubble): a bedtime
+  routine with whichever pet lives on the watch, in its own pictures.
+  1. **Bath**: the pet sits in a little clawfoot tub with soap bubbles
+     round it; tap the bubbles to pop them.
+  2. **Brush teeth**: a toothbrush scrubs at the pet's own mouth and foam
+     grows; rub the screen or wiggle the watch to brush faster. Five stars
+     fill in. About 4 to 8 seconds: a quick game, not real brushing.
+  3. **A story**: three pages ("The moon came out and yawned a big
+     yawn", "The stars sang a soft little song", "Sweet dreams, <pet>");
+     tap to turn, or they turn by themselves.
+  4. **Bed**: the pet's own bedtime (Lady jumps onto her quilt, Timber to
+     his bed, Woodies to his pillow, Paws to the lap, Dusty to its nest).
+  5. **Count sheep**: Sleepy Sheep opens by itself.
+  Every step moves on by itself if nobody touches anything.
+- **Clock pages**: the clock is now a row of pages, with dots at the
+  bottom showing which one: the clock, a **digital clock** (big rainbow
+  numbers, blinking colon, the day and date), a **calendar** (this month,
+  today in a gold circle, holidays and birthdays marked with dots),
+  **Timers** and the **Stopwatch**. Swipe left or right, or press A and B.
+  A tap on the clock, digital clock or calendar opens the home screen.
+- **Turns itself off**: after 10 minutes with no taps, no buttons and the
+  watch lying still, it shows a sleepy moon, "Going to sleep", "tap to stay
+  awake" and a ring running out for 20 seconds, with a yawn; then it turns
+  off. While resting (screen lock) it goes after 2 minutes. It stays on
+  for a running timer, a visit, both buttons held, and the battery test.
+  The phone page has a "Turns itself off" card: 5, 10, 20 or 30 minutes,
+  or never. Turning back on is the same as before: hold both top buttons.
+  The start screen then says "turned off by itself (nobody using it)".
+- **Good morning**: the first time the pet screen opens each day (after
+  5 am), the pet is still asleep under its blanket for a moment, then
+  yawns "good morning!" and the sun comes up. It doesn't wake up by
+  itself when nobody is looking.
+- **The watch's code on the clock**: until the child's name is set, the
+  clock shows the watch's short Bluetooth code (like "3F7A") left of the
+  middle, and the watch calls itself "Kids Puck 3F7A" on the phone. Once
+  the name is set, the name shows there instead.
+- **Picture prompts for ChatGPT** (`BEDTIME-PROMPTS.md`): a bedtime sheet
+  for each pet (bath, toothbrush, towel, story, yawn, asleep) and Lady's
+  stylized care, play, jumping and kitten sheets. Each one says to attach
+  and match the pet's original growth artwork.
+
+**Changed**
+- **Buttons in apps**: B is next and A is previous. A double press of A,
+  or holding A, goes home (a single press of A used to go home). Holding B
+  is still brightness. In a group with one app, a single A does nothing.
+  On the clock face, holding A still opens the flashlight.
+- **Brush Teeth** is the pet with a toothbrush at its mouth (the bedtime
+  routine's brushing step on its own), not the mouth picture with four
+  corners.
+- **Grown-ups** group has only If lost; Timers and the Stopwatch moved to
+  the clock pages.
+- The clock no longer shows the name under the time (it is left of the
+  middle now) or the small status line.
+
+**Fixed**
+- **Valentine's countdown and Holidays page were slow** (about 6 ms a
+  frame on the computer, the slowest screen): the hearts are now drawn
+  once and kept, 0.2 to 0.4 ms. The big heart in the middle is smaller,
+  so it no longer covers the title.
+
 ## Update 26 - 22 December 2026: the new pet reveal, a naming question, smoother sounds
 
 From the owner: "For Lady the hatching should have just a bump in the rug

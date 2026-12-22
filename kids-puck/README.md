@@ -136,6 +136,12 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
+- **Update 27**, with sound: the bedtime routine with [Lady](previews/bedtime/lady-bedtime-routine.mp4),
+  [Woodies](previews/bedtime/woodies-bedtime-routine.mp4), [Timber](previews/bedtime/timber-bedtime-routine.mp4),
+  [Paws](previews/bedtime/paws-bedtime-routine.mp4) and [Dusty](previews/bedtime/dusty-bedtime-routine.mp4)
+  (bath, brushing, story, bed, sheep); [Brush Teeth with Timber](previews/bedtime/timber-brush-teeth.mp4);
+  [the clock pages](previews/clock/clock-pages.mp4) (clock, digital clock, calendar, timers, stopwatch);
+  [good morning](previews/wake/lady-good-morning.mp4), the first visit of the day.
 - **Update 26**, with sound: the new reveal, [Lady](previews/reveal/lady-reveal-and-yes.mp4)
   (naming her: yes), [Timber](previews/reveal/timber-reveal-and-no.mp4) and
   [Woodies](previews/reveal/woodies-reveal-and-no.mp4) (naming: no).
@@ -417,6 +423,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 24 (22 December 2026) | 25.7% | 81.6% |
 | 25 (22 December 2026) | 25.7% | 81.6% |
 | 26 (22 December 2026) | 25.8% | 82.9% |
+| 27 (22 December 2026) | 25.9% | 82.9% |
 
 ## For builders
 

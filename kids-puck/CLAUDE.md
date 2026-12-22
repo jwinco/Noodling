@@ -37,7 +37,7 @@ after every firmware change). On top of them:
 - **Pattern numbers match the Party Puck** (`allPatterns()` in
   `registry.cpp`), so the crew radio means the same on both; numbers not on
   this watch point at Orbits and are in no menu. Keep that when adding:
-  new kid patterns go after 92 (next free: 110).
+  new kid patterns go after 92 (next free: 113).
 - **Bjorn can't read.** Anything he uses needs pictures, colours and sound,
   not words (Dusty's care buttons are an apple, a drop, a note, a moon).
 - Kind, never scary: matching eyes, smiles, no biting, no creepiness.
@@ -699,12 +699,52 @@ Untested on a watch.
 - Brush Teeth: `kBrushZoneSeconds` 15, starts after 1 s, crumbs per tooth
   (`popped_`, `popT_`, `toothAt`), tap pops one.
 - Timber's catch on visits is `kTSit` with a hop (the ball picture looked odd).
-- Owner's ideas waiting (not built): clock pages (Timers, digital clock,
-  calendar), If Found out of Timers, A/B left and right with hold A for
-  home, Valentine's countdown slow, a pet's own bedtime routine (bathe,
-  brush teeth on the pet's face, book, bed, sheep) with ChatGPT prompts that
-  reference the original growth artwork, and keeping the speaker and
-  microphone from switching for every sound.
+- Owner's ideas from then, built in update 27 (below), except keeping the
+  speaker and microphone from switching for every sound (still waiting).
+
+## Update 27: bedtime routine, clock pages, auto turn-off, wake scene
+
+- **Bedtime routine** (`src/patterns/RoutinePaint.inc`, included after
+  HiddenStart): `Act::Routine`, steps in `actWhich_` 0 bath (8 bubbles at
+  `bubbleU/V` shares of rb, tap pops the nearest, ends at all popped or
+  `kBathMax` 12 s), 1 brush (toothbrush at `mouthX_/mouthY_` for sprite
+  pets; `scrubbed` grows 1/s while rubbing (`brushRub_`) or wiggling
+  (`moved_`, shake over 0.25), 0.5/s otherwise; `kBrushNeeds` 4 s, max 8 s;
+  five stars), 2 story (`drawStory` over everything, 3 pages, 4 s or a tap),
+  3 bed (`react(critterSleep)`, the pet's own bedtime, 6 s), then
+  `wantsSheep()` and App opens Sleepy Sheep. The routine takes every touch
+  (`routineTouch`), hides the care and disco buttons, and its words stay
+  at the top. Pattern 112 (`kRoutineApp`) and 99 (`kBrushApp`, brushing
+  only) are both the Dusty object; `App::selectPattern` calls
+  `DustyPattern::startRoutine(brushOnly)`. `BrushTeethPattern` is no
+  longer linked in (its file stays). Shaking doesn't make the pet dizzy
+  during the routine. Crew 36.
+- **Picture prompts**: `BEDTIME-PROMPTS.md` (each pet's bedtime sheet,
+  Lady's four stylized sheets; all say to match the original growth art).
+- **Clock pages** (`ClockPages.*`: `DigitalClockPattern` 110,
+  `CalendarPattern` 111): category `kClockCategory` 9 {36, 110, 111, 42,
+  45}, last in `allCategories()`, skipped on home and Show in menu; home
+  row 0 opens it. `App::clockSwipe` (±1 swipe over 80 px, 2 a tap on
+  lift; `swipeArmed_` off after a switch until the finger lifts); dots at
+  cy + 0.94 R. Grown-ups is now {39}. Simulator `W<x0>/<y0>/<x1>/<y1>`
+  in `STOPWATCH_PRESS` is one 0.3 s swipe.
+- **Buttons**: B click next, A click previous after `kDoubleWindow`
+  0.35 s (`aPending_`); a second A or a hold goes home.
+- **Auto turn-off**: `fx/autooff.h` (tested): Awake, Warning (last
+  `kAutoOffWarn` 20 s) or TurnOff; movement is 0.08 g off a 0.5 s average.
+  `App::runAutoOff` (kept on by non-pattern screens, the battery test, a
+  sound except during the warning, both buttons, visits, running timers),
+  2 min while resting, `drawAutoOff`, "offBy" 3. Parental "autoOff" (10,
+  0 = never), phone `autooff <min>|off`, status `|autooff=`, card "Turns
+  itself off".
+- **Wake scene**: DustyPattern `wakeScene`, "wakeDay" (year*400 +
+  month*32 + day); first open of a day after 5 am shows it asleep 2.8 s,
+  then "*yawn* good morning!", Yawn and the sun.
+- **Clock code**: `PartyInfo::puckCode` (two last MAC bytes), Bluetooth
+  "Kids Puck <code>" until named; the clock draws the name or the code
+  left of the middle; no name under the time, no status line.
+- **Valentine's**: `holidayart` `cachedHeart` (10 PSRAM canvases by radius
+  and hue): 5.7 ms to 0.2 ms (Countdown), 6.6 to 0.4 ms (Holidays).
 
 ## Install pages ask before erasing (22 December 2026)
 
@@ -779,3 +819,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-22 | Update 24: phone page replies sent whole | 25.7% | 81.6% |
 | 2026-12-22 | Update 25: Timber the right size on visits, both watches' touch fixes averaged in | 25.7% | 81.6% |
 | 2026-12-22 | Update 26: reveal sheets (~200 KB, old rug and boxes gone), naming question, sounds on the second core, speed check | 25.8% | 82.9% |
+| 2026-12-22 | Update 27: bedtime routine, clock pages (digital clock, calendar), turns itself off, good morning, code on the clock, faster Valentine's | 25.9% | 82.9% |

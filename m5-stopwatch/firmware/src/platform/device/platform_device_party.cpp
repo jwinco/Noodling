@@ -15,6 +15,7 @@
 #include <sys/time.h>
 
 #include <cstring>
+#include <vector>
 #include <ctime>
 
 #include "fx/crew.h"
@@ -349,16 +350,36 @@ size_t phoneRead(char* data, size_t size) {
 
 void phoneWrite(const char* line) {
   if (!phoneUp || uartTx == nullptr) return;
-  // In pieces small enough for any phone, then the end of the line.
-  constexpr size_t kPiece = 20;
+  // Update 59 (from the Kids Puck's update 24): each piece is sent with its
+  // own copy. Before, the pieces were put in the characteristic one after
+  // another with setValue() and notify(), but NimBLE sends that kind of
+  // notify later, reading the value then: by that time later pieces had
+  // replaced it, so most of a long reply never reached the phone. Pieces
+  // are as big as the link allows (20 bytes on the oldest phones), and a
+  // piece the stack has no room for yet is tried again for up to half a
+  // second.
+  NimBLEServer* server = NimBLEDevice::getServer();
+  if (server == nullptr) return;
+  const std::vector<uint16_t> peers = server->getPeerDevices();
+  if (peers.empty()) return;
+  const uint16_t handle = peers.front();
+  const uint16_t mtu = server->getPeerMTU(handle);
+  size_t piece = mtu > 23 ? mtu - 3 : 20;
+  if (piece > 180) piece = 180;
+  auto sendPiece = [&](const char* data, size_t n) {
+    for (int tries = 0; tries < 100; ++tries) {
+      if (!phoneUp) return false;
+      if (uartTx->notify(reinterpret_cast<const uint8_t*>(data), n, handle)) return true;
+      delay(5);
+    }
+    return false;
+  };
   const size_t length = std::strlen(line);
-  for (size_t at = 0; at < length; at += kPiece) {
-    const size_t n = length - at < kPiece ? length - at : kPiece;
-    uartTx->setValue(reinterpret_cast<const uint8_t*>(line + at), n);
-    uartTx->notify();
+  for (size_t at = 0; at < length; at += piece) {
+    const size_t n = length - at < piece ? length - at : piece;
+    if (!sendPiece(line + at, n)) return;
   }
-  uartTx->setValue(reinterpret_cast<const uint8_t*>("\n"), 1);
-  uartTx->notify();
+  sendPiece("\n", 1);
 }
 
 void wifiStart(const char* ssid, const char* password) {
