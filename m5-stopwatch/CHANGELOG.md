@@ -15,6 +15,44 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 62 - 22 December 2026: the holidays get their own folder
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-62/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-62/TAP-Guide.pdf)
+
+Santa Rampage is over, so the owner asked for menus made for any night out,
+with the seasonal things kept together out of the way. Nothing was taken
+off the watch. In every full build (B14, Molly's and TAP).
+
+**New**
+- **Seasonal folder**, at the bottom of the home menu just above Settings:
+  **New Year**, **Holiday Lights** (Holly, Candle, Ornament, Fireplace,
+  Snowman Globe, the fourteen Rampage light shows, Rampage DJ and Santa
+  Strip) and **Santa Rampage** (Rampage, North Pole, Mistletoe,
+  Naughty-o-meter, Naughty Dares, Lump of Coal). In TAP: New Year,
+  Seasonal Lights and North Pole.
+- Menu walk: [previews/totem-os/62-seasonal-folder.gif](previews/totem-os/62-seasonal-folder.gif).
+
+**Changed**
+- Home menu: Clock, Light Shows, Crew, Party, Tools, Wellness, Seasonal,
+  Settings (For Molly first in Molly's edition).
+- **All Light Shows** no longer steps through the Christmas shows.
+- Light Shows: Holiday Lights left the folder; DJ Booth is now **N2N and
+  the Turntable** (N2N and Turntable; Rampage DJ and Santa Strip moved to
+  Holiday Lights).
+- Party: New Year moved to Seasonal.
+- **Settings, Screen, Show in menu starts fresh**: the groups moved, so
+  any group you had hidden shows again. Hide it once more if you like
+  (saved under new names: "hideCats7", "hideCatsM4", "hideCatsT3").
+- Guides: the four Santa Rampage pages moved to the back, before the
+  pictures; the menu tables, the light shows page and At a glance show the
+  Seasonal folder. TAP's guide matches.
+
+**Fixed**
+- Nothing this time.
+
+---
+
 ## Update 61 - 22 December 2026: top buttons to sleep, a built-in touch fix, why it restarted
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-61/Party-Puck-Guide.pdf)

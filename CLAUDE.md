@@ -542,6 +542,16 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   (Molly only, `RadiancePattern`, inspired by a grooved oval pin she
   showed: "not exactly clear what it is"). Crew 14, 76, 76, 12, 22. Saved
   hidden groups since update 54: "hideCats6", "hideCatsM3", "hideCatsT2".
+  **Update 62** (the owner, after Santa Rampage: menus for general use): a
+  **Seasonal** folder last before Settings holds New Year, Holiday Lights
+  (holiday pieces, Snowman Globe, the Rampage shows, Rampage DJ, Santa
+  Strip; TAP: Seasonal Lights) and Santa Rampage (TAP: North Pole, 71 to
+  75). Its children use `kSeasonalMark` as parent, fixed up to the folder's
+  index in `allCategories()`. All Light Shows no longer has the holiday
+  shows; DJ Booth is "N2N and the Turntable"; Party lost New Year. Saved
+  hidden groups: "hideCats7", "hideCatsM4", "hideCatsT3". Seasonal things
+  go in that folder from now on. The guide's Rampage pages sit just before
+  the appendix.
   Candle keeps its wax in a member cache, Holly's leaves are 2 x 2, art
   shows open with a fast arctangent (the owner found Candle slow to start).
 - **Update 55**: Devin's Fun Meter (131, Party), by the owner's friend
@@ -761,3 +771,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-22 | Phone answers sent whole, from the Kids Puck (update 59); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
 | 2026-12-22 | Settings sorted into pages, from the Kids Puck (update 60); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
 | 2026-12-22 | Top buttons to sleep, built-in touch fix, last restart, from the Kids Puck (update 61); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.1% |
+| 2026-12-22 | Seasonal folder: holidays and Santa Rampage out of the everyday menus (update 62); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |

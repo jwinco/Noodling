@@ -1,5 +1,6 @@
 #include "patterns/registry.h"
 
+#include <cstring>
 #include <new>
 #include <utility>
 
@@ -425,6 +426,7 @@ constexpr int kLightShows = 1;  // the folder's place in the list below (after F
 #else
 constexpr int kLightShows = 0;  // the folder's place in the list below
 #endif
+constexpr int kSeasonalMark = -2;  // in the Seasonal folder, wherever it lands (update 62)
 }
 
 const std::vector<Category>& allCategories() {
@@ -441,30 +443,45 @@ const std::vector<Category>& allCategories() {
         {"Living Art", "Paintings that dance", 0.80f,
          {83, 84, 85, 86, 87, 88, 89, 90, 91, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107}, kLightShows},
 #ifdef TOTEM_TAP
-        {"Seasonal Lights", "Holiday glow to Christmas rave", 0.02f,
-#else
-        {"Holiday Lights", "Holiday glow to Christmas rave", 0.02f,
-#endif
-         {94, 95, 108, 109, 93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}, kLightShows},
-#ifdef TOTEM_TAP
         {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30, 129, 133}, kLightShows},
 #else
         {"Just for Fun", "Burn, banana, hot dog, gate B14", 0.12f, {26, 27, 28, 29, 30, 129}, kLightShows},
         {"Dragon Piggy", "Celeste's piggy, badges and art", 0.90f, {115, 114, 116, 121, 122, 117, 118, 119, 120},
          kLightShows},
-        {"DJ Booth", "N2N, Turntable, Rampage DJ, Santa Strip", 0.78f, {126, 133, 127, 128}, kLightShows},
+        {"DJ Booth", "N2N and the Turntable", 0.78f, {126, 133}, kLightShows},
 #endif
         {"Crew", "Find, message, swarm together", 0.45f, {31, 40, 41, 39, 48, 52, 53, 54, 55, 56, 57, 49, 50}},
-        {"Party", "Games, Gizmoth, New Year, set times", 0.30f, {43, 131, 33, 44, 92, 78, 34, 46}},
+        {"Party", "Games, Gizmoth, set times", 0.30f, {43, 131, 33, 44, 92, 34, 46}},
 #ifdef TOTEM_TAP
-        {"Seasonal", "North Pole, mistletoe, dares", 0.99f, {71, 72, 73, 74, 75}},
         {"Tools", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
 #else
-        {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}},
         {"Tools", "Flashlight, timers, flights", 0.16f, {51, 42, 45, 35}},
 #endif
         {"Wellness", "Breathe, meditate, ears", 0.50f, {37, 38, 32}},
+        // Update 62 (the owner, after the Rampage): the holidays in a folder
+        // of their own at the bottom, out of All Light Shows.
+#ifdef TOTEM_TAP
+        {"Seasonal", "New Year, holiday lights, North Pole", 0.99f, {}, -1, true},
+        {"New Year", "The countdown to midnight", 0.14f, {78}, kSeasonalMark},
+        {"Seasonal Lights", "Holiday glow to Christmas rave", 0.02f,
+         {94, 95, 108, 109, 93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}, kSeasonalMark},
+        {"North Pole", "Cues, mistletoe, dares", 0.99f, {71, 72, 73, 74, 75}, kSeasonalMark},
+#else
+        {"Seasonal", "New Year, holiday lights, Rampage", 0.99f, {}, -1, true},
+        {"New Year", "The countdown to midnight", 0.14f, {78}, kSeasonalMark},
+        {"Holiday Lights", "Holiday glow to Christmas rave", 0.02f,
+         {94, 95, 108, 109, 93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 127, 128}, kSeasonalMark},
+        {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}, kSeasonalMark},
+#endif
     };
+    // The Seasonal folder's groups point at it.
+    int seasonal = -1;
+    for (size_t i = 0; i < c.size(); ++i) {
+      if (c[i].folder && std::strcmp(c[i].name, "Seasonal") == 0) seasonal = static_cast<int>(i);
+    }
+    for (Category& g : c) {
+      if (g.parent == kSeasonalMark) g.parent = seasonal;
+    }
     // All Light Shows: every group in its folder, in menu order (in Molly's
     // edition her own shows first).
     for (Category& all : c) {

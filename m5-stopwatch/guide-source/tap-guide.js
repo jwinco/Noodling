@@ -43,9 +43,18 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 61</h2>
+  <h2>What's new in update 62</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 62: the holidays get their own folder</h3>
+  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
+    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/seasonal.png" style="width:100%"><div class="cap">Seasonal</div></div>
+    <p class="small" style="margin:0">With the Christmas parties over, the home menu is back to everyday things: Clock,
+  Light Shows, Crew, Party, Tools and Wellness. Everything seasonal moved into a new <b>Seasonal</b> folder at the bottom:
+  <b>New Year</b>, <b>Seasonal Lights</b> and <b>North Pole</b>. Nothing was taken off the watch. <b>All Light Shows</b> no longer
+  steps through the Christmas shows. If you had hidden any groups in Settings, Screen, Show in menu, they show again:
+  hide them once more.</p>
+  </div>
   <h3>Update 61: top buttons to sleep, a built-in touch fix, why it restarted</h3>
   <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
     <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/top-buttons.png" style="width:100%"><div class="cap">Hold A and B</div></div>
@@ -71,11 +80,6 @@ const { chromium } = require('playwright');
   <h3>Update 59: the phone page hears the whole answer</h3>
   <p class="small" style="margin:0 0 4px">Long answers from the watch to the phone page could arrive with pieces missing,
   or not at all. Each piece is now sent as soon as it is made. Nothing to change on your side.</p>
-  <h3>Update 58: Fast charge</h3>
-  <p class="small" style="margin:0 0 4px"><b>Fast charge</b>, in Settings, Battery and power (off unless you turn it on): while the
-  watch is plugged in and under 80%, it charges at 425 mA, more than twice the normal 185 mA, so a top-up before you go
-  out takes about half as long. Above 80% it slows back down, and the screen dims while it fast charges, both to keep the
-  battery cool. Charging every night? Leave it off: the normal rate is gentlest on the battery.</p>
 <div class="foot"><span>TAP</span><span>2</span></div>`);
 
     // What it is.
@@ -105,21 +109,23 @@ const { chromium } = require('playwright');
     cap9.innerHTML = "<b>Sleigh's leaving</b>: red and green, time to move on";
     find('h2', 'Christmas rave: fourteen').textContent = 'Seasonal light shows';
     page('Seasonal light shows').querySelector('p').textContent =
-      'Christmas, but make it a rave: fourteen of them, after Snowman Globe in Light Shows, Seasonal Lights. Each one hits ' +
+      'Christmas, but make it a rave: fourteen of them, after Snowman Globe in Seasonal, Seasonal Lights. Each one hits ' +
       'on the kick; in a quiet room they tick along on their own.';
 
     // The menu.
-    find('tr', 'The Rampage\'s tools').innerHTML = '<td style="width:24%"><b>Seasonal</b></td><td>North Pole, Mistletoe, ' +
-      'Naughty-o-meter, Naughty Dares, Lump of Coal (the holiday light shows are in Light Shows, Seasonal Lights)</td>';
+    find('tr', 'The Rampage\'s tools').innerHTML = '<td style="width:24%"><b>Seasonal</b></td><td>A folder at the bottom: ' +
+      '<b>New Year</b>, <b>Seasonal Lights</b> (holiday pieces and the Christmas light shows) and <b>North Pole</b> (North ' +
+      'Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal)</td>';
     drop('tr', 'For Celeste');
     drop('tr', 'Rampage DJ and Santa Strip');  // update 54: the DJ booth is the B14 crew's
-    drop('tr', 'Rampage DJ: six');
+    drop('tr', 'his name in neon');  // update 62: the at-a-glance DJ Booth row
     drop('tr', 'phone can no longer switch or steer');
     drop('tr', 'Boise Arrivals (live flight tracker)');
 
     // The light shows page.
     find('.grid4 div', 'Gate B14').remove();
-    find('li', 'Holiday Lights:').innerHTML = '<b>Seasonal Lights:</b> Holly, Candle, Ornament and Fireplace, quiet and ' +
+    find('li', 'Holiday Lights:').innerHTML = '<b>Seasonal Lights:</b> since update 62 in the <b>Seasonal</b> folder at ' +
+      'the bottom of the home menu, not here: Holly, Candle, Ornament and Fireplace, quiet and ' +
       'realistic with no beat (they sway when you move); then Snowman Globe and the fifteen Christmas light shows, on the kick.';
     find('li', 'Just for Fun:').innerHTML = '<b>Just for Fun:</b> The Burn (the fire builds on every beat until it blows), ' +
       'Banana (peels itself on the beat), Hot Dog, Eye, Hello My Name Is (your name on a name tag; tap to type it) and ' +
@@ -142,9 +148,9 @@ const { chromium } = require('playwright');
       'doesn\'t need the phone at the show. Only Find my watch and alerts need the page open.';
 
     // At a glance.
-    find('tr', 'Naughty Dares · Lump of Coal (pages').innerHTML = '<td><b>Seasonal</b></td><td>North Pole · Mistletoe · ' +
+    find('tr', 'Naughty Dares · Lump of Coal').innerHTML = '<td>&nbsp;&nbsp;<b>North Pole</b></td><td>North Pole · Mistletoe · ' +
       'Naughty-o-meter · Naughty Dares · Lump of Coal</td>';
-    find('tr', 'fourteen Christmas rave shows (pages').innerHTML = '<td>&nbsp;&nbsp;<b>Seasonal Lights</b></td><td>Holly · ' +
+    find('tr', 'six Santa Rampage scenes').innerHTML = '<td>&nbsp;&nbsp;<b>Seasonal Lights</b></td><td>Holly · ' +
       'Candle · Ornament · Fireplace: quiet, realistic, no beat, sway when you move; then Snowman Globe and fifteen ' +
       'Christmas light shows</td>';
     drop('tr', 'an arrivals board that follows');
@@ -178,7 +184,7 @@ const { chromium } = require('playwright');
     worn.nextElementSibling.textContent = 'From the side';
 
     // TAP's own pictures: its home menu, 14:14 sign and fall alert, and the TAP phone remote.
-    for (const name of ['home', 'egg1414', 'fell']) {
+    for (const name of ['home', 'egg1414', 'fell', 'seasonal']) {
       const img = document.querySelector('img[src="img/' + name + '.png"]');
       if (!img) throw new Error('TAP guide: no picture img/' + name + '.png');
       img.setAttribute('src', 'img/tap/' + name + '.png');

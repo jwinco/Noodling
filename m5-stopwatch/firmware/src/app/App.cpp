@@ -49,11 +49,11 @@ constexpr char kLastAppKey[] = "lastApp";
 // The menu groups hidden from home, one bit each. Update 52 regrouped the
 // menus, so the bits start afresh under new names (everything shown).
 #if defined(TOTEM_MOLLY)
-constexpr char kHiddenKey[] = "hideCatsM3";  // update 54: DJ Booth added
+constexpr char kHiddenKey[] = "hideCatsM4";  // update 62: Seasonal folder
 #elif defined(TOTEM_TAP)
-constexpr char kHiddenKey[] = "hideCatsT2";
+constexpr char kHiddenKey[] = "hideCatsT3";  // update 62: Seasonal folder
 #else
-constexpr char kHiddenKey[] = "hideCats6";  // update 54: DJ Booth added
+constexpr char kHiddenKey[] = "hideCats7";  // update 62: Seasonal folder
 #endif
 
 // Holding A and B together this long asks the crew for help, or cancels it.
@@ -522,8 +522,8 @@ const std::vector<size_t>& App::appsOf(int category) const {
   return c.all ? allShown_ : c.apps;
 }
 
-// All Light Shows without the groups hidden in Show in menu, so hiding
-// Holiday Lights after Christmas takes them out of it too.
+// All Light Shows without the groups hidden in Show in menu. Since update
+// 62 the holiday shows are in the Seasonal folder, so never in it.
 void App::rebuildAllShown() {
   const auto& categories = allCategories();
   allShown_.clear();

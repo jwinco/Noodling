@@ -236,8 +236,8 @@ For **Boise Santa Rampage** on **Saturday, December 19th, 2026**: the
 costumed bar crawl (Pengilly's Saloon at 7:30, Neurolux at 9:00) that ends at
 the **Hot Santa Rave** in the Shrine Social Club basement (10:30 to 2:30: N2N,
 Leo Summers, LEGZ b2b SISO, DEEVEAUX b2b Chad Clubb; a fundraiser for the
-Idaho Burners Alliance). **Santa Rampage** holds the tools, and the fourteen Rampage light
-shows are in **Light Shows, Holiday Lights**. Everything
+Idaho Burners Alliance). Since update 62 it is all in the **Seasonal** folder at the bottom of the home menu:
+**Santa Rampage** holds the tools, and the fourteen Rampage light shows are in **Holiday Lights**. Everything
 hits on the kick.
 
 | | |
@@ -402,6 +402,8 @@ clock; Settings can make it start on the last app instead.
 Update 52 tidied the home menu: all the light shows live in one **Light
 Shows** folder, similar groups were merged, the lists no longer wrap round,
 and **Settings is always the last row**. Holding A goes back one level.
+Update 62 moved everything for the holidays (New Year, the Christmas lights and Santa Rampage)
+into a **Seasonal** folder, so the rest of the menu is for any night out.
 
 | Group | What's in it |
 |---|---|
@@ -411,15 +413,17 @@ and **Settings is always the last row**. Holding A goes back one level.
 | - All Light Shows | Every light show in one long list (minus any group hidden in Show in menu) |
 | - Beat Shows | Patterns 9 to 15, Liquid Light, Firefly Jar and Koi Pond (123 to 125), then Justin's originals 0 to 8 |
 | - Living Art | Living art 83 to 91 and the photographic pieces 96 to 107 |
-| - Holiday Lights | Holly, Candle, Ornament, Fireplace, Snowman Globe, then the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69) |
 | - Just for Fun | The Burn, Banana, Hot Dog, Eye, Gate B14, Hello My Name Is, Turntable |
 | - Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo |
-| - DJ Booth | N2N, Turntable, Rampage DJ, Santa Strip (not TAP) |
+| - N2N and the Turntable | N2N and Turntable, which the DJ booth can steer (not TAP) |
 | Crew | Crew (radar and sync), Find, Messages, If Lost, and the Swarm apps: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
-| Party | Fun Meter, Devin's Fun Meter, Dance Score, Bounce Sesh, Gizmoth, New Year, Set Times, Tally |
-| Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
+| Party | Fun Meter, Devin's Fun Meter, Dance Score, Bounce Sesh, Gizmoth, Set Times, Tally |
 | Tools | Boise Arrivals, Flashlight, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard |
+| **Seasonal** (folder) | Update 62. Not in All Light Shows |
+| - New Year | The countdown to midnight |
+| - Holiday Lights | Holly, Candle, Ornament, Fireplace, Snowman Globe, the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69), Rampage DJ, Santa Strip. TAP: Seasonal Lights |
+| - Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal. TAP: North Pole, without Rampage |
 | Settings | Always the last row. See below |
 
 ### Settings
@@ -450,7 +454,7 @@ The rows that aren't on/off switches:
 | Background | Behind the clock and menus: Black (the default), Midnight, Plum, Teal, Wine or Forest, pale versions with the light theme. Tap to step through (update 44). The light shows stay on black. |
 | Clock | 12-hour or 24-hour |
 | Start with | The clock, or the last app |
-| **Show in menu** | Hide any group (Beat Shows, Crew, Holiday Lights, ...). Tap a group to switch between Shown and Hidden. A hidden light show group also leaves All Light Shows. Update 52 reset everyone's choices to all shown. |
+| **Show in menu** | Hide any group (Beat Shows, Crew, Holiday Lights, ...). Tap a group to switch between Shown and Hidden. A hidden light show group also leaves All Light Shows. Updates 52 and 62 reset everyone's choices to all shown. |
 | Silent | No pop-ups over the patterns (crew calls, ear warnings) and no swarm cues |
 | Bluetooth | On so the phone page can connect; off saves battery. Shows whether a phone is connected. |
 | Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
