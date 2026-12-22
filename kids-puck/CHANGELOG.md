@@ -4,6 +4,26 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 30 - 22 December 2026: room for much more, bigger bubbles
+
+From the owner: "can you change the partition sizes so we maintain the
+stored settings but increase usable space?" and "tub bubbles need to be
+bigger ... the small ones are tiny targets to hit with your fingers".
+
+**Changed**
+- **Much more room for pictures and features.** The watch's 16 MB of
+  storage was split into two 6.25 MB program areas (the second only for
+  updates over the air, which the Kids Puck never uses), an unused 3.4 MB
+  file area, and the small areas at the start. Now there is one program
+  area of 15.9 MB: the program uses 32.7% of it (it was 83% of the old
+  one), so about 10.7 MB is free in place of 1.1 MB. The area that holds
+  the saved settings, pets, PIN and names, and the one that says which
+  program to start, stay exactly where they were and the same size, so
+  installing this (with "Erase device" unticked) keeps them. Untested on
+  a watch.
+- **Bigger bath bubbles**, about 1.6 times as big, and a tap pops the
+  nearest bubble from a little further away.
+
 ## Update 29 - 22 December 2026: crash fix, Watch log, turning off, deeper bath
 
 From the owner, trying update 27: "It crashed while testing the bath

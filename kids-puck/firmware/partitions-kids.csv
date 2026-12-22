@@ -1,0 +1,10 @@
+# Kids Puck update 30: one big program area in place of default_16MB.csv's
+# two 6.25 MB ones (the second was for wireless updates, which the Kids
+# Puck never uses) and the 3.4 MB file area (unused). nvs (the saved
+# settings) and otadata stay exactly where and as big as before, so
+# installing this keeps every watch's settings and pets.
+# Name,   Type, SubType, Offset,  Size, Flags
+nvs,      data, nvs,     0x9000,  0x5000,
+otadata,  data, ota,     0xe000,  0x2000,
+app0,     app,  ota_0,   0x10000, 0xFE0000,
+coredump, data, coredump,0xFF0000,0x10000,
