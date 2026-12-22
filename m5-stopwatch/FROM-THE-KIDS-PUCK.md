@@ -33,8 +33,8 @@ by redesigning them.
   root CLAUDE.md lists (changelog, guide page 2 of both guides,
   `Version.h`, the four `CLAUDE-*.md` files, storage for all four
   builds).
-- Every new behaviour gets an on/off switch in Settings, Features (the
-  owner's rule for the Party Puck). Where the Kids Puck puts a setting
+- Every new behaviour gets an on/off switch on its topic's Settings page
+  (see "Settings: the new layout"; the owner's rule for the Party Puck). Where the Kids Puck puts a setting
   behind the parent PIN (`src/app/Parental`), the Party Puck uses
   `Party::setFeature` and a phone command in `fx/command.h` instead.
 - Anything touching the speaker, microphone or beat: one change per
@@ -92,14 +92,64 @@ can be wrong here. So:
   a second every 5 s, and the Speed check (below) reports the slowest
   frames. The simulator's numbers are far faster than the watch's.
 
+## Settings: the new layout (do this first, in its own update)
+
+Why: Settings has grown one row at a time into 17 rows, and **Features is
+full**: in Molly's edition it has 24 switches, `MenuScreen::kMaxItems`, so
+not one more switch fits (her `kFeatBell` filled it). Every item in this
+prompt needs a switch or a row. Switches are also hard to find in one
+long list. So, before adding anything, regroup Settings by topic, each
+page holding its own switches, and drop the single Features page.
+
+The settings themselves don't change: same saved keys ("fNewYr",
+"beatSens", ...), same `Party::setFeature` calls, same phone commands,
+same defaults. Only where each row is shown moves. The submenu machinery
+already exists (`MenuKind` `kBeatMenu`, `kPetMenu`, hold A goes back one
+level); add a `MenuKind` per page the same way.
+
+**Settings** (top level, 10 rows, in this order):
+
+| Row | Opens | What's in it |
+|---|---|---|
+| Brightness | the brightness screen, as now | |
+| Screen | page | Theme, Background, Colours (Molly only), Clock 12/24-hour, Name on clock, Start with, Show in menu (its page as now); later: Clock pages (item 12) |
+| Sound and beat | page | Beat sensitivity, Deep bass mic, Keep time (today's Beat page, moved in), Pet sounds, Meditation bell (Molly only), Ear warnings; later: Vibration (item 11) |
+| Crew | page | Silent (no pop-ups or cues), Crew sync, Crew messages, Swarm cues, Follow the leader, DJ booth, Seasonal/Rampage cues (`PUCK_CUES_WORD`), New Year countdown; later: Gizmoth visits (item 8) |
+| Safety | page | Help button, Fall alert, Lost screen, Lost lock, Party mode auto-lock, Water reminder |
+| Battery and power | page | Battery (the battery timer line, as today's Battery row), Battery saver, Fast charge, Port power, Turn off; later: Top buttons turn off (item 2) |
+| Connections | page | Bluetooth, Wi-Fi |
+| Gizmoth | page | Stage, Fill up, New egg (as now) |
+| Extras | page | Easter eggs, Flashlight shortcut, Mistletoe, Spicy dares (every full build: TAP's Seasonal group has Mistletoe and the dares too) |
+| Checks | page | Touch check, Battery test, Speed check, About (with "Last restart" and "Last time: turned off by" from item 3) |
+
+Notes for whoever builds it:
+
+- Brightness stays first: it's the one people change at a show. Checks
+  and About go last, as the owner asked for Settings last in update 52.
+- Each page's first line can say what it's for in a few words, like the
+  rows' second lines today.
+- Count each page against the 24-row limit and add a `static_assert` per
+  page as Features has now. Molly's Sound and beat page is the fullest
+  (7); none comes near 24, so every page has room to grow.
+- TAP: keep its words (`PUCK_CUES_WORD`, "watch"), no Boise rows.
+- After moving rows, check every phone command still lands on the right
+  setting (they don't go through the menu, so they should), and that a
+  watch updated from 59 keeps every switch as it was (the keys are
+  unchanged, so it should; check it in the simulator with a few
+  `STOPWATCH_SETTING_<key>=<n>`).
+- Update `STOPWATCH_SCREEN=settings` previews and the guides' Settings
+  pages and pictures (both guides; `guide-source/README.md`), and record a
+  GIF of a walk through every page for the owner before publishing.
+- Each new item from the table below goes onto its page as written above,
+  not onto a new list.
+
 ## Checks built in, in every full build (the owner wants these)
 
 The owner: "The battery checker, tap calibrator and all of that should be
 built in so they can be run from the party builds. I want them to be
 available options." So in the **B14 friend build, Molly's edition and
-TAP** (not the visualizers build, which has no Settings), make these
-easy to find together, for example a **Settings, Checks** page (or rows
-at the end of Settings; check the 24-row menu limit):
+TAP** (not the visualizers build, which has no Settings), they go in the
+**Checks** page of the new Settings layout (next section):
 
 - **Touch check**: the Party Puck already has it (Settings, Touch check,
   pattern 132, update 56). Add the built-in starting fix (table item 1),
