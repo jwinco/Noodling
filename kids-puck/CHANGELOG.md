@@ -4,6 +4,15 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Install pages - 22 December 2026: they ask before erasing
+
+No new firmware. **Fixed**: every install page (B14 friend build, TAP,
+Molly's, visualizers, and the Kids Puck) erased the watch on every install,
+because the install list said `new_install_prompt_erase: false`, which in
+ESP Web Tools means "erase without asking". Now they show an **Erase device**
+tick box; leave it unticked to keep the watch's settings, crew name, pet and
+saved results.
+
 ## Update 24 - 22 December 2026: the phone page hears the watch
 
 From the owner: the phone page showed the battery test and touch cards, but

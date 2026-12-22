@@ -262,7 +262,7 @@ jobs:
           {
             "name": "$title for M5Stack StopWatch",
             "version": "${GITHUB_SHA::7}",
-            "new_install_prompt_erase": false,
+            "new_install_prompt_erase": true,
             "builds": [
               {
                 "chipFamily": "ESP32-S3",
@@ -296,7 +296,7 @@ jobs:
           {
             "name": "Kids Puck for M5Stack StopWatch",
             "version": "$version (${GITHUB_SHA::7})",
-            "new_install_prompt_erase": false,
+            "new_install_prompt_erase": true,
             "builds": [
               {
                 "chipFamily": "ESP32-S3",

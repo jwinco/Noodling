@@ -583,6 +583,9 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   battery use, other projects. Add finds there, following its edit rules.
   `research/other-builds.md` lists other StopWatch projects. As of December
   2026 none of them is a music visualizer.
+- The install lists (`manifest-*.json`, written by the workflow) have
+  `new_install_prompt_erase: true`. `false` makes ESP Web Tools erase
+  every watch without asking (it was so until 22 December 2026).
 - `firmware/.github/` and `firmware/.run/` came with Justin's project. GitHub
   ignores workflows that deep, so the checks run from
   `.github/workflows/m5-stopwatch.yml` at the top of this repo instead. The

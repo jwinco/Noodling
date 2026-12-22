@@ -15,6 +15,15 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Install pages - 22 December 2026: they ask before erasing
+
+No new firmware. **Fixed**: every install page (B14 friend build, TAP,
+Molly's, visualizers, and the Kids Puck) erased the watch on every install,
+because the install list said `new_install_prompt_erase: false`, which in
+ESP Web Tools means "erase without asking". Now they show an **Erase device**
+tick box; leave it unticked to keep the watch's settings, crew name, pet and
+saved results.
+
 ## Update 58 - 19 December 2026: Fast charge
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-58/Party-Puck-Guide.pdf)

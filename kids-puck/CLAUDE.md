@@ -639,6 +639,14 @@ retried every 5 ms up to 0.5 s when the 12 mbufs are full. The Party Puck
 (`m5-stopwatch/`) has the same old code: offer the owner the fix there.
 Untested on a watch.
 
+## Install pages ask before erasing (22 December 2026)
+
+With `new_install_prompt_erase: false` ESP Web Tools erases every watch that
+has no Improv Serial (ours), without asking (checked in its source,
+`install-dialog.js`). So until this date every install wiped the watch's
+settings. The workflow now writes `true` for all five install lists: the
+installer shows an "Erase device" tick box, left unticked to keep settings.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
