@@ -38,6 +38,9 @@ The installer is the friends' website (see [the guide for friends](FRIENDS.md)):
 a computer with Chrome or Edge and a USB-C cable, one click. Both versions
 have every light show below; the full build adds everything else. Molly's
 shows are only in her edition (update 44).
+Every update, newest first, is on the website's
+[Updates page](https://jwinco.github.io/Noodling/updates/), made from
+[CHANGELOG.md](CHANGELOG.md) each time it changes.
 
 Nothing here has run on a real watch yet, only in the simulator (December 2026).
 
