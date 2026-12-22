@@ -159,7 +159,7 @@ bool DustyPattern::routineTouch(const FrameInfo& frame, float cx, float cy, floa
     case 0: {
       // The nearest bubble still there pops (small fingers: generous reach).
       int best = -1;
-      float bestD = R * 0.3f;
+      float bestD = R * 0.36f;  // update 30: bigger bubbles, bigger reach
       for (int i = 0; i < kBathBubbles; ++i) {
         if (bubblePop[i] >= 0.0f) continue;
         const float d = std::hypot(tx - (bx + bubbleU[i] * rb), ty - (by + (bubbleV[i] + (spritePet() ? kTallBubbleDrop : 0.0f)) * rb));
@@ -211,7 +211,7 @@ void DustyPattern::drawRoutineFront(M5Canvas& c, float cx, float cy, float R, fl
         const float byi = by + (bubbleV[i] + (spritePet() ? kTallBubbleDrop : 0.0f)) * rb + std::sin(t * 1.7f + i * 2.0f) * rb * 0.03f;
         if (bubblePop[i] < 0.0f) {
           const float grow = clamp01((t - i * 0.15f) / 0.4f);
-          drawBubble(c, bxi, byi, rb * (0.16f + 0.03f * (i % 3)) * grow, 0.5f + 0.06f * i);
+          drawBubble(c, bxi, byi, rb * (0.26f + 0.04f * (i % 3)) * grow, 0.5f + 0.06f * i);
         } else {
           const float s = t - bubblePop[i];
           if (s < 0.35f) {  // a pop: a ring of droplets
