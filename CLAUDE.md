@@ -82,7 +82,8 @@ branch, `gpt-party-puck`, with a copy of the update 24 project in
   editions; each edition's own patterns from 82 up mean different things.
   Ours go out as the nearest shared pattern (`crewPatternId()` in
   `registry.cpp`; add a row there for every new pattern). Never send 82 or
-  up raw. The visualizers build lists its 21 shows by hand in
+  up raw. The visualizers build lists its 22 shows by hand (21, plus Devin's Fun Meter
+  last since update 64) in
   `allPatterns()` so nothing else is linked in; keep new full-build-only
   global objects inside `#ifndef TOTEM_VISUALIZERS_ONLY`.
 
@@ -542,6 +543,16 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   (Molly only, `RadiancePattern`, inspired by a grooved oval pin she
   showed: "not exactly clear what it is"). Crew 14, 76, 76, 12, 22. Saved
   hidden groups since update 54: "hideCats6", "hideCatsM3", "hideCatsT2".
+  **Update 62** (the owner, after Santa Rampage: menus for general use): a
+  **Seasonal** folder last before Settings holds New Year, Holiday Lights
+  (holiday pieces, Snowman Globe, the Rampage shows, Rampage DJ, Santa
+  Strip; TAP: Seasonal Lights) and Santa Rampage (TAP: North Pole, 71 to
+  75). Its children use `kSeasonalMark` as parent, fixed up to the folder's
+  index in `allCategories()`. All Light Shows no longer has the holiday
+  shows; DJ Booth is "N2N and the Turntable"; Party lost New Year. Saved
+  hidden groups: "hideCats7", "hideCatsM4", "hideCatsT3". Seasonal things
+  go in that folder from now on. The guide's Rampage pages sit just before
+  the appendix.
   Candle keeps its wax in a member cache, Holly's leaves are 2 x 2, art
   shows open with a fast arctangent (the owner found Candle slow to start).
 - **Update 55**: Devin's Fun Meter (131, Party), by the owner's friend
@@ -551,6 +562,9 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `fx/fun_signals`, `fx/fun_meter`, his tests; `Pattern::audioBlock` gets
   every 16 ms mic block. Originals in `art/originals/devin-fun-meter/`.
   Simulator: hold D to dance, `STOPWATCH_DANCE=<from>-<to>`. Crew 43.
+  Update 63: his newest dial (commit b6e49df, straight bezel; the update
+  55 art is in `art/originals/devin-fun-meter/update-55/`), and 131 is in
+  Beat Shows as well as Party.
 - **Updates page** (22 December 2026, the owner, from Justin's idea):
   jwinco.github.io/Noodling/updates/ is made from `m5-stopwatch/CHANGELOG.md`
   by `tools/make-updates-page.py` in the website job, so writing the
@@ -761,3 +775,6 @@ needs to sync to a DJ instead of listening.
 | 2026-12-22 | Phone answers sent whole, from the Kids Puck (update 59); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
 | 2026-12-22 | Settings sorted into pages, from the Kids Puck (update 60); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
 | 2026-12-22 | Top buttons to sleep, built-in touch fix, last restart, from the Kids Puck (update 61); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.1% |
+| 2026-12-22 | Seasonal folder: holidays and Santa Rampage out of the everyday menus (update 62); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |
+| 2026-12-22 | Devin's newest Fun Meter dial, in Beat Shows too (update 63); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |
+| 2026-12-22 | Devin's Fun Meter in the visualizers build (update 64); visualizers 12.0% / 20.2%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |

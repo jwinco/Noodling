@@ -118,13 +118,13 @@ Under **Wellness**. They're calm on purpose and ignore the music.
 
 ## Holiday
 
-First in the home menu: **Holly**, **Candle**, **Ornament** and **Fireplace**, quiet, realistic pieces
+In the **Seasonal** folder at the bottom of the home menu (since update 62), under Holiday Lights: **Holly**, **Candle**, **Ornament** and **Fireplace**, quiet, realistic pieces
 for a work party or a family dinner. They don't follow the music; they drift
 slowly and sway a little when you move.
 
 ## Santa Rampage (Saturday, December 19th)
 
-Two groups at the top of the home menu. **Santa Rampage**: **Rampage**
+In the **Seasonal** folder at the bottom of the home menu (since update 62). **Santa Rampage**: **Rampage**
 (countdown, which bar and when the sleigh leaves, who's here and who's
 missing, the Hot Santa Rave lineup; tap to change page), **North Pole**
 (cues for every crew Puck: Ho Ho Ho, Snowstorm, Sleigh's leaving, Spell it

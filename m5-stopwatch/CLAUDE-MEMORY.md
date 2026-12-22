@@ -49,6 +49,9 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-22 | 59 phone answers sent whole (Molly 29.6% / 68.0%, TAP 26.0% / 57.5%) | 26.1% (85,516 B) | 65.1% (4,264,703 B) | 12.0% (39,356 B) | 12.9% (845,871 B) |
 | 2026-12-22 | 60 Settings sorted into pages (Molly 29.6% / 68.0%, TAP 26.0% / 57.5%) | 26.1% (85,516 B) | 65.1% (4,266,187 B) | 12.0% (39,356 B) | 12.9% (845,875 B) |
 | 2026-12-22 | 61 top buttons to sleep, built-in touch fix, last restart (Molly 29.6% / 68.0%, TAP 26.0% / 57.6%) | 26.1% (85,516 B) | 65.1% (4,269,391 B) | 12.0% (39,364 B) | 12.9% (846,023 B) |
+| 2026-12-22 | 62 Seasonal folder (Molly 29.6% (97,020 B) / 68.0% (4,458,207 B), TAP 26.0% (85,276 B) / 57.6% (3,774,883 B)) | 26.1% (85,516 B) | 65.2% (4,269,683 B) | 12.0% (39,364 B) | 12.9% (846,023 B) |
+| 2026-12-22 | 63 Devin's newest dial, his meter in Beat Shows too (Molly 29.6% (97,020 B) / 68.0% (4,458,207 B), TAP 26.0% (85,276 B) / 57.6% (3,774,899 B)) | 26.1% (85,516 B) | 65.2% (4,269,683 B) | 12.0% (39,364 B) | 12.9% (846,007 B) |
+| 2026-12-22 | 64 Devin's meter in the visualizers build (Molly 29.6% (97,020 B) / 68.0% (4,458,207 B), TAP 26.0% (85,276 B) / 57.6% (3,774,899 B)) | 26.1% (85,516 B) | 65.2% (4,269,683 B) | 12.0% (39,380 B) | 20.2% (1,326,247 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

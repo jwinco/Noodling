@@ -3,6 +3,27 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-22 (update 64)
+- The visualizers build had no trouble with Devin's meter: it reads only
+  sound, motion and touch, never `FrameInfo::party`, and `audioBlock` is fed
+  in every build. Its dial art is what costs the flash (12.9% to 20.2%).
+
+## 2026-12-22 (update 63)
+- Checking a friend's update: compare each file with `git show
+  FETCH_HEAD:<path> | cmp - <ours>`. For Devin's meter only the artwork had
+  changed; the art array is made again with `tools/rgb565_to_cpp.py`, and
+  its first values match his `.rgb565` byte for byte.
+- Flash use did not move: the new dial is the same size as the old one.
+
+## 2026-12-22 (update 62)
+- A folder's children need its index as `parent`, and the index moves
+  whenever a group is added above it. Writing a mark and fixing it up by
+  name after the table is built keeps the Seasonal folder last without
+  counting rows by hand in three builds.
+- TAP's guide script matches text in guide.html, so moving pages and
+  rewording rows means changing its selectors in the same edit; it throws
+  when a text is missing, which caught every one.
+
 ## 2026-12-22 (update 61)
 - The Kids Puck learned (its update 15) that going back to sleep at
   waking unless both buttons were held could loop if the pins read

@@ -10,6 +10,30 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 64: Devin's meter in the visualizers build (22 December 2026)
+
+- `TOTEM_VISUALIZERS_ONLY` lists 22 shows: Devin's Fun Meter is index 21
+  there (`kVisualizerShows` 22). Full builds unchanged.
+
+## Update 63: Devin's newest Fun Meter dial (22 December 2026)
+
+- Devin's 131 also sits in Beat Shows (after 125). Crew number unchanged
+  (43). Artwork from his PartyPack commit b6e49df (18 December); code,
+  logic and tests there match ours. Nothing newer was published on his
+  GitHub as of 22 December.
+
+## Update 62: Seasonal folder (22 December 2026)
+
+- No new patterns or crew numbers. `allCategories()` gained a folder
+  named "Seasonal" (last top-level group) whose children are New Year
+  (78), Holiday Lights (94, 95, 108, 109, 93, 76, 77, 58 to 69, 127, 128)
+  and Santa Rampage (70 to 75); TAP: New Year, Seasonal Lights, North Pole
+  (71 to 75). The children are written with `kSeasonalMark` (-2) and a
+  loop after the table sets them to the folder's index.
+- All Light Shows is built only from groups inside its own folder, so the
+  holiday shows left it by moving out.
+- Hidden-group keys: "hideCats7", "hideCatsM4", "hideCatsT3".
+
 ## Update 61: top buttons to sleep, built-in touch fix, last restart (22 December 2026)
 
 - From the Kids Puck again. `platform::sleepUntilTopButton()` (device:

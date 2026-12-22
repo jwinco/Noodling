@@ -100,6 +100,16 @@ Gate B14 is the inside joke: partying at gate B14 in Boise airport.
 | 7 | [Tumble](previews/justin-original/7-tumble.gif) | Motion (tilt and shake); the squares swell on the beat |
 | 8 | [Marble Maze](previews/justin-original/8-marble-maze.gif) | Motion (a tilt maze game) |
 
+### Devin's Fun Meter
+
+Last in the visualizers build since update 64 (in the full builds it is number 131, in Light Shows,
+Beat Shows and in Party). By our friend Devin Throngard, from his PartyPack branch of Justin's
+Stopwatch ([deeveaux/Stopwatch](https://github.com/deeveaux/Stopwatch/tree/PartyPack)).
+
+| # | Pattern | Driven by |
+|---|---|---|
+| 21 in the visualizers build | [Devin's Fun Meter](previews/party-tools/131-devins-fun-meter.gif) | Sound and motion: an old-style dial that measures laughs, the beat and dancing, 0 to 100. Tap to switch between the best 3-second average, live and the peak. Records nothing. |
+
 ### Try the visualizers on a Windows PC
 
 The simulator shows the watch face in a window on your computer. Nothing to
@@ -236,8 +246,8 @@ For **Boise Santa Rampage** on **Saturday, December 19th, 2026**: the
 costumed bar crawl (Pengilly's Saloon at 7:30, Neurolux at 9:00) that ends at
 the **Hot Santa Rave** in the Shrine Social Club basement (10:30 to 2:30: N2N,
 Leo Summers, LEGZ b2b SISO, DEEVEAUX b2b Chad Clubb; a fundraiser for the
-Idaho Burners Alliance). **Santa Rampage** holds the tools, and the fourteen Rampage light
-shows are in **Light Shows, Holiday Lights**. Everything
+Idaho Burners Alliance). Since update 62 it is all in the **Seasonal** folder at the bottom of the home menu:
+**Santa Rampage** holds the tools, and the fourteen Rampage light shows are in **Holiday Lights**. Everything
 hits on the kick.
 
 | | |
@@ -402,6 +412,8 @@ clock; Settings can make it start on the last app instead.
 Update 52 tidied the home menu: all the light shows live in one **Light
 Shows** folder, similar groups were merged, the lists no longer wrap round,
 and **Settings is always the last row**. Holding A goes back one level.
+Update 62 moved everything for the holidays (New Year, the Christmas lights and Santa Rampage)
+into a **Seasonal** folder, so the rest of the menu is for any night out.
 
 | Group | What's in it |
 |---|---|
@@ -409,17 +421,19 @@ and **Settings is always the last row**. Holding A goes back one level.
 | For Molly | Molly's edition only, first there: patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Radiance, Rose Petal, Orchid Petal, Teal Slate |
 | **Light Shows** (folder) | Opens a smaller list of the groups below |
 | - All Light Shows | Every light show in one long list (minus any group hidden in Show in menu) |
-| - Beat Shows | Patterns 9 to 15, Liquid Light, Firefly Jar and Koi Pond (123 to 125), then Justin's originals 0 to 8 |
+| - Beat Shows | Patterns 9 to 15, Liquid Light, Firefly Jar and Koi Pond (123 to 125), Devin's Fun Meter (131, since update 63), then Justin's originals 0 to 8 |
 | - Living Art | Living art 83 to 91 and the photographic pieces 96 to 107 |
-| - Holiday Lights | Holly, Candle, Ornament, Fireplace, Snowman Globe, then the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69) |
 | - Just for Fun | The Burn, Banana, Hot Dog, Eye, Gate B14, Hello My Name Is, Turntable |
 | - Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo |
-| - DJ Booth | N2N, Turntable, Rampage DJ, Santa Strip (not TAP) |
+| - N2N and the Turntable | N2N and Turntable, which the DJ booth can steer (not TAP) |
 | Crew | Crew (radar and sync), Find, Messages, If Lost, and the Swarm apps: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
-| Party | Fun Meter, Devin's Fun Meter, Dance Score, Bounce Sesh, Gizmoth, New Year, Set Times, Tally |
-| Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal |
+| Party | Fun Meter, Devin's Fun Meter, Dance Score, Bounce Sesh, Gizmoth, Set Times, Tally |
 | Tools | Boise Arrivals, Flashlight, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard |
+| **Seasonal** (folder) | Update 62. Not in All Light Shows |
+| - New Year | The countdown to midnight |
+| - Holiday Lights | Holly, Candle, Ornament, Fireplace, Snowman Globe, the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69), Rampage DJ, Santa Strip. TAP: Seasonal Lights |
+| - Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal. TAP: North Pole, without Rampage |
 | Settings | Always the last row. See below |
 
 ### Settings
@@ -450,7 +464,7 @@ The rows that aren't on/off switches:
 | Background | Behind the clock and menus: Black (the default), Midnight, Plum, Teal, Wine or Forest, pale versions with the light theme. Tap to step through (update 44). The light shows stay on black. |
 | Clock | 12-hour or 24-hour |
 | Start with | The clock, or the last app |
-| **Show in menu** | Hide any group (Beat Shows, Crew, Holiday Lights, ...). Tap a group to switch between Shown and Hidden. A hidden light show group also leaves All Light Shows. Update 52 reset everyone's choices to all shown. |
+| **Show in menu** | Hide any group (Beat Shows, Crew, Holiday Lights, ...). Tap a group to switch between Shown and Hidden. A hidden light show group also leaves All Light Shows. Updates 52 and 62 reset everyone's choices to all shown. |
 | Silent | No pop-ups over the patterns (crew calls, ear warnings) and no swarm cues |
 | Bluetooth | On so the phone page can connect; off saves battery. Shows whether a phone is connected. |
 | Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
@@ -521,7 +535,7 @@ music and keep the microphone off. Everything else reacts to the beat.
 | 38 | [Meditate](previews/totem-os/meditate.gif) | A meditation timer (Molly's edition has her own, below). Tap the left or right to choose 1 to 30 minutes, the middle to begin or pause. A ring of light empties round a softly breathing glow; at the end a lotus blooms and the screen gently brightens, a bell for the eyes. |
 | 42 | [Timers](previews/totem-os/timers.gif) | Up to ten named countdowns at once ("John 1:00", "Molly 1:00", "Justin 0:30"). Tap **+**, type a name of up to 10 letters, press B, then tap one of the times round the dial (5, 15, 30, 45 minutes, 1, 1:15, 1:30, 1:45, 2 hours) or turn the dial with a finger for any time up to 12 hours, and tap START. In the list, tap a timer to pause it, hold it to delete it. They keep running in any app (and while the watch is off, once the clock is set), and pop up "Time's up!" when done. Can also be started from the phone page. |
 | 43 | [Fun Meter](previews/totem-os/fun-meter.gif) | How much fun you're having, 1 to 10: tap the middle's left or right side, or put a finger on the dial. Cool blue at 1 to hot red at 10, pulsing on the beat. At 10, dance hard for three seconds and it cracks open to **11**, with sparks and THIS ONE GOES TO 11. The crew sees your level on Find. |
-| 131 | [Devin's Fun Meter](previews/party-tools/131-devins-fun-meter.gif) | Update 55, made by our friend Devin Throngard (his PartyPack branch of Justin's Stopwatch, [deeveaux/Stopwatch](https://github.com/deeveaux/Stopwatch/tree/PartyPack)), brought in as he wrote it. An old-style dial that measures the fun around you, 0 to 100. **LAUGH** lights for bursts of laughter, **BEAT** for a steady beat, **MOVE** for dancing in a steady rhythm, and dancing in time with the music scores extra. Tap the dial to switch between the best 3-second average, live, and the all-time peak. It listens on the watch only and records nothing. In the simulator, hold **D** to dance. Every full build. |
+| 131 | [Devin's Fun Meter](previews/party-tools/131-devins-fun-meter.gif) | Update 55, made by our friend Devin Throngard (his PartyPack branch of Justin's Stopwatch, [deeveaux/Stopwatch](https://github.com/deeveaux/Stopwatch/tree/PartyPack)), brought in as he wrote it. An old-style dial that measures the fun around you, 0 to 100. **LAUGH** lights for bursts of laughter, **BEAT** for a steady beat, **MOVE** for dancing in a steady rhythm, and dancing in time with the music scores extra. Tap the dial to switch between the best 3-second average, live, and the all-time peak. It listens on the watch only and records nothing. In the simulator, hold **D** to dance. Every full build, in Party and (since update 63) Light Shows, Beat Shows. Update 63 has Devin's newest dial with the straight-edged window (18 December); the update 55 preview is in [previews/party-tools/update-55/](previews/party-tools/update-55/). |
 | 44 | [Bounce Sesh](previews/totem-os/bounce-sesh.gif) | Counts thrusts or bounces from the motion sensor. Tap START, hold the screen (or press a button) to stop. Shows the count, time and pace live, then rates the session out of 10 (from "Just stretching" to "LEGENDARY") with its pace, top pace, power, rhythm and longest run. Tag it with an emoji (heart, fire, star, laugh, wow, sweat, crown, 100); add a comment on the phone page. History keeps the last 40, with the date and time. It only counts while it's on screen. |
 | 92 | [Gizmoth](previews/totem-os/92-dusty.gif) (called Dusty until update 34) | A pet that lives on the watch: a fluffy, glowing playa dust moth, painted pixel by pixel for the OLED. Its fur is lit like a real ball of fluff, with glowing tips that shift colour; its eyes are big, deep and glossy, with real highlights. Cute at first glance, then a little off: the eyes don't match and one wanders, now and then it blinks sideways with a milky inner lid, its legs have one joint too many, its wings have eyes on them, and sometimes it smiles with far too many tiny teeth. Tap the egg five times to hatch it; it grows from **Grub** to **Dust Moth** (after 6 hours, with wings and feathery antennae) to **Elder** (after 3 days: silver fur, and a third eye on its cheek). Its eyes follow your finger. **Stroke** it and it purrs, squints and blushes, its fur rippling; **tap** it to pet it (now and then it nips). Tilt the watch and it walks to the low side; shake it and its eyes spin. Music makes it dance: a steady sway and fluttering wings, with its fur tips, antennae and pupils flaring on the beat. In a quiet room it dozes off. Its care buttons are always there in an arc at the bottom (since update 50, ideas from the Kids Puck): **Feed** (a burrito; you see the snack, a sequin, half a burrito, a lost earring, eaten in three bites), **Water** (a glass it tips up and drains), **Play** (a beach ball bounces on its head) and **Sleep** (a quilt, moon and stars; a sun to wake it). The ring round each shows how full that need is, and a needed one bounces and flashes. A tap anywhere else pets it (hearts float up). Settings, Gizmoth sets its stage, fills it up or starts a new egg. [Care buttons](previews/totem-os/92-gizmoth-care.gif). It never dies: neglected, it sulks (matted fur, more nipping) until it's looked after. Back after an hour or more away, it hops and greets you. [Dust Moth](previews/totem-os/92-dusty-dust-moth.gif), [Elder](previews/totem-os/92-dusty-elder.gif). Since update 34 it has three rules. Fed between midnight and 6 am it turns into a **gremlin** for about 45 minutes (green, spiky, red-eyed, rude, headbanging; strokes and light calm it). Hold a finger on the empty space round it for a **camera flash**: it hides its eyes. **Water** it when it's full and little fuzzballs pop out; tap them to pop them. Santa hat in December. [Gremlin rules](previews/totem-os/92-gizmoth-gremlin.gif). The first, cartoon Dusty (update 27) is kept in `previews/totem-os/dusty-update-27-cartoon/`. |
 | 45 | [Stopwatch](previews/totem-os/stopwatch.gif) | Tap the middle to start and stop, the bottom for a lap or to reset. Keeps running in other apps. The ring pulses on the beat. |
@@ -784,7 +798,7 @@ original code can always be recovered.
 Molly's edition is the full build with `TOTEM_MOLLY` set (update 44): her
 shows, colours and backgrounds; everyone else's builds leave her shows out.
 The visualizers build is the same code with `TOTEM_VISUALIZERS_ONLY` set:
-the 21 light shows 0 to 15 and 26 to 30, no menus, and none of the night-out features. The
+the 21 light shows 0 to 15 and 26 to 30 plus Devin's Fun Meter (update 64), no menus, and none of the night-out features. The
 menu's groups are in [`registry.cpp`](firmware/src/patterns/registry.cpp);
 the menus themselves in [`src/os/`](firmware/src/os) and `App.cpp`.
 
