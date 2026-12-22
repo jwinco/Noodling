@@ -172,6 +172,7 @@ class App {
   MenuScreen menu_;
   PictureHome home_;           // the Kids Puck's home: bubbles with pictures
   int menuKind_ = 0;           // which list the menu shows (App.cpp)
+  int settingsPage_ = 0;       // update 28: which Settings page (kPages in App.cpp)
   int category_ = -1;          // the category the app showing was opened from
   int hiddenCats_ = 0;         // menu groups hidden from home (Settings, Show in menu), a bit each
   int homeCats_[32] = {};      // the categories home lists, in order

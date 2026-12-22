@@ -90,7 +90,7 @@ void Party::begin(const char* name, uint16_t pattern) {
   uint8_t id[6];
   platform::crewId(id);
   crew_.reset(id, crewCode_, pattern);
-  crew_.setSync(platform::loadSetting(kSyncKey, 0) != 0);
+  crew_.setSync(false);  // update 28: no crew sync on a Kids Puck (the owner: no crew things)
   pets_.reset(id, fx::crewHash(crewCode_));
   pets_.setHearts(static_cast<uint8_t>(platform::loadSetting(kPetHeartsKey, 0)));
   info_.pets = &pets_;
@@ -235,8 +235,9 @@ void Party::setEarAlerts(bool on) {
 }
 
 void Party::setSync(bool on) {
-  crew_.setSync(on);
-  platform::saveSetting(kSyncKey, on ? 1 : 0);
+  (void)on;  // update 28: never on a Kids Puck
+  crew_.setSync(false);
+  platform::saveSetting(kSyncKey, 0);
   crewSendIn_ = 0.0f;
 }
 
@@ -253,14 +254,16 @@ void Party::setCrewAlerts(bool on) {
 
 void Party::setFeatureField(Feature feature, bool on) {
   switch (feature) {
-    case Feature::SwarmCues: info_.swarmCues = on; break;
+    // Update 28: the owner doesn't want the Party Puck's crew things on the
+    // kids' watches: no swarm cues, no follow the leader, no water reminder.
+    case Feature::SwarmCues: info_.swarmCues = false; (void)on; break;
     // Update 14: no help button on the kids' watches (the owner: "they don't
     // need it", and holding both top buttons now turns the watch off).
     case Feature::HelpButton: info_.helpButton = false; (void)on; break;
     case Feature::LostScreen: info_.lostScreen = on; break;
-    case Feature::WaterReminder: info_.waterReminder = on; break;
+    case Feature::WaterReminder: info_.waterReminder = false; break;
     case Feature::EasterEggs: info_.easterEggs = on; break;
-    case Feature::FollowLeader: info_.followLeader = on; break;
+    case Feature::FollowLeader: info_.followLeader = false; break;
     case Feature::FlashlightKey: info_.flashlightKey = on; break;
     case Feature::LostLock: info_.lostLock = on; break;
     case Feature::AutoLock: info_.autoLock = on; break;
@@ -732,9 +735,8 @@ void Party::runSafety(float dt, const fx::Vec3& gravity) {
   }
   if (info_.fallAlert && fall_.update(dt, gravity)) {
     platform::logf("fall");
-    crew_.fell();
-    radioFor_ = kRadioAfterNews;
-    crewSendIn_ = 0.0f;
+    // Update 28: the fall still starts the Lost screen's clock and tells the
+    // phone, but no longer tells the other kids' watches (no crew things).
     sinceFall_ = 0.0f;
     still_.reset();
     phoneAlert("Your Puck fell!");
@@ -1122,8 +1124,7 @@ void Party::obey(const fx::Command& c, const char* name) {
       break;
     }
     case fx::CommandType::Sync:
-      crew_.setSync(c.number != 0);
-      platform::saveSetting(kSyncKey, c.number != 0 ? 1 : 0);
+      setSync(false);  // update 28: never on a Kids Puck
       break;
     case fx::CommandType::Call:
       crew_.call();

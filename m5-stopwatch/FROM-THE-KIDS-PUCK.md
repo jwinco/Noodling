@@ -22,6 +22,43 @@ since built, measured and fixed things the Party Puck can use. Your job
 is to bring the useful ones over **by copying the Kids Puck's code**, not
 by redesigning them.
 
+## Already done and pushed (don't redo)
+
+On `main` as of 22 December 2026:
+
+- **Party Puck update 59**: Bluetooth replies to the phone are sent whole
+  (`phoneWrite` in `src/platform/device/platform_device_party.cpp`: each
+  piece notified with its own copy, MTU - 3 bytes up to 180, retried every
+  5 ms up to 0.5 s). Changelog, both guides' page 2, `Version.h` and the
+  `CLAUDE-*.md` files are done for it. The next Party Puck update is **60**.
+- **Install pages ask before erasing**: all five install lists have
+  `new_install_prompt_erase: true` (checked live on GitHub Pages). Leave
+  "Erase device" unticked to keep a watch's settings.
+- **Kids Puck update 27** (bedtime routine, clock pages, buttons, code on
+  the clock, faster Valentine's, dim screen lock): Kids Puck only, for
+  reference.
+
+On the work branch `claude/admiring-dijkstra-1d3mux` (not yet on `main`;
+`git fetch origin claude/admiring-dijkstra-1d3mux` and read with `git show
+FETCH_HEAD:<path>`):
+
+- **This prompt** (`m5-stopwatch/FROM-THE-KIDS-PUCK.md`).
+- **Kids Puck update 28: Settings grouped by topic**, the same idea as the
+  layout below, already built and working in the Kids Puck simulator.
+  **Copy its structure** rather than designing one: `SettingItem`,
+  `SettingPage`, the `kPages` table (title, the row's second line, colour,
+  items), `pagesFit()` static_assert, `rowOf()`, and the rewritten
+  `App::fillSettings`, `menuPicked` and `menuBack` (one `kSettings` menu
+  kind with `settingsPage_` saying which page; a row whose item is
+  `kItPage + n` opens page n; hold A goes back to the row you came from),
+  all in `kids-puck/firmware/src/app/App.cpp`, plus `settingsPage_` in
+  `App.h`. The Party Puck has more pages and its own rows (Beat, Gizmoth,
+  Molly's and TAP's), but the mechanism is the same. The Kids Puck's
+  pages are Screen, Sound, Pet, Safety, Battery and power, Connections,
+  Extras, System checks; it deliberately has **no crew page** (the owner
+  doesn't want crew things on the kids' watches), so don't copy that
+  omission: the Party Puck keeps its Crew page.
+
 ## Ground rules
 
 - **Never change anything in `kids-puck/`.** Copy files or functions
@@ -120,12 +157,12 @@ level); add a `MenuKind` per page the same way.
 | Connections | page | Bluetooth, Wi-Fi |
 | Gizmoth | page | Stage, Fill up, New egg (as now) |
 | Extras | page | Easter eggs, Flashlight shortcut, Mistletoe, Spicy dares (every full build: TAP's Seasonal group has Mistletoe and the dares too) |
-| Checks | page | Touch check, Battery test, Speed check, About (with "Last restart" and "Last time: turned off by" from item 3) |
+| System checks | page | Touch check, Battery test, Speed check, About (with "Last restart" and "Last time: turned off by" from item 3) |
 
 Notes for whoever builds it:
 
-- Brightness stays first: it's the one people change at a show. Checks
-  and About go last, as the owner asked for Settings last in update 52.
+- Brightness stays first: it's the one people change at a show. System checks
+  go last, as the owner asked for Settings last in update 52.
 - Each page's first line can say what it's for in a few words, like the
   rows' second lines today.
 - Count each page against the 24-row limit and add a `static_assert` per
@@ -143,13 +180,13 @@ Notes for whoever builds it:
 - Each new item from the table below goes onto its page as written above,
   not onto a new list.
 
-## Checks built in, in every full build (the owner wants these)
+## System checks, built into every full build (the owner wants these)
 
 The owner: "The battery checker, tap calibrator and all of that should be
 built in so they can be run from the party builds. I want them to be
 available options." So in the **B14 friend build, Molly's edition and
 TAP** (not the visualizers build, which has no Settings), they go in the
-**Checks** page of the new Settings layout (next section):
+**System checks** page of the new Settings layout (next section):
 
 - **Touch check**: the Party Puck already has it (Settings, Touch check,
   pattern 132, update 56). Add the built-in starting fix (table item 1),
@@ -280,7 +317,7 @@ Copy from `kids-puck/web/phone/index.html`:
    watch has from the phone, and the page explains an "unknown command"
    as "This watch has an older update ... that cannot do this yet"
    (`watchVer` and `needs` in the Kids Puck page).
-4. **Cards for the checks** (see "Checks built in" below): Speed check,
+4. **Cards for the checks** (see "System checks" below): Speed check,
    Battery test (start it, read the result), Show the touch fix and Undo
    the touch fix. Copy the Kids Puck's cards ("Speed check", "Battery
    test", the touch fix buttons) and their reply handling; the Party Puck
