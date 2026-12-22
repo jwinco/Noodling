@@ -29,6 +29,7 @@ bool sheepAsk = false;     // the routine is done: App opens Sleepy Sheep
 float bubbleU[kBathBubbles] = {-0.9f, -0.45f, 0.0f, 0.5f, 0.95f, -0.65f, 0.25f, 0.75f};
 float bubbleV[kBathBubbles] = {0.35f, 0.15f, 0.3f, 0.12f, 0.38f, -0.25f, -0.4f, -0.15f};
 float bubblePop[kBathBubbles];
+constexpr float kTallBubbleDrop = 0.15f;  // update 29: the taller pets' tub is lower
 float scrubbed = 0.0f;     // brushing done, seconds
 int page = 0;
 float pageT = 0.0f;
@@ -161,11 +162,12 @@ bool DustyPattern::routineTouch(const FrameInfo& frame, float cx, float cy, floa
       float bestD = R * 0.3f;
       for (int i = 0; i < kBathBubbles; ++i) {
         if (bubblePop[i] >= 0.0f) continue;
-        const float d = std::hypot(tx - (bx + bubbleU[i] * rb), ty - (by + bubbleV[i] * rb));
+        const float d = std::hypot(tx - (bx + bubbleU[i] * rb), ty - (by + (bubbleV[i] + (spritePet() ? kTallBubbleDrop : 0.0f)) * rb));
         if (d < bestD) bestD = d, best = i;
       }
       if (best >= 0) {
         bubblePop[best] = actT_;
+        platform::trail("bath pop %d", best);
         sound::play(fx::Sound::Pop, 0.9f + 0.05f * best);
         buzz::play(fx::Buzz::Tap);
       }
@@ -189,7 +191,12 @@ void DustyPattern::drawRoutineFront(M5Canvas& c, float cx, float cy, float R, fl
   switch (actWhich_) {
     case 0: {
       // A tub across its middle: white with a blue rim, water on top.
-      const float tw = rb * 1.35f, top = by + rb * 0.25f, bot = by + rb * 1.05f;
+      // Update 29 (the owner: "the bathtub doesn't cover the pet's feet"):
+      // the pets drawn from pictures stand with their feet at by + 1.4 rb,
+      // so their tub sits lower and deeper than Dusty's.
+      const bool tall = spritePet();
+      const float tw = rb * (tall ? 1.45f : 1.35f), top = by + rb * (tall ? 0.45f : 0.25f),
+                  bot = by + rb * (tall ? 1.55f : 1.3f);
       for (int y = static_cast<int>(top); y < static_cast<int>(bot); ++y) {
         const float k = (y - top) / (bot - top);
         const float half = tw * (1.0f - 0.25f * k * k);
@@ -201,7 +208,7 @@ void DustyPattern::drawRoutineFront(M5Canvas& c, float cx, float cy, float R, fl
       fastdraw::circle(c, bx + tw * 0.7f, bot + rb * 0.04f, rb * 0.07f, fx::hsv565(0.12f, 0.6f, 0.85f));
       for (int i = 0; i < kBathBubbles; ++i) {
         const float bxi = bx + bubbleU[i] * rb + std::sin(t * 1.3f + i) * rb * 0.04f;
-        const float byi = by + bubbleV[i] * rb + std::sin(t * 1.7f + i * 2.0f) * rb * 0.03f;
+        const float byi = by + (bubbleV[i] + (spritePet() ? kTallBubbleDrop : 0.0f)) * rb + std::sin(t * 1.7f + i * 2.0f) * rb * 0.03f;
         if (bubblePop[i] < 0.0f) {
           const float grow = clamp01((t - i * 0.15f) / 0.4f);
           drawBubble(c, bxi, byi, rb * (0.16f + 0.03f * (i % 3)) * grow, 0.5f + 0.06f * i);

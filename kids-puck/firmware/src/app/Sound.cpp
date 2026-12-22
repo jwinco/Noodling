@@ -71,7 +71,12 @@ const Kept* find(fx::Sound s, float pitch, uint32_t seed) {
     return k.ready.load(std::memory_order_acquire) ? &k : nullptr;
   }
   for (int i = 0; i < extraCount; ++i) {
-    if (extra[i].sound == s && extra[i].pitch == key && extra[i].seed == seed) return &extra[i];
+    // Update 29: only once made (it was found half-made before, and played
+    // with no length while the other core was still writing it).
+    if (extra[i].sound == s && extra[i].pitch == key && extra[i].seed == seed &&
+        extra[i].ready.load(std::memory_order_acquire)) {
+      return &extra[i];
+    }
   }
   return nullptr;
 }
@@ -164,6 +169,7 @@ void start(const Request& r) {
     m.most = capacity;
   }
   m.startedMs = platform::millis();
+  platform::trail("make sound %d x%d", static_cast<int>(r.sound), key);
   busyMaking.store(true);
   madeOne.store(false);
   platform::runInBackground(makeInBackground, nullptr);
@@ -212,6 +218,7 @@ void service() {
 
 void play(fx::Sound s, float pitch, uint32_t seed) {
   if (!soundOn) return;
+  platform::trail("sound %d x%d", static_cast<int>(s), pitchKey(pitch));
   if (const Kept* k = find(s, pitch, seed)) {
     queued = false;  // this one is newer than anything waiting
     platform::soundStop();

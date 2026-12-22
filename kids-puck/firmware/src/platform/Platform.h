@@ -144,6 +144,19 @@ int freeInternalKB();
 int freePsramKB();
 const char* resetReason();
 
+// Kids Puck update 29: a trail of the last things the watch did, to find
+// crashes. trail() adds a line (cheap: call it on events, not every frame).
+//   device: kept in memory that survives a crash or watchdog restart, so
+//           lastTrail() is the trail of the run before this start ("" after
+//           a power-on); crashDump() is the crash's task, place and calls
+//           from the flash's crash area, read once at start ("" if none).
+//   sim:    kept in memory; lastTrail() and crashDump() are "" unless
+//           STOPWATCH_CRASH=<text> pretends the last run crashed.
+void trail(const char* format, ...);
+const char* lastTrail();
+const char* trailNow(char* out, size_t size);
+const char* crashDump();
+
 // Memory for something big that lives as long as the app (a pattern, the
 // App itself), kept out of the scarce internal RAM.
 //   device: PSRAM (8 MB), falling back to internal RAM if that fails.

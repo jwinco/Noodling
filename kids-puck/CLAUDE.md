@@ -46,7 +46,7 @@ ideas is fine; copying from it needs the owner's yes; never change it.
 - **Pattern numbers match the Party Puck** (`allPatterns()` in
   `registry.cpp`), so the crew radio means the same on both; numbers not on
   this watch point at Orbits and are in no menu. Keep that when adding:
-  new kid patterns go after 92 (next free: 113).
+  new kid patterns go after 92 (next free: 114).
 - **Bjorn can't read.** Anything he uses needs pictures, colours and sound,
   not words (Dusty's care buttons are an apple, a drop, a note, a moon).
 - Kind, never scary: matching eyes, smiles, no biting, no creepiness.
@@ -783,6 +783,45 @@ Untested on a watch.
   `## Update N - date: title`. Linked from the loading page and the phone
   page.
 
+## Update 29: crash fix, Watch log, turning off, deeper bath
+
+- The owner's watch froze ("Last restart: froze (watchdog)") popping bath
+  bubbles. Likely cause: `platform::soundStop` ended the speaker and
+  restarted the mic, then the next sound ended the mic and began the
+  speaker again, within milliseconds, for every pop. Now `soundStop` only
+  stops; `serviceSpeaker` ends the speaker after `kSpeakerLingerMs` 600 ms
+  of quiet, then restarts the mic. `Sound.cpp`'s `find` ignores extra
+  pitches not made yet. Not proven: read the Watch log after the next one.
+- **Watch log**: `fx/trail.h` (tested, `test_trail`): 24 lines of 36
+  characters with times. `platform::trail(fmt, ...)` adds one (main core
+  only; on events, not every frame); on the watch the trail is
+  `RTC_NOINIT` (survives a crash or watchdog, not a power-off), and
+  `begin()` reads the previous run's (`lastTrail()`) and the core dump's
+  summary (`crashDump()`: task, pc, cause, address, up to 16 calls;
+  the coredump partition, ELF format, erased once read). Decode the
+  addresses with `xtensa-esp32s3-elf-addr2line -e firmware.elf` from a
+  build of the same commit (the log's `ver=`). `App::beginWelcome` saves
+  "crashLog" (`ver=|why=|crashes so far=|dump=|before it:;<trail>`) after a
+  crash, freeze or brownout, counts "crashes". Logged: pattern opens,
+  `sound` and `make sound` (number and pitch x 1000), speaker and mic,
+  `bath pop`, both-button off and each `off:` step, long frames, "ok"
+  every 20 s with free fast RAM. Its buffers are in PSRAM (static ones
+  cost 3.4% of RAM).
+- `WatchLogPattern` (113, `kWatchLogApp`, crew 36): Settings, System
+  checks, Watch log; tap swaps Now and Last crash, drag scrolls.
+- Phone `parent <PIN> log` answers `parental crashlog=<saved>` and
+  `parental trail=<now>|ver=|up=<s>`; `log clear` forgets the crash. Card
+  "Watch log": Show, Download (`kids-puck-log-<date>.txt`), Forget.
+- Simulator: `STOPWATCH_CRASH=<dump text>` pretends the last run crashed
+  (screenshots don't keep settings, so the saved log only shows in a
+  normal run).
+- Turning off: `sleepUntilButton` waits at most 3 s for the buttons to be
+  let go and keeps `ESP_PD_DOMAIN_RTC_PERIPH` on while asleep so the
+  pull-ups hold. Untested on a watch.
+- Bath: sprite pets' tub from by + 0.45 rb to by + 1.55 rb (their feet are
+  at by + 1.4 rb), bubbles 0.15 rb lower (`kTallBubbleDrop`); Dusty's to
+  by + 1.3 rb. `previews/watch-log/update-29-bath-and-watch-log.png`.
+
 ## Install pages ask before erasing (22 December 2026)
 
 With `new_install_prompt_erase: false` ESP Web Tools erases every watch that
@@ -858,3 +897,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-22 | Update 26: reveal sheets (~200 KB, old rug and boxes gone), naming question, sounds on the second core, speed check | 25.8% | 82.9% |
 | 2026-12-22 | Update 27: bedtime routine, clock pages (digital clock, calendar), turns itself off, good morning, code on the clock, faster Valentine's | 25.9% | 82.9% |
 | 2026-12-22 | Update 28: Settings grouped by topic, crew switches kept off, Updates page | 25.9% | 82.9% |
+| 2026-12-22 | Update 29: Watch log (crash trail, core dump summary), speaker stays on between sounds, turning off fixes, deeper bath | 25.9% | 83.0% |

@@ -18,6 +18,7 @@
 #include "os/Looks.h"
 #include "patterns/registry.h"
 #include "patterns/DustyPattern.h"
+#include "patterns/WatchLogPattern.h"
 #include "app/Buzz.h"
 #include "app/Sound.h"
 #include "fx/slow.h"
@@ -93,7 +94,7 @@ enum SettingItem {
   kItBatteryNow, kItSaver, kItFast, kItRadio, kItTurnOff,
   kItBluetooth, kItWifi,
   kItTorch, kItNewYear, kItEggs,
-  kItTouch, kItBatteryTest, kItAbout,
+  kItTouch, kItBatteryTest, kItWatchLog, kItAbout,
   kItPage,  // + a page number: a row that opens that page
 };
 enum SettingPage { kPgTop, kPgScreen, kPgSound, kPgPet, kPgSafety, kPgPower, kPgConnect, kPgExtras, kPgChecks, kPageCount };
@@ -118,7 +119,7 @@ constexpr SettingsPage kPages[kPageCount] = {
      {kItBatteryNow, kItSaver, kItFast, kItRadio, kItTurnOff}, 5},
     {"Connections", "Bluetooth, Wi-Fi", 0.60f, {kItBluetooth, kItWifi}, 2},
     {"Extras", "Flashlight shortcut, New Year, surprises", 0.16f, {kItTorch, kItNewYear, kItEggs}, 3},
-    {"System checks", "Touch check, battery test, about", 0.50f, {kItTouch, kItBatteryTest, kItAbout}, 3},
+    {"System checks", "Touch check, battery test, watch log, about", 0.50f, {kItTouch, kItBatteryTest, kItWatchLog, kItAbout}, 4},
 };
 constexpr bool pagesFit() {
   for (const SettingsPage& p : kPages) {
@@ -258,6 +259,23 @@ void App::beginWelcome() {
   // Update 15: every reason shows (the owner's looping watch showed none,
   // so it was not a crash), plus how the last run ended if it turned off.
   addWelcomeLine(trouble ? warnOrange() : grey(), "Last restart: %s", reason);
+  platform::trail("start: %s", reason);
+#ifndef TOTEM_VISUALIZERS_ONLY
+  // Update 29: after a crash or a freeze, keep what led to it (the trail
+  // of the run before, and the crash area's summary) for the Watch log and
+  // the phone page. Only the newest is kept.
+  const char* dump = platform::crashDump();
+  if (trouble || dump[0] != '\0') {
+    constexpr size_t kLogSize = 2300;
+    static char* log = static_cast<char*>(platform::allocLarge(kLogSize, 1));  // PSRAM, once
+    const int crashes = platform::loadSetting("crashes", 0) + 1;
+    platform::saveSetting("crashes", crashes);
+    if (log != nullptr) std::snprintf(log, kLogSize, "ver=%s|why=%s|crashes so far=%d|dump=%s|before it:;%s", PARTY_PUCK_UPDATE_TEXT,
+                  reason, crashes, dump[0] != '\0' ? dump : "none", platform::lastTrail());
+    if (log != nullptr) platform::saveText(WatchLogPattern::kCrashKey, log);
+    addWelcomeLine(warnOrange(), "Saved: Settings, System checks, Watch log");
+  }
+#endif
 #ifndef TOTEM_VISUALIZERS_ONLY
   const int offBy = platform::loadSetting(kOffByKey, 0);
   if (offBy != 0) {
@@ -369,6 +387,7 @@ void App::selectPattern(size_t index, bool byHand) {
   const auto& patterns = allPatterns();
   if (!ready_ || patterns.empty()) return;
   swipeArmed_ = false;  // update 27: see clockSwipe
+  platform::trail("open %u%s", static_cast<unsigned>(index), byHand ? "" : " (auto)");
 
 #ifndef TOTEM_VISUALIZERS_ONLY
   // Kids Puck: an app the parental controls don't allow doesn't open. While
@@ -677,6 +696,12 @@ void App::fillSettings() {
         break;
       }
       case kItBatteryTest: menu_.setItem(row, "Battery test", "Tap to measure the battery", 0.33f); break;
+      case kItWatchLog: {  // update 29
+        char saved[8];
+        const bool crash = platform::loadText(WatchLogPattern::kCrashKey, saved, sizeof(saved)) && saved[0] != '\0';
+        menu_.setItem(row, "Watch log", crash ? "A crash is saved - tap to read" : "What it did lately, and crashes", 0.08f);
+        break;
+      }
       case kItAbout:
         menu_.setItem(row, "About", "Kids Puck, from the Party Puck and Justin's Stopwatch", 0.83f);
         break;
@@ -809,6 +834,10 @@ void App::menuPicked(int row) {
       case kItBatteryTest:  // update 19: the battery test
         category_ = -1;
         selectPattern(kBatteryTestApp, true);
+        return;
+      case kItWatchLog:  // update 29: the watch log
+        category_ = -1;
+        selectPattern(kWatchLogApp, true);
         return;
       default: break;
     }
@@ -1288,6 +1317,13 @@ void App::update() {
   const uint32_t workAt = platform::micros();  // update 26: fx/slow.h
   const float dt = (now - lastFrameMs_) * 0.001f;
   lastFrameMs_ = now;
+  // Update 29: the watch log. A frame that took long, and every 20 s that
+  // all is well with the free fast memory (a leak shows as it falling).
+  if (dt > 0.5f && frame_ > 0) platform::trail("long frame %u ms", static_cast<unsigned>(dt * 1000.0f));
+  if (now - lastTrailOkMs_ >= 20000) {
+    lastTrailOkMs_ = now;
+    platform::trail("ok, %d KB fast free", platform::freeInternalKB());
+  }
 
   const platform::Input input = platform::pollInput();
   buzz::service();
@@ -1342,6 +1378,7 @@ void App::update() {
     bothFor_ += dt;
     if (bothFor_ >= kOffHold && !offHeld_) {
       offHeld_ = true;
+      platform::trail("both buttons: off when let go");
       buzz::play(fx::Buzz::Long);
       platform::logf("both buttons held: turning off when let go");
     }
@@ -1615,6 +1652,7 @@ void App::update() {
   if (offNow_) {
     offNow_ = offHeld_ = false;
     platform::logf("turning off");
+    platform::trail("turning off (buttons)");
     platform::saveSetting(kOffByKey, 1);
     platform::powerOff();
   }

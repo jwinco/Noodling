@@ -136,6 +136,7 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
+- **Update 29**: the [deeper bath and the Watch log](previews/watch-log/update-29-bath-and-watch-log.png).
 - **Update 28**: the grown-ups' [Settings pages](previews/settings/update-28-settings-pages.gif) (open Screen, back, down to System checks).
 - **Update 27**, with sound: the bedtime routine with [Lady](previews/bedtime/lady-bedtime-routine.mp4),
   [Woodies](previews/bedtime/woodies-bedtime-routine.mp4), [Timber](previews/bedtime/timber-bedtime-routine.mp4),
@@ -426,6 +427,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 26 (22 December 2026) | 25.8% | 82.9% |
 | 27 (22 December 2026) | 25.9% | 82.9% |
 | 28 (22 December 2026) | 25.9% | 82.9% |
+| 29 (22 December 2026) | 25.9% | 83.0% |
 
 ## For builders
 

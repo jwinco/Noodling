@@ -4,6 +4,45 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 29 - 22 December 2026: crash fix, Watch log, turning off, deeper bath
+
+From the owner, trying update 27: "It crashed while testing the bath
+bubble pop", "The puck keeps resetting" (the start screen said "Last
+restart: froze (watchdog)"), "the press and hold of both top buttons isn't
+working to sleep", "the bathtub doesn't cover the pets feet", and "a
+background log running to watch for crashes", "webpage downloadable as
+well as something you can pull up on the watch".
+
+**New**
+- **Watch log.** The watch keeps a running note of its last 24 moves (what
+  opened, each sound, the speaker and microphone switching, bubble pops,
+  turning off, and every 20 s an "ok" with the free memory) in memory a
+  crash can't wipe. After a crash or a freeze, the next start saves that
+  note with the crash's details (which part of the program, and where),
+  and the start screen says "Saved: Settings, System checks, Watch log".
+  - On the watch: Settings, System checks, **Watch log**. Two pages, a tap
+    swaps them: what it is doing now (newest first) and the last crash.
+    Drag to scroll.
+  - On the phone page: a **Watch log** card with Show, **Download** (a text
+    file to send Claude) and "Forget the crash".
+
+**Fixed**
+- **Restarting while popping bath bubbles.** Each new sound turned the
+  speaker off, the microphone on and off again, and the speaker back on,
+  within a few thousandths of a second; popping quickly did that over and
+  over, the likely cause of the freezes. The speaker now stays on between
+  sounds and hands back to the microphone after 0.6 s of quiet. A sound
+  still being made is no longer played half made.
+- **Both top buttons not turning it off.** Before sleeping, the watch
+  waited for both buttons to read "let go" with no time limit; now at
+  most 3 s. While asleep, the buttons' sensing is kept powered so it
+  can't wake straight up again. Each step of turning off goes in the
+  Watch log, so if it still fails the log says where. Untested on a
+  watch.
+- **The bath tub covers the pet's feet.** The pets drawn from pictures
+  (Paws, Lady, Timber, Woodies) get a lower, deeper tub, with the bubbles
+  lower to match; Dusty's tub is deeper too.
+
 ## Update 28 - 22 December 2026: tidier grown-ups' Settings, an Updates page
 
 From the owner: "consider the most logical and organized menu layout and

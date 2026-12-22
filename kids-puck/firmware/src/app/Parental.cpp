@@ -15,6 +15,7 @@
 #include "patterns/PartyInfo.h"
 #include "patterns/registry.h"
 #include "platform/Platform.h"
+#include "patterns/WatchLogPattern.h"
 
 namespace {
 constexpr char kRulesKey[] = "parRules";
@@ -254,6 +255,27 @@ void Parental::obey(char* text, const PartyInfo& info) {
     fx::slowLine(stats, sizeof(stats));
     std::snprintf(line, sizeof(line), "parental speed=%s", stats);
     platform::phoneWrite(line);
+  } else if (std::strcmp(what, "log") == 0) {
+    // Update 29: the watch log for the phone page (Show, Download): the
+    // crash saved at the last start after a crash or freeze, then the
+    // trail of this run. "log clear" forgets the saved crash.
+    if (std::strcmp(word(&p), "clear") == 0) {
+      platform::saveText(WatchLogPattern::kCrashKey, "");
+      platform::phoneWrite("parental crashlog=");
+    } else {
+      constexpr size_t kLine = 2600, kText = 2400;
+      static char* line = static_cast<char*>(platform::allocLarge(kLine, 1));  // PSRAM, kept
+      static char* text = static_cast<char*>(platform::allocLarge(kText, 1));
+      if (line != nullptr && text != nullptr) {
+        if (!platform::loadText(WatchLogPattern::kCrashKey, text, kText)) text[0] = '\0';
+        std::snprintf(line, kLine, "parental crashlog=%s", text);
+        platform::phoneWrite(line);
+        platform::trailNow(text, kText);
+        std::snprintf(line, kLine, "parental trail=%s|ver=%s|up=%u", text, PARTY_PUCK_UPDATE_TEXT,
+                      static_cast<unsigned>(platform::millis() / 1000));
+        platform::phoneWrite(line);
+      }
+    }
   } else if (std::strcmp(what, "autooff") == 0) {
     // Update 27: turn off after this many minutes with nothing happening.
     const char* m = word(&p);

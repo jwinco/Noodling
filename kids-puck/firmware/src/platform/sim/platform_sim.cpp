@@ -16,6 +16,7 @@
 #include <vector>
 
 #include "platform/Platform.h"
+#include "fx/trail.h"
 #include "platform/sim/demo_beat.h"
 #include "platform/sim/sim_caption.h"
 #include "platform/sim/sim_keys.h"
@@ -585,7 +586,45 @@ void delay(uint32_t ms) { lgfx::delay(ms); }
 
 int freeInternalKB() { return -1; }
 int freePsramKB() { return -1; }
-const char* resetReason() { return "power on"; }
+const char* resetReason() {
+  // Update 29: STOPWATCH_CRASH=<text> pretends the last run crashed.
+  return std::getenv("STOPWATCH_CRASH") != nullptr ? "crash" : "power on";
+}
+
+namespace {
+fx::Trail simTrail;
+bool simTrailStarted = false;
+}  // namespace
+
+void trail(const char* format, ...) {
+  if (!simTrailStarted) {
+    fx::trailClear(simTrail, 0);
+    simTrailStarted = true;
+  }
+  char text[fx::kTrailText];
+  va_list args;
+  va_start(args, format);
+  std::vsnprintf(text, sizeof(text), format, args);
+  va_end(args);
+  fx::trailAdd(simTrail, millis(), text);
+}
+
+const char* lastTrail() {
+  const char* crash = std::getenv("STOPWATCH_CRASH");
+  return crash != nullptr ? "1.0 open 112;2.5 sound Pop 950;2.6 speaker on" : "";
+}
+
+const char* trailNow(char* out, size_t size) {
+  if (out == nullptr || size == 0) return out;
+  out[0] = '\0';
+  if (simTrailStarted) fx::trailFormat(simTrail, out, size);
+  return out;
+}
+
+const char* crashDump() {
+  const char* crash = std::getenv("STOPWATCH_CRASH");
+  return crash != nullptr ? crash : "";
+}
 
 void* allocLarge(size_t size, size_t align) {
   return ::operator new(size, std::align_val_t(align < alignof(std::max_align_t) ? alignof(std::max_align_t) : align));

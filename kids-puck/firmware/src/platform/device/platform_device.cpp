@@ -11,6 +11,8 @@
 #include <esp_sleep.h>
 #include <driver/gpio.h>
 #include <driver/rtc_io.h>
+#include <esp_attr.h>
+#include <esp_core_dump.h>
 
 #include <cstdarg>
 #include <cstdio>
@@ -18,6 +20,7 @@
 #include "fx/sample_ring.h"
 #include "platform/Platform.h"
 #include "fx/slow.h"
+#include "fx/trail.h"
 
 namespace {
 
@@ -39,6 +42,13 @@ uint32_t micRate = 16000;
 // sound is over the speaker is shut down and listening starts again.
 bool speakerOn = false;
 bool micPaused = false;
+// Kids Puck update 29: the speaker stays on this long after a sound ends
+// before listening starts again. Before, every new sound stopped the
+// speaker, started the microphone and stopped it again within a few
+// milliseconds, and popping bath bubbles quickly did that over and over;
+// the owner's watch froze and the watchdog restarted it.
+constexpr uint32_t kSpeakerLingerMs = 600;
+uint32_t speakerQuietAt = 0;  // when it last went quiet, 0 while playing
 uint8_t speakerVolume = 160;
 
 // Where settings are kept in the flash's settings area (NVS). M5GFX and
@@ -99,7 +109,13 @@ void readButtonsDirectly() {
 [[noreturn]] void sleepUntilButton() {
   readButtonsDirectly();
   // Wait for both buttons to be let go, or they would wake it at once.
-  while (buttonDown(kWakeA) || buttonDown(kWakeB)) delay(10);
+  // Update 29 (the owner: holding both top buttons didn't turn it off): at
+  // most 3 s, so a button that reads as pressed can't keep it waiting
+  // forever with the screen dark.
+  const uint32_t waitFrom = millis();
+  while ((buttonDown(kWakeA) || buttonDown(kWakeB)) && millis() - waitFrom < 3000) delay(10);
+  platform::trail("off: buttons %d %d after %u ms", buttonDown(kWakeA) ? 1 : 0, buttonDown(kWakeB) ? 1 : 0,
+                  static_cast<unsigned>(millis() - waitFrom));
   delay(80);
   for (gpio_num_t pin : {kWakeA, kWakeB}) {
     rtc_gpio_init(pin);
@@ -107,6 +123,10 @@ void readButtonsDirectly() {
     rtc_gpio_pullup_en(pin);
     rtc_gpio_pulldown_dis(pin);
   }
+  // Update 29: keep the RTC pins powered while asleep, so their pull-ups
+  // hold the buttons high; without it a floating pin can read as a press
+  // and wake the watch at once (a few microamps).
+  esp_sleep_pd_config(ESP_PD_DOMAIN_RTC_PERIPH, ESP_PD_OPTION_ON);
   esp_sleep_enable_ext1_wakeup((1ULL << kWakeA) | (1ULL << kWakeB), ESP_EXT1_WAKEUP_ANY_LOW);
   esp_deep_sleep_start();
   for (;;) {}
@@ -115,6 +135,7 @@ void readButtonsDirectly() {
 }  // namespace
 
 void powerOff() {
+  platform::trail("off: start");
   soundStop();
   M5.Power.setVibration(0);
   M5.Display.setBrightness(0);
@@ -125,11 +146,18 @@ void powerOff() {
   // what can safely go: the light, the speaker and microphone, the motion
   // sensor and the side socket. M5.begin turns them all back on at waking.
   // Untested on a watch: the sleeping current is unmeasured.
+  platform::trail("off: speaker");
   M5.Speaker.end();
+  speakerOn = false;
+  platform::trail("off: mic");
   M5.Mic.end();
+  micOn = false;
+  platform::trail("off: motion");
   M5.Imu.sleep();
+  platform::trail("off: power chip");
   M5.Power.setExtOutput(false);
   M5.Power.M5pm1.setLedEnLevel(false);
+  platform::trail("off: sleeping");
   delay(20);
   sleepUntilButton();
 }
@@ -152,19 +180,32 @@ void begin() {
   // Update 15: the Grove socket's 5 V goes off after start, as on the Party
   // Puck (proven on a watch), not through cfg.output_power during it.
   M5.Power.setExtOutput(false);
+  (void)lastTrail();  // update 29: read the last run's trail and crash before anything adds to it
 }
 
 lgfx::LGFX_Device& display() { return M5.Display; }
 
 void serviceSpeaker() {
-  if (!speakerOn || M5.Speaker.isPlaying()) return;
+  if (!speakerOn) return;
+  if (M5.Speaker.isPlaying()) {
+    speakerQuietAt = 0;
+    return;
+  }
   uint32_t at = M5.millis();
+  if (speakerQuietAt == 0) {
+    speakerQuietAt = at != 0 ? at : 1;
+    return;
+  }
+  if (at - speakerQuietAt < kSpeakerLingerMs) return;
+  speakerQuietAt = 0;
+  platform::trail("speaker off");
   M5.Speaker.end();
   fx::noteSlow(fx::Slow::SpeakerEnd, M5.millis() - at);
   speakerOn = false;
   if (micPaused) {
     micPaused = false;
     at = M5.millis();
+    platform::trail("mic on");
     platform::micStart(micRate);
     fx::noteSlow(fx::Slow::MicStart, M5.millis() - at);
   }
@@ -272,13 +313,16 @@ size_t micRead(int16_t* samples, size_t maxSamples) {
 bool soundPlay(const int16_t* samples, size_t count, uint32_t rate) {
   if (samples == nullptr || count == 0 || speakerVolume == 0) return false;
   if (micOn) {
+    platform::trail("mic off");
     const uint32_t at = M5.millis();
     M5.Mic.end();
     fx::noteSlow(fx::Slow::MicStop, M5.millis() - at);
     micOn = false;
     micPaused = true;
   }
+  speakerQuietAt = 0;
   if (!speakerOn) {
+    platform::trail("speaker on");
     const uint32_t at = M5.millis();
     const bool started = M5.Speaker.begin();
     fx::noteSlow(fx::Slow::SpeakerStart, M5.millis() - at);
@@ -299,9 +343,10 @@ bool soundPlay(const int16_t* samples, size_t count, uint32_t rate) {
 bool soundBusy() { return speakerOn && M5.Speaker.isPlaying(); }
 
 void soundStop() {
+  // Update 29: only stops the sound. The speaker stays on for the next one;
+  // serviceSpeaker() turns it off once it has been quiet a while.
   if (!speakerOn) return;
   M5.Speaker.stop();
-  serviceSpeaker();
 }
 
 void vibrate(uint8_t level) { M5.Power.setVibration(level); }
@@ -373,6 +418,76 @@ void logf(const char* format, ...) {
   vsnprintf(line, sizeof(line), format, args);
   va_end(args);
   M5.Log.printf("%s\n", line);
+}
+
+// Update 29: the trail lives in memory a crash or watchdog restart leaves
+// alone (RTC_NOINIT), so the next start can read what led up to it.
+namespace {
+RTC_NOINIT_ATTR fx::Trail rtcTrail;
+char* previousTrail = nullptr;  // PSRAM (update 29: fast RAM is scarce)
+char* crashText = nullptr;
+constexpr size_t kPreviousSize = 1200, kCrashSize = 320;
+bool trailStarted = false;
+
+void startTrail() {
+  if (trailStarted) return;
+  trailStarted = true;
+  previousTrail = static_cast<char*>(allocLarge(kPreviousSize, 1));
+  crashText = static_cast<char*>(allocLarge(kCrashSize, 1));
+  if (previousTrail == nullptr || crashText == nullptr) return;
+  previousTrail[0] = crashText[0] = '\0';
+  uint32_t boots = 0;
+  if (fx::trailValid(rtcTrail)) {
+    fx::trailFormat(rtcTrail, previousTrail, kPreviousSize);
+    boots = rtcTrail.boots + 1;
+  }
+  fx::trailClear(rtcTrail, boots);
+  // The crash area of the flash (partition "coredump"): which task, where,
+  // and the calls that led there. Erased once read, so it shows once.
+  if (esp_core_dump_image_check() == ESP_OK) {
+    auto* sum = static_cast<esp_core_dump_summary_t*>(heap_caps_malloc(sizeof(esp_core_dump_summary_t), MALLOC_CAP_8BIT));
+    if (sum != nullptr && esp_core_dump_get_summary(sum) == ESP_OK) {
+      int n = std::snprintf(crashText, kCrashSize, "task %s pc %08lx cause %lu addr %08lx calls", sum->exc_task,
+                            static_cast<unsigned long>(sum->exc_pc), static_cast<unsigned long>(sum->ex_info.exc_cause),
+                            static_cast<unsigned long>(sum->ex_info.exc_vaddr));
+      const uint32_t depth = sum->exc_bt_info.depth < 16 ? sum->exc_bt_info.depth : 16;
+      for (uint32_t i = 0; i < depth && n > 0 && n < static_cast<int>(kCrashSize) - 10; ++i) {
+        n += std::snprintf(crashText + n, kCrashSize - n, " %08lx", static_cast<unsigned long>(sum->exc_bt_info.bt[i]));
+      }
+      if (sum->exc_bt_info.corrupted && n > 0 && n < static_cast<int>(kCrashSize) - 12) {
+        std::snprintf(crashText + n, kCrashSize - n, " (cut)");
+      }
+    }
+    heap_caps_free(sum);
+    esp_core_dump_image_erase();
+  }
+}
+}  // namespace
+
+void trail(const char* format, ...) {
+  startTrail();
+  char text[fx::kTrailText];
+  va_list args;
+  va_start(args, format);
+  vsnprintf(text, sizeof(text), format, args);
+  va_end(args);
+  fx::trailAdd(rtcTrail, millis(), text);
+}
+
+const char* lastTrail() {
+  startTrail();
+  return previousTrail != nullptr ? previousTrail : "";
+}
+
+const char* trailNow(char* out, size_t size) {
+  startTrail();
+  fx::trailFormat(rtcTrail, out, size);
+  return out;
+}
+
+const char* crashDump() {
+  startTrail();
+  return crashText != nullptr ? crashText : "";
 }
 
 namespace {
