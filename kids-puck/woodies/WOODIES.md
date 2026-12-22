@@ -20,3 +20,7 @@ Woodies is the family’s black cat. Match his sleek dark coat, pointed upright 
 - [Kitten](poses/sheet-4-kitten.png): expand the box entrance into a peek, paws over the edge, and hop out.
 
 Use these PNGs as concept references for the sprite build. Verify contrast and crop spacing on the watch, especially with closed eyes.
+
+## Relaxed blep
+
+Sometimes Woodies rests with softly half-lidded green eyes and just the tip of his pink tongue protruding. Use the [three-frame expression sheet](poses/sheet-5-relaxed-blep.png) as an occasional quiet idle: relax, let the tongue peek out, then slow-blink while holding the tiny blep. Keep his body still and his eyes natural and sleepy.
