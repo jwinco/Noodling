@@ -422,16 +422,19 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   M5PM1's GPIO3 (`platform::setFastCharge`, `fx/fastcharge.h`) only while
   charging and under 80%, screen capped at 40% meanwhile. Simulator
   `STOPWATCH_BATTERY=<percent>` sets the pretend battery's start.
-- Settings (December 2026) has two pages of its own: **Features** (on/off
-  for crew sync, crew messages, swarm cues, follow the leader, help button, fall alert, lost
-  screen, ear warnings, water reminder, battery saver, flashlight shortcut, lost
-  lock, party mode auto-lock, Easter eggs; the new
-  ones are `Party::setFeature` and `PartyInfo::swarmCues` and friends) and
-  **Show in menu** (`hiddenCats_`, a bit per category; keys in the Menu note above;
-  `homeCats_` maps home rows to categories). The owner wants every feature
-  switchable, in case people dislike one or it glitches: give new features
-  a switch there. Flashlight (51, Tools) forces 100% brightness through
-  `Pattern::wantsFullBrightness()`.
+- Settings (since update 60, copied from the Kids Puck's update 28) is
+  Brightness plus a page per topic: Screen, Sound and beat, Crew, Safety,
+  Battery and power, Connections, Gizmoth, Extras, System checks. It is
+  one table in `App.cpp`, `kPages` (a `SettingItem` per row, `kItPage + n`
+  opens page n, `settingsPage_` says which shows, `pagesFit()` checks each
+  against 24 rows); add a new row as an item on its topic's page, not a
+  new list. The old Features page was full (24 in Molly's edition). **Show
+  in menu** (`hiddenCats_`, a bit per category; keys in the Menu note above;
+  `homeCats_` maps home rows to categories) is on the Screen page. The
+  owner wants every feature switchable, in case people dislike one or it
+  glitches: give new features a switch (`Party::setFeature`, a
+  `PartyInfo` field) on their page. Flashlight (51, Tools) forces 100%
+  brightness through `Pattern::wantsFullBrightness()`.
   A menu holds at most `MenuScreen::kMaxItems` (24) rows: the home menu is
   the Clock, every top-level group and Settings; a folder or group holds
   24 rows too (All Light Shows is a pattern list, not a menu). Update
@@ -748,3 +751,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-19 | Turntable, DJ booth over every show (update 57); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 67.9%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
 | 2026-12-19 | Fast charge switch (update 58); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
 | 2026-12-22 | Phone answers sent whole, from the Kids Puck (update 59); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
+| 2026-12-22 | Settings sorted into pages, from the Kids Puck (update 60); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |

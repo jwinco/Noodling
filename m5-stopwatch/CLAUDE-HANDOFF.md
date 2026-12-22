@@ -10,6 +10,21 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 60: Settings sorted into pages (22 December 2026)
+
+- Settings in `App.cpp` is one table now, `kPages` (from the Kids Puck's
+  update 28): a `SettingItem` per row, a `SettingPage` per page, each page
+  a title, a second line for its row on the top page, a colour and its
+  items ending in `kItEnd`; `kItPage + n` is a row that opens page n.
+  `fillSettings` and `menuPicked` switch on the item, not the row, so a row
+  can move between pages without touching its code. `settingsPage_` (App.h)
+  says which page shows; `rowOf` and `pageOf` find rows; `pagesFit()`
+  checks every page against `MenuScreen::kMaxItems` at compile time.
+  Pages: Brightness, Screen, Sound and beat, Crew, Safety, Battery and
+  power, Connections, Gizmoth, Extras, System checks. MenuKind lost
+  kFeatures, kBeatMenu and kPetMenu. Saved keys and phone commands are
+  unchanged. Worth a look if your Settings list is long too.
+
 ## Update 59: phone answers arrive whole (22 December 2026)
 
 - `platform::phoneWrite` (device) sends each piece with

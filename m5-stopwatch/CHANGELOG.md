@@ -15,6 +15,66 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 60 - 22 December 2026: Settings sorted into pages
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-60/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-60/TAP-Guide.pdf)
+
+The first item from the Kids Puck's list for the Party Puck, which the
+owner said yes to: Settings grouped by topic, copied from the Kids Puck's
+update 28. In every full build (B14, Molly's and TAP); the visualizers
+build has no Settings.
+
+**New**
+- **Settings pages.** Settings is now ten rows: **Brightness**, then a page
+  for each topic:
+  - **Screen**: Theme, Background, Colours (Molly's edition), Clock, Name
+    on clock, Start with, Show in menu
+  - **Sound and beat**: Beat sensitivity, Deep bass mic, Keep time, Pet
+    sounds, Meditation bell (Molly's edition), Ear warnings
+  - **Crew**: Silent, Crew sync, Crew messages, Swarm cues, Follow the
+    leader, DJ booth, Rampage cues (Seasonal cues in TAP), New Year
+    countdown
+  - **Safety**: Help button, Fall alert, Lost screen, Lost lock, Party
+    mode auto-lock, Water reminder
+  - **Battery and power**: Battery, Battery saver, Fast charge, Port
+    power, Turn off
+  - **Connections**: Bluetooth, Wi-Fi
+  - **Gizmoth**: Stage, Fill up, New egg
+  - **Extras**: Easter eggs, Flashlight shortcut, Mistletoe, Spicy dares
+  - **System checks**: Touch check, About
+- Hold A on a page goes back to Settings, on the row you came from.
+- A GIF of a walk through every page:
+  [previews/totem-os/60-settings-pages.gif](previews/totem-os/60-settings-pages.gif).
+
+**Changed**
+- The **Features** page and the separate **Beat** page are gone; their
+  rows are on the pages above. Every switch is saved as before and does
+  the same thing, the phone commands are unchanged, and a watch updated
+  from 59 keeps every setting it had.
+- The **Beat** page's "Sensitivity" row is now called **Beat sensitivity**,
+  since it shares a page with other sound rows.
+- Each page can hold up to 24 rows (the fullest has 8), so new switches
+  have room. Molly's Features page had reached 24, the most a list can
+  show.
+- Both guides: page 2 has update 60 (update 56 moved off it), the cover
+  says update 60, and every "Settings, Features" now names the right page.
+  The Settings pages are pictured (`guide-source/img/settings.png`,
+  `settings-crew.png`, `settings-safety.png`, `settings-sound.png`,
+  `settings-power.png`), and "Settings, every row" is listed by page.
+- README and the friends' guide (FRIENDS.md): the Settings section lists
+  the pages, and each switch says which page it is on.
+- Phone page: the DJ booth and cue cards say the switches are in
+  Settings, Crew.
+
+**Fixed**
+- **Guide: "Settings, every row" ran off the bottom of page 25** (it was
+  cut off after "Start with" since before this update). It has a page of
+  its own now, so the guide is 35 pages (TAP's 33) and the pages after it
+  moved up one.
+
+---
+
 ## Update 59 - 22 December 2026: phone answers arrive whole
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-59/Party-Puck-Guide.pdf)

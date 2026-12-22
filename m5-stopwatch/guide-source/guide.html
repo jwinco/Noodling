@@ -60,20 +60,30 @@ table.tight td, table.tight th { padding: 2px 6px; }
   (github.com/jkbelcher/Stopwatch). Free to install, free to change.</p>
   <p class="sub" style="margin-top:10px;color:#9ff0ff"><b>To turn it off: double-click the power button.</b> Don't hold it:
   holding it makes the green light blink (download mode) and the battery keeps draining.</p>
-  <p class="sub" style="margin-top:10px;color:#ffb6f0">Update 59 · December 2026</p>
+  <p class="sub" style="margin-top:10px;color:#ffb6f0">Update 60 · December 2026</p>
 </div>
 
 <!-- what's new -->
 <div class="page">
-  <h2>What's new in update 59</h2>
+  <h2>What's new in update 60</h2>
   <p class="small">Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder);
   every past copy of this guide and the Windows simulators are on its <b>Releases</b> page.</p>
+  <h3>Update 60: Settings sorted into pages</h3>
+  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
+    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/settings.png" style="width:100%"><div class="cap">Settings</div></div>
+    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/settings-crew.png" style="width:100%"><div class="cap">Settings, Crew</div></div>
+    <p class="small" style="margin:0">Settings had grown into one long list, and the <b>Features</b> page of switches was full.
+    Now Settings is ten rows: <b>Brightness</b> first, then a page for each topic: <b>Screen</b>, <b>Sound and beat</b>,
+    <b>Crew</b>, <b>Safety</b>, <b>Battery and power</b>, <b>Connections</b>, <b>Gizmoth</b>, <b>Extras</b> and
+    <b>System checks</b>. Each switch moved to its topic's page; nothing about the switches changed, and your watch keeps
+    every setting it had. Hold A to go back from a page.</p>
+  </div>
   <h3>Update 59: the phone page hears the whole answer</h3>
   <p class="small" style="margin:0 0 4px">Long answers from the watch to the phone page (the status, the crew, Settings
   lists) could arrive with pieces missing, or not at all. Each piece is now sent as soon as it is made, in pieces as big
   as your phone allows. Nothing to change on your side: install the update and connect as before.</p>
   <h3>Update 58: Fast charge</h3>
-  <p class="small" style="margin:0 0 4px"><b>Fast charge</b>, in Settings, Features (off unless you turn it on): while the
+  <p class="small" style="margin:0 0 4px"><b>Fast charge</b>, in Settings, Battery and power (off unless you turn it on): while the
   watch is plugged in and under 80%, it charges at 425 mA, more than twice the normal 185 mA, so a top-up before you go
   out takes about half as long. Above 80% it slows back down, and the screen dims while it fast charges, both to keep the
   battery cool. Charging every night? Leave it off: the normal rate is gentlest on the battery.</p>
@@ -87,18 +97,6 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <b>The DJ booth</b> card on the phone page now opens Turntable, all nine of Celeste's piggy shows and fourteen party
     picks (Snow Globe Rave, Ho Ho Ho's, Leg Lamp, Mirror Ball, Devin's Fun Meter and more), and <b>DROP</b>, <b>Strobe</b>,
     <b>Breakdown</b> and the colours now work on <b>every</b> show, not only the DJ shows.</p>
-  </div>
-  <h3>Update 56: your name on the clock, easier taps, ear guard at 98</h3>
-  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/clockname.png" style="width:100%"><div class="cap">Your name</div></div>
-    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/touchcheck.png" style="width:100%"><div class="cap">Touch check</div></div>
-    <p class="small" style="margin:0"><b>Your watch's name on the clock</b>, under the battery, so you can tell whose is whose
-    ("Puck Justin"). It is the name the phone page lists; until you set one it shows a code like "Puck 3F7A". Turn it off
-    in Settings, Features, <b>Name on clock</b>. <b>Easier taps</b>, near the bottom edge most of all: a wobble or a slow
-    press still counts, and Gizmoth's care buttons can be hit from further away. <b>Settings, Touch check</b>: tap five
-    dots and the watch fixes where its taps land, then try it on four bubbles (<b>undo</b> puts it back).
-    <b>Ear Guard</b> now starts at 98, which matched a phone's sound meter, and <b>Ear warnings</b> can be turned on in
-    Settings, Features.</p>
   </div>
   <div class="foot"><span>Party Puck</span><span>2</span></div>
 </div>
@@ -130,7 +128,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <div><b>Tools and wellness.</b> Set times, a drink tally, timers, a flashlight, guided breathing and an ear guard.</div>
     <div><b>Phone remote.</b> A web page that connects over Bluetooth, with North Pole Control for the DJ booth.</div>
   </div>
-  <p class="small" style="margin:6px 0">Every feature can be switched off in Settings, Features, and any menu group hidden.</p>
+  <p class="small" style="margin:6px 0">Every feature can be switched off on its page in Settings, and any menu group hidden.</p>
   <div class="box"><b>Honest status:</b> everything here runs in the simulator and passes over 300 automatic tests, and since
   December 2026 it runs on a real watch. Still being tried: the crew radio between watches, the beat detector in a
   loud club, battery life, the radio range in a crowd, and the fall and bounce sensors.</div>
@@ -179,14 +177,14 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="pfeat xs"><img class="watch" src="img/rampage/mistletoe.png"><div><h3>Mistletoe</h3>
     Open it and hold it up. When someone in the crew also has Mistletoe open and comes right up close, it drops on both
     screens with floating hearts: "You and Molly. Kiss, hug or high five: your call. Ask first." Tap to wave it off with them
-    for two minutes. Can be switched off: Settings, Features, <b>Mistletoe</b>.</div></div>
+    for two minutes. Can be switched off: Settings, Extras, <b>Mistletoe</b>.</div></div>
   <div class="pfeat xs"><img class="watch" src="img/rampage/meter.png"><div><h3>Naughty-o-meter</h3>
     Dance harder, get naughtier: the dial climbs from Angelic through Nice, Mischievous and Naughty to Krampus-level as
     you move and the music hits. Tap and Santa judges you.</div></div>
   <div class="pfeat xs"><img class="watch" src="img/rampage/dares.png"><div><h3>Naughty Dares</h3>
     Shake or tap for a dare: 16 bar-friendly ones and 16 spicy ones (marked SPICY). <b>Hold</b> the screen for Secret
     Santa roulette: it spins through everyone in the crew tonight and picks who chooses the next dare. Turn off
-    Settings, Features, <b>Spicy dares</b> for the mild deck only.</div></div>
+    Settings, Extras, <b>Spicy dares</b> for the mild deck only.</div></div>
   <div class="pfeat xs"><img class="watch" src="img/rampage/coal.png"><div><h3>Lump of Coal</h3>
     Hot Potato with Krampus's coal: tap START, then tap or shake to throw it to a friend in range. Nobody knows when it goes
     off. Whoever's holding it is NAUGHTY: they buy a round or take a dare.</div></div>
@@ -197,7 +195,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
 <div class="page">
   <h2>North Pole Control: the Rampage cues</h2>
   <p>Tap a cue on <b>North Pole</b> (or on the phone page) and every crew Puck in range does it at the same moment, over
-  whatever it is showing. Friends need <b>Rampage cues</b> on in Settings, Features, and Silent off.</p>
+  whatever it is showing. Friends need <b>Rampage cues</b> on in Settings, Crew, and Silent off.</p>
   <div class="grid3" style="width:5.2in;margin:0 auto">
     <div><img class="watch" src="img/rampage/cue7.png"><div class="cap"><b>Ho Ho Ho</b>: three big HOs, flashing red together</div></div>
     <div><img class="watch" src="img/rampage/cue8.png"><div class="cap"><b>Snowstorm</b>: a white strobe and a blizzard for the drop</div></div>
@@ -340,9 +338,12 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td><b>Settings</b></td><td>Always the last row</td></tr>
   </table>
   <h3>Settings</h3>
-  <p class="small">Brightness, <b>Beat</b> (how easily the lights hit the kick), dark or light theme, <b>Background</b> (a colour behind the clock and menus), Silent (no pop-ups or cues), Bluetooth, Wi-Fi, 12 or 24 hour clock,
-  start on the clock or the last app, <b>Features</b> (an on/off switch for each feature), <b>Show in menu</b> (hide groups),
-  <b>Gizmoth</b> (its stage, fill up, a new egg), <b>Touch check</b> (tap five dots to fix where taps land), battery level, About and <b>Turn off</b>.</p>
+  <p class="small"><b>Brightness</b> first, then a page for each topic: <b>Screen</b> (theme, background, clock, name on clock,
+  start with, show in menu), <b>Sound and beat</b> (how easily the lights hit the kick, pet sounds, ear warnings),
+  <b>Crew</b> (Silent and the crew switches), <b>Safety</b> (help, falls, lost, lock, water), <b>Battery and power</b>
+  (battery, saver, fast charge, port power, <b>Turn off</b>), <b>Connections</b> (Bluetooth, Wi-Fi), <b>Gizmoth</b>,
+  <b>Extras</b> (Easter eggs, flashlight shortcut, mistletoe, dares) and <b>System checks</b> (Touch check, About).
+  Every row is listed under <b>Settings, every row</b>, further on.</p>
   <div class="foot"><span>Party Puck</span><span>10</span></div>
 </div>
 
@@ -463,39 +464,39 @@ table.tight td, table.tight th { padding: 2px 6px; }
 <!-- features + flashlight -->
 <div class="page">
   <h2>Turn things off, and the Flashlight</h2>
-  <p>Don't like something, or it's acting up? Every feature has its own switch. Open <b>Settings</b> (at the bottom of the
-  menu), then <b>Features</b>, and tap a row to switch it off or on. <b>Show in menu</b> hides whole groups you don't use.
+  <p>Don't like something? Every feature has a switch on its topic's page: open <b>Settings</b>, then the page
+  (<b>Crew</b>, <b>Safety</b>, ...), and tap a row. <b>Show in menu</b> hides whole groups you don't use.
   Everything is remembered when the watch turns off.</p>
   <div class="grid4" style="margin:8px 0 12px">
-    <div><img class="watch" src="img/features.png"><div class="cap">Settings, Features</div></div>
-    <div><img class="watch" src="img/features2.png"><div class="cap">...further down</div></div>
+    <div><img class="watch" src="img/settings-crew.png"><div class="cap">Settings, Crew</div></div>
+    <div><img class="watch" src="img/settings-safety.png"><div class="cap">Settings, Safety</div></div>
     <div><img class="watch" src="img/flashlight.png"><div class="cap">Flashlight</div></div>
     <div><img class="watch" src="img/redlight.png"><div class="cap">Tap for red</div></div>
   </div>
   <table class="tight">
-    <tr><th style="width:24%">Feature</th><th>What switching it off does</th></tr>
-    <tr><td>Crew sync</td><td>Your lights stop changing with the crew's</td></tr>
-    <tr><td>Crew messages</td><td>The crew only reaches you inside the crew apps. Saves battery</td></tr>
-    <tr><td>Swarm cues</td><td>Friends' cues stop playing on your watch (you can still send them)</td></tr>
-    <tr><td>Follow the leader</td><td>Your watch no longer copies a crew leader (you can still lead)</td></tr>
-    <tr><td>Help button</td><td>Holding A and B does nothing</td></tr>
-    <tr><td>Fall alert</td><td>A drop no longer tells the crew or your phone</td></tr>
-    <tr><td>Lost screen</td><td>If Lost no longer comes up by itself after a fall (the app still works)</td></tr>
-    <tr><td>Ear warnings</td><td>No "earplugs?" warnings</td></tr>
-    <tr><td>Water reminder</td><td>No hourly nudge to drink water</td></tr>
-    <tr><td>Battery saver</td><td>The screen no longer dims below 20% battery</td></tr>
-    <tr><td>Fast charge</td><td>(Off to start.) On, charges at 425 mA (normal 185) while plugged in and under 80%, with the screen dimmed</td></tr>
-    <tr><td>Flashlight shortcut</td><td>Holding A on the clock opens the menu, not the Flashlight</td></tr>
-    <tr><td>Lost lock</td><td>Lost mode no longer locks the watch, even with a code set</td></tr>
-    <tr><td>Party mode auto-lock</td><td>(Off to start.) Locks after lying still with no phone</td></tr>
-    <tr><td>Rampage cues</td><td>Friends' Santa Rampage cues and the "Sleigh leaves in 10" pop-ups stop playing on your watch</td></tr>
-    <tr><td>Mistletoe</td><td>Mistletoe never drops on your watch</td></tr>
-    <tr><td>Spicy dares</td><td>Naughty Dares deals only the mild deck</td></tr>
-    <tr><td>New Year countdown</td><td>Midnight no longer takes over your screen</td></tr>
-    <tr><td>Pet sounds</td><td>Gizmoth stops chirping</td></tr>
-    <tr><td>Port power</td><td>(Off to start.) On powers the accessory port on the side for an add-on; uses battery</td></tr>
-    <tr><td>DJ booth</td><td>On: the DJ's phone can switch your Puck to a show and steer it (DROP, strobe, colours). Off: it can't</td></tr>
-    <tr><td>Easter eggs</td><td>No secret code, fortunes, upside-down clock, 11:11, 14:14, burn night, hot dogs</td></tr>
+    <tr><th style="width:24%">Switch</th><th>What switching it off does (its page in Settings)</th></tr>
+    <tr><td>Crew sync</td><td>Your lights stop changing with the crew's (Crew)</td></tr>
+    <tr><td>Crew messages</td><td>The crew only reaches you inside the crew apps. Saves battery (Crew)</td></tr>
+    <tr><td>Swarm cues</td><td>Friends' cues stop playing on your watch (you can still send them) (Crew)</td></tr>
+    <tr><td>Follow the leader</td><td>Your watch no longer copies a crew leader (you can still lead) (Crew)</td></tr>
+    <tr><td>Help button</td><td>Holding A and B does nothing (Safety)</td></tr>
+    <tr><td>Fall alert</td><td>A drop no longer tells the crew or your phone (Safety)</td></tr>
+    <tr><td>Lost screen</td><td>If Lost no longer comes up by itself after a fall (the app still works) (Safety)</td></tr>
+    <tr><td>Ear warnings</td><td>No "earplugs?" warnings (Sound and beat)</td></tr>
+    <tr><td>Water reminder</td><td>No hourly nudge to drink water (Safety)</td></tr>
+    <tr><td>Battery saver</td><td>The screen no longer dims below 20% battery (Battery and power)</td></tr>
+    <tr><td>Fast charge</td><td>(Off to start.) On, 425 mA charging under 80%, screen dimmed (Battery and power)</td></tr>
+    <tr><td>Flashlight shortcut</td><td>Holding A on the clock opens the menu, not the Flashlight (Extras)</td></tr>
+    <tr><td>Lost lock</td><td>Lost mode no longer locks the watch, even with a code set (Safety)</td></tr>
+    <tr><td>Party mode auto-lock</td><td>(Off to start.) Locks after lying still with no phone (Safety)</td></tr>
+    <tr><td>Rampage cues</td><td>Friends' Rampage cues and "Sleigh leaves in 10" stop playing (Crew)</td></tr>
+    <tr><td>Mistletoe</td><td>Mistletoe never drops on your watch (Extras)</td></tr>
+    <tr><td>Spicy dares</td><td>Naughty Dares deals only the mild deck (Extras)</td></tr>
+    <tr><td>New Year countdown</td><td>Midnight no longer takes over your screen (Crew)</td></tr>
+    <tr><td>Pet sounds</td><td>Gizmoth stops chirping (Sound and beat)</td></tr>
+    <tr><td>Port power</td><td>(Off to start.) On powers the side port for an add-on (Battery and power)</td></tr>
+    <tr><td>DJ booth</td><td>The DJ's phone can no longer switch or steer your show (Crew)</td></tr>
+    <tr><td>Easter eggs</td><td>No secret code, fortunes, upside-down clock, 11:11, 14:14, burn night, hot dogs (Extras)</td></tr>
   </table>
   <h3>Flashlight</h3>
   <p>In <b>Tools</b>, or <b>hold A on the clock</b>. The whole screen white at full brightness, whatever your brightness setting. Tap for red, which
@@ -512,10 +513,10 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="feat"><img class="watch" src="img/fell.png"><div><h3>Fall alert</h3>
     If the watch drops (a moment of falling, a knock, then lying still), your crew's watches and your phone page are told.
     After a minute lying still, the If Lost screen comes up by itself, and locks if you chose a code (next page). <b>Find my watch</b> on the phone page, or SHOUT on a
-    friend's Find, makes it strobe. You can switch the fall alert or the lost screen off in Settings, Features.</div></div>
+    friend's Find, makes it strobe. You can switch the fall alert or the lost screen off in Settings, Safety.</div></div>
   <div class="feat"><img class="watch" src="img/ears.png"><div><h3>Ear Guard</h3>
     How loud it is and how much of tonight's safe sound dose you've used. It starts set to read like a phone's sound
-    meter; turn on Ear warnings in Settings, Features and it warns "earplugs?" over any show.</div></div>
+    meter; turn on Ear warnings in Settings, Sound and beat and it warns "earplugs?" over any show.</div></div>
   <div class="feat"><img class="watch" src="img/tally.png"><div><h3>Tally</h3>
     Water, drinks, gifts given and gifts got. Tap to add, hold to take one off. Haven't logged water in an hour? It reminds you.</div></div>
   <div class="feat"><img class="watch" src="img/breathe.png"><div><h3>Breathe and Meditate</h3>
@@ -552,10 +553,10 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <li>Holding A and B to call for help still works while locked.</li>
   </ul>
   <h3>3. Party mode (optional)</h3>
-  <div class="feat" style="grid-template-columns:1.1in 1fr;margin-bottom:6px"><img class="watch" src="img/lock-features.png"><div style="font-size:9.5pt">
+  <div class="feat" style="grid-template-columns:1.1in 1fr;margin-bottom:6px"><img class="watch" src="img/settings-safety.png"><div style="font-size:9.5pt">
     Also lock if it is left lying still for a while with no phone connected, even without a fall: on the phone page's
     <b>Lost lock</b> section pick 15, 30, 60 or 120 minutes. The screen then says <b>Lost?</b>. Leave it off at home, where
-    the watch sits on a desk. Both switches are in <b>Settings, Features</b>: <b>Lost lock</b> (on unless you switch it off)
+    the watch sits on a desk. Both switches are in <b>Settings, Safety</b>: <b>Lost lock</b> (on unless you switch it off)
     and <b>Party mode auto-lock</b> (off until you choose a time).</div></div>
   <div class="foot"><span>Party Puck</span><span>17</span></div>
 </div>
@@ -691,7 +692,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     Colour and every screen glows it for a few seconds.
     <p>Below the cues, one button for each Swarm app opens it on your watch: Follow the Leader, Fireflies, Heartbeat,
     Mood Ring, Constellation and Hot Potato.</p>
-    <p>Friends need <b>Crew messages</b> or <b>Crew sync</b> on in Settings, Features, plus <b>Swarm cues</b>, and Silent off.</p>
+    <p>Friends need <b>Crew messages</b> or <b>Crew sync</b> on in Settings, Crew, plus <b>Swarm cues</b>, and Silent off.</p>
   </div></div>
   <div class="pfeat"><img class="phone" src="phone/card05.png"><div>
     <h3>Flashlight</h3>
@@ -775,29 +776,28 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td><b>Boise</b></td><td><b>Boise Arrivals</b> (in Tools): an arrivals board that follows a friend's flight live · <b>Gate B14</b> (in Just for Fun): a plane lands, then the gate becomes the party</td></tr>
     <tr><td><b>Settings</b></td><td>Always last (every row below)</td></tr>
   </table>
-  <h3>Settings, every row</h3>
-  <table class="tight">
-    <tr><th style="width:19%">Row</th><th>What it does</th></tr>
-    <tr><td>Brightness</td><td>Screen brightness (hold B anywhere for the same)</td></tr>
-    <tr><td>Beat</td><td>Sensitivity 1 to 5 (3 is normal), Deep bass mic, Keep time</td></tr>
-    <tr><td>Background</td><td>Black, Midnight, Plum, Teal, Wine or Forest behind the clock and menus</td></tr>
-    <tr><td>Theme</td><td>Dark or Light menus</td></tr>
-    <tr><td>Silent</td><td>On: crew calls, messages and swarm cues don't pop up</td></tr>
-    <tr><td>Bluetooth</td><td>Lets the phone remote connect; shows the name your phone lists</td></tr>
-    <tr><td>Wi-Fi</td><td>Allows Wi-Fi (only Boise Arrivals uses it)</td></tr>
-    <tr><td>Clock</td><td>12-hour or 24-hour</td></tr>
-    <tr><td>Start with</td><td>Turn on to the Clock, or to the last app you used</td></tr>
-    <tr><td>Features</td><td>On/off for crew sync, crew messages, swarm cues, follow the leader, help button, fall alert,
-      lost screen, ear warnings, water reminder, battery saver, flashlight shortcut, lost lock, party mode auto-lock,
-      Rampage cues, mistletoe, spicy dares, New Year countdown, pet sounds, port power, DJ booth, name on clock, Easter eggs</td></tr>
-    <tr><td>Touch check</td><td>Tap five dots and the watch fixes where its taps land; try it on four bubbles, again or undo</td></tr>
-    <tr><td>Show in menu</td><td>Hide or show each menu group, or the whole Light Shows folder; hidden groups leave All Light Shows too</td></tr>
-    <tr><td>Battery</td><td>Battery level, how long since it came off the charger, and while charging how long the last full run lasted</td></tr>
-    <tr><td>Gizmoth</td><td>Its stage (tap for the next), fill up all its needs, or a new egg (tap twice)</td></tr>
-    <tr><td>About</td><td>Party Puck, on Justin Belcher's Stopwatch</td></tr>
-    <tr><td>Turn off</td><td>Tap twice to turn the watch off (or double-click the power button)</td></tr>
-  </table>
   <div class="foot"><span>Party Puck</span><span>25</span></div>
+</div>
+
+<!-- settings, every row (update 60: its own page; it ran off page 25) -->
+<div class="page">
+  <h2>Settings, every row</h2>
+  <p class="small">Settings is at the bottom of the menu: Brightness, then a page for each topic. Tap a page to open it,
+  tap a row to change it, hold A to go back.</p>
+  <table class="tight">
+    <tr><th style="width:19%">Page</th><th>Its rows</th></tr>
+    <tr><td>Brightness</td><td>Screen brightness (hold B anywhere for the same)</td></tr>
+    <tr><td>Screen</td><td>Theme · Background · Clock (12 or 24 hour) · Name on clock · Start with · Show in menu (hide groups)</td></tr>
+    <tr><td>Sound and beat</td><td>Beat sensitivity 1 to 5 (3 is normal) · Deep bass mic · Keep time · Pet sounds · Ear warnings</td></tr>
+    <tr><td>Crew</td><td>Silent (no pop-ups or cues) · crew sync · crew messages · swarm cues · follow the leader · DJ booth · Rampage cues · New Year</td></tr>
+    <tr><td>Safety</td><td>Help button · fall alert · lost screen · lost lock · party mode auto-lock · water reminder</td></tr>
+    <tr><td>Battery and power</td><td>Battery (level, and how long each run lasts) · saver · fast charge · port power · Turn off (tap twice)</td></tr>
+    <tr><td>Connections</td><td>Bluetooth (shows the name your phone lists) · Wi-Fi (only Boise Arrivals uses it)</td></tr>
+    <tr><td>Gizmoth</td><td>Its stage (tap for the next), fill up all its needs, or a new egg (tap twice)</td></tr>
+    <tr><td>Extras</td><td>Easter eggs · flashlight shortcut · mistletoe · spicy dares</td></tr>
+    <tr><td>System checks</td><td>Touch check (tap five dots to fix where taps land) · About</td></tr>
+  </table>
+  <div class="foot"><span>Party Puck</span><span>26</span></div>
 </div>
 
 <!-- everything at a glance: buttons, automatic things, phone -->
@@ -845,7 +845,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Boise flight</td><td>Flight number, start following, hotspot Wi-Fi details</td></tr>
     <tr><td>Ear guard</td><td>Check it against a phone sound meter (starts at 98)</td></tr>
   </table>
-  <div class="foot"><span>Party Puck</span><span>26</span></div>
+  <div class="foot"><span>Party Puck</span><span>27</span></div>
 </div>
 
 <div class="page">
@@ -885,7 +885,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <div class="box"><b>Credits:</b> Party Puck is built on <b>Justin Belcher's</b> Stopwatch firmware, which did the hard
   parts: the app, the simulator, the original nine patterns, Tumble's physics and Marble Maze. Breathe and Meditate
   were made for Molly; her own shows are in her edition. Flight positions come from adsb.lol, a free community feed. Open source under the MIT licence.</div>
-  <div class="foot"><span>Party Puck</span><span>27</span></div>
+  <div class="foot"><span>Party Puck</span><span>28</span></div>
 </div>
 <!-- appendix: the renderings, full size -->
 <div class="page">
@@ -895,7 +895,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   the simulator.</p>
   <img src="../hardware/renders/party-puck-hero.png" style="width:100%;height:6.9in;object-fit:contain;border-radius:10px;background:#f3f0f7">
   <p class="cap" style="font-size:10pt;margin-top:6px">The Party Puck: the watch on Justin's printed backer, showing Warp Tunnel.</p>
-  <div class="foot"><span>Party Puck</span><span>28</span></div>
+  <div class="foot"><span>Party Puck</span><span>29</span></div>
 </div>
 
 <div class="page">
@@ -904,21 +904,21 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <p class="cap" style="font-size:10pt;margin-top:6px">From behind: Justin's backer, its two screws sitting down in their holes.</p>
   <img src="../hardware/renders/party-puck-side.png" style="width:100%;height:3.6in;object-fit:contain;border-radius:10px;background:#f3f0f7">
   <p class="cap" style="font-size:10pt;margin-top:6px">Side on: the backer adds 5 mm under the watch, clear of the buttons and the USB-C port.</p>
-  <div class="foot"><span>Party Puck</span><span>29</span></div>
+  <div class="foot"><span>Party Puck</span><span>30</span></div>
 </div>
 
 <div class="page">
   <h2>Appendix: how it goes together</h2>
   <img src="../hardware/renders/party-puck-exploded.png" style="width:100%;height:8.2in;object-fit:contain;border-radius:10px;background:#f3f0f7">
   <p class="cap" style="font-size:10pt;margin-top:6px">Top to bottom: the StopWatch; a 1.26 inch magnet, which sits in the backer's pocket; Justin's printed backer; the two longer screws; your shirt or jacket; the second magnet, inside the clothing.</p>
-  <div class="foot"><span>Party Puck</span><span>30</span></div>
+  <div class="foot"><span>Party Puck</span><span>31</span></div>
 </div>
 
 <div class="page">
   <h2>Appendix: worn</h2>
   <img src="../hardware/renders/party-puck-worn.jpg" style="width:100%;height:8.2in;object-fit:contain;border-radius:10px;background:#f3f0f7">
   <p class="cap" style="font-size:10pt;margin-top:6px">On a denim jacket, showing Gate B14.</p>
-  <div class="foot"><span>Party Puck</span><span>31</span></div>
+  <div class="foot"><span>Party Puck</span><span>32</span></div>
 </div>
 
 <div class="page">
@@ -927,14 +927,14 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <p class="cap" style="font-size:10pt;margin-top:6px">Justin's backer from outside (left) and from the side against the watch, with the magnet's pocket (right).</p>
   <img src="../hardware/renders/party-puck-crew.png" style="width:100%;height:3.6in;object-fit:contain;border-radius:10px;background:#f3f0f7">
   <p class="cap" style="font-size:10pt;margin-top:6px">A crew of five, each backer printed in a different colour.</p>
-  <div class="foot"><span>Party Puck</span><span>32</span></div>
+  <div class="foot"><span>Party Puck</span><span>33</span></div>
 </div>
 
 <div class="page">
   <h2>Appendix: turning round</h2>
   <img src="../hardware/renders/party-puck-turning.jpg" style="width:100%;height:8.2in;object-fit:contain;border-radius:10px;background:#f3f0f7">
   <p class="cap" style="font-size:10pt;margin-top:6px">Eight steps of the spinning animation (the moving version is party-puck-spin.gif in the hardware folder on GitHub).</p>
-  <div class="foot"><span>Party Puck</span><span>33</span></div>
+  <div class="foot"><span>Party Puck</span><span>34</span></div>
 </div>
 
 <div class="page">
@@ -958,7 +958,7 @@ table.tight td, table.tight th { padding: 2px 6px; }
   </table>
   <p class="small">The same list, as links you can tap, is in the hardware folder's README on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch/hardware).</p>
-  <div class="foot"><span>Party Puck</span><span>34</span></div>
+  <div class="foot"><span>Party Puck</span><span>35</span></div>
 </div>
 
 </body></html>

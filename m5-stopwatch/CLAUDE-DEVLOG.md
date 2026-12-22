@@ -3,6 +3,19 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-22 (update 60)
+- Molly's Features page had 24 switches, `MenuScreen::kMaxItems`: no room
+  for another. The Kids Puck had already grouped its Settings by topic
+  (its update 28, prompt `FROM-THE-KIDS-PUCK.md` on its work branch), so
+  its table was copied: rows are items, not positions, which made the move
+  a matter of listing them per page.
+- `STOPWATCH_PRESS` holds last 0.9 s; a short press that starts while a
+  hold is still down counts as both buttons. Space presses at least a
+  second after a hold when scripting menu walks (4 s per page worked:
+  B, HB at +0.6, HA at +2.6).
+- The page lines on the top Settings page fit at about 30 characters in
+  the side rows; longer ones are cut at the screen's edge.
+
 ## 2026-12-22 (website: Updates page)
 - The owner asked for the update notes Justin suggested as a web page.
   `tools/make-updates-page.py` turns CHANGELOG.md into
