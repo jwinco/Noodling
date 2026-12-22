@@ -4,6 +4,21 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 24 - 22 December 2026: the phone page hears the watch
+
+From the owner: the phone page showed the battery test and touch cards, but
+said "No answer from the watch".
+
+**Fixed**
+- The watch's answers to the phone page were mostly lost on the way. It
+  sent each answer in small pieces one after another, but the Bluetooth
+  part only sent them a moment later, by which time newer pieces had
+  replaced older ones, so the phone got scraps. Now every piece is sent
+  with its own copy, in bigger pieces where the phone allows, and waits
+  for room when the Bluetooth part is busy. This affects every card:
+  Today, the pet, screen time, the touch fix, the battery test, birthdays
+  and countdowns.
+
 ## Update 23 - 22 December 2026: Holidays, Countdown, birthdays; the clock says the time as people do
 
 From the owner: "have things for each holiday. Big ones for kids ... Have a

@@ -627,6 +627,18 @@ When the owner sends one from a real watch, put it in `kBaseline`
   Grandma;parent 1 count add 2027-01-06 school First day"`.
 - Untested on a watch. Flash 81.6%.
 
+## Update 24: phone replies arrive
+
+`platform::phoneWrite` (device) sent each 20-byte piece with
+`uartTx->setValue()` then `notify()`; with no value, NimBLE's `notify()`
+only marks the characteristic changed (`ble_gatts_chr_updated`) and the
+host task sends the value later, so a burst of pieces collapsed into a
+few: the owner's "No answer from the watch". Now `notify(data, n,
+handle)` (its own mbuf, sent at once), pieces of MTU - 3 up to 180 bytes,
+retried every 5 ms up to 0.5 s when the 12 mbufs are full. The Party Puck
+(`m5-stopwatch/`) has the same old code: offer the owner the fix there.
+Untested on a watch.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -689,3 +701,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-22 | Update 21: Timber (30 poses, ~1 MB), stylized Lady (10 poses, ~0.3 MB), woof, ruff, howl | 25.9% | 82.8% |
 | 2026-12-22 | Update 22: Woodies (31 poses, ~1 MB), Paws packed (-0.5 MB), backgrounds trimmed, one of each pet | 25.7% | 81.2% |
 | 2026-12-22 | Update 23: Holidays and Countdown apps, birthdays and countdown dates, spoken time, battery moved | 25.7% | 81.6% |
+| 2026-12-22 | Update 24: phone page replies sent whole | 25.7% | 81.6% |
