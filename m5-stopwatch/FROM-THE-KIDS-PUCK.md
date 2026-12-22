@@ -47,6 +47,51 @@ by redesigning them.
 - `diff -r kids-puck/firmware/<path> m5-stopwatch/firmware/<path>` shows
   what changed in a shared file since the copy; most files still line up.
 
+## The Party Puck's look comes first
+
+The owner: the Party Puck is worn pinned on, "continuously showing whatever
+screen you put it on as like a living accessory", so it must be smooth
+but never "tiling out or slowing down or looking off". The Kids Puck is
+a toy looked at up close for a few seconds at a time; the Party Puck is
+jewellery that runs all night. Speed-ups that were fine on the Kids Puck
+can be wrong here. So:
+
+- **A speed-up that changes the look is not a speed-up.** For every
+  change to a light show, record the same seconds before and after
+  (`tools/record-gif.sh` at full size, plus a full-size still from
+  `tools/shot.sh` of a busy frame) and compare them side by side. Any
+  visible blocks, steps, banding, flicker, colour shift or stutter: undo
+  it. Show the owner the before-and-after GIF and ask before keeping it.
+- **2 x 2 squares**: never on a light show or Living Art painting that
+  isn't already that way. The Kids Puck used them on a furry pet, where
+  soft fur hides the blocks. Sharp edges, thin lines, text, photos
+  (`ArtRecipe::sharp`) and slow gradients show the steps on this screen.
+  Where the Party Puck already uses them (Living Art since update 31,
+  Holly since 54) leave them as they are.
+- **Fewer frames when nobody touches it**: only for screens where nothing
+  moves on its own between seconds (menus, Settings, the plain clock
+  face). **Never for a light show or anything animated**, even when
+  nobody is touching the watch: that is the normal state at a show.
+  Light shows stay at the full frame rate. If the Clock has moving parts
+  (Easter eggs, the seconds), check it doesn't step.
+- **Drawn-once pictures** must come out pixel for pixel the same as
+  drawing them live. The Kids Puck's `cachedHeart` rounds the heart's
+  size to steps of 3 or 4 px to reuse its slots; a heart that swells on
+  the beat would then grow in visible jumps. Only cache things that keep
+  one size (or cache each size exactly), never anything that eases,
+  pulses or turns smoothly.
+- **Palette sprites** (255 colours a picture) band on glows and soft
+  gradients. Keep JPEG paintings for Living Art; palette sprites only
+  for flat or cartoon pictures.
+- **Sounds in the background** don't change the look; they remove a
+  freeze. That one is safe for the look (but see the sound rules above).
+- **Slow to open beats ugly while running**: a show that takes a moment
+  to open but then runs smoothly is fine; a show that stutters while
+  worn is not. Spend effort on the frame rate while running first.
+- Check frame rate on the watch where possible: the USB log prints frames
+  a second every 5 s, and the Speed check (below) reports the slowest
+  frames. The simulator's numbers are far faster than the watch's.
+
 ## Checks built in, in every full build (the owner wants these)
 
 The owner: "The battery checker, tap calibrator and all of that should be
@@ -82,13 +127,13 @@ means there is a unit test in `kids-puck/firmware/test/` to copy along.
 | 1 | **Built-in touch fix** | The owner's two watches measured nearly the same touch error. The Party Puck's `TouchFix.cpp` has no baseline, so every watch starts uncorrected until someone runs Touch check. | `src/app/TouchFix.cpp`: `kBaseline = {0.8483f, 27.47f, 0.8786f, 12.90f}` (watch only, `#ifdef ARDUINO`), `touchfix::baseline()`, and "Undo the touch fix" going back to it. The numbers are the average of puck 1 (0.8376, 29.03, 0.8709, 12.65) and puck 2 (0.8590, 25.90, 0.8862, 13.14). Kids Puck update 18 and 25 in its CLAUDE.md. Don't re-measure. |
 | 2 | **Turn off and on with the top buttons** | The power button is hard to reach behind Justin's backer. | `App.cpp`: `kOffHold` (4 s), `drawTurningOff`, `offHeld_`, `kNoOffBeforeMs` (no turning off in the first 15 s), `bothUpSinceStart_`; `platform::powerOff()` in `src/platform/device/platform_device.cpp` (EXT1 wake on GPIO2 and GPIO1, the PM1 LED off, speaker, mic, IMU off). The Party Puck's both-buttons hold is the help call: the Kids Puck made help fire on release between 2 and 4 s and power off past 4 s (update 13), then removed help (update 14). Keep help and use the 2 to 4 s split. Kids Puck updates 13, 15, 16. Read update 15 first: an early version restarted every second; the guarded version is the one to copy. |
 | 3 | **"Last restart" and "Last time: turned off by ..." on the welcome** | Finding out why a watch restarted without a computer. | The start-up block around `kOffByKey` in `App.cpp` (`"Last restart: "`, the "offBy" setting (1 both buttons, 2 Settings; the Kids Puck also has 3, by itself, which the Party Puck does not need). Party Puck already has `platform::resetReason()`. Kids Puck update 15. |
-| 4 | **Quiet screens draw fewer frames** | Battery: the clock and menus redraw 60 times a second for nothing. | `Pattern::calmFrameMs()` (default 16) in `src/patterns/Pattern.h`; the `stillFor_` block near the end of `App::update` in `App.cpp`; Clock 50 ms, menus `kCalmFrameMs` 50 ms. Kids Puck update 19. |
+| 4 | **Quiet screens draw fewer frames** | Battery: menus and Settings redraw 60 times a second for nothing. Never light shows (see "The Party Puck's look comes first"). | `Pattern::calmFrameMs()` (default 16) in `src/patterns/Pattern.h`; the `stillFor_` block near the end of `App::update` in `App.cpp`; Kids Puck: Clock 50 ms, menus `kCalmFrameMs` 50 ms (update 19). Party Puck: menus and Settings only; leave every show and the Clock at full speed unless the owner agrees after a before-and-after GIF. |
 | 5 | **Battery test** | The owner can measure what drains the battery. Real numbers already exist (below). | `fx/battest.h` (tested), `src/patterns/BatteryTestPattern.*`, `Pattern::brightnessOverride()`, `platform::batteryMilliVolts()` (device and sim), phone `battery` reply. Kids Puck update 19. Results from two real watches are in Kids Puck update 25: with the screen mostly dark, about 15 %/h with the radio off (both watches agreed), 2.5 to 3.8 h at full brightness. Use those; don't repeat the test unless something changes. |
 | 6 | **Speed check** | Says whether lag is drawing or sound, from the watch, with no computer. | `fx/slow.h` (`noteSlow`, `slowLine`), the `noteSlow` calls in `App.cpp` and `Sound.cpp`, phone reply `speed=`. Kids Puck update 26. |
 | 7 | **Sounds made on the second core** | Gizmoth's sounds are made in the frame that plays them. A long one freezes the screen. | `src/app/Sound.cpp` (`sound::play`, `prepare`, `service`), `platform::runInBackground` (device and sim). The Party Puck makes sound with `fx/chirp.h` and plays it with `platform::playSound`; keep chirp's sounds, borrow only the background making and the "play when ready" queue. Kids Puck updates 12 and 26. One change at a time (ground rules). |
 | 8 | **Gizmoth pets meeting** (in the root CLAUDE.md's "not built yet") | Already built and tested on the Kids Puck as pet visits. | `fx/petlink.h` (tested, `test_petlink`: beacon, visits, bump, stickers, dance, sleep, sheep, play together), `Party`'s pet code, the "visits" part at the bottom of `src/patterns/DustyPattern.cpp` (`runVisits`, `visitTouch`, `placeForVisit`, `drawNest`, `drawOtherPet`). Simulator: `STOPWATCH_SIBLING`, `STOPWATCH_SIBLING_EVENTS`. Kids Puck updates 8, 9, 17, 20. Gizmoth's drawing differs (it is Dusty's grown-up original); drop the Paws, Lady, Timber and Woodies drawing. |
 | 9 | **Gizmoth's daily "good morning"** | Cute, and small. | `wakeScene`/"wakeDay" block in `DustyPattern::render` (search "wakeScene"). Kids Puck update 27. |
-| 10 | **Picture caching** | Anything drawn the same every frame (hearts, icons) can be drawn once into PSRAM and stamped. Made Valentine's 25 times faster. | `cachedHeart` in `src/patterns/holiday/HolidayArt.cpp` (10 PSRAM `M5Canvas` slots keyed by size and colour, black as see-through) and `dustyprops::pictureCached`. Use the same idea in any slow Party Puck show the speed log points at. |
+| 10 | **Picture caching** | Anything drawn the same every frame (hearts, icons) can be drawn once into PSRAM and stamped. Made Valentine's 25 times faster. | `cachedHeart` in `src/patterns/holiday/HolidayArt.cpp` (10 PSRAM `M5Canvas` slots keyed by size and colour, black as see-through) and `dustyprops::pictureCached`. Use the same idea in any slow Party Puck show the speed log points at, only for things drawn at one fixed size (see "The Party Puck's look comes first": the heart cache rounds sizes). |
 | 11 | **Vibration** | The root CLAUDE.md says the owner is deciding. The Kids Puck already drives it. | `fx/buzz.h` (tested), `src/app/Buzz.*`, `platform::vibrate` (`M5.Power.setVibration`, strength 150 of 255). Kids Puck update 10. Only if the owner says yes; untested on a watch. |
 | 12 | **Clock pages: digital clock and calendar** | Swipe from the clock. | `src/patterns/ClockPages.*` (`DigitalClockPattern`, `CalendarPattern`), `App::clockSwipe` and `swipeArmed_`, `drawClockDots`, the sim `W` swipe in `platform_sim.cpp`. The calendar marks holidays from `fx/holiday.h` (tested): bring that too, or drop the marks. Kids Puck update 27. Needs new Party Puck pattern numbers, a `crewPatternId()` row each, and the Clock group. |
 | 13 | **Fish Tank** | A beat-reactive show that tips with the watch. | `fx/fishtank.h` (tested), `src/patterns/FishTankPattern.*`. Kids Puck updates 11 and 16 (the tipping was fixed in 16). New pattern number and crew row. |
@@ -143,13 +188,14 @@ unmeasured). Apply where the Party Puck's speed log or bench points.
   slots keyed by size and colour). Picture Words went to about a
   thirtieth of its frame time; Valentine's from 5.7 ms to 0.2 ms.
 - **Per-pixel painting in 2 x 2 squares** (Dusty's fur and wings): about
-  a quarter of the time, looks the same. The Party Puck already does this
-  for Living Art and Holly (update 54); check Gizmoth's fur (root
-  CLAUDE.md, C-002) uses it.
+  a quarter of the time, and on soft fur it looks the same. Only for
+  Gizmoth's fur if its frame rate needs it (root CLAUDE.md, C-002), with
+  the before-and-after check above. Not for light shows (see "The Party
+  Puck's look comes first").
 - **Quiet screens draw less** (table item 4): 20 frames a second on the
-  clock and menus once nobody has touched it for a second, back to full
-  speed on a touch.
-- **Pictures as palette sprites, not JPEGs, where they are drawn often**:
+  menus and Settings once nobody has touched it for a second, back to
+  full speed on a touch. Not on light shows (see above).
+- **Pictures as palette sprites, not JPEGs, where they are drawn often** (flat or cartoon pictures only; glows band):
   a JPEG is decoded when a show opens (`ArtPattern::begin`); the Kids
   Puck's pet sheets (`SheetSprite.h`, `tools/pet_sprites.py`) are drawn
   straight from flash with no decoding, and smaller. Only worth it for a
