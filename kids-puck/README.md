@@ -136,6 +136,7 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
+- **Update 25**: [Timber on visits, now the same size as the others](previews/timber/update-25-visit-size.png).
 - **New in update 23**, with sound: [every holiday](previews/holidays/every-holiday.mp4),
   [the Countdown app](previews/holidays/countdown.mp4) (a birthday, Christmas, New Year,
   a school day), [a birthday reminder on the clock](previews/holidays/clock-birthday-reminder.mp4)
@@ -411,6 +412,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 22 (22 December 2026) | 25.7% | 81.2% |
 | 23 (22 December 2026) | 25.7% | 81.6% |
 | 24 (22 December 2026) | 25.7% | 81.6% |
+| 25 (22 December 2026) | 25.7% | 81.6% |
 
 ## For builders
 

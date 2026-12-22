@@ -4,6 +4,45 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 25 - 22 December 2026: Timber the right size on visits, the real touch fix built in
+
+From the owner: "Timber is too small next to the other animals ... mostly
+during the visits ... too skinny next to their big bodies", "the website
+should load whatever settings were already there ... It's weird it would
+just be blank", and the first readings from both real watches through the
+phone page.
+
+**Changed**
+- **Timber on visits**: for the hug he now sits, with his full chest
+  showing, instead of standing up on his back legs, which made him thin
+  next to the others. For "catch" he leaps for a disc. On visits, as host
+  or guest, he is drawn about 12% bigger, so he matches the cats and
+  Dusty.
+- **Timber at home** is a little bigger (8%).
+- **The phone page fills in what the watch has saved**: when it connects,
+  and again when you type a PIN and tap Use, it asks the watch for
+  everything and fills in every card: the child's name, screen time,
+  screen lock and bedtime times, the pet's kind, name and age, the
+  birthdays and countdowns, and the apps. The **Grown-up PIN** card is now
+  first, under Connect. If the watch has a PIN and the box doesn't hold
+  it, the page says so ("this watch needs its PIN") instead of leaving the
+  cards blank. Screen lock times turned off now show as empty.
+- **The touch fix**: the average of the two fixes measured on the owner's
+  watches (puck 1 t1,0.8376,29.03,0.8709,12.65 and puck 2
+  t1,0.8590,25.90,0.8862,13.14) is now every watch's starting fix. A
+  watch that has run its own Touch check keeps its own, and "Undo the
+  touch fix" goes back to this one. The simulator doesn't use it.
+
+**Fixed**
+- Nothing else.
+
+The battery tests from both watches (18-minute stages, so rough), as hours
+a full charge lasts, puck 1 / puck 2: screen dark, radio on 5.6 / 2.5;
+screen dark, radio off 6.8 / 6.8; bright colours 2.7 / 3.8; pet, radio on
+10.0 / 4.8; pet, radio off 8.0 / 10.2. With the radio off the two agree
+well; with it on puck 2 drained much faster, so the radio may cost a lot,
+but stages this short can't settle it.
+
 ## Install pages - 22 December 2026: they ask before erasing
 
 No new firmware. **Fixed**: every install page (B14 friend build, TAP,

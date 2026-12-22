@@ -51,6 +51,15 @@
 
 <div id="controls" class="off">
 <div class="card">
+  <h2>Grown-up PIN</h2>
+  <p><input id="pin" type="password" inputmode="numeric" placeholder="PIN" size="8"> <button id="usePin">Use</button></p>
+  <p class="note">Every change needs the PIN, so the kids can't change the rules from another phone. Until you set one, any
+    PIN works. This phone remembers it.</p>
+  <p><input id="newPin" type="password" inputmode="numeric" placeholder="New PIN, 4 to 8 digits" size="14">
+    <button id="setPin">Set PIN</button></p>
+</div>
+
+<div class="card">
   <h2>Child's name</h2>
   <p><input id="kidName" maxlength="12" placeholder="For example Bjorn"> <button id="saveKidName">Set name</button></p>
   <p class="note">Shown on the watch's clock, and the watch's Bluetooth name becomes "Kids Puck" and this name, so you
@@ -84,15 +93,6 @@
   <p class="note">Up to 12 dates of your own (school, a trip, a visit). The Countdown app shows them with the holidays
     and birthdays, soonest first: the picture, the number of sleeps and a moon for each (up to ten) to count. A date
     that has passed drops off, unless it is every year.</p>
-</div>
-
-<div class="card">
-  <h2>Grown-up PIN</h2>
-  <p><input id="pin" type="password" inputmode="numeric" placeholder="PIN" size="8"> <button id="usePin">Use</button></p>
-  <p class="note">Every change needs the PIN, so the kids can't change the rules from another phone. Until you set one, any
-    PIN works. This phone remembers it.</p>
-  <p><input id="newPin" type="password" inputmode="numeric" placeholder="New PIN, 4 to 8 digits" size="14">
-    <button id="setPin">Set PIN</button></p>
 </div>
 
 <div class="card">
@@ -265,6 +265,13 @@ function heard(line) {
       why = 'This watch has an older update' + (watchVer ? ' (' + watchVer + ')' : '') + ' that cannot do this yet. ' +
             'Install the latest from the loading page (needs update ' + needs[pressed.id] + ' or newer).';
     }
+    if (why === 'Wrong PIN') {
+      // Update 25: without its PIN the watch shares nothing, so every card
+      // stays empty; say what to do instead of leaving them blank.
+      why = 'Wrong PIN. This watch has a PIN, and the one in the box above is not it, so it can\'t show its ' +
+            'settings. Type its PIN in "Grown-up PIN" and tap Use: the cards then fill in.';
+      say('Connected, but this watch needs its PIN.');
+    }
     showError('The watch said: ' + why);
     if (pressed) {
       pressed.classList.remove('busy');
@@ -338,7 +345,10 @@ function heard(line) {
         `. Now ${rest}.`;
     $('daily').value = state.daily;
     if (state.name !== undefined && document.activeElement !== $('kidName')) $('kidName').value = state.name;
-    if (state.quiet && state.quiet !== 'off') {
+    if (state.quiet === 'off') {
+      $('quietFrom').value = '';
+      $('quietTo').value = '';
+    } else if (state.quiet) {
       const [a, b] = state.quiet.split('-');
       $('quietFrom').value = toInput(a);
       $('quietTo').value = toInput(b);
@@ -427,10 +437,7 @@ async function connect() {
     say('Connected to ' + device.name);
     const now = new Date();
     send(`time ${Math.floor(now.getTime() / 1000)} ${-now.getTimezoneOffset()}`);
-    parent('status');
-    parent('dusty');
-    parent('bday list');  // update 23
-    parent('count list');
+    loadAll();
   } catch (e) {
     say('Could not connect: ' + e.message);
   }
@@ -449,7 +456,15 @@ $('countAdd').onclick = () => {
   parent('count add ' + ($('countYearly').checked ? date.slice(5) : date) + ' ' + $('countPic').value + ' ' + name);
   $('countName').value = '';
 };
-$('usePin').onclick = () => { localStorage.setItem('kidsPin', $('pin').value.trim()); parent('status'); parent('dusty'); };
+// Everything the watch has saved, to fill in every card: asked on connect
+// and again when a PIN is typed in (update 25).
+function loadAll() {
+  parent('status');
+  parent('dusty');
+  parent('bday list');
+  parent('count list');
+}
+$('usePin').onclick = () => { localStorage.setItem('kidsPin', $('pin').value.trim()); loadAll(); };
 $('setPin').onclick = () => {
   const fresh = $('newPin').value.trim();
   if (!/^\d{4,8}$/.test(fresh)) { say('The PIN must be 4 to 8 digits.'); return; }

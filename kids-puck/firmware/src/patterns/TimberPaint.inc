@@ -112,7 +112,9 @@ int DustyPattern::timberPoseNow() const {
     }
   }
   if (play_ >= 0) {
-    static constexpr int kPlays[fx::kPetPlays] = {kTPawsUp, kTBall, kTBounce, kTChase};
+    // Update 25: on a visit he sits for the hug and catches a disc, his
+    // fuller pictures, so he isn't skinny beside the others' big bodies.
+    static constexpr int kPlays[fx::kPetPlays] = {kTSit, kTDisc, kTBounce, kTChase};
     return kPlays[play_ % fx::kPetPlays];
   }
   if (act_ != Act::None) return kTSit;
@@ -153,7 +155,11 @@ void DustyPattern::drawTimber(M5Canvas& c, float x, float y, float rb, float pul
   const timber::Sprite& sit = puppy ? timber::kPuppy : timber::kAdult;
   const paws::Rig& rig = puppy ? timber::kPuppyRig : timber::kAdultRig;
   const paws::Face& face = puppy ? timber::kPuppyFace : timber::kAdultFace;
-  const float tall = puppy ? 2.45f : (stage == fx::CritterStage::Moth ? 2.35f : 2.5f);
+  // Update 25 (the owner: "Timber is too small next to the other animals ...
+  // mostly during the visits"): his standing play poses were slim, so on a
+  // visit, as host or guest, he sits for the hug and is drawn 1.12 times; at home a little bigger (1.08).
+  const float visitBig = drawingGuest_ || hosting() ? 1.12f : 1.08f;
+  const float tall = visitBig * (puppy ? 2.45f : (stage == fx::CritterStage::Moth ? 2.35f : 2.5f));
   const float feetY = y + rb * 1.4f;
   const float k = rb * tall / sit.h * (1.0f + 0.02f * pulse);
 
@@ -188,7 +194,7 @@ void DustyPattern::drawTimber(M5Canvas& c, float x, float y, float rb, float pul
     spFade_ = clamp01(spFade_ + dt_ / 0.2f);
   }
   // A visiting Timber joins in whatever the two pets play together.
-  static constexpr int kGuestPlays[fx::kPetPlays] = {kTPawsUp, kTBall, kTBounce, kTChase};
+  static constexpr int kGuestPlays[fx::kPetPlays] = {kTSit, kTDisc, kTBounce, kTChase};
   const int guestPose = play_ >= 0 && !asleep ? kGuestPlays[play_ % fx::kPetPlays] : kTSit;
   const int now = drawingGuest_ ? guestPose : spPose_;
   const int was = drawingGuest_ ? guestPose : spFrom_;

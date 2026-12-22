@@ -7,8 +7,16 @@ namespace {
 constexpr char kKey[] = "touchCal";
 // Update 18: the fix every watch starts with until its own Touch check is
 // done (or after "Undo the touch fix"). Measured on the owner's watch with
-// the Touch check: put its "t1,..." line here. None yet (no correction).
+// the Touch check: put its "t1,..." line here.
+// Update 25: the average of the owner's two watches' Touch checks of 22
+// December 2026, puck 1 "t1,0.8376,29.03,0.8709,12.65" and puck 2
+// "t1,0.8590,25.90,0.8862,13.14".
+// Only on the watch: the simulator's mouse lands where it points.
+#ifdef ARDUINO
+const fx::TouchCal kBaseline = {0.8483f, 27.47f, 0.8786f, 12.90f};
+#else
 const fx::TouchCal kBaseline = {};
+#endif
 fx::TouchCal cal = kBaseline;
 bool loaded = false;
 

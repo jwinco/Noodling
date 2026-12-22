@@ -639,6 +639,31 @@ retried every 5 ms up to 0.5 s when the 12 mbufs are full. The Party Puck
 (`m5-stopwatch/`) has the same old code: offer the owner the fix there.
 Untested on a watch.
 
+## Update 25: Timber's visit size, built-in touch fix, first battery numbers
+
+- `drawTimber`: `visitBig` 1.12 on a visit (`drawingGuest_ || hosting()`),
+  1.08 at home; the hug is `kTSit` and catch `kTDisc` in both `kPlays` and
+  `kGuestPlays` (the standing `kPawsUp`, 199 x 338, looked skinny).
+  Picture: `previews/timber/update-25-visit-size.png`.
+- `kBaseline` in `src/app/TouchFix.cpp` is the average of the owner's
+  two fixes (puck 1 0.8376, 29.03, 0.8709, 12.65; puck 2 0.8590, 25.90,
+  0.8862, 13.14): {0.8483, 27.47, 0.8786, 12.90}, on the watch only
+  (`#ifdef ARDUINO`).
+- Phone page: `loadAll()` (status, dusty, `bday list`, `count list`) on
+  connect and on Use PIN; a "Wrong PIN" reply explains that the cards
+  stay empty without the watch's PIN (the watch answers nothing else
+  then); the PIN card is first; `quiet=off` clears the times.
+- The first real battery test (puck 1, line `bt1;0:180,1421,177,4092,4054,
+  99,94;1:180,1151,147,4050,4014,93,89;2:180,2990,375,3990,3906,86,75;3:180,
+  814,100,3924,3900,78,75;4:180,997,125,3892,3866,74,70`): dark, radio on
+  17.7 %/h (5.6 h); dark, radio off 14.7 %/h (6.8 h); bright 37.5 %/h
+  (2.7 h); pet, radio on 10.0 %/h (10 h); pet, radio off 12.5 %/h (8 h).
+  Puck 2 (`bt1;0:180,3251,406,4054,3968,94,83;1:180,1151,147,3974,3944,
+  84,80;2:180,2096,261,3922,3844,77,68;3:180,1648,209,3848,3800,68,62;4:180,
+  759,98,3808,3786,63,60`): 40.6, 14.7, 26.1, 20.9, 9.8 %/h (2.5, 6.8, 3.8,
+  4.8, 10.2 h). Radio off agrees across the two; radio on doesn't.
+  18-minute stages at 3 to 11% each, so rough.
+
 ## Install pages ask before erasing (22 December 2026)
 
 With `new_install_prompt_erase: false` ESP Web Tools erases every watch that
@@ -710,3 +735,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-22 | Update 22: Woodies (31 poses, ~1 MB), Paws packed (-0.5 MB), backgrounds trimmed, one of each pet | 25.7% | 81.2% |
 | 2026-12-22 | Update 23: Holidays and Countdown apps, birthdays and countdown dates, spoken time, battery moved | 25.7% | 81.6% |
 | 2026-12-22 | Update 24: phone page replies sent whole | 25.7% | 81.6% |
+| 2026-12-22 | Update 25: Timber the right size on visits, both watches' touch fixes averaged in | 25.7% | 81.6% |
