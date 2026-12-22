@@ -43,9 +43,15 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 64</h2>
+  <h2>What's new in update 65</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 65: it buzzes for messages and alerts, and keeps a log</h3>
+  <p class="small" style="margin:0 0 4px"><b>Buzz for alerts</b>: the watch vibrates when a message, a meet-up or any
+  alert pops up; a long buzz for a fall or the hot potato, three for a timer, a SHOUT or a call for help. Silent stops
+  them, except a call for help; Settings, Sound and beat, Buzz for alerts turns them off. <b>Watch log</b> (Settings,
+  System checks): what the watch did lately and the last crash, also on the phone page to download and send. First
+  tried on the kids' watches: sleeping with both top buttons can no longer get stuck, and the buttons wake it reliably.</p>
   <h3>Update 64: Devin's Fun Meter in the visualizers build</h3>
   <p class="small" style="margin:0 0 4px">The <b>Visualizers only</b> install has Devin's Fun Meter too now, last in the list:
   press A once from the first show to reach it. Nothing else changed.</p>

@@ -45,6 +45,7 @@
 //   autolock 30             party mode: lock after this many minutes still
 //                           with no phone; 0 for never
 //   touchreset              undo the Settings Touch check's fix (update 56)
+//   log / log clear         the watch log, or forget the saved crash (update 65)
 //   status                  ask the watch how it is set up
 #pragma once
 
@@ -82,6 +83,7 @@ enum class CommandType {
   AutoLock,
   BtName,
   TouchReset,  // update 56
+  Log,         // update 65
 };
 
 struct Command {

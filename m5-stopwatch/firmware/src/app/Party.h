@@ -1,5 +1,7 @@
 #pragma once
 
+#include "fx/buzz.h"
+
 #include <M5GFX.h>
 
 #include <cstddef>
@@ -96,6 +98,7 @@ class Party {
   void lockPress(char button);
   // Over a pattern, a pop-up for a few seconds (Easter eggs use it).
   void showAlert(const char* line1, const char* line2, uint16_t colour);
+  void buzzFor(fx::Buzz b, bool urgent = false);  // update 65
 
   // The system settings, which Settings changes. Each is saved.
   void setSilent(bool on);
@@ -124,7 +127,7 @@ class Party {
   enum class Feature {
     SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
     RampageCues, Mistletoe, SpicyDares, NewYear, PetSounds, MeditationBell, PortPower,
-    DjBooth, NameOnClock, FastCharge, TopButtonsSleep
+    DjBooth, NameOnClock, FastCharge, TopButtonsSleep, AlertBuzz
   };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }

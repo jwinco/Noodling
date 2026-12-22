@@ -97,4 +97,6 @@ int categoryOf(size_t app);
 constexpr size_t kLastSharedPattern = 81;
 // Settings, Touch check (update 56): in no menu, Settings opens it.
 constexpr size_t kTouchCheckApp = 132;
+// Settings, System checks, Watch log (update 65): in no menu either.
+constexpr size_t kWatchLogApp = 134;
 size_t crewPatternId(size_t local);

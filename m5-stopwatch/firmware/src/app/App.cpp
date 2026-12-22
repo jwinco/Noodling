@@ -21,6 +21,8 @@
 #include "os/AppKit.h"
 #include "os/Theme.h"
 #include "patterns/registry.h"
+#include "patterns/WatchLogPattern.h"
+#include "app/Buzz.h"
 #include "patterns/rampage/RampageCues.h"
 #include "patterns/newyear/NewYearDraw.h"
 #include "platform/Platform.h"
@@ -81,7 +83,7 @@ enum SettingItem {
   // Screen
   kItTheme, kItBackdrop, kItPalette, kItClock, kItName, kItStart, kItShowMenu,
   // Sound and beat
-  kItSensitivity, kItDeepBass, kItKeepTime, kItPetSounds, kItBell, kItEars,
+  kItSensitivity, kItDeepBass, kItKeepTime, kItPetSounds, kItBell, kItEars, kItBuzz,
   // Crew
   kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear,
   // Safety
@@ -95,7 +97,7 @@ enum SettingItem {
   // Extras
   kItEggs, kItTorch, kItMistletoe, kItSpicy,
   // System checks
-  kItTouch, kItAbout,
+  kItTouch, kItWatchLog, kItAbout,
   kItEnd,   // ends a page's list
   kItPage,  // + a page number: a row that opens that page
 };
@@ -119,12 +121,12 @@ constexpr SettingsPage kPages[kPageCount] = {
       kItPalette,
 #endif
       kItClock, kItName, kItStart, kItShowMenu, kItEnd}},
-    {"Sound and beat", "Beat, pet sounds, ear warnings", 0.92f,
+    {"Sound and beat", "Beat, pet sounds, ears, buzz", 0.92f,
      {kItSensitivity, kItDeepBass, kItKeepTime, kItPetSounds,
 #ifdef TOTEM_MOLLY
       kItBell,
 #endif
-      kItEars, kItEnd}},
+      kItEars, kItBuzz, kItEnd}},
     {"Crew", "Silent, sync, cues, DJ booth", 0.45f,
      {kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear, kItEnd}},
     {"Safety", "Help, falls, lost, lock, water", 0.02f,
@@ -135,7 +137,7 @@ constexpr SettingsPage kPages[kPageCount] = {
     {"Gizmoth", "Its stage, fill up, a new egg", 0.82f, {kItPetStage, kItPetFill, kItPetEgg, kItEnd}},
     {"Extras", "Surprises, flashlight, dares", 0.16f,
      {kItEggs, kItTorch, kItMistletoe, kItSpicy, kItEnd}},
-    {"System checks", "Touch check, about", 0.50f, {kItTouch, kItAbout, kItEnd}},
+    {"System checks", "Touch check, watch log, about", 0.50f, {kItTouch, kItWatchLog, kItAbout, kItEnd}},
 };
 // How many rows page `page` has.
 constexpr int pageRows(int page) {
@@ -274,7 +276,24 @@ void App::beginWelcome() {
   // Update 61 (from the Kids Puck): always say why it last restarted,
   // orange when that was trouble, and how it was turned off last time.
   addWelcomeLine(trouble ? warnOrange() : grey(), "Last restart: %s", reason);
+  platform::trail("start: %s", reason);
 #ifndef TOTEM_VISUALIZERS_ONLY
+  // Update 65 (from the Kids Puck's update 29): after a crash or a freeze,
+  // keep what led to it (the trail of the run before, and the crash area's
+  // summary) for the Watch log and the phone page. Only the newest is kept.
+  const char* dump = platform::crashDump();
+  if (trouble || dump[0] != '\0') {
+    constexpr size_t kLogSize = 2300;
+    static char* log = static_cast<char*>(platform::allocLarge(kLogSize, 1));  // PSRAM, once
+    const int crashes = platform::loadSetting("crashes", 0) + 1;
+    platform::saveSetting("crashes", crashes);
+    if (log != nullptr) {
+      std::snprintf(log, kLogSize, "ver=%s|why=%s|crashes so far=%d|dump=%s|before it:;%s", PARTY_PUCK_UPDATE_TEXT,
+                    reason, crashes, dump[0] != '\0' ? dump : "none", platform::lastTrail());
+      platform::saveText(WatchLogPattern::kCrashKey, log);
+    }
+    addWelcomeLine(warnOrange(), "Saved: Settings, System checks, Watch log");
+  }
   const int offBy = platform::loadSetting(kOffByKey, 0);
   if (offBy != 0) {
     addWelcomeLine(grey(), "Last time: turned off by %s", offBy == 1 ? "both top buttons" : "Settings");
@@ -382,6 +401,7 @@ void App::selectPattern(size_t index, bool byHand) {
 
   index_ = index % patterns.size();
   pattern_ = patterns[index_];
+  platform::trail("open %u%s", static_cast<unsigned>(index_), byHand ? "" : " (auto)");  // update 65
 #ifndef TOTEM_VISUALIZERS_ONLY
   // Opened from elsewhere (the phone, the crew): its own category.
   bool inCategory = false;
@@ -636,6 +656,9 @@ void App::fillSettings() {
       case kItPetSounds:
         menu_.setItem(row, "Pet sounds", onOff(info.petSounds, "On - Gizmoth chirps (not when Silent)"), 0.30f);
         break;
+      case kItBuzz:  // update 65
+        menu_.setItem(row, "Buzz for alerts", onOff(info.alertBuzz, "On - messages and alerts vibrate"), 0.70f);
+        break;
       case kItBell:
         menu_.setItem(row, "Meditation bell", onOff(info.meditationBell, "On - a bowl rings (not when Silent)"), 0.80f);
         break;
@@ -780,6 +803,12 @@ void App::fillSettings() {
         menu_.setItem(row, "Touch check", touchfix::ownFix() ? "Own fix - tap to check again" : "Built-in fix - tap to check", 0.50f);
         break;
       }
+      case kItWatchLog: {  // update 65, from the Kids Puck
+        char saved[8];
+        const bool crash = platform::loadText(WatchLogPattern::kCrashKey, saved, sizeof(saved)) && saved[0] != '\0';
+        menu_.setItem(row, "Watch log", crash ? "A crash is saved - tap to read" : "What it did lately, and crashes", 0.08f);
+        break;
+      }
       case kItAbout:
 #ifdef TOTEM_MOLLY
         menu_.setItem(row, "About", "Made for Molly, on Justin's Stopwatch", 0.48f);
@@ -889,6 +918,10 @@ void App::menuPicked(int row) {
       case kItDeepBass: party_.setDeepBass(!info.deepBass); break;
       case kItKeepTime: party_.setKeepTime(!info.keepTime); break;
       case kItPetSounds: party_.setFeature(Party::Feature::PetSounds, !info.petSounds); break;
+      case kItBuzz:
+        party_.setFeature(Party::Feature::AlertBuzz, !info.alertBuzz);
+        if (!info.alertBuzz) buzz::play(fx::Buzz::Twice);  // was off, now on: a sample to feel
+        break;
 #ifdef TOTEM_MOLLY
       case kItBell: party_.setFeature(Party::Feature::MeditationBell, !info.meditationBell); break;
 #endif
@@ -950,6 +983,10 @@ void App::menuPicked(int row) {
       case kItTouch:
         category_ = -1;
         selectPattern(kTouchCheckApp, true);
+        return;
+      case kItWatchLog:  // update 65
+        category_ = -1;
+        selectPattern(kWatchLogApp, true);
         return;
       default: break;
     }
@@ -1308,8 +1345,17 @@ void App::update() {
   const uint32_t now = platform::millis();
   const float dt = (now - lastFrameMs_) * 0.001f;
   lastFrameMs_ = now;
+  // Update 65 (from the Kids Puck): the watch log. A frame that took long,
+  // and every 20 s that all is well with the free fast memory (a leak shows
+  // as it falling).
+  if (dt > 0.5f && frame_ > 0) platform::trail("long frame %u ms", static_cast<unsigned>(dt * 1000.0f));
+  if (now - lastTrailOkMs_ >= 20000) {
+    lastTrailOkMs_ = now;
+    platform::trail("ok, %d KB fast free", platform::freeInternalKB());
+  }
 
   const platform::Input input = platform::pollInput();
+  buzz::service();  // update 65: the motor's on and off
 
   // The start counts as good once the watch has run a while: clear the note.
   if (!startGood_) {
@@ -1373,6 +1419,8 @@ void App::update() {
     }
     if (canSleep && bothFor_ >= kOffHold && !offHeld_) {
       offHeld_ = true;
+      buzz::play(fx::Buzz::Long);  // update 65: felt as well as seen
+      platform::trail("both buttons: sleep when let go");
       platform::logf("both top buttons held: going to sleep when let go");
     }
   } else {
@@ -1597,6 +1645,7 @@ void App::update() {
     sleepNow_ = false;
     platform::saveSetting(kOffByKey, 1);
     platform::logf("asleep until a top button");
+    platform::trail("asleep (top buttons)");
     platform::sleepUntilTopButton();
   }
 #endif

@@ -158,7 +158,8 @@ class App {
   int menuKind_ = 0;           // which list the menu shows (App.cpp)
   bool eggArmed_ = false;      // Settings, Gizmoth: New egg tapped once
   bool offArmed_ = false;      // Settings: Turn off tapped once
-  int settingsPage_ = 0;       // which Settings page shows (App.cpp, update 60)
+  int settingsPage_ = 0;
+  uint32_t lastTrailOkMs_ = 0;  // update 65: the watch log's "ok" lines       // which Settings page shows (App.cpp, update 60)
   int category_ = -1;          // the category the app showing was opened from
   int hiddenCats_ = 0;         // menu groups hidden from home (Settings, Show in menu), a bit each
   int homeCats_[32] = {};      // the categories home lists, in order

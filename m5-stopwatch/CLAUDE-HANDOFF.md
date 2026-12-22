@@ -10,6 +10,15 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 65: buzz for alerts, Watch log, sleep fix (22 December 2026)
+
+- Watch log is app 134 (in no menu; Settings opens it; crew 36).
+  `fx/trail.h` and `fx/buzz.h` (both tested) came from the Kids Puck.
+- Vibration: `platform::vibrate`, `app/Buzz` (strength 220),
+  `Party::buzzFor` (every `showAlert` buzzes Twice; stronger ones after it;
+  Silent blocks all but help). Feature "fBuzz" (21 features now).
+- Phone command `log` answers `crashlog=` and `trail=` lines.
+
 ## Update 64: Devin's meter in the visualizers build (22 December 2026)
 
 - `TOTEM_VISUALIZERS_ONLY` lists 22 shows: Devin's Fun Meter is index 21

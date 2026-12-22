@@ -86,6 +86,7 @@ struct PartyInfo {
   bool portPower = false;          // the accessory (Grove) port's 5 V (update 53, Features)
   bool fastCharge = false;         // Features, Fast charge (update 58): allowed
   bool topButtonsSleep = true;     // update 61: holding both top buttons 4 s sleeps the watch
+  bool alertBuzz = true;           // update 65: the motor buzzes for messages and alerts
   bool fastCharging = false;       // charging at 425 mA right now (screen dimmed to keep it cool)
   bool phoneOn = true;             // Bluetooth on, so the phone page can connect
   bool phoneConnected = false;

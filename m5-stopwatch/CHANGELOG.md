@@ -15,6 +15,49 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 65 - 22 December 2026: it buzzes for messages and alerts, and keeps a log
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-65/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-65/TAP-Guide.pdf)
+
+The owner said yes to vibration ("use vibration for if you get a message or
+alert") and to bringing over the Kids Puck's update 29 fixes. The Kids Puck's
+code is copied, never shared. In every full build (B14, Molly's and TAP); the
+sleep fix is in the visualizers build too.
+
+**New**
+- **Buzz for alerts** (Settings, Sound and beat; on to start, key "fBuzz"):
+  the watch's vibration motor buzzes when something pops up. Two buzzes for
+  a message, a meet-up or any other pop-up; a long buzz for a crew member's
+  fall, the hot potato or someone looking for the crew; three buzzes for a
+  timer, a SHOUT from Find or a call for help. Silent stops them, except a
+  call for help. Turning it on gives a sample. Holding both top buttons
+  gives a long buzz when the watch will sleep on letting go. About 85%
+  strength (the Kids Puck's is 60%); untested on a Party Puck.
+- **Watch log** (Settings, System checks): what the watch has done since it
+  started (apps opened, pop-ups, slow frames, free memory every 20
+  seconds), newest first, and with a tap the last crash it saved. After a
+  crash or a freeze the start screen says "Saved: Settings, System checks,
+  Watch log". It is kept in memory that a crash doesn't wipe, plus the
+  chip's own crash report. Preview:
+  [previews/totem-os/134-watch-log.gif](previews/totem-os/134-watch-log.gif).
+- **Phone page, Watch log card**: Show, Download (a text file to send
+  Claude) and Forget the crash. Phone command `log` (`log clear`).
+- The magnets' exact Amazon page (from the owner) in the guide, the
+  hardware notes and FRIENDS.md: https://www.amazon.com/dp/B093G7WYY9
+
+**Fixed**
+- **Sleeping with both top buttons can't get stuck** (from the Kids Puck's
+  update 29): the watch waits at most 3 seconds for the buttons to be let go
+  before it sleeps, and keeps the buttons' wake pins powered while asleep,
+  so a floating pin can't wake it straight away.
+
+**Changed**
+- Simulator: `STOPWATCH_CRASH=<text>` pretends the last run crashed;
+  `STOPWATCH_BUZZ_LOG=<file>` writes when the motor would be on.
+
+---
+
 ## Update 64 - 22 December 2026: Devin's Fun Meter in the visualizers build
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-64/Party-Puck-Guide.pdf)

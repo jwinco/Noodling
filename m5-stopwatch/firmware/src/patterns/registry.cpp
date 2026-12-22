@@ -64,6 +64,7 @@
 #include "patterns/KoiPondPattern.h"
 #include "patterns/partypack/DevinFunMeterPattern.h"
 #include "patterns/TouchCheckPattern.h"
+#include "patterns/WatchLogPattern.h"
 #include "patterns/dj/TurntablePattern.h"
 #include "patterns/HelloNamePattern.h"
 #include "patterns/dj/DjShows.h"
@@ -249,6 +250,7 @@ const std::vector<Pattern*>& allPatterns() {
   static HelloNamePattern& helloName = made<HelloNamePattern>();  // update 54, every full build
   static DevinFunMeterPattern& devinFunMeter = made<DevinFunMeterPattern>();  // update 55, Devin's
   static TouchCheckPattern& touchCheck = made<TouchCheckPattern>();  // update 56, Settings opens it
+  static WatchLogPattern& watchLog = made<WatchLogPattern>();  // update 65, from the Kids Puck
   static TurntablePattern& turntable = made<TurntablePattern>();  // update 57: the DJ's deck
 #ifndef TOTEM_TAP  // the DJ booth's shows are the B14 crew's (update 54)
   static N2NPattern& n2n = made<N2NPattern>();
@@ -411,6 +413,7 @@ const std::vector<Pattern*>& allPatterns() {
       &devinFunMeter,                  // 131, update 55
       &touchCheck,                     // 132, update 56: Settings, Touch check
       &turntable,                      // 133, update 57
+      &watchLog,                       // 134, update 65: Settings, System checks, Watch log
   };
   return patterns;
 #undef MOLLY
@@ -518,9 +521,10 @@ size_t crewPatternId(size_t local) {
   // Update 55: Devin's Fun Meter (as the Fun Meter, 43).
   // Update 56: Touch check (as the Clock, 36).
   // Update 57: Turntable (as Disco Ball, 2: it spins).
+  // Update 65: Watch log (as the Clock, 36).
   static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 7, 62, 60,
                                         10, 30, 13, 12, 5, 11, 9, 26, 26, 0, 2, 28, 59, 60, 17, 18, 22, 19,
-                                        12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5, 14, 76, 76, 12, 22, 43, 36, 2};
+                                        12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5, 14, 76, 76, 12, 22, 43, 36, 2, 36};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;

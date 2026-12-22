@@ -3,6 +3,13 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-22 (update 65)
+- Screenshot runs keep no saved text, so the Watch log's crash page said
+  "No crash saved" in the simulator; the simulator now keeps that one key
+  in memory for the run.
+- The motor goes through the same power chip as everything else; M5Unified
+  drives it, and the Kids Puck has buzzed with it since its update 10.
+
 ## 2026-12-22 (update 64)
 - The visualizers build had no trouble with Devin's meter: it reads only
   sound, motion and touch, never `FrameInfo::party`, and `audioBlock` is fed
@@ -112,7 +119,8 @@ Discoveries and lessons, newest first. The full list of changes is
   back on the one in the pocket.
 - The exact Amazon page for the magnets isn't in the repo (amazon.com is
   not reachable from the cloud session); the README links a search for the
-  BY JMY 20-pack's title until the owner sends the link.
+  BY JMY 20-pack's title until the owner sends the link. (Update 65: the
+  owner sent it, amazon.com/dp/B093G7WYY9.)
 
 ## 2026-12-19 (update 56)
 - The owner set the ear guard to 98 on the phone page and found it matched
