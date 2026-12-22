@@ -125,6 +125,12 @@ struct PartyInfo {
   int sunAt = 0;                   // when, minutes after midnight
   float moon = 0.0f;               // fx::moonPhase()
   const char* birthday = "";       // whose birthday it is today, or ""
+  // Update 23: holidays and countdowns (fx/holiday.h).
+  int holiday = -2;                // today's fx::Holiday, -1 none, -2 not worked out yet
+  const char* birthdaySoon = "";   // whose birthday is next within a week, or ""
+  int soonSleeps = 0;              // sleeps until it
+  const char* birthdays = "";      // the list ("Grandma 12-24|...")
+  const char* countdowns = "";     // the grown-ups' dates ("1:2027-01-06:School|...")
   bool burnNight = false;
   bool july4 = false;
   bool batterySaver = true;        // dim when low (Settings)

@@ -37,7 +37,7 @@ after every firmware change). On top of them:
 - **Pattern numbers match the Party Puck** (`allPatterns()` in
   `registry.cpp`), so the crew radio means the same on both; numbers not on
   this watch point at Orbits and are in no menu. Keep that when adding:
-  new kid patterns go after 92 (next free: 108).
+  new kid patterns go after 92 (next free: 110).
 - **Bjorn can't read.** Anything he uses needs pictures, colours and sound,
   not words (Dusty's care buttons are an apple, a drop, a note, a moon).
 - Kind, never scary: matching eyes, smiles, no biting, no creepiness.
@@ -597,6 +597,36 @@ When the owner sends one from a real watch, put it in `kBaseline`
 - All 25 visit pairings checked (`previews/woodies/every-pet-visiting-every-pet.png`).
   Flash 81.2%: about 1.2 MB left.
 
+## Update 23: Holidays, Countdown, birthdays, spoken time
+
+- `fx/holiday.h` (tested, `test_holiday`): 10 holidays (`fx::Holiday`,
+  Easter by the Meeus algorithm, US Mother's, Father's and Thanksgiving),
+  `holidayOn`, `sleepsToHoliday`, `sleepsToYearly`, `countdownList`
+  (holidays, birthdays, grown-ups' dates, soonest first, kept in order so a
+  short list holds the soonest), `birthdayAdd`, `countdownAdd`,
+  `listRemove`, `birthdaySoon`. Birthdays "Name MM-DD|..." (key "bdays",
+  up to 24); dates "pic:YYYY-MM-DD:Name|..." or "pic:MM-DD:Name" (key
+  "counts", up to 12; `fx::CountPicture`). Both lists live in `Parental`
+  now (phone `bday ...` and `count ...`, replies `parental bdays=` and
+  `parental counts=`); Party's old crew `bdays` command calls
+  `setBirthdays`. `PartyInfo::holiday`, `birthdaySoon`, `soonSleeps`,
+  `birthdays`, `countdowns`; `Party::runSky` sets them each minute (and at
+  once after a phone command) and pops up the holiday's greeting.
+- Drawing: `src/patterns/holiday/HolidayArt.*` (`holidayart::icon`,
+  `floater`, `picture`, `cake`, `star`, `burst`; not `bit`, an Arduino
+  macro). Apps: `KidHolidays.*`, Countdown 108 (`kCountdownApp`, crew 36)
+  and Holidays 109 (`kHolidaysApp`, crew 12); taps on the outer 0.42 R
+  sides step, the middle plays. Both beat-reactive. The Christmas group
+  is renamed Holidays (same place, so the saved menu bits line up).
+- Clock: holiday icon in the sun's place, the greeting or the birthday
+  reminder take turns with the name (5 s each); battery at (cx + 0.42 R,
+  cy), 0.22 R wide. `fx::timeInWords` reads the time out ("three oh five").
+- Phone page: Birthdays and Countdowns cards; asks `bday list` and `count
+  list` on connect. `guide-source/phone.js` finds cards by title.
+- Simulator: `STOPWATCH_PHONE="time <epoch> -420;parent 1 bday add 12-24
+  Grandma;parent 1 count add 2027-01-06 school First day"`.
+- Untested on a watch. Flash 81.6%.
+
 ## Recording Dusty
 
 The simulator very rarely (about one run in twenty) crashes as it quits
@@ -658,3 +688,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-22 | Update 20: Lady (30 poses, ~0.8 MB), roomier visits, two meows, phone page errors | 25.9% | 74.4% |
 | 2026-12-22 | Update 21: Timber (30 poses, ~1 MB), stylized Lady (10 poses, ~0.3 MB), woof, ruff, howl | 25.9% | 82.8% |
 | 2026-12-22 | Update 22: Woodies (31 poses, ~1 MB), Paws packed (-0.5 MB), backgrounds trimmed, one of each pet | 25.7% | 81.2% |
+| 2026-12-22 | Update 23: Holidays and Countdown apps, birthdays and countdown dates, spoken time, battery moved | 25.7% | 81.6% |

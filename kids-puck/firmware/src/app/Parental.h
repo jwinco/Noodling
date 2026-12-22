@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "fx/holiday.h"
 #include "fx/parental.h"
 
 struct PartyInfo;
@@ -34,6 +35,13 @@ struct PartyInfo;
 //   battery             the battery test's results (update 19)
 //   name Bjorn          the child's name: on the clock, and the watch's
 //                       Bluetooth name "Kids Puck Bjorn" (update 15)
+//   bday add 12-24 Grandma   a birthday (update 23; up to 24); "bday del 2"
+//                       removes the third, "bday clear" all; answers
+//                       "parental bdays=Grandma 12-24|..."
+//   count add 2027-01-06 school First day   a date to count down to (up to
+//                       12; MM-DD for every year; the picture is one of
+//                       fx::countPictureName's words); "count del 0",
+//                       "count clear"; answers "parental counts=1:2027-...|..."
 class Parental {
  public:
   void begin();
@@ -47,6 +55,10 @@ class Parental {
   void obey(char* text, const PartyInfo& info);
   // A name the phone asked for (update 15), once, or nullptr. Party hands it
   // to App, which saves it.
+  // Update 23: the birthdays and the grown-ups' countdown dates.
+  const char* birthdays() const { return birthdays_; }
+  const char* countdowns() const { return dates_; }
+  void setBirthdays(const char* list);
   const char* takeName() {
     if (!nameAsked_) return nullptr;
     nameAsked_ = false;
@@ -65,5 +77,7 @@ class Parental {
   int minuteOfDay_ = 0;
   bool timeKnown_ = false;
   char nameAsk_[13] = "";
+  char birthdays_[fx::kBirthdayListSize] = "";
+  char dates_[fx::kCountdownListSize] = "";
   bool nameAsked_ = false;
 };

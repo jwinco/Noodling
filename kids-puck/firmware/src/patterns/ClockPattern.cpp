@@ -13,6 +13,8 @@
 #include "fx/learn.h"
 #include "fx/name.h"
 #include "patterns/DustyProps.h"
+#include "patterns/holiday/HolidayArt.h"
+#include "fx/holiday.h"
 
 namespace {
 using shapes::kPi;
@@ -149,7 +151,10 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
     const bool day = t.hour >= 7 && t.hour < 19;
     const float ix = cx - tw - R * 0.12f, ir = R * 0.06f;
-    if (day) {
+    if (info.holiday >= 0) {
+      // Update 23: on a holiday, its picture in the sun's place.
+      holidayart::icon(canvas, info.holiday, ix, ty, ir * 1.35f, now);
+    } else if (day) {
       for (int k = 0; k < 8; ++k) {
         const float a = k * kPi / 4.0f + now * 0.3f;
         fastdraw::wideLine(canvas, ix + std::cos(a) * ir * 1.3f, ty + std::sin(a) * ir * 1.3f,
@@ -175,6 +180,18 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     } else if (info.birthday[0] != '\0') {
       std::snprintf(text, sizeof(text), "Happy birthday %s!", info.birthday);
       os::text(canvas, &fonts::FreeSansBold9pt7b, fx::hsv565(std::fmod(now * 0.2f, 1.0f), 0.7f, 1.0f), text, cx, y1);
+    } else if (info.holiday >= 0 && std::fmod(now, 10.0f) < 5.0f) {
+      // Update 23: the holiday's greeting, taking turns with the name.
+      const fx::HolidayInfo& h = fx::holidayInfo(static_cast<fx::Holiday>(info.holiday));
+      os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565(h.hue, 0.6f, 1.0f), h.greeting, cx, y1);
+    } else if (info.birthdaySoon[0] != '\0' && std::fmod(now, 10.0f) < 5.0f) {
+      // Update 23: a birthday coming up this week, taking turns with the name.
+      std::snprintf(text, sizeof(text), info.soonSleeps == 1 ? "%s's birthday tomorrow!" : "%s's birthday: %d sleeps",
+                    info.birthdaySoon, info.soonSleeps);
+      canvas.setFont(&fonts::FreeSansBold9pt7b);
+      const float w = canvas.textWidth(text);
+      holidayart::cake(canvas, cx - w * 0.5f - R * 0.08f, y1 + R * 0.01f, R * 0.055f, now);
+      os::text(canvas, &fonts::FreeSansBold9pt7b, fx::hsv565(0.92f, 0.45f, 1.0f), text, cx, y1);
     } else if (frame.name != nullptr && std::strcmp(frame.name, fx::kDefaultName) != 0) {
       // Update 12 (the Party Puck's update 56): whose watch this is, in a
       // colour of its own, so Bjorn's and Artemis's are easy to tell apart.
@@ -191,11 +208,13 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       os::drawStatus(canvas, theme, info, static_cast<int>(y1));
     }
 
-    // Update 11: a battery to read without words, between the 12 and the
-    // words: green when full, orange when half gone, red and blinking when
-    // nearly empty, with a lightning bolt while charging.
+    // Update 11: a battery to read without words: green when full, orange
+    // when half gone, red and blinking when nearly empty, with a lightning
+    // bolt while charging. Update 23 (the owner: "the battery symbol is in
+    // the face ... could be to the right or left of hands instead"): beside
+    // the middle, between it and the 3, and smaller.
     if (info.battery >= 0) {
-      const float bw = R * 0.3f, bh = R * 0.15f, bx = cx - bw * 0.5f - R * 0.015f, by = cy - R * 0.46f - bh * 0.5f;
+      const float bw = R * 0.22f, bh = R * 0.11f, bx = cx + R * 0.42f - bw * 0.5f, by = cy - bh * 0.5f;
       const int pct = info.battery;
       const float hue = pct > 50 ? 0.33f : (pct > 20 ? 0.08f : 0.0f);
       const bool blink = pct <= 20 && !info.charging && std::fmod(now, 1.0f) < 0.5f;

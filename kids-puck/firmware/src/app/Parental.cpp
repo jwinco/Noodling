@@ -39,7 +39,19 @@ char* word(char** p) {
 }
 }  // namespace
 
+namespace {
+constexpr char kBirthdaysKey[] = "bdays";  // the Party Puck's key, so old lists stay
+constexpr char kDatesKey[] = "counts";
+}  // namespace
+
+void Parental::setBirthdays(const char* list) {
+  std::snprintf(birthdays_, sizeof(birthdays_), "%s", list);
+  platform::saveText(kBirthdaysKey, birthdays_);
+}
+
 void Parental::begin() {
+  platform::loadText(kBirthdaysKey, birthdays_, sizeof(birthdays_));
+  platform::loadText(kDatesKey, dates_, sizeof(dates_));
   fx::parentalDefaults(rules_);
   char text[160];
   if (platform::loadText(kRulesKey, text, sizeof(text))) fx::parentalDecodeRules(text, rules_);
@@ -185,6 +197,44 @@ void Parental::obey(char* text, const PartyInfo& info) {
       return;
     }
     error = "A name of 1 to 12 letters";
+  } else if (std::strcmp(what, "bday") == 0 || std::strcmp(what, "count") == 0) {
+    // Update 23: birthdays and countdown dates.
+    const bool bday = what[0] == 'b';
+    char* list = bday ? birthdays_ : dates_;
+    const size_t size = bday ? sizeof(birthdays_) : sizeof(dates_);
+    const char* sub = word(&p);
+    bool changed = false;
+    if (std::strcmp(sub, "add") == 0) {
+      const char* date = word(&p);
+      int y = 0, m = 0, d = 0;
+      const int got = std::sscanf(date, "%d-%d-%d", &y, &m, &d);
+      if (got == 2) d = m, m = y, y = 0;
+      int pic = 0;
+      if (!bday) {
+        pic = fx::countPictureOf(word(&p));
+        if (pic < 0) pic = 0;
+      }
+      while (*p == ' ') ++p;
+      const bool ok = (got == 2 || (got == 3 && !bday)) &&
+                      (bday ? fx::birthdayAdd(list, size, p, m, d) : fx::countdownAdd(list, size, p, y, m, d, pic));
+      if (ok) {
+        changed = true;
+      } else {
+        error = bday ? "Birthday: a name and a date (up to 24)" : "Countdown: a name and a date (up to 12)";
+      }
+    } else if (std::strcmp(sub, "del") == 0) {
+      changed = fx::listRemove(list, std::atoi(word(&p)));
+    } else if (std::strcmp(sub, "clear") == 0) {
+      list[0] = '\0';
+      changed = true;
+    }
+    if (changed) platform::saveText(bday ? kBirthdaysKey : kDatesKey, list);
+    if (error == nullptr) {
+      char line[fx::kBirthdayListSize + 24];
+      std::snprintf(line, sizeof(line), "parental %s=%s", bday ? "bdays" : "counts", list);
+      platform::phoneWrite(line);
+      return;
+    }
   } else if (std::strcmp(what, "touchreset") == 0) {
     // Update 6: undo the Touch check's correction from the phone.
     touchfix::reset();

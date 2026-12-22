@@ -34,6 +34,8 @@ constexpr size_t kFishTankApp = 100;    // update 11: Pretty Lights
 // 101 to 106 (update 12): Snowman Globe, Holly, Candle, Liquid Light, Firefly Jar, Koi Pond.
 constexpr size_t kTouchCheckApp = 97;  // update 6: Settings, Touch check
 constexpr size_t kBatteryTestApp = 107;  // update 19: Settings, Battery
+constexpr size_t kCountdownApp = 108;    // update 23: Holidays
+constexpr size_t kHolidaysApp = 109;
 constexpr size_t kLeaderApp = 52;
 constexpr size_t kFirefliesApp = 53;
 constexpr size_t kHeartbeatApp = 54;

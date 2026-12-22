@@ -7,8 +7,8 @@
 // for the clock, and the questions for the Picture Words and Numbers games.
 namespace fx {
 
-// "seven o'clock", "quarter past seven", "ten minutes to eight": how a
-// child learns to say the time. `hour` 0 to 23.
+// "seven o'clock", "three oh five", "nine ten", "four forty-five": the
+// time as people say it (update 23). `hour` 0 to 23.
 void timeInWords(int hour, int minute, char* out, size_t size);
 // "one" to "twenty-nine".
 const char* numberWord(int n);

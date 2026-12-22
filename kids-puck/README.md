@@ -136,6 +136,10 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
+- **New in update 23**, with sound: [every holiday](previews/holidays/every-holiday.mp4),
+  [the Countdown app](previews/holidays/countdown.mp4) (a birthday, Christmas, New Year,
+  a school day), [a birthday reminder on the clock](previews/holidays/clock-birthday-reminder.mp4)
+  and [the clock on Christmas](previews/holidays/clock-on-christmas.mp4) (GIFs beside them).
 - **New in update 22**, with sound: Woodies, the family's black cat,
   [peeking out of his box and popping out](previews/woodies/kitten-from-the-box.mp4),
   [canned food, then a drink from the faucet](previews/woodies/faucet-and-canned-food.mp4),
@@ -216,8 +220,8 @@ this was a Grown-ups page in the watch's Settings.)
 ## What's on it
 
 The watch starts on the clock: a round face to learn the time on, with
-rainbow numbers, the minutes round the edge, the time in words and in
-numbers. A tap opens the **picture menu**: a ring of bubbles with pictures;
+rainbow numbers, the minutes round the edge, the time in words ("three oh
+five") and in numbers. A tap opens the **picture menu**: a ring of bubbles with pictures;
 tap one to open it. Inside a group, **B** (top right) is the next one and
 **A** goes back to the pictures; holding B is brightness.
 
@@ -226,7 +230,7 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 | Moth | **Dusty** | The pet moth |
 | abc 123 | **Learn** | Picture Words (tap the word for the picture), Numbers (count, add, take away), Copy Me (copy a tune on four coloured pads) |
 | Game pad | **Games** | Marble Maze (tilt to roll), Tumble (shake the snow globe of squares), Dance Score, Hot Potato (between the two kids' watches), Name Plinko |
-| Tree | **Christmas** | Snowman Globe (shake it to make it snow), Holly, Candle, Snow Globe, Light Strand, Disco Ornament, Candy Cane, Yule Log, Ugly Sweater, Santa's Belly, Reindeer Stampede, Unwrap, New Year countdown |
+| Tree | **Holidays** | **Countdown** (sleeps until the holidays, birthdays and your own dates; tap the sides to change), **Holidays** (a scene for each big holiday; tap the sides to change), Snowman Globe (shake it to make it snow), Holly, Candle, Snow Globe, Light Strand, Disco Ornament, Candy Cane, Yule Log, Ugly Sweater, Santa's Belly, Reindeer Stampede, Unwrap, New Year countdown |
 | Music note | **Dance Party** | The light shows that dance to music, and Justin's originals |
 | Flower | **Pretty Lights** | Fish Tank (tap to feed the fish, tilt to slosh the water), Koi Pond (touch the water and they come), Firefly Jar, Liquid Light (tilt it), Rose Bloom, Golden Spiral, Fireflies, Bees, Mood Ring |
 | Flashlight | **Flashlight** | A night light (white or red); since update 7 it has a bubble of its own |
@@ -405,6 +409,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 20 (22 December 2026) | 25.9% | 74.4% |
 | 21 (22 December 2026) | 25.9% | 82.8% |
 | 22 (22 December 2026) | 25.7% | 81.2% |
+| 23 (22 December 2026) | 25.7% | 81.6% |
 
 ## For builders
 

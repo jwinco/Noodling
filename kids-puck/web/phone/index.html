@@ -59,6 +59,34 @@
 </div>
 
 <div class="card">
+  <h2>Birthdays</h2>
+  <p><input id="bdayName" maxlength="20" placeholder="For example Grandma">
+    <input id="bdayDate" type="date"> <button id="bdayAdd">Add birthday</button></p>
+  <table id="bdays"></table>
+  <p class="note">Up to 24. On the day the clock says "Happy birthday" with a pop-up; in the week before it shows
+    "Grandma's birthday: 3 sleeps", and the Countdown app (in Holidays) counts the sleeps. Only the month and day are
+    kept, so the year doesn't matter.</p>
+</div>
+
+<div class="card">
+  <h2>Countdowns</h2>
+  <p><input id="countName" maxlength="20" placeholder="For example First day of school">
+    <input id="countDate" type="date">
+    <select id="countPic">
+      <option value="school">School bus</option><option value="plane">Plane</option><option value="present">Present</option>
+      <option value="sun">Sun</option><option value="tent">Tent</option><option value="house">House</option>
+      <option value="heart">Heart</option><option value="balloon">Balloon</option><option value="snow">Snowflake</option>
+      <option value="star">Star</option>
+    </select>
+    <label><input id="countYearly" type="checkbox"> every year</label>
+    <button id="countAdd">Add countdown</button></p>
+  <table id="counts"></table>
+  <p class="note">Up to 12 dates of your own (school, a trip, a visit). The Countdown app shows them with the holidays
+    and birthdays, soonest first: the picture, the number of sleeps and a moon for each (up to ten) to count. A date
+    that has passed drops off, unless it is every year.</p>
+</div>
+
+<div class="card">
   <h2>Grown-up PIN</h2>
   <p><input id="pin" type="password" inputmode="numeric" placeholder="PIN" size="8"> <button id="usePin">Use</button></p>
   <p class="note">Every change needs the PIN, so the kids can't change the rules from another phone. Until you set one, any
@@ -219,7 +247,7 @@ document.addEventListener('click', (e) => {
   }, 6000);
 }, true);
 // What a button needs: the update that brought it in.
-const needs = { touchShow: 18, battShow: 19 };
+const needs = { touchShow: 18, battShow: 19, bdayAdd: 23, countAdd: 23 };
 
 const clock = (m) => {
   const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0');
@@ -246,6 +274,33 @@ function heard(line) {
     return;
   }
   if (line.startsWith('parental ') || line.startsWith('dusty ')) answered();
+  if (line.startsWith('parental bdays=') || line.startsWith('parental counts=')) {
+    // Update 23: the birthdays and countdown dates, each with a Remove button.
+    const bday = line.startsWith('parental bdays=');
+    const list = line.slice(bday ? 15 : 16).split('|').filter((e) => e.trim());
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const pics = ['star', 'school bus', 'plane', 'present', 'sun', 'tent', 'house', 'heart', 'balloon', 'snowflake'];
+    const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    let html = '';
+    list.forEach((e, i) => {
+      let text = e;
+      if (bday) {
+        const at = e.lastIndexOf(' '), [m, d] = e.slice(at + 1).split('-').map(Number);
+        text = esc(e.slice(0, at)) + ': ' + (months[m - 1] || '?') + ' ' + d;
+      } else {
+        const [pic, date, ...name] = e.split(':');
+        const p = date.split('-').map(Number), y = p.length === 3 ? p[0] : 0, m = p[p.length - 2], d = p[p.length - 1];
+        text = esc(name.join(':')) + ': ' + (months[m - 1] || '?') + ' ' + d + (y ? ', ' + y : ', every year') +
+               ' (' + (pics[Number(pic)] || 'star') + ')';
+      }
+      html += `<tr><td>${text}</td><td><button data-del="${bday ? 'bday' : 'count'} del ${i}">Remove</button></td></tr>`;
+    });
+    $(bday ? 'bdays' : 'counts').innerHTML = html || '<tr><td class="note">None yet.</td></tr>';
+    $(bday ? 'bdays' : 'counts').querySelectorAll('button[data-del]').forEach((b) => {
+      b.onclick = () => parent(b.dataset.del);
+    });
+    return;
+  }
   if (line === 'parental touch=reset') {
     say('Touch is back to how it came.');
   } else if (line.startsWith('parental touch=')) {
@@ -374,12 +429,26 @@ async function connect() {
     send(`time ${Math.floor(now.getTime() / 1000)} ${-now.getTimezoneOffset()}`);
     parent('status');
     parent('dusty');
+    parent('bday list');  // update 23
+    parent('count list');
   } catch (e) {
     say('Could not connect: ' + e.message);
   }
 }
 
 $('connect').onclick = connect;
+$('bdayAdd').onclick = () => {
+  const name = $('bdayName').value.trim(), date = $('bdayDate').value;
+  if (!name || !date) { say('Type a name and pick the date first.'); return; }
+  parent('bday add ' + date.slice(5) + ' ' + name);
+  $('bdayName').value = '';
+};
+$('countAdd').onclick = () => {
+  const name = $('countName').value.trim(), date = $('countDate').value;
+  if (!name || !date) { say('Type a name and pick the date first.'); return; }
+  parent('count add ' + ($('countYearly').checked ? date.slice(5) : date) + ' ' + $('countPic').value + ' ' + name);
+  $('countName').value = '';
+};
 $('usePin').onclick = () => { localStorage.setItem('kidsPin', $('pin').value.trim()); parent('status'); parent('dusty'); };
 $('setPin').onclick = () => {
   const fresh = $('newPin').value.trim();

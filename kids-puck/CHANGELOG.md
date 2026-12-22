@@ -4,6 +4,62 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 23 - 22 December 2026: Holidays, Countdown, birthdays; the clock says the time as people do
+
+From the owner: "have things for each holiday. Big ones for kids ... Have a
+countdown app ... birthday reminders. Make a bunch of birthday slots ...
+the battery symbol is in the face", then "the battery could be to the right
+or left of hands instead. Also the ten minutes past isn't really how you say
+the time. It's three oh five".
+
+**New**
+- **Countdown** (in the Holidays bubble): one thing at a time, soonest
+  first: the holidays, the birthdays and dates you add on the phone. A big
+  picture (a holiday's own, a birthday cake, or the date's picture), the
+  number of **sleeps**, and a little moon for each sleep up to ten, so
+  Bjorn can count them. "Today!" with fireworks on the day. Tap the right
+  or left side for the next or the one before, the middle to hear it
+  (Jingle Bells for Christmas, Happy Birthday for a birthday). The picture
+  bounces to the music.
+- **Holidays** (in the Holidays bubble): a scene for each big holiday: New
+  Year (confetti and fireworks), Valentine's Day (a big heart, hearts
+  rising), St. Patrick's Day (a shamrock, gold coins and shamrocks
+  falling), Easter (painted eggs), Mother's Day (a flower), Father's Day (a
+  tie and stars), the Fourth of July (a red, white and blue star and
+  fireworks), Halloween (a smiling pumpkin, friendly ghosts and sweets),
+  Thanksgiving (a turkey and falling leaves) and Christmas (a twinkling
+  tree and snow). It opens on today's holiday or the next one and says how
+  many sleeps until it. Everything floats or falls on its own, jumps on the
+  beat, and blows about when the watch tilts; New Year and the Fourth have
+  fireworks on the beat. Tap the sides to change holiday, the middle for a
+  shower.
+- **Birthdays**: up to 24, added on the phone page's new **Birthdays**
+  card (a name and a date; each has a Remove button). On the day the clock
+  says "Happy birthday" with a pop-up (as before); in the week before, the
+  clock shows "Grandma's birthday: 3 sleeps" with a little cake, taking
+  turns with the child's name. Phone command `parent <PIN> bday add 12-24
+  Grandma`, `bday del <n>`, `bday clear`, `bday list`.
+- **Countdowns** card on the phone page: up to 12 dates of your own (school,
+  a trip, a visit), each with a picture (school bus, plane, present, sun,
+  tent, house, heart, balloon, snowflake or star), once or every year.
+  Phone command `parent <PIN> count add 2027-01-06 school First day of
+  school` (or `07-15` for every year), `count del <n>`, `count clear`.
+- **On a holiday** the clock shows its picture in place of the sun or moon,
+  its greeting ("Happy Halloween!") taking turns with the name, and a
+  pop-up as the day starts.
+
+**Changed**
+- The clock's words say the time the way people read a clock: "three oh
+  five", "nine ten", "seven fifteen", "eleven forty-five", "seven
+  o'clock" (they were "ten minutes past nine" and "quarter to eight").
+- The clock's battery is smaller and sits to the right of the middle,
+  beside the hands, instead of under the 12 in the words' way.
+- The Christmas bubble is now **Holidays**: Countdown and Holidays first,
+  then all the Christmas shows as before.
+
+**Fixed**
+- Nothing else.
+
 ## Update 22 - 22 December 2026: Woodies the black cat; room to grow; new backgrounds
 
 From the owner: "One more pet": Woodies, the family's black cat, from his

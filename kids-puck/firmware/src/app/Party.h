@@ -230,7 +230,7 @@ class Party {
   Tally tally_;
   float sinceWater_ = 0.0f;
   float waterNagIn_ = 3600.0f;
-  char birthdays_[200] = "";
+  char soonName_[24] = "";  // update 23: the next birthday within a week
   char birthday_[24] = "";
   char meet_[fx::kMeetLength + 1] = "";
   double lat_ = 0.0, lon_ = 0.0;

@@ -67,7 +67,7 @@ PictureHome::Icon homeIcon(const char* name) {
   struct Pair { const char* name; PictureHome::Icon icon; };
   static constexpr Pair kIcons[] = {
       {"Dusty", PictureHome::Moth},        {"Learn", PictureHome::Learn},
-      {"Games", PictureHome::Games},       {"Christmas", PictureHome::Tree},
+      {"Games", PictureHome::Games},       {"Holidays", PictureHome::Tree},
       {"Dance Party", PictureHome::Note},  {"Pretty Lights", PictureHome::Flower},
       {"Flashlight", PictureHome::Torch}, {"Bedtime", PictureHome::Moon},
       {"Grown-ups", PictureHome::Timer},

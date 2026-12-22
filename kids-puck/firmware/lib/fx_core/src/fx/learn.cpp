@@ -37,24 +37,27 @@ const char* numberWord(int n) {
   return kNumbers[n];
 }
 
+// Update 23 (the owner: "ten minutes past isn't really how you say the
+// time. It's three oh five"): the time as people read a clock out loud:
+// "three oh five", "nine ten", "four forty-five", "seven o'clock".
 void timeInWords(int hour, int minute, char* out, size_t size) {
   hour = ((hour % 24) + 24) % 24;
   minute = ((minute % 60) + 60) % 60;
   const int h12 = hour % 12 == 0 ? 12 : hour % 12;
-  const int next = h12 % 12 + 1;
   if (minute == 0) {
     std::snprintf(out, size, "%s o'clock", numberWord(h12));
-  } else if (minute == 15) {
-    std::snprintf(out, size, "quarter past %s", numberWord(h12));
-  } else if (minute == 30) {
-    std::snprintf(out, size, "half past %s", numberWord(h12));
-  } else if (minute == 45) {
-    std::snprintf(out, size, "quarter to %s", numberWord(next));
-  } else if (minute < 30) {
-    std::snprintf(out, size, "%s minute%s past %s", numberWord(minute), minute == 1 ? "" : "s", numberWord(h12));
+  } else if (minute < 10) {
+    std::snprintf(out, size, "%s oh %s", numberWord(h12), numberWord(minute));
+  } else if (minute < 20) {
+    std::snprintf(out, size, "%s %s", numberWord(h12), numberWord(minute));
   } else {
-    const int to = 60 - minute;
-    std::snprintf(out, size, "%s minute%s to %s", numberWord(to), to == 1 ? "" : "s", numberWord(next));
+    static const char* const kTens[] = {"twenty", "thirty", "forty", "fifty"};
+    const int tens = minute / 10, ones = minute % 10;
+    if (ones == 0) {
+      std::snprintf(out, size, "%s %s", numberWord(h12), kTens[tens - 2]);
+    } else {
+      std::snprintf(out, size, "%s %s-%s", numberWord(h12), kTens[tens - 2], numberWord(ones));
+    }
   }
 }
 

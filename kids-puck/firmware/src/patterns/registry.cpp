@@ -1,3 +1,4 @@
+#include "patterns/holiday/KidHolidays.h"
 #include "patterns/BrushTeethPattern.h"
 #include "patterns/registry.h"
 
@@ -123,6 +124,8 @@ const std::vector<Pattern*>& allPatterns() {
   static FireflyJarPattern& fireflyJar = made<FireflyJarPattern>();
   static KoiPondPattern& koiPond = made<KoiPondPattern>();
   static BatteryTestPattern& batteryTest = made<BatteryTestPattern>();
+  static CountdownPattern& countdown = made<CountdownPattern>();  // update 23
+  static HolidaysPattern& holidays = made<HolidaysPattern>();
   Pattern* const none = &orbits;  // a number not on this watch
 
   static const std::vector<Pattern*> patterns = {
@@ -144,6 +147,7 @@ const std::vector<Pattern*>& allPatterns() {
       &brushTeeth, &fishTank,                                                                          // 99-100 (update 11)
       &snowmanGlobe, &holly, &candle, &liquidLight, &fireflyJar, &koiPond,                             // 101-106 (update 12)
       &batteryTest,                                                                                    // 107 (update 19)
+      &countdown, &holidays,                                                                           // 108-109 (update 23)
   };
   return patterns;
 }
@@ -155,7 +159,7 @@ const std::vector<Category>& allCategories() {
       {"Dusty", "Your pet moth", 0.80f, {92}},
       {"Learn", "Words, numbers, copy me", 0.13f, {94, 95, 96}},
       {"Games", "Tilt, shake, dance, catch", 0.30f, {8, 7, 33, 57, 6}},
-      {"Christmas", "Snow, lights, reindeer", 0.99f, {101, 102, 103, 61, 62, 59, 63, 60, 66, 67, 68, 69, 78}},
+      {"Holidays", "Countdowns, every holiday, Christmas", 0.99f, {108, 109, 101, 102, 103, 61, 62, 59, 63, 60, 66, 67, 68, 69, 78}},
       {"Dance Party", "Lights that dance to music", 0.83f, {9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5}},
       {"Pretty Lights", "Fish, koi, fireflies, roses", 0.93f, {100, 106, 105, 104, 16, 21, 53, 50, 55}},
       {"Flashlight", "A night light", 0.14f, {51}},  // update 7: in Silly's place, so saved menu bits line up
@@ -169,8 +173,9 @@ size_t crewPatternId(size_t local) {
   // 82 Bardo Reimagined, 83 to 91 Living Art, 92 Dusty; Kids Puck: 93 the
   // rest screen, 94 to 96 the learning games, 97 the Touch check, 98 Sleepy Sheep and 99 Brush Teeth, sent as the Clock; 100 Fish Tank as Fireflies;
   // update 12, from the Party Puck: 101 Snowman Globe as Tumble, 102 Holly as Light Strand,
-  // 103 Candle as Yule Log, 104 Liquid Light as Plasma, 105 Firefly Jar as Fireflies, 106 Koi Pond as Star Field; 107 the battery test as the Clock.
-  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 36, 36, 36, 36, 36, 36, 36, 53, 7, 62, 60, 1, 53, 5, 36};
+  // 103 Candle as Yule Log, 104 Liquid Light as Plasma, 105 Firefly Jar as Fireflies, 106 Koi Pond as Star Field; 107 the battery test as the Clock;
+  // update 23: 108 Countdown as the Clock, 109 Holidays as Fireworks.
+  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 36, 36, 36, 36, 36, 36, 36, 53, 7, 62, 60, 1, 53, 5, 36, 36, 12};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;

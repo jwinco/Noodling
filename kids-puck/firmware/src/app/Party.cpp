@@ -11,6 +11,7 @@
 #include "fx/newyear.h"
 #include "fx/petlink.h"
 #include "fx/color.h"
+#include "fx/holiday.h"
 #include "fx/sky.h"
 #include "patterns/Pattern.h"
 #include "fx/rampage.h"
@@ -56,7 +57,6 @@ constexpr char kMoodKey[] = "mood";
 constexpr char kLostKey[] = "lost";
 constexpr char kTimersKey[] = "timers";
 constexpr char kTallyKey[] = "tally";
-constexpr char kBirthdaysKey[] = "bdays";
 constexpr char kLatKey[] = "lat";
 constexpr char kLonKey[] = "lon";
 constexpr char kBounceCountKey[] = "bsn";
@@ -98,6 +98,8 @@ void Party::begin(const char* name, uint16_t pattern) {
   firefly_.setPhase(static_cast<float>(fx::idHash(id) % 1000) / 1000.0f);  // each starts out of step
   info_.mood = platform::loadSetting(kMoodKey, 0);
   parental_.begin();
+  info_.birthdays = parental_.birthdays();  // update 23
+  info_.countdowns = parental_.countdowns();
   crew_.setMood(info_.mood);
 
   // Warnings only once the ear guard has been calibrated on the phone page:
@@ -142,7 +144,6 @@ void Party::begin(const char* name, uint16_t pattern) {
       if (now > 0 && when > 0 && now - when > 12 * 3600) tally_ = Tally();
     }
   }
-  platform::loadText(kBirthdaysKey, birthdays_, sizeof(birthdays_));
   lat_ = platform::loadSetting(kLatKey, static_cast<int>(fx::kHomeLat * 1e6)) / 1e6;
   lon_ = platform::loadSetting(kLonKey, static_cast<int>(fx::kHomeLon * 1e6)) / 1e6;
   utcOffset_ = platform::loadSetting(kUtcKey, -420);  // Boise in winter until the phone says otherwise
@@ -886,11 +887,23 @@ void Party::runSky() {
   int64_t utc = 0;
   if (platform::clockNow(&utc)) info_.moon = fx::moonPhase(utc);
   const bool wasBirthday = birthday_[0] != '\0';
-  if (!fx::birthdayToday(birthdays_, t.month, t.day, birthday_, sizeof(birthday_))) birthday_[0] = '\0';
+  if (!fx::birthdayToday(parental_.birthdays(), t.month, t.day, birthday_, sizeof(birthday_))) birthday_[0] = '\0';
   info_.birthday = birthday_;
   if (birthday_[0] != '\0' && !wasBirthday) {
     showAlert("HAPPY BIRTHDAY", birthday_, fx::hsv565(0.90f, 0.7f, 1.0f));
   }
+  // Update 23: today's holiday (a greeting and its picture on the clock,
+  // and a pop-up as it starts), and birthdays coming up within a week.
+  const int wasHoliday = info_.holiday;
+  info_.holiday = fx::holidayOn(t.year, t.month, t.day);
+  if (info_.holiday >= 0 && info_.holiday != wasHoliday) {
+    const fx::HolidayInfo& h = fx::holidayInfo(static_cast<fx::Holiday>(info_.holiday));
+    showAlert(h.greeting, "", fx::hsv565(h.hue, 0.7f, 1.0f));
+  }
+  if (!fx::birthdaySoon(parental_.birthdays(), t.year, t.month, t.day, 7, soonName_, sizeof(soonName_), &info_.soonSleeps)) {
+    soonName_[0] = '\0';
+  }
+  info_.birthdaySoon = soonName_;
   info_.burnNight = info_.easterEggs && fx::isBurnNight(t.year, t.month, t.day);
   info_.july4 = info_.easterEggs && t.month == 7 && t.day == 4;
 }
@@ -1043,6 +1056,7 @@ void Party::obey(const fx::Command& c, const char* name) {
   if (c.type == fx::CommandType::Parent) {
     parental_.obey(const_cast<char*>(c.text), info_);
     if (const char* n = parental_.takeName()) asks_.name = n;  // update 15
+    skyMinute_ = -1;  // update 23: birthdays may have changed
     return;
   }
   // Locked: the phone may only unlock it (or set the clock, or ask how it is).
@@ -1159,8 +1173,7 @@ void Party::obey(const fx::Command& c, const char* name) {
       timers_.add(c.text, static_cast<int>(c.number) * 60);
       break;
     case fx::CommandType::Birthdays:
-      std::snprintf(birthdays_, sizeof(birthdays_), "%s", c.text);
-      platform::saveText(kBirthdaysKey, birthdays_);
+      parental_.setBirthdays(c.text);  // update 23: Parental keeps the list
       skyMinute_ = -1;
       break;
     case fx::CommandType::Meet:
