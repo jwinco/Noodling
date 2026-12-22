@@ -561,6 +561,9 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `fx/fun_signals`, `fx/fun_meter`, his tests; `Pattern::audioBlock` gets
   every 16 ms mic block. Originals in `art/originals/devin-fun-meter/`.
   Simulator: hold D to dance, `STOPWATCH_DANCE=<from>-<to>`. Crew 43.
+  Update 63: his newest dial (commit b6e49df, straight bezel; the update
+  55 art is in `art/originals/devin-fun-meter/update-55/`), and 131 is in
+  Beat Shows as well as Party.
 - **Updates page** (22 December 2026, the owner, from Justin's idea):
   jwinco.github.io/Noodling/updates/ is made from `m5-stopwatch/CHANGELOG.md`
   by `tools/make-updates-page.py` in the website job, so writing the
@@ -772,3 +775,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-22 | Settings sorted into pages, from the Kids Puck (update 60); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.5% | 26.1% | 65.1% |
 | 2026-12-22 | Top buttons to sleep, built-in touch fix, last restart, from the Kids Puck (update 61); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.1% |
 | 2026-12-22 | Seasonal folder: holidays and Santa Rampage out of the everyday menus (update 62); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |
+| 2026-12-22 | Devin's newest Fun Meter dial, in Beat Shows too (update 63); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |

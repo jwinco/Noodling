@@ -15,6 +15,33 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 63 - 22 December 2026: Devin's Fun Meter, newest dial, with the light shows
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-63/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-63/TAP-Guide.pdf)
+
+The owner's friend Devin Throngard has been refining his analog Fun Meter
+and gave permission to pull his latest. In every full build (B14, Molly's
+and TAP).
+
+**New**
+- **Devin's Fun Meter in Light Shows, Beat Shows** (and so in All Light
+  Shows), after Koi Pond. It stays in Party too. It was hard to find among
+  the visualizers at the party.
+
+**Changed**
+- **Devin's newest dial** (his commit of 18 December, "Straighten Fun
+  Meter bezel"): the glass window has straight edges. His meter's code and
+  logic were already the latest. The update 55 artwork and preview are kept
+  (`art/originals/devin-fun-meter/update-55/`,
+  `previews/party-tools/update-55/`).
+- New preview: [previews/party-tools/131-devins-fun-meter.gif](previews/party-tools/131-devins-fun-meter.gif).
+
+**Fixed**
+- Nothing this time.
+
+---
+
 ## Update 62 - 22 December 2026: the holidays get their own folder
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-62/Party-Puck-Guide.pdf)

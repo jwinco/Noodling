@@ -19,3 +19,11 @@ tests in `firmware/test/test_fun_signals/` and `test_fun_meter/`
 by `tools/rgb565_to_cpp.py` (his build linked the .rgb565 file with an
 assembler `.incbin`, which our Windows simulator build can't follow). After
 re-baking the art, run that script again.
+
+## Update 63: the straightened bezel
+
+Devin's newest artwork (commit b6e49df, 18 December 2026, "Straighten Fun
+Meter bezel"): `console.png`, `FunMeter.rgb565` and `FunMeterArt.h` are now
+that version, as received. The update 55 artwork is kept unchanged in
+`update-55/`. His pattern, logic, notes and tools did not change in that
+commit.

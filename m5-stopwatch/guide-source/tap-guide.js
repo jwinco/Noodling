@@ -43,9 +43,16 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 62</h2>
+  <h2>What's new in update 63</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 63: Devin's Fun Meter, newest dial, now with the light shows</h3>
+  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
+    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/devin-meter.png" style="width:100%"><div class="cap">Devin's Fun Meter</div></div>
+    <p class="small" style="margin:0">Devin's latest artwork for his meter: the glass window has straight edges now, as on a
+    real panel meter. It was only in the Party group, so it was hard to find with the other visualizers: it is now in
+    <b>Light Shows, Beat Shows</b> (and so in All Light Shows) as well as Party.</p>
+  </div>
   <h3>Update 62: the holidays get their own folder</h3>
   <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
     <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/seasonal.png" style="width:100%"><div class="cap">Seasonal</div></div>
@@ -77,9 +84,6 @@ const { chromium } = require('playwright');
     <b>System checks</b>. Each switch moved to its topic's page; nothing about the switches changed, and your watch keeps
     every setting it had. Hold A to go back from a page.</p>
   </div>
-  <h3>Update 59: the phone page hears the whole answer</h3>
-  <p class="small" style="margin:0 0 4px">Long answers from the watch to the phone page could arrive with pieces missing,
-  or not at all. Each piece is now sent as soon as it is made. Nothing to change on your side.</p>
 <div class="foot"><span>TAP</span><span>2</span></div>`);
 
     // What it is.

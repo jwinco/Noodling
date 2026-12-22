@@ -3,8 +3,8 @@
 // The Party Puck update this firmware is. Shown on the welcome screen and
 // copied by CI onto the installer page, so the two can be compared at a
 // glance. Bump it with every update (CHANGELOG.md).
-#define PARTY_PUCK_UPDATE 62
-#define PARTY_PUCK_UPDATE_TEXT "Update 62"
+#define PARTY_PUCK_UPDATE 63
+#define PARTY_PUCK_UPDATE_TEXT "Update 63"
 
 // Which build this is, shown with the update number (update 45 named them):
 // Molly's edition, TAP, or the B14 friend build. Since update 48 TAP is

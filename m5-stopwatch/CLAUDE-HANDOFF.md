@@ -10,6 +10,13 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 63: Devin's newest Fun Meter dial (22 December 2026)
+
+- Devin's 131 also sits in Beat Shows (after 125). Crew number unchanged
+  (43). Artwork from his PartyPack commit b6e49df (18 December); code,
+  logic and tests there match ours. Nothing newer was published on his
+  GitHub as of 22 December.
+
 ## Update 62: Seasonal folder (22 December 2026)
 
 - No new patterns or crew numbers. `allCategories()` gained a folder

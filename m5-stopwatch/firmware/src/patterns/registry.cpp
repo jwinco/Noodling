@@ -439,7 +439,7 @@ const std::vector<Category>& allCategories() {
         {"Light Shows", "Every show, sorted into groups", 0.83f, {}, -1, true},
         {"All Light Shows", "Every show - B and A step through", 0.92f, {}, kLightShows, false, true},
         {"Beat Shows", "Hit on the kick, and Justin's originals", 0.83f,
-         {9, 10, 11, 12, 13, 14, 15, 123, 124, 125, 0, 1, 2, 3, 4, 5, 6, 7, 8}, kLightShows},
+         {9, 10, 11, 12, 13, 14, 15, 123, 124, 125, 131, 0, 1, 2, 3, 4, 5, 6, 7, 8}, kLightShows},  // 131 Devin's meter here too (update 63)
         {"Living Art", "Paintings that dance", 0.80f,
          {83, 84, 85, 86, 87, 88, 89, 90, 91, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107}, kLightShows},
 #ifdef TOTEM_TAP
