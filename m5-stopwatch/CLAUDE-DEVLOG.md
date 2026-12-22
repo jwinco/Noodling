@@ -3,6 +3,15 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-22 (website: Updates page)
+- The owner asked for the update notes Justin suggested as a web page.
+  `tools/make-updates-page.py` turns CHANGELOG.md into
+  `web/updates/index.html` (not committed); the website job runs it on
+  every publish. It reads only the Markdown the changelog uses (sections,
+  lists, tables, bold, code, links). The latest three updates start open;
+  `updates/#update-N` opens one. The installers' build box links there,
+  except TAP's (plain box, no Party Puck history).
+
 ## 2026-12-22 (update 59)
 - NimBLE's `NimBLECharacteristic::notify()` with no data only marks the
   value changed (`ble_gatts_chr_updated`); the host task sends it later,

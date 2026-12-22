@@ -19,7 +19,7 @@
       const when = new Date(info.built);
       const local = when.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
       const items = (info.history || [])
-        .map((h) => `<li><b>Update ${esc(h.update)}</b> (${esc(h.date)}): ${esc(h.title)}</li>`)
+        .map((h) => `<li><a href="${root}updates/#update-${esc(h.update)}"><b>Update ${esc(h.update)}</b></a> (${esc(h.date)}): ${esc(h.title)}</li>`)
         .join('');
       const line = `<p><b>Update ${esc(info.update)}</b>, built ${esc(local)} (your time), version ${esc(info.commit)}.</p>`;
       if (plain) {
@@ -29,7 +29,7 @@
       box.innerHTML =
         line +
         `<p>Everything is explained in ${guide}, always the latest. ` +
-        `<a href="https://github.com/jwinco/Noodling/blob/main/m5-stopwatch/CHANGELOG.md">Full change history</a> · ` +
+        `<a href="${root}updates/">Every update</a> · ` +
         `<a href="https://github.com/jwinco/Noodling/releases">older guides</a></p>` +
         (items ? `<p>Recent updates:</p><ul>${items}</ul>` : '');
     })

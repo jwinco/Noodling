@@ -540,6 +540,12 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `fx/fun_signals`, `fx/fun_meter`, his tests; `Pattern::audioBlock` gets
   every 16 ms mic block. Originals in `art/originals/devin-fun-meter/`.
   Simulator: hold D to dance, `STOPWATCH_DANCE=<from>-<to>`. Crew 43.
+- **Updates page** (22 December 2026, the owner, from Justin's idea):
+  jwinco.github.io/Noodling/updates/ is made from `m5-stopwatch/CHANGELOG.md`
+  by `tools/make-updates-page.py` in the website job, so writing the
+  changelog entry is all it needs. Keep changelog entries to plain Markdown
+  (sections, "- " lists, tables, bold, code, links). Linked from the home
+  page and the build box (not TAP's).
 - Two builds: `-DTOTEM_VISUALIZERS_ONLY` (`stopwatch-visualizers`,
   `sim-visualizers`) is just patterns 0 to 30 with flat B/A cycling, no
   menus and no `Party` (`FrameInfo::party` is null there, so light shows 0

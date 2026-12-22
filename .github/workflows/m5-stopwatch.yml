@@ -336,6 +336,11 @@ jobs:
           json.dump(info, open('m5-stopwatch/web/build-info.json', 'w'), indent=1)
           print(info)
           PY
+      # The Updates page (22 December 2026): every update from CHANGELOG.md,
+      # made fresh on each publish so it never needs editing by hand.
+      - name: Make the Updates page
+        working-directory: m5-stopwatch
+        run: python3 tools/make-updates-page.py CHANGELOG.md web/updates/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: m5-stopwatch/web
