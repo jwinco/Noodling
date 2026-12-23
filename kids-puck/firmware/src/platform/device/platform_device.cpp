@@ -424,6 +424,10 @@ void logf(const char* format, ...) {
 // alone (RTC_NOINIT), so the next start can read what led up to it.
 namespace {
 RTC_NOINIT_ATTR fx::Trail rtcTrail;
+// Update 32: a second copy in ordinary memory a restart leaves alone
+// (.noinit). The owner's first crash log came with the trail empty, so the
+// RTC copy may not live through every kind of restart. Both get every line.
+__NOINIT_ATTR fx::Trail ramTrail;
 char* previousTrail = nullptr;  // PSRAM (update 29: fast RAM is scarce)
 char* crashText = nullptr;
 constexpr size_t kPreviousSize = 1200, kCrashSize = 320;
@@ -437,11 +441,15 @@ void startTrail() {
   if (previousTrail == nullptr || crashText == nullptr) return;
   previousTrail[0] = crashText[0] = '\0';
   uint32_t boots = 0;
-  if (fx::trailValid(rtcTrail)) {
-    fx::trailFormat(rtcTrail, previousTrail, kPreviousSize);
-    boots = rtcTrail.boots + 1;
+  const fx::Trail* last = fx::trailValid(ramTrail) && ramTrail.count > 0 ? &ramTrail
+                          : fx::trailValid(rtcTrail)                    ? &rtcTrail
+                                                                         : nullptr;
+  if (last != nullptr) {
+    fx::trailFormat(*last, previousTrail, kPreviousSize);
+    boots = last->boots + 1;
   }
   fx::trailClear(rtcTrail, boots);
+  fx::trailClear(ramTrail, boots);
   // The crash area of the flash (partition "coredump"): which task, where,
   // and the calls that led there. Erased once read, so it shows once.
   if (esp_core_dump_image_check() == ESP_OK) {
@@ -472,6 +480,7 @@ void trail(const char* format, ...) {
   vsnprintf(text, sizeof(text), format, args);
   va_end(args);
   fx::trailAdd(rtcTrail, millis(), text);
+  fx::trailAdd(ramTrail, millis(), text);
 }
 
 const char* lastTrail() {
@@ -505,7 +514,11 @@ void runBackground(void*) {
 void runInBackground(void (*work)(void*), void* context) {
   background = {work, context};
   const BaseType_t otherCore = xPortGetCoreID() == 0 ? 1 : 0;
-  if (xTaskCreatePinnedToCore(runBackground, "background", 8192, nullptr, 1, nullptr, otherCore) != pdPASS) {
+  // Update 32: at the idle task's own priority, so they take turns. At 1 a
+  // long job (making a song) kept that core's idle task from ever running,
+  // and the task watchdog restarted the watch (the owner's update 30 crash:
+  // "froze (watchdog)", task background, in renderSound).
+  if (xTaskCreatePinnedToCore(runBackground, "background", 8192, nullptr, tskIDLE_PRIORITY, nullptr, otherCore) != pdPASS) {
     logf("could not start the background task");
   }
 }

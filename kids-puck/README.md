@@ -431,7 +431,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 28 (22 December 2026) | 25.9% | 82.9% |
 | 29 (22 December 2026) | 25.9% | 83.0% |
 | 30 (22 December 2026) | 25.9% | 37.4% (of 13.9 MB, was 6.25 MB; 2 MB spare) |
-| 31 (23 December 2026) | 25.9% | 37.4% |
+| 31 (23 December 2026) | 26.2% | 37.4% |
 
 ## For builders
 

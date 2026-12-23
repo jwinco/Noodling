@@ -841,7 +841,23 @@ Untested on a watch.
 - Bath bubbles `rb * (0.26 + 0.04 * (i % 3))` (were 0.16 + 0.03), tap reach
   0.36 R (was 0.3 R). `previews/watch-log/update-30-bigger-bubbles.png`.
 
-## Update 31: System checks in one place, Speed page, log Copy
+## Update 31: the watchdog crash, System checks in one place, Speed page, log Copy
+
+- **The crash** (update 30's Watch log, `froze (watchdog)`, `task background
+  pc 4215885e`, decoded with addr2line on a build of 8d7038e:
+  `__kernel_rem_pio2f` < `sinf` < `wave`/`tone` < `renderSound` (playTune) <
+  `makeInBackground` < `runBackground`). `runInBackground`'s task ran at
+  priority 1 on core 0, and a long render kept IDLE0 (priority 0, the only
+  task the task watchdog watches) from running for 5 s. Now
+  `tskIDLE_PRIORITY`, so they share the core. `fx/sound.cpp`'s `wsin()` wraps
+  angles to 0..2 pi before `std::sin` (newlib's sinf is slow past about 200;
+  overtones reach thousands); output within 2 of 32767 of before. On the
+  computer it is slower (glibc's sinf has no slow path), on the watch
+  unmeasured: the Speed check's "Making a sound" will say.
+- Trail kept twice: `rtcTrail` (RTC_NOINIT) and `ramTrail` (`__NOINIT_ATTR`,
+  1 KB of fast RAM, 25.9% to 26.2%); `startTrail` reads the RAM copy first.
+  The owner's crash record had an empty trail; which copy survives on the
+  watch is unknown.
 
 - The owner's watch answered `log` with "Unknown parent command", which
   only updates before 29 say: that watch wasn't on 29 or 30 (check its
@@ -936,4 +952,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-22 | Update 28: Settings grouped by topic, crew switches kept off, Updates page | 25.9% | 82.9% |
 | 2026-12-22 | Update 29: Watch log (crash trail, core dump summary), speaker stays on between sounds, turning off fixes, deeper bath | 25.9% | 83.0% |
 | 2026-12-22 | Update 30: one 13.9 MB program area (was 6.25 MB) and 2 MB spare, settings area unchanged; bigger bath bubbles | 25.9% | 37.4% |
-| 2026-12-23 | Update 31: every check under System checks, Speed page on the watch, log Copy on the phone | 25.9% | 37.4% |
+| 2026-12-23 | Update 31: watchdog crash fixed (background sounds at idle priority), every check under System checks, Speed page, log Copy | 26.2% | 37.4% |

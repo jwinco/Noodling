@@ -8,6 +8,16 @@ namespace {
 
 constexpr float kPi = 3.14159265f;
 constexpr float kTwoPi = 6.2831853f;
+
+// Update 32: sin of an angle brought back to 0..2 pi first. The watch's sinf
+// takes a slow path (__kernel_rem_pio2f) for angles past about 200, and the
+// tunes' overtones reach 2000 and more: making a song then took long enough
+// to set off the watchdog (the owner's crash on update 30, decoded from its
+// core dump). Same sound, a few times quicker.
+inline float wsin(float x) {
+  if (x >= 0.0f && x < kTwoPi) return std::sin(x);
+  return std::sin(x - kTwoPi * std::floor(x / kTwoPi));
+}
 constexpr float kRate = static_cast<float>(kSoundRate);
 constexpr float kPeak = 0.66f;  // of full scale, at the loudest
 
@@ -40,17 +50,17 @@ struct Mix {
 };
 
 float wave(Wave w, float phase, float age) {
-  const float s = std::sin(phase);
+  const float s = wsin(phase);
   switch (w) {
     case Wave::Sine: return s;
-    case Wave::Soft: return 0.8f * s + 0.25f * std::sin(2.0f * phase) + 0.1f * std::sin(3.0f * phase);
+    case Wave::Soft: return 0.8f * s + 0.25f * wsin(2.0f * phase) + 0.1f * wsin(3.0f * phase);
     case Wave::Reed: return std::tanh(2.2f * s) * 0.8f;
     case Wave::Bell:
-      return 0.7f * s + 0.35f * std::sin(2.76f * phase) * std::exp(-age * 9.0f) +
-             0.2f * std::sin(5.4f * phase) * std::exp(-age * 18.0f);
+      return 0.7f * s + 0.35f * wsin(2.76f * phase) * std::exp(-age * 9.0f) +
+             0.2f * wsin(5.4f * phase) * std::exp(-age * 18.0f);
     case Wave::Box:  // a music box: a bright strike that rings away
-      return 0.75f * s + 0.3f * std::sin(2.0f * phase) * std::exp(-age * 6.0f) +
-             0.18f * std::sin(4.0f * phase) * std::exp(-age * 14.0f);
+      return 0.75f * s + 0.3f * wsin(2.0f * phase) * std::exp(-age * 6.0f) +
+             0.18f * wsin(4.0f * phase) * std::exp(-age * 14.0f);
   }
   return s;
 }
@@ -73,7 +83,7 @@ void tone(Mix& m, float t0, float dur, const Tone& t) {
   const float ratio = std::log(t.f1 / t.f0);
   for (size_t i = 0; i < n; ++i) {
     const float age = i / kRate, x = static_cast<float>(i) / n;
-    float semis = t.vibrato * std::sin(kTwoPi * t.vibRate * age) - t.bend * std::exp(-age * 40.0f);
+    float semis = t.vibrato * wsin(kTwoPi * t.vibRate * age) - t.bend * std::exp(-age * 40.0f);
     const float f = t.f0 * std::exp(ratio * x) * std::exp2(semis / 12.0f);
     phase += kTwoPi * f / kRate;
     if (phase > kTwoPi * 64.0f) phase -= kTwoPi * 64.0f;
@@ -100,7 +110,7 @@ void hiss(Mix& m, float t0, float dur, float amp, float bright, float attack, fl
     if (age < attack) env = age / attack;
     const float left = dur - age;
     if (left < release) env *= left / release;
-    if (wobble > 0.0f) env *= 1.0f - wobbleDepth * (0.5f + 0.5f * std::sin(kTwoPi * wobble * age));
+    if (wobble > 0.0f) env *= 1.0f - wobbleDepth * (0.5f + 0.5f * wsin(kTwoPi * wobble * age));
     m.put(start + i, amp * env * lp * (1.0f / (0.15f + bright)));
   }
 }
@@ -247,7 +257,7 @@ void make(Mix& m, Sound s, float p, uint32_t seed) {
           const float age = k / kRate;
           phase += kTwoPi * (t.f0 * (i ? 0.94f : 1.0f)) / kRate;
           float env = std::fmin(1.0f, age / 0.12f) * std::fmin(1.0f, (0.75f - age) / 0.25f);
-          const float roll = 0.35f + 0.65f * std::fabs(std::sin(kPi * 24.0f * age));
+          const float roll = 0.35f + 0.65f * std::fabs(wsin(kPi * 24.0f * age));
           m.put(start + k, 0.5f * env * roll * wave(Wave::Reed, phase, age));
         }
         hiss(m, t0, 0.75f, 0.12f, 0.08f, 0.15f, 0.3f, 24.0f, 0.8f);
@@ -294,9 +304,9 @@ void make(Mix& m, Sound s, float p, uint32_t seed) {
       float phase = 0.0f;
       for (size_t k = 0; k < n; ++k) {
         const float age = k / kRate;
-        const float f = (180.0f + 260.0f * std::exp(-age * 5.0f) * (1.0f + 0.5f * std::sin(kTwoPi * 14.0f * age))) * p;
+        const float f = (180.0f + 260.0f * std::exp(-age * 5.0f) * (1.0f + 0.5f * wsin(kTwoPi * 14.0f * age))) * p;
         phase += kTwoPi * f / kRate;
-        m.put(k, 0.55f * std::exp(-age * 4.0f) * std::fmin(1.0f, age / 0.005f) * std::sin(phase));
+        m.put(k, 0.55f * std::exp(-age * 4.0f) * std::fmin(1.0f, age / 0.005f) * wsin(phase));
       }
       break;
     }
@@ -550,7 +560,7 @@ size_t renderBabble(const char* text, float pitch, int16_t* out, size_t max) {
     // Speech rises a little at the start and falls towards the end, and
     // rises at a question.
     const float through = syllables > 1 ? static_cast<float>(n) / (syllables - 1) : 0.0f;
-    float lift = 1.0f + 0.12f * std::sin(through * kPi) - 0.1f * through;
+    float lift = 1.0f + 0.12f * wsin(through * kPi) - 0.1f * through;
     bool question = false;
     for (const char* e = c; *e; ++e) question = *e == '?';
     if (question && n + 1 == syllables) lift *= 1.25f;
@@ -564,7 +574,7 @@ size_t renderBabble(const char* text, float pitch, int16_t* out, size_t max) {
       p1 += kTwoPi * f * glide / kRate;
       p2 += kTwoPi * f * glide * mouth / kRate;
       const float env = std::fmin(1.0f, age / 0.008f) * std::fmin(1.0f, (0.085f - age) / 0.03f);
-      m.put(start + k, 0.5f * env * (0.75f * std::sin(p1) + 0.3f * std::sin(p2)));
+      m.put(start + k, 0.5f * env * (0.75f * wsin(p1) + 0.3f * wsin(p2)));
     }
     at += step;
     ++n;
