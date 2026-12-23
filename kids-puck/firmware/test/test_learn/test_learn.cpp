@@ -14,16 +14,16 @@ static void says(int h, int m, const char* want) {
 }
 
 void test_the_time_in_words() {
-  says(7, 0, "seven o'clock");
-  says(0, 0, "twelve o'clock");
-  says(15, 5, "three oh five");
-  says(9, 10, "nine ten");
-  says(19, 15, "seven fifteen");
-  says(7, 30, "seven thirty");
-  says(12, 45, "twelve forty-five");
-  says(23, 59, "eleven fifty-nine");
-  says(3, 1, "three oh one");
-  says(9, 22, "nine twenty-two");
+  says(7, 0, "Seven O'Clock");
+  says(0, 0, "Twelve O'Clock");
+  says(15, 5, "Three Oh Five");
+  says(9, 10, "Nine Ten");
+  says(19, 15, "Seven Fifteen");
+  says(7, 30, "Seven Thirty");
+  says(12, 45, "Twelve Forty-Five");
+  says(23, 59, "Eleven Fifty-Nine");
+  says(3, 1, "Three Oh One");
+  says(9, 22, "Nine Twenty-Two");
 }
 
 void test_word_questions_are_fair() {

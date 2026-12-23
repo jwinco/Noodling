@@ -4,6 +4,15 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 32 - 23 December 2026: the time in capitals
+
+From the owner: "Why is the written time all lowercase? Would look better
+with a capital letter start of each word".
+
+**Changed**
+- The clock's written time starts each word with a capital: "Six
+  Forty-Five", "Three Oh Five", "Seven O'Clock".
+
 ## Update 31 - 23 December 2026: the pet crash fixed, every check in one place
 
 From the owner: the pets crashed and reset on every action, the Watch log

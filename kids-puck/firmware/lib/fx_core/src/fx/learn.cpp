@@ -59,6 +59,14 @@ void timeInWords(int hour, int minute, char* out, size_t size) {
       std::snprintf(out, size, "%s %s-%s", numberWord(h12), kTens[tens - 2], numberWord(ones));
     }
   }
+  // Update 32 (the owner): a capital at the start of each word, and after a
+  // hyphen or an apostrophe ("Three Oh Five", "Twelve Forty-Five", "Seven
+  // O'Clock").
+  bool start = true;
+  for (char* c = out; *c != '\0'; ++c) {
+    if (start && *c >= 'a' && *c <= 'z') *c = static_cast<char>(*c - 'a' + 'A');
+    start = *c == ' ' || *c == '-' || *c == '\'';
+  }
 }
 
 const char* pictureWord(Picture p) {

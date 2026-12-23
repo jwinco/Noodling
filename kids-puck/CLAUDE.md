@@ -875,6 +875,12 @@ Untested on a watch.
   back to "press and hold the log"; the text file has the speed lines.
   `previews/watch-log/update-31-system-checks.png`.
 
+## Update 32: the time in capitals
+
+`fx::timeInWords` capitalises each word, and after a hyphen or apostrophe
+("Six Forty-Five", "Seven O'Clock"); `test_learn` updated. Only the
+clock face uses it. `previews/clock/update-32-time-in-capitals.png`.
+
 ## Install pages ask before erasing (22 December 2026)
 
 With `new_install_prompt_erase: false` ESP Web Tools erases every watch that
@@ -953,3 +959,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-22 | Update 29: Watch log (crash trail, core dump summary), speaker stays on between sounds, turning off fixes, deeper bath | 25.9% | 83.0% |
 | 2026-12-22 | Update 30: one 13.9 MB program area (was 6.25 MB) and 2 MB spare, settings area unchanged; bigger bath bubbles | 25.9% | 37.4% |
 | 2026-12-23 | Update 31: watchdog crash fixed (background sounds at idle priority), every check under System checks, Speed page, log Copy | 26.2% | 37.4% |
+| 2026-12-23 | Update 32: the time in capitals | 26.2% | 37.4% |
