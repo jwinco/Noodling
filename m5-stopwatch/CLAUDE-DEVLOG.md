@@ -3,6 +3,19 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-23 (update 66)
+- Playwright's Chromium runs WebGL 2 in the cloud container (SwiftShader:
+  `--use-angle=swiftshader --enable-unsafe-swiftshader`), fast enough to
+  raymarch a detailed scene at 932 x 932 in a few seconds. Good for
+  lifelike pictures without photos.
+- Eight M5Canvas objects cost about 2.8 KB of internal RAM (each object
+  lives in internal RAM even with its pixels in PSRAM): one stacked sheet
+  brought it back to 368 bytes.
+- The nutcracker's look took several renders: the first beard hid the
+  face, the hat was too tall, the jaw stuck out like a box, the skin washed
+  out to white under a strong key light (ACES tone mapping), and the face
+  was too small on a 1.75 inch screen until the bust was zoomed in.
+
 ## 2026-12-22 (update 65)
 - Screenshot runs keep no saved text, so the Watch log's crash page said
   "No crash saved" in the simulator; the simulator now keeps that one key

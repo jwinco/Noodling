@@ -10,6 +10,13 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 66: Nutcracker Badge (23 December 2026)
+
+- 135, `holiday/NutcrackerPattern` (Holiday Lights / TAP Seasonal Lights,
+  after Fireplace), crew 76. Pictures rendered from a 3D model
+  (`art/nutcracker/`), stored as JPEGs (`NutcrackerArt.h`), opened into one
+  PSRAM sheet; jaw and eye patches are copied over the badge each frame.
+
 ## Update 65: buzz for alerts, Watch log, sleep fix (22 December 2026)
 
 - Watch log is app 134 (in no menu; Settings opens it; crew 36).

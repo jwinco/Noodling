@@ -559,6 +559,13 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   hidden groups: "hideCats7", "hideCatsM4", "hideCatsT3". Seasonal things
   go in that folder from now on. The guide's Rampage pages sit just before
   the appendix.
+  **Update 66**: the Nutcracker Badge (135, Holiday Lights and TAP's
+  Seasonal Lights, crew 76), the owner: "well rendered and life like". A 3D
+  model rendered in headless Chromium's WebGL (`art/nutcracker/`:
+  `nutcracker.frag`, `render.js`, `make-art.py` writes
+  `holiday/NutcrackerArt.h`); `holiday/NutcrackerPattern` copies the badge
+  and jaw/eye patches from one PSRAM sheet, plus snow behind him and glints.
+  Use this way for other lifelike pictures.
   Candle keeps its wax in a member cache, Holly's leaves are 2 x 2, art
   shows open with a fast arctangent (the owner found Candle slow to start).
 - **Update 55**: Devin's Fun Meter (131, Party), by the owner's friend
@@ -785,3 +792,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-22 | Devin's newest Fun Meter dial, in Beat Shows too (update 63); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |
 | 2026-12-22 | Devin's Fun Meter in the visualizers build (update 64); visualizers 12.0% / 20.2%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |
 | 2026-12-22 | Buzz for alerts, Watch log, top-button sleep fix from the Kids Puck (update 65); visualizers 12.0% / 20.3%; Molly's edition 29.6% / 68.1%; TAP 26.1% / 57.7% | 26.1% | 65.3% |
+| 2026-12-23 | Nutcracker Badge (update 66); visualizers 12.0% / 20.3%; Molly's edition 29.8% / 70.4%; TAP 26.2% / 60.0% | 26.3% | 67.5% |

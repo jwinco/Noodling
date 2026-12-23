@@ -235,6 +235,7 @@ move.
 
 | 108 | [Ornament](previews/holiday/108-ornament.gif) | A red glass ornament on a brass cap and thread, swinging gently, light drifting over it and sparkles twinkling (update 43, from ChatGPT's winter artwork). |
 | 109 | [Fireplace](previews/holiday/109-fireplace.gif) | Two glowing logs; the embers flicker and sparks rise (update 43, from ChatGPT's winter artwork). |
+| 135 | [Nutcracker Badge](previews/holiday/135-nutcracker-badge.gif) | Update 66 (the owner: "well rendered and life like"): a wooden nutcracker soldier in a gold badge, a 3D model lit like a studio photo (glossy lacquer, brushed gold, a fur beard; [art/nutcracker/](art/nutcracker/)). His jaw cracks down on every kick, his painted eyes glance from side to side, a glint runs round the gold rim (brighter on the beat), the star on his hat flashes every fourth beat, and snow falls behind him. In quiet music he chomps now and then by himself. Tap him and he chomps and looks your way. In every full build, TAP too (Seasonal Lights there). |
 
 More are on the way from paintings (frosted window, poinsettia, pine and
 snow, an ornament, a wreath, cocoa, gingerbread): see
@@ -432,7 +433,7 @@ into a **Seasonal** folder, so the rest of the menu is for any night out.
 | Wellness | Breathe, Meditate, Ear Guard |
 | **Seasonal** (folder) | Update 62. Not in All Light Shows |
 | - New Year | The countdown to midnight |
-| - Holiday Lights | Holly, Candle, Ornament, Fireplace, Snowman Globe, the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69), Rampage DJ, Santa Strip. TAP: Seasonal Lights |
+| - Holiday Lights | Holly, Candle, Ornament, Fireplace, Nutcracker Badge, Snowman Globe, the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69), Rampage DJ, Santa Strip. TAP: Seasonal Lights |
 | - Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal. TAP: North Pole, without Rampage |
 | Settings | Always the last row. See below |
 
@@ -680,7 +681,7 @@ friends' builds.
 - **Seasonal** (update 49) is TAP's holiday group, in place of Holiday,
   Santa Rampage and Naughty Lights. Since update 52 it holds the apps
   (North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal),
-  and Holly, Candle, Ornament, Fireplace, Snowman Globe and the fourteen
+  and Holly, Candle, Ornament, Fireplace, the Nutcracker Badge, Snowman Globe and the fourteen
   Christmas light shows are in Light Shows, **Seasonal Lights**. The cues
   are "Seasonal cues" in Settings, Crew, and Spell it out spells TAP, POP and
   CHEERS instead of B14, RAMPAGE and BOISE.

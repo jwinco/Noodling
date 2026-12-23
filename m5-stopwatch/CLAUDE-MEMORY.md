@@ -53,6 +53,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-22 | 63 Devin's newest dial, his meter in Beat Shows too (Molly 29.6% (97,020 B) / 68.0% (4,458,207 B), TAP 26.0% (85,276 B) / 57.6% (3,774,899 B)) | 26.1% (85,516 B) | 65.2% (4,269,683 B) | 12.0% (39,364 B) | 12.9% (846,007 B) |
 | 2026-12-22 | 64 Devin's meter in the visualizers build (Molly 29.6% (97,020 B) / 68.0% (4,458,207 B), TAP 26.0% (85,276 B) / 57.6% (3,774,899 B)) | 26.1% (85,516 B) | 65.2% (4,269,683 B) | 12.0% (39,380 B) | 20.2% (1,326,247 B) |
 | 2026-12-22 | 65 Buzz for alerts, Watch log, sleep fix (Molly 29.6% (97,156 B) / 68.1% (4,465,311 B), TAP 26.1% (85,412 B) / 57.7% (3,781,871 B)) | 26.1% (85,652 B) | 65.3% (4,276,707 B) | 12.0% (39,428 B) | 20.3% (1,329,287 B) |
+| 2026-12-23 | 66 Nutcracker Badge (Molly 29.8% (97,524 B) / 70.4% (4,612,799 B), TAP 26.2% (85,780 B) / 60.0% (3,929,327 B)) | 26.3% (86,020 B) | 67.5% (4,424,167 B) | 12.0% (39,428 B) | 20.3% (1,329,287 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

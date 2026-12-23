@@ -15,6 +15,41 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 66 - 23 December 2026: the Nutcracker Badge
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-66/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-66/TAP-Guide.pdf)
+
+The owner asked for "a nutcracker badge but make sure it's well rendered and
+life like".
+
+**New**
+- **Nutcracker Badge** (135, Seasonal, Holiday Lights; TAP: Seasonal
+  Lights; Molly's edition too): a wooden nutcracker soldier in a gold badge.
+  He is a 3D model (his shako with its star plate and cords, the plume, the
+  painted face, a fur beard, moustache and eyebrows, the red coat with gold
+  frogging and epaulettes), lit like a studio photo with soft shadows and
+  reflections, so the lacquer shines and the beard looks like real fur. The
+  model and the script that makes the pictures are in `art/nutcracker/`.
+  On the watch:
+  - his jaw cracks down on every kick, and now and then by itself in quiet
+    music;
+  - his painted eyes glance from side to side every few seconds;
+  - a glint runs steadily round the gold rim, brighter on the beat, and the
+    star on his hat flashes every fourth beat;
+  - snow falls behind him, brighter on the beat;
+  - a tap makes him chomp and look your way.
+  Preview: [previews/holiday/135-nutcracker-badge.gif](previews/holiday/135-nutcracker-badge.gif).
+  He takes about 143 KB of flash and, once opened, 1.1 MB of the watch's
+  big memory (kept for next time). Untested on a watch: if he stutters,
+  tell us.
+
+**Changed**
+- The guide's page 2 now starts at update 62 (update 61 is still in this
+  changelog).
+
+---
+
 ## Update 65 - 22 December 2026: it buzzes for messages and alerts, and keeps a log
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-65/Party-Puck-Guide.pdf)
