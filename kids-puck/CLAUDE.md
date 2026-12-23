@@ -841,6 +841,24 @@ Untested on a watch.
 - Bath bubbles `rb * (0.26 + 0.04 * (i % 3))` (were 0.16 + 0.03), tap reach
   0.36 R (was 0.3 R). `previews/watch-log/update-30-bigger-bubbles.png`.
 
+## Update 31: System checks in one place, Speed page, log Copy
+
+- The owner's watch answered `log` with "Unknown parent command", which
+  only updates before 29 say: that watch wasn't on 29 or 30 (check its
+  start screen's version before chasing a crash). The phone page's
+  `needs` now has `logShow`, `logSave`, `logCopy`, `logClear` at 29.
+- System checks page: `kItVersion` (shows `PARTY_PUCK_UPDATE_TEXT`),
+  `kItWatchLog`, `kItSpeed`, `kItBatteryNow` (also on Battery and power),
+  `kItBatteryTest`, `kItTouch`, `kItAbout`.
+- `WatchLogPattern`: 3 pages (`kPages`), page 2 Speed from `fx::slowStats()`;
+  `WatchLogPattern::openOn(page)` picks the page the next open shows
+  (System checks' Speed check row). The simulator never calls `noteSlow`,
+  so its Speed page shows zeros.
+- Phone page: `freshLog(then)` sends `speed` then `log` and runs `then` when
+  the trail arrives (`logThen`); Copy uses `navigator.clipboard`, falling
+  back to "press and hold the log"; the text file has the speed lines.
+  `previews/watch-log/update-31-system-checks.png`.
+
 ## Install pages ask before erasing (22 December 2026)
 
 With `new_install_prompt_erase: false` ESP Web Tools erases every watch that
@@ -918,3 +936,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-22 | Update 28: Settings grouped by topic, crew switches kept off, Updates page | 25.9% | 82.9% |
 | 2026-12-22 | Update 29: Watch log (crash trail, core dump summary), speaker stays on between sounds, turning off fixes, deeper bath | 25.9% | 83.0% |
 | 2026-12-22 | Update 30: one 13.9 MB program area (was 6.25 MB) and 2 MB spare, settings area unchanged; bigger bath bubbles | 25.9% | 37.4% |
+| 2026-12-23 | Update 31: every check under System checks, Speed page on the watch, log Copy on the phone | 25.9% | 37.4% |

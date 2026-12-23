@@ -94,7 +94,7 @@ enum SettingItem {
   kItBatteryNow, kItSaver, kItFast, kItRadio, kItTurnOff,
   kItBluetooth, kItWifi,
   kItTorch, kItNewYear, kItEggs,
-  kItTouch, kItBatteryTest, kItWatchLog, kItAbout,
+  kItTouch, kItBatteryTest, kItWatchLog, kItAbout, kItSpeed, kItVersion,
   kItPage,  // + a page number: a row that opens that page
 };
 enum SettingPage { kPgTop, kPgScreen, kPgSound, kPgPet, kPgSafety, kPgPower, kPgConnect, kPgExtras, kPgChecks, kPageCount };
@@ -119,7 +119,8 @@ constexpr SettingsPage kPages[kPageCount] = {
      {kItBatteryNow, kItSaver, kItFast, kItRadio, kItTurnOff}, 5},
     {"Connections", "Bluetooth, Wi-Fi", 0.60f, {kItBluetooth, kItWifi}, 2},
     {"Extras", "Flashlight shortcut, New Year, surprises", 0.16f, {kItTorch, kItNewYear, kItEggs}, 3},
-    {"System checks", "Touch check, battery test, watch log, about", 0.50f, {kItTouch, kItBatteryTest, kItWatchLog, kItAbout}, 4},
+    {"System checks", "Version, watch log, speed, battery, touch", 0.50f,
+     {kItVersion, kItWatchLog, kItSpeed, kItBatteryNow, kItBatteryTest, kItTouch, kItAbout}, 7},
 };
 constexpr bool pagesFit() {
   for (const SettingsPage& p : kPages) {
@@ -702,6 +703,8 @@ void App::fillSettings() {
         menu_.setItem(row, "Watch log", crash ? "A crash is saved - tap to read" : "What it did lately, and crashes", 0.08f);
         break;
       }
+      case kItSpeed: menu_.setItem(row, "Speed check", "The slowest moments since it started", 0.12f); break;
+      case kItVersion: menu_.setItem(row, "This watch has", PARTY_PUCK_UPDATE_TEXT, 0.40f); break;  // update 31
       case kItAbout:
         menu_.setItem(row, "About", "Kids Puck, from the Party Puck and Justin's Stopwatch", 0.83f);
         break;
@@ -835,7 +838,13 @@ void App::menuPicked(int row) {
         category_ = -1;
         selectPattern(kBatteryTestApp, true);
         return;
+      case kItSpeed:  // update 31: the watch log's speed page
+        WatchLogPattern::openOn(2);
+        category_ = -1;
+        selectPattern(kWatchLogApp, true);
+        return;
       case kItWatchLog:  // update 29: the watch log
+        WatchLogPattern::openOn(0);
         category_ = -1;
         selectPattern(kWatchLogApp, true);
         return;

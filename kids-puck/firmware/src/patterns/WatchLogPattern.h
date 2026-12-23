@@ -10,6 +10,8 @@
 //   Last crash: what was saved at the start after a crash or freeze
 //        ("crashLog": version, reason, the crash area's task and calls, and
 //        the trail that led there).
+//   Speed (update 31): the slowest moments since the start (fx/slow.h,
+//        the phone page's Speed check), a line each.
 // Drag up and down to scroll. Hold A to go back, as everywhere. The phone
 // page shows and downloads the same (parent <PIN> log). In no menu; a tool,
 // so not beat-reactive.
@@ -21,6 +23,10 @@ class WatchLogPattern : public Pattern {
 
   // The saved crash log ("" if none), and saving one at start.
   static constexpr const char* kCrashKey = "crashLog";
+  // Update 31: which page the next open shows (Settings, System checks has
+  // a row for each): 0 now, 1 last crash, 2 speed.
+  static void openOn(int page) { startPage_ = page; }
+  static constexpr int kPages = 3;
 
  private:
   void load();
@@ -32,7 +38,8 @@ class WatchLogPattern : public Pattern {
   const char* rowAt_[kMaxRows] = {};
   int rowLen_[kMaxRows] = {};
   int rows_ = 0;
-  int page_ = 0;           // 0 now, 1 last crash
+  static inline int startPage_ = 0;
+  int page_ = 0;           // 0 now, 1 last crash, 2 speed
   float scroll_ = 0.0f;    // rows scrolled
   float refresh_ = 0.0f;   // seconds to the next refresh of "now"
   bool wasDown_ = false;

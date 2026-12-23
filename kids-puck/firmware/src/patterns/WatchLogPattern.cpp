@@ -5,6 +5,7 @@
 #include <cstring>
 
 #include "os/AppKit.h"
+#include "fx/slow.h"
 #include "platform/Platform.h"
 
 namespace {
@@ -15,7 +16,8 @@ constexpr int kRowChars = 34;  // fits the middle of the round screen in FreeSan
 void WatchLogPattern::begin(int width, int height) {
   (void)width;
   (void)height;
-  page_ = 0;
+  page_ = startPage_;
+  startPage_ = 0;
   scroll_ = 0.0f;
   refresh_ = 0.0f;
   wasDown_ = false;
@@ -44,6 +46,21 @@ void WatchLogPattern::load() {
       end = start - 1;
     }
     if (used == 0) std::snprintf(text_, sizeof(text_), "Nothing yet\n");
+  } else if (page_ == 2) {
+    // "frame:120/16/3,draw:..." as "frame: worst 120 ms, now 16, slow 3x".
+    static const char* const said[] = {"Whole frame", "Drawing", "Making a sound", "Speaker on", "Speaker off",
+                                       "Mic off", "Mic on"};
+    size_t used = 0;
+    text_[0] = '\0';
+    for (int i = 0; i < static_cast<int>(fx::Slow::kCount); ++i) {
+      const fx::SlowStat& s = fx::slowStats()[i];
+      const int w = std::snprintf(text_ + used, sizeof(text_) - used, "%s\nworst %u ms, last %u, slow %u times\n", said[i],
+                                  static_cast<unsigned>(s.worstMs), static_cast<unsigned>(s.lastMs),
+                                  static_cast<unsigned>(s.over));
+      if (w < 0 || used + w >= sizeof(text_)) break;
+      used += static_cast<size_t>(w);
+    }
+    std::snprintf(text_ + used, sizeof(text_) - used, "(slow = over %u ms)\n", static_cast<unsigned>(fx::kSlowMs));
   } else {
     static char* raw = static_cast<char*>(platform::allocLarge(kTextSize, 1));
     if (raw == nullptr) return;
@@ -94,7 +111,7 @@ void WatchLogPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     if (dragged_) scroll_ = downScroll_ + moved / kRowPx;
   }
   if (!t.down && wasDown_ && !dragged_) {
-    page_ = 1 - page_;
+    page_ = (page_ + 1) % kPages;
     scroll_ = 0.0f;
     load();
   }
@@ -103,7 +120,7 @@ void WatchLogPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (scroll_ < 0.0f) scroll_ = 0.0f;
   if (scroll_ > most) scroll_ = most;
 
-  if (page_ == 0 && !t.down) {
+  if (page_ != 1 && !t.down) {
     refresh_ -= frame.dt;
     if (refresh_ <= 0.0f) {
       refresh_ = 0.5f;
@@ -112,10 +129,10 @@ void WatchLogPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
 
   canvas.fillScreen(TFT_BLACK);
-  os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.5f, 0.5f, 1.0f), page_ == 0 ? "Watch log: now" : "Watch log: last crash",
+  os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.5f, 0.5f, 1.0f), page_ == 0 ? "Watch log: now" : page_ == 1 ? "Watch log: last crash" : "Speed check",
            cx, cy - R * 0.78f);
   os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.6f, 0.1f, 0.6f),
-           page_ == 0 ? "newest first - tap for last crash" : "tap for now - drag to scroll", cx, cy - R * 0.66f);
+           page_ == 0 ? "newest first - tap for last crash" : page_ == 1 ? "tap for speed - drag to scroll" : "tap for now - drag to scroll", cx, cy - R * 0.66f);
   canvas.setFont(&fonts::FreeSans9pt7b);
   canvas.setTextDatum(textdatum_t::middle_center);
   const int first = static_cast<int>(scroll_);

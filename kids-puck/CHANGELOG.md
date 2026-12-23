@@ -4,6 +4,34 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 31 - 23 December 2026: every check in one place, easier log download
+
+From the owner: the pets crashed and reset on every action, the Watch log
+"isn't recording and allowing download", Show said "unknown parent
+command", and "the menu isn't organized under settings to have all of the
+system checks including watch log, battery, speed etc all in one spot".
+
+**New**
+- Settings, System checks now has everything: **This watch has** (the
+  update number on the watch), **Watch log**, **Speed check**, **Battery**
+  (how full, as on the Battery page), **Battery test**, **Touch check**
+  and About.
+- **Speed check on the watch**: the Watch log's third page (a tap moves
+  Now, Last crash, Speed), and its own row in System checks. It shows the
+  slowest moments since the start, as the phone page's Speed check does.
+- Phone page, Watch log: a **Copy** button (paste the log into a message
+  when Download does nothing on the phone), and Download and Copy now
+  read the log and the speed check from the watch first, so one tap is
+  enough.
+
+**Fixed**
+- The phone page said only "Unknown parent command" when the watch has
+  an update older than 29, which has no Watch log. It now says the watch
+  has an older update and to install the latest. (That reply means the
+  watch that answered was not on update 29 or 30: the crashes on it are
+  most likely the old speaker and microphone switching that update 29
+  fixed.)
+
 ## Update 30 - 22 December 2026: room for much more, bigger bubbles
 
 From the owner: "can you change the partition sizes so we maintain the

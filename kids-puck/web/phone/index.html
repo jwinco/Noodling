@@ -164,7 +164,10 @@
   <p class="note">If the watch restarts or freezes, connect and tap Show, then Download and send Claude the file.
     It has the last crash the watch saved (what it was doing just before) and everything it has done since it
     started. The same is on the watch: Settings, System checks, Watch log.</p>
-  <button id="logShow">Show</button> <button id="logSave">Download</button> <button id="logClear">Forget the crash</button>
+  <button id="logShow">Show</button> <button id="logSave">Download</button> <button id="logCopy">Copy</button>
+  <button id="logClear">Forget the crash</button>
+  <p class="note">Download or Copy also add the speed check. If Download does nothing on your phone, tap Copy and
+    paste it into a message or note. Needs update 29 or newer on the watch.</p>
   <pre class="note" id="logResult" style="white-space:pre-wrap;max-height:16em;overflow:auto"></pre>
 </div>
 
@@ -275,7 +278,7 @@ document.addEventListener('click', (e) => {
   }, 6000);
 }, true);
 // What a button needs: the update that brought it in.
-const needs = { touchShow: 18, battShow: 19, bdayAdd: 23, countAdd: 23, speedShow: 26 };
+const needs = { touchShow: 18, battShow: 19, bdayAdd: 23, countAdd: 23, speedShow: 26, logShow: 29, logSave: 29, logCopy: 29, logClear: 29 };
 
 const clock = (m) => {
   const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0');
@@ -350,7 +353,9 @@ function heard(line) {
   } else if (line.startsWith('parental trail=')) {
     watchLog.trail = line.slice(15);
     showLog();
+    if (logThen) { const then = logThen; logThen = null; then(); }
   } else if (line.startsWith('parental speed=')) {
+    watchLog.speed = line.slice(15);
     // Update 26: "name:worst/newest/times over 50 ms,..." (fx/slow.h).
     const words = { frame: 'Slowest screen', draw: 'Slowest drawing', make: 'Making a sound', spkOn: 'Speaker on',
                     spkOff: 'Speaker off', micOff: 'Microphone off', micOn: 'Microphone back on' };
@@ -565,26 +570,37 @@ $('touchShow').onclick = () => parent('touch');
 $('battShow').onclick = () => parent('battery');
 $('speedShow').onclick = () => parent('speed');
 // Update 29: the watch log, shown here and saved as a text file for Claude.
-const watchLog = { crash: null, trail: null };
+const watchLog = { crash: null, trail: null, speed: '' };
 function logText() {
   const crash = watchLog.crash === null ? '(not read yet)' :
     watchLog.crash === '' ? 'none saved' : watchLog.crash.split(/[|;]/).join('\n');
   const parts = (watchLog.trail || '').split('|');
   const now = parts[0] ? parts[0].split(';').join('\n') : '(not read yet)';
   return 'Kids Puck watch log, ' + new Date().toString() + '\n' + parts.slice(1).join('  ') +
-    '\n\nLast crash saved:\n' + crash + '\n\nSince this start (oldest first, seconds):\n' + now + '\n';
+    '\n\nLast crash saved:\n' + crash + '\n\nSince this start (oldest first, seconds):\n' + now +
+    '\n\nSpeed check (worst/last ms/times slow):\n' + (watchLog.speed || '(not read)').split(',').join('\n') + '\n';
 }
 function showLog() { $('logResult').textContent = logText(); }
 $('logShow').onclick = () => parent('log');
-$('logSave').onclick = () => {
-  if (watchLog.trail === null) { parent('log'); say('Reading the log - tap Download again in a moment.'); return; }
+// Update 31: Download and Copy read the log first, then finish when it arrives.
+let logThen = null;
+function freshLog(then) { logThen = then; parent('speed'); setTimeout(() => parent('log'), 300); }
+$('logCopy').onclick = () => freshLog(() => {
+  const text = logText();
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
+    () => say('Watch log copied: paste it into a message.'),
+    () => say('Could not copy: press and hold the log below to select it.'));
+});
+$('logSave').onclick = () => freshLog(saveLog);
+function saveLog() {
   const blob = new Blob([logText()], { type: 'text/plain' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'kids-puck-log-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.txt';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-};
+  say('Watch log saved as a file (look in Downloads).');
+}
 $('logClear').onclick = () => { if (confirm('Forget the saved crash?')) parent('log clear'); };
 $('saveApps').onclick = () => {
   const ok = [...document.querySelectorAll('[data-ok]:checked')].map((c) => c.dataset.ok);
