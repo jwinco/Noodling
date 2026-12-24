@@ -31,7 +31,12 @@ after every firmware change). On top of them:
 ideas but no co-work." This chat is the Kids Puck's: it works only in
 `kids-puck/` (plus the Kids Puck steps of the shared website workflow).
 The Party Puck has its own session (`m5-stopwatch/FROM-THE-KIDS-PUCK.md`
-is its prompt) and never changes `kids-puck/`. Reading the Party Puck for
+is its prompt) and never changes `kids-puck/`. **The one exception**
+(the owner, 23 December 2026: "I want you to be able to update the from
+the kids file"): this chat keeps `m5-stopwatch/FROM-THE-KIDS-PUCK.md` up
+to date with every Kids Puck update (the one-line list of updates, the
+28-onward table, Running diagnostics, the owner's requests for it). It
+changes nothing else in `m5-stopwatch/`. Reading the Party Puck for
 ideas is fine; copying from it needs the owner's yes; never change it.
 
 ## Rules for the kids' build

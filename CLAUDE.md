@@ -92,7 +92,9 @@ branch, `gpt-party-puck`, with a copy of the update 24 project in
 The Kids Puck, a Christmas present for the owner's children Bjorn (4) and
 Artemis (7): a copy of the Party Puck (update 31) made for kids, with sound
 and a kid-friendly Dusty. Its rules and notes are in `kids-puck/CLAUDE.md`;
-read that before working there. Never change `m5-stopwatch/` for it.
+read that before working there. Never change `m5-stopwatch/` for it,
+except `m5-stopwatch/FROM-THE-KIDS-PUCK.md`, which the Kids Puck's chat
+keeps up to date (the owner, 23 December 2026).
 
 ## m5-stopwatch
 

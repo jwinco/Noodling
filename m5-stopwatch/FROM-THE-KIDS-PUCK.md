@@ -8,6 +8,27 @@ not work things out again.** The numbers in it were measured on the
 owner's real watches or in the simulator and are written down so nobody
 measures them twice.
 
+**Who keeps this file** (the owner, 23 December 2026: "I want you to be
+able to update the from the kids file"): the Kids Puck's chat writes and
+updates it, with every Kids Puck update. It is the one file outside
+`kids-puck/` that chat may change. The Party Puck's chat reads it and
+does not edit it.
+
+**What the owner asked to be in it:**
+- "add your fixes to the webpage and instructions to make the crash log
+  accessible and all of the stuff accessible on the webpage for running
+  diagnostics. I want that added to your text file so I can tell the
+  party puck how to do it": see "Running diagnostics".
+- "make sure all the edits we've done on here are on there for reference
+  so party puck can harvest whatever is helpful": see "Every Kids Puck
+  update, one line each" and "Everything the Kids Puck did in updates 28
+  to 33".
+- "The battery checker, tap calibrator and all of that should be built in
+  so they can be run from the party builds": see "System checks".
+- No guilt for kids (update 33) and "It's called a puck for my project
+  not watch" (update 33): ask the owner whether the Party Puck follows
+  them too.
+
 ---
 
 You are working on the Boise B14 Party Puck (`m5-stopwatch/`, on `main`).
@@ -43,6 +64,9 @@ On the work branch `claude/admiring-dijkstra-1d3mux` (not yet on `main`;
 FETCH_HEAD:<path>`):
 
 - **This prompt** (`m5-stopwatch/FROM-THE-KIDS-PUCK.md`).
+- **Party Puck update 61** (on `main`) already took table items 1, 2 and 3
+  below: the built-in touch fix, top buttons to sleep and "Last restart".
+  Skip them.
 - **Kids Puck update 28: Settings grouped by topic**, the same idea as the
   layout below, already built and working in the Kids Puck simulator.
   **Copy its structure** rather than designing one: `SettingItem`,
@@ -58,6 +82,42 @@ FETCH_HEAD:<path>`):
   Extras, System checks; it deliberately has **no crew page** (the owner
   doesn't want crew things on the kids' watches), so don't copy that
   omission: the Party Puck keeps its Crew page.
+
+## Every Kids Puck update, one line each
+
+The full notes are in `kids-puck/CLAUDE.md` (a section per update) and
+`kids-puck/CHANGELOG.md`.
+
+| Update | What changed |
+|---|---|
+| 1 | The Kids Puck begins as a copy of Party Puck update 31: sound made from scratch (`fx/sound.h`), a kids' Dusty. |
+| 2 | Bigger Dusty, four always-showing colour-coded care buttons, the loading page. |
+| 3 | Pictures for food, water, play and bed (`DustyProps`); a grown-ups page. |
+| 4 | Parental controls (`fx/parental.h`, phone page), picture home menu, Learn games, kids' clock face, bottle and diaper. |
+| 5 | The pet grows up over two weeks; tricks, games, milestones, a surprise a day, a memory book (`fx/dustylife.h`). |
+| 6 | Easier taps on the real watch (`fx/touchfix.h` smoothing), Touch check, Banana off. |
+| 7 | Settings code 1983, Sleepy Sheep, Flashlight bubble, Hot Dog off. |
+| 8 | Pet visits between two pucks (`fx/petlink.h`); the Party Puck's radio fixes. |
+| 9 | Dance, goodnight and sheep together; rested pets nap. |
+| 10 | Gentle buzzes (`fx/buzz.h`), side socket power off. |
+| 11 | Brush Teeth, Fish Tank, battery on the clock. |
+| 12 | Kids-only clean-up, speed (picture cache, 2 x 2 fur), six Party Puck shows, name on the clock, Turn off. |
+| 13 | Top-button power, fast charge, backgrounds and colours, bedtime, naming the pet. |
+| 14 | No help button. |
+| 15 | Restart rescue ("Last restart" on the start screen), child's name from the phone. |
+| 16 | Paws (Artemis's pet, rigged pictures), level water in Fish Tank, "yes" sounds, LED off asleep. |
+| 17 | Play together on visits, disco party, egg swipes, 16 kids' backgrounds. |
+| 18 | Read a puck's touch fix from the phone, built-in touch fix. |
+| 19 | Radio only when needed, calm screens at 20 frames a second, Battery test. |
+| 20 | Lady (Bjorn's pet), roomier visits, two meows, phone page errors and busy ticks. |
+| 21 | Timber (the family dog), stylized Lady, woof, ruff, howl. |
+| 22 | Woodies (the family cat), Paws packed smaller, backgrounds trimmed. |
+| 23 | Holidays and Countdown apps, birthdays and countdown dates, the time in words. |
+| 24 | Phone replies sent whole (the fix the Party Puck took as its update 59). |
+| 25 | Both pucks' touch fixes averaged in, first real battery numbers, phone page fills every card on connect. |
+| 26 | Rug and box reveals, "name your pet?" question, sounds made on the second core, Speed check. |
+| 27 | Bedtime routine, clock pages, turns itself off when unused, good morning scene, code on the clock, faster Valentine's. |
+| 28 to 33 | In the table below. |
 
 ## Everything the Kids Puck did in updates 28 to 33 (for reference)
 
