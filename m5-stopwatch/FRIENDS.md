@@ -46,12 +46,15 @@ guide's second page shows the latest.
 1. On a computer, open the installer page in Chrome or Edge:
    **https://jwinco.github.io/Noodling/install/**
 2. Plug the Puck in. Click **Install the B14 friend build** (or **Install
-   the visualizers**), pick the Puck from the list, then **Install**. The
+   the visualizers**), pick the Puck from the list, then **Install**. When it
+   asks whether to erase the Puck, leave **Erase device** unticked and
+   click **Next**: that keeps your settings, name, crew and Gizmoth. The
    page also links the latest guide and says when that version was built.
 3. Wait about a minute. The Puck restarts with the patterns.
 
-To get updates later, or to switch versions, do the same again. Your
-settings (name, crew, set times) are kept.
+To get updates later, or to switch versions, do the same again, with
+**Erase device** unticked. Your settings (name, crew, set times, Gizmoth)
+are kept.
 
 ## 2. Connect your phone
 

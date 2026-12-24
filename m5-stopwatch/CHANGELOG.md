@@ -43,7 +43,14 @@ Puck stays a Puck for adults: take only what helps it, not kids' things.
   check.
 
 **Fixed**
-- Nothing.
+- **Keeping your settings when installing**, added the same day: since
+  22 December the installers ask whether to erase the Puck instead of
+  always wiping it, but nothing said what to pick. Every install page (B14
+  friend build and visualizers, Molly's, TAP), the guide and FRIENDS.md now
+  say: leave **Erase device** unticked and click **Next**, which keeps the
+  settings, name, crew and Gizmoth.
+- The install pages, the website's home page and the computer-only notice
+  said watch: they say Puck now (TAP's still say watch).
 
 ---
 

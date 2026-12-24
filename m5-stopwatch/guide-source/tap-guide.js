@@ -161,7 +161,8 @@ const { chromium } = require('playwright');
 
     // Getting it on your watch.
     find('li', 'Visualizers only, choose').innerHTML = 'Click <b>Install TAP</b>, choose the watch from the list and ' +
-      'click Install.';
+      'click Install. When it asks whether to erase the watch, leave <b>Erase device</b> unticked and click <b>Next</b>: ' +
+      'that keeps its settings, name and crew.';
     find('ol li', 'Open jwinco.github.io/Noodling/install/').innerHTML =
       'Open <span class="link">jwinco.github.io/Noodling/tap/</span> in Chrome or Edge.';
     const sim = find('h3', 'Try it first');
