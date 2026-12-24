@@ -23,6 +23,10 @@ does not edit it.
   so party puck can harvest whatever is helpful": see "Every Kids Puck
   update, one line each" and "Everything the Kids Puck did in updates 28
   to 33".
+- "make sure all of the crash report stuff is in there as well as
+  whatever website fixes you made to allow it to read the puck": see
+  "Crash reports: every piece" and "The phone page: what lets it read the
+  puck".
 - "The battery checker, tap calibrator and all of that should be built in
   so they can be run from the party builds": see "System checks".
 - No guilt for kids (update 33) and "It's called a puck for my project
@@ -195,6 +199,150 @@ System checks rows; the phone `log`, `log clear` and `speed` commands in
 `fx/command.h`; the phone page's Watch log card and "Checking the puck"
 card. Log on events, not every frame, and keep the buffers in PSRAM
 (static ones cost the Kids Puck 3.4% of RAM).
+
+## Crash reports: every piece, and where it is
+
+Everything below is in `kids-puck/firmware/` and has run on the owner's
+real pucks (it caught the update 30 crash). Copy it as a set.
+
+**1. Why it restarted** (`platform::resetReason()` in
+`src/platform/device/platform_device.cpp`): `esp_reset_reason()` in words:
+"power on", "restart", "crash" (panic), "froze (watchdog)" (task, interrupt
+or other watchdog), "low power (brownout)", "woke from sleep", "USB reset",
+"unknown". `App::beginWelcome` shows it on the start screen as "Last
+restart: ..." (orange for crash, froze or low power) and adds
+`start: <reason>` to the trail.
+
+**2. The trail** (`lib/fx_core/src/fx/trail.h` and `.cpp`, tested in
+`test/test_trail`): 24 lines of up to 36 characters, each with its time in
+ms, oldest dropped first, a magic number (`kTrailMagic`, "KPT1") so a garbage copy after
+power-off is ignored (`trailValid`), and a start counter (`boots`). Functions:
+`trailAdd`, `trailClear`, `trailFormat` (lines as `seconds text;...`).
+- On the puck it is kept **twice**, every line written to both:
+  `RTC_NOINIT_ATTR fx::Trail rtcTrail` and `__NOINIT_ATTR fx::Trail
+  ramTrail` (the first crash report came back with an empty trail, so the
+  second copy, in ordinary memory a restart leaves alone, was added;
+  1 KB of fast RAM). Both survive a crash or watchdog restart, not a
+  power-off.
+- `startTrail()` runs once, on first use: reads the RAM copy if valid and
+  not empty, else the RTC copy, into a PSRAM string (`lastTrail()`), then
+  clears both for this run. `platform::begin` calls `lastTrail()` first
+  thing so nothing new is added before it is read.
+- `platform::trail(fmt, ...)` adds a line (main core only, on events,
+  never every frame). `trailNow()` formats this run's trail.
+- What the Kids Puck logs (search `platform::trail(`, 20 calls): `start:
+  <reason>`; `open <pattern>` (and "(auto)" when not by hand); `long frame
+  <ms>`; every 20 s `ok, <n> KB fast free` (a heartbeat: the last "ok"
+  shows roughly when it died, and falling memory shows a leak); `sound <n>
+  x<pitch>` and `make sound <n> x<pitch>` (pitch x 1000); `speaker on`,
+  `speaker off`, `mic off`, `mic on`; `bath pop <n>`; the turn-off steps
+  (`both buttons: off when let go`, `turning off (buttons)`, `off: start`,
+  `off: speaker`, `off: mic`, `off: motion`, `off: power chip`, `off:
+  buttons a b after ms`, `off: sleeping`). For the Party Puck add show
+  changes, crew and phone events, and Gizmoth's actions in the same way.
+
+**3. The crash dump** (`crashDump()`, same file): the ESP32's own crash
+record in the `coredump` partition (ELF format; the Arduino ESP32 core
+writes it on a crash by default, nothing to switch on). At start,
+`esp_core_dump_image_check()`, then `esp_core_dump_get_summary()` gives
+the task name, pc, exception cause and address, and up to 16 return
+addresses, written as `task <name> pc <hex> cause <n> addr <hex> calls
+<hex> ...` (" (cut)" if the stack was corrupted). Then
+`esp_core_dump_image_erase()`, so each crash shows once. The summary is
+malloc'd briefly in normal RAM and freed. **Needs a `coredump` partition**:
+the Kids Puck's is `coredump, data, coredump, 0xFF0000, 0x10000` in
+`partitions-kids.csv`; check the Party Puck's table has one before relying
+on it.
+
+**4. Saving the report** (`App::beginWelcome` in `src/app/App.cpp`): if
+the reason is crash, froze or low power, or a dump was found, it counts
+"crashes" (a saved number) and saves text "crashLog"
+(`WatchLogPattern::kCrashKey`) as `ver=<update>|why=<reason>|crashes so
+far=<n>|dump=<summary or none>|before it:;<the last run's trail>`, in a
+2300-byte PSRAM buffer, and shows "Saved: Settings, System checks, Puck
+log". Only the newest crash is kept. It is in normal settings storage, so
+it survives power-off and installs that don't erase.
+
+**5. On the puck** (`src/patterns/WatchLogPattern.*`, pattern 113, crew
+36): three pages, tap for the next, drag to scroll: Now (this run's
+trail), Last crash (the saved report, or "No crash saved"), Speed
+(`fx::slowStats()`). `WatchLogPattern::openOn(page)` picks the page the
+next open shows (System checks' Speed check row opens page 2). The
+System checks row says "A crash is saved - tap to read" when there is one.
+
+**6. To the phone** (`src/app/Parental.cpp`, the `log` and `speed`
+commands; the Party Puck would take them as plain commands in
+`fx/command.h`, no PIN):
+- `log` answers two lines: `parental crashlog=<saved report or empty>`,
+  then `parental trail=<this run's trail>|ver=<update>|up=<seconds since
+  start>` (2600-byte PSRAM buffers, kept).
+- `log clear` empties the saved report and answers `parental crashlog=`.
+- `speed` answers `parental speed=<name>:<worst>/<newest>/<times over
+  50 ms>,...` for frame, draw, make, spkOn, spkOff, micOff, micOn.
+- Long lines only arrive whole because of the Bluetooth fix (Party Puck
+  update 59).
+
+**7. Reading a crash**: build the exact commit the log's `ver=` names (a
+`git worktree add` of it), then `xtensa-esp32s3-elf-addr2line -pfiaC -e
+.pio/build/<env>/firmware.elf <pc> <calls...>`. The toolchain is in
+`~/.platformio/packages/toolchain-xtensa-esp-elf/bin/`.
+
+**8. In the simulator**: `STOPWATCH_CRASH=<dump text>` pretends the last
+run crashed, to check the screens and the phone page (screenshots don't
+keep settings, so the saved report only shows in a normal run).
+
+## The phone page: what lets it read the puck
+
+All in `kids-puck/web/phone/index.html` (and the puck side where named).
+Each one fixed a real "the page can't read the puck" problem.
+
+1. **Replies arrive whole** (Kids Puck update 24, already the Party
+   Puck's update 59): on the puck, `phoneWrite` notifies each piece with
+   its own copy (`notify(data, n)`), pieces of MTU - 3 up to 180 bytes,
+   retried every 5 ms up to 0.5 s when Bluetooth's buffers are full.
+   Before it, a long reply collapsed into a few pieces and the page said
+   "No answer from the watch".
+2. **Joining pieces into lines**: the page adds every notification to
+   `incoming` and cuts it at each newline (the `characteristicvaluechanged`
+   handler in `connect()`), so a 2 KB log line read in many pieces is
+   handled once, whole. Sending goes the other way in 20-byte writes
+   through one queue (`send()`), so two buttons pressed quickly can't mix
+   their bytes.
+3. **Read everything on connect** (update 25): `loadAll()` asks for
+   status and each list as soon as it connects (and again on Use PIN), so
+   every card shows what the puck already has.
+4. **Which update the puck has** (update 20): the status line ends
+   `|ver=<n>`; the page keeps it (`watchVer`) and shows "This puck has
+   Kids Puck update N". `needs` lists the update each button needs
+   (`logShow: 29`, `speedShow: 26`, ...); when the puck answers "Unknown
+   command" to one, the page says the puck has an older update and to
+   install the latest, instead of a bare error. (This is what explained
+   the owner's "unknown parent command": that puck was on an older update.)
+5. **Busy, tick and errors that stay** (update 20): `pressed`,
+   `answered()`, `showError()`: a button shows "..." until the puck
+   answers, then a tick; no answer in 6 s says so; an error stays in that
+   card until the next press.
+6. **Wrong PIN explained** (update 25, Kids Puck only, the Party Puck has
+   no PIN).
+7. **Puck log card** (updates 29 and 31): **Show** sends `log`; the
+   `parental crashlog=` and `parental trail=` handlers fill `watchLog` and
+   `showLog()` writes it as readable text (`logText()`: date, version and
+   time since start, the last crash with its parts on separate lines,
+   this run's trail, the speed check). **Download** and **Copy** call
+   `freshLog(then)`: send `speed`, then `log` 300 ms later, and run `then`
+   when the trail line arrives (`logThen`), so the file is never stale.
+   Download makes `kids-puck-log-<date-time>.txt` with a Blob link;
+   Copy uses `navigator.clipboard.writeText`, and if the browser refuses
+   (Bluefy on iPhone sometimes) says to press and hold the log text.
+   **Forget the crash** asks first, then sends `log clear`.
+8. **Speed check card**: turns the `parental speed=` line into plain
+   words (Slowest screen, Slowest drawing, Making a sound, Speaker on and
+   off, Microphone off and back on).
+9. **"Checking the puck" card** (update 33): which card to use for a
+   crash, slowness, battery, touch, and where to see the update.
+10. **Install pages ask before erasing** (`new_install_prompt_erase:
+    true`, already on the Party Puck): leave "Erase device" unticked and
+    the saved crash report and settings survive an install.
 
 ## Ground rules
 
