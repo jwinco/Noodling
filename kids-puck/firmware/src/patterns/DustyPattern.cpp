@@ -505,12 +505,23 @@ void DustyPattern::catchUp(const FrameInfo& frame) {
   } else if (frame.timeMs > lastMs) {
     away = (frame.timeMs - lastMs) / 1000.0f;
   }
-  if (away > 1.0f) fx::critterPass(critter, away);
+  if (away > 1.0f) {
+    // Update 33 (the owner: no guilt): time away never leaves it sad. A need
+    // fell while away stays no lower than 0.45, above the 0.3 "low" mark, so
+    // it doesn't greet the child hungry, thirsty or bored.
+    const float before[] = {critter.food, critter.water, critter.fun, critter.energy, critter.clean};
+    fx::critterPass(critter, away);
+    float* after[] = {&critter.food, &critter.water, &critter.fun, &critter.energy, &critter.clean};
+    for (int i = 0; i < 5; ++i) {
+      const float floor = before[i] < 0.45f ? before[i] : 0.45f;
+      if (*after[i] < floor) *after[i] = floor;
+    }
+  }
   if (away > 60.0f) save();
   if (away >= kAwayToGreet && critter.hatched) {
     greet_ = 4.0f;
     critter.asleep = false;
-    std::snprintf(reactText, sizeof(reactText), "hi %s! you came back!", frame.name);
+    std::snprintf(reactText, sizeof(reactText), "hi %s!", frame.name);
     sound::play(voiced(fx::Sound::Hello), voiceOf(fx::critterStage(critter)));
     reaction_ = kReactFor + 1.0f;
     last_ = fx::CritterReaction::None;
@@ -789,7 +800,9 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       }
     }
     needsKnown_ = true;
-    if (newlyLow) buzz::play(fx::Buzz::Twice);
+    // Update 33 (the owner: no guilt, nothing to pull the kids back): no buzz
+    // when a need runs low; the buttons' rings show it when they look.
+    (void)newlyLow;
   }
   int64_t now = 0;
   lastEpoch = platform::clockNow(&now) ? now : 0;

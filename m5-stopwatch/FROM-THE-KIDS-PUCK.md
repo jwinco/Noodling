@@ -24,7 +24,7 @@ by redesigning them.
 
 ## Already done and pushed (don't redo)
 
-On `main` as of 22 December 2026:
+On `main` as of 23 December 2026 (and Kids Puck updates 28 to 31):
 
 - **Party Puck update 59**: Bluetooth replies to the phone are sent whole
   (`phoneWrite` in `src/platform/device/platform_device_party.cpp`: each
@@ -58,6 +58,78 @@ FETCH_HEAD:<path>`):
   Extras, System checks; it deliberately has **no crew page** (the owner
   doesn't want crew things on the kids' watches), so don't copy that
   omission: the Party Puck keeps its Crew page.
+
+## Everything the Kids Puck did in updates 28 to 33 (for reference)
+
+Kids Puck updates 28 to 31 are on `main` (published 23 December 2026);
+32 and 33 are on the work branch until the owner says publish. Each has a
+full section in `kids-puck/CLAUDE.md` and an entry in
+`kids-puck/CHANGELOG.md`. Take what helps; paths are under
+`kids-puck/firmware/` unless they say otherwise.
+
+| Kids Puck update | What | Where the code is | Worth it for the Party Puck? |
+|---|---|---|---|
+| 28 | Settings grouped by topic (`kPages` table) | `src/app/App.cpp`, `settingsPage_` in `App.h` | Already copied (Party Puck update 60). |
+| 28 | Updates page made from the changelog | `kids-puck/tools/make-updates-page.py`, the website job step "Make the Kids Puck's Updates page" | The Party Puck has its own already. |
+| 29 | **Watch log**: a trail of the last 24 events that survives a crash, plus the crash dump's summary, saved as "crashLog" after a crash, freeze or brownout | `lib/fx_core/src/fx/trail.h` (tested, `test_trail`), `platform::trail()`, `lastTrail()`, `crashDump()` in `src/platform/device/platform_device.cpp`, the save in `App::beginWelcome`, `src/patterns/WatchLogPattern.*` | **Yes, first.** It is how the update 30 crash was found and fixed. See "Running diagnostics" below. |
+| 29 | Speaker stays on 600 ms between sounds instead of switching back to the mic each time | `serviceSpeaker`, `kSpeakerLingerMs` in `platform_device.cpp`; `soundStop` only stops | Maybe: one sound change per update, owner tries it. |
+| 29 | Turning off: waits at most 3 s for the buttons to be let go, keeps the RTC power domain on so the wake buttons' pull-ups hold | `sleepUntilButton` in `platform_device.cpp` | Yes if the Party Puck's top-button sleep misbehaves. |
+| 30 | **One big program area**: 13.9 MB app, 2 MB spare, settings area (NVS) and otadata exactly where they were, so installs keep settings | `partitions-kids.csv`, `board_build.partitions` in `platformio.ini` | **Yes** when Flash nears full (the Party Puck is at 68% in Molly's edition). Keep nvs at 0x9000 0x5000 and otadata at 0xE000 0x2000 or every watch loses its settings. Kids Puck went from 83.0% to 37.4%. |
+| 31 | **The watchdog crash**: sounds made in the background at priority 1 on core 0 starved the idle task, the task watchdog fired after 5 s ("froze (watchdog)") | `runInBackground` in `platform_device.cpp` now uses `tskIDLE_PRIORITY` | **Yes**, the moment the Party Puck makes anything in the background (item 7 above). Without it a long sound freezes the watch. |
+| 31 | Faster sound maths: angles wrapped to 0..2 pi before `std::sin` (the watch's sinf gets very slow on big angles) | `wsin()` in `lib/fx_core/src/fx/sound.cpp` | Check `fx/chirp.h`: if it calls `std::sin` on a growing phase, wrap it the same way. |
+| 31 | Watch log trail kept twice (RTC memory and normal noinit RAM), RAM copy read first | `rtcTrail`, `ramTrail` in `platform_device.cpp` | Yes, with the Watch log. Costs 1 KB of fast RAM. |
+| 31 | **System checks page**: version, Watch log, Speed check, battery now, Battery test, Touch check, About in one place | `kItVersion`, `kItWatchLog`, `kItSpeed` in `App.cpp`'s `kPages`; `WatchLogPattern::openOn(page)` | **Yes** (the owner asked for checks in one place). |
+| 31 | Speed page on the watch (slowest frame, drawing, sound making, speaker and mic switching) | page 2 of `WatchLogPattern`, `fx::slowStats()` in `fx/slow.h` | Yes, with item 6 above. |
+| 31 | Phone page: Watch log card with Show, Download, Copy, Forget | `kids-puck/web/phone/index.html`: `freshLog`, `logThen`, `saveLog`, the Copy handler | **Yes.** See below. |
+| 32 | Written time with a capital on each word ("Six Forty-Five") | `timeInWords` in `fx/learn.cpp` | Only if the Party Puck's clock spells the time. |
+| 33 | **No guilt** (the owner's rule for the kids): the pet never sulks, pleads, says it missed you or asks you to stay; time away never leaves it in need; no buzz when a need runs low | `critterFeral` in `fx/critter.cpp` always false, the line lists there, the floor of 0.45 in `DustyPattern::begin`, `(void)newlyLow` | Ask the owner: Gizmoth's "feral" sulking is a deliberate grown-up joke, but they may want the same rule. |
+| 33 | Phone page: "Checking the watch" card saying which check to use for what | `kids-puck/web/phone/index.html` | Yes, with the cards below. |
+
+## Running diagnostics (the owner wants this on the Party Puck too)
+
+What the owner does today on the Kids Puck, and what the Party Puck
+should offer the same way (no PIN on the Party Puck: plain commands).
+
+**On the watch**: Settings, System checks:
+- "This watch has" shows the update number (check it first: a watch on
+  an older update answers new commands with "unknown command").
+- Watch log: tap to go through Now (what it has done since it started),
+  Last crash (the saved crash: why, the dump's task and addresses, and the
+  trail before it), and Speed (slowest moments).
+- Speed check opens the same screen on its Speed page.
+- Battery now, Battery test, Touch check.
+
+**On the phone page** (connect over Bluetooth first):
+1. Watch log card, **Show**: sends `speed`, then `log`; the watch answers
+   `crashlog=<saved crash>` and `trail=<now>|ver=<update>|up=<seconds>`,
+   and the page shows them with the speed lines.
+2. **Download**: saves `kids-puck-log-<date>.txt` (on the Party Puck use
+   its own name) with the crash, the trail and the speed check.
+3. **Copy**: copies the same text (`navigator.clipboard`); where a phone
+   doesn't allow it, the page says to press and hold the log text. Bluefy
+   on iPhone can't always download, so Copy is the reliable one.
+4. **Forget the crash** (`log clear`): clears the saved crash once dealt
+   with.
+5. Speed check card, Battery test card (start on the watch, read here),
+   Touch card (Show the touch fix, Undo).
+6. The "Checking the watch" card lists which of these to use for a
+   crash, slowness, the battery and taps.
+
+**Reading a crash** (for the session that gets the log): the `dump=` line
+has `task`, `pc` and `calls` addresses. Build the exact commit of the
+log's `ver=` (a `git worktree` of it works), then
+`xtensa-esp32s3-elf-addr2line -pfiaC -e .pio/build/<env>/firmware.elf
+<addresses>`. The Kids Puck's crash decoded to `sinf` in a sound being made
+in the background, which is how the priority fix was found.
+
+What to copy, in order: `fx/trail.h` and its test; `platform::trail`,
+`lastTrail`, `crashDump` and the two noinit trail copies; the coredump
+partition (the Party Puck's `default_16MB.csv` already has one, check it);
+the "crashLog" save in `App::beginWelcome`; `WatchLogPattern`; the
+System checks rows; the phone `log`, `log clear` and `speed` commands in
+`fx/command.h`; the phone page's Watch log card and "Checking the watch"
+card. Log on events, not every frame, and keep the buffers in PSRAM
+(static ones cost the Kids Puck 3.4% of RAM).
 
 ## Ground rules
 

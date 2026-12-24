@@ -134,6 +134,34 @@
 </div>
 
 <div class="card">
+  <h2>Checking the watch</h2>
+  <p class="note">Update 31 and newer. The cards below are the watch's checks; the same are on the watch in
+    <b>Settings, System checks</b> (code 1983).</p>
+  <ol class="note">
+    <li><b>It restarted, froze or crashed?</b> Connect, then in <b>Watch log</b> tap <b>Download</b> (or <b>Copy</b>
+      and paste it into a message) and send it to Claude. It has the last crash the watch saved, what it was doing
+      just before, and the speed check.</li>
+    <li><b>It feels slow?</b> Use it the way that felt slow for a few minutes, then tap <b>Show the speed check</b>.</li>
+    <li><b>The battery runs down fast?</b> Run the <b>Battery test</b> (its card says how), then show the result.</li>
+    <li><b>Taps land in the wrong place?</b> Run the watch's Touch check, then <b>Show the touch fix</b>.</li>
+    <li>Which update is on the watch: the line at the top of this page once connected, or System checks on the
+      watch ("This watch has").</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>Watch log</h2>
+  <p class="note">If the watch restarts or freezes, connect and tap Show, then Download and send Claude the file.
+    It has the last crash the watch saved (what it was doing just before) and everything it has done since it
+    started. The same is on the watch: Settings, System checks, Watch log.</p>
+  <button id="logShow">Show</button> <button id="logSave">Download</button> <button id="logCopy">Copy</button>
+  <button id="logClear">Forget the crash</button>
+  <p class="note">Download and Copy also add the speed check. If Download does nothing on your phone, tap Copy and
+    paste it into a message or note. Needs update 29 or newer on the watch.</p>
+  <pre class="note" id="logResult" style="white-space:pre-wrap;max-height:16em;overflow:auto"></pre>
+</div>
+
+<div class="card">
   <h2>Touch</h2>
   <p class="note">If taps miss (near the bottom edge, say), open <b>Settings</b> on the watch, then <b>Touch check</b>,
     and tap the five dots: the watch works out how far off its touch is and fixes it. If that ever makes things
@@ -159,17 +187,6 @@
   <p class="note" id="speedResult"></p>
 </div>
 
-<div class="card">
-  <h2>Watch log</h2>
-  <p class="note">If the watch restarts or freezes, connect and tap Show, then Download and send Claude the file.
-    It has the last crash the watch saved (what it was doing just before) and everything it has done since it
-    started. The same is on the watch: Settings, System checks, Watch log.</p>
-  <button id="logShow">Show</button> <button id="logSave">Download</button> <button id="logCopy">Copy</button>
-  <button id="logClear">Forget the crash</button>
-  <p class="note">Download or Copy also add the speed check. If Download does nothing on your phone, tap Copy and
-    paste it into a message or note. Needs update 29 or newer on the watch.</p>
-  <pre class="note" id="logResult" style="white-space:pre-wrap;max-height:16em;overflow:auto"></pre>
-</div>
 
 <div class="card">
   <h2>Screen time</h2>

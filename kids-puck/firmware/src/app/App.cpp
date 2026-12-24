@@ -612,7 +612,7 @@ void App::fillSettings() {
       case kItSounds: menu_.setItem(row, "Sounds", onOff(sound::on(), "On - the pet talks and sings"), 0.98f); break;
       case kItLoud: menu_.setItem(row, "Loudness", kLoudNames[loudness_], 0.36f); break;
       case kItBuzz:
-        menu_.setItem(row, "Buzz", onOff(buzz::on(), "On - a gentle buzz when the pet needs you"), 0.80f);
+        menu_.setItem(row, "Buzz", onOff(buzz::on(), "On - a gentle buzz for timers and visits"), 0.80f);
         break;
       case kItEars:
         menu_.setItem(row, "Ear warnings",

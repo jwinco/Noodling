@@ -57,22 +57,12 @@ static void test_it_grows_up() {
   TEST_ASSERT_EQUAL(static_cast<int>(CritterStage::Elder), static_cast<int>(critterStage(c)));
 }
 
+// Kids Puck update 33: never lonely or sulking, however long it was left.
 static void test_neglect_makes_it_feral_and_care_brings_it_back() {
   Critter c = hatched();
   critterPass(c, 3 * 24 * 3600.0f);
-  TEST_ASSERT_TRUE(critterFeral(c));
-  TEST_ASSERT_EQUAL(static_cast<int>(CritterMood::Feral), static_cast<int>(critterMood(c)));
-  for (int hour = 0; hour < 12 && critterFeral(c); ++hour) {
-    critterFeed(c);
-    critterWater(c);
-    critterPlay(c);
-    if (c.energy < 0.5f) {
-      critterSleep(c);
-      critterPass(c, 2 * 3600.0f);
-    }
-    critterPass(c, 3600.0f);
-  }
   TEST_ASSERT_FALSE(critterFeral(c));
+  TEST_ASSERT_NOT_EQUAL(static_cast<int>(CritterMood::Feral), static_cast<int>(critterMood(c)));
 }
 
 static void test_stroking_never_bites() {

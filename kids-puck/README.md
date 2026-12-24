@@ -136,6 +136,7 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## See and hear it here
 
+- **Update 33**: [the phone page's checks guide](previews/watch-log/update-33-phone-checks.png).
 - **Update 32**: [the time in capitals](previews/clock/update-32-time-in-capitals.png).
 - **Update 31**: [System checks and the Speed page](previews/watch-log/update-31-system-checks.png).
 - **Update 30**: [bigger bath bubbles](previews/watch-log/update-30-bigger-bubbles.png).
@@ -434,6 +435,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 30 (22 December 2026) | 25.9% | 37.4% (of 13.9 MB, was 6.25 MB; 2 MB spare) |
 | 31 (23 December 2026) | 26.2% | 37.4% |
 | 32 (23 December 2026) | 26.2% | 37.4% |
+| 33 (23 December 2026) | 26.2% | 37.4% |
 
 ## For builders
 

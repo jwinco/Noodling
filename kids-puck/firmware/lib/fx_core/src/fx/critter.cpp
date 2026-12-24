@@ -94,7 +94,14 @@ CritterStage critterStage(const Critter& c) {
   return CritterStage::Elder;
 }
 
-bool critterFeral(const Critter& c) { return c.hatched && c.neglect >= kCritterFeral; }
+// Kids Puck update 33 (the owner: "I really don't like anything that creates
+// emotional attachment and guilt in order to keep kids engaged. None of
+// that"): the pet is never lonely or sulking, however long it was left.
+// `neglect` is still counted and saved, so old save lines load as before.
+bool critterFeral(const Critter& c) {
+  (void)c;
+  return false;
+}
 
 CritterMood critterMood(const Critter& c) {
   if (!c.hatched) return CritterMood::Content;
@@ -220,9 +227,9 @@ const char* critterLastFood(const Critter& c) {
 namespace {
 
 constexpr const char* kContent[] = {
-    "I love you!",
-    "you're my best friend",
-    "let's be friends forever",
+    "I like butterflies",
+    "the grass is tickly",
+    "I can hop!",
     "I like your smile",
     "I can fly! a little.",
     "I ate a moonbeam",
@@ -232,23 +239,23 @@ constexpr const char* kContent[] = {
     "the moon is my nightlight",
     "sing me a song?",
     "I had a happy dream",
-    "you're the best",
+    "I like bubbles",
     "hug!",
     "I can see the stars",
     "is it snowing?",
-    "I'm glad you're here",
+    "what a nice day",
 };
 constexpr const char* kHungry[] = {
     "my tummy is rumbly",
     "snack time?",
     "I'm hungry!",
     "can I have a cookie?",
-    "yum yum... please?",
+    "yum yum!",
 };
 constexpr const char* kThirsty[] = {
     "I'm thirsty!",
     "drink of water?",
-    "water please!",
+    "water time!",
     "my mouth is dry",
 };
 constexpr const char* kSleepy[] = {
@@ -260,18 +267,18 @@ constexpr const char* kSleepy[] = {
 constexpr const char* kBored[] = {
     "let's play!",
     "play with me?",
-    "I'm bored...",
+    "want to play?",
     "let's dance!",
 };
 constexpr const char* kFeral[] = {
-    "I missed you!",
-    "I was lonely",
-    "please stay with me",
-    "will you play with me?",
+    "hello!",
+    "what a nice day",
+    "let's play!",
+    "hi there!",
 };
 constexpr const char* kMessy[] = {
     "uh oh! stinky!",
-    "change me please!",
+    "new diaper time!",
     "new diaper?",
     "pee-yew!",
 };

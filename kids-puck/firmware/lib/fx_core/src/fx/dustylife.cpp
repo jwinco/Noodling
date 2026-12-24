@@ -34,7 +34,7 @@ constexpr Surprise kSurprises[kSurpriseCount + 1] = {
     {"a hat for you!", Picture::Hat},
     {"I dreamed of a sunny day", Picture::Sun},
     {"I counted grapes all day", Picture::Grapes},
-    {"Merry Christmas! I love you!", Picture::Tree},
+    {"Merry Christmas!", Picture::Tree},
 };
 
 uint32_t mixDay(uint32_t x) {

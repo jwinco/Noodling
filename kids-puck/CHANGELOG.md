@@ -4,6 +4,32 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 33 - 23 December 2026: no guilt, a checks guide on the phone page
+
+From the owner: "I saw one of the pets say "please stay with me" and I
+really don't like anything that creates emotional attachment and guilt in
+order to keep kids engaged. None of that please." Also: "add your fixes to
+the webpage and instructions to make the crash log accessible and all of
+the stuff accessible on the webpage for running diagnostics."
+
+**Changed**
+- The pet is never lonely or sulking, however long it was left. Its
+  "lonely" lines ("I missed you!", "I was lonely", "please stay with me")
+  are gone, and so is the shaggier, sleepier lonely look.
+- Coming back after time away, the pet just says "hi" (it was "hi ...!
+  you came back!"), and it is never hungrier, thirstier or more bored than
+  halfway, so nothing greets the child as neglected.
+- No buzz when a need runs low: the coloured rings on the buttons show it
+  when the child looks. Buzzes stay for timers and visits.
+- Kinder everyday lines: "I love you!", "you're my best friend", "let's be
+  friends forever", "you're the best" and "I'm glad you're here" replaced
+  with things about the pet's day; "please" taken out of asking for food,
+  water and a diaper; "I'm bored..." is "want to play?"; the Christmas
+  surprise says "Merry Christmas!".
+- Phone page: a new "Checking the watch" card at the top of the checks
+  says which card to use for a crash, slowness, the battery or taps, and
+  where to see the watch's update. The Watch log card moved up next to it.
+
 ## Update 32 - 23 December 2026: the time in capitals
 
 From the owner: "Why is the written time all lowercase? Would look better

@@ -881,6 +881,28 @@ Untested on a watch.
 ("Six Forty-Five", "Seven O'Clock"); `test_learn` updated. Only the
 clock face uses it. `previews/clock/update-32-time-in-capitals.png`.
 
+## Update 33: no guilt (the owner's rule)
+
+The owner, 23 December 2026: "I really don't like anything that creates
+emotional attachment and guilt in order to keep kids engaged. None of
+that." **Never add** lines or behaviour that plead, guilt, say the pet
+missed or needs the child, ask them to stay, or punish time away; no
+"come back" nudges (buzzes, pop-ups) to pull a child back to the pet.
+- `fx::critterFeral` always returns false (`neglect` is still counted and
+  saved, so save lines are unchanged); `test_critter`'s neglect test checks
+  it stays false.
+- `kFeral` lines are plain greetings (the mood is never reached); "love
+  you", "best friend", "forever", "please" lines replaced in `kContent`,
+  `kHungry`, `kThirsty`, `kBored`, `kMessy`, and `dustylife.cpp`'s
+  Christmas surprise.
+- `DustyPattern::begin`: time away can't take a need below 0.45 (or where
+  it already was), above the 0.3 "low" mark; greeting is "hi %s!".
+- The need-low buzz is off (`(void)newlyLow`); Settings' Buzz row says
+  "for timers and visits".
+- Phone page: "Checking the watch" card (which check for what) before
+  Watch log, Touch, Battery test, Speed check.
+  `previews/watch-log/update-33-phone-checks.png`.
+
 ## Install pages ask before erasing (22 December 2026)
 
 With `new_install_prompt_erase: false` ESP Web Tools erases every watch that
@@ -960,3 +982,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-22 | Update 30: one 13.9 MB program area (was 6.25 MB) and 2 MB spare, settings area unchanged; bigger bath bubbles | 25.9% | 37.4% |
 | 2026-12-23 | Update 31: watchdog crash fixed (background sounds at idle priority), every check under System checks, Speed page, log Copy | 26.2% | 37.4% |
 | 2026-12-23 | Update 32: the time in capitals | 26.2% | 37.4% |
+| 2026-12-23 | Update 33: no guilt or pleading from the pet, checks guide on the phone page | 26.2% | 37.4% |
