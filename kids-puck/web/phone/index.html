@@ -37,15 +37,15 @@
 </head>
 <body>
 <h1>Kids Puck: grown-ups' controls</h1>
-<p class="note">Set how long the watch can be played with each day, screen lock times, the pet's bedtime, and which apps work.
-  The watch keeps the rules itself, so the phone doesn't need to stay near it.</p>
+<p class="note">Set how long the puck can be played with each day, screen lock times, the pet's bedtime, and which apps work.
+  The puck keeps the rules itself, so the phone doesn't need to stay near it.</p>
 
 <div class="card">
-  <button id="connect" class="pink">Connect to the watch</button>
+  <button id="connect" class="pink">Connect to the puck</button>
   <p id="status">Not connected.</p>
   <p id="ver"></p>
   <p class="err" id="error"></p>
-  <p class="note">On iPhone, open this page in the free <b>Bluefy</b> app; on Android use Chrome. The watch needs
+  <p class="note">On iPhone, open this page in the free <b>Bluefy</b> app; on Android use Chrome. The puck needs
     Bluetooth on (Settings, Bluetooth). It shows as "Kids Puck" and the child's name once one is set, for example "Kids Puck Bjorn".</p>
 </div>
 
@@ -62,8 +62,8 @@
 <div class="card">
   <h2>Child's name</h2>
   <p><input id="kidName" maxlength="12" placeholder="For example Bjorn"> <button id="saveKidName">Set name</button></p>
-  <p class="note">Shown on the watch's clock, and the watch's Bluetooth name becomes "Kids Puck" and this name, so you
-    can tell the two watches apart here. Up to 12 letters. A phone that already knows the watch may show the old name
+  <p class="note">Shown on the puck's clock, and the puck's Bluetooth name becomes "Kids Puck" and this name, so you
+    can tell the two pucks apart here. Up to 12 letters. A phone that already knows the puck may show the old name
     until its Bluetooth is turned off and on.</p>
 </div>
 
@@ -72,7 +72,7 @@
   <p><select id="autoOff"><option value="5">after 5 minutes</option><option value="10">after 10 minutes</option>
     <option value="20">after 20 minutes</option><option value="30">after 30 minutes</option>
     <option value="off">never</option></select> <button id="saveAutoOff">Set</button></p>
-  <p class="note">With nobody touching it, no buttons and no movement for that long, the watch says "Going to sleep"
+  <p class="note">With nobody touching it, no buttons and no movement for that long, the puck says "Going to sleep"
     for 20 seconds and turns off (any tap keeps it on). During the screen lock it goes after 2 minutes. Not during a
     visit, a running timer, a song or the battery test. A top button turns it back on. Update 27 and later.</p>
 </div>
@@ -113,7 +113,7 @@
   <button id="bonus" >+15 minutes</button>
   <button id="free30">Play 30 min in locked time</button>
   <button id="reset">Start today's count again</button>
-  <p class="note"><b>Rest now</b> stays on until you tap <b>Let them play</b>. While it rests, the watch shows a sleepy
+  <p class="note"><b>Rest now</b> stays on until you tap <b>Let them play</b>. While it rests, the puck shows a sleepy
     moon, and only the clock and the apps you tick below still work.</p>
 </div>
 
@@ -129,42 +129,42 @@
     <button id="dustyEgg" class="amber">Start again from an egg</button></p>
   <p class="note">Dusty is a baby for its first 3 days (bottle and diapers), a moth from 3 days old and a big moth from 2 weeks old.
     It learns a new trick every day or two (the star button) and new games (the green play button). Setting its age puts
-    back the tricks, games and book pages for that age without a party for each. Use this if the watch was wiped, or to
+    back the tricks, games and book pages for that age without a party for each. Use this if the puck was wiped, or to
     move it along. <b>Start again</b> clears its book too.</p>
 </div>
 
 <div class="card">
-  <h2>Checking the watch</h2>
-  <p class="note">Update 31 and newer. The cards below are the watch's checks; the same are on the watch in
+  <h2>Checking the puck</h2>
+  <p class="note">Update 31 and newer. The cards below are the puck's checks; the same are on the puck in
     <b>Settings, System checks</b> (code 1983).</p>
   <ol class="note">
-    <li><b>It restarted, froze or crashed?</b> Connect, then in <b>Watch log</b> tap <b>Download</b> (or <b>Copy</b>
-      and paste it into a message) and send it to Claude. It has the last crash the watch saved, what it was doing
+    <li><b>It restarted, froze or crashed?</b> Connect, then in <b>Puck log</b> tap <b>Download</b> (or <b>Copy</b>
+      and paste it into a message) and send it to Claude. It has the last crash the puck saved, what it was doing
       just before, and the speed check.</li>
     <li><b>It feels slow?</b> Use it the way that felt slow for a few minutes, then tap <b>Show the speed check</b>.</li>
     <li><b>The battery runs down fast?</b> Run the <b>Battery test</b> (its card says how), then show the result.</li>
-    <li><b>Taps land in the wrong place?</b> Run the watch's Touch check, then <b>Show the touch fix</b>.</li>
-    <li>Which update is on the watch: the line at the top of this page once connected, or System checks on the
-      watch ("This watch has").</li>
+    <li><b>Taps land in the wrong place?</b> Run the puck's Touch check, then <b>Show the touch fix</b>.</li>
+    <li>Which update is on the puck: the line at the top of this page once connected, or System checks on the
+      puck ("This puck has").</li>
   </ol>
 </div>
 
 <div class="card">
-  <h2>Watch log</h2>
-  <p class="note">If the watch restarts or freezes, connect and tap Show, then Download and send Claude the file.
-    It has the last crash the watch saved (what it was doing just before) and everything it has done since it
-    started. The same is on the watch: Settings, System checks, Watch log.</p>
+  <h2>Puck log</h2>
+  <p class="note">If the puck restarts or freezes, connect and tap Show, then Download and send Claude the file.
+    It has the last crash the puck saved (what it was doing just before) and everything it has done since it
+    started. The same is on the puck: Settings, System checks, Puck log.</p>
   <button id="logShow">Show</button> <button id="logSave">Download</button> <button id="logCopy">Copy</button>
   <button id="logClear">Forget the crash</button>
   <p class="note">Download and Copy also add the speed check. If Download does nothing on your phone, tap Copy and
-    paste it into a message or note. Needs update 29 or newer on the watch.</p>
+    paste it into a message or note. Needs update 29 or newer on the puck.</p>
   <pre class="note" id="logResult" style="white-space:pre-wrap;max-height:16em;overflow:auto"></pre>
 </div>
 
 <div class="card">
   <h2>Touch</h2>
-  <p class="note">If taps miss (near the bottom edge, say), open <b>Settings</b> on the watch, then <b>Touch check</b>,
-    and tap the five dots: the watch works out how far off its touch is and fixes it. If that ever makes things
+  <p class="note">If taps miss (near the bottom edge, say), open <b>Settings</b> on the puck, then <b>Touch check</b>,
+    and tap the five dots: the puck works out how far off its touch is and fixes it. If that ever makes things
     worse, undo it here.</p>
   <button id="touchReset">Undo the touch fix</button>
   <button id="touchShow">Show the touch fix</button>
@@ -173,7 +173,7 @@
 
 <div class="card">
   <h2>Battery test</h2>
-  <p class="note">To find what drains the battery: charge the watch, unplug it, open <b>Settings</b>, tap
+  <p class="note">To find what drains the battery: charge the puck, unplug it, open <b>Settings</b>, tap
     <b>Battery</b>, then <b>Start</b>, and leave it on a table for 1 hour 40 minutes. Then read the results here.</p>
   <button id="battShow">Show the battery test</button>
   <div class="note" id="battResult"></div>
@@ -181,8 +181,8 @@
 
 <div class="card">
   <h2>Speed check</h2>
-  <p class="note">If the watch lags or freezes: play with the pet for a few minutes (press the buttons, start a visit),
-    then tap below and send Claude the line it shows. It lists the slowest moments since the watch was turned on.</p>
+  <p class="note">If the puck lags or freezes: play with the pet for a few minutes (press the buttons, start a visit),
+    then tap below and send Claude the line it shows. It lists the slowest moments since the puck was turned on.</p>
   <button id="speedShow">Show the speed check</button>
   <p class="note" id="speedResult"></p>
 </div>
@@ -199,8 +199,8 @@
   <h2>Screen lock times</h2>
   <p>From <input id="quietFrom" type="time"> to <input id="quietTo" type="time">
     <button id="saveQuiet">Save</button> <button id="quietOff">None</button></p>
-  <p class="note">The watch rests (a sleepy moon) between these times, for example 7:30 pm to 7:00 am, or school
-    hours. Only the clock and the "still works" apps open. The watch needs to know the time: connecting this page sets it.</p>
+  <p class="note">The puck rests (a sleepy moon) between these times, for example 7:30 pm to 7:00 am, or school
+    hours. Only the clock and the "still works" apps open. The puck needs to know the time: connecting this page sets it.</p>
 </div>
 
 <div class="card">
@@ -221,10 +221,10 @@
 </div>
 </div>
 
-<p class="note">Everything the watch does, with pictures: the <a href="../Kids-Puck-Guide.pdf" style="color: var(--blue)">Kids Puck guide (PDF)</a>.</p>
+<p class="note">Everything the puck does, with pictures: the <a href="../Kids-Puck-Guide.pdf" style="color: var(--blue)">Kids Puck guide (PDF)</a>.</p>
 <p class="note">What's new: <a href="../updates/" style="color: var(--blue)">every update</a>.</p>
 <p class="note">Kids Puck, built on Justin Belcher's Stopwatch firmware (github.com/jkbelcher/Stopwatch, MIT licence),
-  by way of the Boise B14 Party Puck. First tried on a real watch in December 2026.</p>
+  by way of the Boise B14 Party Puck. First tried on a real puck in December 2026.</p>
 
 <script>
 const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
@@ -248,8 +248,8 @@ function send(line) {
 }
 const parent = (what) => send('parent ' + pin() + ' ' + what);
 
-// Update 20: the button last pressed shows "..." until the watch answers,
-// then a tick; with no answer in 6 seconds it says so. A watch's error stays
+// Update 20: the button last pressed shows "..." until the puck answers,
+// then a tick; with no answer in 6 seconds it says so. A puck's error stays
 // on screen (at the top and in the card of the button pressed) until the
 // next button, instead of being hidden by the status line that follows it.
 let pressed = null, pressedTimer = 0, watchVer = 0, sentSincePress = false;
@@ -290,7 +290,7 @@ document.addEventListener('click', (e) => {
     pressed = null;
     if (!sentSincePress) return;  // the page itself said why (a bad entry)
     pressed = b;
-    showError('No answer from the watch. Is it still connected and awake?');
+    showError('No answer from the puck. Is it still connected and awake?');
     pressed = null;
   }, 6000);
 }, true);
@@ -310,17 +310,17 @@ function heard(line) {
   if (line.startsWith('parental error=')) {
     let why = line.slice(15);
     if (why === 'Unknown parent command' && pressed && needs[pressed.id] && watchVer < needs[pressed.id]) {
-      why = 'This watch has an older update' + (watchVer ? ' (' + watchVer + ')' : '') + ' that cannot do this yet. ' +
+      why = 'This puck has an older update' + (watchVer ? ' (' + watchVer + ')' : '') + ' that cannot do this yet. ' +
             'Install the latest from the loading page (needs update ' + needs[pressed.id] + ' or newer).';
     }
     if (why === 'Wrong PIN') {
-      // Update 25: without its PIN the watch shares nothing, so every card
+      // Update 25: without its PIN the puck shares nothing, so every card
       // stays empty; say what to do instead of leaving them blank.
-      why = 'Wrong PIN. This watch has a PIN, and the one in the box above is not it, so it can\'t show its ' +
+      why = 'Wrong PIN. This puck has a PIN, and the one in the box above is not it, so it can\'t show its ' +
             'settings. Type its PIN in "Grown-up PIN" and tap Use: the cards then fill in.';
-      say('Connected, but this watch needs its PIN.');
+      say('Connected, but this puck needs its PIN.');
     }
-    showError('The watch said: ' + why);
+    showError('The puck said: ' + why);
     if (pressed) {
       pressed.classList.remove('busy');
       clearTimeout(pressedTimer);
@@ -359,10 +359,10 @@ function heard(line) {
   if (line === 'parental touch=reset') {
     say('Touch is back to how it came.');
   } else if (line.startsWith('parental touch=')) {
-    // Update 18: the watch's touch fix, to send to Claude.
+    // Update 18: the puck's touch fix, to send to Claude.
     const [code, own] = line.slice(15).split('|own=');
-    $('touchCode').textContent = (own === '1' ? "This watch's own touch fix: " : 'Built-in touch fix (no Touch check done here): ') +
-      code + '  - send this line to Claude to build it into every watch.';
+    $('touchCode').textContent = (own === '1' ? "This puck's own touch fix: " : 'Built-in touch fix (no Touch check done here): ') +
+      code + '  - send this line to Claude to build it into every puck.';
   } else if (line.startsWith('parental crashlog=')) {
     // Update 29: the crash saved at the last start ("" if none).
     watchLog.crash = line.slice(18);
@@ -432,8 +432,8 @@ function heard(line) {
     if (state.autooff !== undefined && document.activeElement !== $('autoOff')) {
       $('autoOff').value = state.autooff === '0' ? 'off' : state.autooff;
     }
-    $('ver').textContent = watchVer ? 'This watch has Kids Puck update ' + watchVer + '.'
-                                    : 'This watch has an update older than 20. The latest is on the loading page.';
+    $('ver').textContent = watchVer ? 'This puck has Kids Puck update ' + watchVer + '.'
+                                    : 'This puck has an update older than 20. The latest is on the loading page.';
   } else if (line.startsWith('dusty ')) {
     const d = Object.fromEntries(line.slice(6).split('|').map((kv) => [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)]));
     const cat = d.kind === 'paws' || d.kind === 'lady';
@@ -482,7 +482,7 @@ async function connect() {
     return;
   }
   try {
-    say('Looking for the watch...');
+    say('Looking for the puck...');
     const device = await navigator.bluetooth.requestDevice({ filters: [{ services: [UART] }] });
     device.addEventListener('gattserverdisconnected', () => {
       rx = null;
@@ -525,7 +525,7 @@ $('countAdd').onclick = () => {
   parent('count add ' + ($('countYearly').checked ? date.slice(5) : date) + ' ' + $('countPic').value + ' ' + name);
   $('countName').value = '';
 };
-// Everything the watch has saved, to fill in every card: asked on connect
+// Everything the puck has saved, to fill in every card: asked on connect
 // and again when a PIN is typed in (update 25).
 function loadAll() {
   parent('status');
@@ -586,14 +586,14 @@ $('touchReset').onclick = () => parent('touchreset');
 $('touchShow').onclick = () => parent('touch');
 $('battShow').onclick = () => parent('battery');
 $('speedShow').onclick = () => parent('speed');
-// Update 29: the watch log, shown here and saved as a text file for Claude.
+// Update 29: the puck log, shown here and saved as a text file for Claude.
 const watchLog = { crash: null, trail: null, speed: '' };
 function logText() {
   const crash = watchLog.crash === null ? '(not read yet)' :
     watchLog.crash === '' ? 'none saved' : watchLog.crash.split(/[|;]/).join('\n');
   const parts = (watchLog.trail || '').split('|');
   const now = parts[0] ? parts[0].split(';').join('\n') : '(not read yet)';
-  return 'Kids Puck watch log, ' + new Date().toString() + '\n' + parts.slice(1).join('  ') +
+  return 'Kids Puck log, ' + new Date().toString() + '\n' + parts.slice(1).join('  ') +
     '\n\nLast crash saved:\n' + crash + '\n\nSince this start (oldest first, seconds):\n' + now +
     '\n\nSpeed check (worst/last ms/times slow):\n' + (watchLog.speed || '(not read)').split(',').join('\n') + '\n';
 }
@@ -605,7 +605,7 @@ function freshLog(then) { logThen = then; parent('speed'); setTimeout(() => pare
 $('logCopy').onclick = () => freshLog(() => {
   const text = logText();
   (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
-    () => say('Watch log copied: paste it into a message.'),
+    () => say('Puck log copied: paste it into a message.'),
     () => say('Could not copy: press and hold the log below to select it.'));
 });
 $('logSave').onclick = () => freshLog(saveLog);
@@ -616,7 +616,7 @@ function saveLog() {
   a.download = 'kids-puck-log-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.txt';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  say('Watch log saved as a file (look in Downloads).');
+  say('Puck log saved as a file (look in Downloads).');
 }
 $('logClear').onclick = () => { if (confirm('Forget the saved crash?')) parent('log clear'); };
 $('saveApps').onclick = () => {

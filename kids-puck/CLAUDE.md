@@ -899,9 +899,17 @@ missed or needs the child, ask them to stay, or punish time away; no
   it already was), above the 0.3 "low" mark; greeting is "hi %s!".
 - The need-low buzz is off (`(void)newlyLow`); Settings' Buzz row says
   "for timers and visits".
-- Phone page: "Checking the watch" card (which check for what) before
+- Phone page: "Checking the puck" card (which check for what) before
   Watch log, Touch, Battery test, Speed check.
   `previews/watch-log/update-33-phone-checks.png`.
+
+## It's a puck, not a watch (the owner, 23 December 2026)
+
+"It's called a puck for my project not watch." In anything people read
+(screens, phone page, install page, guide, README, changelog) call it the
+**puck** (pucks). Only the hardware's name, M5Stack StopWatch, and the verb
+("watch me") keep the word. Code names (`WatchLogPattern`, `watchLog`,
+`kWatchLogApp`) stay as they are. On screen the Watch log is "Puck log".
 
 ## Install pages ask before erasing (22 December 2026)
 

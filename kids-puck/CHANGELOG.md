@@ -4,7 +4,7 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
-## Update 33 - 23 December 2026: no guilt, a checks guide on the phone page
+## Update 33 - 23 December 2026: no guilt, a checks guide on the phone page, "puck" not "watch"
 
 From the owner: "I saw one of the pets say "please stay with me" and I
 really don't like anything that creates emotional attachment and guilt in
@@ -28,7 +28,13 @@ the stuff accessible on the webpage for running diagnostics."
   surprise says "Merry Christmas!".
 - Phone page: a new "Checking the watch" card at the top of the checks
   says which card to use for a crash, slowness, the battery or taps, and
-  where to see the watch's update. The Watch log card moved up next to it.
+  where to see the puck's update. The Watch log card moved up next to it.
+- Everything people read says **puck**, not watch (the owner: "It's
+  called a puck for my project not watch"): the puck's own screens ("Puck
+  log", "This puck has"), the phone page ("Checking the puck", "Connect to
+  the puck"), the install page (now titled "Install the Kids Puck"), the
+  guide and the README. The M5Stack StopWatch keeps its name, and "watch
+  me" (the pet showing a trick) is still a verb.
 
 ## Update 32 - 23 December 2026: the time in capitals
 

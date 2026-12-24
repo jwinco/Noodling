@@ -17,7 +17,7 @@
 // so not beat-reactive.
 class WatchLogPattern : public Pattern {
  public:
-  const char* name() const override { return "Watch log"; }
+  const char* name() const override { return "Puck log"; }
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 

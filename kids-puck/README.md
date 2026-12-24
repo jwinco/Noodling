@@ -6,23 +6,23 @@ M5Stack StopWatch. It is a copy of everything the Party Puck has built up
 to its update 31, with the grown-up parts taken out, sound added, and a pet
 moth to look after.
 
-This folder is the **master**: everything both kids' watches share. When
+This folder is the **master**: everything both kids' pucks share. When
 Dusty is how you want it, each child gets a creature of their own in a
 folder of their own (`bjorn/` and `artemis/`, coming next), each with its
-own page for loading it onto their watch.
+own page for loading it onto their puck.
 
-It was built on a computer simulator; the first real watch arrived in
+It was built on a computer simulator; the first real puck arrived in
 December 2026 (update 6 fixed taps near the bottom edge from that first try).
 
 The **[Kids Puck guide](Kids-Puck-Guide.pdf)** (PDF, 7 pages, with pictures)
 explains everything; it is also on the loading page.
 
-## Put it on a watch
+## Put it on a puck
 
 1. On a computer, open **Chrome or Edge** and go to
    **jwinco.github.io/Noodling/kids/**
-2. Turn the watch on and plug it in with a USB-C cable that carries data.
-3. Click **Install the Kids Puck**, pick the watch from the list (it may
+2. Turn the puck on and plug it in with a USB-C cable that carries data.
+3. Click **Install the Kids Puck**, pick the puck from the list (it may
    be called "USB JTAG/serial debug unit"), click **Connect**, then
    **Install**. If it asks about erasing, say no.
 4. Wait about a minute. It restarts on "Hello, friend!", then the clock.
@@ -34,12 +34,12 @@ Name Plinko, and tap the screen to type it. Dusty uses it to say hello.
 
 Open **jwinco.github.io/Noodling/kids/phone/** on your phone (in the free
 **Bluefy** app on iPhone, or Chrome on Android), tap **Connect to the
-watch** and pick it (its name starts with "Puck"). Then:
+puck** and pick it (its name starts with "Puck"). Then:
 
 - **Set a PIN** first (4 to 8 digits). Every change needs it, so the kids
   can't change the rules from another phone. Your phone remembers it.
 - **Screen time**: minutes a day (0 for no limit). When they're used up the
-  watch shows a sleepy moon until midnight. The clock and the apps allowed
+  puck shows a sleepy moon until midnight. The clock and the apps allowed
   while resting don't count.
 - **Screen lock times** (called quiet hours before update 13): for
   example 7:30 pm to 7:00 am.
@@ -56,8 +56,8 @@ watch** and pick it (its name starts with "Puck"). Then:
   **Baby**, **Moth** or **Big moth**), **Fill up** its needs, or **Start
   again from an egg** (it asks first), for Christmas morning.
 
-The watch keeps the rules itself: the phone only needs to be near it while
-you change something. Connecting also sets the watch's clock.
+The puck keeps the rules itself: the phone only needs to be near it while
+you change something. Connecting also sets the puck's clock.
 
 ## Try it now on the Windows PC
 
@@ -65,13 +65,13 @@ you change something. Connecting also sets the watch's clock.
 2. Right-click it, choose **Extract All**, then open the folder it makes.
 3. Double-click **Start with drum loop**. Turn your sound up.
 4. Click the clock, then click the moth picture to open **Dusty**. The
-   Left arrow (button A on the watch) goes back to the pictures.
+   Left arrow (button A on the puck) goes back to the pictures.
 
 With Dusty:
 
 | Do this | It does this |
 |---|---|
-| Click anywhere, five times | The egg cracks, hatches, and Dusty says hello to the watch's owner by name |
+| Click anywhere, five times | The egg cracks, hatches, and Dusty says hello to the puck's owner by name |
 | Drag back and forth over it | It purrs and blushes |
 | Click it, or anywhere that isn't a button | It purrs, or giggles "that tickles!", and hearts float up |
 | Click the red apple | A food flies to its mouth (a carrot, a cookie, a strawberry...) and it eats it in three crunchy bites. When it's full it shakes the food "no thank you" |
@@ -123,24 +123,24 @@ each trick) gets a party with confetti and a page in its book. From its
 second day there's a present to open each day.
 
 It never dies. Left alone a long time it gets lonely ("I missed you!") and
-comes back with care. Time keeps counting while the watch is off.
+comes back with care. Time keeps counting while the puck is off.
 
-## If the watch gets wiped
+## If the puck gets wiped
 
 Updating from the loading page keeps Dusty (leave **Erase device**
 unticked when it asks). If Dusty is ever lost anyway, open the grown-ups' page on your
 phone and set its age in days: its tricks, games and book pages come back
 for that age (without a party for each). **Fill up** tops up everything,
 and **Start again from an egg** is for Christmas morning. (Up to update 4
-this was a Grown-ups page in the watch's Settings.)
+this was a Grown-ups page in the puck's Settings.)
 
 ## See and hear it here
 
-- **Update 33**: [the phone page's checks guide](previews/watch-log/update-33-phone-checks.png).
+- **Update 33**: [the phone page's checks guide](previews/puck-log/update-33-phone-checks.png).
 - **Update 32**: [the time in capitals](previews/clock/update-32-time-in-capitals.png).
-- **Update 31**: [System checks and the Speed page](previews/watch-log/update-31-system-checks.png).
-- **Update 30**: [bigger bath bubbles](previews/watch-log/update-30-bigger-bubbles.png).
-- **Update 29**: the [deeper bath and the Watch log](previews/watch-log/update-29-bath-and-watch-log.png).
+- **Update 31**: [System checks and the Speed page](previews/puck-log/update-31-system-checks.png).
+- **Update 30**: [bigger bath bubbles](previews/puck-log/update-30-bigger-bubbles.png).
+- **Update 29**: the [deeper bath and the Puck log](previews/puck-log/update-29-bath-and-puck-log.png).
 - **Update 28**: the grown-ups' [Settings pages](previews/settings/update-28-settings-pages.gif) (open Screen, back, down to System checks).
 - **Update 27**, with sound: the bedtime routine with [Lady](previews/bedtime/lady-bedtime-routine.mp4),
   [Woodies](previews/bedtime/woodies-bedtime-routine.mp4), [Timber](previews/bedtime/timber-bedtime-routine.mp4),
@@ -184,8 +184,8 @@ this was a Grown-ups page in the watch's Settings.)
   [a part running](previews/battery/battery-test-running.png) and [its results](previews/battery/battery-test-results-simulator.png)
   (pretend numbers from the simulator).
 - **New in update 17**, with sound: [playing together on a visit](previews/together/playing-at-my-house.mp4)
-  (hug, catch, dance, bubbles, on the host's watch), [the same from the other
-  watch](previews/together/playing-at-their-house.mp4), [disco party with Paws](previews/disco/disco-party.mp4)
+  (hug, catch, dance, bubbles, on the host's puck), [the same from the other
+  puck](previews/together/playing-at-their-house.mp4), [disco party with Paws](previews/disco/disco-party.mp4)
   and [with Dusty](previews/disco/disco-party-dusty.mp4), [swiping the egg open](previews/together/swipe-the-egg.mp4),
   and [the 16 new backgrounds](previews/backgrounds/kids-backgrounds.png) ([one after another](previews/backgrounds/kids-backgrounds.gif)).
 - **New in update 16, Paws** (Artemis's own pet), with sound:
@@ -235,7 +235,7 @@ this was a Grown-ups page in the watch's Settings.)
 
 ## What's on it
 
-The watch starts on the clock: a round face to learn the time on, with
+The puck starts on the clock: a round face to learn the time on, with
 rainbow numbers, the minutes round the edge, the time in words ("three oh
 five") and in numbers. A tap opens the **picture menu**: a ring of bubbles with pictures;
 tap one to open it. Inside a group, **B** (top right) is the next one and
@@ -245,7 +245,7 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 |---|---|---|
 | Moth | **Dusty** | The pet moth |
 | abc 123 | **Learn** | Picture Words (tap the word for the picture), Numbers (count, add, take away), Copy Me (copy a tune on four coloured pads) |
-| Game pad | **Games** | Marble Maze (tilt to roll), Tumble (shake the snow globe of squares), Dance Score, Hot Potato (between the two kids' watches), Name Plinko |
+| Game pad | **Games** | Marble Maze (tilt to roll), Tumble (shake the snow globe of squares), Dance Score, Hot Potato (between the two kids' pucks), Name Plinko |
 | Tree | **Holidays** | **Countdown** (sleeps until the holidays, birthdays and your own dates; tap the sides to change), **Holidays** (a scene for each big holiday; tap the sides to change), Snowman Globe (shake it to make it snow), Holly, Candle, Snow Globe, Light Strand, Disco Ornament, Candy Cane, Yule Log, Ugly Sweater, Santa's Belly, Reindeer Stampede, Unwrap, New Year countdown |
 | Music note | **Dance Party** | The light shows that dance to music, and Justin's originals |
 | Flower | **Pretty Lights** | Fish Tank (tap to feed the fish, tilt to slosh the water), Koi Pond (touch the water and they come), Firefly Jar, Liquid Light (tilt it), Rose Bloom, Golden Spiral, Fireflies, Bees, Mood Ring |
@@ -256,10 +256,10 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 
 **Turning it off and on** (update 13; the grip case covers the power
 button): hold **both top buttons** for 4 seconds. A ring fills round a
-moon, the watch buzzes, and the screen goes dark when you let go. To wake
+moon, the puck buzzes, and the screen goes dark when you let go. To wake
 it, hold both top buttons together for about a second. The power button
 still works as normal. Since update 14 there is no help button, so
-holding both top buttons only ever turns the watch off.
+holding both top buttons only ever turns the puck off.
 
 **Naming the pet** (update 13): five seconds after the egg hatches a
 keyboard opens saying "Name your pet". Type a name and press the top right
@@ -279,14 +279,14 @@ slow down.
 **Brush Teeth** (update 11): tap the big toothbrush to start. The mouth
 shows which corner to brush (it glows, and its teeth go from cream to
 sparkly white), the ring round the edge fills up over two minutes, and
-Dusty brushes along at the top, foamier the more the watch moves. A chirp
+Dusty brushes along at the top, foamier the more the puck moves. A chirp
 and a little buzz mean "next corner"; Twinkle Twinkle plays the whole
 time. At the end there's a gold star to keep, and the number of stars so
-far. Wear the watch on the brushing hand for the foam; the timer runs
+far. Wear the puck on the brushing hand for the foam; the timer runs
 either way.
 
-**Fish Tank** (update 11): six friendly fish. Tap to drop food and watch
-them race for it; tilt the watch and the water sloshes. Bubbles stream up
+**Fish Tank** (update 11): six friendly fish. Tap to drop food and puck
+them race for it; tilt the puck and the water sloshes. Bubbles stream up
 on the beat of music.
 
 **Battery** (update 11): the clock shows a little battery under the 12:
@@ -294,11 +294,11 @@ green, orange, then red and blinking when it needs charging, with a
 lightning bolt while it charges.
 
 **Your child's name** (update 12) shows on the clock in a colour of its
-own once it has been typed on the watch, so the two watches are easy to
+own once it has been typed on the puck, so the two pucks are easy to
 tell apart.
 
 **Only for children** (update 12): Bounce Sesh, Triple Moon and Healing
-Aura are gone, and the kids' watches talk on their own crew channel
+Aura are gone, and the kids' pucks talk on their own crew channel
 ("KIDS"), so a grown-up's Party Puck nearby can't send them party notes
 or cues.
 
@@ -310,48 +310,48 @@ with the Banana show.
 
 ## Pet visits (update 8)
 
-When the two watches are close together (a few steps, in the same room)
+When the two pucks are close together (a few steps, in the same room)
 and both show their pet, a **friend bubble** appears on the left: the
 other pet, waving, with best-friend hearts under it.
 
 - **Go visit**: tap the friend bubble, then the green button at the top.
-  Your pet flies off the top of your screen and lands on the other watch.
+  Your pet flies off the top of your screen and lands on the other puck.
   Yours shows an empty nest; **tap the nest** to call it home.
-- **Bump to visit**: bump the watches together, or shake both at the same
+- **Bump to visit**: bump the pucks together, or shake both at the same
   moment. The pet whose turn it is goes; bump again to bring it home.
 - **Stickers**: tap the friend bubble, then a heart, star, flower or
-  rainbow. It floats down on the other watch.
+  rainbow. It floats down on the other puck.
 - **A guest**: both pets side by side. Food, water and play feed both,
-  tapping the guest pats it, and its own watch counts all of it.
-- It always comes home: after three minutes, or as soon as the watches
+  tapping the guest pats it, and its own puck counts all of it.
+- It always comes home: after three minutes, or as soon as the pucks
   lose each other (too far apart, one switched off). Each visit adds a
   best-friend heart.
 
 **Together** (update 9):
 
-- **Dance together**: play music near both watches and the two pets sway
+- **Dance together**: play music near both pucks and the two pets sway
   in step, the friend's pet dancing along in its bubble.
 - **Goodnight together**: put one pet to bed and the other goes to bed
   too.
-- **Sleepy Sheep together**: with both watches on Sleepy Sheep, even in
+- **Sleepy Sheep together**: with both pucks on Sleepy Sheep, even in
   different rooms, they count the same sheep.
 
 How close counts is judged from the radio signal, which bodies and pockets
-weaken, so it's rough; the bump is the sure way. Both watches need the same
+weaken, so it's rough; the bump is the sure way. Both pucks need the same
 crew code (they have it unless you change it). This update also brings over
-the Party Puck's three radio fixes, without which the two watches would
+the Party Puck's three radio fixes, without which the two pucks would
 never have heard each other. None of it has been tried on two real Kids
 Pucks yet: if the friend bubble never shows, tell me.
 
 ## If taps miss
 
-Since update 6 the watch is more forgiving: a press counts even if the
+Since update 6 the puck is more forgiving: a press counts even if the
 finger wobbles, slides a little, stays down a while, or the touch drops out
 for a moment (all of which happen near the bottom edge), and the buttons at
 the bottom reach further. If taps still miss, open **Settings** (the gear;
 type 1983), choose **Touch check** (near the bottom of the list) and
 tap the five dots as they appear: middle, top, right, bottom, left. The
-watch works out how far off its touch is, fixes it, and says which dot was
+puck works out how far off its touch is, fixes it, and says which dot was
 furthest off ("bottom was 40 px off"). Then tap the four bubbles to try
 it: **again** checks again, **undo** goes back to how it came. The phone
 page has **Undo the touch fix** too.
@@ -364,7 +364,7 @@ on a Kids Puck.
 
 ## About the sound
 
-The watch has a small 1-watt speaker. Every sound is made on the watch
+The puck has a small 1-watt speaker. Every sound is made on the puck
 itself from scratch, like a tiny synthesizer, so nothing is recorded or
 copied and the sounds take almost no room. The songs are old ones that
 belong to everyone. Expect it to sound like a phone on speaker, only
@@ -379,11 +379,11 @@ your phone and send them over.
 
 ## Buzzes (update 10)
 
-The watch has a small vibration motor. It gives a gentle buzz when Dusty
+The puck has a small vibration motor. It gives a gentle buzz when Dusty
 needs something (once, as the button starts to bounce), when the friend's
-pet arrives or the friend's watch comes close, when a sticker arrives,
+pet arrives or the friend's puck comes close, when a sticker arrives,
 when the Hot Potato goes off and when a timer is done. To turn the buzzes
-off: Settings (code 1983), Features, **Buzz**. Not felt on a real watch
+off: Settings (code 1983), Features, **Buzz**. Not felt on a real puck
 yet: say if it's too weak or too strong.
 
 ## Ideas for next
@@ -469,10 +469,10 @@ tools. Everything else comes from the Party Puck
 credits).
 
 **Paws** is Artemis's own design (her answers and her concept pictures are in
-[`artemis/`](artemis/)); its watch pictures are made from those. **Lady** is
+[`artemis/`](artemis/)); its puck pictures are made from those. **Lady** is
 Bjorn's (his answers and picture sheets are in [`bjorn/`](bjorn/)); since
-update 21 her 10 watch pictures are cut from the owner's stylized sheets.
+update 21 her 10 puck pictures are cut from the owner's stylized sheets.
 **Timber** is the family's dog (the owner's design brief and seven sheets are
-in [`timber/`](timber/)); his 30 watch pictures are cut from those.
+in [`timber/`](timber/)); his 30 puck pictures are cut from those.
 **Woodies** is the family's black cat (the owner's brief and seven sheets are
-in [`woodies/`](woodies/)); his 31 watch pictures are cut from those.
+in [`woodies/`](woodies/)); his 31 puck pictures are cut from those.

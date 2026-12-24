@@ -119,7 +119,7 @@ constexpr SettingsPage kPages[kPageCount] = {
      {kItBatteryNow, kItSaver, kItFast, kItRadio, kItTurnOff}, 5},
     {"Connections", "Bluetooth, Wi-Fi", 0.60f, {kItBluetooth, kItWifi}, 2},
     {"Extras", "Flashlight shortcut, New Year, surprises", 0.16f, {kItTorch, kItNewYear, kItEggs}, 3},
-    {"System checks", "Version, watch log, speed, battery, touch", 0.50f,
+    {"System checks", "Version, puck log, speed, battery, touch", 0.50f,
      {kItVersion, kItWatchLog, kItSpeed, kItBatteryNow, kItBatteryTest, kItTouch, kItAbout}, 7},
 };
 constexpr bool pagesFit() {
@@ -274,7 +274,7 @@ void App::beginWelcome() {
     if (log != nullptr) std::snprintf(log, kLogSize, "ver=%s|why=%s|crashes so far=%d|dump=%s|before it:;%s", PARTY_PUCK_UPDATE_TEXT,
                   reason, crashes, dump[0] != '\0' ? dump : "none", platform::lastTrail());
     if (log != nullptr) platform::saveText(WatchLogPattern::kCrashKey, log);
-    addWelcomeLine(warnOrange(), "Saved: Settings, System checks, Watch log");
+    addWelcomeLine(warnOrange(), "Saved: Settings, System checks, Puck log");
   }
 #endif
 #ifndef TOTEM_VISUALIZERS_ONLY
@@ -700,11 +700,11 @@ void App::fillSettings() {
       case kItWatchLog: {  // update 29
         char saved[8];
         const bool crash = platform::loadText(WatchLogPattern::kCrashKey, saved, sizeof(saved)) && saved[0] != '\0';
-        menu_.setItem(row, "Watch log", crash ? "A crash is saved - tap to read" : "What it did lately, and crashes", 0.08f);
+        menu_.setItem(row, "Puck log", crash ? "A crash is saved - tap to read" : "What it did lately, and crashes", 0.08f);
         break;
       }
       case kItSpeed: menu_.setItem(row, "Speed check", "The slowest moments since it started", 0.12f); break;
-      case kItVersion: menu_.setItem(row, "This watch has", PARTY_PUCK_UPDATE_TEXT, 0.40f); break;  // update 31
+      case kItVersion: menu_.setItem(row, "This puck has", PARTY_PUCK_UPDATE_TEXT, 0.40f); break;  // update 31
       case kItAbout:
         menu_.setItem(row, "About", "Kids Puck, from the Party Puck and Justin's Stopwatch", 0.83f);
         break;

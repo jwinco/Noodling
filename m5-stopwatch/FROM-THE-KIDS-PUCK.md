@@ -83,17 +83,22 @@ full section in `kids-puck/CLAUDE.md` and an entry in
 | 31 | Phone page: Watch log card with Show, Download, Copy, Forget | `kids-puck/web/phone/index.html`: `freshLog`, `logThen`, `saveLog`, the Copy handler | **Yes.** See below. |
 | 32 | Written time with a capital on each word ("Six Forty-Five") | `timeInWords` in `fx/learn.cpp` | Only if the Party Puck's clock spells the time. |
 | 33 | **No guilt** (the owner's rule for the kids): the pet never sulks, pleads, says it missed you or asks you to stay; time away never leaves it in need; no buzz when a need runs low | `critterFeral` in `fx/critter.cpp` always false, the line lists there, the floor of 0.45 in `DustyPattern::begin`, `(void)newlyLow` | Ask the owner: Gizmoth's "feral" sulking is a deliberate grown-up joke, but they may want the same rule. |
-| 33 | Phone page: "Checking the watch" card saying which check to use for what | `kids-puck/web/phone/index.html` | Yes, with the cards below. |
+| 33 | Phone page: "Checking the puck" card saying which check to use for what | `kids-puck/web/phone/index.html` | Yes, with the cards below. |
 
 ## Running diagnostics (the owner wants this on the Party Puck too)
+
+The owner, 23 December 2026: "It's called a puck for my project not
+watch." The Kids Puck now says puck everywhere people read (Puck log,
+This puck has, Checking the puck); ask the owner whether the Party Puck
+should too.
 
 What the owner does today on the Kids Puck, and what the Party Puck
 should offer the same way (no PIN on the Party Puck: plain commands).
 
 **On the watch**: Settings, System checks:
-- "This watch has" shows the update number (check it first: a watch on
+- "This puck has" shows the update number (check it first: a watch on
   an older update answers new commands with "unknown command").
-- Watch log: tap to go through Now (what it has done since it started),
+- Puck log (was "Watch log"): tap to go through Now (what it has done since it started),
   Last crash (the saved crash: why, the dump's task and addresses, and the
   trail before it), and Speed (slowest moments).
 - Speed check opens the same screen on its Speed page.
@@ -112,7 +117,7 @@ should offer the same way (no PIN on the Party Puck: plain commands).
    with.
 5. Speed check card, Battery test card (start on the watch, read here),
    Touch card (Show the touch fix, Undo).
-6. The "Checking the watch" card lists which of these to use for a
+6. The "Checking the puck" card lists which of these to use for a
    crash, slowness, the battery and taps.
 
 **Reading a crash** (for the session that gets the log): the `dump=` line
@@ -127,7 +132,7 @@ What to copy, in order: `fx/trail.h` and its test; `platform::trail`,
 partition (the Party Puck's `default_16MB.csv` already has one, check it);
 the "crashLog" save in `App::beginWelcome`; `WatchLogPattern`; the
 System checks rows; the phone `log`, `log clear` and `speed` commands in
-`fx/command.h`; the phone page's Watch log card and "Checking the watch"
+`fx/command.h`; the phone page's Watch log card and "Checking the puck"
 card. Log on events, not every frame, and keep the buffers in PSRAM
 (static ones cost the Kids Puck 3.4% of RAM).
 
