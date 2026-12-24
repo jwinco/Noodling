@@ -19,6 +19,23 @@ like, add your own, and say yes when it's right.
   when they want it.
 - Grown-ups can turn it off or add their own lines from the phone page.
 
+## Pictures (the owner: "pictures too")
+
+Every line gets its own picture, drawn on the puck in the same soft,
+glowing style as the pets, so Bjorn understands it without reading. For
+example:
+- "You are loved": a big glowing heart with the child's pet curled in it.
+- "You can do hard things": a little figure climbing a hill to a flag.
+- "Mistakes help your brain grow": a seed sprouting into a flower.
+- "All your feelings are okay": a row of happy, sad, cross and sleepy
+  faces, all smiling at each other.
+- "Take a big breath": a balloon that fills and empties, slow enough to
+  breathe along with.
+- "Stand like a superhero": the pet in a cape, hands on hips.
+- "I am brave": a small lion with a big star.
+The pictures move gently (a heart that beats, a seed that grows) and
+glow a little brighter with music, like everything else on the puck.
+
 ## The puck can't talk yet
 
 The puck has a speaker but no real voice: the pets "talk" in babble.
