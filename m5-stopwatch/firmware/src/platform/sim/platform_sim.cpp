@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "platform/Platform.h"
+#include "fx/trail.h"
 #include "platform/sim/demo_beat.h"
 #include "platform/sim/sim_caption.h"
 #include "platform/sim/sim_keys.h"
@@ -354,6 +355,11 @@ void saveSetting(const char* key, int value) {
   if (settingsInUse()) writeSetting(key, std::to_string(value));
 }
 
+std::string& shotCrashLog() {
+  static std::string log;
+  return log;
+}
+
 bool loadText(const char* key, char* out, size_t size) {
   if (size == 0) return false;
   out[0] = '\0';
@@ -363,6 +369,12 @@ bool loadText(const char* key, char* out, size_t size) {
   if (dusty != nullptr && std::strcmp(key, "dusty") == 0 && std::strlen(dusty) < size) {
     std::memcpy(out, dusty, std::strlen(dusty) + 1);
     return true;
+  }
+  // Update 65: screenshots keep no settings, but the Watch log's crash note
+  // is kept in memory for the run, so STOPWATCH_CRASH can be checked.
+  if (!settingsInUse() && std::strcmp(key, "crashLog") == 0) {
+    std::snprintf(out, size, "%s", shotCrashLog().c_str());
+    return !shotCrashLog().empty();
   }
   if (!settingsInUse()) return false;
 
@@ -374,6 +386,7 @@ bool loadText(const char* key, char* out, size_t size) {
 }
 
 void saveText(const char* key, const char* text) {
+  if (!settingsInUse() && std::strcmp(key, "crashLog") == 0) shotCrashLog() = text;  // update 65
   if (settingsInUse()) writeSetting(key, text);
 }
 
@@ -685,7 +698,62 @@ int freePsramKB() { return -1; }
 // check the welcome screen's "Last restart" line).
 const char* resetReason() {
   const char* pretend = std::getenv("STOPWATCH_RESET");
-  return pretend != nullptr && pretend[0] != '\0' ? pretend : "power on";
+  if (pretend != nullptr && pretend[0] != '\0') return pretend;
+  // Update 65: STOPWATCH_CRASH=<text> pretends the last run crashed.
+  return std::getenv("STOPWATCH_CRASH") != nullptr ? "crash" : "power on";
+}
+
+// Update 65 (copied from the Kids Puck's update 29): the trail, in memory.
+namespace {
+fx::Trail simTrail;
+bool simTrailStarted = false;
+}  // namespace
+
+void trail(const char* format, ...) {
+  if (!simTrailStarted) {
+    fx::trailClear(simTrail, 0);
+    simTrailStarted = true;
+  }
+  char text[fx::kTrailText];
+  va_list args;
+  va_start(args, format);
+  std::vsnprintf(text, sizeof(text), format, args);
+  va_end(args);
+  fx::trailAdd(simTrail, millis(), text);
+}
+
+const char* lastTrail() {
+  const char* crash = std::getenv("STOPWATCH_CRASH");
+  return crash != nullptr ? "1.0 open 92;2.5 long frame 900 ms;2.6 ok, 80 KB fast free" : "";
+}
+
+const char* trailNow(char* out, size_t size) {
+  if (out == nullptr || size == 0) return out;
+  out[0] = '\0';
+  if (simTrailStarted) fx::trailFormat(simTrail, out, size);
+  return out;
+}
+
+const char* crashDump() {
+  const char* crash = std::getenv("STOPWATCH_CRASH");
+  return crash != nullptr ? crash : "";
+}
+
+// Update 65: no motor in the simulator. Logs each change, and
+// STOPWATCH_BUZZ_LOG=<file> writes "<seconds> on|off" lines.
+void vibrate(uint8_t level) {
+  std::printf("buzz %s (%u)\n", level > 0 ? "on" : "off", static_cast<unsigned>(level));
+  static FILE* log = nullptr;
+  static bool opened = false;
+  if (!opened) {
+    opened = true;
+    const char* path = std::getenv("STOPWATCH_BUZZ_LOG");
+    if (path != nullptr && path[0] != '\0') log = std::fopen(path, "w");
+  }
+  if (log != nullptr) {
+    std::fprintf(log, "%.2f %s\n", millis() / 1000.0, level > 0 ? "on" : "off");
+    std::fflush(log);
+  }
 }
 
 void sleepUntilTopButton() {

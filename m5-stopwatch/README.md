@@ -235,6 +235,7 @@ move.
 
 | 108 | [Ornament](previews/holiday/108-ornament.gif) | A red glass ornament on a brass cap and thread, swinging gently, light drifting over it and sparkles twinkling (update 43, from ChatGPT's winter artwork). |
 | 109 | [Fireplace](previews/holiday/109-fireplace.gif) | Two glowing logs; the embers flicker and sparks rise (update 43, from ChatGPT's winter artwork). |
+| 135 | [Nutcracker Badge](previews/holiday/135-nutcracker-badge.gif) | Update 66 (the owner: "well rendered and life like"): a wooden nutcracker soldier in a gold badge, a 3D model lit like a studio photo (glossy lacquer, brushed gold, a fur beard; [art/nutcracker/](art/nutcracker/)). His jaw cracks down on every kick, his painted eyes glance from side to side, a glint runs round the gold rim (brighter on the beat), the star on his hat flashes every fourth beat, and snow falls behind him. In quiet music he chomps now and then by himself. Tap him and he chomps and looks your way. In every full build, TAP too (Seasonal Lights there). |
 
 More are on the way from paintings (frosted window, poinsettia, pine and
 snow, an ornament, a wreath, cocoa, gingerbread): see
@@ -432,7 +433,7 @@ into a **Seasonal** folder, so the rest of the menu is for any night out.
 | Wellness | Breathe, Meditate, Ear Guard |
 | **Seasonal** (folder) | Update 62. Not in All Light Shows |
 | - New Year | The countdown to midnight |
-| - Holiday Lights | Holly, Candle, Ornament, Fireplace, Snowman Globe, the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69), Rampage DJ, Santa Strip. TAP: Seasonal Lights |
+| - Holiday Lights | Holly, Candle, Ornament, Fireplace, Nutcracker Badge, Snowman Globe, the fourteen Rampage light shows (Ho Ho Ho's, Leg Lamp, 58 to 69), Rampage DJ, Santa Strip. TAP: Seasonal Lights |
 | - Santa Rampage | Rampage, North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal. TAP: North Pole, without Rampage |
 | Settings | Always the last row. See below |
 
@@ -447,14 +448,14 @@ saved as and the phone commands didn't change.
 |---|---|
 | Brightness | Opens the brightness screen |
 | Screen | Theme, Background, Colours (Molly's edition), Clock, Name on clock, Start with, Show in menu |
-| Sound and beat | Beat sensitivity, Deep bass mic, Keep time, Pet sounds, Meditation bell (Molly's edition), Ear warnings |
+| Sound and beat | Beat sensitivity, Deep bass mic, Keep time, Pet sounds, Meditation bell (Molly's edition), Ear warnings, Buzz for alerts |
 | Crew | Silent, Crew sync, Crew messages, Swarm cues, Follow the leader, DJ booth, Rampage cues (Seasonal cues in TAP), New Year countdown |
 | Safety | Help button, Fall alert, Lost screen, Lost lock, Party mode auto-lock, Water reminder |
 | Battery and power | Battery, Battery saver, Fast charge, Port power, Top buttons sleep, Turn off |
 | Connections | Bluetooth, Wi-Fi |
 | Gizmoth | Stage, Fill up, New egg |
 | Extras | Easter eggs, Flashlight shortcut, Mistletoe, Spicy dares |
-| System checks | Touch check, About |
+| System checks | Touch check, Watch log, About |
 
 The rows that aren't on/off switches:
 
@@ -469,6 +470,8 @@ The rows that aren't on/off switches:
 | Bluetooth | On so the phone page can connect; off saves battery. Shows whether a phone is connected. |
 | Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
 | Battery | How full, and whether it's charging (also always in the top row). Since update 53 it times each run: "2h 40m off charger" while running, and while charging how long the last full run lasted. A run that started before the watch was turned on shows as "on for". |
+| **Watch log** | Update 65 (from the Kids Puck's update 29): what the watch has done since it started (apps opened, alerts, slow frames, free memory every 20 s), newest first, and on a tap the last crash it saved: after a crash or freeze the start screen says "Saved: Settings, System checks, Watch log". Drag to scroll. The phone page's Watch log card shows it and downloads it as a file to send. [Preview](previews/totem-os/134-watch-log.gif) |
+| **Buzz for alerts** | Update 65 (the owner asked): the watch vibrates for messages and alerts. Two buzzes for a message, a meet-up or any pop-up; a long one for a fall, the hot potato or someone looking for the crew; three for a timer, a SHOUT or a call for help. Silent stops them, except a call for help. Off here stops them all. Untested on a watch: tell us if it is too strong or too weak. |
 | **Touch check** | Update 56 (from the Kids Puck): tap five dots as they appear and the watch works out how far off its touch is and fixes it, says which dot was furthest off, then shows four bubbles where Gizmoth's buttons are to try it, with again and undo. The phone command `touchreset` undoes it. Since update 61 every watch starts with a built-in fix, the average of two of the owner's watches, and "undo" goes back to that. [Preview](previews/totem-os/132-touch-check.gif) |
 | About | Party Puck, on Justin Belcher's Stopwatch |
 | Turn off | Tap twice to turn the watch off (a true power-off: the power button starts it again) |
@@ -513,6 +516,7 @@ are remembered when the watch turns off.
 | Mistletoe (Extras) | Mistletoe never drops on your watch, whoever comes close |
 | Spicy dares (Extras) | Naughty Dares deals only the bar-friendly deck |
 | New Year countdown (Crew) | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
+| Buzz for alerts (Sound and beat) | No vibration for messages and alerts (update 65) |
 | Pet sounds (Sound and beat) | Gizmoth stops chirping through the speaker (Silent mode quiets it too) |
 | DJ booth (Crew) | On to start (update 54). Off, the DJ's phone can't switch your show or steer the DJ shows. Not in TAP |
 | Top buttons sleep (Battery and power) | On to start (update 61, from the Kids Puck). Holding both top buttons 4 seconds and letting go puts the watch in its deepest sleep; either top button wakes it. Not while locked or in the first 15 seconds. Off, holding both only asks for help, at 2 seconds as before. Sleep battery use unmeasured. [Preview](previews/totem-os/61-top-buttons-sleep.gif) |
@@ -677,7 +681,7 @@ friends' builds.
 - **Seasonal** (update 49) is TAP's holiday group, in place of Holiday,
   Santa Rampage and Naughty Lights. Since update 52 it holds the apps
   (North Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal),
-  and Holly, Candle, Ornament, Fireplace, Snowman Globe and the fourteen
+  and Holly, Candle, Ornament, Fireplace, the Nutcracker Badge, Snowman Globe and the fourteen
   Christmas light shows are in Light Shows, **Seasonal Lights**. The cues
   are "Seasonal cues" in Settings, Crew, and Spell it out spells TAP, POP and
   CHEERS instead of B14, RAMPAGE and BOISE.

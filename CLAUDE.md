@@ -213,7 +213,9 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   the hardware (December 2026). Vibration was left out: on this watch it goes
   through the PY32 IO expander that also switches power, too risky to drive
   untested. (Update 53 note: M5Unified now drives the motor itself,
-  `M5.Power.setVibration`; the owner is deciding whether to use it.) The README groups patterns by use, not by number.
+  `M5.Power.setVibration`. Update 65: the owner said yes, for messages and
+  alerts: `platform::vibrate`, `app/Buzz`, `Party::buzzFor`, switch "Buzz
+  for alerts" `fBuzz`.) The README groups patterns by use, not by number.
   `Party-Puck-Guide.pdf` (made from `guide-source/guide.html`, posted on
   the Releases page) is the illustrated guide for friends (features,
   screenshots, setup); refresh it when features change.
@@ -296,7 +298,8 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   his Bambu Studio 3MF as received, plus the same shape as an STL; credit
   him). A 5 mm disc screwed on through the watch's own two M2 holes (40 mm
   apart; screws about 2 mm longer), a 32.2 mm pocket on the watch side for
-  one 1.26 in x 1/8 in N52 magnet (the owner's BY JMY 20-pack on Amazon),
+  one 1.26 in x 1/8 in N52 magnet (the owner's BY JMY 20-pack on Amazon,
+  amazon.com/dp/B093G7WYY9),
   and a second magnet inside the clothing. The watch has four small magnets
   in its back, so the pocket magnet goes in the way that clings to the
   watch, then the outside magnet is turned to pull. The owner removed our
@@ -421,7 +424,10 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   2 and 4 s; not locked, not in the first 15 s), and the welcome always
   shows "Last restart" and "Last time: turned off by" ("offBy").
   Simulator: `AB<seconds>` in `STOPWATCH_PRESS`, `STOPWATCH_RESET`,
-  `STOPWATCH_SETTING_<key>`. Ear Guard's
+  `STOPWATCH_SETTING_<key>`. **Update 65** (Kids Puck update 29): the
+  sleep waits at most 3 s for the buttons and keeps the RTC pins powered;
+  Watch log (134, `fx/trail.h`, `platform::trail`, Settings, System checks;
+  phone `log`; simulator `STOPWATCH_CRASH`). Ear Guard's
   default calibration is 98, measured by the owner against a phone meter.
 - **Update 57** (the owner): Turntable (133, `dj/TurntablePattern`, a
   `DjShow` with 3 scenes: vinyl, coloured vinyl, CDJ jog; DJ Booth and
@@ -555,6 +561,13 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   hidden groups: "hideCats7", "hideCatsM4", "hideCatsT3". Seasonal things
   go in that folder from now on. The guide's Rampage pages sit just before
   the appendix.
+  **Update 66**: the Nutcracker Badge (135, Holiday Lights and TAP's
+  Seasonal Lights, crew 76), the owner: "well rendered and life like". A 3D
+  model rendered in headless Chromium's WebGL (`art/nutcracker/`:
+  `nutcracker.frag`, `render.js`, `make-art.py` writes
+  `holiday/NutcrackerArt.h`); `holiday/NutcrackerPattern` copies the badge
+  and jaw/eye patches from one PSRAM sheet, plus snow behind him and glints.
+  Use this way for other lifelike pictures.
   Candle keeps its wax in a member cache, Holly's leaves are 2 x 2, art
   shows open with a fast arctangent (the owner found Candle slow to start).
 - **Update 55**: Devin's Fun Meter (131, Party), by the owner's friend
@@ -780,3 +793,5 @@ needs to sync to a DJ instead of listening.
 | 2026-12-22 | Seasonal folder: holidays and Santa Rampage out of the everyday menus (update 62); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |
 | 2026-12-22 | Devin's newest Fun Meter dial, in Beat Shows too (update 63); visualizers 12.0% / 12.9%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |
 | 2026-12-22 | Devin's Fun Meter in the visualizers build (update 64); visualizers 12.0% / 20.2%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |
+| 2026-12-22 | Buzz for alerts, Watch log, top-button sleep fix from the Kids Puck (update 65); visualizers 12.0% / 20.3%; Molly's edition 29.6% / 68.1%; TAP 26.1% / 57.7% | 26.1% | 65.3% |
+| 2026-12-23 | Nutcracker Badge (update 66); visualizers 12.0% / 20.3%; Molly's edition 29.8% / 70.4%; TAP 26.2% / 60.0% | 26.3% | 67.5% |

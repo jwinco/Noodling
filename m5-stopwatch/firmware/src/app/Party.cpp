@@ -20,6 +20,8 @@
 #include "fx/swarm.h"
 #include "patterns/registry.h"
 #include "platform/Platform.h"
+#include "app/Buzz.h"
+#include "patterns/WatchLogPattern.h"
 
 namespace {
 
@@ -49,10 +51,10 @@ constexpr const char* kKeepTimeKey = "keepTime";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
                                         "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort", "fDJ", "fName", "fFast",
-                                        "fTopOff"};
+                                        "fTopOff", "fBuzz"};
 // Party mode, the accessory port's power and fast charge start off.
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1};
-constexpr int kFeatureCount = 20;
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1};
+constexpr int kFeatureCount = 21;
 // The battery timer's save line (update 53), written only when a run starts or ends.
 constexpr char kBatteryRunKey[] = "battRun";
 static_assert(sizeof(kFeatureKeys) / sizeof(kFeatureKeys[0]) == kFeatureCount, "one key per feature");
@@ -306,6 +308,10 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::NameOnClock: info_.nameOnClock = on; break;
     case Feature::FastCharge: info_.fastCharge = on; break;  // Party::update applies it
     case Feature::TopButtonsSleep: info_.topButtonsSleep = on; break;  // update 61, App reads it
+    case Feature::AlertBuzz:  // update 65
+      info_.alertBuzz = on;
+      buzz::setOn(on);
+      break;
     case Feature::PortPower:
       // Update 53: nothing uses the accessory port yet, so its 5 V stays off
       // unless switched on in Features (the boost behind it costs battery).
@@ -545,6 +551,7 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
       char line[40];
       std::snprintf(line, sizeof(line), "%s", who);
       showAlert(line, "Time's up!", fx::hsv565(0.12f, 0.9f, 1.0f));
+      buzzFor(fx::Buzz::Alarm);
       std::snprintf(line, sizeof(line), "Timer: %s, time's up", who);
       phoneAlert(line);
     }
@@ -578,6 +585,7 @@ void Party::update(float dt, const Pattern& showing, uint16_t patternIndex, cons
     char line[40];
     std::snprintf(line, sizeof(line), "%s", caller);
     showAlert(line, "is looking for the crew!", fx::hsv565(0.83f, 0.8f, 1.0f));
+    buzzFor(fx::Buzz::Long);
   }
   if (alertFor_ > 0.0f) alertFor_ -= dt;
   if (info_.silent && !urgent_) alertFor_ = 0.0f;
@@ -680,6 +688,7 @@ void Party::runSwarm(float dt, uint16_t patternIndex) {
       std::snprintf(line, sizeof(line), "%s got %s!", who[0] != '\0' ? who : "Someone", thing);
     }
     showAlert(coal ? "NAUGHTY!" : "BOOM!", line, fx::hsv565(0.05f, 0.95f, 1.0f));
+    buzzFor(fx::Buzz::Long);
   }
   potatoGame_ = potato.game;
   potatoPlaying_ = potato.playing();
@@ -819,11 +828,13 @@ void Party::hearCrew(float dt) {
       case fx::CrewEvent::Kind::Fell:
         std::snprintf(line, sizeof(line), "%s's " PUCK_WORD, e.name);
         showAlert(line, "fell! Find shows how close", fx::hsv565(0.08f, 0.9f, 1.0f));
+        buzzFor(fx::Buzz::Long);
         std::snprintf(line, sizeof(line), "%s's " PUCK_WORD " fell", e.name);
         phoneAlert(line);
         break;
       case fx::CrewEvent::Kind::Shout:
         info_.strobe = kStrobeSeconds;
+        buzzFor(fx::Buzz::Alarm);
         break;
       case fx::CrewEvent::Kind::Note:
         addToInbox(e.name, e.text);
@@ -862,6 +873,7 @@ void Party::hearCrew(float dt) {
     std::snprintf(where, sizeof(where), "%s - open Find", fx::closenessName(fx::closenessOf(m.rssi)));
     showAlert(line, where, fx::hsv565(0.0f, 1.0f, 1.0f));
     urgent_ = true;
+    buzzFor(fx::Buzz::Alarm, true);
   }
 }
 
@@ -1119,6 +1131,29 @@ void Party::obey(const fx::Command& c, const char* name) {
       touchfix::reset();
       phoneAlert("Touch fix undone: back to the built-in fix");
       break;
+    case fx::CommandType::Log: {
+      // Update 65 (from the Kids Puck's update 29): the watch log for the
+      // phone page (Show, Download): the crash saved at the last start after
+      // a crash or freeze, then the trail of this run. "log clear" forgets
+      // the saved crash.
+      if (c.text != nullptr && std::strcmp(c.text, "clear") == 0) {
+        platform::saveText(WatchLogPattern::kCrashKey, "");
+        platform::phoneWrite("crashlog=");
+        break;
+      }
+      constexpr size_t kLine = 2600, kText = 2400;
+      static char* line = static_cast<char*>(platform::allocLarge(kLine, 1));  // PSRAM, kept
+      static char* text = static_cast<char*>(platform::allocLarge(kText, 1));
+      if (line == nullptr || text == nullptr) break;
+      if (!platform::loadText(WatchLogPattern::kCrashKey, text, kText)) text[0] = '\0';
+      std::snprintf(line, kLine, "crashlog=%s", text);
+      platform::phoneWrite(line);
+      platform::trailNow(text, kText);
+      std::snprintf(line, kLine, "trail=%s|ver=%s|up=%u", text, PARTY_PUCK_UPDATE_TEXT,
+                    static_cast<unsigned>(platform::millis() / 1000));
+      platform::phoneWrite(line);
+      break;
+    }
     case fx::CommandType::Unlock:
       if (info_.locked) {
         unlock();
@@ -1300,6 +1335,16 @@ void Party::showAlert(const char* line1, const char* line2, uint16_t colour) {
   alertFor_ = kAlertSeconds;
   urgent_ = false;
   platform::logf("alert: %s %s", line1, line2);
+  platform::trail("alert: %s", line1);
+  buzzFor(fx::Buzz::Twice);  // update 65: every pop-up buzzes; some buzz harder below
+}
+
+// Update 65 (the owner: "use vibration for if you get a message or alert"):
+// the motor, unless "Buzz for alerts" is off, or Silent is on and it isn't
+// urgent (Silent hides those pop-ups too).
+void Party::buzzFor(fx::Buzz b, bool urgent) {
+  if (!info_.alertBuzz || (info_.silent && !urgent)) return;
+  buzz::play(b);
 }
 
 void Party::drawAlerts(M5Canvas& canvas) {

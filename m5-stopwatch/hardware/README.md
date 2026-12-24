@@ -88,7 +88,7 @@ and the second magnet, inside the clothing.
 - **The magnets:** BY JMY "Super Strong Neodymium Disc Magnets, Powerful
   N52 Rare Earth Magnets ... 1.26 inch x 1/8 inch (20)" on Amazon, $24.99
   for 20 (December 2026). That's enough for ten Pucks, two magnets each.
-  [Find them on Amazon](https://www.amazon.com/s?k=BY+JMY+Super+Strong+Neodymium+Disc+Magnets+N52+1.26+inch+x+1%2F8+inch+20).
+  [The exact Amazon page](https://www.amazon.com/dp/B093G7WYY9) (the owner's link, update 65).
 - **Two M2 screws, about 2 mm longer** than the two in the back of the
   watch. The backer is 2 mm thick where the screws pass through.
 

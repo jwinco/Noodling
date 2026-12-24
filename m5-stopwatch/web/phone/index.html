@@ -424,6 +424,15 @@ if (!navigator.bluetooth) {
   <button class="go" id="touchReset">Undo the touch fix</button>
 </div>
 
+<div class="card">
+  <h2>Watch log</h2>
+  <p class="note">If the watch restarts or freezes, connect and tap Show, then Download and send Claude the file.
+    It has the last crash the watch saved (what it was doing just before) and everything it has done since it
+    started. The same is on the watch: Settings, System checks, Watch log.</p>
+  <button id="logShow">Show</button> <button id="logSave">Download</button> <button id="logClear">Forget the crash</button>
+  <pre class="note" id="logResult" style="white-space:pre-wrap;max-height:16em;overflow:auto"></pre>
+</div>
+
 </div>
 
 <div class="card note">
@@ -516,10 +525,30 @@ function heard(line) {
     const f = text.slice(text.indexOf(',') + 1).split(',');
     bounces[i] = {start: +f[0], seconds: +f[1], count: +f[2], pace: +f[3], top: +f[4], power: +f[5],
                   rhythm: +f[6], run: +f[7], rating: +f[8], emoji: +f[9], comment: f.slice(10).join(',')};
+  } else if (line.startsWith('crashlog=')) {
+    // Update 65 (from the Kids Puck): the crash saved at the last start ("" if none).
+    watchLog.crash = line.slice(9);
+    showLog();
+  } else if (line.startsWith('trail=')) {
+    watchLog.trail = line.slice(6);
+    showLog();
   } else if (line.startsWith('error')) {
     say('The watch said: ' + line);
   }
 }
+
+// Update 65 (from the Kids Puck's update 29): the watch log, shown here and
+// saved as a text file for Claude.
+const watchLog = { crash: null, trail: null };
+function logText() {
+  const crash = watchLog.crash === null ? '(not read yet)' :
+    watchLog.crash === '' ? 'none saved' : watchLog.crash.split(/[|;]/).join('\n');
+  const parts = (watchLog.trail || '').split('|');
+  const now = parts[0] ? parts[0].split(';').join('\n') : '(not read yet)';
+  return 'Party Puck watch log, ' + new Date().toString() + '\n' + parts.slice(1).join('  ') +
+    '\n\nLast crash saved:\n' + crash + '\n\nSince this start (oldest first, seconds):\n' + now + '\n';
+}
+function showLog() { $('logResult').textContent = logText(); }
 
 function sendTime() {
   const now = new Date();
@@ -769,6 +798,17 @@ function showBounces() {
 
 $('saveEars').onclick = () => send('ears ' + $('ears').value);
 $('touchReset').onclick = () => send('touchreset');
+$('logShow').onclick = () => send('log');
+$('logSave').onclick = () => {
+  if (watchLog.trail === null) { send('log'); say('Reading the log - tap Download again in a moment.'); return; }
+  const blob = new Blob([logText()], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'party-puck-log-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+$('logClear').onclick = () => { if (confirm('Forget the saved crash?')) send('log clear'); };
 $('sets').value = localStorage.getItem('sets') || '';
 
 // Keeps a copy of this page on the phone, so it opens with no signal.

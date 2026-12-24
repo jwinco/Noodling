@@ -31,7 +31,7 @@ guide's second page shows the latest.
   ([M5Stack's page and photos](https://docs.m5stack.com/en/core/StopWatch)).
   DigiKey, Mouser and OpenELAB sell it too.
 - To wear it: **Justin's 3D-printed backer**, two **neodymium magnets**
-  (N52, 1.26 inches across, 1/8 inch thick) and two M2 screws about 2 mm
+  (N52, 1.26 inches across, 1/8 inch thick; [these on Amazon](https://www.amazon.com/dp/B093G7WYY9)) and two M2 screws about 2 mm
   longer than the watch's own. The print file, shopping list and steps are
   in [hardware/](hardware/): the backer screws onto the back of the watch
   with one magnet in its pocket, the other magnet goes inside your shirt or

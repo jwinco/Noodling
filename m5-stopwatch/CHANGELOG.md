@@ -15,6 +15,84 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 66 - 23 December 2026: the Nutcracker Badge
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-66/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-66/TAP-Guide.pdf)
+
+The owner asked for "a nutcracker badge but make sure it's well rendered and
+life like".
+
+**New**
+- **Nutcracker Badge** (135, Seasonal, Holiday Lights; TAP: Seasonal
+  Lights; Molly's edition too): a wooden nutcracker soldier in a gold badge.
+  He is a 3D model (his shako with its star plate and cords, the plume, the
+  painted face, a fur beard, moustache and eyebrows, the red coat with gold
+  frogging and epaulettes), lit like a studio photo with soft shadows and
+  reflections, so the lacquer shines and the beard looks like real fur. The
+  model and the script that makes the pictures are in `art/nutcracker/`.
+  On the watch:
+  - his jaw cracks down on every kick, and now and then by itself in quiet
+    music;
+  - his painted eyes glance from side to side every few seconds;
+  - a glint runs steadily round the gold rim, brighter on the beat, and the
+    star on his hat flashes every fourth beat;
+  - snow falls behind him, brighter on the beat;
+  - a tap makes him chomp and look your way.
+  Preview: [previews/holiday/135-nutcracker-badge.gif](previews/holiday/135-nutcracker-badge.gif).
+  He takes about 143 KB of flash and, once opened, 1.1 MB of the watch's
+  big memory (kept for next time). Untested on a watch: if he stutters,
+  tell us.
+
+**Changed**
+- The guide's page 2 now starts at update 62 (update 61 is still in this
+  changelog).
+
+---
+
+## Update 65 - 22 December 2026: it buzzes for messages and alerts, and keeps a log
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-65/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-65/TAP-Guide.pdf)
+
+The owner said yes to vibration ("use vibration for if you get a message or
+alert") and to bringing over the Kids Puck's update 29 fixes. The Kids Puck's
+code is copied, never shared. In every full build (B14, Molly's and TAP); the
+sleep fix is in the visualizers build too.
+
+**New**
+- **Buzz for alerts** (Settings, Sound and beat; on to start, key "fBuzz"):
+  the watch's vibration motor buzzes when something pops up. Two buzzes for
+  a message, a meet-up or any other pop-up; a long buzz for a crew member's
+  fall, the hot potato or someone looking for the crew; three buzzes for a
+  timer, a SHOUT from Find or a call for help. Silent stops them, except a
+  call for help. Turning it on gives a sample. Holding both top buttons
+  gives a long buzz when the watch will sleep on letting go. About 85%
+  strength (the Kids Puck's is 60%); untested on a Party Puck.
+- **Watch log** (Settings, System checks): what the watch has done since it
+  started (apps opened, pop-ups, slow frames, free memory every 20
+  seconds), newest first, and with a tap the last crash it saved. After a
+  crash or a freeze the start screen says "Saved: Settings, System checks,
+  Watch log". It is kept in memory that a crash doesn't wipe, plus the
+  chip's own crash report. Preview:
+  [previews/totem-os/134-watch-log.gif](previews/totem-os/134-watch-log.gif).
+- **Phone page, Watch log card**: Show, Download (a text file to send
+  Claude) and Forget the crash. Phone command `log` (`log clear`).
+- The magnets' exact Amazon page (from the owner) in the guide, the
+  hardware notes and FRIENDS.md: https://www.amazon.com/dp/B093G7WYY9
+
+**Fixed**
+- **Sleeping with both top buttons can't get stuck** (from the Kids Puck's
+  update 29): the watch waits at most 3 seconds for the buttons to be let go
+  before it sleeps, and keeps the buttons' wake pins powered while asleep,
+  so a floating pin can't wake it straight away.
+
+**Changed**
+- Simulator: `STOPWATCH_CRASH=<text>` pretends the last run crashed;
+  `STOPWATCH_BUZZ_LOG=<file>` writes when the motor would be on.
+
+---
+
 ## Update 64 - 22 December 2026: Devin's Fun Meter in the visualizers build
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-64/Party-Puck-Guide.pdf)

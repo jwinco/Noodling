@@ -43,9 +43,23 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 64</h2>
+  <h2>What's new in update 66</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 66: the Nutcracker Badge</h3>
+  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
+    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/nutcracker.png" style="width:100%"><div class="cap">Nutcracker Badge</div></div>
+    <p class="small" style="margin:0">A new Christmas show in <b>Seasonal, Seasonal Lights</b>: a wooden nutcracker soldier in a gold
+    badge, made as a 3D model and lit like a photo, so the lacquer shines and the beard looks like real fur. His jaw
+    cracks down on every kick, his eyes glance about, a glint runs round the gold and snow falls behind him. Tap him and
+    he chomps and looks your way.</p>
+  </div>
+  <h3>Update 65: it buzzes for messages and alerts, and keeps a log</h3>
+  <p class="small" style="margin:0 0 4px"><b>Buzz for alerts</b>: the watch vibrates when a message, a meet-up or any
+  alert pops up; a long buzz for a fall or the hot potato, three for a timer, a SHOUT or a call for help. Silent stops
+  them, except a call for help; Settings, Sound and beat, Buzz for alerts turns them off. <b>Watch log</b> (Settings,
+  System checks): what the watch did lately and the last crash, also on the phone page to download and send. First
+  tried on the kids' watches: sleeping with both top buttons can no longer get stuck, and the buttons wake it reliably.</p>
   <h3>Update 64: Devin's Fun Meter in the visualizers build</h3>
   <p class="small" style="margin:0 0 4px">The <b>Visualizers only</b> install has Devin's Fun Meter too now, last in the list:
   press A once from the first show to reach it. Nothing else changed.</p>
@@ -64,18 +78,6 @@ const { chromium } = require('playwright');
   <b>New Year</b>, <b>Seasonal Lights</b> and <b>North Pole</b>. Nothing was taken off the watch. <b>All Light Shows</b> no longer
   steps through the Christmas shows. If you had hidden any groups in Settings, Screen, Show in menu, they show again:
   hide them once more.</p>
-  </div>
-  <h3>Update 61: top buttons to sleep, a built-in touch fix, why it restarted</h3>
-  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/top-buttons.png" style="width:100%"><div class="cap">Hold A and B</div></div>
-    <p class="small" style="margin:0">Three things first tried on the kids' watches. <b>Hold both top buttons for 4 seconds and let go</b>:
-    the watch goes to sleep, and a press of either top button wakes it, so you don't need the power button under a case.
-    A ring fills round the edge while you hold and says what letting go will do. Help is now asked for when you let go
-    between 2 and 4 seconds. Not while the watch is locked, and not in its first 15 seconds. Turn it off in Settings,
-    Battery and power, <b>Top buttons sleep</b>. How much battery the sleep uses isn't measured yet: for a long time
-    in a drawer, turn it off properly. Every watch now starts with a <b>built-in touch fix</b> (measured on two of our
-    watches), so taps land where you aim without doing the Touch check first. The start screen always says
-    <b>why it last restarted</b>, and how it was turned off last time.</p>
   </div>
 <div class="foot"><span>TAP</span><span>2</span></div>`);
 
@@ -123,7 +125,7 @@ const { chromium } = require('playwright');
     find('.grid4 div', 'Gate B14').remove();
     find('li', 'Holiday Lights:').innerHTML = '<b>Seasonal Lights:</b> since update 62 in the <b>Seasonal</b> folder at ' +
       'the bottom of the home menu, not here: Holly, Candle, Ornament and Fireplace, quiet and ' +
-      'realistic with no beat (they sway when you move); then Snowman Globe and the fifteen Christmas light shows, on the kick.';
+      'realistic with no beat (they sway when you move); the Nutcracker Badge (his jaw cracks on the kick); then Snowman Globe and the fifteen Christmas light shows, on the kick.';
     find('li', 'Just for Fun:').innerHTML = '<b>Just for Fun:</b> The Burn (the fire builds on every beat until it blows), ' +
       'Banana (peels itself on the beat), Hot Dog, Eye, Hello My Name Is (your name on a name tag; tap to type it) and ' +
       'Turntable (a DJ\'s deck: a spinning record or a CD jog wheel).';
@@ -148,7 +150,8 @@ const { chromium } = require('playwright');
     find('tr', 'Naughty Dares · Lump of Coal').innerHTML = '<td>&nbsp;&nbsp;<b>North Pole</b></td><td>North Pole · Mistletoe · ' +
       'Naughty-o-meter · Naughty Dares · Lump of Coal</td>';
     find('tr', 'six Santa Rampage scenes').innerHTML = '<td>&nbsp;&nbsp;<b>Seasonal Lights</b></td><td>Holly · ' +
-      'Candle · Ornament · Fireplace: quiet, realistic, no beat, sway when you move; then Snowman Globe and fifteen ' +
+      'Candle · Ornament · Fireplace: quiet, realistic, no beat, sway when you move; <b>Nutcracker Badge</b> (his jaw ' +
+      'cracks on the kick); then Snowman Globe and fifteen ' +
       'Christmas light shows</td>';
     drop('tr', 'an arrivals board that follows');
     drop('tr', 'Laser Piggy');

@@ -124,6 +124,10 @@ static void test_lock_commands() {
   TEST_ASSERT_TRUE(fx::parseCommand(e).type == fx::CommandType::Unknown);
   char f[] = "touchreset";
   TEST_ASSERT_TRUE(fx::parseCommand(f).type == fx::CommandType::TouchReset);
+  char g[] = "log clear";
+  c = fx::parseCommand(g);
+  TEST_ASSERT_TRUE(c.type == fx::CommandType::Log);
+  TEST_ASSERT_EQUAL_STRING("clear", c.text);
 }
 
 int main(int, char**) {

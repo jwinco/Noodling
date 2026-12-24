@@ -11,12 +11,15 @@
 #include <esp_sleep.h>
 #include <driver/gpio.h>
 #include <driver/rtc_io.h>
+#include <esp_attr.h>
+#include <esp_core_dump.h>
 
 #include <cstdarg>
 #include <cstdio>
 
 #include "fx/sample_ring.h"
 #include "platform/Platform.h"
+#include "fx/trail.h"
 
 namespace {
 
@@ -80,6 +83,7 @@ bool wakeButtonDown(gpio_num_t pin) { return gpio_get_level(pin) == 0; }
 }  // namespace
 
 void sleepUntilTopButton() {
+  platform::trail("off: top buttons");
   M5.Speaker.stop();
   M5.Speaker.end();
   M5.Power.setVibration(0);
@@ -100,7 +104,12 @@ void sleepUntilTopButton() {
     gpio_set_pull_mode(pin, GPIO_PULLUP_ONLY);
   }
   // Wait for both buttons to be let go, or they would wake it at once.
-  while (wakeButtonDown(kWakeA) || wakeButtonDown(kWakeB)) delay(10);
+  // Update 65 (Kids Puck update 29): at most 3 s, so a button that reads
+  // as held can't keep it from sleeping for ever.
+  const uint32_t waitFrom = millis();
+  while ((wakeButtonDown(kWakeA) || wakeButtonDown(kWakeB)) && millis() - waitFrom < 3000) delay(10);
+  platform::trail("off: buttons %d %d after %u ms", wakeButtonDown(kWakeA) ? 1 : 0, wakeButtonDown(kWakeB) ? 1 : 0,
+                  static_cast<unsigned>(millis() - waitFrom));
   delay(80);
   for (gpio_num_t pin : {kWakeA, kWakeB}) {
     rtc_gpio_init(pin);
@@ -108,6 +117,10 @@ void sleepUntilTopButton() {
     rtc_gpio_pullup_en(pin);
     rtc_gpio_pulldown_dis(pin);
   }
+  // Update 65 (Kids Puck update 29): keep the RTC pins powered while
+  // asleep, so their pull-ups hold the buttons high; without it a floating
+  // pin can read as a press and wake the watch at once (a few microamps).
+  esp_sleep_pd_config(ESP_PD_DOMAIN_RTC_PERIPH, ESP_PD_OPTION_ON);
   esp_sleep_enable_ext1_wakeup((1ULL << kWakeA) | (1ULL << kWakeB), ESP_EXT1_WAKEUP_ANY_LOW);
   esp_deep_sleep_start();
 }
@@ -126,6 +139,7 @@ void begin() {
   // Port power, switches it back on (platform::setPortPower).
   logf("port 5V was %s, switching it off", M5.Power.getExtOutput() ? "on" : "off");
   M5.Power.setExtOutput(false);
+  (void)lastTrail();  // update 65: read the last run's trail and crash before anything adds to it
 }
 
 lgfx::LGFX_Device& display() { return M5.Display; }
@@ -370,6 +384,79 @@ void logf(const char* format, ...) {
   va_end(args);
   M5.Log.printf("%s\n", line);
 }
+
+// Update 65 (copied from the Kids Puck's update 29): the trail lives in
+// memory a crash or watchdog restart leaves alone (RTC_NOINIT), so the next
+// start can read what led up to it.
+namespace {
+RTC_NOINIT_ATTR fx::Trail rtcTrail;
+char* previousTrail = nullptr;  // PSRAM (fast RAM is scarce)
+char* crashText = nullptr;
+constexpr size_t kPreviousSize = 1200, kCrashSize = 320;
+bool trailStarted = false;
+
+void startTrail() {
+  if (trailStarted) return;
+  trailStarted = true;
+  previousTrail = static_cast<char*>(allocLarge(kPreviousSize, 1));
+  crashText = static_cast<char*>(allocLarge(kCrashSize, 1));
+  if (previousTrail == nullptr || crashText == nullptr) return;
+  previousTrail[0] = crashText[0] = '\0';
+  uint32_t boots = 0;
+  if (fx::trailValid(rtcTrail)) {
+    fx::trailFormat(rtcTrail, previousTrail, kPreviousSize);
+    boots = rtcTrail.boots + 1;
+  }
+  fx::trailClear(rtcTrail, boots);
+  // The crash area of the flash (partition "coredump"): which task, where,
+  // and the calls that led there. Erased once read, so it shows once.
+  if (esp_core_dump_image_check() == ESP_OK) {
+    auto* sum = static_cast<esp_core_dump_summary_t*>(heap_caps_malloc(sizeof(esp_core_dump_summary_t), MALLOC_CAP_8BIT));
+    if (sum != nullptr && esp_core_dump_get_summary(sum) == ESP_OK) {
+      int n = std::snprintf(crashText, kCrashSize, "task %s pc %08lx cause %lu addr %08lx calls", sum->exc_task,
+                            static_cast<unsigned long>(sum->exc_pc), static_cast<unsigned long>(sum->ex_info.exc_cause),
+                            static_cast<unsigned long>(sum->ex_info.exc_vaddr));
+      const uint32_t depth = sum->exc_bt_info.depth < 16 ? sum->exc_bt_info.depth : 16;
+      for (uint32_t i = 0; i < depth && n > 0 && n < static_cast<int>(kCrashSize) - 10; ++i) {
+        n += std::snprintf(crashText + n, kCrashSize - n, " %08lx", static_cast<unsigned long>(sum->exc_bt_info.bt[i]));
+      }
+      if (sum->exc_bt_info.corrupted && n > 0 && n < static_cast<int>(kCrashSize) - 12) {
+        std::snprintf(crashText + n, kCrashSize - n, " (cut)");
+      }
+    }
+    heap_caps_free(sum);
+    esp_core_dump_image_erase();
+  }
+}
+}  // namespace
+
+void trail(const char* format, ...) {
+  startTrail();
+  char text[fx::kTrailText];
+  va_list args;
+  va_start(args, format);
+  vsnprintf(text, sizeof(text), format, args);
+  va_end(args);
+  fx::trailAdd(rtcTrail, millis(), text);
+}
+
+const char* lastTrail() {
+  startTrail();
+  return previousTrail != nullptr ? previousTrail : "";
+}
+
+const char* trailNow(char* out, size_t size) {
+  startTrail();
+  fx::trailFormat(rtcTrail, out, size);
+  return out;
+}
+
+const char* crashDump() {
+  startTrail();
+  return crashText != nullptr ? crashText : "";
+}
+
+void vibrate(uint8_t level) { M5.Power.setVibration(level); }
 
 void startJob(void (*job)(void*), void* context) {
   waitForJob();
