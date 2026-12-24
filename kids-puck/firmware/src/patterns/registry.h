@@ -34,10 +34,11 @@ constexpr size_t kFishTankApp = 100;    // update 11: Pretty Lights
 // 101 to 106 (update 12): Snowman Globe, Holly, Candle, Liquid Light, Firefly Jar, Koi Pond.
 constexpr size_t kTouchCheckApp = 97;  // update 6: Settings, Touch check
 constexpr size_t kBatteryTestApp = 107;
+constexpr size_t kKindWordsApp = 114;  // update 34
 constexpr size_t kWatchLogApp = 113;  // update 29: Settings, System checks
 constexpr size_t kDigitalClockApp = 110;  // update 27: the Clock's pages
 constexpr size_t kCalendarApp = 111;
-constexpr int kClockCategory = 9;
+constexpr int kClockCategory = 10;  // update 34: Kind Words went before it
 constexpr size_t kRoutineApp = 112;  // update 27: Bedtime, the pet's routine          // update 27: the last category  // update 19: Settings, Battery
 constexpr size_t kCountdownApp = 108;    // update 23: Holidays
 constexpr size_t kHolidaysApp = 109;

@@ -3,6 +3,7 @@
 #include <atomic>
 #include <cstdio>
 
+#include "fx/adpcm.h"
 #include "fx/slow.h"
 #include "platform/Platform.h"
 
@@ -116,6 +117,7 @@ Making making;
 std::atomic<bool> busyMaking{false};
 std::atomic<bool> madeOne{false};
 bool queued = false;
+uint32_t voiceAt = 0;  // when a recording last started (update 34)
 Request next;
 
 void makeInBackground(void*) {
@@ -199,7 +201,9 @@ void service() {
     }
     // A sound that took long to make and has been overtaken stays kept for
     // next time, but doesn't play late over the newer one.
-    if (!queued && soundOn && !m.ask.silent) {
+    // Update 34: nor over a recording that started after it was asked for.
+    const bool voiceSince = voiceAt != 0 && static_cast<int32_t>(voiceAt - m.startedMs) >= 0 && platform::soundBusy();
+    if (!queued && soundOn && !m.ask.silent && !voiceSince) {
       platform::soundStop();
       platform::soundPlay(m.out, m.length, fx::kSoundRate);
     }
@@ -247,6 +251,24 @@ void say(const char* text, float pitch) {
   r.pitch = pitch;
   std::snprintf(r.text, sizeof(r.text), "%s", text);
   ask(r);
+}
+
+bool playVoice(const uint8_t* packed, size_t samples, size_t most) {
+  static int16_t* voice = nullptr;
+  static size_t voiceMost = 0;
+  if (!soundOn || packed == nullptr || samples == 0) return false;
+  if (voice == nullptr) {
+    voice = static_cast<int16_t*>(platform::allocLarge(most * sizeof(int16_t), alignof(int16_t)));
+    if (voice == nullptr) return false;
+    voiceMost = most;
+  }
+  if (samples > voiceMost) samples = voiceMost;
+  queued = false;          // nothing made earlier plays over it
+  platform::soundStop();   // the buffer is about to change under it
+  voiceAt = platform::millis() | 1u;
+  platform::trail("voice %u", static_cast<unsigned>(samples));
+  fx::adpcmDecode(packed, samples, voice);
+  return platform::soundPlay(voice, samples, fx::kSoundRate);
 }
 
 bool busy() { return platform::soundBusy(); }

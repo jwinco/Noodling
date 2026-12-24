@@ -1,4 +1,9 @@
-# Kind Words: a plan for the owner to look over
+# Kind Words (built in update 34)
+
+Built on 24 December 2026 with the owner's voice (the owner: "Yes" to
+putting it in the public project). The plan as it was agreed follows.
+
+# The plan
 
 A new bubble on the home screen for Bjorn (4) and Artemis (7): kind,
 true things about themselves, a picture for each, a soft chime, and a
@@ -17,7 +22,9 @@ like, add your own, and say yes when it's right.
   loud, then taps the star.
 - No scores, streaks, rewards or "come back tomorrow". It is just there
   when they want it.
-- Grown-ups can turn it off or add their own lines from the phone page.
+- Grown-ups can hide it like any bubble (the phone page's app list, or
+  Settings, Show in menu). Adding their own lines from the phone is not
+  built yet.
 
 ## Pictures (the owner: "pictures too")
 
@@ -147,8 +154,8 @@ looks. Mostly my own words, so nothing is borrowed from books or films
 
 The owner read every line in one memo (about 3 minutes). It is cut into
 52 clips, one per line, each checked by turning it back into text. Kept
-only in the cloud session (`kids-puck/voice-clips-check/`, which git
-ignores) until the owner says their voice may go in the public project.
+in `kids-puck/voice/kind-words/` (the owner said yes to the public
+project), packed into the firmware by `tools/voice_to_header.py`.
 - "Mistakes help your brain grow" was said twice: the second take is
   kept (the owner's choice).
 - The picture note "a balloon fills and then empties" was read out after

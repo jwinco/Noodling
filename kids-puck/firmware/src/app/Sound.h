@@ -29,6 +29,12 @@ void service();
 // play() starts at once (update 26). Does nothing while another is made.
 void prepare(fx::Sound s);
 
+// Plays a recording packed as IMA ADPCM (fx/adpcm.h) at 16 kHz: the
+// owner's voice for Kind Words (update 34). Unpacked into its own PSRAM
+// buffer of `most` samples, made the first time; cuts off any other sound.
+// Returns false if the sound is off or there was no room.
+bool playVoice(const uint8_t* packed, size_t samples, size_t most);
+
 // Says `text` in creature babble, at `pitch`.
 void say(const char* text, float pitch = 1.0f);
 

@@ -51,7 +51,7 @@ ideas is fine; copying from it needs the owner's yes; never change it.
 - **Pattern numbers match the Party Puck** (`allPatterns()` in
   `registry.cpp`), so the crew radio means the same on both; numbers not on
   this watch point at Orbits and are in no menu. Keep that when adding:
-  new kid patterns go after 92 (next free: 114).
+  new kid patterns go after 92 (next free: 115).
 - **Bjorn can't read.** Anything he uses needs pictures, colours and sound,
   not words (Dusty's care buttons are an apple, a drop, a note, a moon).
 - Kind, never scary: matching eyes, smiles, no biting, no creepiness.
@@ -908,6 +908,35 @@ missed or needs the child, ask them to stay, or punish time away; no
   Watch log, Touch, Battery test, Speed check.
   `previews/watch-log/update-33-phone-checks.png`.
 
+## Update 34: Kind Words, in the owner's voice
+
+- Pattern 114 (`kKindWordsApp`, crew 36), category "Kind Words" after
+  Grown-ups (so the saved Show in menu bits line up; `kClockCategory` is now
+  10), home icon `PictureHome::Sun`. Next free pattern: 115.
+- `fx/kindwords.h` (tested, `test_kindwords`): 52 `KindLine`s in the order
+  the owner recorded them (text with '|' row breaks, at most 3 rows of 22,
+  `KindPicture`, `KindKind` Say/Do/MyTurn, `KindWho`, hue). `kindWhoFor`
+  picks Artemis or Bjorn from the child's name (any other name or none sees
+  every line); `KindDeck` shuffles, each once a round, never twice running.
+  Line i is voice clip i: change both together.
+- The owner's voice: `kids-puck/voice/kind-words/NN-*.mp3` (cut from their
+  memo; the memo itself is not kept, its file name was an address), packed
+  by `tools/voice_to_header.py` (ffmpeg: 16 kHz, high-pass 140 Hz,
+  loudnorm -15 LUFS, ends trimmed) as IMA ADPCM (`fx/adpcm.*`, tested) into
+  `src/patterns/kind/KindVoice.cpp` (generated, 854 KB). `sound::playVoice`
+  unpacks into its own PSRAM buffer (`kLongestSamples`, 6 s) and plays it;
+  a sound finished on the other core after it doesn't cut it off.
+- `KindPictures.cpp` draws every picture with fastdraw (no per-pixel
+  painting except `dustyprops::heart`); `breath()` is 4 s in, 4 s out.
+- `KindWordsPattern`: voice 0.35 s after a card comes up; tap anywhere for
+  the next (after 0.5 s), the speaker at (cx, cy + 0.8 R) to hear it again;
+  MyTurn cards show a star there after the voice (Ding), tap for Tada and a
+  burst. Nothing saved. Buttons are not captured (hold A still goes home).
+  Simulator: `STOPWATCH_KIND=<n>` starts on line n.
+  `previews/kind-words/` (MP4 with the voice, every card, the home bubble).
+- Not built: grown-ups adding their own lines from the phone, kind words
+  at the wake-up or bedtime (asked the owner). Untested on a puck.
+
 ## It's a puck, not a watch (the owner, 23 December 2026)
 
 "It's called a puck for my project not watch." In anything people read
@@ -996,3 +1025,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-23 | Update 31: watchdog crash fixed (background sounds at idle priority), every check under System checks, Speed page, log Copy | 26.2% | 37.4% |
 | 2026-12-23 | Update 32: the time in capitals | 26.2% | 37.4% |
 | 2026-12-23 | Update 33: no guilt or pleading from the pet, checks guide on the phone page | 26.2% | 37.4% |
+| 2026-12-24 | Update 34: Kind Words, 52 lines with pictures and the owner's voice (~850 KB) | 26.2% | 43.6% |

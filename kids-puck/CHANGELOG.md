@@ -4,6 +4,43 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 34 - 24 December 2026: Kind Words, in your own voice
+
+From the owner: a section that is "inspirational, like confidence and self
+love building", with "pictures too", and the owner's own recording of
+every line.
+
+**New**
+- **Kind Words**, a sun bubble on the home screen. One card at a time: a
+  moving picture, the line in big letters, and your voice saying it. Tap
+  anywhere for the next card, or the speaker at the bottom to hear it
+  again. Every line has its own picture (a heart that beats, a seed that
+  grows into a flower, a balloon that fills and empties to breathe along
+  with, a lion, a superhero in a cape...), so Bjorn knows what it says
+  without reading. The pictures bounce to music.
+- 52 lines in your voice: you are loved, you can do hard things, your
+  feelings are okay, be kind, you are you, little things to do together,
+  and "My turn" cards ("I am brave"): after your voice, a star comes up;
+  the child says it too, then taps the star for a cheer.
+- Four lines just for Artemis and four just for Bjorn, chosen by the
+  child's name on the phone page. With no name set, a puck shows all of
+  them.
+- No scores, streaks or "come back tomorrow": the cards come in a new
+  order each time, every one before any comes again, and nothing is
+  saved.
+- Grown-ups can hide Kind Words like any other bubble (the phone page's
+  app list, or Settings, Show in menu).
+
+**Changed**
+- Your voice is packed four bits a sample (about 850 KB for all 52), so
+  the program grew from 37.4% to 43.6% of its space.
+- The voice memo's doubled "Mistakes help your brain grow" uses the second
+  take, as you chose; the picture note read out after "Take a big breath"
+  is left out.
+
+**Fixed**
+- Nothing this time.
+
 ## Update 33 - 23 December 2026: no guilt, a checks guide on the phone page, "puck" not "watch"
 
 From the owner: "I saw one of the pets say "please stay with me" and I

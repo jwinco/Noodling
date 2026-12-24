@@ -133,9 +133,9 @@ The full notes are in `kids-puck/CLAUDE.md` (a section per update) and
 | 25 | Both pucks' touch fixes averaged in, first real battery numbers, phone page fills every card on connect. |
 | 26 | Rug and box reveals, "name your pet?" question, sounds made on the second core, Speed check. |
 | 27 | Bedtime routine, clock pages, turns itself off when unused, good morning scene, code on the clock, faster Valentine's. |
-| 28 to 33 | In the table below. |
+| 28 to 34 | In the table below. |
 
-## Everything the Kids Puck did in updates 28 to 33 (for reference)
+## Everything the Kids Puck did in updates 28 to 34 (for reference)
 
 Kids Puck updates 28 to 31 are on `main` (published 23 December 2026);
 32 and 33 are on the work branch until the owner says publish. Each has a
@@ -160,6 +160,7 @@ full section in `kids-puck/CLAUDE.md` and an entry in
 | 32 | Written time with a capital on each word ("Six Forty-Five") | `timeInWords` in `fx/learn.cpp` | Only if the Party Puck's clock spells the time. |
 | 33 | **No guilt** (the owner's rule for the kids): the pet never sulks, pleads, says it missed you or asks you to stay; time away never leaves it in need; no buzz when a need runs low | `critterFeral` in `fx/critter.cpp` always false, the line lists there, the floor of 0.45 in `DustyPattern::begin`, `(void)newlyLow` | Ask the owner: Gizmoth's "feral" sulking is a deliberate grown-up joke, but they may want the same rule. |
 | 33 | Phone page: "Checking the puck" card saying which check to use for what | `kids-puck/web/phone/index.html` | Yes, with the cards below. |
+| 34 | **Kind Words** (the owner asked for "confidence and self love building", with pictures): 52 lines, each with its own moving picture and **the owner's own recorded voice**, "My turn" cards with a star to tap, four lines each for Artemis and Bjorn by the child's name; no scores or streaks | `fx/kindwords.*` (lines, shuffled deck, tested), `src/patterns/kind/` (`KindWordsPattern`, `KindPictures`, `KindVoice.cpp`), pattern 114, home bubble "Kind Words" (sun) | The way to **play a real recording**, if the Party Puck ever wants one: `fx/adpcm.*` (IMA ADPCM, 4 bits a sample, tested), `sound::playVoice` in `src/app/Sound.cpp` (unpacks into its own PSRAM buffer, then `platform::soundPlay`), `kids-puck/tools/voice_to_header.py` (ffmpeg, loudness evened, packed into a .cpp). 52 clips of about 1.6 s are 854 KB. The lines themselves are for the kids. |
 
 ## Running diagnostics (the owner wants this on the Party Puck too)
 

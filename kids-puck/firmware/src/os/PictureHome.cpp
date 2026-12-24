@@ -285,6 +285,23 @@ void PictureHome::drawIcon(M5Canvas& c, Icon icon, float x, float y, float s, fl
       fastdraw::circle(c, x, y, s * 0.24f, back);
       break;
     }
+    case Sun: {
+      // Kind Words (update 34): a smiling sun with a heart.
+      for (int k = 0; k < 8; ++k) {
+        const float a = k * kPi / 4.0f;
+        fastdraw::wideLine(c, x + std::sin(a) * s * 0.62f, y - std::cos(a) * s * 0.62f, x + std::sin(a) * s * 0.88f,
+                           y - std::cos(a) * s * 0.88f, s * 0.13f, tint(0.13f, 0.7f, 1.0f));
+      }
+      fastdraw::circle(c, x, y, s * 0.5f, tint(0.13f, 0.6f, 1.0f));
+      fastdraw::circle(c, x - s * 0.17f, y - s * 0.1f, s * 0.06f, tint(0.07f, 0.8f, 0.4f));
+      fastdraw::circle(c, x + s * 0.17f, y - s * 0.1f, s * 0.06f, tint(0.07f, 0.8f, 0.4f));
+      for (int k = 0; k <= 6; ++k) {
+        const float a = 0.5f + (kPi - 1.0f) * k / 6.0f;
+        fastdraw::circle(c, x + std::cos(a) * s * 0.22f, y + s * 0.05f + std::sin(a) * s * 0.18f, s * 0.045f,
+                         tint(0.07f, 0.8f, 0.4f));
+      }
+      break;
+    }
     default:
       break;
   }
