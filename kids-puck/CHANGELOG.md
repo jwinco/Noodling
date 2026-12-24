@@ -4,6 +4,22 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 35 - 24 December 2026: "O'Clock" you can read
+
+From the owner: "it's not Five Oh Clock, it's Five O' Clock".
+
+### New
+
+- Nothing this time.
+
+### Changed
+
+- The time in words at the top of the clock is drawn over the hands, with a dark edge, so the hands never hide part of it.
+
+### Fixed
+
+- On the hour the minute hand points straight up and covered the apostrophe, so "Five O'Clock" looked like "Five O Clock". It now reads "Five O'Clock".
+
 ## Update 34 - 24 December 2026: Kind Words, in your own voice
 
 From the owner: a section that is "inspirational, like confidence and self

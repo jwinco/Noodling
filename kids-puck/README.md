@@ -136,6 +136,7 @@ this was a Grown-ups page in the puck's Settings.)
 
 ## See and hear it here
 
+- **Update 35**: [the clock's words over the hands, "O'Clock" clear](previews/clock/update-35-oclock-over-the-hands.png).
 - **Update 34**: [Kind Words, with sound](previews/kind-words/update-34-kind-words.mp4), [every card](previews/kind-words/update-34-every-card.png) and [the sun bubble on the home screen](previews/kind-words/update-34-home-sun-bubble.png).
 - **Update 33**: [the phone page's checks guide](previews/puck-log/update-33-phone-checks.png).
 - **Update 32**: [the time in capitals](previews/clock/update-32-time-in-capitals.png).
@@ -438,6 +439,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 32 (23 December 2026) | 26.2% | 37.4% |
 | 33 (23 December 2026) | 26.2% | 37.4% |
 | 34 (24 December 2026) | 26.2% | 43.6% |
+| 35 (24 December 2026) | 26.2% | 43.6% |
 
 ## For builders
 

@@ -937,6 +937,13 @@ missed or needs the child, ask them to stay, or punish time away; no
 - Not built: grown-ups adding their own lines from the phone, kind words
   at the wake-up or bedtime (asked the owner). Untested on a puck.
 
+## Update 35: "O'Clock" over the hands
+
+The owner read "Five Oh Clock": on the hour the minute hand covered the
+apostrophe. `ClockPattern` now draws the time in words after the hands
+(`wordsOnTop`), edged in black (8 offset copies). The words themselves
+were already right. `previews/clock/update-35-oclock-over-the-hands.png`.
+
 ## It's a puck, not a watch (the owner, 23 December 2026)
 
 "It's called a puck for my project not watch." In anything people read
@@ -1026,3 +1033,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-23 | Update 32: the time in capitals | 26.2% | 37.4% |
 | 2026-12-23 | Update 33: no guilt or pleading from the pet, checks guide on the phone page | 26.2% | 37.4% |
 | 2026-12-24 | Update 34: Kind Words, 52 lines with pictures and the owner's voice (~850 KB) | 26.2% | 43.6% |
+| 2026-12-24 | Update 35: the clock's words over the hands ("O'Clock" clear) | 26.2% | 43.6% |

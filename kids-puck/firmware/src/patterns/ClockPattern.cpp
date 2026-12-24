@@ -38,7 +38,15 @@ void timeInWordsLine(M5Canvas& c, const os::Theme& theme, int hour, int minute, 
   c.setTextColor(os::tintOr(theme, theme.text));  // update 13: Settings, Colours
   c.setFont(&fonts::FreeSansBold12pt7b);
   if (c.textWidth(words) > width) c.setFont(&fonts::FreeSansBold9pt7b);
-  c.drawString(words, static_cast<int>(x), static_cast<int>(y));
+  // Update 35 (the owner read "Five O Clock"): the words go over the hands,
+  // which hid the apostrophe on the hour, edged in black to stay clear.
+  const int ix = static_cast<int>(x), iy = static_cast<int>(y);
+  c.setTextColor(TFT_BLACK);
+  for (int dy = -2; dy <= 2; dy += 2)
+    for (int dx = -2; dx <= 2; dx += 2)
+      if (dx != 0 || dy != 0) c.drawString(words, ix + dx, iy + dy);
+  c.setTextColor(os::tintOr(theme, theme.text));
+  c.drawString(words, ix, iy);
 }
 }  // namespace
 
@@ -116,6 +124,7 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     canvas.drawString(text, static_cast<int>(cx + R * 0.72f * std::cos(a)), static_cast<int>(cy + R * 0.72f * std::sin(a)));
   }
 
+  bool wordsOnTop = false;  // update 35: the time in words goes over the hands
   if (!info.timeKnown) {
     os::text(canvas, &fonts::FreeSansBold12pt7b, theme.text, "Ask a grown-up", cx, cy - R * 0.08f);
     os::text(canvas, &fonts::FreeSansBold12pt7b, theme.text, "to set the time", cx, cy + R * 0.08f);
@@ -131,8 +140,8 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       }
       os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565(0.13f, 0.4f, 1.0f), "Sleepy time", cx + R * 0.1f, my);
     } else {
-      // The time in words, at the top: the smaller writing if it is long.
-      timeInWordsLine(canvas, theme, t.hour, t.minute, cx, cy - R * 0.2f, R * 1.1f);
+      // The time in words, at the top: drawn after the hands (below).
+      wordsOnTop = true;
     }
 
     // The time in numbers, with a sun by day and a moon at night.
@@ -261,6 +270,7 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     hand(ha, R * 0.42f, 14.0f, fx::hsv565(0.0f, 0.8f, 1.0f));
     hand(ma, R * 0.64f, 9.0f, fx::hsv565(0.58f, 0.8f, 1.0f));
     fastdraw::circle(canvas, cx, cy, 10.0f, theme.text);
+    if (wordsOnTop) timeInWordsLine(canvas, theme, t.hour, t.minute, cx, cy - R * 0.2f, R * 1.1f);
     // The seconds: a little dot running round the edge.
     const float sa = -kPi * 0.5f + kTwoPi * seconds / 60.0f;
     fastdraw::circle(canvas, cx + R * 0.965f * std::cos(sa), cy + R * 0.965f * std::sin(sa), 6.0f,
