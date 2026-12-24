@@ -961,7 +961,10 @@ were already right. `previews/clock/update-35-oclock-over-the-hands.png`.
   for one frame. Before, `M5.BtnA.isPressed()` once a frame missed quick
   presses on slow frames (the pet). `sleepUntilButton` stops the timer.
   Untested on a puck.
-- `previews/settings/update-36-kids-and-grown-ups.gif`.
+- The welcome (`os/Welcome.cpp`) says "YOU ARE LOVED" (was "HELLO,
+  FRIEND!"), the owner's wish.
+- `previews/settings/update-36-kids-and-grown-ups.gif`,
+  `previews/welcome/update-36-you-are-loved.png`.
 
 ## It's a puck, not a watch (the owner, 23 December 2026)
 

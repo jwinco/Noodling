@@ -136,7 +136,7 @@ this was a Grown-ups page in the puck's Settings.)
 
 ## See and hear it here
 
-- **Update 36**: [the child's own Settings and the grown-ups' pages behind the code](previews/settings/update-36-kids-and-grown-ups.gif) (down to Grown-ups, type 1983, open Sound, then a double press of A three times back to home).
+- **Update 36**: [the child's own Settings and the grown-ups' pages behind the code](previews/settings/update-36-kids-and-grown-ups.gif) (down to Grown-ups, type 1983, open Sound, then a double press of A three times back to home), and [the start screen's "You are loved"](previews/welcome/update-36-you-are-loved.png).
 - **Update 35**: [the clock's words over the hands, "O'Clock" clear](previews/clock/update-35-oclock-over-the-hands.png).
 - **Update 34**: [Kind Words, with sound](previews/kind-words/update-34-kind-words.mp4), [every card](previews/kind-words/update-34-every-card.png) and [the sun bubble on the home screen](previews/kind-words/update-34-home-sun-bubble.png).
 - **Update 33**: [the phone page's checks guide](previews/puck-log/update-33-phone-checks.png).

@@ -44,7 +44,7 @@ void drawWelcome(M5Canvas& canvas, float t, const char* subtitle, const WelcomeL
 
   canvas.setFont(&fonts::FreeSansBold9pt7b);
   canvas.setTextColor(rgb(235, 235, 235, fade));
-  canvas.drawString("HELLO, FRIEND!", cx, static_cast<int>(112 * s));
+  canvas.drawString("YOU ARE LOVED", cx, static_cast<int>(112 * s));
 
   // The sign: Kids Puck on candy pink (the Party Puck's is Boise's gate B14).
   const int signW = static_cast<int>(212 * s);

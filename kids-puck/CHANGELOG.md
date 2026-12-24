@@ -4,7 +4,7 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
-## Update 36 - 24 December 2026: the kids' own Settings, a double press of A everywhere
+## Update 36 - 24 December 2026: the kids' own Settings, a double press of A everywhere, "You are loved"
 
 From the owner: "seperate kids settings from adult settings. They should have a level of autonomy ... Make kid level settings available on the first level and adult setting pass protected as a second level", and "the double click to go back doesnt work everywhere. I noticied in pets and settings it didnt work".
 
@@ -18,6 +18,7 @@ From the owner: "seperate kids settings from adult settings. They should have a 
 - In Settings and the other menus, pressing A twice quickly goes back a page (as holding A does). One press of A on its own still moves up a row.
 - Leaving the code pad goes back to the child's Settings page, not the home screen.
 - The Screen, Sound and Pet pages no longer list what moved to the child's page.
+- The start screen says "YOU ARE LOVED" in place of "HELLO, FRIEND!" (the owner: "instead of welcome friend it should say you are loved").
 
 ### Fixed
 
