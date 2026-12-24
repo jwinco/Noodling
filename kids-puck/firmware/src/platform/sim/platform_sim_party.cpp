@@ -419,6 +419,10 @@ const char* fetchResult(size_t* length) {
 }
 
 bool clockNow(int64_t* utcSeconds) {
+  // Update 38: STOPWATCH_NO_TIME=1 is a puck whose time was never set
+  // (until the phone sends one).
+  static const bool noTime = std::getenv("STOPWATCH_NO_TIME") != nullptr;
+  if (noTime && clockOffset == 0) return false;
   *utcSeconds = static_cast<int64_t>(std::time(nullptr)) + clockOffset;
   return true;
 }

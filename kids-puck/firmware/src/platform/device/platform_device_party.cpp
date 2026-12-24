@@ -372,6 +372,19 @@ const char* fetchResult(size_t* length) {
 }
 
 bool clockNow(int64_t* utcSeconds) {
+  // Update 38: once, say in the Puck log whether the clock chip is there
+  // and whether it kept the time through the last power-off.
+  static bool told = false;
+  if (!told) {
+    told = true;
+    if (!M5.Rtc.isEnabled()) {
+      trail("clock chip: not found");
+    } else {
+      const auto d = M5.Rtc.getDateTime();
+      trail("clock chip: %04d-%02d-%02d %02d:%02d", d.date.year, d.date.month, d.date.date, d.time.hours,
+            d.time.minutes);
+    }
+  }
   if (!clockKnown && M5.Rtc.isEnabled()) {
     // The clock chip keeps UTC; a year before 2025 means it was never set.
     const auto dt = M5.Rtc.getDateTime();

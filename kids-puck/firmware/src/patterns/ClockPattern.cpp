@@ -124,10 +124,68 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     canvas.drawString(text, static_cast<int>(cx + R * 0.72f * std::cos(a)), static_cast<int>(cy + R * 0.72f * std::sin(a)));
   }
 
+  // Update 38 (the owner: "battery and name won't show if time isn't
+  // set"): the name and battery show whether or not the time is known.
+  auto drawWhoAndBattery = [&]() {
+    // Update 27 (the owner): whose watch it is, left of the middle across
+    // from the battery: the child's name in a colour of its own, or until
+    // one is set the watch's code (as in its Bluetooth name, "Kids Puck
+    // 3F7A"), so two watches are easy to tell apart. It was under the time.
+    {
+      const bool named = frame.name != nullptr && std::strcmp(frame.name, fx::kDefaultName) != 0;
+      const char* who = named ? frame.name : info.puckCode;
+      if (who[0] != '\0') {
+        uint32_t h = 7;
+        for (const char* p = who; *p != '\0'; ++p) h = h * 31 + static_cast<uint8_t>(*p);
+        const float room = R * 0.5f;
+        const lgfx::GFXfont* font = &fonts::FreeSansBold12pt7b;
+        canvas.setFont(font);
+        if (canvas.textWidth(who) > room) font = &fonts::FreeSansBold9pt7b;
+        canvas.setFont(font);
+        const float w = canvas.textWidth(who);
+        os::text(canvas, font, named ? fx::hsv565((h % 360) / 360.0f, 0.6f, 1.0f) : theme.dim, who,
+                 cx - R * 0.16f - std::fmin(w, room) * 0.5f - R * 0.04f, cy);
+      }
+    }
+
+    // Update 11: a battery to read without words: green when full, orange
+    // when half gone, red and blinking when nearly empty, with a lightning
+    // bolt while charging. Update 23 (the owner: "the battery symbol is in
+    // the face ... could be to the right or left of hands instead"): beside
+    // the middle, between it and the 3, and smaller.
+    if (info.battery >= 0) {
+      const float bw = R * 0.22f, bh = R * 0.11f, bx = cx + R * 0.42f - bw * 0.5f, by = cy - bh * 0.5f;
+      const int pct = info.battery;
+      const float hue = pct > 50 ? 0.33f : (pct > 20 ? 0.08f : 0.0f);
+      const bool blink = pct <= 20 && !info.charging && std::fmod(now, 1.0f) < 0.5f;
+      const uint16_t edge = blink ? fx::hsv565(0.0f, 0.9f, 1.0f) : theme.text;
+      canvas.fillRoundRect(static_cast<int>(bx - 3), static_cast<int>(by - 3), static_cast<int>(bw + 6),
+                           static_cast<int>(bh + 6), 6, edge);
+      canvas.fillRoundRect(static_cast<int>(bx), static_cast<int>(by), static_cast<int>(bw), static_cast<int>(bh), 4,
+                           theme.background);
+      canvas.fillRoundRect(static_cast<int>(bx + bw + 2), static_cast<int>(by + bh * 0.28f), static_cast<int>(R * 0.025f),
+                           static_cast<int>(bh * 0.44f), 2, edge);  // the nub
+      const float fill = (bw - 6.0f) * std::fmax(0.08f, std::fmin(1.0f, pct / 100.0f));
+      canvas.fillRoundRect(static_cast<int>(bx + 3), static_cast<int>(by + 3), static_cast<int>(fill),
+                           static_cast<int>(bh - 6), 3, fx::hsv565(hue, 0.85f, 1.0f));
+      if (info.charging) {  // a lightning bolt over it
+        const float mx = bx + bw * 0.5f, my = by + bh * 0.5f, k = bh * 0.62f;
+        const uint16_t bolt = fx::hsv565(0.14f, 0.6f, 1.0f);
+        canvas.fillTriangle(static_cast<int>(mx + k * 0.25f), static_cast<int>(my - k), static_cast<int>(mx - k * 0.45f),
+                            static_cast<int>(my + k * 0.12f), static_cast<int>(mx + k * 0.05f), static_cast<int>(my + k * 0.12f),
+                            bolt);
+        canvas.fillTriangle(static_cast<int>(mx - k * 0.25f), static_cast<int>(my + k), static_cast<int>(mx + k * 0.45f),
+                            static_cast<int>(my - k * 0.12f), static_cast<int>(mx - k * 0.05f), static_cast<int>(my - k * 0.12f),
+                            bolt);
+      }
+    }
+  };
+
   bool wordsOnTop = false;  // update 35: the time in words goes over the hands
   if (!info.timeKnown) {
-    os::text(canvas, &fonts::FreeSansBold12pt7b, theme.text, "Ask a grown-up", cx, cy - R * 0.08f);
-    os::text(canvas, &fonts::FreeSansBold12pt7b, theme.text, "to set the time", cx, cy + R * 0.08f);
+    drawWhoAndBattery();
+    os::text(canvas, &fonts::FreeSansBold12pt7b, theme.text, "Ask a grown-up", cx, cy + R * 0.24f);
+    os::text(canvas, &fonts::FreeSansBold12pt7b, theme.text, "to set the time", cx, cy + R * 0.38f);
   } else {
     if (bedtime) {
       // Update 13: bedtime. A sleepy moon with z's floating up, and the words.
@@ -206,58 +264,7 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     }
     // (Update 27: nothing else there; the battery is beside the middle.)
 
-    // Update 27 (the owner): whose watch it is, left of the middle across
-    // from the battery: the child's name in a colour of its own, or until
-    // one is set the watch's code (as in its Bluetooth name, "Kids Puck
-    // 3F7A"), so two watches are easy to tell apart. It was under the time.
-    {
-      const bool named = frame.name != nullptr && std::strcmp(frame.name, fx::kDefaultName) != 0;
-      const char* who = named ? frame.name : info.puckCode;
-      if (who[0] != '\0') {
-        uint32_t h = 7;
-        for (const char* p = who; *p != '\0'; ++p) h = h * 31 + static_cast<uint8_t>(*p);
-        const float room = R * 0.5f;
-        const lgfx::GFXfont* font = &fonts::FreeSansBold12pt7b;
-        canvas.setFont(font);
-        if (canvas.textWidth(who) > room) font = &fonts::FreeSansBold9pt7b;
-        canvas.setFont(font);
-        const float w = canvas.textWidth(who);
-        os::text(canvas, font, named ? fx::hsv565((h % 360) / 360.0f, 0.6f, 1.0f) : theme.dim, who,
-                 cx - R * 0.16f - std::fmin(w, room) * 0.5f - R * 0.04f, cy);
-      }
-    }
-
-    // Update 11: a battery to read without words: green when full, orange
-    // when half gone, red and blinking when nearly empty, with a lightning
-    // bolt while charging. Update 23 (the owner: "the battery symbol is in
-    // the face ... could be to the right or left of hands instead"): beside
-    // the middle, between it and the 3, and smaller.
-    if (info.battery >= 0) {
-      const float bw = R * 0.22f, bh = R * 0.11f, bx = cx + R * 0.42f - bw * 0.5f, by = cy - bh * 0.5f;
-      const int pct = info.battery;
-      const float hue = pct > 50 ? 0.33f : (pct > 20 ? 0.08f : 0.0f);
-      const bool blink = pct <= 20 && !info.charging && std::fmod(now, 1.0f) < 0.5f;
-      const uint16_t edge = blink ? fx::hsv565(0.0f, 0.9f, 1.0f) : theme.text;
-      canvas.fillRoundRect(static_cast<int>(bx - 3), static_cast<int>(by - 3), static_cast<int>(bw + 6),
-                           static_cast<int>(bh + 6), 6, edge);
-      canvas.fillRoundRect(static_cast<int>(bx), static_cast<int>(by), static_cast<int>(bw), static_cast<int>(bh), 4,
-                           theme.background);
-      canvas.fillRoundRect(static_cast<int>(bx + bw + 2), static_cast<int>(by + bh * 0.28f), static_cast<int>(R * 0.025f),
-                           static_cast<int>(bh * 0.44f), 2, edge);  // the nub
-      const float fill = (bw - 6.0f) * std::fmax(0.08f, std::fmin(1.0f, pct / 100.0f));
-      canvas.fillRoundRect(static_cast<int>(bx + 3), static_cast<int>(by + 3), static_cast<int>(fill),
-                           static_cast<int>(bh - 6), 3, fx::hsv565(hue, 0.85f, 1.0f));
-      if (info.charging) {  // a lightning bolt over it
-        const float mx = bx + bw * 0.5f, my = by + bh * 0.5f, k = bh * 0.62f;
-        const uint16_t bolt = fx::hsv565(0.14f, 0.6f, 1.0f);
-        canvas.fillTriangle(static_cast<int>(mx + k * 0.25f), static_cast<int>(my - k), static_cast<int>(mx - k * 0.45f),
-                            static_cast<int>(my + k * 0.12f), static_cast<int>(mx + k * 0.05f), static_cast<int>(my + k * 0.12f),
-                            bolt);
-        canvas.fillTriangle(static_cast<int>(mx - k * 0.25f), static_cast<int>(my + k), static_cast<int>(mx + k * 0.45f),
-                            static_cast<int>(my - k * 0.12f), static_cast<int>(mx - k * 0.05f), static_cast<int>(my - k * 0.12f),
-                            bolt);
-      }
-    }
+    drawWhoAndBattery();
 
     // The hands, over everything, edged in black so they stand out.
     const float ma = -kPi * 0.5f + kTwoPi * (t.minute + seconds / 60.0f) / 60.0f;

@@ -1001,6 +1001,23 @@ were already right. `previews/clock/update-35-oclock-over-the-hands.png`.
   `previews/bedtime/update-27/`), `previews/lady/update-37-every-pose.*`
   and `update-37-kitten-every-pose.*`. Untested on a puck. Flash 54.8%.
 
+## Update 38: the clock without the time, clean clock pages
+
+- The owner's puck (on update 34) lost its time after the battery ran flat;
+  the clock then hid the name and battery. `ClockPattern`'s
+  `drawWhoAndBattery` lambda draws them in both cases; "Ask a grown-up to
+  set the time" moved to cy + 0.24 R and + 0.38 R.
+- `App` draws the picture background (`drawBackdrop`) for 110 and 111 as
+  well as 36: they skip `fillScreen` when `theme.painted`, so with a
+  picture background they drew over the last frame (the owner's photos:
+  "Timers" with "Calendar" and "connect the phone" piled on top).
+- `clockNow` (device) writes "clock chip: not found" or "clock chip:
+  YYYY-MM-DD HH:MM" to the Puck log once per start: whether the RTC kept
+  the time through a flat battery is unknown until a log shows it. The
+  phone page sends the time on every connect.
+- Simulator `STOPWATCH_NO_TIME=1`: no time until the phone sends one.
+  `previews/clock/update-38-*`.
+
 ## It's a puck, not a watch (the owner, 23 December 2026)
 
 "It's called a puck for my project not watch." In anything people read
@@ -1092,4 +1109,5 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-24 | Update 34: Kind Words, 52 lines with pictures and the owner's voice (~850 KB) | 26.2% | 43.6% |
 | 2026-12-24 | Update 35: the clock's words over the hands ("O'Clock" clear) | 26.2% | 43.6% |
 | 2026-12-24 | Update 36: the child's own Settings page, Grown-ups behind the code, A twice goes back everywhere, buttons watched every 5 ms | 26.2% | 43.6% |
+| 2026-12-24 | Update 38: name and battery before the time is set, clock pages over a picture, clock chip in the log | 26.2% | 54.8% |
 | 2026-12-24 | Update 37: bedtime in each pet's own pictures (24, ~0.9 MB), Lady's 23 new poses (~0.7 MB) | 26.2% | 54.8% |

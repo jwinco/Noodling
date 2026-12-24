@@ -136,6 +136,7 @@ this was a Grown-ups page in the puck's Settings.)
 
 ## See and hear it here
 
+- **Update 38**: [the clock pages over a picture background, swiped through and back](previews/clock/update-38-pages-over-a-picture.gif) and [the clock before the time is set](previews/clock/update-38-no-time-yet.png).
 - **Update 37**: the Bedtime routine in each pet's own pictures, [Lady](previews/bedtime/lady-bedtime-routine.mp4), [Paws](previews/bedtime/paws-bedtime-routine.mp4), [Timber](previews/bedtime/timber-bedtime-routine.mp4) and [Woodies](previews/bedtime/woodies-bedtime-routine.mp4) (GIFs beside them; update 27's are in `previews/bedtime/update-27/`), and [every one of Lady's poses](previews/lady/update-37-every-pose.gif) and [her kitten poses](previews/lady/update-37-kitten-every-pose.gif).
 - **Update 36**: [the child's own Settings and the grown-ups' pages behind the code](previews/settings/update-36-kids-and-grown-ups.gif) (down to Grown-ups, type 1983, open Sound, then a double press of A three times back to home), and [the start screen's "You are loved"](previews/welcome/update-36-you-are-loved.png).
 - **Update 35**: [the clock's words over the hands, "O'Clock" clear](previews/clock/update-35-oclock-over-the-hands.png).
@@ -444,6 +445,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 35 (24 December 2026) | 26.2% | 43.6% |
 | 36 (24 December 2026) | 26.2% | 43.6% |
 | 37 (24 December 2026) | 26.2% | 54.8% |
+| 38 (24 December 2026) | 26.2% | 54.8% |
 
 ## For builders
 

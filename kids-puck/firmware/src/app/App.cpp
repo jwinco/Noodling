@@ -1665,7 +1665,9 @@ void App::update() {
         allPatterns()[kLostApp]->render(canvas_, info);
       } else {
         const uint32_t drawAt = platform::micros();
-        if (index_ == kClockApp) drawBackdrop(info);
+        // Update 38: the clock's own pages too (they leave the picture to App;
+        // without it they drew over the last frame, the owner's mixed-up text).
+        if (index_ == kClockApp || index_ == kDigitalClockApp || index_ == kCalendarApp) drawBackdrop(info);
         pattern_->render(canvas_, info);
         fx::noteSlow(fx::Slow::Draw, (platform::micros() - drawAt) / 1000);
         platform::benchFrame(index_, platform::micros() - drawAt + beginUs_);

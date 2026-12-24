@@ -4,6 +4,22 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 38 - 24 December 2026: the clock without the time, clean clock pages
+
+From the owner, with photos: "Battery and name won't show if time isn't set, lost the time (I think battery died), when scrolling through the time and calendar the menus later and get messed up."
+
+### New
+
+- The Puck log now says once after each start whether the clock chip was found and what time it still held, so we can tell whether it keeps the time when the battery runs flat.
+
+### Changed
+
+- Before the time is set, the clock shows the child's name and the battery as usual, with "Ask a grown-up to set the time" lower down.
+
+### Fixed
+
+- With a picture background (like the garbage truck), the digital clock and calendar pages drew over what was on the screen before, so words from the Timers page and the calendar piled up on top of each other. The picture is now drawn behind those pages too.
+
 ## Update 37 - 24 December 2026: bedtime in each pet's own pictures, Lady's new poses
 
 From the owner: the eight new picture sheets asked for in `BEDTIME-PROMPTS.md` (a bedtime sheet for Lady, Paws, Timber and Woodies, and four more stylized sheets for Lady: care, play, jumping and kitten).
