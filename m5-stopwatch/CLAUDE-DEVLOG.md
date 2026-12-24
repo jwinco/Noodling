@@ -3,6 +3,15 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-24 (update 67)
+- A `__NOINIT_ATTR` trail costs its full size in the RAM count (about
+  1 KB here), unlike the RTC copy, which sits in RTC memory.
+- The Kids Puck's watchdog freeze came from a background task at priority
+  1 that never blocked. Ours (`runJobs`, Tumble) waits on a semaphore, so
+  it lets the idle task run; nothing to change.
+- The simulator showed the start choice working: with "lastApp" 135 it
+  opens the Nutcracker, and with `STOPWATCH_CRASH` set it opens the Clock.
+
 ## 2026-12-23 (update 66)
 - Playwright's Chromium runs WebGL 2 in the cloud container (SwiftShader:
   `--use-angle=swiftshader --enable-unsafe-swiftshader`), fast enough to

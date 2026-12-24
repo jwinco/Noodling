@@ -429,7 +429,11 @@ if (!navigator.bluetooth) {
   <p class="note">If the watch restarts or freezes, connect and tap Show, then Download and send Claude the file.
     It has the last crash the watch saved (what it was doing just before) and everything it has done since it
     started. The same is on the watch: Settings, System checks, Watch log.</p>
-  <button id="logShow">Show</button> <button id="logSave">Download</button> <button id="logClear">Forget the crash</button>
+  <button id="logShow">Show</button> <button id="logSave">Download</button> <button id="logCopy">Copy</button>
+  <button id="logClear">Forget the crash</button>
+  <p class="note">Download and Copy read the log fresh from the watch, with its <b>speed check</b> (the slowest moments
+    since it started). If Download does nothing on your phone, tap Copy and paste it into a message or note.
+    Needs update 65 or newer on the watch (67 for the speed check).</p>
   <pre class="note" id="logResult" style="white-space:pre-wrap;max-height:16em;overflow:auto"></pre>
 </div>
 
@@ -532,6 +536,16 @@ function heard(line) {
   } else if (line.startsWith('trail=')) {
     watchLog.trail = line.slice(6);
     showLog();
+    if (logThen) { const then = logThen; logThen = null; then(); }
+  } else if (line.startsWith('speed=')) {
+    // Update 67: "frame:120/16/3,draw:..." worst ms / newest ms / times over 50 ms.
+    watchLog.speed = line.slice(6);
+    showLog();
+  } else if (line.startsWith('error unknown') && logAsked && Date.now() - logAsked < 3000) {
+    // Update 67 (from the Kids Puck): a watch older than update 65 has no Watch log.
+    logAsked = 0;
+    logThen = null;
+    say('This watch has an update older than 65, which has no Watch log (or 67 for the speed check). Install the latest update on it first.');
   } else if (line.startsWith('error')) {
     say('The watch said: ' + line);
   }
@@ -539,14 +553,16 @@ function heard(line) {
 
 // Update 65 (from the Kids Puck's update 29): the watch log, shown here and
 // saved as a text file for Claude.
-const watchLog = { crash: null, trail: null };
+const watchLog = { crash: null, trail: null, speed: '' };
+let logThen = null, logAsked = 0;
 function logText() {
   const crash = watchLog.crash === null ? '(not read yet)' :
     watchLog.crash === '' ? 'none saved' : watchLog.crash.split(/[|;]/).join('\n');
   const parts = (watchLog.trail || '').split('|');
   const now = parts[0] ? parts[0].split(';').join('\n') : '(not read yet)';
   return 'Party Puck watch log, ' + new Date().toString() + '\n' + parts.slice(1).join('  ') +
-    '\n\nLast crash saved:\n' + crash + '\n\nSince this start (oldest first, seconds):\n' + now + '\n';
+    '\n\nLast crash saved:\n' + crash + '\n\nSince this start (oldest first, seconds):\n' + now +
+    '\n\nSpeed check (worst/last ms/times slow):\n' + (watchLog.speed || '(not read)').split(',').join('\n') + '\n';
 }
 function showLog() { $('logResult').textContent = logText(); }
 
@@ -798,16 +814,32 @@ function showBounces() {
 
 $('saveEars').onclick = () => send('ears ' + $('ears').value);
 $('touchReset').onclick = () => send('touchreset');
-$('logShow').onclick = () => send('log');
-$('logSave').onclick = () => {
-  if (watchLog.trail === null) { send('log'); say('Reading the log - tap Download again in a moment.'); return; }
+// Update 67 (from the Kids Puck's update 31): Show, Download and Copy read the
+// speed check and the log first, and Download and Copy finish when it arrives.
+function freshLog(then) {
+  logThen = then;
+  logAsked = Date.now();
+  send('speed');
+  setTimeout(() => send('log'), 300);
+}
+$('logShow').onclick = () => freshLog(null);
+$('logSave').onclick = () => freshLog(saveLog);
+$('logCopy').onclick = () => freshLog(() => {
+  const text = logText();
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
+    () => say('Watch log copied: paste it into a message.'),
+    () => say('Could not copy: press and hold the log below to select it.'));
+});
+function saveLog() {
   const blob = new Blob([logText()], { type: 'text/plain' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'party-puck-log-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.txt';
+  const tap = new URLSearchParams(location.search).has('tap');
+  a.download = (tap ? 'tap-log-' : 'party-puck-log-') + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.txt';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-};
+  say('Watch log saved as a file (look in Downloads).');
+}
 $('logClear').onclick = () => { if (confirm('Forget the saved crash?')) send('log clear'); };
 $('sets').value = localStorage.getItem('sets') || '';
 

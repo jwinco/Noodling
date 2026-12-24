@@ -46,6 +46,7 @@
 //                           with no phone; 0 for never
 //   touchreset              undo the Settings Touch check's fix (update 56)
 //   log / log clear         the watch log, or forget the saved crash (update 65)
+//   speed                   the slowest moments since the start (update 67)
 //   status                  ask the watch how it is set up
 #pragma once
 
@@ -84,6 +85,7 @@ enum class CommandType {
   BtName,
   TouchReset,  // update 56
   Log,         // update 65
+  Speed,       // update 67
 };
 
 struct Command {

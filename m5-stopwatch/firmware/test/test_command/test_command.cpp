@@ -128,6 +128,8 @@ static void test_lock_commands() {
   c = fx::parseCommand(g);
   TEST_ASSERT_TRUE(c.type == fx::CommandType::Log);
   TEST_ASSERT_EQUAL_STRING("clear", c.text);
+  char h[] = "speed";
+  TEST_ASSERT_TRUE(fx::parseCommand(h).type == fx::CommandType::Speed);
 }
 
 int main(int, char**) {

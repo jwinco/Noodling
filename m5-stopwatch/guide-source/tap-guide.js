@@ -43,9 +43,15 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 66</h2>
+  <h2>What's new in update 67</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
   (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 67: starts where you left off, and a better watch log</h3>
+  <p class="small" style="margin:0 0 4px">The watch now <b>starts on the last thing you had showing</b>, not the Clock
+  (after a crash it starts on the Clock, to be safe). To start on the Clock again: Settings, Screen, Start with.
+  <b>Settings, System checks</b> has every check in one place: the update the watch has, Watch log, a new <b>Speed check</b>
+  (the slowest moments since it started), Battery and Touch check. On the phone page the Watch log card has a
+  <b>Copy</b> button and always reads the log fresh, speed check included. Two crash-log fixes from the kids' watches.</p>
   <h3>Update 66: the Nutcracker Badge</h3>
   <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
     <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/nutcracker.png" style="width:100%"><div class="cap">Nutcracker Badge</div></div>
@@ -69,15 +75,6 @@ const { chromium } = require('playwright');
     <p class="small" style="margin:0">Devin's latest artwork for his meter: the glass window has straight edges now, as on a
     real panel meter. It was only in the Party group, so it was hard to find with the other visualizers: it is now in
     <b>Light Shows, Beat Shows</b> (and so in All Light Shows) as well as Party.</p>
-  </div>
-  <h3>Update 62: the holidays get their own folder</h3>
-  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/seasonal.png" style="width:100%"><div class="cap">Seasonal</div></div>
-    <p class="small" style="margin:0">With the Christmas parties over, the home menu is back to everyday things: Clock,
-  Light Shows, Crew, Party, Tools and Wellness. Everything seasonal moved into a new <b>Seasonal</b> folder at the bottom:
-  <b>New Year</b>, <b>Seasonal Lights</b> and <b>North Pole</b>. Nothing was taken off the watch. <b>All Light Shows</b> no longer
-  steps through the Christmas shows. If you had hidden any groups in Settings, Screen, Show in menu, they show again:
-  hide them once more.</p>
   </div>
 <div class="foot"><span>TAP</span><span>2</span></div>`);
 

@@ -177,7 +177,8 @@ class App {
   void rebuildAllShown();
   void openGroup(int category);
   bool brightnessFromMenu_ = false;
-  bool startLast_ = false;     // start on the last app instead of the Clock
+  bool startLast_ = true;      // start on the last app instead of the Clock (on since update 67)
+  int lastSaved_ = -1;         // the last app as saved, so it is written only when it changes
   fx::TapDetector clockTap_;   // taps on the Clock
   float bothFor_ = 0.0f;       // seconds A and B have both been held
   bool ignoreTouch_ = false;   // a touch that stopped the strobe, until lifted

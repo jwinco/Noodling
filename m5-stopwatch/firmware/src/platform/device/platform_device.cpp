@@ -20,6 +20,7 @@
 #include "fx/sample_ring.h"
 #include "platform/Platform.h"
 #include "fx/trail.h"
+#include "fx/slow.h"
 
 namespace {
 
@@ -243,8 +244,13 @@ void micStop() {
 void playSound(const int8_t* samples, size_t count, uint32_t sampleRate, uint8_t volume) {
   if (samples == nullptr || count == 0 || !M5.Speaker.isEnabled()) return;
   if (!speakerOn) {
+    uint32_t at = M5.millis();
     stopCapture();
-    if (!M5.Speaker.begin()) {
+    fx::noteSlow(fx::Slow::MicStop, M5.millis() - at);  // update 67: the Speed check
+    at = M5.millis();
+    const bool begun = M5.Speaker.begin();
+    fx::noteSlow(fx::Slow::SpeakerStart, M5.millis() - at);
+    if (!begun) {
       if (micWanted) startCapture(micRate);
       return;
     }
@@ -268,9 +274,15 @@ namespace {
 
 void finishSound() {
   if (!speakerOn || M5.Speaker.isPlaying()) return;
+  uint32_t at = M5.millis();
   M5.Speaker.end();
+  fx::noteSlow(fx::Slow::SpeakerEnd, M5.millis() - at);
   speakerOn = false;
-  if (micWanted) startCapture(micRate);
+  if (micWanted) {
+    at = M5.millis();
+    startCapture(micRate);
+    fx::noteSlow(fx::Slow::MicStart, M5.millis() - at);
+  }
 }
 
 bool startCapture(uint32_t sampleRate) {
@@ -390,6 +402,11 @@ void logf(const char* format, ...) {
 // start can read what led up to it.
 namespace {
 RTC_NOINIT_ATTR fx::Trail rtcTrail;
+// Update 67 (from the Kids Puck's update 31): a second copy in ordinary
+// memory a restart leaves alone (.noinit). The Kids Puck's first crash log
+// came with the trail empty, so the RTC copy may not live through every
+// kind of restart. Both get every line.
+__NOINIT_ATTR fx::Trail ramTrail;
 char* previousTrail = nullptr;  // PSRAM (fast RAM is scarce)
 char* crashText = nullptr;
 constexpr size_t kPreviousSize = 1200, kCrashSize = 320;
@@ -403,11 +420,15 @@ void startTrail() {
   if (previousTrail == nullptr || crashText == nullptr) return;
   previousTrail[0] = crashText[0] = '\0';
   uint32_t boots = 0;
-  if (fx::trailValid(rtcTrail)) {
-    fx::trailFormat(rtcTrail, previousTrail, kPreviousSize);
-    boots = rtcTrail.boots + 1;
+  const fx::Trail* last = fx::trailValid(ramTrail) && ramTrail.count > 0 ? &ramTrail
+                          : fx::trailValid(rtcTrail)                    ? &rtcTrail
+                                                                         : nullptr;
+  if (last != nullptr) {
+    fx::trailFormat(*last, previousTrail, kPreviousSize);
+    boots = last->boots + 1;
   }
   fx::trailClear(rtcTrail, boots);
+  fx::trailClear(ramTrail, boots);
   // The crash area of the flash (partition "coredump"): which task, where,
   // and the calls that led there. Erased once read, so it shows once.
   if (esp_core_dump_image_check() == ESP_OK) {
@@ -438,6 +459,7 @@ void trail(const char* format, ...) {
   vsnprintf(text, sizeof(text), format, args);
   va_end(args);
   fx::trailAdd(rtcTrail, millis(), text);
+  fx::trailAdd(ramTrail, millis(), text);
 }
 
 const char* lastTrail() {
