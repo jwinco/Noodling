@@ -137,6 +137,8 @@ Command parseCommand(char* line) {
     c.type = CommandType::Unlock;
   } else if (std::strcmp(word, "touchreset") == 0) {
     c.type = CommandType::TouchReset;
+  } else if (std::strcmp(word, "speed") == 0) {
+    c.type = CommandType::Speed;
   } else if (std::strcmp(word, "log") == 0) {
     c.type = CommandType::Log;
     c.text = rest;

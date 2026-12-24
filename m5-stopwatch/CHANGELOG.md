@@ -15,6 +15,89 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 68 - 24 December 2026: it's a Puck, and a checks card
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-68/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-68/TAP-Guide.pdf)
+
+The owner, on what was left to take from the Kids Puck: yes to a checks
+card and to saying Puck, Gizmoth keeps its grown-up sulking, and the Party
+Puck stays a Puck for adults: take only what helps it, not kids' things.
+
+**New**
+- **Checking the Puck** card on the phone page: which check to use when
+  the Puck restarts or freezes by itself, when a show stutters, when the
+  battery runs down fast, or when taps land in the wrong place, and to
+  look at Settings, System checks, This Puck has first.
+
+**Changed**
+- **It's called a Puck**, as the owner calls it: on the Puck's screens
+  (Puck log, This Puck has, Find's PUCK LOST, the Crew and Swarm apps, the
+  welcome screen), on the phone page, in the guide and in FRIENDS.md. TAP
+  keeps saying watch, on its watches, its phone page and its guide. The
+  M5Stack StopWatch is still called a watch where the guide describes the
+  hardware.
+- The Watch log is the **Puck log** (Watch log in TAP), and the phone
+  page's log file is "Party Puck log".
+- The phone page's Touch card points to Settings, System checks, Touch
+  check.
+
+**Fixed**
+- Nothing.
+
+---
+
+## Update 67 - 24 December 2026: starts where you left off, a better watch log
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-67/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-67/TAP-Guide.pdf)
+
+The owner asked for "the setting for last screen used on by default", the
+crash report brought up to date with the Kids Puck (its update 31),
+website included, and anything else worth taking from it. Kids Puck code
+is copied, never shared.
+
+**New**
+- **Speed check**: the watch keeps the slowest moments since it started
+  (a whole frame, the show's drawing, making a Gizmoth sound, the speaker
+  and microphone switching on and off): the worst time, the latest and how
+  often each went over 50 ms, a visible hitch. It is the Watch log's third
+  page (tap to go round: now, last crash, speed) and has its own row,
+  Settings, System checks, Speed check. The phone reads it with `speed`.
+- **System checks** now has every check in one place: **This watch has**
+  (the update number), Watch log, Speed check, Battery, Touch check and
+  About.
+- **Phone page, Watch log card**: a **Copy** button (for phones where
+  Download does nothing: paste it into a message), and Show, Download and
+  Copy now read the speed check and the log fresh from the watch first, so
+  the file is never out of date. The file has the speed check at the end.
+  A watch older than update 65 gets a plain "this watch's update is too
+  old" message instead of nothing. TAP's file is named tap-log.
+
+**Changed**
+- **Start with: the last app** is now on by default (Settings, Screen,
+  Start with). The watch opens on whatever was showing when it was turned
+  off. Set it to The Clock to start on the clock as before. After a crash,
+  a freeze or a start that stopped part way it starts on the Clock instead,
+  so a show that crashed the watch can't do it again at every start.
+  Touch check and the Watch log are never started on. The last app is
+  saved only when it changes, to spare the flash.
+
+**Fixed**
+- **Crash logs with nothing in them** (the Kids Puck's first real crash
+  log had an empty trail): the watch log is now kept in two kinds of
+  memory that a restart leaves alone, and the next start reads whichever
+  survived.
+- **Long sounds could take far too long to make**: the watch's sine maths
+  slows right down for large angles, which long notes reach; on the Kids
+  Puck it set off the watchdog. Gizmoth's and the meditation bell's sounds
+  now bring the angle back first. Same sound, quicker.
+- Checked against the Kids Puck's other update 31 fix (a background job
+  starving the watchdog): ours runs Tumble's job at the app's own priority
+  and waits for it every frame, so that freeze can't happen here.
+
+---
+
 ## Update 66 - 23 December 2026: the Nutcracker Badge
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-66/Party-Puck-Guide.pdf)

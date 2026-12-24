@@ -23,6 +23,7 @@
 #include "patterns/registry.h"
 #include "patterns/WatchLogPattern.h"
 #include "app/Buzz.h"
+#include "fx/slow.h"
 #include "patterns/rampage/RampageCues.h"
 #include "patterns/newyear/NewYearDraw.h"
 #include "platform/Platform.h"
@@ -97,7 +98,7 @@ enum SettingItem {
   // Extras
   kItEggs, kItTorch, kItMistletoe, kItSpicy,
   // System checks
-  kItTouch, kItWatchLog, kItAbout,
+  kItTouch, kItWatchLog, kItSpeed, kItVersion, kItAbout,
   kItEnd,   // ends a page's list
   kItPage,  // + a page number: a row that opens that page
 };
@@ -137,7 +138,8 @@ constexpr SettingsPage kPages[kPageCount] = {
     {"Gizmoth", "Its stage, fill up, a new egg", 0.82f, {kItPetStage, kItPetFill, kItPetEgg, kItEnd}},
     {"Extras", "Surprises, flashlight, dares", 0.16f,
      {kItEggs, kItTorch, kItMistletoe, kItSpicy, kItEnd}},
-    {"System checks", "Touch check, watch log, about", 0.50f, {kItTouch, kItWatchLog, kItAbout, kItEnd}},
+    {"System checks", "Version, log, speed, battery, touch", 0.50f,
+     {kItVersion, kItWatchLog, kItSpeed, kItBattery, kItTouch, kItAbout, kItEnd}},
 };
 // How many rows page `page` has.
 constexpr int pageRows(int page) {
@@ -210,11 +212,19 @@ bool App::begin() {
   selectPattern(0);
 #else
   party_.begin(name_, 0);
-  startLast_ = platform::loadSetting(kStartLastKey, 0) != 0;
+  // Update 67 (the owner): start on the last app used, unless Settings,
+  // Screen, Start with says the Clock. Not after a crash, a freeze or a
+  // start that stopped part way: then the Clock, so a show that crashed
+  // can't crash it again at every start.
+  startLast_ = platform::loadSetting(kStartLastKey, 1) != 0;
   hiddenCats_ = platform::loadSetting(kHiddenKey, 0);
   rebuildAllShown();
   const int last = platform::loadSetting(kLastAppKey, static_cast<int>(kClockApp));
-  selectPattern(startLast_ && last >= 0 && static_cast<size_t>(last) < allPatterns().size()
+  lastSaved_ = last;
+  const char* why = platform::resetReason();
+  const bool troubled = std::strcmp(why, "crash") == 0 || std::strncmp(why, "froze", 5) == 0 ||
+                        platform::loadSetting("bootStep", 0) != 0;  // kBootStepKey, below
+  selectPattern(startLast_ && !troubled && last >= 0 && static_cast<size_t>(last) < allPatterns().size()
                     ? static_cast<size_t>(last) : kClockApp);
 #endif
   platform::logf("ready: %dx%d, %u patterns", w, h, static_cast<unsigned>(allPatterns().size()));
@@ -292,7 +302,7 @@ void App::beginWelcome() {
                     reason, crashes, dump[0] != '\0' ? dump : "none", platform::lastTrail());
       platform::saveText(WatchLogPattern::kCrashKey, log);
     }
-    addWelcomeLine(warnOrange(), "Saved: Settings, System checks, Watch log");
+    addWelcomeLine(warnOrange(), "Saved: Settings, System checks, " PUCK_CAP " log");
   }
   const int offBy = platform::loadSetting(kOffByKey, 0);
   if (offBy != 0) {
@@ -411,7 +421,12 @@ void App::selectPattern(size_t index, bool byHand) {
   if (!inCategory) category_ = categoryOf(index_);
   if (screen_ == Screen::Menu) screen_ = Screen::Pattern;
   clockTap_.reset();
-  if (startLast_) platform::saveSetting(kLastAppKey, static_cast<int>(index_));
+  // Remembered for Start with (update 67: only when it changes, to spare
+  // the flash; Settings' own tools are never started on).
+  if (startLast_ && index_ != kTouchCheckApp && index_ != kWatchLogApp && static_cast<int>(index_) != lastSaved_) {
+    lastSaved_ = static_cast<int>(index_);
+    platform::saveSetting(kLastAppKey, lastSaved_);
+  }
 #endif
   platform::logf("pattern %u: %s", static_cast<unsigned>(index_), pattern_->name());
 #ifndef TOTEM_VISUALIZERS_ONLY
@@ -625,7 +640,7 @@ void App::fillSettings() {
         menu_.setItem(row, "Colours", text, os::kPalettes[info.palette].hue);
         break;
       case kItClock: menu_.setItem(row, "Clock", info.clock24 ? "24-hour" : "12-hour", 0.55f); break;
-      case kItName: menu_.setItem(row, "Name on clock", onOff(info.nameOnClock, "On - see whose watch it is"), 0.60f); break;
+      case kItName: menu_.setItem(row, "Name on clock", onOff(info.nameOnClock, "On - see whose " PUCK_WORD " it is"), 0.60f); break;
       case kItStart: menu_.setItem(row, "Start with", startLast_ ? "The last app" : "The Clock", 0.30f); break;
       case kItShowMenu: {
         int shown = 0;
@@ -806,9 +821,12 @@ void App::fillSettings() {
       case kItWatchLog: {  // update 65, from the Kids Puck
         char saved[8];
         const bool crash = platform::loadText(WatchLogPattern::kCrashKey, saved, sizeof(saved)) && saved[0] != '\0';
-        menu_.setItem(row, "Watch log", crash ? "A crash is saved - tap to read" : "What it did lately, and crashes", 0.08f);
+        menu_.setItem(row, PUCK_CAP " log", crash ? "A crash is saved - tap to read" : "What it did lately, and crashes", 0.08f);
         break;
       }
+      // Update 67 (from the Kids Puck's update 31): every check in one place.
+      case kItSpeed: menu_.setItem(row, "Speed check", "The slowest moments since it started", 0.12f); break;
+      case kItVersion: menu_.setItem(row, "This " PUCK_WORD " has", PARTY_PUCK_UPDATE_TEXT, 0.40f); break;
       case kItAbout:
 #ifdef TOTEM_MOLLY
         menu_.setItem(row, "About", "Made for Molly, on Justin's Stopwatch", 0.48f);
@@ -910,7 +928,10 @@ void App::menuPicked(int row) {
       case kItStart:
         startLast_ = !startLast_;
         platform::saveSetting(kStartLastKey, startLast_ ? 1 : 0);
-        if (startLast_) platform::saveSetting(kLastAppKey, static_cast<int>(index_));
+        if (startLast_) {
+          lastSaved_ = static_cast<int>(index_);
+          platform::saveSetting(kLastAppKey, lastSaved_);
+        }
         break;
       case kItShowMenu: openMenu(kShowMenu, 0); return;
       // Sound and beat
@@ -985,6 +1006,12 @@ void App::menuPicked(int row) {
         selectPattern(kTouchCheckApp, true);
         return;
       case kItWatchLog:  // update 65
+        WatchLogPattern::openOn(0);
+        category_ = -1;
+        selectPattern(kWatchLogApp, true);
+        return;
+      case kItSpeed:  // update 67: the watch log's speed page
+        WatchLogPattern::openOn(2);
         category_ = -1;
         selectPattern(kWatchLogApp, true);
         return;
@@ -1622,7 +1649,9 @@ void App::update() {
         allPatterns()[kLostApp]->render(canvas_, info);
       } else {
         if (index_ == kClockApp) drawBackdrop(info);
+        const uint32_t drawAt = platform::millis();
         pattern_->render(canvas_, info);
+        fx::noteSlow(fx::Slow::Draw, platform::millis() - drawAt);  // update 67: the Speed check
         if (micMissing_) drawNoMicrophone();
       }
       party_.afterFrame();
@@ -1651,6 +1680,7 @@ void App::update() {
 #endif
 
   const uint32_t spent = platform::millis() - now;
+  fx::noteSlow(fx::Slow::Frame, spent);  // update 67 (from the Kids Puck): the Speed check
   logSpeed(now, spent);
   platform::delay(spent < kFrameIntervalMs ? kFrameIntervalMs - spent : 1);
 }

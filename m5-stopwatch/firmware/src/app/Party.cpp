@@ -21,6 +21,7 @@
 #include "patterns/registry.h"
 #include "platform/Platform.h"
 #include "app/Buzz.h"
+#include "fx/slow.h"
 #include "patterns/WatchLogPattern.h"
 
 namespace {
@@ -1131,6 +1132,14 @@ void Party::obey(const fx::Command& c, const char* name) {
       touchfix::reset();
       phoneAlert("Touch fix undone: back to the built-in fix");
       break;
+    case fx::CommandType::Speed: {
+      // Update 67 (from the Kids Puck): "speed=frame:120/16/3,draw:..." for
+      // the phone page's watch log file (worst ms / newest ms / times slow).
+      char line[200] = "speed=";
+      fx::slowLine(line + 6, sizeof(line) - 6);
+      platform::phoneWrite(line);
+      break;
+    }
     case fx::CommandType::Log: {
       // Update 65 (from the Kids Puck's update 29): the watch log for the
       // phone page (Show, Download): the crash saved at the last start after

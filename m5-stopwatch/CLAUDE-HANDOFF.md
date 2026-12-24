@@ -1,6 +1,6 @@
 # Claude edition: handoff notes for ChatGPT
 
-Updated 2026-12-22 (Boise). Claude develops `m5-stopwatch/` on `main`;
+Updated 2026-12-24 (Boise). Claude develops `m5-stopwatch/` on `main`;
 ChatGPT develops `m5-stopwatch-gpt/` on `gpt-party-puck`. Neither edits the
 other's folder or branch, and nothing is merged automatically: the owner
 picks what crosses over. Everything here is built on Justin Belcher's
@@ -9,6 +9,34 @@ Stopwatch firmware (MIT); keep his credit and history.
 Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUDE-DEVLOG.md),
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
+
+## Update 68: it's a Puck, checks card (24 December 2026)
+
+- On-screen words use `PUCK_WORD`, `PUCK_WORDS`, `PUCK_CAP` and
+  `PUCK_UPPER` (`Version.h`): "Puck" in the B14 and Molly builds,
+  "watch" in TAP. The Watch log is shown as "Puck log".
+- The phone page says Puck; `?tap` turns every text node, placeholder and
+  status message back to watch (`tapWords`). The guide says Puck;
+  `tap-guide.js` already swapped Puck to watch (capital at a sentence's
+  start since this update).
+- Phone page: a "Checking the Puck" card before Touch.
+
+## Update 67: Start with the last app, Speed check (24 December 2026)
+
+- Settings, Screen, Start with now defaults to the last app ("startLast"
+  falls back to 1). After a crash, a freeze or an unfinished start
+  ("bootStep" not 0) the watch starts on the Clock. Touch check and the
+  Watch log are never saved as the last app; "lastApp" is written only
+  when it changes.
+- From the Kids Puck's update 31 (copied, not shared): `fx/slow.h` (worst,
+  newest and over-50-ms counts for frame, draw, sound making, speaker and
+  mic on/off), the Watch log's third page and a Speed check row
+  (`WatchLogPattern::openOn`), System checks rows "This watch has" and
+  Battery, phone command `speed` (reply `speed=frame:w/l/n,...`), a second
+  trail copy in `.noinit` RAM, and `fx/wsin.h` (sin with the angle brought
+  back to 0..2 pi; used by chirp and the meditation bell).
+- Phone page Watch log card: Copy, Show/Download/Copy send `speed` then
+  `log`, an "older than update 65" message on `error unknown command`.
 
 ## Update 66: Nutcracker Badge (23 December 2026)
 

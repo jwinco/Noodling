@@ -7,6 +7,7 @@
 #include "platform/Platform.h"
 #include "patterns/GizmothProps.h"
 #include "patterns/fastdraw.h"
+#include "fx/slow.h"
 
 namespace {
 
@@ -335,8 +336,10 @@ void DustyPattern::chirp(fx::PetSound sound) {
   soundBuf_ ^= 1;
   int8_t* buf = sound_[soundBuf_];
   const float growl = fx::critterIsGremlin(critter) ? 1.0f : 0.0f;
+  const uint32_t at = platform::millis();
   const size_t n = fx::renderPetSound(sound, buf, fx::kChirpMaxSamples,
                                       hash(static_cast<uint32_t>(time_ * 1000.0f)), growl);
+  fx::noteSlow(fx::Slow::SoundMake, platform::millis() - at);  // update 67: the Speed check
   platform::playSound(buf, n, fx::kChirpRate, kSoundVolume);
 }
 

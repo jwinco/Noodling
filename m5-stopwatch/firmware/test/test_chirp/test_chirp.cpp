@@ -4,6 +4,8 @@
 #include <cstdlib>
 
 #include "fx/chirp.h"
+#include "fx/wsin.h"
+#include <cmath>
 
 void setUp() {}
 void tearDown() {}
@@ -57,11 +59,18 @@ static void test_never_writes_past_the_buffer() {
   TEST_ASSERT_EQUAL(0, fx::renderPetSound(PetSound::kCount, buf, 500, 1));
 }
 
+// Update 67: the quick sine matches the plain one, large angles included.
+void test_wsin_matches_sin() {
+  const float xs[] = {0.0f, 1.0f, 6.0f, 6.3f, -1.0f, -40.0f, 250.0f, 20000.5f, 123456.0f};
+  for (float x : xs) TEST_ASSERT_FLOAT_WITHIN(0.01f, std::sin(static_cast<double>(x)), fx::wsin(x));
+}
+
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_every_sound_is_audible_and_fits);
   RUN_TEST(test_sounds_start_and_end_quietly);
   RUN_TEST(test_same_seed_same_sound_new_seed_a_little_different);
   RUN_TEST(test_never_writes_past_the_buffer);
+  RUN_TEST(test_wsin_matches_sin);
   return UNITY_END();
 }

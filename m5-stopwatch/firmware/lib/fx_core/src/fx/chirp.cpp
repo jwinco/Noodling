@@ -2,8 +2,11 @@
 
 #include <cmath>
 
+#include "fx/wsin.h"
+
 namespace fx {
 namespace {
+
 
 enum Wave : uint8_t { kSine, kTri, kSquare, kNoise };
 
@@ -151,9 +154,9 @@ constexpr float kTwoPi = 6.2831853f;
 
 float waveAt(Wave w, float phase, Rng& noise) {
   switch (w) {
-    case kSine: return std::sin(phase * kTwoPi);
+    case kSine: return wsin(phase * kTwoPi);
     case kTri: return 1.0f - 4.0f * std::fabs(phase - 0.5f);
-    case kSquare: return std::tanh(3.0f * std::sin(phase * kTwoPi)) * 0.8f;  // rounded, less harsh
+    case kSquare: return std::tanh(3.0f * wsin(phase * kTwoPi)) * 0.8f;  // rounded, less harsh
     case kNoise: return noise.signedUnit();
   }
   return 0.0f;
@@ -195,8 +198,8 @@ size_t renderPetSound(PetSound which, int8_t* out, size_t max, uint32_t seed, fl
       const float t = static_cast<float>(k) / rate;
       const float u = len > 1 ? static_cast<float>(k) / static_cast<float>(len - 1) : 0.0f;
       float f = (note.from + (note.to - note.from) * u) * pitch;
-      if (note.vibHz > 0.0f) f *= 1.0f + note.vib * std::sin(kTwoPi * note.vibHz * t);
-      if (growl > 0.0f) f *= 1.0f + 0.08f * growl * std::sin(kTwoPi * 37.0f * t);
+      if (note.vibHz > 0.0f) f *= 1.0f + note.vib * wsin(kTwoPi * note.vibHz * t);
+      if (growl > 0.0f) f *= 1.0f + 0.08f * growl * wsin(kTwoPi * 37.0f * t);
       phase += f / rate;
       phase -= std::floor(phase);
 
@@ -205,7 +208,7 @@ size_t renderPetSound(PetSound which, int8_t* out, size_t max, uint32_t seed, fl
         if ((k & 1) == 0) held = noise.signedUnit();
         v = v * (1.0f - noiseMix) + held * noiseMix;
       }
-      if (note.am > 0.0f) v *= 0.55f + 0.45f * std::sin(kTwoPi * note.am * t);
+      if (note.am > 0.0f) v *= 0.55f + 0.45f * wsin(kTwoPi * note.am * t);
 
       float env = 1.0f;
       if (k < attack) env = static_cast<float>(k) / static_cast<float>(attack);

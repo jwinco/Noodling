@@ -96,6 +96,16 @@ read that before working there. Never change `m5-stopwatch/` for it,
 except `m5-stopwatch/FROM-THE-KIDS-PUCK.md`, which the Kids Puck's chat
 keeps up to date (the owner, 23 December 2026).
 
+The owner, 24 December 2026, on taking things from the Kids Puck: "dont
+mess with the kids puck stuff and make sure we're staying true to party
+puck for adults and you're not adopting too many kids things". Take only
+what makes the Party Puck better for grown-ups (fixes, checks, speed),
+never kids' features or tone, and never edit the Kids Puck's files from
+here (that handoff file included: read it, don't edit it). Gizmoth keeps
+its grown-up sulking (the Kids Puck's "no guilt" rule is for kids). Since
+update 68 everything people read calls the device a **Puck** (TAP:
+watch), as the owner asked.
+
 ## m5-stopwatch
 
 Light patterns for the M5Stack StopWatch (ESP32-S3, 466 x 466 round AMOLED,
@@ -568,6 +578,10 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   `holiday/NutcrackerArt.h`); `holiday/NutcrackerPattern` copies the badge
   and jaw/eye patches from one PSRAM sheet, plus snow behind him and glints.
   Use this way for other lifelike pictures.
+  **Update 67**: Start with defaults to the last app (the Clock after a
+  crash, freeze or unfinished start); from the Kids Puck's update 31 the
+  Speed check (`fx/slow.h`, Watch log page 3, phone `speed`), a second
+  trail copy in `.noinit` RAM and `fx/wsin.h` for long sounds.
   Candle keeps its wax in a member cache, Holly's leaves are 2 x 2, art
   shows open with a fast arctangent (the owner found Candle slow to start).
 - **Update 55**: Devin's Fun Meter (131, Party), by the owner's friend
@@ -795,3 +809,5 @@ needs to sync to a DJ instead of listening.
 | 2026-12-22 | Devin's Fun Meter in the visualizers build (update 64); visualizers 12.0% / 20.2%; Molly's edition 29.6% / 68.0%; TAP 26.0% / 57.6% | 26.1% | 65.2% |
 | 2026-12-22 | Buzz for alerts, Watch log, top-button sleep fix from the Kids Puck (update 65); visualizers 12.0% / 20.3%; Molly's edition 29.6% / 68.1%; TAP 26.1% / 57.7% | 26.1% | 65.3% |
 | 2026-12-23 | Nutcracker Badge (update 66); visualizers 12.0% / 20.3%; Molly's edition 29.8% / 70.4%; TAP 26.2% / 60.0% | 26.3% | 67.5% |
+| 2026-12-24 | Start with the last app by default, Speed check, crash log in two memories, from the Kids Puck (update 67); visualizers 12.4% / 20.3%; Molly's edition 30.1% / 70.4%; TAP 26.5% / 60.0% | 26.6% | 67.5% |
+| 2026-12-24 | It's a Puck on every screen, phone page and guide (TAP: watch), Checking the Puck card (update 68); visualizers 12.4% / 20.3%; Molly's edition 30.1% / 70.4%; TAP 26.5% / 60.0% | 26.6% | 67.5% |

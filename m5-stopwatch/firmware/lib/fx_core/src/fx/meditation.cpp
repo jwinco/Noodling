@@ -1,4 +1,5 @@
 #include "fx/meditation.h"
+#include "fx/wsin.h"
 
 #include <cmath>
 #include <cstdio>
@@ -125,7 +126,7 @@ size_t renderBowl(int8_t* out, size_t max, float seconds, float strike) {
     float v = 0.0f;
     for (const Partial& p : kPartials) {
       const float wob = 0.75f + 0.25f * std::cos(kTwoPi * p.beat * t);
-      v += p.level * wob * std::exp(-p.decay * t) * std::sin(kTwoPi * p.freq * t);
+      v += p.level * wob * std::exp(-p.decay * t) * wsin(kTwoPi * p.freq * t);
     }
     v *= env * loud * (127.0f / 1.7f);
     if (v > 127.0f) v = 127.0f;
