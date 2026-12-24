@@ -4,6 +4,29 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 37 - 24 December 2026: bedtime in each pet's own pictures, Lady's new poses
+
+From the owner: the eight new picture sheets asked for in `BEDTIME-PROMPTS.md` (a bedtime sheet for Lady, Paws, Timber and Woodies, and four more stylized sheets for Lady: care, play, jumping and kitten).
+
+### New
+
+- The Bedtime routine now shows the pet's own pictures for every step: in its bathtub, brushing its teeth, wrapped in a towel, lying with its storybook, a big yawn, then asleep on its own bed. This is for Lady, Paws, Timber and Woodies (Dusty keeps its drawn bath and brush).
+- A towel step after the bath ("all dry and cosy!") and a moment with the book before the story pages start.
+- Soft "z"s float up while the pet sleeps at the end.
+- Lady has her own picture for nearly everything she does: eating and drinking from her bowls, a happy sit when purring, yawning, a paw up to ask, grooming, leaping, pouncing, reaching up for her ball, batting the toy mouse left and right, meowing, stretching, walking.
+- Kitten Lady has her own too: lapping milk, batting her yarn, jumping, walking, a happy sit and curled up asleep.
+- Lady's toy-mouse pounce and her bedtime jump use her new crouch, spring and landing pictures.
+
+### Changed
+
+- Lady's food and water fly into the bowl in her eating and drinking pictures.
+- Lady yawns now and then on her own, as well as grooming, stretching and resting.
+- The pets' own bath and toothbrush pictures replace the drawn tub and brush for those four pets; the bubbles to pop and the five stars are still there.
+
+### Fixed
+
+- At the start of the story, the pet showed sitting plainly for one frame before the pages (its step was moved on twice in that frame).
+
 ## Update 36 - 24 December 2026: the kids' own Settings, a double press of A everywhere, "You are loved"
 
 From the owner: "seperate kids settings from adult settings. They should have a level of autonomy ... Make kid level settings available on the first level and adult setting pass protected as a second level", and "the double click to go back doesnt work everywhere. I noticied in pets and settings it didnt work".

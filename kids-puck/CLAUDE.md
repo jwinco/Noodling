@@ -567,8 +567,7 @@ When the owner sends one from a real watch, put it in `kBaseline`
   pose onto those (kiss for ask, catch, meow; young crouch for leaps and
   pounces; rub for purr and walk; curl for rest and naps); eating and
   drinking are the rigged sit with food at her mouth. Ask the owner for
-  stylized care, play, jumping and kitten sheets; then add them to
-  `lady_config()` and give the poses their own pictures again.
+  stylized care, play, jumping and kitten sheets (done in update 37).
 - One tool, `tools/pet_sprites.py lady|timber` (`PET_PREVIEW=<folder>`),
   one format `src/patterns/SheetSprite.h` (`sheet::Sprite`, `pick`).
   Lady's and Timber's pose state is shared: `spPose_`, `spFrom_`,
@@ -966,6 +965,42 @@ were already right. `previews/clock/update-35-oclock-over-the-hands.png`.
 - `previews/settings/update-36-kids-and-grown-ups.gif`,
   `previews/welcome/update-36-you-are-loved.png`.
 
+## Update 37: bedtime in each pet's pictures, Lady's new poses
+
+- The owner's eight sheets from `BEDTIME-PROMPTS.md` (never edited):
+  `*/poses/sheet-6-bedtime-routine*.png` for Lady (bjorn, stylized), Paws
+  (artemis), Timber and Woodies, each six cells left to right, top to
+  bottom: bath, toothbrush, towel, story, yawn, asleep; and Lady's
+  `bjorn/poses/sheet-1-care-stylized.png` to `sheet-4-kitten-stylized.png`.
+- `tools/pet_sprites.py`: `cell_box(img, i)` finds drawing i of a 3 x 2
+  sheet (the big patch whose middle is in cell i, plus small bits like
+  bubbles and balls; it may reach past the cell's edge; specks under 150
+  pixels dropped; needs scipy). `bed_config()` (`pet_sprites.py bed`)
+  writes all four pets' bedtime sprites to `src/patterns/bed/BedSprites.*`
+  (namespace `bed`, `k<Pet><Bath|Brush|Towel|Story|Yawn|Sleep>`), each
+  sheet scaled so its yawn (a sit) is 280 tall, as tall as the pet's own
+  sitting picture; Timber and Woodies lifted and rimmed as before. A
+  picture's tuple may carry its own options (dark_below, rim).
+  `lady_config()` adds 23 poses, each sheet scaled by its plain sit
+  (adult 280, kitten as `kitten`): eat, drink, content, yawn, ask, groom,
+  leap, pounce, catch, batL, batR, meow, crouch, spring, land, walk,
+  stretch, kWalk, kMilk, kYarn, kJump, kCurl, kHappy.
+- `RoutinePaint.inc`: `routinePose()` (0 bath, 2 towel for `kTowelFor` 2 s
+  after the bath (`towelAt_`), 1 brush, 3 story for `kStoryIntro` 2.2 s
+  before the pages, 4 yawn for `kYawnFor` 2.4 s, 5 asleep; -1 for Dusty,
+  guests, eggs) and `drawBedPose` (scale `kTall[pet][stage]` / 280, the
+  same heights as each pet's Paint file; 0.2 s dissolves; soft z's asleep).
+  DustyPattern draws it in place of the pet (`bedArt`); the pets' own tub
+  and brush replace the drawn ones; bubbles and stars stay. The story
+  branch no longer calls `runAct` twice in a frame (`actRan`).
+- `LadyPaint.inc`: `ladySprite` gives every pose its picture; `ladyDish`
+  has the bowls; the pounce and bedtime jump use crouch, spring, land;
+  idles groom, stretch, rest, yawn. `STOPWATCH_SETTING_ladyPoses=1` shows
+  every pose in turn (1.6 s each from 2 s; never saved on a puck).
+- Previews: `previews/bedtime/<pet>-bedtime-routine.*` (update 27's in
+  `previews/bedtime/update-27/`), `previews/lady/update-37-every-pose.*`
+  and `update-37-kitten-every-pose.*`. Untested on a puck. Flash 54.8%.
+
 ## It's a puck, not a watch (the owner, 23 December 2026)
 
 "It's called a puck for my project not watch." In anything people read
@@ -1057,3 +1092,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-24 | Update 34: Kind Words, 52 lines with pictures and the owner's voice (~850 KB) | 26.2% | 43.6% |
 | 2026-12-24 | Update 35: the clock's words over the hands ("O'Clock" clear) | 26.2% | 43.6% |
 | 2026-12-24 | Update 36: the child's own Settings page, Grown-ups behind the code, A twice goes back everywhere, buttons watched every 5 ms | 26.2% | 43.6% |
+| 2026-12-24 | Update 37: bedtime in each pet's own pictures (24, ~0.9 MB), Lady's 23 new poses (~0.7 MB) | 26.2% | 54.8% |

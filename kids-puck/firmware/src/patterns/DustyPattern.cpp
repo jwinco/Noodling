@@ -14,6 +14,7 @@
 #include "patterns/fastdraw.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/paws/PawsSprites.h"
+#include "patterns/bed/BedSprites.h"
 #include "patterns/lady/LadySprites.h"
 #include "patterns/timber/TimberSprites.h"
 #include "patterns/woodies/WoodiesSprites.h"
@@ -996,19 +997,23 @@ void DustyPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       drawBook(canvas, cx, cy, R);
       return;
     }
+    bool actRan = false;
     if (act_ == Act::Routine && actWhich_ == 2) {  // update 27: the bedtime story
       runAct(cx, cy, R, &bx, &by, &rb);  // its pages turn here
-      if (act_ == Act::Routine && actWhich_ == 2) {
+      actRan = true;  // update 37: not twice (the pet with its book showed a frame early)
+      if (act_ == Act::Routine && actWhich_ == 2 && routinePose() < 0) {
         drawStory(canvas, cx, cy, R);
         return;
       }
     }
-    runAct(cx, cy, R, &bx, &by, &rb);
+    if (!actRan) runAct(cx, cy, R, &bx, &by, &rb);
     const float baseY = by;
     const bool here = placeForVisit(cx, cy, R, &bx, &by, &rb);
     if (!here) drawNest(canvas, cx, cy, R, pulse);
     drawActBehind(canvas, cx, cy, R, bx, by, rb);
-    const bool onLap = here && (drawPawsBedtime(canvas, cx, cy, R, bx, by, rb, pulse) ||
+    const bool bedArt = here && rb > 2.0f && routinePose() >= 0;  // update 37
+    if (bedArt) drawBedPose(canvas, bx, by, rb, pulse);
+    const bool onLap = here && (bedArt || drawPawsBedtime(canvas, cx, cy, R, bx, by, rb, pulse) ||
                                 drawLadyBedtime(canvas, cx, cy, R, bx, by, rb, pulse) ||
                                 drawTimberBedtime(canvas, cx, cy, R, bx, by, rb, pulse) ||
                                 drawWoodiesBedtime(canvas, cx, cy, R, bx, by, rb, pulse));

@@ -34,6 +34,34 @@ def sheet(*path):
     return Image.open(os.path.join(ROOT, *path)).convert("RGB")
 
 
+_CELLS = {}
+
+
+def cell_box(im, i, m=6):
+    """Update 37: the box round drawing i (left to right, top to bottom) of
+    a sheet of six laid out 3 across and 2 down. The drawing is the big
+    patch of picture whose middle is in that cell, plus the small bits
+    (bubbles, a ball) whose middles are too; a drawing may reach past its
+    cell's edge. Specks under 150 pixels are left out."""
+    from scipy import ndimage
+    key = id(im)
+    if key not in _CELLS:
+        w, h = im.size
+        on = ndimage.binary_closing(np.asarray(im).astype(int).max(axis=2) > 30, iterations=4)
+        lab, n = ndimage.label(on)
+        sizes = ndimage.sum(on, lab, range(1, n + 1))
+        boxes = [[] for _ in range(6)]
+        for j, sl in enumerate(ndimage.find_objects(lab)):
+            if sizes[j] < 150:
+                continue
+            cx, cy = (sl[1].start + sl[1].stop) / 2, (sl[0].start + sl[0].stop) / 2
+            c = min(2, int(cx * 3 / w)) + 3 * min(1, int(cy * 2 / h))
+            boxes[c].append((sl[1].start, sl[0].start, sl[1].stop, sl[0].stop))
+        _CELLS[key] = [(max(0, min(b[0] for b in bs) - m), max(0, min(b[1] for b in bs) - m),
+                        min(w, max(b[2] for b in bs) + m), min(h, max(b[3] for b in bs) + m)) for bs in boxes]
+    return _CELLS[key][i]
+
+
 def grow(b, m=6):
     return (b[0] - m, b[1] - m, b[2] + m, b[3] + m)
 
@@ -156,7 +184,6 @@ def lady_config():
     PICTURES = {
         # (The rug: since update 26, tools/reveal_sprites.py.)
         "kitten": (growth, grow((772, 40, 1081, 427)), KITTEN),
-        "young": (growth, grow((69, 593, 575, 1094)), ADULT * 0.92),  # crouched, ready to pounce
         "adult": (growth, grow((711, 502, 1161, 1112)), ADULT),
         "kBedHop": (cuddle, grow((26, 193, 412, 543)), 0.6),
         "kBedSleep": (cuddle, grow((447, 273, 823, 542)), 0.6),
@@ -165,6 +192,26 @@ def lady_config():
         "curl": (cuddle, grow((431, 838, 805, 1089)), CUDDLE),
         "rub": (cuddle, grow((842, 664, 1246, 1114)), CUDDLE),
     }
+    # Update 37: the owner's four more stylized sheets (care, play, jumping,
+    # kitten), so each pose has its own picture. Each sheet is scaled so its
+    # sitting cat comes out as tall as "adult" (280) or "kitten".
+    def sized(img, sit_cell, tall):
+        b = cell_box(img, sit_cell)
+        return tall / (b[3] - b[1])
+    care, play = sheet_("poses/sheet-1-care-stylized.png"), sheet_("poses/sheet-2-play-stylized.png")
+    jump, kit = sheet_("poses/sheet-3-jumping-stylized.png"), sheet_("poses/sheet-4-kitten-stylized.png")
+    kitten_h = (427 - 40 + 12) * KITTEN
+    for img, sit_cell, tall, names in (
+            (care, 2, 280.0, ["eat", "drink", "content", "yawn", "ask", "groom"]),
+            (play, 5, 280.0, ["leap", "pounce", "catch", "batL", "batR", "meow"]),
+            (jump, 5, 280.0, ["crouch", "spring", "land", "walk", "stretch", "sitSide"]),
+            (kit, 5, kitten_h, ["kWalk", "kMilk", "kYarn", "kJump", "kCurl", "kHappy"])):
+        k = sized(img, sit_cell, tall)
+        for i, n in enumerate(names):
+            if n == "sitSide":
+                continue  # the plain sit is "adult"
+            PICTURES[n] = (img, cell_box(img, i), k)
+
     # Faces, in crop pixels: eyes (x, y, rx, ry) and the mouth.
     FACES = {
         "kitten": ([(102, 127, 16, 16), (172, 145, 18, 17)], (125, 180)),
@@ -413,11 +460,12 @@ def build(cfg):
     out_dir = os.path.join(ROOT, "firmware", "src", "patterns", pet)
     preview = os.environ.get("PET_PREVIEW")
     sprites, rigs, faces = [], {}, {}
-    for name, (src, box, scale) in cfg["pictures"].items():
-        rgba = cut_out(src.crop(box), cfg["dark_below"])
+    for name, (src, box, scale, *more) in cfg["pictures"].items():
+        opts = more[0] if more else cfg
+        rgba = cut_out(src.crop(box), opts["dark_below"])
         small = shrink(rgba, scale)
-        if cfg["rim"]:
-            small = lift_and_rim(small, cfg["rim"])
+        if opts["rim"]:
+            small = lift_and_rim(small, opts["rim"])
         if name in cfg.get("fade", ()):
             small = fade_edges(small)
         if name in cfg.get("pink", ()):
@@ -492,7 +540,27 @@ def build(cfg):
                 os.path.join(preview, f"rig-{name}.png"))
 
 
-PETS = {"lady": lady_config, "timber": timber_config, "woodies": woodies_config}
+def bed_config():
+    """Update 37: the four pets' bedtime routine sheets (bath, toothbrush,
+    towel, story, yawn, asleep), one set of sprites for all of them in
+    patterns/bed/. Each sheet is scaled so its yawn (a sit) is 280 tall, as
+    tall as each pet's own sitting picture, so the watch draws them at the
+    pet's own size. Timber and Woodies are dark: lifted and rimmed."""
+    pets = [("lady", ("bjorn", "poses/sheet-6-bedtime-routine-stylized.png"), dict(dark_below=26, rim=None)),
+            ("paws", ("artemis", "poses/sheet-6-bedtime-routine.png"), dict(dark_below=26, rim=None)),
+            ("timber", ("timber", "poses/sheet-6-bedtime-routine.png"), dict(dark_below=8, rim=(70, 62, 58))),
+            ("woodies", ("woodies", "poses/sheet-6-bedtime-routine.png"), dict(dark_below=8, rim=(62, 62, 70)))]
+    PICTURES = {}
+    for pet, path, opts in pets:
+        img = sheet(*path)
+        yawn = cell_box(img, 4)
+        k = 280.0 / (yawn[3] - yawn[1])
+        for i, n in enumerate(["Bath", "Brush", "Towel", "Story", "Yawn", "Sleep"]):
+            PICTURES[pet + n] = (img, cell_box(img, i), k, opts)
+    return dict(name="bed", who="the pets' bedtime", pictures=PICTURES, faces={}, rigs={}, dark_below=26, rim=None)
+
+
+PETS = {"bed": bed_config, "lady": lady_config, "timber": timber_config, "woodies": woodies_config}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in PETS:

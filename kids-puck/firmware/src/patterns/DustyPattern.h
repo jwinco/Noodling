@@ -116,6 +116,13 @@ class DustyPattern : public Pattern {
   void drawRoutineFront(M5Canvas& c, float cx, float cy, float R, float bx, float by, float rb);
   void drawStory(M5Canvas& c, float cx, float cy, float R);
   float brushRub_ = 0.0f;   // seconds since the finger last scrubbed
+  // Update 37: the pets' own bedtime pictures (bath, brush, towel, story,
+  // yawn, asleep), drawn in place of the pet while the routine runs.
+  int routinePose() const;
+  void drawBedPose(M5Canvas& c, float x, float y, float rb, float pulse);
+  float towelAt_ = -1.0f;   // when the bath ended (the towel shows then)
+  int bedPose_ = -1, bedFrom_ = -1;
+  float bedFade_ = 1.0f;
   float moved_ = 0.0f;      // the watch was wiggled just now
   void drawDusty(M5Canvas& c, float x, float y, float rb, float pulse);
   Act act_ = Act::None;
