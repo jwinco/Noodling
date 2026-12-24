@@ -1,3 +1,4 @@
+#include "app/Version.h"
 #include "patterns/CrewPattern.h"
 
 #include <cmath>
@@ -133,7 +134,7 @@ void CrewPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     if (!party.radioOn) {
       std::snprintf(line, sizeof(line), "Turn on Crew sync or Crew messages");
     } else if (party.radioHeard == 0) {
-      std::snprintf(line, sizeof(line), "Heard nothing from any watch yet");
+      std::snprintf(line, sizeof(line), "Heard nothing from any " PUCK_WORD " yet");
     } else if (party.radioOtherCrews > 0) {
       std::snprintf(line, sizeof(line), "Heard %lu from a different code",
                     static_cast<unsigned long>(party.radioOtherCrews));

@@ -10,6 +10,17 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 68: it's a Puck, checks card (24 December 2026)
+
+- On-screen words use `PUCK_WORD`, `PUCK_WORDS`, `PUCK_CAP` and
+  `PUCK_UPPER` (`Version.h`): "Puck" in the B14 and Molly builds,
+  "watch" in TAP. The Watch log is shown as "Puck log".
+- The phone page says Puck; `?tap` turns every text node, placeholder and
+  status message back to watch (`tapWords`). The guide says Puck;
+  `tap-guide.js` already swapped Puck to watch (capital at a sentence's
+  start since this update).
+- Phone page: a "Checking the Puck" card before Touch.
+
 ## Update 67: Start with the last app, Speed check (24 December 2026)
 
 - Settings, Screen, Start with now defaults to the last app ("startLast"

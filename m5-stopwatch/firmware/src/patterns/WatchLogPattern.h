@@ -1,5 +1,6 @@
 #pragma once
 
+#include "app/Version.h"
 #include "patterns/Pattern.h"
 
 // Party Puck updates 65 and 67: copied from the Kids Puck (never shared).
@@ -18,7 +19,7 @@
 // so not beat-reactive.
 class WatchLogPattern : public Pattern {
  public:
-  const char* name() const override { return "Watch log"; }
+  const char* name() const override { return PUCK_CAP " log"; }
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 

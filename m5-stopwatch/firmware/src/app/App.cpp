@@ -138,7 +138,7 @@ constexpr SettingsPage kPages[kPageCount] = {
     {"Gizmoth", "Its stage, fill up, a new egg", 0.82f, {kItPetStage, kItPetFill, kItPetEgg, kItEnd}},
     {"Extras", "Surprises, flashlight, dares", 0.16f,
      {kItEggs, kItTorch, kItMistletoe, kItSpicy, kItEnd}},
-    {"System checks", "Version, watch log, speed, battery, touch", 0.50f,
+    {"System checks", "Version, log, speed, battery, touch", 0.50f,
      {kItVersion, kItWatchLog, kItSpeed, kItBattery, kItTouch, kItAbout, kItEnd}},
 };
 // How many rows page `page` has.
@@ -302,7 +302,7 @@ void App::beginWelcome() {
                     reason, crashes, dump[0] != '\0' ? dump : "none", platform::lastTrail());
       platform::saveText(WatchLogPattern::kCrashKey, log);
     }
-    addWelcomeLine(warnOrange(), "Saved: Settings, System checks, Watch log");
+    addWelcomeLine(warnOrange(), "Saved: Settings, System checks, " PUCK_CAP " log");
   }
   const int offBy = platform::loadSetting(kOffByKey, 0);
   if (offBy != 0) {
@@ -640,7 +640,7 @@ void App::fillSettings() {
         menu_.setItem(row, "Colours", text, os::kPalettes[info.palette].hue);
         break;
       case kItClock: menu_.setItem(row, "Clock", info.clock24 ? "24-hour" : "12-hour", 0.55f); break;
-      case kItName: menu_.setItem(row, "Name on clock", onOff(info.nameOnClock, "On - see whose watch it is"), 0.60f); break;
+      case kItName: menu_.setItem(row, "Name on clock", onOff(info.nameOnClock, "On - see whose " PUCK_WORD " it is"), 0.60f); break;
       case kItStart: menu_.setItem(row, "Start with", startLast_ ? "The last app" : "The Clock", 0.30f); break;
       case kItShowMenu: {
         int shown = 0;
@@ -821,12 +821,12 @@ void App::fillSettings() {
       case kItWatchLog: {  // update 65, from the Kids Puck
         char saved[8];
         const bool crash = platform::loadText(WatchLogPattern::kCrashKey, saved, sizeof(saved)) && saved[0] != '\0';
-        menu_.setItem(row, "Watch log", crash ? "A crash is saved - tap to read" : "What it did lately, and crashes", 0.08f);
+        menu_.setItem(row, PUCK_CAP " log", crash ? "A crash is saved - tap to read" : "What it did lately, and crashes", 0.08f);
         break;
       }
       // Update 67 (from the Kids Puck's update 31): every check in one place.
       case kItSpeed: menu_.setItem(row, "Speed check", "The slowest moments since it started", 0.12f); break;
-      case kItVersion: menu_.setItem(row, "This watch has", PARTY_PUCK_UPDATE_TEXT, 0.40f); break;
+      case kItVersion: menu_.setItem(row, "This " PUCK_WORD " has", PARTY_PUCK_UPDATE_TEXT, 0.40f); break;
       case kItAbout:
 #ifdef TOTEM_MOLLY
         menu_.setItem(row, "About", "Made for Molly, on Justin's Stopwatch", 0.48f);

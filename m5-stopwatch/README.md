@@ -455,7 +455,7 @@ saved as and the phone commands didn't change.
 | Connections | Bluetooth, Wi-Fi |
 | Gizmoth | Stage, Fill up, New egg |
 | Extras | Easter eggs, Flashlight shortcut, Mistletoe, Spicy dares |
-| System checks | This watch has (the update), Watch log, Speed check, Battery, Touch check, About |
+| System checks | This Puck has (the update), Puck log, Speed check, Battery, Touch check, About |
 
 The rows that aren't on/off switches:
 
@@ -470,7 +470,7 @@ The rows that aren't on/off switches:
 | Bluetooth | On so the phone page can connect; off saves battery. Shows whether a phone is connected. |
 | Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
 | Battery | How full, and whether it's charging (also always in the top row). Since update 53 it times each run: "2h 40m off charger" while running, and while charging how long the last full run lasted. A run that started before the watch was turned on shows as "on for". |
-| **Watch log** | Update 65 (from the Kids Puck's update 29): what the watch has done since it started (apps opened, alerts, slow frames, free memory every 20 s), newest first, and on a tap the last crash it saved: after a crash or freeze the start screen says "Saved: Settings, System checks, Watch log". Drag to scroll. The phone page's Watch log card shows it and downloads it as a file to send. Update 67 (Kids Puck update 31): a third page, **Speed check** (the slowest frames, drawing, sounds, speaker and mic since the start; its own row in System checks, phone `speed`), the log kept in two memories, and Copy on the phone page. [Preview](previews/totem-os/134-watch-log.gif) |
+| **Puck log** (Watch log in TAP; called Watch log until update 68) | Update 65 (from the Kids Puck's update 29): what the watch has done since it started (apps opened, alerts, slow frames, free memory every 20 s), newest first, and on a tap the last crash it saved: after a crash or freeze the start screen says "Saved: Settings, System checks, Watch log". Drag to scroll. The phone page's Watch log card shows it and downloads it as a file to send. Update 67 (Kids Puck update 31): a third page, **Speed check** (the slowest frames, drawing, sounds, speaker and mic since the start; its own row in System checks, phone `speed`), the log kept in two memories, and Copy on the phone page. [Preview](previews/totem-os/134-watch-log.gif) |
 | **Buzz for alerts** | Update 65 (the owner asked): the watch vibrates for messages and alerts. Two buzzes for a message, a meet-up or any pop-up; a long one for a fall, the hot potato or someone looking for the crew; three for a timer, a SHOUT or a call for help. Silent stops them, except a call for help. Off here stops them all. Untested on a watch: tell us if it is too strong or too weak. |
 | **Touch check** | Update 56 (from the Kids Puck): tap five dots as they appear and the watch works out how far off its touch is and fixes it, says which dot was furthest off, then shows four bubbles where Gizmoth's buttons are to try it, with again and undo. The phone command `touchreset` undoes it. Since update 61 every watch starts with a built-in fix, the average of two of the owner's watches, and "undo" goes back to that. [Preview](previews/totem-os/132-touch-check.gif) |
 | About | Party Puck, on Justin Belcher's Stopwatch |

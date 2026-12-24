@@ -1,3 +1,4 @@
+#include "app/Version.h"
 #include "patterns/WatchLogPattern.h"
 
 #include <cmath>
@@ -65,7 +66,7 @@ void WatchLogPattern::load() {
     static char* raw = static_cast<char*>(platform::allocLarge(kTextSize, 1));
     if (raw == nullptr) return;
     if (!platform::loadText(kCrashKey, raw, kTextSize) || raw[0] == '\0') {
-      std::snprintf(text_, sizeof(text_), "No crash saved\nThe watch saves one here\nwhen it restarts after\na crash or a freeze.\n");
+      std::snprintf(text_, sizeof(text_), "No crash saved\nThe " PUCK_WORD " saves one here\nwhen it restarts after\na crash or a freeze.\n");
     } else {
       // "ver=..|why=..|dump=..|trail=t a;t b": a line each, the trail's too.
       size_t used = 0;
@@ -129,7 +130,7 @@ void WatchLogPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   }
 
   canvas.fillScreen(TFT_BLACK);
-  os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.5f, 0.5f, 1.0f), page_ == 0 ? "Watch log: now" : page_ == 1 ? "Watch log: last crash" : "Speed check",
+  os::text(canvas, &fonts::FreeSansBold12pt7b, os::hsv(0.5f, 0.5f, 1.0f), page_ == 0 ? PUCK_CAP " log: now" : page_ == 1 ? PUCK_CAP " log: last crash" : "Speed check",
            cx, cy - R * 0.78f);
   os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.6f, 0.1f, 0.6f),
            page_ == 0 ? "newest first - tap for last crash" : page_ == 1 ? "tap for speed - drag to scroll" : "tap for now - drag to scroll", cx, cy - R * 0.66f);

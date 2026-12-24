@@ -3,6 +3,12 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-24 (update 68)
+- Swapping words in HTML is safe only outside tags, style and script:
+  `class="watch"` is a picture style in the guide. Checked with a
+  browser count of both phone pages (Party Puck: no "watch"; TAP: no
+  "Puck") and of both PDFs.
+
 ## 2026-12-24 (update 67)
 - A `__NOINIT_ATTR` trail costs its full size in the RAM count (about
   1 KB here), unlike the RTC copy, which sits in RTC memory.

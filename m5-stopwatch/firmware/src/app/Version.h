@@ -3,8 +3,8 @@
 // The Party Puck update this firmware is. Shown on the welcome screen and
 // copied by CI onto the installer page, so the two can be compared at a
 // glance. Bump it with every update (CHANGELOG.md).
-#define PARTY_PUCK_UPDATE 67
-#define PARTY_PUCK_UPDATE_TEXT "Update 67"
+#define PARTY_PUCK_UPDATE 68
+#define PARTY_PUCK_UPDATE_TEXT "Update 68"
 
 // Which build this is, shown with the update number (update 45 named them):
 // Molly's edition, TAP, or the B14 friend build. Since update 48 TAP is
@@ -24,12 +24,16 @@
 #ifdef TOTEM_TAP
 #define PUCK_WORD "watch"
 #define PUCK_WORDS "watches"
+#define PUCK_CAP "Watch"  // at the start of a title (update 68)
+#define PUCK_UPPER "WATCH"
 #define PUCK_BLUETOOTH_PREFIX "TAP "
 #define PUCK_CREW_CODE "TAP"
 #define PUCK_CUES_WORD "Seasonal"  // the Rampage cues, renamed for TAP (update 49)
 #else
 #define PUCK_WORD "Puck"
 #define PUCK_WORDS "Pucks"
+#define PUCK_CAP "Puck"
+#define PUCK_UPPER "PUCK"
 #define PUCK_BLUETOOTH_PREFIX "Puck "
 #define PUCK_CREW_CODE "B14"
 #define PUCK_CUES_WORD "Rampage"

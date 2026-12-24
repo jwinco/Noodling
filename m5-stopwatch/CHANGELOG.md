@@ -15,6 +15,38 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 68 - 24 December 2026: it's a Puck, and a checks card
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-68/Party-Puck-Guide.pdf)
+· TAP's: [TAP-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-68/TAP-Guide.pdf)
+
+The owner, on what was left to take from the Kids Puck: yes to a checks
+card and to saying Puck, Gizmoth keeps its grown-up sulking, and the Party
+Puck stays a Puck for adults: take only what helps it, not kids' things.
+
+**New**
+- **Checking the Puck** card on the phone page: which check to use when
+  the Puck restarts or freezes by itself, when a show stutters, when the
+  battery runs down fast, or when taps land in the wrong place, and to
+  look at Settings, System checks, This Puck has first.
+
+**Changed**
+- **It's called a Puck**, as the owner calls it: on the Puck's screens
+  (Puck log, This Puck has, Find's PUCK LOST, the Crew and Swarm apps, the
+  welcome screen), on the phone page, in the guide and in FRIENDS.md. TAP
+  keeps saying watch, on its watches, its phone page and its guide. The
+  M5Stack StopWatch is still called a watch where the guide describes the
+  hardware.
+- The Watch log is the **Puck log** (Watch log in TAP), and the phone
+  page's log file is "Party Puck log".
+- The phone page's Touch card points to Settings, System checks, Touch
+  check.
+
+**Fixed**
+- Nothing.
+
+---
+
 ## Update 67 - 24 December 2026: starts where you left off, a better watch log
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-67/Party-Puck-Guide.pdf)

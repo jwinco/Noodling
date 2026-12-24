@@ -1,3 +1,4 @@
+#include "app/Version.h"
 #include "patterns/SwarmPattern.h"
 
 #include <cmath>
@@ -60,7 +61,7 @@ void SwarmPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   if (size <= 1) {
     std::snprintf(line, sizeof(line), "No crew in range yet");
   } else {
-    std::snprintf(line, sizeof(line), "%d watches, all at once", size);
+    std::snprintf(line, sizeof(line), "%d " PUCK_WORDS ", all at once", size);
   }
   os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.0f, 0.7f), line, cx, cy - R * 0.53f);
 
@@ -75,6 +76,6 @@ void SwarmPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     os::pill(canvas, x, y, w, h, fill, TFT_WHITE, justSent ? "SENT" : fx::cueName(cue),
              &fonts::FreeSansBold12pt7b);
   }
-  os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.0f, 0.55f), "Tap one: every crew watch does it", cx,
+  os::text(canvas, &fonts::FreeSans9pt7b, os::hsv(0.0f, 0.0f, 0.55f), "Tap one: every crew " PUCK_WORD " does it", cx,
            cy + R * 0.76f);
 }

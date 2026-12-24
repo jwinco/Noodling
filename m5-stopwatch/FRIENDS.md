@@ -13,9 +13,9 @@ Light patterns that dance to the music, worn as a pin at shows, for the
 
 Built on Justin Belcher's [Stopwatch firmware](https://github.com/jkbelcher/Stopwatch).
 
-> **Not tried on a real watch yet.** Everything here has been built and
-> checked in the simulator on a computer, and the watch's firmware builds,
-> but nobody has had the watch in hand yet (December 2026). Expect a few
+> **Not tried on a real Puck yet.** Everything here has been built and
+> checked in the simulator on a computer, and the Puck's firmware builds,
+> but nobody has had the Puck in hand yet (December 2026). Expect a few
 > things to need fixing once someone does. The light patterns are the safest
 > bet; the radio features (crew, phone remote, Wi-Fi) are the least tried.
 
@@ -32,8 +32,8 @@ guide's second page shows the latest.
   DigiKey, Mouser and OpenELAB sell it too.
 - To wear it: **Justin's 3D-printed backer**, two **neodymium magnets**
   (N52, 1.26 inches across, 1/8 inch thick; [these on Amazon](https://www.amazon.com/dp/B093G7WYY9)) and two M2 screws about 2 mm
-  longer than the watch's own. The print file, shopping list and steps are
-  in [hardware/](hardware/): the backer screws onto the back of the watch
+  longer than the Puck's own. The print file, shopping list and steps are
+  in [hardware/](hardware/): the backer screws onto the back of the Puck
   with one magnet in its pocket, the other magnet goes inside your shirt or
   jacket, and they hold each other through the cloth.
 - A **USB-C cable that carries data**. Some cables only charge.
@@ -41,14 +41,14 @@ guide's second page shows the latest.
 - Your **phone**, for the remote. On an iPhone, install the free **Bluefy**
   browser from the App Store (Safari can't talk to Bluetooth gadgets).
 
-## 1. Put it on your watch
+## 1. Put it on your Puck
 
 1. On a computer, open the installer page in Chrome or Edge:
    **https://jwinco.github.io/Noodling/install/**
-2. Plug the watch in. Click **Install the B14 friend build** (or **Install
-   the visualizers**), pick the watch from the list, then **Install**. The
+2. Plug the Puck in. Click **Install the B14 friend build** (or **Install
+   the visualizers**), pick the Puck from the list, then **Install**. The
    page also links the latest guide and says when that version was built.
-3. Wait about a minute. The watch restarts with the patterns.
+3. Wait about a minute. The Puck restarts with the patterns.
 
 To get updates later, or to switch versions, do the same again. Your
 settings (name, crew, set times) are kept.
@@ -56,11 +56,11 @@ settings (name, crew, set times) are kept.
 ## 2. Connect your phone
 
 1. Open **https://jwinco.github.io/Noodling/phone/** (on iPhone, in Bluefy).
-2. Tap **Connect to my watch** and pick **Puck** with your name from the
-   list. Keep the watch close.
-3. Type your **name** (friends see it on their watches) and tap **Save**.
+2. Tap **Connect to my Puck** and pick **Puck** with your name from the
+   list. Keep the Puck close.
+3. Type your **name** (friends see it on their Pucks) and tap **Save**.
 
-The phone also sets the watch's clock each time it connects.
+The phone also sets the Puck's clock each time it connects.
 
 **No signal at the festival?** Open the page once while you still have
 internet and it saves itself on your phone; after that it opens with no
@@ -68,7 +68,7 @@ signal (only flight look-ups and sunrise times need internet). On Android,
 Chrome's menu then **Add to Home screen** gives you an app icon. On iPhone,
 open it once in Bluefy, then try it in flight mode to be sure it opens.
 
-## Using the watch (Party Puck)
+## Using the Puck (Party Puck)
 
 It starts on the **clock**. Tap it, or press a button, for the menu.
 
@@ -88,7 +88,7 @@ It starts on the **clock**. Tap it, or press a button, for the menu.
   on/off switch is on its topic's page. Hold A to go back.
 - **Hold A and B together for 2 seconds and let go, anywhere, to ask your
   crew for help.** Do it again to cancel. Hold them **4 seconds** and let go
-  to put the watch to sleep; a press of either top button wakes it.
+  to put the Puck to sleep; a press of either top button wakes it.
 - The phone remote can switch patterns too, and pick one from a list.
 
 The menu groups everything: Holiday, Santa Rampage, Beat Shows, Just for
@@ -101,7 +101,7 @@ Settings, Background puts a colour behind the clock and menus (update 44).
 Dragon Piggy (update 45) is Celeste's group: Dragon Piggy, the Team
 Celeste and Piggy badges, the two name signs and four photos as living art,
 all on the beat.
-Molly's own shows are only on her watch, in her edition.
+Molly's own shows are only on her Puck, in her edition.
 
 With **just the visualizers**, B is the next pattern, A the previous, and
 holding B is brightness.
@@ -114,7 +114,7 @@ Under **Wellness**. They're calm on purpose and ignore the music.
   out. Tap to switch between Calm (in 4, out 6), Box (4-4-4-4) and 4-7-8.
 - **Meditate:** a timer. Tap the left or right of the screen to choose 1 to
   30 minutes, then the middle to begin (and to pause). At the end a lotus
-  blooms and the screen gently brightens. The watch makes no sound.
+  blooms and the screen gently brightens. The Puck makes no sound.
 
 ## Holiday
 
@@ -149,7 +149,7 @@ right. Settings, Crew, **New Year countdown** turns the takeover off.
 
 Everyone in your crew types the **same crew code** on the phone page (it
 starts as **B14**, so if you all leave it alone, you're already a crew).
-The watches talk to each other directly, over their own radio, with no
+The Pucks talk to each other directly, over their own radio, with no
 pairing, Wi-Fi or phone signal needed. Crew messages (Settings, Crew)
 must be on, as it is to start with. If friends don't show up, open
 **Crew**: under "Looking for the crew..." it shows your code and what the
@@ -158,59 +158,59 @@ radio hears ("Heard nothing" means the radios aren't reaching each other;
 
 - **Find each other:** pick the **Crew** pattern. Friends' names show on a
   radar, nearer the middle the closer they are. The radio can tell how near,
-  but not which direction, so walk around and watch the names move in or out.
+  but not which direction, so walk around and Puck the names move in or out.
 - **Call the crew:** tap **CALL CREW** at the top of the Crew screen (or on
-  the phone page). Every crew watch flashes "(your name) is looking for the
+  the phone page). Every crew Puck flashes "(your name) is looking for the
   crew!" whatever pattern it's on. Hold your totem up high.
 - **Sync your lights:** tap **SYNC** at the bottom of the Crew screen. With
   sync on, when anyone in the crew changes pattern, everyone with sync on
   changes too. Sync keeps the radio on, which uses more battery.
 - **Hot and cold:** **Find** shows how close one friend is, filling up and
   turning red as you get nearer. Tap the sides to pick who. **SHOUT** makes
-  their watch strobe so you can spot it. On the flashing watch, a tap or
+  their Puck strobe so you can spot it. On the flashing Puck, a tap or
   either button stops it (otherwise it stops after 30 seconds).
 - **Messages:** send a ready-made message (Where are you?, I'm OK, You OK?,
   Meet at camp, On my way, Need water, Leaving soon, Come dance!, Love you,
   Bathroom run) to one friend or everyone. Tap the top for who, the arrows
   for what, then SEND.
-- **Help:** hold **A and B together** for 2 seconds and let go. Every crew watch in
+- **Help:** hold **A and B together** for 2 seconds and let go. Every crew Puck in
   range shows "(your name) NEEDS HELP" and how close you are, even on Silent,
   until you hold A and B again. Open **Find** to walk toward someone who
   needs help.
 - **Meet-up spot:** type one on the phone page and it pops up on every crew
-  watch.
+  Puck.
 
 ## Swarm: everyone at once
 
 The **Swarm** group in the menu is everything the crew does together.
-**Swarm Cues** makes every crew watch in range do the same thing at the
+**Swarm Cues** makes every crew Puck in range do the same thing at the
 same moment. Tap one:
 
-- **Pulse:** four big flashes, on every watch together.
-- **Wave:** a flash that runs round the crew, one watch after another, three
+- **Pulse:** four big flashes, on every Puck together.
+- **Wave:** a flash that runs round the crew, one Puck after another, three
   times.
 - **Countdown:** 3, 2, 1, then everyone flashes. Time it for the drop.
-- **Lighters up:** every watch opens the **Lighter**. Hold them up: the flame
+- **Lighters up:** every Puck opens the **Lighter**. Hold them up: the flame
   always points up, sways when you wave it, flares on the beat, and burns
   taller for each friend with theirs up. Tap it to snap it off and on.
-- **Bees:** every watch opens the **Bees**, a swarm with a big bee for each
+- **Bees:** every Puck opens the **Bees**, a swarm with a big bee for each
   friend nearby. Shake to scatter them, touch to lead them.
 - **Colour:** every screen glows the same colour for a few seconds (the one
   the button shows when you tap it, or pick any colour on the phone page).
 
-Your friends' watches join in as long as **Crew messages** or **Crew sync**
+Your friends' Pucks join in as long as **Crew messages** or **Crew sync**
 and **Swarm cues** are on (Settings, Crew) and **Silent** is off. The phone page has the same buttons.
 
 The rest of the Swarm group:
 
-- **Follow the Leader:** tap **LEAD** and every friend's watch switches to
+- **Follow the Leader:** tap **LEAD** and every friend's Puck switches to
   whatever you pick, as you pick it. Tap **STOP** to hand it back. If you
   change pattern yourself while following, you stop following; tap
   **FOLLOW** to join back in.
 - **Fireflies:** a meadow at night. Everyone who opens it blinks out of
-  step at first, then the watches nudge each other until the whole crew
+  step at first, then the Pucks nudge each other until the whole crew
   blinks as one, like real fireflies. The bar shows how in sync you are.
-- **Heartbeat:** the watch finds the music's tempo and shares it; one big
+- **Heartbeat:** the Puck finds the music's tempo and shares it; one big
   heart beats at the whole crew's average.
 - **Mood Ring:** tap a colour on the ring for your mood. Friends' moods
   show inside it, and the middle glows the crew's blend (strong when you
@@ -219,7 +219,7 @@ The rest of the Swarm group:
   star, nearer and brighter the closer they are.
 - **Hot Potato:** tap **START** and you're holding it. Tap or shake to throw
   it to a random friend, who has to throw it on. Nobody knows when it goes
-  off; when it does, everyone's watch says who got burned.
+  off; when it does, everyone's Puck says who got burned.
 - **Lighter** and **Bees**, as above.
 
 ## Turning things off
@@ -251,17 +251,17 @@ battery, so don't leave it on.
    menu), and your camp shows on the clock.
 2. Under **Lost lock**, choose an **unlock code**: 4 to 8 presses of A and
    B, like `ABBA` (B is the top right button, A the other). Tap **Save
-   code**. Write it down somewhere safe. Without a code, the watch never
+   code**. Write it down somewhere safe. Without a code, the Puck never
    locks.
-3. Optional: under **Party mode**, pick how long the watch may lie still
+3. Optional: under **Party mode**, pick how long the Puck may lie still
    with no phone nearby before it locks by itself (15 minutes to 2 hours).
-   Leave it off at home, where the watch sits on a desk.
+   Leave it off at home, where the Puck sits on a desk.
 
 **What happens when it falls:**
 
-1. **The moment it drops,** every crew watch in range pops up "(your name)'s
+1. **The moment it drops,** every crew Puck in range pops up "(your name)'s
    totem fell! Find shows how close", and your phone page says "Your totem
-   fell!". In **Find** your watch is marked **WATCH LOST**.
+   fell!". In **Find** your Puck is marked **WATCH LOST**.
 2. **If you pick it up within a minute,** that's the end of it.
 3. **If it lies still for a minute,** it switches to the **If Lost** screen
    by itself: "I fell off! Please return me to", then your name in big
@@ -273,14 +273,14 @@ battery, so don't leave it on.
 5. **To unlock it:** press your code on the buttons. After the first press,
    "Owner: your code" and dots show how many presses it has. Wrong presses
    don't matter: it unlocks as soon as the last presses match. Or open the
-   phone page and tap **Unlock my watch**.
+   phone page and tap **Unlock my Puck**.
 6. **Without a code,** any button press puts the If Lost screen away.
 
-**Party mode:** if the watch lies still with no phone connected for the time
+**Party mode:** if the Puck lies still with no phone connected for the time
 you chose, it locks the same way, with "Lost?" on top instead of "I fell
 off!".
 
-**Finding it:** **Find my watch** on the phone page (in Bluetooth range), or
+**Finding it:** **Find my Puck** on the phone page (in Bluetooth range), or
 **SHOUT** on a friend's **Find**, makes it strobe. Holding A and B for 2
 seconds still asks the crew for help, even when locked.
 
@@ -290,7 +290,7 @@ lock**, and **Party mode auto-lock**. The fall alert can be fooled now and
 then; turn it off if it bothers you.
 
 **Good to know:** the phone page has no PIN yet, so someone who opens the
-phone page next to your locked watch could tap Unlock. The code on the
+phone page next to your locked Puck could tap Unlock. The code on the
 buttons is the safer key.
 
 ## Timers, Bounce Sesh and the rest
@@ -317,12 +317,12 @@ buttons is the safer key.
 
 - **Ear Guard** shows how loud it is and how much of tonight's safe sound
   dose you've used. It starts set to 98, which matched a phone's sound
-  meter on a real watch. Its "earplugs?" warnings start off: turn them on in
+  meter on a real Puck. Its "earplugs?" warnings start off: turn them on in
   Settings, Sound and beat, Ear warnings, or on the phone page. To check your own
-  watch, put a sound-meter phone app (such as NIOSH SLM) next to it on Ear
+  Puck, put a sound-meter phone app (such as NIOSH SLM) next to it on Ear
   Guard with music playing, compare the two, and type the corrected number
   on the phone page (the page explains).
-- **Dance Score** counts how hard you've danced since the watch was turned
+- **Dance Score** counts how hard you've danced since the Puck was turned
   on, whatever pattern is showing.
 
 ## Set times
@@ -346,14 +346,14 @@ on now, who's up next and how long until they start.
    another code: look the flight up on FlightAware and type the code it
    shows, like `SKW3344`.
 2. Tap **Save**, then **Start following**. Your phone looks the flight up
-   every 10 seconds and passes it to the watch over Bluetooth, so you don't
+   every 10 seconds and passes it to the Puck over Bluetooth, so you don't
    need a hotspot. Keep the page open and on screen; if the phone locks,
    following may pause until you unlock it.
-3. Pick **Boise Arrivals** on the watch (under **Boise**). It says "via
+3. Pick **Boise Arrivals** on the Puck (under **Boise**). It says "via
    phone" while the phone is feeding it.
 
 If following from the phone doesn't work on your phone, open **Or let the
-watch use Wi-Fi itself** on the page, type your phone's hotspot name and
+Puck use Wi-Fi itself** on the page, type your phone's hotspot name and
 password, save, and turn the hotspot on.
 
 The board shows where the flight is and when it lands. When it touches down,

@@ -53,9 +53,9 @@ if (!navigator.bluetooth) {
   document.getElementById('nobt').hidden = false;
   document.getElementById('nobtTitle').textContent = apple ? 'Open this in Bluefy' : 'Open this in Chrome or Edge';
   document.getElementById('nobtText').innerHTML = apple
-    ? 'Safari on iPhone and iPad can\'t use Bluetooth, so it can\'t reach your watch. Get the free <b>Bluefy</b> app ' +
+    ? 'Safari on iPhone and iPad can\'t use Bluetooth, so it can\'t reach your Puck. Get the free <b>Bluefy</b> app ' +
       'from the App Store, then open this same page in it.'
-    : 'This browser can\'t use Bluetooth, so it can\'t reach your watch. Open this same page in <b>Chrome</b> or <b>Edge</b>.';
+    : 'This browser can\'t use Bluetooth, so it can\'t reach your Puck. Open this same page in <b>Chrome</b> or <b>Edge</b>.';
   const send = document.getElementById('nobtSend');
   const share = navigator.share && !apple;  // on an iPhone, copy it to paste into Bluefy
   if (share) send.textContent = 'Send this link';
@@ -70,9 +70,9 @@ if (!navigator.bluetooth) {
 </script>
 
 <div class="card">
-  <button class="big" id="connect">Connect to my watch</button>
+  <button class="big" id="connect">Connect to my Puck</button>
   <p class="note" id="help">
-    Turn on Bluetooth and keep the watch close. Your watch shows up as <b>Puck</b> and its own code or name (it's in Settings, Bluetooth on the watch).<br>
+    Turn on Bluetooth and keep the Puck close. Your Puck shows up as <b>Puck</b> and its own code or name (it's in Settings, Bluetooth on the Puck).<br>
     <b>iPhone:</b> Safari can't use Bluetooth. Open this page in the free <b>Bluefy</b> app instead.<br>
     <b>Android, Windows, Mac:</b> use Chrome or Edge.
   </p>
@@ -86,13 +86,13 @@ if (!navigator.bluetooth) {
 <div id="controls" class="off">
 
 <div class="card" id="alertsCard" hidden>
-  <h2>From your watch</h2>
+  <h2>From your Puck</h2>
   <div id="alerts"></div>
 </div>
 
 <div class="card" id="djCard">
   <h2>DJ Booth</h2>
-  <p class="note">For the DJ: every crew Puck in range of your watch switches to the show you pick, at once.
+  <p class="note">For the DJ: every crew Puck in range of your Puck switches to the show you pick, at once.
     Friends need <b>DJ booth</b> on (Settings, Crew) and Silent off.</p>
   <p class="note">The DJ shows:</p>
   <div class="row">
@@ -173,7 +173,7 @@ if (!navigator.bluetooth) {
 
 <div class="card" id="northCard">
   <h2>North Pole Control</h2>
-  <p class="note" id="northNote">The Santa Rampage cues, for the crew or the DJ booth: every crew Puck in range of your watch does it
+  <p class="note" id="northNote">The Santa Rampage cues, for the crew or the DJ booth: every crew Puck in range of your Puck does it
     at once. Friends need <b>Rampage cues</b> on (Settings, Crew) and Silent off.</p>
   <div class="row">
     <button class="go" data-cue="hohoho">Ho Ho Ho</button>
@@ -196,7 +196,7 @@ if (!navigator.bluetooth) {
     <button class="go" id="spellGo">Spell it out</button>
   </div>
   <p class="note">For Spell it out, line the crew up: each Puck shows one letter, in the same order every time.</p>
-  <p class="note" id="northOpen">Open a Santa Rampage app on your watch:</p>
+  <p class="note" id="northOpen">Open a Santa Rampage app on your Puck:</p>
   <div class="row">
     <button class="go notap" data-open="70">Rampage</button>
     <button class="go" data-open="71">North Pole</button>
@@ -212,16 +212,16 @@ if (!navigator.bluetooth) {
 </div>
 
 <div class="card">
-  <h2>Find my watch</h2>
-  <p class="note">Makes your watch strobe bright colours and say HERE! for 30 seconds, so you can spot it. To find a
-    friend's watch, use <b>Find</b> on your own watch: it shows hotter and colder as you walk, and its SHOUT
+  <h2>Find my Puck</h2>
+  <p class="note">Makes your Puck strobe bright colours and say HERE! for 30 seconds, so you can spot it. To find a
+    friend's Puck, use <b>Find</b> on your own Puck: it shows hotter and colder as you walk, and its SHOUT
     button makes theirs strobe.</p>
-  <button class="go" id="shout">Flash my watch</button>
+  <button class="go" id="shout">Flash my Puck</button>
 </div>
 
 <div class="card">
   <h2>Swarm</h2>
-  <p class="note">Every crew watch in range does it at the same moment. Friends need <b>Crew messages</b> or
+  <p class="note">Every crew Puck in range does it at the same moment. Friends need <b>Crew messages</b> or
     <b>Crew sync</b> on in Settings, and Silent off.</p>
   <div class="row">
     <button class="go" data-cue="pulse">Pulse</button>
@@ -236,7 +236,7 @@ if (!navigator.bluetooth) {
     <input type="color" id="cueColour" value="#ff2fd0" style="height:44px;padding:2px">
     <button class="go" id="cueColourGo">Colour</button>
   </div>
-  <p class="note">Open a Swarm app on your watch:</p>
+  <p class="note">Open a Swarm app on your Puck:</p>
   <div class="row">
     <button class="go" data-open="52">Follow the Leader</button>
     <button class="go" data-open="53">Fireflies</button>
@@ -253,14 +253,14 @@ if (!navigator.bluetooth) {
 
 <div class="card">
   <h2>Flashlight</h2>
-  <p class="note">The watch's whole screen white at full brightness; tap the watch for red. Also: hold A on the
-    watch's clock.</p>
+  <p class="note">The Puck's whole screen white at full brightness; tap the Puck for red. Also: hold A on the
+    Puck's clock.</p>
   <button class="go" data-open="51">Flashlight on</button>
 </div>
 
 <div class="card">
   <h2>If lost, return to</h2>
-  <p class="note">Shown in the <b>If Lost</b> app, and on its own if the watch falls off and lies still for a minute.
+  <p class="note">Shown in the <b>If Lost</b> app, and on its own if the Puck falls off and lies still for a minute.
     Your camp also shows on the clock.</p>
   <label>Name<input id="lostName" maxlength="30"></label>
   <label>Phone<input id="lostPhone" type="tel" maxlength="24"></label>
@@ -271,9 +271,9 @@ if (!navigator.bluetooth) {
 
 <div class="card">
   <h2>Lost lock</h2>
-  <p class="note">Once you choose a code, lost mode <b>locks</b> the watch on the If Lost screen: whoever finds it can
-    read who to return it to but can't use it. To unlock, press your code on the watch (B is the top right button, A
-    the other), or tap <b>Unlock</b> here. Turning the watch off and on stays locked. Keep the code somewhere safe.</p>
+  <p class="note">Once you choose a code, lost mode <b>locks</b> the Puck on the If Lost screen: whoever finds it can
+    read who to return it to but can't use it. To unlock, press your code on the Puck (B is the top right button, A
+    the other), or tap <b>Unlock</b> here. Turning the Puck off and on stays locked. Keep the code somewhere safe.</p>
   <p class="note" id="lockState"></p>
   <label>Unlock code: 4 to 8 presses of A and B (like <code>ABBA</code>)<input id="lockCode" maxlength="8"
     autocapitalize="characters" autocomplete="off"></label>
@@ -281,9 +281,9 @@ if (!navigator.bluetooth) {
     <button class="go" id="saveLockCode">Save code</button>
     <button id="clearLockCode">Clear code</button>
   </div>
-  <button class="go" id="unlock">Unlock my watch</button>
+  <button class="go" id="unlock">Unlock my Puck</button>
   <h3>Party mode</h3>
-  <p class="note">Also lock when the watch has lain still, with no phone connected, for this long. Leave it off at
+  <p class="note">Also lock when the Puck has lain still, with no phone connected, for this long. Leave it off at
     home, where it sits on a desk.</p>
   <label>Lock after<select id="autoLock">
     <option value="0">Off</option><option value="15">15 minutes</option><option value="30">30 minutes</option>
@@ -293,7 +293,7 @@ if (!navigator.bluetooth) {
 
 <div class="card">
   <h2>Timers</h2>
-  <p class="note">Add a countdown with a name, up to ten at once. You can also add them on the watch in
+  <p class="note">Add a countdown with a name, up to ten at once. You can also add them on the Puck in
     <b>Timers</b> (Utilities).</p>
   <div class="row">
     <input id="timerName" maxlength="10" placeholder="Name, like John">
@@ -310,7 +310,7 @@ if (!navigator.bluetooth) {
 
 <div class="card">
   <h2>Meet-up spot</h2>
-  <p class="note">Sends a meeting place to everyone in your crew. It pops up on their watches.</p>
+  <p class="note">Sends a meeting place to everyone in your crew. It pops up on their Pucks.</p>
   <input id="meet" maxlength="24" placeholder="9:00 &amp; Esplanade">
   <button class="go" id="sendMeet">Send to the crew</button>
 </div>
@@ -347,9 +347,9 @@ if (!navigator.bluetooth) {
 
 <div class="card">
   <h2>Bluetooth name</h2>
-  <p class="note" id="btNote">What your phone lists when it looks for watches, so you can tell yours apart when
+  <p class="note" id="btNote">What your phone lists when it looks for Pucks, so you can tell yours apart when
     several are on. Each one starts as <b>Puck</b> and a code of its own, such as <b>Puck 3F7A</b>, or <b>Puck</b>
-    and the name typed on the watch.</p>
+    and the name typed on the Puck.</p>
   <label>New name (up to 16 letters)<input id="btname" maxlength="16" placeholder="e.g. Jake"></label>
   <div class="row">
     <button class="go" id="saveBt">Rename</button>
@@ -357,24 +357,24 @@ if (!navigator.bluetooth) {
   </div>
   <p class="note">Now: <b id="btNow">connect to see</b>. It changes straight away, no restart. Your phone may keep
     showing the old name for a while: turn the phone's Bluetooth off and on again to refresh it.
-    The watch shows its name in Settings, Bluetooth.</p>
+    The Puck shows its name in Settings, Bluetooth.</p>
 </div>
 
 <div class="card">
   <h2>Crew</h2>
-  <label>Your name (friends see it on their watches)<input id="name" maxlength="12"></label>
+  <label>Your name (friends see it on their Pucks)<input id="name" maxlength="12"></label>
   <label>Crew code (everyone in your crew types the same one)<input id="crew" maxlength="12"></label>
   <button class="go" id="saveCrew">Save</button>
   <div class="row">
     <button id="syncOn">Sync patterns: ON</button>
     <button id="syncOff">Sync patterns: OFF</button>
   </div>
-  <button id="call">Call the crew (their watches flash your name)</button>
-  <p class="note">With sync on, when anyone in the crew changes pattern, every crew watch with sync on changes too.
+  <button id="call">Call the crew (their Pucks flash your name)</button>
+  <p class="note">With sync on, when anyone in the crew changes pattern, every crew Puck with sync on changes too.
     Sync uses more battery.</p>
-  <p class="note">The watches find each other by themselves, over their own radio: no pairing and no phone needed,
+  <p class="note">The Pucks find each other by themselves, over their own radio: no pairing and no phone needed,
     just the same crew code and <b>Crew messages</b> or <b>Crew sync</b> on. If friends don't show up, open
-    <b>Crew</b> on the watch: under "Looking for the crew..." it shows your code and what its radio hears.</p>
+    <b>Crew</b> on the Puck: under "Looking for the crew..." it shows your code and what its radio hears.</p>
 </div>
 
 <div class="card">
@@ -382,7 +382,7 @@ if (!navigator.bluetooth) {
   <p class="note">One set per line: day, time (24-hour), artist, then <code>@</code> and the stage if you like.</p>
   <textarea id="sets" placeholder="Fri 21:30 Opener @ Main Stage&#10;Fri 23:00 Headliner @ Main Stage&#10;Sat 0:30 Late Night DJ @ Tent"></textarea>
   <button class="go" id="saveSets">Send set times</button>
-  <button id="sendTime">Set the watch's clock</button>
+  <button id="sendTime">Set the Puck's clock</button>
   <p class="note">The clock is set by itself each time you connect.</p>
 </div>
 
@@ -395,11 +395,11 @@ if (!navigator.bluetooth) {
   <button class="go" id="saveFlight">Save</button>
   <h3>Follow from this phone (no hotspot)</h3>
   <button class="go" id="follow">Start following</button>
-  <p class="note" id="followNote">This phone looks the flight up every 10 seconds and sends it to the watch over
+  <p class="note" id="followNote">This phone looks the flight up every 10 seconds and sends it to the Puck over
     Bluetooth, so you don't need a hotspot. Keep this page open and on screen: if the phone locks, following
-    may pause until you unlock it. Then pick <b>Boise Arrivals</b> on the watch. When the flight lands, the Gate B14 party starts.</p>
+    may pause until you unlock it. Then pick <b>Boise Arrivals</b> on the Puck. When the flight lands, the Gate B14 party starts.</p>
   <details>
-    <summary>Or let the watch use Wi-Fi itself</summary>
+    <summary>Or let the Puck use Wi-Fi itself</summary>
     <label>Wi-Fi to look flights up through: usually your phone's hotspot
       <input id="ssid" placeholder="Hotspot name"></label>
     <input id="pass" type="password" placeholder="Hotspot password">
@@ -410,30 +410,44 @@ if (!navigator.bluetooth) {
 
 <div class="card">
   <h2>Ear guard</h2>
-  <p class="note">The watch starts at 98, which matched a phone's sound meter on a real watch. To check yours, put a
-    sound-meter app (like NIOSH SLM) next to the watch on <b>Ear Guard</b>, play music, and compare. If the watch reads 6
+  <p class="note">The Puck starts at 98, which matched a phone's sound meter on a real Puck. To check yours, put a
+    sound-meter app (like NIOSH SLM) next to the Puck on <b>Ear Guard</b>, play music, and compare. If the Puck reads 6
     lower than the app, add 6 to the number below. Saving it turns on the "earplugs?" warnings.</p>
   <input id="ears" type="number" value="98" min="60" max="180">
   <button class="go" id="saveEars">Save and turn on warnings</button>
 </div>
 
 <div class="card">
+  <h2>Checking the Puck</h2>
+  <p class="note">Something off? Start with <b>Settings, System checks, This Puck has</b> on the Puck: it shows its update.
+    An older update won't know every button on this page, so install the latest first.</p>
+  <ul class="note" style="margin:4px 0 0 1.1em;padding:0">
+    <li><b>It restarted or froze by itself:</b> connect, then <b>Puck log</b> below: Download or Copy, and send it.
+      It holds the last crash and what the Puck did just before.</li>
+    <li><b>A show stutters or lags:</b> the same log has the speed check (the slowest moments since it started). Say which
+      show was on.</li>
+    <li><b>Battery runs down fast:</b> <b>Settings, Battery and power</b> shows how long the last charge lasted.</li>
+    <li><b>Taps land in the wrong place:</b> the Touch card below.</li>
+  </ul>
+</div>
+
+<div class="card">
   <h2>Touch</h2>
-  <p class="note">If taps land in the wrong place, run <b>Settings, Touch check</b> on the watch: tap the five dots and it
-    fixes itself. If the fix ever makes things worse, undo it here: the watch goes back to its built-in fix.</p>
+  <p class="note">If taps land in the wrong place, run <b>Settings, System checks, Touch check</b> on the Puck: tap the five dots and it
+    fixes itself. If the fix ever makes things worse, undo it here: the Puck goes back to its built-in fix.</p>
   <button class="go" id="touchReset">Undo the touch fix</button>
 </div>
 
 <div class="card">
-  <h2>Watch log</h2>
-  <p class="note">If the watch restarts or freezes, connect and tap Show, then Download and send Claude the file.
-    It has the last crash the watch saved (what it was doing just before) and everything it has done since it
-    started. The same is on the watch: Settings, System checks, Watch log.</p>
+  <h2>Puck log</h2>
+  <p class="note">If the Puck restarts or freezes, connect and tap Show, then Download and send Claude the file.
+    It has the last crash the Puck saved (what it was doing just before) and everything it has done since it
+    started. The same is on the Puck: Settings, System checks, Puck log.</p>
   <button id="logShow">Show</button> <button id="logSave">Download</button> <button id="logCopy">Copy</button>
   <button id="logClear">Forget the crash</button>
-  <p class="note">Download and Copy read the log fresh from the watch, with its <b>speed check</b> (the slowest moments
+  <p class="note">Download and Copy read the log fresh from the Puck, with its <b>speed check</b> (the slowest moments
     since it started). If Download does nothing on your phone, tap Copy and paste it into a message or note.
-    Needs update 65 or newer on the watch (67 for the speed check).</p>
+    Needs update 65 or newer on the Puck (67 for the speed check).</p>
   <pre class="note" id="logResult" style="white-space:pre-wrap;max-height:16em;overflow:auto"></pre>
 </div>
 
@@ -447,7 +461,12 @@ if (!navigator.bluetooth) {
 <script>
 // TAP (update 48): the TAP install page links here as phone/?tap. The same
 // remote, in TAP's name, without the Santa Rampage and Boise cards.
-if (new URLSearchParams(location.search).has('tap')) {
+// Update 68: the page says Puck, as the Party Puck does; TAP's page says watch.
+const TAP = new URLSearchParams(location.search).has('tap');
+function tapWords(t) {
+  return t.replace(/\bPucks\b/g, 'watches').replace(/\bPuck\b/g, 'watch');
+}
+if (TAP) {
   document.title = 'TAP remote';
   document.querySelector('header h1').textContent = 'TAP remote';
   // Hidden, not removed: the script below still wires up their buttons.
@@ -455,7 +474,8 @@ if (new URLSearchParams(location.search).has('tap')) {
   const help = document.getElementById('help');
   help.innerHTML = help.innerHTML.replace('<b>Puck</b>', '<b>TAP</b>');
   const btNote = document.getElementById('btNote');
-  btNote.innerHTML = btNote.innerHTML.replaceAll('Puck', 'TAP');
+  btNote.innerHTML = 'What your phone lists when it looks for watches, so you can tell yours apart when several are on. ' +
+    'Each one starts as <b>TAP</b> and a code of its own, such as <b>TAP 3F7A</b>, or <b>TAP</b> and the name typed on the watch.';
   const camp = document.getElementById('lostCamp').parentElement;
   camp.firstChild.textContent = 'Camp or address (like ';
   camp.querySelector('code').textContent = 'Camp TAP, 7:30 & D';
@@ -470,14 +490,18 @@ if (new URLSearchParams(location.search).has('tap')) {
   const words = { 1: 'POP', 6: 'CHEERS', 7: 'TAP' };
   document.querySelectorAll('#spellWord option').forEach((o) => { if (words[o.value]) o.textContent = words[o.value]; });
   document.querySelectorAll('#northCard .note').forEach((el) => { el.innerHTML = el.innerHTML.replace('each Puck shows', 'each watch shows'); });
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) n.nodeValue = tapWords(n.nodeValue);
+  document.querySelectorAll('[placeholder]').forEach((el) => { el.placeholder = tapWords(el.placeholder); });
   document.getElementById('djCard').remove();  // update 54: the DJ booth's shows are the B14 crew's
 }
 const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
-const RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';   // the watch reads what we write here
-const TX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';   // the watch writes to us here
+const RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';   // the Puck reads what we write here
+const TX = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';   // the Puck writes to us here
 let rx = null, incoming = '', patterns = [], showing = '0';
 const $ = (id) => document.getElementById(id);
-const say = (text) => { $('status').textContent = text; };
+// Update 68: the Party Puck says Puck; TAP says watch (as its own watches do).
+const say = (text) => { $('status').textContent = TAP ? tapWords(text) : text; };
 
 // Sends one line, in small pieces any phone can carry.
 let queue = Promise.resolve();
@@ -501,7 +525,7 @@ function heard(line) {
     showing = s.pattern;
     $('pattern').value = showing;
     if (s.lockcode !== undefined) {
-      $('lockState').textContent = s.locked === '1' ? 'Your watch is LOCKED.' :
+      $('lockState').textContent = s.locked === '1' ? 'Your Puck is LOCKED.' :
           (s.lockcode === '1' ? 'A code is set: lost mode will lock.' : 'No code yet: lost mode will not lock.');
       $('autoLock').value = s.autolock || '0';
     }
@@ -511,7 +535,7 @@ function heard(line) {
     const parts = line.slice(9).split('|');
     const first = parseInt(parts[0], 10);
     parts.slice(1).forEach((name, k) => { patterns[first + k] = name; });
-    // Blank names are numbers this watch doesn't use (Molly's shows on other watches).
+    // Blank names are numbers this Puck doesn't use (Molly's shows on other Pucks).
     $('pattern').innerHTML = patterns.map((n, i) => n ? `<option value="${i}">${i}  ${n}</option>` : '').join('');
     $('pattern').value = showing;
   } else if (line.startsWith('alert ')) {
@@ -542,16 +566,16 @@ function heard(line) {
     watchLog.speed = line.slice(6);
     showLog();
   } else if (line.startsWith('error unknown') && logAsked && Date.now() - logAsked < 3000) {
-    // Update 67 (from the Kids Puck): a watch older than update 65 has no Watch log.
+    // Update 67 (from the Kids Puck): a Puck older than update 65 has no Puck log.
     logAsked = 0;
     logThen = null;
-    say('This watch has an update older than 65, which has no Watch log (or 67 for the speed check). Install the latest update on it first.');
+    say('This Puck has an update older than 65, which has no Puck log (or 67 for the speed check). Install the latest update on it first.');
   } else if (line.startsWith('error')) {
-    say('The watch said: ' + line);
+    say('The Puck said: ' + line);
   }
 }
 
-// Update 65 (from the Kids Puck's update 29): the watch log, shown here and
+// Update 65 (from the Kids Puck's update 29): the Puck log, shown here and
 // saved as a text file for Claude.
 const watchLog = { crash: null, trail: null, speed: '' };
 let logThen = null, logAsked = 0;
@@ -560,7 +584,7 @@ function logText() {
     watchLog.crash === '' ? 'none saved' : watchLog.crash.split(/[|;]/).join('\n');
   const parts = (watchLog.trail || '').split('|');
   const now = parts[0] ? parts[0].split(';').join('\n') : '(not read yet)';
-  return 'Party Puck watch log, ' + new Date().toString() + '\n' + parts.slice(1).join('  ') +
+  return (TAP ? 'TAP watch log, ' : 'Party Puck log, ') + new Date().toString() + '\n' + parts.slice(1).join('  ') +
     '\n\nLast crash saved:\n' + crash + '\n\nSince this start (oldest first, seconds):\n' + now +
     '\n\nSpeed check (worst/last ms/times slow):\n' + (watchLog.speed || '(not read)').split(',').join('\n') + '\n';
 }
@@ -577,7 +601,7 @@ $('connect').onclick = async () => {
     return;
   }
   try {
-    say('Looking for your watch...');
+    say('Looking for your Puck...');
     const device = await navigator.bluetooth.requestDevice({ filters: [{ services: [UART] }] });
     device.addEventListener('gattserverdisconnected', () => {
       rx = null;
@@ -638,7 +662,7 @@ $('saveWifi').onclick = () => {
 };
 
 // ---- Following a flight from the phone ----
-// The same airline codes the watch knows (fx/flight.cpp): "WN 512" is SWA512.
+// The same airline codes the Puck knows (fx/flight.cpp): "WN 512" is SWA512.
 const AIRLINES = [['WN', 'SWA', 'SOUTHWEST'], ['AS', 'ASA', 'ALASKA'], ['DL', 'DAL', 'DELTA'],
   ['UA', 'UAL', 'UNITED'], ['AA', 'AAL', 'AMERICAN'], ['F9', 'FFT', 'FRONTIER'], ['G4', 'AAY', 'ALLEGIANT'],
   ['NK', 'NKS', 'SPIRIT'], ['B6', 'JBU', 'JETBLUE'], ['MX', 'MXY', 'BREEZE'], ['SY', 'SCX', 'SUNCOUNTRY'],
@@ -685,7 +709,7 @@ async function lookUp() {
     send(`plane ${call} ${p.lat.toFixed(4)} ${p.lon.toFixed(4)} ${ground ? 0 : Math.round(p.alt_baro || 0)} ` +
          `${Math.round(p.gs || 0)} ${Math.round(p.baro_rate || 0)} ${Math.round(p.track || 0)} ${ground ? 1 : 0}`);
     $('followNote').textContent = `${call}: ${Math.round(milesToBoise(p))} miles from Boise, ` +
-      (ground ? 'on the ground.' : `${Math.round(p.alt_baro || 0)} ft.`) + ' Sent to the watch.';
+      (ground ? 'on the ground.' : `${Math.round(p.alt_baro || 0)} ft.`) + ' Sent to the Puck.';
   } catch (e) {
     // Some phones block this look-up (the flight site has to allow it).
     $('followNote').textContent = 'Could not look the flight up from this phone (' + e.message +
@@ -734,7 +758,7 @@ $('dropGo').onclick = () => {
   send('swarm countdown');
   setTimeout(() => send('swarm snowstorm'), 3000);
 };
-// The colour picker's colour as a hue, 0 to 255, as the watch takes it.
+// The colour picker's colour as a hue, 0 to 255, as the Puck takes it.
 $('cueColourGo').onclick = () => {
   const v = $('cueColour').value;
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(v.substr(i, 2), 16) / 255);
@@ -772,7 +796,7 @@ $('where').onclick = () => {
     (e) => say('No location: ' + e.message));
 };
 
-// Bounce Sesh: the history from the watch, with emoji and comments to edit.
+// Bounce Sesh: the history from the Puck, with emoji and comments to edit.
 const EMOJI = ['\u2764\ufe0f', '\ud83d\udd25', '\u2b50', '\ud83d\ude02', '\ud83d\ude2e', '\ud83d\udca6',
                '\ud83d\udc51', '\ud83d\udcaf'];
 let bounces = [];
@@ -827,7 +851,7 @@ $('logSave').onclick = () => freshLog(saveLog);
 $('logCopy').onclick = () => freshLog(() => {
   const text = logText();
   (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
-    () => say('Watch log copied: paste it into a message.'),
+    () => say('Puck log copied: paste it into a message.'),
     () => say('Could not copy: press and hold the log below to select it.'));
 });
 function saveLog() {
@@ -838,7 +862,7 @@ function saveLog() {
   a.download = (tap ? 'tap-log-' : 'party-puck-log-') + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.txt';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  say('Watch log saved as a file (look in Downloads).');
+  say('Puck log saved as a file (look in Downloads).');
 }
 $('logClear').onclick = () => { if (confirm('Forget the saved crash?')) send('log clear'); };
 $('sets').value = localStorage.getItem('sets') || '';
