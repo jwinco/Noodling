@@ -43,41 +43,38 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 68</h2>
-  <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub
-  (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
-  <h3>Update 68: a checks card</h3>
-  <p class="small" style="margin:0 0 4px">The phone page has a new <b>Checking the watch</b> card that says which check
-  to use when it restarts by itself, a show stutters, the battery runs down or taps land in the wrong place.</p>
-  <h3>Update 67: starts where you left off, and a better watch log</h3>
-  <p class="small" style="margin:0 0 4px">The watch now <b>starts on the last thing you had showing</b>, not the Clock
-  (after a crash it starts on the Clock, to be safe). To start on the Clock again: Settings, Screen, Start with.
-  <b>Settings, System checks</b> has every check in one place: the update the watch has, Watch log, a new <b>Speed check</b>
-  (the slowest moments since it started), Battery and Touch check. On the phone page the Watch log card has a
-  <b>Copy</b> button and always reads the log fresh, speed check included. Two crash-log fixes from the kids' watches.</p>
+  <h2>What's new in update 69</h2>
+  <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 69: more room, longer battery, Party night</h3>
+  <ul class="small" style="margin:0 0 4px">
+    <li><b>Party night</b> (Settings, Crew): one switch for a night out. Alerts, buzz, the fall alert, the battery saver
+    and party mode auto-lock go on; turning it off puts them back as they were.</li>
+    <li><b>Calm screens</b> (Settings, Battery and power, on): the Clock and other still screens draw half as often, to save battery.</li>
+    <li>Much more room for new shows and pictures. Your settings are kept (leave <b>Erase device</b> unticked).</li>
+  </ul>
+  <h3>Update 68</h3>
+  <ul class="small" style="margin:0 0 4px"><li>The phone page has a <b>Checking the watch</b> card: which check to use when something goes wrong.</li></ul>
+  <h3>Update 67</h3>
+  <ul class="small" style="margin:0 0 4px">
+    <li>Starts on the last thing you had showing (the Clock after a crash). Change it: Settings, Screen, Start with.</li>
+    <li><b>Settings, System checks</b>: the update number, watch log, <b>Speed check</b>, Battery and Touch check in one place.</li>
+  </ul>
   <h3>Update 66: the Nutcracker Badge</h3>
   <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/nutcracker.png" style="width:100%"><div class="cap">Nutcracker Badge</div></div>
-    <p class="small" style="margin:0">A new Christmas show in <b>Seasonal, Seasonal Lights</b>: a wooden nutcracker soldier in a gold
-    badge, made as a 3D model and lit like a photo, so the lacquer shines and the beard looks like real fur. His jaw
-    cracks down on every kick, his eyes glance about, a glint runs round the gold and snow falls behind him. Tap him and
-    he chomps and looks your way.</p>
+    <div style="flex:0 0 1.0in;text-align:center"><img class="watch" src="img/nutcracker.png" style="width:100%"><div class="cap">Nutcracker Badge</div></div>
+    <p class="small" style="margin:0">In <b>Seasonal, Seasonal Lights</b>: a lifelike wooden nutcracker in a gold badge. His jaw
+    cracks on every kick, his eyes glance about and snow falls behind him. Tap him and he chomps.</p>
   </div>
-  <h3>Update 65: it buzzes for messages and alerts, and keeps a log</h3>
-  <p class="small" style="margin:0 0 4px"><b>Buzz for alerts</b>: the watch vibrates when a message, a meet-up or any
-  alert pops up; a long buzz for a fall or the hot potato, three for a timer, a SHOUT or a call for help. Silent stops
-  them, except a call for help; Settings, Sound and beat, Buzz for alerts turns them off. <b>Watch log</b> (Settings,
-  System checks): what the watch did lately and the last crash, also on the phone page to download and send. First
-  tried on the kids' watches: sleeping with both top buttons can no longer get stuck, and the buttons wake it reliably.</p>
-  <h3>Update 64: Devin's Fun Meter in the visualizers build</h3>
-  <p class="small" style="margin:0 0 4px">The <b>Visualizers only</b> install has Devin's Fun Meter too now, last in the list:
-  press A once from the first show to reach it. Nothing else changed.</p>
-  <h3>Update 63: Devin's Fun Meter, newest dial, now with the light shows</h3>
+  <h3>Update 65</h3>
+  <ul class="small" style="margin:0 0 4px">
+    <li><b>Buzz for alerts</b>: the watch vibrates for messages and alerts (Settings, Sound and beat).</li>
+    <li><b>watch log</b> (Settings, System checks): what it did lately and the last crash, also on the phone page.</li>
+  </ul>
+  <h3>Updates 63 and 64</h3>
   <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.1in;text-align:center"><img class="watch" src="img/devin-meter.png" style="width:100%"><div class="cap">Devin's Fun Meter</div></div>
-    <p class="small" style="margin:0">Devin's latest artwork for his meter: the glass window has straight edges now, as on a
-    real panel meter. It was only in the Party group, so it was hard to find with the other visualizers: it is now in
-    <b>Light Shows, Beat Shows</b> (and so in All Light Shows) as well as Party.</p>
+    <div style="flex:0 0 1.0in;text-align:center"><img class="watch" src="img/devin-meter.png" style="width:100%"><div class="cap">Devin's Fun Meter</div></div>
+    <p class="small" style="margin:0">Devin's newest Fun Meter dial, now in <b>Light Shows, Beat Shows</b> too, and in the
+    Visualizers only install.</p>
   </div>
 <div class="foot"><span>TAP</span><span>2</span></div>`);
 
@@ -136,8 +133,7 @@ const { chromium } = require('playwright');
     // Party games, Easter eggs, features.
     drop('.feat', 'Boise Arrivals');
     find('tr', '14:14').innerHTML = '<td style="width:30%"><b>14:14</b></td><td>The clock pops a cork: TAP, pop o\'clock.</td>';
-    find('tr', 'Rampage cues').innerHTML = '<td>Seasonal cues</td><td>Friends\' seasonal cues (Ho Ho Ho, Snowstorm and the rest) ' +
-      'stop playing on your watch (Crew)</td>';
+    find('tr', 'Rampage cues').innerHTML = '<td>Seasonal cues</td><td>Friends\' seasonal cues stop playing on your watch (Crew)</td>';
 
     // Phone remote: no flights in TAP.
     const flights = find('.pfeat', 'Follow a flight into Boise');

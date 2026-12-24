@@ -2,6 +2,22 @@
 
 Ideas from the owner, December 2026, not started yet.
 
+## Smoother and faster (24 December 2026)
+From the list the owner was given after update 66. Done since: the Speed
+check (update 67), the Kids Puck's watchdog check (nothing needed), and in
+update 69 the bigger program area, Calm screens, Party night and the
+slimmer page 2. Still open ("Gizmoth needs you" waits, the owner's
+choice; the first two need a Puck to measure first):
+- Draw the next frame while the screen is still being sent (a second
+  canvas and a DMA push in `platform::present`). Many shows fade their last
+  frame on the canvas, so it needs a copy or a per-show opt-in.
+- Redraw only what changed, for calm screens; the Nutcracker first (C-051).
+  Needs a way to know when alerts or the DJ overlay drew over the last
+  frame.
+- More 3D-rendered pictures, made the Nutcracker's way: the owner picks
+  what (nothing chosen yet).
+- "Gizmoth needs you" pop-up (with a switch): waiting, the owner's choice.
+
 ## Contacts and favourites
 - Today the crew is whoever is in radio range with the same crew code;
   nothing is saved. Find and Messages only list who is near right now.

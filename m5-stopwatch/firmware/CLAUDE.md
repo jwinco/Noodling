@@ -225,13 +225,13 @@ A full-screen 16-bit frame is about 434 KB, so the canvas lives in PSRAM.
 - The FFT is our own (`fx::Fft`) so that the watch, the simulator and the unit
   tests all run the same code. ESP-DSP has a faster one and comes with the
   Arduino core, but only builds for the watch.
-- Settings live in the flash's NVS partition (0x9000 to 0xDFFF in
-  `default_16MB.csv`), through the Arduino core's `Preferences`. Uploading
+- Settings live in the flash's NVS partition (0x9000 to 0xDFFF, the same in
+  `partitions-puck.csv` since update 69 as in `default_16MB.csv` before), through the Arduino core's `Preferences`. Uploading
   with `pio` or `flash.sh` writes the bootloader, partition table, boot_app0
   and firmware around it and leaves it alone, so settings survive a re-flash.
   They are lost by erasing the flash (`pio run -e stopwatch -t erase`), by
   writing a single merged image at 0x0 (`firmware.factory.bin`, or restoring
-  M5Stack's own firmware), or by changing the partition table.
+  M5Stack's own firmware), or by a partition table that moves nvs (update 69's keeps it in place).
 - The simulator needs SDL2 (`brew install sdl2` on macOS).
 - The ESP32 platform needs Python 3.10 to 3.14 and `git` on the PATH. The
   Python that macOS ships is 3.9, so `flash.sh` brings its own: it downloads

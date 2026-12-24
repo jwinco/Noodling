@@ -31,6 +31,7 @@
 
 namespace {
 constexpr uint32_t kFrameIntervalMs = 16;  // cap at roughly 60 fps
+constexpr uint32_t kCalmFrameIntervalMs = 33;  // update 69: calm screens, about 30 fps
 
 // Sound is captured at the rate the watch's audio codec is set up for. It
 // gives patterns frequencies up to 8 kHz.
@@ -90,7 +91,7 @@ enum SettingItem {
   // Safety
   kItHelp, kItFall, kItLost, kItLock, kItAuto, kItWater,
   // Battery and power
-  kItBattery, kItSaver, kItFast, kItPort, kItTopOff, kItTurnOff,
+  kItPartyNight, kItBattery, kItSaver, kItCalm, kItFast, kItPort, kItTopOff, kItTurnOff,
   // Connections
   kItBluetooth, kItWifi,
   // Gizmoth
@@ -128,12 +129,12 @@ constexpr SettingsPage kPages[kPageCount] = {
       kItBell,
 #endif
       kItEars, kItBuzz, kItEnd}},
-    {"Crew", "Silent, sync, cues, DJ booth", 0.45f,
-     {kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear, kItEnd}},
+    {"Crew", "Party night, silent, sync, cues", 0.45f,
+     {kItPartyNight, kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear, kItEnd}},
     {"Safety", "Help, falls, lost, lock, water", 0.02f,
      {kItHelp, kItFall, kItLost, kItLock, kItAuto, kItWater, kItEnd}},
     {"Battery and power", "Saver, fast charge, sleep, off", 0.33f,
-     {kItBattery, kItSaver, kItFast, kItPort, kItTopOff, kItTurnOff, kItEnd}},
+     {kItBattery, kItSaver, kItCalm, kItFast, kItPort, kItTopOff, kItTurnOff, kItEnd}},
     {"Connections", "Bluetooth, Wi-Fi", 0.60f, {kItBluetooth, kItWifi, kItEnd}},
     {"Gizmoth", "Its stage, fill up, a new egg", 0.82f, {kItPetStage, kItPetFill, kItPetEgg, kItEnd}},
     {"Extras", "Surprises, flashlight, dares", 0.16f,
@@ -748,6 +749,12 @@ void App::fillSettings() {
         menu_.setItem(row, "Battery", text, 0.33f);
         break;
       case kItSaver: menu_.setItem(row, "Battery saver", onOff(info.batterySaver, "On - dims below 20%"), 0.36f); break;
+      case kItPartyNight:  // update 69
+        menu_.setItem(row, "Party night", onOff(info.partyNight, "On - alerts, buzz, saver, auto-lock"), 0.90f);
+        break;
+      case kItCalm:  // update 69
+        menu_.setItem(row, "Calm screens", onOff(info.calmScreens, "On - slower, saves battery"), 0.40f);
+        break;
       case kItFast:
         menu_.setItem(row, "Fast charge",
                       info.fastCharging ? "On - fast charging now"
@@ -969,6 +976,11 @@ void App::menuPicked(int row) {
       case kItWater: party_.setFeature(Party::Feature::WaterReminder, !info.waterReminder); break;
       // Battery and power
       case kItSaver: party_.setBatterySaver(!info.batterySaver); break;
+      case kItPartyNight:
+        party_.setPartyNight(!info.partyNight);
+        if (info.partyNight) buzz::play(fx::Buzz::Twice);  // now on: a buzz to feel
+        break;
+      case kItCalm: party_.setFeature(Party::Feature::CalmScreens, !info.calmScreens); break;
       case kItFast: party_.setFeature(Party::Feature::FastCharge, !info.fastCharge); break;
       case kItPort: party_.setFeature(Party::Feature::PortPower, !info.portPower); break;
       case kItTopOff: party_.setFeature(Party::Feature::TopButtonsSleep, !info.topButtonsSleep); break;
@@ -1660,6 +1672,13 @@ void App::update() {
       if (!lost) drawSwarmCue();
       if (!lost) drawNewYear();
       party_.drawAlerts(canvas_);
+      // Update 69: a calm screen with nothing over it and no finger on it is
+      // drawn 30 times a second, if Calm screens is on (battery).
+      {
+        const PartyInfo& pi = party_.info();
+        calmFrame_ = !lost && pi.calmScreens && pattern_->isCalm() && !touch.down && pi.cue == 0 &&
+                     pi.newYearCount < 0 && pi.newYearCheer <= 0.0f;
+      }
 #endif
       break;
     }
@@ -1682,7 +1701,9 @@ void App::update() {
   const uint32_t spent = platform::millis() - now;
   fx::noteSlow(fx::Slow::Frame, spent);  // update 67 (from the Kids Puck): the Speed check
   logSpeed(now, spent);
-  platform::delay(spent < kFrameIntervalMs ? kFrameIntervalMs - spent : 1);
+  const uint32_t interval = calmFrame_ ? kCalmFrameIntervalMs : kFrameIntervalMs;
+  calmFrame_ = false;
+  platform::delay(spent < interval ? interval - spent : 1);
 }
 
 #ifndef TOTEM_VISUALIZERS_ONLY

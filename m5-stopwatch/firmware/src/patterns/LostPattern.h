@@ -15,6 +15,7 @@ struct PartyInfo;
 class LostPattern : public Pattern {
  public:
   const char* name() const override { return "If Lost"; }
+  bool isCalm() const override { return true; }  // update 69: 30 frames a second
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 
  private:

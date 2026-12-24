@@ -449,9 +449,9 @@ saved as and the phone commands didn't change.
 | Brightness | Opens the brightness screen |
 | Screen | Theme, Background, Colours (Molly's edition), Clock, Name on clock, Start with, Show in menu |
 | Sound and beat | Beat sensitivity, Deep bass mic, Keep time, Pet sounds, Meditation bell (Molly's edition), Ear warnings, Buzz for alerts |
-| Crew | Silent, Crew sync, Crew messages, Swarm cues, Follow the leader, DJ booth, Rampage cues (Seasonal cues in TAP), New Year countdown |
+| Crew | Party night, Silent, Crew sync, Crew messages, Swarm cues, Follow the leader, DJ booth, Rampage cues (Seasonal cues in TAP), New Year countdown |
 | Safety | Help button, Fall alert, Lost screen, Lost lock, Party mode auto-lock, Water reminder |
-| Battery and power | Battery, Battery saver, Fast charge, Port power, Top buttons sleep, Turn off |
+| Battery and power | Battery, Battery saver, Calm screens, Fast charge, Port power, Top buttons sleep, Turn off |
 | Connections | Bluetooth, Wi-Fi |
 | Gizmoth | Stage, Fill up, New egg |
 | Extras | Easter eggs, Flashlight shortcut, Mistletoe, Spicy dares |
@@ -471,6 +471,8 @@ The rows that aren't on/off switches:
 | Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
 | Battery | How full, and whether it's charging (also always in the top row). Since update 53 it times each run: "2h 40m off charger" while running, and while charging how long the last full run lasted. A run that started before the watch was turned on shows as "on for". |
 | **Puck log** (Watch log in TAP; called Watch log until update 68) | Update 65 (from the Kids Puck's update 29): what the watch has done since it started (apps opened, alerts, slow frames, free memory every 20 s), newest first, and on a tap the last crash it saved: after a crash or freeze the start screen says "Saved: Settings, System checks, Watch log". Drag to scroll. The phone page's Watch log card shows it and downloads it as a file to send. Update 67 (Kids Puck update 31): a third page, **Speed check** (the slowest frames, drawing, sounds, speaker and mic since the start; its own row in System checks, phone `speed`), the log kept in two memories, and Copy on the phone page. [Preview](previews/totem-os/134-watch-log.gif) |
+| **Party night** | Update 69: one switch for a night out (Settings, Crew, off to start). Silent off; fall alert, crew messages, Buzz for alerts, battery saver and party mode auto-lock on. Off puts each back as it was. |
+| **Calm screens** | Update 69 (Settings, Battery and power, on): the Clock and other still screens draw 30 times a second instead of 60, to save battery. |
 | **Buzz for alerts** | Update 65 (the owner asked): the watch vibrates for messages and alerts. Two buzzes for a message, a meet-up or any pop-up; a long one for a fall, the hot potato or someone looking for the crew; three for a timer, a SHOUT or a call for help. Silent stops them, except a call for help. Off here stops them all. Untested on a watch: tell us if it is too strong or too weak. |
 | **Touch check** | Update 56 (from the Kids Puck): tap five dots as they appear and the watch works out how far off its touch is and fixes it, says which dot was furthest off, then shows four bubbles where Gizmoth's buttons are to try it, with again and undo. The phone command `touchreset` undoes it. Since update 61 every watch starts with a built-in fix, the average of two of the owner's watches, and "undo" goes back to that. [Preview](previews/totem-os/132-touch-check.gif) |
 | About | Party Puck, on Justin Belcher's Stopwatch |
@@ -508,6 +510,8 @@ are remembered when the watch turns off.
 | Ear warnings (Sound and beat) | No "earplugs?" warnings. Off to start; since update 56 it can be turned on here without the phone page (set for 98, which matched a phone) |
 | Water reminder (Safety) | No hourly nudge from Tally to drink water |
 | Battery saver (Battery and power) | The screen no longer dims below 20% battery |
+| Calm screens (Battery and power) | Still screens draw 60 times a second again (update 69) |
+| Party night (Crew) | Off to start; on sets the night's alerts and safety switches, off puts them back (update 69) |
 | Fast charge (Battery and power) | Off to start (update 58). On, the watch charges at 425 mA (normal is 185 mA) while plugged in and under 80%, and dims its screen meanwhile to stay cool; Settings, Battery says "fast charging". A quick top-up before a night out; leave it off for everyday charging |
 | Flashlight shortcut (Extras) | Holding A on the clock opens the menu instead of the Flashlight |
 | Lost lock (Safety) | Lost mode no longer locks the watch, even with an unlock code set |

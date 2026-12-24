@@ -3,6 +3,16 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-24 (update 69)
+- A check of everything first: every show in all four simulators (430
+  runs, 150 frames each) with no crash, no missing picture and no warning
+  in any log; the phone page's 30 commands all known to the Puck.
+- Drawing the next frame while the last is sent was left out: many shows
+  fade the last frame into the next on the same canvas, which two canvases
+  taking turns would break. Redrawing only changed parts likewise (alerts,
+  cues and the DJ overlay draw over the show). Measure with the Speed
+  check on a real Puck before trying either.
+
 ## 2026-12-24 (update 68)
 - Swapping words in HTML is safe only outside tags, style and script:
   `class="watch"` is a picture style in the guide. Checked with a

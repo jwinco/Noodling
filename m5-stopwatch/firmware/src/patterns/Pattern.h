@@ -108,6 +108,11 @@ class Pattern {
   // shows). For every other show App draws them on top (DjOverlay).
   virtual bool obeysDj() const { return false; }
 
+  // Update 69: a calm screen (the Clock, Breathe, Holly...) is drawn 30
+  // times a second instead of 60 when Settings, Battery and power, Calm
+  // screens is on, to save battery. Nothing on it moves fast enough to show.
+  virtual bool isCalm() const { return false; }
+
   // Called each time the pattern becomes active. Reset animation state here.
   virtual void begin(int width, int height) {
     (void)width;

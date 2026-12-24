@@ -17,6 +17,7 @@ class HollyPattern : public Pattern {
  public:
   static constexpr int kTable = 256;
   const char* name() const override { return "Holly"; }
+  bool isCalm() const override { return true; }  // update 69: 30 frames a second
   bool usesMotion() const override { return true; }
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
@@ -34,6 +35,7 @@ class CandlePattern : public Pattern {
  public:
   CandlePattern();
   const char* name() const override { return "Candle"; }
+  bool isCalm() const override { return true; }  // update 69: 30 frames a second
   bool usesMotion() const override { return true; }
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
