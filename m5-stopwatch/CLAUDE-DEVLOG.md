@@ -9,6 +9,9 @@ Discoveries and lessons, newest first. The full list of changes is
 - The Kids Puck's watchdog freeze came from a background task at priority
   1 that never blocked. Ours (`runJobs`, Tumble) waits on a semaphore, so
   it lets the idle task run; nothing to change.
+- Taking an update off page 2 can break TAP's guide: `tap-guide.js` swaps
+  some pictures for TAP's and stops if one is missing (update 62's
+  seasonal.png). Check the PDF's time after making it, not only its pages.
 - The simulator showed the start choice working: with "lastApp" 135 it
   opens the Nutcracker, and with `STOPWATCH_CRASH` set it opens the Clock.
 

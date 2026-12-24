@@ -181,7 +181,7 @@ const { chromium } = require('playwright');
     worn.nextElementSibling.textContent = 'From the side';
 
     // TAP's own pictures: its home menu, 14:14 sign and fall alert, and the TAP phone remote.
-    for (const name of ['home', 'egg1414', 'fell', 'seasonal']) {
+    for (const name of ['home', 'egg1414', 'fell']) {
       const img = document.querySelector('img[src="img/' + name + '.png"]');
       if (!img) throw new Error('TAP guide: no picture img/' + name + '.png');
       img.setAttribute('src', 'img/tap/' + name + '.png');
