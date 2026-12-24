@@ -133,9 +133,9 @@ The full notes are in `kids-puck/CLAUDE.md` (a section per update) and
 | 25 | Both pucks' touch fixes averaged in, first real battery numbers, phone page fills every card on connect. |
 | 26 | Rug and box reveals, "name your pet?" question, sounds made on the second core, Speed check. |
 | 27 | Bedtime routine, clock pages, turns itself off when unused, good morning scene, code on the clock, faster Valentine's. |
-| 28 to 38 | In the table below. |
+| 28 to 39 | In the table below. |
 
-## Everything the Kids Puck did in updates 28 to 38 (for reference)
+## Everything the Kids Puck did in updates 28 to 39 (for reference)
 
 Kids Puck updates 28 to 31 are on `main` (published 23 December 2026);
 32 and 33 are on the work branch until the owner says publish. Each has a
@@ -165,6 +165,7 @@ full section in `kids-puck/CLAUDE.md` and an entry in
 | 36 | **Quick button presses never lost**: A and B checked every 5 ms by a timer with a small debounce, every press counted, a press that came and went between two frames reported for one frame (before, the buttons were read once a frame, so a quick double press on a slow screen was missed) | `watchPresses`, `buttonNow` in `platform_device.cpp`; `fx/presslatch.h` (tested) | **Yes**, if double presses or quick clicks are ever missed on slow shows. Also: a double press of A goes back a level in menus (`aPending_` in `App.cpp`'s Menu case). The child's own Settings page with the code only for Grown-ups is a kids' thing. |
 | 37 | **Bedtime in each pet's pictures, Lady's new poses**: four new bedtime sheets (bath, toothbrush, towel, story, yawn, asleep) and four more stylized Lady sheets cut by one tool; each sheet scaled so its plain sit is as tall as the pet's own sitting picture, so every pose comes out the same size; a towel step and a book moment added; a one-frame glitch at the story's start fixed (the step was advanced twice in one frame) | `tools/pet_sprites.py` (`cell_box` finds each drawing in a 3 x 2 sheet, even past its cell; `bed_config`), `src/patterns/bed/BedSprites.*`, `routinePose`/`drawBedPose` in `RoutinePaint.inc`, `ladySprite` in `LadyPaint.inc` | Only the idea: scaling every pose sheet by its sitting picture keeps a pet's size steady (useful for Gizmoth's props or any picture sheet). The pictures are the kids' pets, so no. |
 | 38 | **Clock pages over a picture background drew over the last frame** (they skip filling the screen when a picture is chosen, but App drew the picture only behind the Clock); the clock hid the name and battery until the time was set; the log says once per start whether the clock chip kept the time | `App.cpp` (`drawBackdrop` for 110, 111), `ClockPattern.cpp` (`drawWhoAndBattery`), `clockNow` in `platform_device_party.cpp` | **Check**: any Party Puck screen that skips `fillScreen` when `theme.painted` needs App to draw the background behind it, or it shows leftovers. The clock-chip log line is worth having. |
+| 39 | **The radio in the Puck log**: radio on/off/would not start, the first packet heard and its strength, friend close or gone, and once a minute sent/heard counts, signal, and send refusals, dropped and unreadable packets and the channel when any is off | `Party::logRadio`, `platform::crewStats` (counts in `platform_device_party.cpp`) | **Worth copying** for the crew radio: when two pucks don't see each other, one log from each says whether it's sending, receiving or distance. Keep it to one line a minute; the trail holds 24. |
 
 ## Running diagnostics (the owner wants this on the Party Puck too)
 

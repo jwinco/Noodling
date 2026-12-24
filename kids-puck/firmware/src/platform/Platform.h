@@ -208,6 +208,9 @@ void crewSend(const uint8_t* data, size_t size);
 // One message heard since the last call, oldest first: copies up to `size`
 // bytes into `data` and returns how many, or 0 if none is waiting.
 size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi);
+// Update 39, for the Puck log: sends the radio refused and packets dropped
+// (the queue was full) since the start, and the channel it is on.
+void crewStats(uint32_t* sendErrors, uint32_t* dropped, int* channel);
 
 // The phone page: a Bluetooth link that carries lines of text both ways (see
 // fx/command.h). It advertises as `deviceName` from phoneStart() on.

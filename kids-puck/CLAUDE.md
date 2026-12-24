@@ -1018,6 +1018,22 @@ were already right. `previews/clock/update-35-oclock-over-the-hands.png`.
 - Simulator `STOPWATCH_NO_TIME=1`: no time until the phone sends one.
   `previews/clock/update-38-*`.
 
+## Update 39: the pets' radio in the Puck log
+
+The owner's two pucks didn't find each other for a visit (one was on
+update 34). `Party` now trails: "radio on" / "radio would not start" /
+"radio off: sent N, heard N" (`runCrew`), "pet radio: heard a friend
+<dBm>" (first pet packet), "pet radio: friend close|gone"
+(`friendHere()` changes), and once a minute (first 10 s after it starts)
+`logRadio`: "radio tx<sent> rx<heard> <rssi>dB close|offpet|far|none",
+or with `e` send refusals, `d` packets dropped from the full queue, `b`
+packets neither crew nor pet, `c` channel when any is odd
+(`platform::crewStats`, new; channel should be 1). One line a minute so
+the 24-line trail isn't flooded. Simulator `STOPWATCH_TRAIL_ECHO=1`
+prints each trail line. Read both pucks' logs together: tx with no rx on
+both means nothing arrives; rx with "far" means the distance numbers
+(-72 in, -80 out) are too strict for real pucks.
+
 ## It's a puck, not a watch (the owner, 23 December 2026)
 
 "It's called a puck for my project not watch." In anything people read
@@ -1109,5 +1125,6 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-24 | Update 34: Kind Words, 52 lines with pictures and the owner's voice (~850 KB) | 26.2% | 43.6% |
 | 2026-12-24 | Update 35: the clock's words over the hands ("O'Clock" clear) | 26.2% | 43.6% |
 | 2026-12-24 | Update 36: the child's own Settings page, Grown-ups behind the code, A twice goes back everywhere, buttons watched every 5 ms | 26.2% | 43.6% |
+| 2026-12-24 | Update 39: the pets' radio in the Puck log | 26.2% | 54.8% |
 | 2026-12-24 | Update 38: name and battery before the time is set, clock pages over a picture, clock chip in the log | 26.2% | 54.8% |
 | 2026-12-24 | Update 37: bedtime in each pet's own pictures (24, ~0.9 MB), Lady's 23 new poses (~0.7 MB) | 26.2% | 54.8% |

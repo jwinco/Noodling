@@ -607,6 +607,9 @@ void trail(const char* format, ...) {
   std::vsnprintf(text, sizeof(text), format, args);
   va_end(args);
   fx::trailAdd(simTrail, millis(), text);
+  // Update 39: STOPWATCH_TRAIL_ECHO=1 prints each Puck log line as it is added.
+  static const bool echo = std::getenv("STOPWATCH_TRAIL_ECHO") != nullptr;
+  if (echo) std::printf("trail %.1f %s\n", millis() / 1000.0, text);
 }
 
 const char* lastTrail() {

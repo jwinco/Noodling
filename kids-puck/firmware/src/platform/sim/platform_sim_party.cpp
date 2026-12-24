@@ -258,6 +258,8 @@ std::string pretendFlight(const char* callSign) {
 
 namespace platform {
 
+void crewStats(uint32_t* sendErrors, uint32_t* dropped, int* channel) { *sendErrors = 0, *dropped = 0, *channel = 1; }
+
 bool crewStart() {
   crewOn = true;
   return true;

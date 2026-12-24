@@ -157,6 +157,11 @@ class Party {
   fx::ShakeMeter petShake_;   // a bump or shake, on the pet screen
   bool petShook_ = false;
   float petSendIn_ = 0.0f;
+  // Update 39: the pets' radio, for the Puck log once a minute while it is on.
+  uint32_t petTx_ = 0, petRx_ = 0, badRx_ = 0;
+  float radioLogIn_ = 0.0f;
+  bool friendSeen_ = false, friendHereLogged_ = false;
+  void logRadio(float dt);
   bool crewRadio_ = false;
   bool radiosAllowed_ = false;
   bool phoneStarted_ = false;

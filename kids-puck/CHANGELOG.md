@@ -4,6 +4,14 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 39 - 24 December 2026: the pets' radio in the Puck log
+
+From the owner: the two pucks "weren't seeing each other ... to have the pets play. Would it be on the error log?" It wasn't, so now it is.
+
+### New
+
+- The Puck log now records the pets' radio: when it turns on and off (and if it won't start), the first time the other puck is heard and how strong it was, when the friend comes close or goes away, and once a minute how many messages were sent and heard, the signal strength and whether the friend is close, far or not on the pet screen. If anything odd happens (the radio refusing to send, messages dropped or unreadable, the wrong channel), that line shows those counts too.
+
 ## Update 38 - 24 December 2026: the clock without the time, clean clock pages
 
 From the owner, with photos: "Battery and name won't show if time isn't set, lost the time (I think battery died), when scrolling through the time and calendar the menus later and get messed up."

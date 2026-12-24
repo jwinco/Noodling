@@ -926,10 +926,13 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
   if (wanted && !crewRadio_) {
     crewRadio_ = platform::crewStart();
     platform::logf(crewRadio_ ? "crew radio on" : "crew radio would not start");
+    platform::trail(crewRadio_ ? "radio on" : "radio would not start");
+    radioLogIn_ = 10.0f;  // the first count soon after it starts
   } else if (!wanted && crewRadio_) {
     platform::crewStop();
     crewRadio_ = false;
     platform::logf("crew radio off");
+    platform::trail("radio off: sent %u, heard %u", static_cast<unsigned>(petTx_), static_cast<unsigned>(petRx_));
   }
   crew_.update(dt);
   if (!crewRadio_) return;
@@ -945,8 +948,16 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
       crew_.hear(from, rssi, message);
     } else if (fx::decodePet(data, n, &pet)) {
       pets_.hear(from, rssi, pet);
+      ++petRx_;
+      if (!friendSeen_) {
+        friendSeen_ = true;
+        platform::trail("pet radio: heard a friend %d dBm", rssi);
+      }
+    } else {
+      ++badRx_;  // a packet this puck can't read (another version?)
     }
   }
+  logRadio(dt);
   // The pet beacon: a few times a second while the pet screen shows or a
   // visit is on, and at once when something changes.
   petSendIn_ -= dt;
@@ -958,6 +969,7 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
     const fx::PetBeacon b = pets_.beacon(info_.kidName, pets_.me.stage, pets_.me.hue, pets_.me.asleep, pets_.me.kind);
     const size_t n = fx::encodePet(b, data, sizeof(data));
     platform::crewSend(data, n);
+    ++petTx_;
   }
   crewSendIn_ -= dt;
   if (crewSendIn_ <= 0.0f) {
@@ -968,6 +980,34 @@ void Party::runCrew(float dt, bool wanted, const char* name) {
     }
     const size_t n = fx::encodeCrew(crew_.message(name), data, sizeof(data));
     platform::crewSend(data, n);
+  }
+}
+
+// Update 39 (the owner: the pucks "weren't seeing each other ... to have the
+// pets play. Would it be on the error log?"): what the pets' radio did, in
+// the Puck log, so one log from each puck shows whether the radio started,
+// whether anything arrived, and how strong it was.
+void Party::logRadio(float dt) {
+  const bool here = pets_.friendHere();
+  if (here != friendHereLogged_) {
+    friendHereLogged_ = here;
+    platform::trail(here ? "pet radio: friend close" : "pet radio: friend gone");
+  }
+  radioLogIn_ -= dt;
+  if (radioLogIn_ > 0.0f) return;
+  radioLogIn_ = 60.0f;  // once a minute: the log keeps only 24 lines
+  uint32_t errors = 0, dropped = 0;
+  int channel = 0;
+  platform::crewStats(&errors, &dropped, &channel);
+  const fx::PetLink::Friend& f = pets_.friendWatch();
+  const char* where = !f.known ? "none" : (f.close ? (f.last.onPet ? "close" : "offpet") : "far");
+  if (errors == 0 && dropped == 0 && badRx_ == 0 && channel == 1) {
+    platform::trail("radio tx%u rx%u %ddB %s", static_cast<unsigned>(petTx_), static_cast<unsigned>(petRx_),
+                    f.known ? static_cast<int>(f.rssi) : 0, where);
+  } else {  // something odd: the counts that say what
+    platform::trail("radio tx%u rx%u e%u d%u b%u c%d %s", static_cast<unsigned>(petTx_), static_cast<unsigned>(petRx_),
+                    static_cast<unsigned>(errors), static_cast<unsigned>(dropped), static_cast<unsigned>(badRx_), channel,
+                    where);
   }
 }
 

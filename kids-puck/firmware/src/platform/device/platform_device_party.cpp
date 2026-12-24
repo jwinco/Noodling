@@ -90,6 +90,7 @@ struct Packet {
 constexpr int kPackets = 16;
 Packet packets[kPackets];
 int packetHead = 0, packetCount = 0;
+uint32_t sendErrors = 0, droppedPackets = 0;  // update 39: for the Puck log
 portMUX_TYPE packetLock = portMUX_INITIALIZER_UNLOCKED;
 const uint8_t kBroadcast[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 uint32_t lastChannelCheck = 0;
@@ -107,6 +108,7 @@ void onCrewPacket(const esp_now_recv_info_t* info, const uint8_t* data, int leng
     ++packetCount;
   } else {
     packetHead = (packetHead + 1) % kPackets;  // the oldest makes way
+    ++droppedPackets;
   }
   portEXIT_CRITICAL(&packetLock);
 }
@@ -228,7 +230,14 @@ void crewSend(const uint8_t* data, size_t size) {
     keepListening();
     keepCrewChannel();
   }
-  esp_now_send(kBroadcast, data, size);
+  if (esp_now_send(kBroadcast, data, size) != ESP_OK) ++sendErrors;
+}
+
+void crewStats(uint32_t* errors, uint32_t* dropped, int* channel) {
+  *errors = sendErrors, *dropped = droppedPackets;
+  uint8_t primary = 0;
+  wifi_second_chan_t second;
+  *channel = crewOn && esp_wifi_get_channel(&primary, &second) == ESP_OK ? primary : 0;
 }
 
 size_t crewReceive(uint8_t* data, size_t size, uint8_t from[6], int* rssi) {
