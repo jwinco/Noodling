@@ -531,7 +531,9 @@ size_t crewPatternId(size_t local) {
                                         12, 27, 27, 2, 10, 14, 9, 12, 27, 1, 53, 5, 14, 76, 76, 12, 22, 43, 36, 2, 36, 76};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
-  return i < sizeof(kShared) ? kShared[i] : local;
+  // Update 68: a new show with no row yet goes out as the Clock (36), never
+  // as its own number, which means something else on other editions.
+  return i < sizeof(kShared) ? kShared[i] : 36;
 }
 
 #ifdef TOTEM_MOLLY

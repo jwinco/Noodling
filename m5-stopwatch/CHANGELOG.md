@@ -51,6 +51,10 @@ Puck stays a Puck for adults: take only what helps it, not kids' things.
   settings, name, crew and Gizmoth.
 - The install pages, the website's home page and the computer-only notice
   said watch: they say Puck now (TAP's still say watch).
+- A safety net for the crew radio, from a check of everything the same
+  day: a show added later without its crew number goes out as the Clock,
+  never as its own number (which means another show on other Pucks). Every
+  show has its number today, so nothing changes on the radio.
 
 ---
 
