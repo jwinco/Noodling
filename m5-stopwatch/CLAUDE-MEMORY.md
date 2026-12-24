@@ -56,6 +56,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-23 | 66 Nutcracker Badge (Molly 29.8% (97,524 B) / 70.4% (4,612,799 B), TAP 26.2% (85,780 B) / 60.0% (3,929,327 B)) | 26.3% (86,020 B) | 67.5% (4,424,167 B) | 12.0% (39,428 B) | 20.3% (1,329,287 B) |
 | 2026-12-24 | 67 Start with the last app, Speed check, watch log in two memories (+1,060 B static RAM: the second trail copy in .noinit, as on the Kids Puck; Molly 30.1% (98,584 B) / 70.4% (4,614,131 B), TAP 26.5% (86,840 B) / 60.0% (3,930,495 B)) | 26.6% (87,080 B) | 67.5% (4,425,331 B) | 12.4% (40,480 B) | 20.3% (1,329,451 B) |
 | 2026-12-24 | 68 It's a Puck, checks card (Molly 30.1% (98,584 B) / 70.4% (4,614,083 B), TAP 26.5% (86,840 B) / 60.0% (3,930,479 B)) | 26.6% (87,080 B) | 67.5% (4,425,283 B) | 12.4% (40,480 B) | 20.3% (1,329,451 B) |
+| 2026-12-24 | 69 Bigger program area (flash now of 14,548,992 B, was 6,553,600), Calm screens, Party night (Molly 30.1% (98,584 B) / 31.7% (4,615,375 B), TAP 26.5% (86,840 B) / 27.0% (3,931,511 B)) | 26.6% (87,080 B) | 30.4% (4,426,495 B) | 12.4% (40,480 B) | 9.1% (1,329,555 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

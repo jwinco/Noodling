@@ -21,6 +21,7 @@
 class ClockPattern : public Pattern {
  public:
   const char* name() const override { return "Clock"; }
+  bool isCalm() const override { return true; }  // update 69: 30 frames a second
   bool usesMotion() const override { return true; }
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;

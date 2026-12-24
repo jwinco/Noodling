@@ -20,6 +20,7 @@
 class WatchLogPattern : public Pattern {
  public:
   const char* name() const override { return PUCK_CAP " log"; }
+  bool isCalm() const override { return true; }  // update 69: 30 frames a second
   void begin(int width, int height) override;
   void render(M5Canvas& canvas, const FrameInfo& frame) override;
 

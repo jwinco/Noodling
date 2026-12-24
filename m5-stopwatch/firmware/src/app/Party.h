@@ -119,6 +119,10 @@ class Party {
   void setFallAlert(bool on);
   void setCrewAlerts(bool on);
   void setBatterySaver(bool on);
+  // Update 69: Party night, one switch for a night out: Silent off, fall
+  // alert, crew alerts, buzz, battery saver and party mode auto-lock on.
+  // Turning it off puts back what each was before.
+  void setPartyNight(bool on);
   // Settings, Beat: sensitivity 1 to 5 (3 is normal), deep bass mic, keep time.
   void setBeatSensitivity(int level);
   void setDeepBass(bool on);
@@ -127,7 +131,7 @@ class Party {
   enum class Feature {
     SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
     RampageCues, Mistletoe, SpicyDares, NewYear, PetSounds, MeditationBell, PortPower,
-    DjBooth, NameOnClock, FastCharge, TopButtonsSleep, AlertBuzz
+    DjBooth, NameOnClock, FastCharge, TopButtonsSleep, AlertBuzz, CalmScreens
   };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }

@@ -144,6 +144,7 @@ class App {
   fx::Button buttonA_;
   fx::Button buttonB_;
   Screen screen_ = Screen::Pattern;
+  bool calmFrame_ = false;  // update 69: this frame was a calm screen (30 a second)
   BrightnessScreen brightness_;
   int savedBrightness_ = fx::kDefaultBrightnessPercent;  // as last saved
   int shownBrightness_ = -1;   // as the panel is set now; -1 before the first time

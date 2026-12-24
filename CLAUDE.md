@@ -16,8 +16,8 @@ index.
   `pio run -e stopwatch` and `pio run -e stopwatch-visualizers` in
   `m5-stopwatch/firmware/` and tell the owner the RAM and Flash percentages
   they print at the end, then add a line to the storage log below and a row
-  to `m5-stopwatch/CLAUDE-MEMORY.md`. Flash is the 6.5 MB app partition of
-  `default_16MB.csv`; the watch also has 8 MB of PSRAM, not counted there.
+  to `m5-stopwatch/CLAUDE-MEMORY.md`. Flash is the 13.9 MB app partition of
+  `firmware/partitions-puck.csv` (6.5 MB of `default_16MB.csv` up to update 68); the watch also has 8 MB of PSRAM, not counted there.
 - **Record every update** (the owner's rule, December 2026). With each
   change to the Party Puck, before committing:
   - Add an entry at the top of `m5-stopwatch/CHANGELOG.md`: the next update
@@ -584,6 +584,13 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   trail copy in `.noinit` RAM and `fx/wsin.h` for long sounds.
   Candle keeps its wax in a member cache, Holly's leaves are 2 x 2, art
   shows open with a fast arctangent (the owner found Candle slow to start).
+  **Update 69** (the owner: the queued ideas, all but "Gizmoth needs
+  you"): `firmware/partitions-puck.csv`, the Kids Puck's bigger program
+  area (nvs and otadata unchanged, so settings survive); Calm screens
+  (`Pattern::isCalm()`, 30 frames a second, "fCalm", Battery and power);
+  Party night (`Party::setPartyNight`, Crew page, puts the old values back
+  when turned off); a shorter guide page 2. Mark any new still screen
+  `isCalm()`.
 - **Update 55**: Devin's Fun Meter (131, Party), by the owner's friend
   Devin Throngard (github.com/deeveaux/Stopwatch, branch PartyPack),
   brought in as written; credit him with Justin. `src/patterns/partypack/`
@@ -811,3 +818,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-23 | Nutcracker Badge (update 66); visualizers 12.0% / 20.3%; Molly's edition 29.8% / 70.4%; TAP 26.2% / 60.0% | 26.3% | 67.5% |
 | 2026-12-24 | Start with the last app by default, Speed check, crash log in two memories, from the Kids Puck (update 67); visualizers 12.4% / 20.3%; Molly's edition 30.1% / 70.4%; TAP 26.5% / 60.0% | 26.6% | 67.5% |
 | 2026-12-24 | It's a Puck on every screen, phone page and guide (TAP: watch), Checking the Puck card (update 68); visualizers 12.4% / 20.3%; Molly's edition 30.1% / 70.4%; TAP 26.5% / 60.0% | 26.6% | 67.5% |
+| 2026-12-24 | Bigger program area (13.9 MB, settings kept), Calm screens, Party night, shorter guide page 2 (update 69); visualizers 12.4% / 9.1%; Molly's edition 30.1% / 31.7%; TAP 26.5% / 27.0% | 26.6% | 30.4% |

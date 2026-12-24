@@ -45,6 +45,9 @@ constexpr char kClock24Key[] = "clock24";
 constexpr char kFallKey[] = "fallOn";
 constexpr char kCrewAlertsKey[] = "crewAlr";
 constexpr char kSaverKey[] = "saver";
+// Party night (update 69): on or off, and what it changed, a bit each.
+constexpr char kPartyNightKey[] = "pNight";
+constexpr char kPartyNightPrevKey[] = "pnPrev";
 // Settings, Beat (update 39).
 constexpr const char* kBeatSensKey = "beatSens";
 constexpr const char* kDeepBassKey = "deepBass";
@@ -52,10 +55,10 @@ constexpr const char* kKeepTimeKey = "keepTime";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
                                         "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort", "fDJ", "fName", "fFast",
-                                        "fTopOff", "fBuzz"};
+                                        "fTopOff", "fBuzz", "fCalm"};
 // Party mode, the accessory port's power and fast charge start off.
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1};
-constexpr int kFeatureCount = 21;
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1};
+constexpr int kFeatureCount = 22;
 // The battery timer's save line (update 53), written only when a run starts or ends.
 constexpr char kBatteryRunKey[] = "battRun";
 static_assert(sizeof(kFeatureKeys) / sizeof(kFeatureKeys[0]) == kFeatureCount, "one key per feature");
@@ -118,6 +121,7 @@ void Party::begin(const char* name, uint16_t pattern) {
   info_.fallAlert = platform::loadSetting(kFallKey, 1) != 0;
   info_.crewAlerts = platform::loadSetting(kCrewAlertsKey, 1) != 0;
   info_.batterySaver = platform::loadSetting(kSaverKey, 1) != 0;
+  info_.partyNight = platform::loadSetting(kPartyNightKey, 0) != 0;
   applyBeat(platform::loadSetting(kBeatSensKey, fx::kBeatSensitivityNormal),
             platform::loadSetting(kDeepBassKey, 0) != 0, platform::loadSetting(kKeepTimeKey, 0) != 0);
   for (int f = 0; f < kFeatureCount; ++f) {
@@ -309,6 +313,7 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::NameOnClock: info_.nameOnClock = on; break;
     case Feature::FastCharge: info_.fastCharge = on; break;  // Party::update applies it
     case Feature::TopButtonsSleep: info_.topButtonsSleep = on; break;  // update 61, App reads it
+    case Feature::CalmScreens: info_.calmScreens = on; break;  // update 69, App reads it
     case Feature::AlertBuzz:  // update 65
       info_.alertBuzz = on;
       buzz::setOn(on);
@@ -360,6 +365,32 @@ void Party::setKeepTime(bool on) {
 void Party::setBatterySaver(bool on) {
   info_.batterySaver = on;
   platform::saveSetting(kSaverKey, on ? 1 : 0);
+}
+
+void Party::setPartyNight(bool on) {
+  if (on == info_.partyNight) return;
+  if (on) {
+    const int before = (info_.silent ? 1 : 0) | (info_.fallAlert ? 2 : 0) | (info_.crewAlerts ? 4 : 0) |
+                       (info_.alertBuzz ? 8 : 0) | (info_.batterySaver ? 16 : 0) | (info_.autoLock ? 32 : 0);
+    platform::saveSetting(kPartyNightPrevKey, before);
+    if (info_.silent) setSilent(false);
+    if (!info_.fallAlert) setFallAlert(true);
+    if (!info_.crewAlerts) setCrewAlerts(true);
+    if (!info_.alertBuzz) setFeature(Feature::AlertBuzz, true);
+    if (!info_.batterySaver) setBatterySaver(true);
+    if (!info_.autoLock) setFeature(Feature::AutoLock, true);  // locks only once a lock code is set
+  } else {
+    const int before = platform::loadSetting(kPartyNightPrevKey, 2 | 4 | 8 | 16);
+    if (info_.silent != ((before & 1) != 0)) setSilent((before & 1) != 0);
+    if (info_.fallAlert != ((before & 2) != 0)) setFallAlert((before & 2) != 0);
+    if (info_.crewAlerts != ((before & 4) != 0)) setCrewAlerts((before & 4) != 0);
+    if (info_.alertBuzz != ((before & 8) != 0)) setFeature(Feature::AlertBuzz, (before & 8) != 0);
+    if (info_.batterySaver != ((before & 16) != 0)) setBatterySaver((before & 16) != 0);
+    if (info_.autoLock != ((before & 32) != 0)) setFeature(Feature::AutoLock, (before & 32) != 0);
+  }
+  info_.partyNight = on;
+  platform::saveSetting(kPartyNightKey, on ? 1 : 0);
+  platform::logf("party night %s", on ? "on" : "off");
 }
 
 // "Name|phone|email|camp" into its four parts.

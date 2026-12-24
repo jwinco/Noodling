@@ -10,6 +10,19 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 69: bigger program area, Calm screens, Party night (24 December 2026)
+
+- `firmware/partitions-puck.csv` (the Kids Puck's update 30 layout): one
+  13.9 MB `app0`, 2 MB `spare`, `coredump` at 0xFF0000; `nvs` and
+  `otadata` unchanged, so settings survive an install without erasing.
+  Flash percentages from update 69 are of 14,548,992 bytes, not 6,553,600.
+- `Pattern::isCalm()`: true for the Clock, Breathe, both Meditates, the
+  Flashlight, If Lost, the Puck log, Holly and Candle. With Calm screens
+  on ("fCalm", feature 22, on) App waits 33 ms a frame on them unless a
+  finger is down, a cue or the New Year pop-up shows.
+- `Party::setPartyNight` ("pNight", what it changed in "pnPrev" as bits:
+  silent 1, fall 2, crew alerts 4, buzz 8, saver 16, auto-lock 32).
+
 ## Update 68: it's a Puck, checks card (24 December 2026)
 
 - On-screen words use `PUCK_WORD`, `PUCK_WORDS`, `PUCK_CAP` and

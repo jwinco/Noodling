@@ -2,24 +2,21 @@
 
 Ideas from the owner, December 2026, not started yet.
 
-## Smoother and faster (24 December 2026, not built yet)
+## Smoother and faster (24 December 2026)
 From the list the owner was given after update 66. Done since: the Speed
-check (update 67) and the Kids Puck's watchdog check (nothing needed).
-Measure with the Speed check on a real Puck before building these:
+check (update 67), the Kids Puck's watchdog check (nothing needed), and in
+update 69 the bigger program area, Calm screens, Party night and the
+slimmer page 2. Still open ("Gizmoth needs you" waits, the owner's
+choice; the first two need a Puck to measure first):
 - Draw the next frame while the screen is still being sent (a second
-  canvas and a DMA push in `platform::present`).
+  canvas and a DMA push in `platform::present`). Many shows fade their last
+  frame on the canvas, so it needs a copy or a per-show opt-in.
 - Redraw only what changed, for calm screens; the Nutcracker first (C-051).
   Needs a way to know when alerts or the DJ overlay drew over the last
   frame.
-- A lower frame rate for calm screens (the Clock, Holiday, Breathe) to
-  save battery.
-- The bigger program area from the Kids Puck's update 30: needs the
-  owner's OK, as it erases every Puck's settings once and changes the
-  live installer.
-- A slimmer page 2 in the guide (a short list per update).
-- More 3D-rendered pictures, made the Nutcracker's way.
-- "Gizmoth needs you" pop-up (with a switch).
-- A party night switch (one tap for the night's settings).
+- More 3D-rendered pictures, made the Nutcracker's way: the owner picks
+  what (nothing chosen yet).
+- "Gizmoth needs you" pop-up (with a switch): waiting, the owner's choice.
 
 ## Contacts and favourites
 - Today the crew is whoever is in radio range with the same crew code;

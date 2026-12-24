@@ -15,6 +15,42 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 69 - 24 December 2026: more room, longer battery, Party night
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-69/Party-Puck-Guide.pdf)
+
+From the owner: "work on queued stuff - everything except gizmoth needs
+you pop up" (the ideas list saved the same day).
+
+**New**
+- **Party night** (Settings, Crew, first row; off to start): one switch
+  for a night out. It turns Silent off and the fall alert, crew messages,
+  Buzz for alerts, the battery saver and party mode auto-lock on (the
+  auto-lock still needs a lock code to lock). Turning it off puts each one
+  back as it was before. Untested on a Puck.
+- **Calm screens** (Settings, Battery and power; on to start): the Clock,
+  Breathe, Meditate, the Flashlight, If Lost, the Puck log, Holly and
+  Candle draw 30 times a second instead of 60 when nothing pops up over
+  them and no finger is on the screen, to save battery. Nothing on them
+  moves fast enough to show the difference. Off puts them back to 60.
+  How much battery it saves is unmeasured.
+
+**Changed**
+- **Much more room** (the Kids Puck's update 30 layout, which has worked
+  on its pucks): the Puck's 16 MB of storage had two 6.25 MB program areas
+  (the second only for updates over the air, never used) and an unused
+  3.4 MB file area. Now there is one 13.9 MB program area plus 2 MB kept
+  free for later. The B14 build uses 30.4% of it (it was 67.5% of the old
+  one). The saved settings, name, Gizmoth and lock code stay where they
+  were, so installing with **Erase device** unticked keeps them.
+- The guide's page 2 is shorter: a few lines per update.
+
+**Fixed**
+- Nothing new; the check of everything (all 430 simulator runs, tests,
+  links) found no faults.
+
+---
+
 ## Update 68 - 24 December 2026: it's a Puck, and a checks card
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-68/Party-Puck-Guide.pdf)
