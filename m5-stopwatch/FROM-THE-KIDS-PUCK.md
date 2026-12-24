@@ -71,6 +71,18 @@ FETCH_HEAD:<path>`):
 - **Party Puck update 61** (on `main`) already took table items 1, 2 and 3
   below: the built-in touch fix, top buttons to sleep and "Last restart".
   Skip them.
+- **Party Puck update 65** (on `main`) took Kids Puck update 29: the Watch
+  log, the phone's Show, Download and Forget, `STOPWATCH_CRASH`, the sleep
+  fix, and buzzes. **Still to take from the Kids Puck**, all in the
+  sections below: the second trail copy in ordinary memory (`ramTrail`,
+  update 31, because the first real report had an empty trail); the
+  background task at idle priority and `wsin()` (update 31, the watchdog
+  crash: needed as soon as anything is made in the background); the Speed
+  page in the log and the Speed check row (31); the phone's **Copy**
+  button and `freshLog` (Download and Copy read a fresh log and speed
+  check first) (31); the "Checking the puck" card (33); the `needs` table
+  that explains "unknown command" from an older update (20, 31); a
+  `coredump` partition check.
 - **Kids Puck update 28: Settings grouped by topic**, the same idea as the
   layout below, already built and working in the Kids Puck simulator.
   **Copy its structure** rather than designing one: `SettingItem`,
