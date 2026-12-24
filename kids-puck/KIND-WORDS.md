@@ -142,3 +142,18 @@ looks. Mostly my own words, so nothing is borrowed from books or films
    the morning wake-up with the pet, or at bedtime after the story.
 3. Anything to add, change, or take out? Lines in your family's own
    words are the best ones.
+
+## The owner's recording (24 December 2026)
+
+The owner read every line in one memo (about 3 minutes). It is cut into
+52 clips, one per line, each checked by turning it back into text. Kept
+only in the cloud session (`kids-puck/voice-clips-check/`, which git
+ignores) until the owner says their voice may go in the public project.
+- "Mistakes help your brain grow" was said twice: the second take is
+  kept (the owner's choice).
+- The picture note "a balloon fills and then empties" was read out after
+  "Take a big breath in... and out"; it is left out of the clips.
+- Said slightly differently from the list, kept as said: "There is only
+  one **of** you", "Kind words make **warm hearts**", "**You're**
+  curious", "hands on **your** hips", "I am me and **that is** great",
+  "**and** your imagination is a superpower".
