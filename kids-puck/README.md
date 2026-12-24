@@ -136,6 +136,7 @@ this was a Grown-ups page in the puck's Settings.)
 
 ## See and hear it here
 
+- **Update 36**: [the child's own Settings and the grown-ups' pages behind the code](previews/settings/update-36-kids-and-grown-ups.gif) (down to Grown-ups, type 1983, open Sound, then a double press of A three times back to home).
 - **Update 35**: [the clock's words over the hands, "O'Clock" clear](previews/clock/update-35-oclock-over-the-hands.png).
 - **Update 34**: [Kind Words, with sound](previews/kind-words/update-34-kind-words.mp4), [every card](previews/kind-words/update-34-every-card.png) and [the sun bubble on the home screen](previews/kind-words/update-34-home-sun-bubble.png).
 - **Update 33**: [the phone page's checks guide](previews/puck-log/update-33-phone-checks.png).
@@ -254,7 +255,7 @@ tap one to open it. Inside a group, **B** (top right) is the next one and
 | Flashlight | **Flashlight** | A night light (white or red); since update 7 it has a bubble of its own |
 | Moon | **Bedtime** | Brush Teeth (two minutes with Dusty), Sleepy Sheep (counting sheep to a lullaby), Breathe and Meditate |
 | Stopwatch | **Grown-ups** | Timers, Stopwatch, If Lost |
-| Gear | **Settings** | Behind the grown-ups' code, **1983**. Brightness; under Features, **Sounds** on or off and **Loudness** (quiet, medium, loud); under Features, **Fast charge**; **Background** (colours or moving pictures behind the clock and menus); **Colours** (the clock's words and numbers); **Touch check** (see below); **Pet** (Dusty the moth, Paws, Lady, Timber or Woodies: tap to change); **Pet name**; **Turn off** (tap twice) |
+| Gear | **Settings** | Opens with no code on the child's own page: **Brightness**, **Background** (colours or moving pictures behind the clock and menus), **Colours** (the clock's words and numbers), **Theme**, **Loudness** (quiet, medium, loud) and **Pet name**. Its last row, **Grown-ups**, asks for the code **1983** and has the rest: Screen, Sound (**Sounds** on or off, **Buzz**), Pet (Dusty the moth, Paws, Lady, Timber or Woodies), Safety, Battery and power (**Fast charge**, **Turn off**: tap twice), Connections, Extras and System checks (**Touch check**, see below). |
 
 **Turning it off and on** (update 13; the grip case covers the power
 button): hold **both top buttons** for 4 seconds. A ring fills round a
@@ -350,8 +351,8 @@ Pucks yet: if the friend bubble never shows, tell me.
 Since update 6 the puck is more forgiving: a press counts even if the
 finger wobbles, slides a little, stays down a while, or the touch drops out
 for a moment (all of which happen near the bottom edge), and the buttons at
-the bottom reach further. If taps still miss, open **Settings** (the gear;
-type 1983), choose **Touch check** (near the bottom of the list) and
+the bottom reach further. If taps still miss, open **Settings** (the gear),
+**Grown-ups** (type 1983), **System checks**, choose **Touch check** and
 tap the five dots as they appear: middle, top, right, bottom, left. The
 puck works out how far off its touch is, fixes it, and says which dot was
 furthest off ("bottom was 40 px off"). Then tap the four bubbles to try
@@ -385,7 +386,7 @@ The puck has a small vibration motor. It gives a gentle buzz when Dusty
 needs something (once, as the button starts to bounce), when the friend's
 pet arrives or the friend's puck comes close, when a sticker arrives,
 when the Hot Potato goes off and when a timer is done. To turn the buzzes
-off: Settings (code 1983), Features, **Buzz**. Not felt on a real puck
+off: Settings, Grown-ups (code 1983), Sound, **Buzz**. Not felt on a real puck
 yet: say if it's too weak or too strong.
 
 ## Ideas for next
@@ -440,6 +441,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 33 (23 December 2026) | 26.2% | 37.4% |
 | 34 (24 December 2026) | 26.2% | 43.6% |
 | 35 (24 December 2026) | 26.2% | 43.6% |
+| 36 (24 December 2026) | 26.2% | 43.6% |
 
 ## For builders
 

@@ -97,7 +97,7 @@ enum SettingItem {
   kItTouch, kItBatteryTest, kItWatchLog, kItAbout, kItSpeed, kItVersion,
   kItPage,  // + a page number: a row that opens that page
 };
-enum SettingPage { kPgTop, kPgScreen, kPgSound, kPgPet, kPgSafety, kPgPower, kPgConnect, kPgExtras, kPgChecks, kPageCount };
+enum SettingPage { kPgTop, kPgGrown, kPgScreen, kPgSound, kPgPet, kPgSafety, kPgPower, kPgConnect, kPgExtras, kPgChecks, kPageCount };
 struct SettingsPage {
   const char* title;
   const char* about;  // its row's second line on the top page
@@ -106,14 +106,19 @@ struct SettingsPage {
   int count;
 };
 constexpr SettingsPage kPages[kPageCount] = {
+    // Update 36 (the owner: "seperate kids settings from adult settings.
+    // They should have a level of autonomy"): the first page is the
+    // child's own, no code; the grown-ups' pages are one level in, behind
+    // the code 1983.
     {"Settings", "", 0.0f,
-     {kItBrightness, kItPage + kPgScreen, kItPage + kPgSound, kItPage + kPgPet, kItPage + kPgSafety, kItPage + kPgPower,
+     {kItBrightness, kItBackdrop, kItPalette, kItTheme, kItLoud, kItPetName, kItPage + kPgGrown}, 7},
+    {"Grown-ups", "Code 1983: everything else", 0.08f,
+     {kItPage + kPgScreen, kItPage + kPgSound, kItPage + kPgPet, kItPage + kPgSafety, kItPage + kPgPower,
       kItPage + kPgConnect, kItPage + kPgExtras, kItPage + kPgChecks},
-     9},
-    {"Screen", "Theme, background, colours, clock, menu", 0.70f,
-     {kItTheme, kItBackdrop, kItPalette, kItClock, kItStart, kItShowMenu}, 6},
-    {"Sound", "Sounds, loudness, buzz, ears, silent", 0.98f, {kItSounds, kItLoud, kItBuzz, kItEars, kItSilent}, 5},
-    {"Pet", "Which pet, its name", 0.03f, {kItPet, kItPetName}, 2},
+     8},
+    {"Screen", "Clock, start with, show in menu", 0.70f, {kItClock, kItStart, kItShowMenu}, 3},
+    {"Sound", "Sounds, buzz, ears, silent", 0.98f, {kItSounds, kItBuzz, kItEars, kItSilent}, 4},
+    {"Pet", "Which pet", 0.03f, {kItPet}, 1},
     {"Safety", "Lost screen, lost lock, auto-lock", 0.62f, {kItLost, kItLock, kItAuto}, 3},
     {"Battery and power", "Battery, saver, fast charge, radio, turn off", 0.33f,
      {kItBatteryNow, kItSaver, kItFast, kItRadio, kItTurnOff}, 5},
@@ -516,6 +521,7 @@ void App::openMenu(int kind, int highlight) {
   screen_ = Screen::Menu;
   menuKind_ = kind;
   offArmed_ = false;
+  aPending_ = 0.0f;  // update 36: a press of A waiting belongs to the screen before
   setListening(false);
   const auto& categories = allCategories();
   if (kind == kHome) {
@@ -748,7 +754,8 @@ void App::menuPicked(int row) {
       category_ = kClockCategory;  // update 27: its pages
       selectPattern(kClockApp, true);
     } else if (row == homeCount_ + 1) {
-      openMenu(kGate, kSettings);  // Settings is for grown-ups
+      settingsPage_ = kPgTop;  // update 36: the child's own page, no code
+      openMenu(kSettings, 0);
     } else {
       openCategory(homeCats_[row - 1]);
     }
@@ -762,6 +769,10 @@ void App::menuPicked(int row) {
     PartyInfo& info = party_.info();
     const int item = kPages[settingsPage_].items[row];
     if (item != kItTurnOff) offArmed_ = false;
+    if (item == kItPage + kPgGrown) {
+      openMenu(kGate, 0);  // update 36: the grown-ups' pages need the code
+      return;
+    }
     if (item >= kItPage) {
       settingsPage_ = item - kItPage;
       openMenu(kSettings, 0);
@@ -862,15 +873,16 @@ void App::menuBack() {
     selectPattern(kClockApp, true);
   } else if (menuKind_ == kSettings && settingsPage_ != kPgTop) {
     const int from = settingsPage_;
-    settingsPage_ = kPgTop;
-    openMenu(kSettings, rowOf(kPgTop, kItPage + from));
+    settingsPage_ = from == kPgGrown ? kPgTop : kPgGrown;  // update 36: pages sit in Grown-ups
+    openMenu(kSettings, rowOf(settingsPage_, kItPage + from));
   } else if (menuKind_ == kSettings) {
     openMenu(kHome, homeCount_ + 1);
   } else if (menuKind_ == kShowMenu) {
     settingsPage_ = kPgScreen;
     openMenu(kSettings, rowOf(kPgScreen, kItShowMenu));
   } else if (menuKind_ == kGate) {
-    openMenu(kHome, homeCount_ + 1);
+    settingsPage_ = kPgTop;  // update 36: back to the child's page
+    openMenu(kSettings, rowOf(kPgTop, kItPage + kPgGrown));
   } else {
     openMenu(kHome, homeRowOf(category_));
   }
@@ -1453,21 +1465,41 @@ void App::update() {
 #ifndef TOTEM_VISUALIZERS_ONLY
     case Screen::Menu: {
       if (party_.info().lostMode) break;
-      const int step = (b == fx::ButtonEvent::Click ? 1 : 0) - (a == fx::ButtonEvent::Click ? 1 : 0);
       if (menuKind_ == kGate) {
-        // The grown-ups' code: right opens Settings, A goes home.
+        // The grown-ups' code: right opens their pages, A goes back.
         const int code = codePad_.update(dt, touch);
         if (code == 1) {
-          settingsPage_ = kPgTop;
+          settingsPage_ = kPgGrown;  // update 36
           openMenu(kSettings, 0);
         } else if (a != fx::ButtonEvent::None) {
-          openMenu(kHome, homeCount_ + 1);
+          menuBack();
         }
         break;
       }
-      const int picked = menuKind_ == kHome ? home_.update(dt, touch, step, b == fx::ButtonEvent::Hold)
-                                            : menu_.update(dt, touch, step, b == fx::ButtonEvent::Hold);
+      // Update 36 (the owner: the double press "doesnt work everywhere ...
+      // in pets and settings"): in menus too, a second press of A soon after
+      // the first goes back a level, like holding it; one press alone is
+      // still up a row.
+      int aStep = 0;
+      if (a == fx::ButtonEvent::Click) {
+        if (aPending_ > 0.0f) {
+          aPending_ = 0.0f;
+          menuBack();
+          break;
+        }
+        aPending_ = kDoubleWindow;
+      } else if (aPending_ > 0.0f) {
+        aPending_ -= dt;
+        if (aPending_ <= 0.0f) {
+          aPending_ = 0.0f;
+          aStep = -1;
+        }
+      }
+      const int moved = (b == fx::ButtonEvent::Click ? 1 : 0) + aStep;
+      const int picked = menuKind_ == kHome ? home_.update(dt, touch, moved, b == fx::ButtonEvent::Hold)
+                                            : menu_.update(dt, touch, moved, b == fx::ButtonEvent::Hold);
       if (a == fx::ButtonEvent::Hold) {
+        aPending_ = 0.0f;
         menuBack();
       } else if (picked >= 0) {
         menuPicked(picked);

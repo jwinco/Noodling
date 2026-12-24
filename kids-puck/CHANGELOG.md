@@ -4,6 +4,25 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 36 - 24 December 2026: the kids' own Settings, a double press of A everywhere
+
+From the owner: "seperate kids settings from adult settings. They should have a level of autonomy ... Make kid level settings available on the first level and adult setting pass protected as a second level", and "the double click to go back doesnt work everywhere. I noticied in pets and settings it didnt work".
+
+### New
+
+- Settings (the gear) opens with no code on the child's own page: Brightness, Background, Colours, Theme, Loudness and Pet name.
+- Its last row, **Grown-ups**, asks for the code 1983 and holds everything else: Screen, Sound, Pet, Safety, Battery and power, Connections, Extras and System checks.
+
+### Changed
+
+- In Settings and the other menus, pressing A twice quickly goes back a page (as holding A does). One press of A on its own still moves up a row.
+- Leaving the code pad goes back to the child's Settings page, not the home screen.
+- The Screen, Sound and Pet pages no longer list what moved to the child's page.
+
+### Fixed
+
+- A double press of A to go home could be missed in the pet. The buttons were only looked at once each time the screen was drawn, and the pet's screen takes the longest to draw, so a quick press could come and go unseen. The puck now checks the buttons 200 times a second on its own and counts every press.
+
 ## Update 35 - 24 December 2026: "O'Clock" you can read
 
 From the owner: "it's not Five Oh Clock, it's Five O' Clock".

@@ -109,7 +109,7 @@ numbers are the order of `kFoods` in `fx/critter.cpp`; add a drawing in
 ## Grown-ups page (update 3; Dusty's part moved to the phone in update 5)
 
 Settings sat behind a random sum (update 3); since update 7 it is the code
-**1983** on a number pad (`os/CodePad`, `kCode`; `kGate` in `App.cpp`). Dusty's controls are on the phone page since update
+**1983** (since update 36 only for its Grown-ups page) on a number pad (`os/CodePad`, `kCode`; `kGate` in `App.cpp`). Dusty's controls are on the phone page since update
 5: `parent <PIN> dusty [age <days>|fill|egg]` in `Parental::obey` calls
 `DustyPattern::setAgeDays`, `fillUp`, `newEgg` and answers with
 `phoneStatus` ("dusty stage=...|days=...|..."). They load the pet if Dusty
@@ -944,6 +944,25 @@ apostrophe. `ClockPattern` now draws the time in words after the hands
 (`wordsOnTop`), edged in black (8 offset copies). The words themselves
 were already right. `previews/clock/update-35-oclock-over-the-hands.png`.
 
+## Update 36: the child's Settings, A twice everywhere
+
+- `kPages`: `kPgTop` is the child's page ("Settings": Brightness,
+  Background, Colours, Theme, Loudness, Pet name, then `kItPage +
+  kPgGrown`); `kPgGrown` ("Grown-ups") holds the topic pages. The home gear
+  opens `kPgTop` with no code; picking Grown-ups opens `kGate`, and the code
+  opens `kPgGrown`. `menuBack`: a topic page goes to Grown-ups, Grown-ups and
+  the gate to the child's page (at the Grown-ups row), that to home. A
+  new kid-safe setting goes on `kPgTop`, anything else on a topic page.
+- Menus: A pressed twice within `kDoubleWindow` is `menuBack()`; one press
+  is up a row after the window (`aStep`). `openMenu` clears `aPending_`.
+- Buttons on the puck: an `esp_timer` (`watchPresses`, every 5 ms, two
+  looks alike make a change) counts presses; `fx::PressLatch` (tested,
+  `test_presslatch`) reports one that came and went between frames as down
+  for one frame. Before, `M5.BtnA.isPressed()` once a frame missed quick
+  presses on slow frames (the pet). `sleepUntilButton` stops the timer.
+  Untested on a puck.
+- `previews/settings/update-36-kids-and-grown-ups.gif`.
+
 ## It's a puck, not a watch (the owner, 23 December 2026)
 
 "It's called a puck for my project not watch." In anything people read
@@ -1034,3 +1053,4 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-23 | Update 33: no guilt or pleading from the pet, checks guide on the phone page | 26.2% | 37.4% |
 | 2026-12-24 | Update 34: Kind Words, 52 lines with pictures and the owner's voice (~850 KB) | 26.2% | 43.6% |
 | 2026-12-24 | Update 35: the clock's words over the hands ("O'Clock" clear) | 26.2% | 43.6% |
+| 2026-12-24 | Update 36: the child's own Settings page, Grown-ups behind the code, A twice goes back everywhere, buttons watched every 5 ms | 26.2% | 43.6% |

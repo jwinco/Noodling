@@ -12,11 +12,13 @@
 #include <driver/gpio.h>
 #include <driver/rtc_io.h>
 #include <esp_attr.h>
+#include <esp_timer.h>
 #include <esp_core_dump.h>
 
 #include <cstdarg>
 #include <cstdio>
 
+#include "fx/presslatch.h"
 #include "fx/sample_ring.h"
 #include "platform/Platform.h"
 #include "fx/slow.h"
@@ -106,7 +108,60 @@ void readButtonsDirectly() {
   }
 }
 
+// Update 36: A and B looked at every 5 ms by a timer, apart from the
+// frames, and every press counted (see fx/presslatch.h), so a quick press
+// on a slow frame isn't lost. Two looks alike in a row (10 ms) make a
+// change, which rides out contact bounce.
+struct PressWatch {
+  volatile uint32_t count = 0;
+  volatile bool down = false;
+  bool last = false;
+};
+PressWatch pressWatch[2];
+fx::PressLatch pressLatch[2];
+esp_timer_handle_t pressTimer = nullptr;
+portMUX_TYPE pressLock = portMUX_INITIALIZER_UNLOCKED;  // the timer runs on the other core
+void watchPresses(void*) {
+  const gpio_num_t pins[2] = {kWakeA, kWakeB};
+  portENTER_CRITICAL(&pressLock);
+  for (int i = 0; i < 2; ++i) {
+    PressWatch& w = pressWatch[i];
+    const bool now = gpio_get_level(pins[i]) == 0;
+    if (now == w.last && now != w.down) {
+      w.down = now;
+      if (now) w.count = w.count + 1;
+    }
+    w.last = now;
+  }
+  portEXIT_CRITICAL(&pressLock);
+}
+void startCountingPresses() {
+  esp_timer_create_args_t args = {};
+  args.callback = watchPresses;
+  args.name = "buttons";
+  if (esp_timer_create(&args, &pressTimer) == ESP_OK) esp_timer_start_periodic(pressTimer, 5000);
+}
+void stopCountingPresses() {
+  if (pressTimer != nullptr) {
+    esp_timer_stop(pressTimer);
+    esp_timer_delete(pressTimer);
+    pressTimer = nullptr;
+  }
+}
+// Whether button i is to be reported down this frame.
+bool buttonNow(int i) {
+  if (pressTimer == nullptr) return i == 0 ? M5.BtnA.isPressed() : M5.BtnB.isPressed();
+  PressWatch& w = pressWatch[i];
+  portENTER_CRITICAL(&pressLock);
+  const uint32_t n = w.count;
+  w.count = 0;
+  const bool down = w.down;
+  portEXIT_CRITICAL(&pressLock);
+  return pressLatch[i].look(down, n);
+}
+
 [[noreturn]] void sleepUntilButton() {
+  stopCountingPresses();
   readButtonsDirectly();
   // Wait for both buttons to be let go, or they would wake it at once.
   // Update 29 (the owner: holding both top buttons didn't turn it off): at
@@ -180,6 +235,7 @@ void begin() {
   // Update 15: the Grove socket's 5 V goes off after start, as on the Party
   // Puck (proven on a watch), not through cfg.output_power during it.
   M5.Power.setExtOutput(false);
+  startCountingPresses();  // update 36
   (void)lastTrail();  // update 29: read the last run's trail and crash before anything adds to it
 }
 
@@ -216,8 +272,9 @@ Input pollInput() {
   serviceSpeaker();
 
   Input input;
-  input.buttonA = M5.BtnA.isPressed();  // already debounced by M5Unified
-  input.buttonB = M5.BtnB.isPressed();
+  // Update 36: from the 5 ms button watch, presses between frames included.
+  input.buttonA = buttonNow(0);
+  input.buttonB = buttonNow(1);
   if (M5.Touch.getCount() > 0) {
     // M5Unified holds x and y still until the finger has moved a few pixels
     // from where it landed, which keeps a resting finger free of jitter.
