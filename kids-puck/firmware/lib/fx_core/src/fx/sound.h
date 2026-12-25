@@ -47,6 +47,8 @@ enum class Sound : uint8_t {
   Woof,       // a friendly big-dog "woof!" (update 21, Timber)
   Ruff,       // two quick happy little barks, "ruff ruff!"
   Howl,       // "ooo-AROOOO": starts in a little O, opens up, rises, fades
+  Puff,       // blowing out a candle: a soft breath "fffoo" (update 40)
+  Flick,      // a lighter: the wheel's click and rasp, then the flame's soft whoomp
   kCount
 };
 

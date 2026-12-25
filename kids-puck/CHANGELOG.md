@@ -4,6 +4,22 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 40 - 25 December 2026: Fire, a candle and a lighter
+
+From the owner: "Bjorn really likes fire so let's put a lighter and a candle visual on - not crew mode just visual. Make sure they're good quality and flame tilts like the water. Tap to blow out and light."
+
+### New
+
+- **Fire**, a new home bubble with a flame on it, holding two apps. B and A swap between them.
+  - **Fire Candle**: a big ivory candle with wax drips and a pool of melted wax on top, on a brass dish.
+  - **Lighter**: a shiny metal flip-top lighter, its lid open, a red front with a gold flame on it.
+- The flame always points up, whichever way the puck is turned, even upside down, the way the Fish Tank's water always stays level. It swings over when the puck turns, overshoots a little and settles, trails behind a quick move, and flutters now and then as if in a draught. Lying flat, it keeps pointing the way it last did.
+- **Tap to blow it out**: the flame bends away from the finger and goes out with a soft "fffoo", the wick glows red for a moment, and a thread of smoke curls up (it rises the way the flame pointed).
+- **Tap again to light it**: for the candle a lit match comes in, lights the wick and backs away; for the lighter the wheel spins, sparks fly (they fall the way the puck is held) and the flame catches with a soft whoomp.
+- The candle, its dish and the lighter are lit by their own flame: when it goes out they go dim, and they brighten again as it catches.
+- On the beat of music the flame flares a little and sends up a glowing ember.
+- Two new sounds made on the puck, a puff of breath and a lighter's click, rasp and whoomp.
+
 ## Update 39 - 24 December 2026: the pets' radio in the Puck log
 
 From the owner: the two pucks "weren't seeing each other ... to have the pets play. Would it be on the error log?" It wasn't, so now it is.

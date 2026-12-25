@@ -1,3 +1,4 @@
+#include "patterns/fire/FirePattern.h"
 #include "patterns/holiday/KidHolidays.h"
 #include "patterns/BrushTeethPattern.h"
 #include "patterns/registry.h"
@@ -133,6 +134,8 @@ const std::vector<Pattern*>& allPatterns() {
   static CalendarPattern& calendar = made<CalendarPattern>();
   static WatchLogPattern& watchLog = made<WatchLogPattern>();  // update 29
   static KindWordsPattern& kindWords = made<KindWordsPattern>();  // update 34
+  static FirePattern& fireCandle = made<FirePattern>(FirePattern::Kind::Candle);  // update 40, for Bjorn
+  static FirePattern& lighter = made<FirePattern>(FirePattern::Kind::Lighter);
   Pattern* const none = &orbits;  // a number not on this watch
 
   static const std::vector<Pattern*> patterns = {
@@ -159,6 +162,7 @@ const std::vector<Pattern*>& allPatterns() {
       &dusty,  // 112 Bedtime: the pet's bedtime routine (update 27; App starts it)
       &watchLog,  // 113 Settings, System checks, Watch log (update 29)
       &kindWords,  // 114 Kind Words (update 34)
+      &fireCandle, &lighter,  // 115-116 Fire (update 40)
   };
   return patterns;
 }
@@ -179,6 +183,8 @@ const std::vector<Category>& allCategories() {
       {"Grown-ups", "If lost", 0.45f, {39}},
       // Update 34: after the others, so the saved Show in menu bits line up.
       {"Kind Words", "Kind words in your grown-up's voice", 0.12f, {114}},
+      // Update 40 (for Bjorn): after the others, so the saved Show in menu bits line up.
+      {"Fire", "A candle and a lighter", 0.06f, {115, 116}},
       // Update 27: the Clock's pages (not on the home screen: the Clock is).
       {"Clock", "Clock, digital, calendar, timers", 0.58f, {36, 110, 111, 42, 45}},
   };
@@ -190,8 +196,8 @@ size_t crewPatternId(size_t local) {
   // rest screen, 94 to 96 the learning games, 97 the Touch check, 98 Sleepy Sheep and 99 Brush Teeth, sent as the Clock; 100 Fish Tank as Fireflies;
   // update 12, from the Party Puck: 101 Snowman Globe as Tumble, 102 Holly as Light Strand,
   // 103 Candle as Yule Log, 104 Liquid Light as Plasma, 105 Firefly Jar as Fireflies, 106 Koi Pond as Star Field; 107 the battery test as the Clock;
-  // update 23: 108 Countdown as the Clock, 109 Holidays as Fireworks; update 27: 110 and 111, the Clock pages, and 112 the bedtime routine, as the Clock; update 29: 113 the Watch log as the Clock; update 34: 114 Kind Words as the Clock.
-  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 36, 36, 36, 36, 36, 36, 36, 53, 7, 62, 60, 1, 53, 5, 36, 36, 12, 36, 36, 36, 36, 36};
+  // update 23: 108 Countdown as the Clock, 109 Holidays as Fireworks; update 27: 110 and 111, the Clock pages, and 112 the bedtime routine, as the Clock; update 29: 113 the Watch log as the Clock; update 34: 114 Kind Words as the Clock; update 40: 115 and 116, Fire, as Yule Log.
+  static constexpr uint8_t kShared[] = {79, 79, 80, 16, 19, 21, 18, 26, 2, 25, 43, 36, 36, 36, 36, 36, 36, 36, 53, 7, 62, 60, 1, 53, 5, 36, 36, 12, 36, 36, 36, 36, 36, 60, 60};
   if (local <= kLastSharedPattern) return local;
   const size_t i = local - (kLastSharedPattern + 1);
   return i < sizeof(kShared) ? kShared[i] : local;

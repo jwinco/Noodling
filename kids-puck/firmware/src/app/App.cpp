@@ -73,6 +73,7 @@ PictureHome::Icon homeIcon(const char* name) {
       {"Dance Party", PictureHome::Note},  {"Pretty Lights", PictureHome::Flower},
       {"Flashlight", PictureHome::Torch}, {"Bedtime", PictureHome::Moon},
       {"Grown-ups", PictureHome::Timer},   {"Kind Words", PictureHome::Sun},
+      {"Fire", PictureHome::Flame},
   };
   for (const Pair& p : kIcons) {
     if (std::strcmp(p.name, name) == 0) return p.icon;

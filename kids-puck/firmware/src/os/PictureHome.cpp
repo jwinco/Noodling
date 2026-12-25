@@ -302,6 +302,20 @@ void PictureHome::drawIcon(M5Canvas& c, Icon icon, float x, float y, float s, fl
       }
       break;
     }
+    case Flame: {
+      // Fire (update 40): a flame, orange round yellow round a white heart.
+      auto drop = [&](float k, float dy, uint16_t col) {
+        const float r = s * 0.44f * k, by = y + s * 0.3f + dy;
+        fastdraw::circle(c, x, by, r, col);
+        c.fillTriangle(static_cast<int>(x + s * 0.06f * k), static_cast<int>(by - s * 1.15f * k),
+                       static_cast<int>(x - r * 0.97f), static_cast<int>(by - r * 0.25f), static_cast<int>(x + r * 0.97f),
+                       static_cast<int>(by - r * 0.25f), col);
+      };
+      drop(1.0f, 0.0f, tint(0.05f, 0.85f, 1.0f));
+      drop(0.62f, s * 0.12f, tint(0.12f, 0.8f, 1.0f));
+      drop(0.3f, s * 0.22f, tint(0.14f, 0.25f, 1.0f));
+      break;
+    }
     default:
       break;
   }

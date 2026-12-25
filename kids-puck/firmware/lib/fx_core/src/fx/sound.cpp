@@ -215,6 +215,8 @@ float seconds(Sound s) {
     case Sound::Woof: return 0.45f;
     case Sound::Ruff: return 0.55f;
     case Sound::Howl: return 2.2f;
+    case Sound::Puff: return 0.55f;
+    case Sound::Flick: return 0.6f;
     case Sound::UhOh: return 0.6f;
     case Sound::Tick: return 0.03f;
     case Sound::JingleBells:
@@ -477,6 +479,17 @@ void make(Mix& m, Sound s, float p, uint32_t seed) {
     case Sound::Tick:
       hiss(m, 0.0f, 0.02f, 0.3f, 0.8f, 0.001f, 0.015f);
       break;
+    case Sound::Puff:  // a breath: dark noise swelling then trailing off, a brighter "f" on top
+      hiss(m, 0.0f, 0.5f, 0.55f, 0.12f, 0.05f, 0.32f, 9.0f, 0.15f);
+      hiss(m, 0.02f, 0.3f, 0.22f, 0.55f, 0.04f, 0.2f);
+      break;
+    case Sound::Flick:  // click, the wheel's rasp, then the flame catching
+      hiss(m, 0.0f, 0.015f, 0.7f, 0.95f, 0.001f, 0.01f);
+      hiss(m, 0.02f, 0.13f, 0.4f, 0.85f, 0.005f, 0.05f, 70.0f, 0.8f);
+      hiss(m, 0.16f, 0.42f, 0.5f, 0.08f, 0.03f, 0.3f);
+      t.shape = Wave::Sine, t.amp = 0.25f, t.f0 = 110 * p, t.f1 = 70 * p, t.attack = 0.02f, t.release = 0.25f;
+      tone(m, 0.16f, 0.35f, t);
+      break;
     case Sound::JingleBells:
     case Sound::Twinkle:
     case Sound::Lullaby:
@@ -587,7 +600,7 @@ const char* soundName(Sound s) {
   static constexpr const char* kNames[] = {
       "chirp", "hello", "purr", "giggle", "munch", "gulp", "yawn", "snore", "boing", "crack", "hatch",
       "whimper", "dizzy", "pop", "sparkle", "tada", "uh-oh", "tick", "jingle bells", "twinkle", "lullaby", "birthday", "ding",
-      "meow", "hello meow", "woof", "ruff ruff", "howl",
+      "meow", "hello meow", "woof", "ruff ruff", "howl", "puff", "flick",
   };
   static_assert(sizeof(kNames) / sizeof(kNames[0]) == static_cast<size_t>(Sound::kCount), "a name for every sound");
   return s < Sound::kCount ? kNames[static_cast<int>(s)] : "";

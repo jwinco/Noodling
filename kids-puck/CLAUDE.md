@@ -51,7 +51,7 @@ ideas is fine; copying from it needs the owner's yes; never change it.
 - **Pattern numbers match the Party Puck** (`allPatterns()` in
   `registry.cpp`), so the crew radio means the same on both; numbers not on
   this watch point at Orbits and are in no menu. Keep that when adding:
-  new kid patterns go after 92 (next free: 115).
+  new kid patterns go after 92 (next free: 117).
 - **Bjorn can't read.** Anything he uses needs pictures, colours and sound,
   not words (Dusty's care buttons are an apple, a drop, a note, a moon).
 - Kind, never scary: matching eyes, smiles, no biting, no creepiness.
@@ -1034,6 +1034,33 @@ prints each trail line. Read both pucks' logs together: tx with no rx on
 both means nothing arrives; rx with "far" means the distance numbers
 (-72 in, -80 out) are too strict for real pucks.
 
+## Update 40: Fire (for Bjorn)
+
+- The owner: "Bjorn really likes fire ... a lighter and a candle visual -
+  not crew mode just visual ... good quality and flame tilts like the
+  water. Tap to blow out and light." Group "Fire" {115 Fire Candle, 116
+  Lighter} after Kind Words (saved Show in menu bits line up;
+  `kClockCategory` 11), home icon `PictureHome::Flame`. Crew 60 (Yule Log).
+- `fx/flame.h` (tested, `test_flame`): `FlameTilt` points the flame up
+  against gravity all the way round (upside down too, short way round,
+  `wrapAngle`), spring 30/s^2, damping 5.5/s, a sideways jolt swings it,
+  lying flat (pull under 0.3 g) keeps the last way. `speed()` makes the
+  tip trail.
+- `src/patterns/fire/FirePattern` (one class, `Kind::Candle|Lighter`):
+  body painted per pixel twice at `begin()` (lit by its flame, and dark)
+  into PSRAM members (300 x 340 each), mixed per frame by the flame's
+  brightness. Flame drawn per pixel in its own turned frame (`drawFlame`,
+  candle or lighter colours; dimmed inside the lighter's chimney). States
+  Lit, Blowing (0.26 s, bends away from the finger, `blowDir_`), Out
+  (wick ember, curling smoke `Puff`s rising the flame's way), Lighting
+  (candle: a match 0 to 1.3 s, lights at 0.4 s; lighter: wheel spin, 16
+  sparks falling with gravity, catches at 0.1 s with a 1.35 whoomp). Beat:
+  flare and an ember. Gusts every 7 to 16 s. Taps 0.35 s apart.
+- Sounds `Puff` and `Flick` (`fx/sound.cpp`, names "puff", "flick").
+- `sq` is an Arduino macro: the file uses `sqr`.
+- Computer frame time 1.8 ms (candle), 2.8 ms (lighter), as Candle 103's
+  2.0 ms; puck unmeasured. Previews `previews/fire/`.
+
 ## It's a puck, not a watch (the owner, 23 December 2026)
 
 "It's called a puck for my project not watch." In anything people read
@@ -1125,6 +1152,7 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-24 | Update 34: Kind Words, 52 lines with pictures and the owner's voice (~850 KB) | 26.2% | 43.6% |
 | 2026-12-24 | Update 35: the clock's words over the hands ("O'Clock" clear) | 26.2% | 43.6% |
 | 2026-12-24 | Update 36: the child's own Settings page, Grown-ups behind the code, A twice goes back everywhere, buttons watched every 5 ms | 26.2% | 43.6% |
+| 2026-12-25 | Update 40: Fire, a candle and a lighter | 26.3% | 54.9% |
 | 2026-12-24 | Update 39: the pets' radio in the Puck log | 26.2% | 54.8% |
 | 2026-12-24 | Update 38: name and battery before the time is set, clock pages over a picture, clock chip in the log | 26.2% | 54.8% |
 | 2026-12-24 | Update 37: bedtime in each pet's own pictures (24, ~0.9 MB), Lady's 23 new poses (~0.7 MB) | 26.2% | 54.8% |
