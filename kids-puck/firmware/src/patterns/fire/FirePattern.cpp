@@ -4,6 +4,7 @@
 #include <cmath>
 
 #include "app/Sound.h"
+#include "platform/Platform.h"
 
 namespace {
 
@@ -98,7 +99,15 @@ void FirePattern::begin(int width, int height) {
     boxW_ = static_cast<int>(1.06f * R), boxH_ = static_cast<int>(cy_ + 0.83f * R) - boxY_;
   }
   boxW_ = std::min(boxW_, kBoxW), boxH_ = std::min(boxH_, kBoxH);
-  paintBodies();
+  if (painted_.load() == 0) {
+    painted_.store(1);
+    platform::runInBackground(paintJob, this);
+  }
+  bodyFade_ = painted_.load() == 2 ? 1.0f : 0.0f;
+  for (int lv = 0; lv < kGlowLevels; ++lv) {
+    const float f = lv / static_cast<float>(kGlowLevels - 1) * 1.25f;
+    for (int i = 0; i < 16; ++i) glowLut_[lv][i] = pack(i & 3, i >> 2, Col{0.3f * f, 0.13f * f, 0.03f * f});
+  }
 
   tilt_.reset(0.0f);
   beat_.reset();
@@ -112,6 +121,35 @@ void FirePattern::begin(int width, int height) {
 }
 
 // ------------------------------------------------------------ bodies ---
+
+void FirePattern::paintJob(void* self) {
+  auto* me = static_cast<FirePattern*>(self);
+  me->paintBodies();
+  me->painted_.store(2);
+}
+
+// The warm glow on the dark, in 4 x 4 blocks from the table: the same look
+// as drawGlow's, a small share of the work.
+void FirePattern::drawBigGlow(Px& px, float gx, float gy, float radius, float k) const {
+  if (k <= 0.005f) return;
+  const int x0 = std::max(0, static_cast<int>(gx - radius)) & ~3, x1 = std::min(px.w - 4, static_cast<int>(gx + radius));
+  const int y0 = std::max(0, static_cast<int>(gy - radius)) & ~3, y1 = std::min(px.h - 4, static_cast<int>(gy + radius));
+  const float inv = 1.0f / (radius * radius), scale = (kGlowLevels - 1) / 1.25f * k;
+  for (int y = y0; y <= y1; y += 4) {
+    const float dy2 = (y + 2 - gy) * (y + 2 - gy);
+    for (int x = x0; x <= x1; x += 4) {
+      const float d2 = ((x + 2 - gx) * (x + 2 - gx) + dy2) * inv;
+      if (d2 >= 1.0f) continue;
+      const int lv = std::min(kGlowLevels - 1, static_cast<int>((1.0f - d2) * (1.0f - d2) * scale + 0.5f));
+      if (lv <= 0) continue;
+      const uint16_t* lut = glowLut_[lv];
+      for (int r = 0; r < 4; ++r) {
+        uint16_t* row = &px.buf[(y + r) * px.w + x];
+        row[0] = lut[r * 4], row[1] = lut[r * 4 + 1], row[2] = lut[r * 4 + 2], row[3] = lut[r * 4 + 3];
+      }
+    }
+  }
+}
 
 void FirePattern::paintBodies() {
   for (int j = 0; j < boxH_; ++j) {
@@ -401,6 +439,19 @@ void FirePattern::drawFlame(Px& px, float bx, float by, float H, float Wd, float
   const int x0 = std::max(0, static_cast<int>(minX)), x1 = std::min(px.w - 1, static_cast<int>(maxX) + 1);
   const int y0 = std::max(0, static_cast<int>(minY)), y1 = std::min(px.h - 1, static_cast<int>(maxY) + 1);
   const float t9 = time_ * 9.0f, t17 = time_ * 17.0f;
+  // Update 41: the bend and width along the flame, worked out once a frame
+  // in steps (not per pixel: sines and roots are slow on the puck).
+  constexpr int kSteps = 96;
+  float bendAt[kSteps + 1], widthAt[kSteps + 1];
+  for (int i = 0; i <= kSteps; ++i) {
+    const float tp = std::fmax(0.0f, -0.12f + 1.24f * i / kSteps);
+    const float tp15 = tp * std::sqrt(tp);
+    bendAt[i] = H * ((0.028f * std::sin(t9 - tp * 5.0f) + gust_ * 0.07f * std::sin(t17 - tp * 7.0f)) * tp +
+                     blowDir_ * blow * 0.9f * tp15 + trail * tp15);
+    const float q = std::fmax(0.0f, 1.0f - tp);
+    widthAt[i] = lighterStyle ? std::fmax(0.8f, Wd * 1.7f * std::sqrt(tp + 0.12f) * q * (1.0f - 0.15f * tp))
+                              : std::fmax(0.8f, Wd * 1.9f * std::sqrt(tp + 0.07f) * q * (1.0f - 0.2f * tp));
+  }
   for (int y = y0; y <= y1; ++y) {
     for (int x = x0; x <= x1; ++x) {
       const float dx = x + 0.5f - bx, dy = y + 0.5f - by;
@@ -408,13 +459,11 @@ void FirePattern::drawFlame(Px& px, float bx, float by, float H, float Wd, float
       const float tt = along / H;
       if (tt < -0.12f || tt > 1.12f) continue;
       const float tp = std::fmax(0.0f, tt);
-      const float tp15 = tp * std::sqrt(tp);
-      const float bend = H * ((0.028f * std::sin(t9 - tp * 5.0f) + gust_ * 0.07f * std::sin(t17 - tp * 7.0f)) * tp +
-                              blowDir_ * blow * 0.9f * tp15 + trail * tp15);
-      const float local = across - bend;
-      const float q = std::fmax(0.0f, 1.0f - tp);
-      const float wt = lighterStyle ? std::fmax(0.8f, Wd * 1.7f * std::sqrt(tp + 0.12f) * q * (1.0f - 0.15f * tp))
-                                    : std::fmax(0.8f, Wd * 1.9f * std::sqrt(tp + 0.07f) * q * (1.0f - 0.2f * tp));
+      const float fi = (tt + 0.12f) * (kSteps / 1.24f);
+      const int i0 = std::min(kSteps - 1, static_cast<int>(fi));
+      const float fr = fi - i0;
+      const float local = across - (bendAt[i0] + (bendAt[i0 + 1] - bendAt[i0]) * fr);
+      const float wt = widthAt[i0] + (widthAt[i0 + 1] - widthAt[i0]) * fr;
       const float rr = std::fabs(local) / wt;
       float al = clamp01((1.12f - rr) / 0.45f);
       if (al <= 0.0f) continue;
@@ -786,35 +835,40 @@ void FirePattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   const float midX = baseX_ + upX * H * 0.45f, midY = baseY_ + upY * H * 0.45f;
 
   // The warm glow on the dark round it.
-  drawGlow(px, midX, midY, R_ * (candle ? 0.62f : 0.78f) * (0.75f + 0.25f * light), light * (1.0f + 0.25f * flare_), false);
+  drawBigGlow(px, midX, midY, R_ * (candle ? 0.62f : 0.78f) * (0.75f + 0.25f * light), light * (1.0f + 0.25f * flare_));
 
-  // The body, mixed between its lit and dark paintings.
-  const int k = static_cast<int>(clamp01(light) * 256.0f);
-  for (int j = 0; j < boxH_; ++j) {
-    const int y = boxY_ + j;
-    if (y < 0 || y >= px.h) continue;
-    const uint16_t* lit = &bodyLit_[j * kBoxW];
-    const uint16_t* dark = &bodyDark_[j * kBoxW];
-    uint16_t* out = &px.buf[y * px.w + boxX_];
-    for (int i = 0; i < boxW_; ++i) {
-      const uint16_t d = dark[i];
-      if (d == 0) continue;
-      const uint16_t l = lit[i];
-      if (k >= 255 || l == d) {
-        out[i] = k >= 128 ? l : d;
-        if (k < 255 && l == d) out[i] = d;
-        continue;
+  // The body, mixed between its lit and dark paintings (update 41: two
+  // colours mixed in one multiply each, and only once it is painted).
+  if (painted_.load() == 2) {
+    bodyFade_ = std::fmin(1.0f, bodyFade_ + dt * 4.0f);
+    const uint32_t k = static_cast<uint32_t>(clamp01(light) * 32.0f + 0.5f);
+    const uint32_t fade = static_cast<uint32_t>(bodyFade_ * 32.0f + 0.5f);
+    auto spread = [](uint16_t v) { return (v | (static_cast<uint32_t>(v) << 16)) & 0x07E0F81Fu; };
+    for (int j = 0; j < boxH_; ++j) {
+      const int y = boxY_ + j;
+      if (y < 0 || y >= px.h) continue;
+      const uint16_t* lit = &bodyLit_[j * kBoxW];
+      const uint16_t* dark = &bodyDark_[j * kBoxW];
+      uint16_t* out = &px.buf[y * px.w + boxX_];
+      for (int i = 0; i < boxW_; ++i) {
+        const uint16_t d = dark[i];
+        if (d == 0) continue;
+        const uint16_t l = lit[i];
+        uint16_t v;
+        if (k >= 32) {
+          v = __builtin_bswap16(l);
+        } else if (k == 0 || l == d) {
+          v = __builtin_bswap16(d);
+        } else {
+          const uint32_t m = ((spread(__builtin_bswap16(d)) * (32 - k) + spread(__builtin_bswap16(l)) * k) >> 5) & 0x07E0F81Fu;
+          v = static_cast<uint16_t>(m | (m >> 16));
+        }
+        if (fade < 32) {
+          const uint32_t m = ((spread(__builtin_bswap16(out[i])) * (32 - fade) + spread(v) * fade) >> 5) & 0x07E0F81Fu;
+          v = static_cast<uint16_t>(m | (m >> 16));
+        }
+        out[i] = __builtin_bswap16(v);
       }
-      if (k <= 0) {
-        out[i] = d;
-        continue;
-      }
-      const uint16_t lv = static_cast<uint16_t>((l << 8) | (l >> 8)), dv = static_cast<uint16_t>((d << 8) | (d >> 8));
-      const int r = ((dv >> 11) * (256 - k) + (lv >> 11) * k) >> 8;
-      const int g = (((dv >> 5) & 63) * (256 - k) + ((lv >> 5) & 63) * k) >> 8;
-      const int b = ((dv & 31) * (256 - k) + (lv & 31) * k) >> 8;
-      const uint16_t v = static_cast<uint16_t>(r << 11 | g << 5 | b);
-      out[i] = static_cast<uint16_t>((v << 8) | (v >> 8));
     }
   }
 

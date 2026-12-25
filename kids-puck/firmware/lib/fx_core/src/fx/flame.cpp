@@ -6,8 +6,8 @@ namespace fx {
 
 namespace {
 constexpr float kPi = 3.14159265f;
-constexpr float kStiffness = 30.0f;  // per second squared
-constexpr float kDamping = 5.5f;     // per second
+constexpr float kStiffness = 60.0f;  // per second squared (update 41, was 30: quicker)
+constexpr float kDamping = 8.0f;     // per second (update 41, was 5.5)
 constexpr float kJolt = 6.0f;        // swing per g of sudden sideways change
 }  // namespace
 

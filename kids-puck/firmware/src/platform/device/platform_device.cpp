@@ -561,22 +561,26 @@ struct Background {
   void (*work)(void*);
   void* context;
 };
-Background background;
-void runBackground(void*) {
-  background.work(background.context);
+// Update 41: each job goes with its own task (two started close together
+// used to share one slot, so the second could replace the first).
+void runBackground(void* param) {
+  Background* job = static_cast<Background*>(param);
+  job->work(job->context);
+  delete job;
   vTaskDelete(nullptr);
 }
 }  // namespace
 
 void runInBackground(void (*work)(void*), void* context) {
-  background = {work, context};
+  Background* job = new Background{work, context};
   const BaseType_t otherCore = xPortGetCoreID() == 0 ? 1 : 0;
   // Update 32: at the idle task's own priority, so they take turns. At 1 a
   // long job (making a song) kept that core's idle task from ever running,
   // and the task watchdog restarted the watch (the owner's update 30 crash:
   // "froze (watchdog)", task background, in renderSound).
-  if (xTaskCreatePinnedToCore(runBackground, "background", 8192, nullptr, tskIDLE_PRIORITY, nullptr, otherCore) != pdPASS) {
+  if (xTaskCreatePinnedToCore(runBackground, "background", 8192, job, tskIDLE_PRIORITY, nullptr, otherCore) != pdPASS) {
     logf("could not start the background task");
+    delete job;
   }
 }
 

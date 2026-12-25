@@ -99,7 +99,18 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // hand and a long blue minute hand, the time in words at the top and in
   // numbers below the middle.
   const fx::LocalTime& t = info.local;
-  const float seconds = info.timeKnown ? t.second + (frame.timeMs % 1000) * 0.001f : frame.timeMs * 0.001f;
+  // Update 41 (the owner: the seconds dot ran on, then jumped back a bit):
+  // the part of a second came from the puck's own millisecond count, which
+  // doesn't turn over when the clock's second does. Now it counts from the
+  // moment the clock's second last changed, and never passes the next one.
+  static int lastSecond = -1;
+  static uint32_t secondFromMs = 0;
+  if (info.timeKnown && t.second != lastSecond) {
+    lastSecond = t.second;
+    secondFromMs = frame.timeMs;
+  }
+  const float part = std::fmin(0.999f, (frame.timeMs - secondFromMs) * 0.001f);
+  const float seconds = info.timeKnown ? t.second + part : frame.timeMs * 0.001f;
   const float now = frame.timeMs * 0.001f;
   for (int i = 0; i < 60; ++i) {
     const float a = -kPi * 0.5f + kTwoPi * i / 60.0f;

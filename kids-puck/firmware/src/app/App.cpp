@@ -113,7 +113,7 @@ constexpr SettingsPage kPages[kPageCount] = {
     // the code 1983.
     {"Settings", "", 0.0f,
      {kItBrightness, kItBackdrop, kItPalette, kItTheme, kItLoud, kItPetName, kItPage + kPgGrown}, 7},
-    {"Grown-ups", "Code 1983: everything else", 0.08f,
+    {"Grown-ups", "Ask a grown-up", 0.08f,
      {kItPage + kPgScreen, kItPage + kPgSound, kItPage + kPgPet, kItPage + kPgSafety, kItPage + kPgPower,
       kItPage + kPgConnect, kItPage + kPgExtras, kItPage + kPgChecks},
      8},
@@ -218,7 +218,7 @@ constexpr const char* kBootStepKey = "bootStep";
 constexpr const char* kOffByKey = "offBy";  // update 15: 1 both buttons, 2 Settings
 // Update 15: the top buttons can't turn the watch off in its first 15 s.
 constexpr uint32_t kNoOffBeforeMs = 15000;
-constexpr float kDoubleWindow = 0.35f;  // update 27: seconds for a second press of A
+constexpr float kDoubleWindow = 0.45f;  // update 27 (0.35), 41: seconds for a second press of A
 // What "bootStep" holds while start-up is under way; 0 once it went well.
 enum BootStep { kBootDone = 0, kBootBluetooth = 1, kBootCrewRadio = 2, kBootFirstSeconds = 3 };
 [[maybe_unused]] const char* bootStepName(int step) {
@@ -1489,7 +1489,7 @@ void App::update() {
           break;
         }
         aPending_ = kDoubleWindow;
-      } else if (aPending_ > 0.0f) {
+      } else if (aPending_ > 0.0f && !input.buttonA) {  // update 41: not while a second press is still down
         aPending_ -= dt;
         if (aPending_ <= 0.0f) {
           aPending_ = 0.0f;
@@ -1516,7 +1516,7 @@ void App::update() {
 #ifndef TOTEM_VISUALIZERS_ONLY
       // An app typing or counting takes the presses itself; holding B is
       // still brightness.
-      if (pattern_->capturesButtons() && b != fx::ButtonEvent::Hold) {
+      if (pattern_->capturesButtons() && b != fx::ButtonEvent::Hold && a != fx::ButtonEvent::Hold) {  // update 41: hold A goes home here too
         captured = b == fx::ButtonEvent::Click ? 1 : (a != fx::ButtonEvent::None ? -1 : 0);
         break;
       }
@@ -1583,7 +1583,7 @@ void App::update() {
         }
         aPending_ = kDoubleWindow;
         a = fx::ButtonEvent::None;
-      } else if (aPending_ > 0.0f) {
+      } else if (aPending_ > 0.0f && !input.buttonA) {  // update 41: not while a second press is still down
         aPending_ -= dt;
         if (aPending_ <= 0.0f) {
           aPending_ = 0.0f;

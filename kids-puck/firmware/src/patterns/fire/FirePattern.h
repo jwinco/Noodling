@@ -1,5 +1,6 @@
 #pragma once
 
+#include <atomic>
 #include <cstdint>
 
 #include "fx/beat.h"
@@ -85,6 +86,16 @@ class FirePattern : public Pattern {
   Spark sparks_[kSparks];
   // The body, lit and dark, as big-endian RGB565 ready for the canvas; 0 is
   // nothing there.
+  // Update 41 (the owner: "they do load a little slow"): painted once, on
+  // the other core, the first time either opens (0 not yet, 1 painting, 2
+  // ready); the body fades in when it is ready and is kept for next time.
+  std::atomic<int> painted_{0};
+  float bodyFade_ = 0.0f;
+  static void paintJob(void* self);
+  // The dark glow round the flame in 4 x 4 blocks, each level dithered once.
+  static constexpr int kGlowLevels = 64;
+  uint16_t glowLut_[kGlowLevels][16] = {};
+  void drawBigGlow(Px& px, float gx, float gy, float radius, float k) const;
   uint16_t bodyLit_[kBoxW * kBoxH] = {};
   uint16_t bodyDark_[kBoxW * kBoxH] = {};
 };
