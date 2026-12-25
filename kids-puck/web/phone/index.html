@@ -484,13 +484,37 @@ async function connect() {
   try {
     say('Looking for the puck...');
     const device = await navigator.bluetooth.requestDevice({ filters: [{ services: [UART] }] });
+    let joining = true;
     device.addEventListener('gattserverdisconnected', () => {
       rx = null;
       $('controls').classList.add('off');
-      say('Disconnected. Tap Connect to try again.');
+      if (!joining) say('Disconnected. Tap Connect to try again.');
     });
-    const server = await device.gatt.connect();
-    const service = await server.getPrimaryService(UART);
+    // Windows (and sometimes phones) can drop the link just after it is
+    // made, before the services are read ("GATT Server is disconnected"):
+    // try again a few times, a little slower each time.
+    let service = null, lastError = null;
+    for (let attempt = 1; attempt <= 5 && !service; attempt++) {
+      try {
+        if (attempt > 1) {
+          say('Connecting... (try ' + attempt + ' of 5)');
+          await new Promise((r) => setTimeout(r, 600 * attempt));
+        }
+        const server = device.gatt.connected ? device.gatt : await device.gatt.connect();
+        await new Promise((r) => setTimeout(r, 300));  // let the link settle
+        service = await server.getPrimaryService(UART);
+      } catch (e) {
+        lastError = e;
+        try { if (device.gatt.connected) device.gatt.disconnect(); } catch (_) {}
+      }
+    }
+    if (!service) {
+      joining = false;
+      throw new Error((lastError ? lastError.message : 'no answer') +
+        ' The puck talks to one phone or computer at a time: close this page on any other phone, then try again.' +
+        ' On a Windows computer, if it keeps failing, remove "Kids Puck" from Windows Settings, Bluetooth and devices, and try again.');
+    }
+    joining = false;
     rx = await service.getCharacteristic(RX);
     const tx = await service.getCharacteristic(TX);
     tx.addEventListener('characteristicvaluechanged', (e) => {
