@@ -74,8 +74,8 @@ def load(path):
 def main():
     root = pathlib.Path(__file__).resolve().parent.parent
     clips = sorted((root / "voice" / "kind-words").glob("[0-9][0-9]-*.mp3"))
-    if len(clips) != 52:
-        sys.exit(f"expected 52 clips, found {len(clips)}")
+    if len(clips) != 73:
+        sys.exit(f"expected 73 clips, found {len(clips)}")
     out = ["// Made by tools/voice_to_header.py from kids-puck/voice/kind-words/: the owner's",
            "// own voice saying each Kind Words line (update 34). Don't edit by hand.",
            '#include "patterns/kind/KindVoice.h"', "", "namespace kindvoice {", "", "namespace {", ""]

@@ -136,6 +136,7 @@ this was a Grown-ups page in the puck's Settings.)
 
 ## See and hear it here
 
+- **Update 42**: Molly's new Kind Words, [with her voice](previews/kind-words/update-42/molly-new-cards.mp4) and [some of the new cards](previews/kind-words/update-42/new-cards.png).
 - **Update 40**: Fire, [the candle](previews/fire/candle.mp4) and [the lighter](previews/fire/lighter.mp4) (with sound; GIFs beside them), blown out and lit by taps while the puck rocks, [turned every way](previews/fire/turned-every-way.png) and [the new flame bubble on the home screen](previews/fire/home-with-fire.png).
 - **Update 38**: [the clock pages over a picture background, swiped through and back](previews/clock/update-38-pages-over-a-picture.gif) and [the clock before the time is set](previews/clock/update-38-no-time-yet.png).
 - **Update 37**: the Bedtime routine in each pet's own pictures, [Lady](previews/bedtime/lady-bedtime-routine.mp4), [Paws](previews/bedtime/paws-bedtime-routine.mp4), [Timber](previews/bedtime/timber-bedtime-routine.mp4) and [Woodies](previews/bedtime/woodies-bedtime-routine.mp4) (GIFs beside them; update 27's are in `previews/bedtime/update-27/`), and [every one of Lady's poses](previews/lady/update-37-every-pose.gif) and [her kitten poses](previews/lady/update-37-kitten-every-pose.gif).
@@ -450,6 +451,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 39 (24 December 2026) | 26.2% | 54.8% |
 | 40 (25 December 2026) | 26.3% | 54.9% |
 | 41 (25 December 2026) | 26.3% | 54.9% |
+| 42 (25 December 2026) | 26.3% | 59.6% |
 
 ## For builders
 

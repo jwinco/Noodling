@@ -1081,6 +1081,22 @@ both means nothing arrives; rx with "far" means the distance numbers
 - Phone page `connect()`: up to 5 tries (0.6 s more each, 0.3 s settle)
   for Windows Chrome's "GATT Server is disconnected".
 
+## Update 42: Molly's second recording
+
+- 21 lines (`kindLine` 52 to 72, all `W::Everyone`, `kKindLineCount` 73)
+  in the order she said them; clips `voice/kind-words/53-*.mp3` to
+  `73-*.mp3` cut from her memo (not kept; its file name was an address),
+  `tools/voice_to_header.py` expects 73, `KindVoice.h` `kClipCount` 73 and
+  `kLongestSamples` 12 s (Twinkle is 10.1 s). Voice data 1.5 MB.
+- Transcribed with faster-whisper small.en (pip, model from huggingface;
+  medium needs cas-server.xethub.hf.co, not allowed). Line 64's ending
+  heard as "and are loved"; written "and adored" (best guess, told the
+  owner). A trailing "Yeah" after line 60 and a lone "You" at the end left
+  out.
+- New pictures `KindPicture::Sunshine`, `Universe`, `Island`.
+  `test_kindwords`: each child's deck is 69.
+  `previews/kind-words/update-42/`.
+
 ## It's a puck, not a watch (the owner, 23 December 2026)
 
 "It's called a puck for my project not watch." In anything people read
@@ -1172,6 +1188,7 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-24 | Update 34: Kind Words, 52 lines with pictures and the owner's voice (~850 KB) | 26.2% | 43.6% |
 | 2026-12-24 | Update 35: the clock's words over the hands ("O'Clock" clear) | 26.2% | 43.6% |
 | 2026-12-24 | Update 36: the child's own Settings page, Grown-ups behind the code, A twice goes back everywhere, buttons watched every 5 ms | 26.2% | 43.6% |
+| 2026-12-25 | Update 42: 21 more Kind Words in Molly's voice (~0.7 MB) | 26.3% | 59.6% |
 | 2026-12-25 | Update 41: faster fire, A twice everywhere, code hidden, smooth seconds | 26.3% | 54.9% |
 | 2026-12-25 | Update 40: Fire, a candle and a lighter | 26.3% | 54.9% |
 | 2026-12-24 | Update 39: the pets' radio in the Puck log | 26.2% | 54.8% |

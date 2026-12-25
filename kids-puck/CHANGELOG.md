@@ -4,6 +4,40 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 42 - 25 December 2026: 21 more Kind Words in Molly's voice
+
+From the owner: "More audio files from Molly. Please decipher and add them."
+
+### New
+
+- **21 new Kind Words cards**, each with Molly's own voice and a moving picture, for both children (73 cards now):
+  - "I love you to the moon and back"
+  - "I remember when you were a twinkle in my eye"
+  - "You are my sunshine"
+  - "I'm so proud of you"
+  - "I love how unique you are"
+  - "I love everything about you"
+  - "Every little flower had to push its way through the dirt"
+  - "We are a high self-esteem family"
+  - "You are smart, you are kind, you are amazing"
+  - "Every day, in every way, you are healthy and happy"
+  - "Every day, in every way, you shine brighter and brighter"
+  - "Every day, in every way, you are loved and adored"
+  - "I am so happy you are in my life"
+  - "You inspire me to be a better person every day"
+  - "You are in the universe, and the universe is in you"
+  - "Twinkle, twinkle, little star, how I wonder what you are" (sung)
+  - "Trust yourself. You are wiser than you think"
+  - "Be brave enough to follow your own heart"
+  - "Worrying about what others think is a waste of time"
+  - "You are precious" (said three times)
+  - "You are from the land of Tir na nOg"
+- Three new pictures: a big smiling sun with turning rays, a spiral of twinkling stars round a ringed planet with a heart at its middle, and Tir na nOg, a green island in the sea at sunset under a rainbow.
+
+### Changed
+
+- A voice clip can now be up to 12 seconds long (was 6), so the sung Twinkle, Twinkle fits.
+
 ## Update 41 - 25 December 2026: faster fire, back from anywhere, smooth seconds
 
 From the owner, after trying update 40: the candle and lighter "load a little slow and react a little slow"; "double click didn't return from flames. I want double click back option as well as press hold for every menu"; a photo of Settings showing the grown-ups' code; and "the little second hand bubble ... doubles back".

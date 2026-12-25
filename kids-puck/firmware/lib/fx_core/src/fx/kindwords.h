@@ -28,6 +28,7 @@ enum class KindPicture : uint8_t {
   Snail, Puzzle, Hands, Tree, Faces, Balloon, Rain, Stomp, Talk, WarmHeart,
   TwoHearts, Smile, Cookie, Bandage, Ripple, Bulb, Voice, Flowers, Magnifier,
   Laugh, Rainbow, Hug, Cape, Wiggle, Think, Gift, Cool, Brain,
+  Sunshine, Universe, Island,  // update 42
   kCount
 };
 
@@ -39,7 +40,7 @@ struct KindLine {
   float hue;         // the card's colour
 };
 
-constexpr int kKindLineCount = 52;
+constexpr int kKindLineCount = 73;  // update 42: 21 more in Molly's voice
 const KindLine& kindLine(int i);
 
 // Whose puck this is, from the child's name on the phone page: Artemis or

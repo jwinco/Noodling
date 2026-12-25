@@ -645,6 +645,51 @@ void draw(M5Canvas& c, fx::KindPicture p, float x, float y, float r, float t, fl
       twinkles(c, x, y, r * 0.95f, t, 5, 0.13f);
       break;
     }
+    case P::Sunshine: {  // update 42: a big smiling sun, its rays turning slowly
+      const float k = pop * (1.0f + 0.04f * wave(t, 2.0f));
+      circle(c, x, y, r * 0.98f, hsv(0.12f, 0.6f, 0.16f));
+      for (int i = 0; i < 12; ++i) {
+        const float a = t * 0.35f + i * kPi / 6, l = (i % 2 ? 0.8f : 0.9f) * r * k;
+        wideLine(c, x + std::cos(a) * r * 0.5f * k, y + std::sin(a) * r * 0.5f * k, x + std::cos(a) * l, y + std::sin(a) * l,
+                 r * 0.05f, hsv(0.11f, 0.75f, 1.0f));
+      }
+      circle(c, x, y + bob, r * 0.45f * k, hsv(0.13f, 0.7f, 1.0f));
+      face(c, x, y + bob, r * 0.4f * k, 0.13f, Happy, t);
+      break;
+    }
+    case P::Universe: {  // update 42: a spiral of stars round a small ringed planet, with a heart at its middle
+      for (int i = 0; i < 40; ++i) {
+        const float k = i / 40.0f, arm = (i % 2) * kPi;
+        const float a = arm + k * 5.0f + t * 0.25f, d = r * (0.12f + 0.8f * k);
+        const float tw = 0.5f + 0.5f * wave(t, 3.0f, i * 1.7f);
+        circle(c, x + std::cos(a) * d, y + std::sin(a) * d * 0.7f, r * (0.025f + 0.025f * tw), hsv(0.62f + 0.2f * k, 0.35f, 0.6f + 0.4f * tw));
+      }
+      const float px0 = x + r * 0.45f, py0 = y - r * 0.45f + bob;
+      c.fillEllipse(static_cast<int>(px0), static_cast<int>(py0), static_cast<int>(r * 0.3f), static_cast<int>(r * 0.07f), hsv(0.08f, 0.5f, 0.9f));
+      circle(c, px0, py0, r * 0.17f, hsv(0.78f, 0.55f, 0.95f));
+      heart(c, x, y, r * 0.2f * pop, 0.95f);
+      twinkles(c, x, y, r, t, 6, 0.6f);
+      break;
+    }
+    case P::Island: {  // update 42: Tir na nOg, a green island over the sea at sunset, with a rainbow
+      circle(c, x, y, r * 0.98f, hsv(0.62f, 0.55f, 0.22f));
+      dustyprops::sun(c, x, y + r * 0.05f, r * 0.32f, 1.0f, t);
+      for (int i = 0; i < 5; ++i) {
+        arc(c, x, y + r * 0.35f, r * (0.78f - i * 0.07f), kPi + 0.15f, 2 * kPi - 0.15f, r * 0.06f, hsv(i * 0.16f, 0.65f, 1.0f));
+      }
+      c.fillEllipse(static_cast<int>(x), static_cast<int>(y + r * 0.42f), static_cast<int>(r * 0.62f), static_cast<int>(r * 0.2f), hsv(0.33f, 0.65f, 0.7f));
+      circle(c, x - r * 0.22f, y + r * 0.27f + bob * 0.5f, r * 0.14f, hsv(0.33f, 0.7f, 0.55f));
+      circle(c, x + r * 0.18f, y + r * 0.25f, r * 0.17f, hsv(0.31f, 0.7f, 0.6f));
+      // The sea round it, with little waves rolling by.
+      c.fillEllipse(static_cast<int>(x), static_cast<int>(y + r * 0.6f), static_cast<int>(r * 0.85f), static_cast<int>(r * 0.2f), hsv(0.57f, 0.7f, 0.65f));
+      for (int i = 0; i < 4; ++i) {
+        const float wx = x + r * (-0.55f + 0.37f * i) + r * 0.08f * wave(t, 1.2f, i);
+        arc(c, wx, y + r * 0.66f, r * 0.1f, kPi + 0.3f, 2 * kPi - 0.3f, r * 0.03f, hsv(0.55f, 0.25f, 1.0f));
+      }
+      c.fillEllipse(static_cast<int>(x), static_cast<int>(y + r * 0.42f), static_cast<int>(r * 0.5f), static_cast<int>(r * 0.15f), hsv(0.33f, 0.65f, 0.7f));
+      twinkles(c, x, y - r * 0.2f, r * 0.8f, t, 4, 0.13f);
+      break;
+    }
     default:
       break;
   }

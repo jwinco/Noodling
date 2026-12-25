@@ -58,7 +58,7 @@ void test_each_child_gets_their_own_lines() {
   count_deck(KindWho::Artemis, &a, &b, &n);
   TEST_ASSERT_EQUAL(4, a);
   TEST_ASSERT_EQUAL(0, b);
-  TEST_ASSERT_EQUAL(48, n);
+  TEST_ASSERT_EQUAL(69, n);  // 65 for everyone (update 42) and 4 of their own
   count_deck(KindWho::Bjorn, &a, &b, &n);
   TEST_ASSERT_EQUAL(0, a);
   TEST_ASSERT_EQUAL(4, b);

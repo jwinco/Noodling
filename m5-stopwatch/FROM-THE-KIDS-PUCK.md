@@ -133,9 +133,9 @@ The full notes are in `kids-puck/CLAUDE.md` (a section per update) and
 | 25 | Both pucks' touch fixes averaged in, first real battery numbers, phone page fills every card on connect. |
 | 26 | Rug and box reveals, "name your pet?" question, sounds made on the second core, Speed check. |
 | 27 | Bedtime routine, clock pages, turns itself off when unused, good morning scene, code on the clock, faster Valentine's. |
-| 28 to 41 | In the table below. |
+| 28 to 42 | In the table below. |
 
-## Everything the Kids Puck did in updates 28 to 41 (for reference)
+## Everything the Kids Puck did in updates 28 to 42 (for reference)
 
 Kids Puck updates 28 to 31 are on `main` (published 23 December 2026);
 32 and 33 are on the work branch until the owner says publish. Each has a
@@ -169,6 +169,7 @@ full section in `kids-puck/CLAUDE.md` and an entry in
 | 40 | **Fire** for Bjorn: a candle and a lighter, the flame pointing up against gravity all the way round (upside down too) like the Fish Tank's water, tap to blow out (smoke) and tap to light (match or sparks), lit and dark bodies painted once and mixed | `fx/flame.h` (`FlameTilt`, tested), `patterns/fire/FirePattern`, sounds `Puff` and `Flick` | **Idea only**: `FlameTilt` is a better flame lean than `fx::Sway` (which stops at 0.9 rad); the Party Puck's Lighter app (50) and Candle could use it. Kids' look and taps are the Kids Puck's own. |
 | Phone page (25 Dec) | **Connecting tries again**: "GATT Server is disconnected. Cannot retrieve services" on Windows Chrome; `connect()` now retries up to 5 times and says to close the page on other phones or remove the puck from Windows Bluetooth | `web/phone/index.html` (`connect`) | **Worth copying**: the Party Puck's phone page has the same one-shot connect. |
 | 41 | Faster fire (painted once on the second core, glow table, one-multiply colour mix, per-frame flame tables), A twice works on slow screens (window paused while A is down; 0.45 s), hold A out of button-capturing apps, the code off the child's Settings, the clock's seconds dot no longer jumps back | `App.cpp` (A double press), `platform_device.cpp` (`runInBackground` passes each job with its task), `ClockPattern.cpp` (seconds counted from the second's change) | **Worth copying**: the `runInBackground` shared-slot race and the seconds dot (`timeMs % 1000` out of phase with the clock) look the same in the Party Puck. |
+| 42 | 21 more Kind Words in Molly's voice (73 in all), three new pictures (sun, universe, island), clips up to 12 s | `fx/kindwords.cpp`, `voice/kind-words/53-73`, `KindPictures.cpp` | Kids only. |
 
 ## Running diagnostics (the owner wants this on the Party Puck too)
 

@@ -13,8 +13,8 @@ struct Clip {
   size_t samples;
 };
 
-constexpr int kClipCount = 52;
-constexpr size_t kLongestSamples = 16000 * 6;  // no clip is longer than 6 s
+constexpr int kClipCount = 73;  // update 42
+constexpr size_t kLongestSamples = 16000 * 12;  // no clip is longer than 12 s (update 42: Twinkle is 11)
 extern const Clip kClips[kClipCount];
 
 }  // namespace kindvoice

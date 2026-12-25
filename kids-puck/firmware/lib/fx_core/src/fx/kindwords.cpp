@@ -77,6 +77,28 @@ const KindLine kLines[kKindLineCount] = {
     {"You are so brave", P::Lion, K::Say, W::Bjorn, kTry},
     {"You are a|great helper", P::Hands, K::Say, W::Bjorn, kKind},
     {"You make me smile", P::Smile, K::Say, W::Bjorn, kLoved},
+    // Update 42: Molly's second recording, in her order.
+    {"I love you to the|moon and back", P::Moon, K::Say, W::Everyone, kLoved},
+    {"I remember when you|were a twinkle|in my eye", P::OneStar, K::Say, W::Everyone, kLoved},
+    {"You are my|sunshine", P::Sunshine, K::Say, W::Everyone, kLoved},
+    {"I'm so proud|of you", P::Cape, K::Say, W::Everyone, kTry},
+    {"I love how unique|you are", P::Flowers, K::Say, W::Everyone, kYou},
+    {"I love everything|about you", P::Heart, K::Say, W::Everyone, kLoved},
+    {"Every little flower|had to push its way|through the dirt", P::Seed, K::Say, W::Everyone, kTry},
+    {"We are a high|self-esteem family", P::Home, K::Say, W::Everyone, kYou},
+    {"You are smart,|you are kind,|you are amazing", P::Bulb, K::Say, W::Everyone, kYou},
+    {"Every day, in every|way, you are healthy|and happy", P::Smile, K::Say, W::Everyone, kFeel},
+    {"Every day, in every|way, you shine|brighter and brighter", P::Sunshine, K::Say, W::Everyone, kTry},
+    {"Every day, in every|way, you are loved|and adored", P::TwoHearts, K::Say, W::Everyone, kLoved},
+    {"I am so happy you|are in my life", P::WarmHeart, K::Say, W::Everyone, kLoved},
+    {"You inspire me to be|a better person|every day", P::Rainbow, K::Say, W::Everyone, kKind},
+    {"You are in the|universe, and the|universe is in you", P::Universe, K::Say, W::Everyone, kYou},
+    {"Twinkle, twinkle,|little star, how I|wonder what you are", P::OneStar, K::Say, W::Everyone, kYou},
+    {"Trust yourself.|You are wiser|than you think", P::Think, K::Say, W::Everyone, kYou},
+    {"Be brave enough to|follow your own heart", P::Lion, K::Say, W::Everyone, kTry},
+    {"Worrying about what|others think is a|waste of time", P::Balloon, K::Say, W::Everyone, kFeel},
+    {"You are precious", P::Gift, K::Say, W::Everyone, kLoved},
+    {"You are from the|land of Tir na nOg", P::Island, K::Say, W::Everyone, kYou},
 };
 
 bool sameName(const char* a, const char* b) {
