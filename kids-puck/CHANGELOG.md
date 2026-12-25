@@ -4,6 +4,33 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 41 - 25 December 2026: faster fire, back from anywhere, smooth seconds
+
+From the owner, after trying update 40: the candle and lighter "load a little slow and react a little slow"; "double click didn't return from flames. I want double click back option as well as press hold for every menu"; a photo of Settings showing the grown-ups' code; and "the little second hand bubble ... doubles back".
+
+### Changed
+
+- **The candle and lighter open faster**: their pictures are painted once, on the puck's second processor, and kept, so the flame shows at once and the candle or lighter fades in a moment later. Opening them again is instant.
+- **They move faster**: each picture takes about a third of the work it did, and the flame swings upright about twice as quickly when the puck turns.
+- Pressing A twice now has a little longer to count as a double press (0.45 s, was 0.35 s).
+
+### Fixed
+
+- **Pressing A twice didn't go home from slow screens like the fire ones**: on a slow screen the gap between the two presses could run out while the second press was still being counted, so it went to the app before instead. It now waits while a press is still coming through. Pressing A twice and holding A both go back on every screen and menu.
+- Holding A didn't go home from Timers (it used every press itself). It does now.
+- **The grown-ups' code was shown on the child's Settings page** ("Code 1983: everything else"). It now says "Ask a grown-up".
+- **The seconds dot on the clock jumped back a little** every so often. Its share of a second came from the puck's own timer, which didn't turn over with the clock's second. It now counts from the moment the second changes, so it only ever goes forward.
+- Two jobs started on the second processor at nearly the same moment (making a sound and painting the fire) could get mixed up. Each now carries its own.
+
+## Phone page - 25 December 2026: connecting tries again
+
+From the owner, a photo of the phone page on a Windows computer: "Could not connect: GATT Server is disconnected. Cannot retrieve services."
+
+### Fixed
+
+- The link to the puck can drop just after it is made, before the page has read what the puck offers (common with Chrome on Windows). The page now tries again by itself, up to five times, a little slower each time, and says "Connecting... (try 2 of 5)" while it does.
+- If it still can't connect, it now says what to check: the puck talks to one phone or computer at a time, so close the page on any other phone; on Windows, remove "Kids Puck" from Settings, Bluetooth and devices, then try again.
+
 ## Update 40 - 25 December 2026: Fire, a candle and a lighter
 
 From the owner: "Bjorn really likes fire so let's put a lighter and a candle visual on - not crew mode just visual. Make sure they're good quality and flame tilts like the water. Tap to blow out and light."

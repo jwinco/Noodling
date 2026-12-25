@@ -1061,6 +1061,26 @@ both means nothing arrives; rx with "far" means the distance numbers
 - Computer frame time 1.8 ms (candle), 2.8 ms (lighter), as Candle 103's
   2.0 ms; puck unmeasured. Previews `previews/fire/`.
 
+## Update 41: faster fire, A twice everywhere, seconds dot
+
+- `FirePattern`: bodies painted once with `platform::runInBackground`
+  (`painted_` 0/1/2, `paintJob`), kept across opens, faded in
+  (`bodyFade_`); dark glow in 4 x 4 blocks from `glowLut_`
+  (`drawBigGlow`); body mix by the 565 spread-multiply trick; the flame's
+  bend and width from 96-step tables per frame. Computer 0.6 ms candle,
+  1.0 ms lighter (were 1.8, 2.8). `FlameTilt` stiffness 60, damping 8.
+- `runInBackground` (device) passes each job with its task (`new
+  Background`, deleted after): the one shared slot could be overwritten.
+- App: `kDoubleWindow` 0.45 s, and the A window doesn't run out while A
+  is down (`!input.buttonA`): on slow frames the latch shows each press
+  over two frames, so the window expired between them. Hold A goes home
+  from `capturesButtons()` apps (Timers) too.
+- Settings Grown-ups row says "Ask a grown-up" (it showed the code).
+- `ClockPattern`: the seconds dot's fraction counts from when `t.second`
+  changed (was `timeMs % 1000`, out of phase, so it jumped back).
+- Phone page `connect()`: up to 5 tries (0.6 s more each, 0.3 s settle)
+  for Windows Chrome's "GATT Server is disconnected".
+
 ## It's a puck, not a watch (the owner, 23 December 2026)
 
 "It's called a puck for my project not watch." In anything people read
@@ -1152,6 +1172,7 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-24 | Update 34: Kind Words, 52 lines with pictures and the owner's voice (~850 KB) | 26.2% | 43.6% |
 | 2026-12-24 | Update 35: the clock's words over the hands ("O'Clock" clear) | 26.2% | 43.6% |
 | 2026-12-24 | Update 36: the child's own Settings page, Grown-ups behind the code, A twice goes back everywhere, buttons watched every 5 ms | 26.2% | 43.6% |
+| 2026-12-25 | Update 41: faster fire, A twice everywhere, code hidden, smooth seconds | 26.3% | 54.9% |
 | 2026-12-25 | Update 40: Fire, a candle and a lighter | 26.3% | 54.9% |
 | 2026-12-24 | Update 39: the pets' radio in the Puck log | 26.2% | 54.8% |
 | 2026-12-24 | Update 38: name and battery before the time is set, clock pages over a picture, clock chip in the log | 26.2% | 54.8% |

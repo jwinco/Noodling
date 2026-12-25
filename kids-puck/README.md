@@ -449,6 +449,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 38 (24 December 2026) | 26.2% | 54.8% |
 | 39 (24 December 2026) | 26.2% | 54.8% |
 | 40 (25 December 2026) | 26.3% | 54.9% |
+| 41 (25 December 2026) | 26.3% | 54.9% |
 
 ## For builders
 
