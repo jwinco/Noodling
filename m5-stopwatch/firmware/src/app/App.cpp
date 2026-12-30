@@ -91,7 +91,7 @@ enum SettingItem {
   // Safety
   kItHelp, kItFall, kItLost, kItLock, kItAuto, kItWater,
   // Battery and power
-  kItPartyNight, kItBattery, kItSaver, kItCalm, kItFast, kItPort, kItTopOff, kItTurnOff,
+  kItPartyNight, kItBattery, kItSaver, kItLowOff, kItCalm, kItFast, kItPort, kItTopOff, kItTurnOff,
   // Connections
   kItBluetooth, kItWifi,
   // Gizmoth
@@ -133,8 +133,8 @@ constexpr SettingsPage kPages[kPageCount] = {
      {kItPartyNight, kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear, kItEnd}},
     {"Safety", "Help, falls, lost, lock, water", 0.02f,
      {kItHelp, kItFall, kItLost, kItLock, kItAuto, kItWater, kItEnd}},
-    {"Battery and power", "Saver, fast charge, sleep, off", 0.33f,
-     {kItBattery, kItSaver, kItCalm, kItFast, kItPort, kItTopOff, kItTurnOff, kItEnd}},
+    {"Battery and power", "Saver, off at 3%, fast charge, sleep", 0.33f,
+     {kItBattery, kItSaver, kItLowOff, kItCalm, kItFast, kItPort, kItTopOff, kItTurnOff, kItEnd}},
     {"Connections", "Bluetooth, Wi-Fi", 0.60f, {kItBluetooth, kItWifi, kItEnd}},
     {"Gizmoth", "Its stage, fill up, a new egg", 0.82f, {kItPetStage, kItPetFill, kItPetEgg, kItEnd}},
     {"Extras", "Surprises, flashlight, dares", 0.16f,
@@ -239,7 +239,8 @@ namespace {
 constexpr const char* kBootStepKey = "bootStep";
 // Update 61: how the watch was last turned off, shown on the next welcome:
 // 1 both top buttons, 2 Settings, Turn off.
-[[maybe_unused]] constexpr const char* kOffByKey = "offBy";
+[[maybe_unused]] constexpr const char* kOffByKey = "offBy";  // 1 top buttons, 2 Settings, 4 low battery (update 70)
+[[maybe_unused]] constexpr const char* kLowOffKey = "lowOff";  // update 70: off at 3%, on by default
 // What "bootStep" holds while start-up is under way; 0 once it went well.
 enum BootStep { kBootDone = 0, kBootBluetooth = 1, kBootCrewRadio = 2, kBootFirstSeconds = 3 };
 [[maybe_unused]] const char* bootStepName(int step) {
@@ -307,9 +308,13 @@ void App::beginWelcome() {
   }
   const int offBy = platform::loadSetting(kOffByKey, 0);
   if (offBy != 0) {
-    addWelcomeLine(grey(), "Last time: turned off by %s", offBy == 1 ? "both top buttons" : "Settings");
+    addWelcomeLine(grey(), "Last time: turned off by %s",
+                   offBy == 1   ? "both top buttons"
+                   : offBy == 4 ? "itself (battery low, to keep the time)"
+                                : "Settings");
     platform::saveSetting(kOffByKey, 0);
   }
+  lowBattOn_ = platform::loadSetting(kLowOffKey, 1) != 0;
   const int last = platform::loadSetting(kBootStepKey, kBootDone);
   if (last != kBootDone) {
     safeStart_ = true;
@@ -749,6 +754,9 @@ void App::fillSettings() {
         menu_.setItem(row, "Battery", text, 0.33f);
         break;
       case kItSaver: menu_.setItem(row, "Battery saver", onOff(info.batterySaver, "On - dims below 20%"), 0.36f); break;
+      case kItLowOff:  // update 70, from the Kids Puck
+        menu_.setItem(row, "Off at 3%", onOff(lowBattOn_, "On - keeps the clock's time"), 0.02f);
+        break;
       case kItPartyNight:  // update 69
         menu_.setItem(row, "Party night", onOff(info.partyNight, "On - alerts, buzz, saver, auto-lock"), 0.90f);
         break;
@@ -976,6 +984,10 @@ void App::menuPicked(int row) {
       case kItWater: party_.setFeature(Party::Feature::WaterReminder, !info.waterReminder); break;
       // Battery and power
       case kItSaver: party_.setBatterySaver(!info.batterySaver); break;
+      case kItLowOff:
+        lowBattOn_ = !lowBattOn_;
+        platform::saveSetting(kLowOffKey, lowBattOn_ ? 1 : 0);
+        break;
       case kItPartyNight:
         party_.setPartyNight(!info.partyNight);
         if (info.partyNight) buzz::play(fx::Buzz::Twice);  // now on: a buzz to feel
@@ -1230,6 +1242,71 @@ void App::drawNoMicrophone() {
 #ifndef TOTEM_VISUALIZERS_ONLY
 // Update 61: while both top buttons are held (and may end in sleep), a ring
 // round the edge fills over 4 s and says what letting go will do.
+// Update 70, copied from the Kids Puck's update 43: at 3% or less for 20 s,
+// not charging, a "charge me" picture for 10 s, then off, so the clock chip
+// keeps the time on the charge that's left (its own backup is a tiny
+// capacitor). Plugging in stops it. Settings, Battery and power, "Off at
+// 3%" switches it off.
+void App::runLowBattery(float dt) {
+  const PartyInfo& info = party_.info();
+  const bool wasWarning = lowBattWarn_ > 0.0f;
+  const fx::LowBattState st = lowBatt_.update(dt, info.battery, info.charging, lowBattOn_);
+  lowBattWarn_ = st == fx::LowBattState::Warning ? std::fmax(0.001f, lowBatt_.warning()) : 0.0f;
+  if (lowBattWarn_ > 0.0f && !wasWarning) {
+    platform::logf("battery %d%%: turning off in %d s unless plugged in", info.battery, static_cast<int>(fx::kLowBattWarn));
+    platform::trail("battery low %d%%", info.battery);
+    buzz::play(fx::Buzz::Twice);
+  }
+  if (st == fx::LowBattState::TurnOff) lowBattNow_ = true;
+}
+
+// The picture: an empty red battery with a plug going into it, a ring of
+// dots running out.
+void App::drawLowBattery() {
+  if (lowBattWarn_ <= 0.0f) return;
+  const float cx = canvas_.width() * 0.5f, cy = canvas_.height() * 0.5f, R = cx < cy ? cx : cy;
+  const float p = lowBattWarn_;
+  fastdraw::circle(canvas_, cx, cy, R * 0.70f, fx::hsv565(0.0f, 0.5f, 0.10f));
+  constexpr int kDots = 48;
+  for (int i = 0; i < kDots; ++i) {
+    const float a = -1.5707963f + 6.2831853f * i / kDots;
+    const bool left = static_cast<float>(i) / kDots >= p;
+    fastdraw::circle(canvas_, cx + std::cos(a) * R * 0.64f, cy + std::sin(a) * R * 0.64f, left ? R * 0.03f : R * 0.015f,
+                     left ? fx::hsv565(0.02f, 0.7f, 1.0f) : fx::hsv565(0.0f, 0.3f, 0.3f));
+  }
+  // The battery, on its side: outline, cap, one red sliver that blinks.
+  const uint16_t white = fx::hsv565(0.0f, 0.0f, 0.95f), bg = fx::hsv565(0.0f, 0.5f, 0.10f);
+  const int t = static_cast<int>(R * 0.03f) + 1;
+  const int bw = static_cast<int>(R * 0.42f), bh = static_cast<int>(R * 0.24f);
+  const int bx = static_cast<int>(cx - R * 0.38f), by = static_cast<int>(cy - R * 0.2f - bh * 0.5f);
+  canvas_.fillRoundRect(bx, by, bw, bh, t * 2, white);
+  canvas_.fillRoundRect(bx + t, by + t, bw - 2 * t, bh - 2 * t, t, bg);
+  const int capW = t * 2, capX = bx + bw;
+  canvas_.fillRect(capX, by + bh / 3, capW, bh - 2 * (bh / 3), white);
+  const bool blinkOn = (platform::millis() / 400) % 2 == 0;
+  if (blinkOn) canvas_.fillRect(bx + 2 * t, by + 2 * t, bw / 7, bh - 4 * t, fx::hsv565(0.0f, 0.9f, 1.0f));
+  // The plug, two prongs pointing at the cap, sliding in and out a little.
+  const float pull = 0.5f + 0.5f * std::sin(platform::millis() * 0.006f);
+  const int prong = static_cast<int>(R * 0.06f);
+  const int px = capX + capW + static_cast<int>(R * (0.03f + 0.05f * pull)) + prong;
+  const int pw = static_cast<int>(R * 0.12f), ph = static_cast<int>(R * 0.15f);
+  const int mid = by + bh / 2, py = mid - ph / 2;
+  const uint16_t green = fx::hsv565(0.33f, 0.7f, 0.9f);
+  canvas_.fillRect(px - prong, mid - ph / 4 - t / 2, prong, t, white);
+  canvas_.fillRect(px - prong, mid + ph / 4 - t / 2, prong, t, white);
+  canvas_.fillRoundRect(px, py, pw, ph, t, green);
+  const int cordEnd = static_cast<int>(cx + R * 0.52f);
+  if (cordEnd > px + pw) canvas_.fillRect(px + pw, mid - t / 2, cordEnd - px - pw, t, green);
+  canvas_.setTextDatum(middle_center);
+  canvas_.setTextColor(TFT_WHITE);
+  canvas_.setFont(&fonts::FreeSansBold12pt7b);
+  canvas_.drawString("Charge me!", static_cast<int>(cx), static_cast<int>(cy + R * 0.12f));
+  canvas_.setFont(&fonts::FreeSans9pt7b);
+  canvas_.setTextColor(fx::hsv565(0.0f, 0.2f, 0.8f));
+  canvas_.drawString("Turning off", static_cast<int>(cx), static_cast<int>(cy + R * 0.29f));
+  canvas_.drawString("to keep the time", static_cast<int>(cx), static_cast<int>(cy + R * 0.40f));
+}
+
 void App::drawTopButtonHold() {
   if (!bothCanSleep_ || (bothFor_ < kOffShowAfter && !offHeld_)) return;
   const PartyInfo& info = party_.info();
@@ -1611,6 +1688,7 @@ void App::update() {
   if (listening_ && screen_ == Screen::Pattern) hear();
   runParty(dt);
 #ifndef TOTEM_VISUALIZERS_ONLY
+  runLowBattery(dt);
   runPower();
   const bool lost = party_.info().lostMode;
   if (lost && !wasLost_) allPatterns()[kLostApp]->begin(canvas_.width(), canvas_.height());
@@ -1685,6 +1763,7 @@ void App::update() {
   }
 #ifndef TOTEM_VISUALIZERS_ONLY
   drawTopButtonHold();
+  drawLowBattery();
 #endif
   platform::present(canvas_);
   ++frame_;
@@ -1695,6 +1774,14 @@ void App::update() {
     platform::logf("asleep until a top button");
     platform::trail("asleep (top buttons)");
     platform::sleepUntilTopButton();
+  }
+  if (lowBattNow_) {
+    lowBattNow_ = false;
+    lowBatt_.reset();
+    platform::logf("turning off: battery low");
+    platform::trail("off: battery %d%%", party_.info().battery);
+    platform::saveSetting(kOffByKey, 4);
+    platform::powerOff();
   }
 #endif
 

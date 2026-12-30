@@ -10,6 +10,13 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 70: off at 3% (30 December 2026)
+
+- `fx/lowbatt.h` and `test/test_lowbatt` copied unchanged from the Kids
+  Puck's update 43. `App::runLowBattery` / `drawLowBattery` (copied, the
+  Kids Puck's yawn swapped for a double buzz, "Going to sleep" for
+  "Turning off"), key "lowOff" (on), offBy 4. Full builds only.
+
 ## Update 69: bigger program area, Calm screens, Party night (24 December 2026)
 
 - `firmware/partitions-puck.csv` (the Kids Puck's update 30 layout): one

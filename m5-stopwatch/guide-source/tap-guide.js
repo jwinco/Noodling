@@ -43,8 +43,13 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 69</h2>
+  <h2>What's new in update 70</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 70: off at 3% to keep the time</h3>
+  <ul class="small" style="margin:0 0 4px">
+    <li>The watch's clock has only a tiny backup, so a flat battery loses the time. Now at 3% it shows <b>Charge me!</b>
+    for 10 seconds and turns itself off, keeping the time. Plugging in stops it. Switch: Settings, Battery and power, <b>Off at 3%</b>.</li>
+  </ul>
   <h3>Update 69: more room, longer battery, Party night</h3>
   <ul class="small" style="margin:0 0 4px">
     <li><b>Party night</b> (Settings, Crew): one switch for a night out. Alerts, buzz, the fall alert, the battery saver
@@ -70,12 +75,6 @@ const { chromium } = require('playwright');
     <li><b>Buzz for alerts</b>: the watch vibrates for messages and alerts (Settings, Sound and beat).</li>
     <li><b>watch log</b> (Settings, System checks): what it did lately and the last crash, also on the phone page.</li>
   </ul>
-  <h3>Updates 63 and 64</h3>
-  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.0in;text-align:center"><img class="watch" src="img/devin-meter.png" style="width:100%"><div class="cap">Devin's Fun Meter</div></div>
-    <p class="small" style="margin:0">Devin's newest Fun Meter dial, now in <b>Light Shows, Beat Shows</b> too, and in the
-    Visualizers only install.</p>
-  </div>
 <div class="foot"><span>TAP</span><span>2</span></div>`);
 
     // What it is.

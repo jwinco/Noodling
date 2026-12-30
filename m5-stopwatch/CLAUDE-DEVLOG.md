@@ -3,6 +3,13 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-30 (update 70)
+- Off at 3% copied from the Kids Puck. Both simulators held the pretend
+  battery at 5% or more, so it could never be tried; ours now starts at
+  `STOPWATCH_BATTERY` even below 5. Checked: at 2% the warning comes at
+  20 s and it turns off 10 s later; with `STOPWATCH_CHARGING` from 24 s it
+  stays on.
+
 ## 2026-12-24 (update 69)
 - A check of everything first: every show in all four simulators (430
   runs, 150 frames each) with no crash, no missing picture and no warning

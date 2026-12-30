@@ -15,6 +15,46 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 70 - 30 December 2026: off at 3% to keep the time
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-70/Party-Puck-Guide.pdf)
+
+From the owner: "build and push battery protection for party pucks", then
+"copy the kids puck battery protection now". Copied from the Kids Puck's
+update 43. The Puck's clock has no backup battery of its own, only a tiny
+one that lasts seconds, so a Puck that runs completely flat forgets the
+time (the clock, birthdays, set times and the New Year countdown are then
+wrong until the phone page sets it again).
+
+**New**
+- **Off at 3%** (Settings, Battery and power; on to start): when the
+  battery stays at 3% or less for 20 seconds and the Puck isn't plugged in,
+  it shows a "Charge me!" picture (an empty red battery with a plug sliding
+  toward it, a ring of dots running out) for 10 seconds with a double buzz,
+  then turns itself off. The little charge left keeps the clock running
+  while it's off. Plugging it in during the picture stops it. In every full
+  build (B14, Molly's and TAP); the visualizers build has no Settings or
+  clock to keep, so it's not there.
+- The start screen afterwards says "Last time: turned off by itself
+  (battery low, to keep the time)", and the Puck log notes the battery
+  level it turned off at.
+
+**Changed**
+- The Battery and power page's description lists "off at 3%".
+- The simulator's pretend battery can start below 5%
+  (`STOPWATCH_BATTERY=2`), to try it.
+- The guide's page 2 drops updates 63 and 64 to make room.
+
+**Not known yet**
+- How long the clock keeps going on what's left at 3%: probably days, not
+  hours, but not measured. A Puck left flat for a long time could still
+  lose the time.
+- Whether 3% on the Puck's battery reading is really near empty, and
+  whether Turn off fully cuts the power on this watch (C-028). Untested on
+  a Puck.
+
+---
+
 ## Update 69 - 24 December 2026: more room, longer battery, Party night
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-69/Party-Puck-Guide.pdf)

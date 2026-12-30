@@ -61,13 +61,18 @@ table.tight td, table.tight th { padding: 2px 6px; }
   <p class="sub" style="margin-top:10px;color:#9ff0ff"><b>To turn it off: double-click the power button.</b> Don't hold it:
   holding it makes the green light blink (download mode) and the battery keeps draining. To sleep instead: hold both
   top buttons for 4 seconds and let go; a top button wakes it.</p>
-  <p class="sub" style="margin-top:10px;color:#ffb6f0">Update 69 · December 2026</p>
+  <p class="sub" style="margin-top:10px;color:#ffb6f0">Update 70 · December 2026</p>
 </div>
 
 <!-- what's new -->
 <div class="page">
-  <h2>What's new in update 69</h2>
+  <h2>What's new in update 70</h2>
   <p class="small">Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 70: off at 3% to keep the time</h3>
+  <ul class="small" style="margin:0 0 4px">
+    <li>The Puck's clock has only a tiny backup, so a flat battery loses the time. Now at 3% it shows <b>Charge me!</b>
+    for 10 seconds and turns itself off, keeping the time. Plugging in stops it. Switch: Settings, Battery and power, <b>Off at 3%</b>.</li>
+  </ul>
   <h3>Update 69: more room, longer battery, Party night</h3>
   <ul class="small" style="margin:0 0 4px">
     <li><b>Party night</b> (Settings, Crew): one switch for a night out. Alerts, buzz, the fall alert, the battery saver
@@ -93,12 +98,6 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <li><b>Buzz for alerts</b>: the Puck vibrates for messages and alerts (Settings, Sound and beat).</li>
     <li><b>Puck log</b> (Settings, System checks): what it did lately and the last crash, also on the phone page.</li>
   </ul>
-  <h3>Updates 63 and 64</h3>
-  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.0in;text-align:center"><img class="watch" src="img/devin-meter.png" style="width:100%"><div class="cap">Devin's Fun Meter</div></div>
-    <p class="small" style="margin:0">Devin's newest Fun Meter dial, now in <b>Light Shows, Beat Shows</b> too, and in the
-    Visualizers only install.</p>
-  </div>
 <div class="foot"><span>Party Puck</span><span>2</span></div>
 </div>
 
@@ -380,9 +379,10 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Lost screen</td><td>If Lost no longer comes up by itself after a fall (the app still works) (Safety)</td></tr>
     <tr><td>Ear warnings</td><td>No "earplugs?" warnings (Sound and beat)</td></tr>
     <tr><td>Water reminder</td><td>No hourly nudge to drink water (Safety)</td></tr>
+    <tr><td>Off at 3%</td><td>A flat battery can lose the clock's time (Battery and power)</td></tr>
     <tr><td>Battery saver</td><td>The screen no longer dims below 20% battery (Battery and power)</td></tr>
     <tr><td>Calm screens</td><td>Still screens draw at full speed again (Battery and power)</td></tr>
-    <tr><td>Fast charge</td><td>(Off to start.) On, 425 mA charging under 80%, screen dimmed (Battery and power)</td></tr>
+    <tr><td>Fast charge</td><td>(Off to start.) On, faster charging under 80% (Battery and power)</td></tr>
     <tr><td>Flashlight shortcut</td><td>Holding A on the clock opens the menu, not the Flashlight (Extras)</td></tr>
     <tr><td>Lost lock</td><td>Lost mode no longer locks the Puck, even with a code set (Safety)</td></tr>
     <tr><td>Party mode auto-lock</td><td>(Off to start.) Locks after lying still with no phone (Safety)</td></tr>
@@ -391,14 +391,13 @@ table.tight td, table.tight th { padding: 2px 6px; }
     <tr><td>Spicy dares</td><td>Naughty Dares deals only the mild deck (Extras)</td></tr>
     <tr><td>New Year countdown</td><td>Midnight no longer takes over your screen (Crew)</td></tr>
     <tr><td>Pet sounds</td><td>Gizmoth stops chirping (Sound and beat)</td></tr>
-    <tr><td>Top buttons sleep</td><td>Holding A and B no longer puts it to sleep; help comes at 2 s while held (Battery and power)</td></tr>
+    <tr><td>Top buttons sleep</td><td>Holding A and B no longer puts it to sleep (Battery and power)</td></tr>
     <tr><td>Port power</td><td>(Off to start.) On powers the side port for an add-on (Battery and power)</td></tr>
     <tr><td>DJ booth</td><td>The DJ's phone can no longer switch or steer your show (Crew)</td></tr>
     <tr><td>Easter eggs</td><td>No secret code, fortunes, upside-down clock, 11:11, 14:14, burn night, hot dogs (Extras)</td></tr>
   </table>
   <h3>Flashlight</h3>
-  <p>In <b>Tools</b>, or <b>hold A on the clock</b>: the whole screen white at full brightness. Tap for red, which keeps
-  your eyes used to the dark. It uses the most battery of anything, so don't leave it on.</p>
+  <p>In <b>Tools</b>, or <b>hold A on the clock</b>: full white. Tap for red. It uses the most battery, so don't leave it on.</p>
   <div class="foot"><span>Party Puck</span><span>11</span></div>
 </div>
 

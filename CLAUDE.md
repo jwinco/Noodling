@@ -591,6 +591,10 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Party night (`Party::setPartyNight`, Crew page, puts the old values back
   when turned off); a shorter guide page 2. Mark any new still screen
   `isCalm()`.
+  **Update 70**: Off at 3% copied from the Kids Puck's update 43
+  (`fx/lowbatt.h`, `App::runLowBattery`, key "lowOff", offBy 4), so a
+  flat battery doesn't lose the clock's time. Simulator:
+  `STOPWATCH_BATTERY=2`.
 - **Update 55**: Devin's Fun Meter (131, Party), by the owner's friend
   Devin Throngard (github.com/deeveaux/Stopwatch, branch PartyPack),
   brought in as written; credit him with Justin. `src/patterns/partypack/`
@@ -819,3 +823,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-24 | Start with the last app by default, Speed check, crash log in two memories, from the Kids Puck (update 67); visualizers 12.4% / 20.3%; Molly's edition 30.1% / 70.4%; TAP 26.5% / 60.0% | 26.6% | 67.5% |
 | 2026-12-24 | It's a Puck on every screen, phone page and guide (TAP: watch), Checking the Puck card (update 68); visualizers 12.4% / 20.3%; Molly's edition 30.1% / 70.4%; TAP 26.5% / 60.0% | 26.6% | 67.5% |
 | 2026-12-24 | Bigger program area (13.9 MB, settings kept), Calm screens, Party night, shorter guide page 2 (update 69); visualizers 12.4% / 9.1%; Molly's edition 30.1% / 31.7%; TAP 26.5% / 27.0% | 26.6% | 30.4% |
+| 2026-12-30 | Off at 3% to keep the clock's time, from the Kids Puck (update 70); visualizers 12.4% / 9.1%; Molly's edition 30.1% / 31.7%; TAP 26.5% / 27.0% | 26.6% | 30.4% |

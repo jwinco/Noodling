@@ -12,6 +12,7 @@
 #include "app/NameEditScreen.h"
 #include "app/Party.h"
 #include "fx/audio.h"
+#include "fx/lowbatt.h"
 #include "fx/brightness.h"
 #include "fx/button.h"
 #include "fx/name.h"
@@ -159,6 +160,13 @@ class App {
   int menuKind_ = 0;           // which list the menu shows (App.cpp)
   bool eggArmed_ = false;      // Settings, Gizmoth: New egg tapped once
   bool offArmed_ = false;      // Settings: Turn off tapped once
+  // Update 70 (the Kids Puck's update 43): off at 3% so the clock keeps the time.
+  fx::LowBattery lowBatt_;
+  float lowBattWarn_ = 0.0f;   // 0 to 1 through the "charge me" picture
+  bool lowBattNow_ = false;
+  bool lowBattOn_ = true;      // Settings, Battery and power, Off at 3% ("lowOff")
+  void runLowBattery(float dt);
+  void drawLowBattery();
   int settingsPage_ = 0;
   uint32_t lastTrailOkMs_ = 0;  // update 65: the watch log's "ok" lines       // which Settings page shows (App.cpp, update 60)
   int category_ = -1;          // the category the app showing was opened from
