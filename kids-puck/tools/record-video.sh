@@ -25,7 +25,7 @@ SDL_VIDEODRIVER="${SDL_VIDEODRIVER:-dummy}" SDL_AUDIODRIVER="${SDL_AUDIODRIVER:-
 STOPWATCH_PATTERN="$pattern" STOPWATCH_SHOT="$work/f%04d.bmp" STOPWATCH_SHOT_EVERY="$every" \
 STOPWATCH_SHOT_FRAME="${STOPWATCH_SHOT_FRAME:-2}" STOPWATCH_SHOT_COUNT="$frames" \
 STOPWATCH_SHOT_TIMES="$work/times.txt" STOPWATCH_SOUND_OUT="$work/sound.wav" \
-  firmware/.pio/build/sim/program >/dev/null
+  firmware/.pio/build/sim/program >/dev/null || true  # it may turn itself off (exits) before the last frame
 
 mkdir -p "$(dirname "$out")"
 python3 - "$work" "$out" <<'PY'

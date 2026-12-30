@@ -4,6 +4,27 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 43 - 30 December 2026: battery protection, off at 3% to keep the time
+
+From the owner: "I want battery protection for kid pucks." The puck's clock has no backup battery of its own, only a tiny one that lasts seconds, so a puck that runs completely flat forgets the time, and then bedtime, the screen lock and the countdowns go wrong until a phone sets it again.
+
+### New
+
+- **Off at 3%**: when the battery stays at 3% or less for 20 seconds and the puck isn't plugged in, it shows a "Charge me!" picture (an empty red battery with a plug sliding toward it, a ring of dots running out) for 10 seconds with a yawn, then turns itself off. The little charge left keeps the clock running while it's off, so the time is still right when it's charged.
+- Plugging it in during the picture stops it.
+- Grown-ups, Battery and power, **Off at 3%**: on by default; tap to turn it off.
+- The start screen afterwards says "Last time: turned off by itself (battery low, to keep the time)", and the Puck log notes the battery level and voltage it turned off at.
+
+### Changed
+
+- The Battery and power page's description lists "off at 3%".
+
+### Not known yet
+
+- How long the clock keeps going on what's left at 3%: probably days, not hours, but not measured. A puck left flat for a long time could still lose the time.
+- Whether 3% on the puck's battery reading is really near empty. The Puck log will show the voltage it turned off at.
+- Untested on a puck.
+
 ## Update 42 - 25 December 2026: 21 more Kind Words in Molly's voice
 
 From the owner: "More audio files from Molly. Please decipher and add them."

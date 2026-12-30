@@ -1,6 +1,7 @@
 #pragma once
 
 #include "fx/autooff.h"
+#include "fx/lowbatt.h"
 #include <M5GFX.h>
 
 #include <cstddef>
@@ -125,6 +126,8 @@ class App {
   void drawTurningOff();
   void runAutoOff(float dt, bool active);  // update 27
   void drawAutoOff();
+  void runLowBattery(float dt);  // update 43
+  void drawLowBattery();
   int clockSwipe(const TouchInfo& touch);  // update 27: the Clock's pages
   void drawClockDots();
   void drawBackdrop(const FrameInfo& frame);
@@ -193,6 +196,10 @@ class App {
   fx::AutoOff autoOff_;       // update 27: turns off after 10 minutes of nothing
   float autoOffWarn_ = 0.0f;   // 0 to 1 through the "going to sleep" warning
   bool autoOffNow_ = false;
+  fx::LowBattery lowBatt_;     // update 43: off at 3% so the clock keeps the time
+  float lowBattWarn_ = 0.0f;   // 0 to 1 through the "charge me" picture
+  bool lowBattNow_ = false;
+  bool lowBattOn_ = true;      // the grown-ups' switch ("lowOff")
   float aPending_ = 0.0f;      // update 27: waiting this long for a second press of A
   bool swipeDown_ = false, swipedOff_ = false, swipeArmed_ = false;
   float swipeX0_ = 0, swipeY0_ = 0, swipeX1_ = 0, swipeY1_ = 0;
