@@ -604,6 +604,17 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Bluetooth name when none is typed. To set a show aside, take its number
   out of its group in `allCategories()`; never take it out of
   `allPatterns()`, or every later number moves.
+  **Update 72** (New Year's Eve): ChatGPT's New Year pictures
+  (`art/originals/new-year/`, as received) made into pieces by
+  `art/new-year/make-art.py` (writes `newyear/NewYearArt.h` and
+  `art/new-year/updated/`); `newyear/NewYearScenes` plays them: the cork
+  pop as parts (cork drawn under the bottle), three 16-frame animations
+  at 233 px doubled, stills with glints, opened into PSRAM when first
+  needed. New Year's Eve on home on 31 Dec and 1 Jan (`App::nyRow`), the
+  Clock's countdown line from noon, and "New Year at 11:50" ("fNyOpen",
+  Crew page). For animation from ChatGPT, ask for one sheet of frames,
+  not separate pictures. Take the home row and pictures out after New
+  Year if the owner asks.
 - **Update 55**: Devin's Fun Meter (131, Party), by the owner's friend
   Devin Throngard (github.com/deeveaux/Stopwatch, branch PartyPack),
   brought in as written; credit him with Justin. `src/patterns/partypack/`
@@ -834,3 +845,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-24 | Bigger program area (13.9 MB, settings kept), Calm screens, Party night, shorter guide page 2 (update 69); visualizers 12.4% / 9.1%; Molly's edition 30.1% / 31.7%; TAP 26.5% / 27.0% | 26.6% | 30.4% |
 | 2026-12-30 | Off at 3% to keep the clock's time, from the Kids Puck (update 70); visualizers 12.4% / 9.1%; Molly's edition 30.1% / 31.7%; TAP 26.5% / 27.0% | 26.6% | 30.4% |
 | 2026-12-31 | 25 light shows archived, Games group, new Banana, hold to type a name (update 71); visualizers 12.3% / 9.2%; Molly's edition 30.1% / 31.8%; TAP 26.5% / 27.1% | 26.6% | 30.5% |
+| 2026-12-31 | New Year's Eve: champagne pop, ChatGPT's pictures, New Year on home, opens at 11:50 (update 72); visualizers 12.3% / 9.2%; Molly's edition 30.5% / 38.6%; TAP 26.9% / 33.9% | 27.0% | 37.3% |

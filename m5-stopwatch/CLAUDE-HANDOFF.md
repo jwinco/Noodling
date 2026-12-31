@@ -10,6 +10,17 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 72: New Year's Eve pictures (31 December 2026)
+
+- `newyear/NewYearScenes` plays ChatGPT's pictures (`NewYearArt.h`, made by
+  `art/new-year/make-art.py`): cork pop from parts, 3 animations of 16
+  frames at 233 px shown doubled, 8 stills with glints. `drawFinalCount`
+  and `drawCheer` use them, so the pop-up over every screen does too.
+- New Year on home on 31 Dec and 1 Jan (`App::nyRow`,
+  `PartyInfo::newYearDays`), the Clock's countdown line from noon
+  (`newYearLeft`), and feature `NewYearOpen` ("fNyOpen") opening the app
+  at 11:50 pm (`newYearOpenCount`).
+
 ## Update 71: archived shows, Games, new Banana (31 December 2026)
 
 - 25 light shows off the menus (`allCategories()` lists say which); their

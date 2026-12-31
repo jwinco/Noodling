@@ -43,8 +43,15 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 71</h2>
+  <h2>What's new in update 72</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 72: New Year's Eve, with a champagne pop</h3>
+  <ul class="small" style="margin:0 0 4px">
+    <li>On 31 December and 1 January <b>New Year's Eve</b> sits on the home menu under the Clock, and the Clock shows the time left
+    (tap it, then tap again). At 11:50 pm the countdown opens by itself (Settings, Crew, <b>New Year at 11:50</b>).</li>
+    <li>New pictures from ChatGPT: a champagne bottle shakes through the last ten seconds and its <b>cork pops</b> at midnight,
+    then fireworks, a toast, confetti, a gold clock and more take turns with the year.</li>
+  </ul>
   <h3>Update 71: fewer, better light shows, Games, a cheeky Banana</h3>
   <ul class="small" style="margin:0 0 4px">
     <li>25 light shows set aside (archived, not deleted) so the menus are shorter. The tilt, shake and touch toys moved to a new <b>Games</b> group on the home menu.</li>
@@ -54,13 +61,6 @@ const { chromium } = require('playwright');
   <ul class="small" style="margin:0 0 4px">
     <li>The watch's clock has only a tiny backup, so a flat battery loses the time. Now at 3% it shows <b>Charge me!</b>
     for 10 seconds and turns itself off, keeping the time. Plugging in stops it. Switch: Settings, Battery and power, <b>Off at 3%</b>.</li>
-  </ul>
-  <h3>Update 69: more room, longer battery, Party night</h3>
-  <ul class="small" style="margin:0 0 4px">
-    <li><b>Party night</b> (Settings, Crew): one switch for a night out. Alerts, buzz, the fall alert, the battery saver
-    and party mode auto-lock go on; turning it off puts them back as they were.</li>
-    <li><b>Calm screens</b> (Settings, Battery and power, on): the Clock and other still screens draw half as often, to save battery.</li>
-    <li>Much more room for new shows and pictures. Your settings are kept (leave <b>Erase device</b> unticked).</li>
   </ul>
   <h3>Update 68</h3>
   <ul class="small" style="margin:0 0 4px"><li>The phone page has a <b>Checking the watch</b> card: which check to use when something goes wrong.</li></ul>

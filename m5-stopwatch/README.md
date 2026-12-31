@@ -304,7 +304,7 @@ connects).
 | | |
 |---|---|
 | ![New Year](previews/new-year/new-year.gif) | ![The evening](previews/new-year/countdown-evening.gif) |
-| **The last seconds and midnight**: 10 to 1 big, then fireworks, HAPPY NEW YEAR 2027, and a midnight kiss (ask first). | **Earlier in the evening**: hours, minutes and seconds to go, a ring of lights for the minute, sparkling on the beat. |
+| **The last seconds and midnight** (update 72): a champagne bottle shakes through 10 to 1, the cork pops at midnight, then ChatGPT's animated fireworks, confetti and toast, still pictures with twinkling glints, HAPPY NEW YEAR 2027 and a midnight kiss (ask first). The update 21 version: [previews/new-year/update-71/](previews/new-year/update-71/new-year.gif). | **Earlier in the evening**: hours, minutes and seconds to go over ChatGPT's dimmed gold clock, a ring of lights for the minute, sparkling on the beat. |
 
 | # | App | What it does |
 |---|---|---|
@@ -315,6 +315,13 @@ year, every Puck with its clock set shows the countdown and the fireworks
 over whatever it was showing, so the whole crew counts down together.
 Silent mode keeps it away, and Settings, Crew, **New Year countdown**
 switches it off.
+
+**Easy to find** (update 72): on 31 December and 1 January **New Year's Eve**
+is on the home menu under the Clock, and from noon on the 31st the Clock
+shows the time left; tap it, then tap again ([GIF](previews/new-year/72-clock-to-countdown.gif)).
+At 11:50 pm the countdown opens by itself on every Puck (Settings, Crew,
+**New Year at 11:50**). The pictures are ChatGPT's (`art/originals/new-year/`),
+made into Puck-sized pieces by `art/new-year/make-art.py`.
 
 ### Living Art
 
@@ -450,7 +457,7 @@ saved as and the phone commands didn't change.
 | Brightness | Opens the brightness screen |
 | Screen | Theme, Background, Colours (Molly's edition), Clock, Name on clock, Start with, Show in menu |
 | Sound and beat | Beat sensitivity, Deep bass mic, Keep time, Pet sounds, Meditation bell (Molly's edition), Ear warnings, Buzz for alerts |
-| Crew | Party night, Silent, Crew sync, Crew messages, Swarm cues, Follow the leader, DJ booth, Rampage cues (Seasonal cues in TAP), New Year countdown |
+| Crew | Party night, Silent, Crew sync, Crew messages, Swarm cues, Follow the leader, DJ booth, Rampage cues (Seasonal cues in TAP), New Year countdown, New Year at 11:50 |
 | Safety | Help button, Fall alert, Lost screen, Lost lock, Party mode auto-lock, Water reminder |
 | Battery and power | Battery, Battery saver, Off at 3%, Calm screens, Fast charge, Port power, Top buttons sleep, Turn off |
 | Connections | Bluetooth, Wi-Fi |
@@ -524,6 +531,7 @@ are remembered when the watch turns off.
 | Rampage cues (Crew) | Friends' Santa Rampage cues (Ho Ho Ho, Snowstorm, ...) and the "Sleigh leaves in 10" pop-ups no longer play on your watch |
 | Mistletoe (Extras) | Mistletoe never drops on your watch, whoever comes close |
 | Spicy dares (Extras) | Naughty Dares deals only the bar-friendly deck |
+| New Year at 11:50 (Crew) | The countdown no longer opens itself at 11:50 pm on the 31st |
 | New Year countdown (Crew) | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
 | Buzz for alerts (Sound and beat) | No vibration for messages and alerts (update 65) |
 | Pet sounds (Sound and beat) | Gizmoth stops chirping through the speaker (Silent mode quiets it too) |

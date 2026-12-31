@@ -178,6 +178,8 @@ class App {
   int hiddenCats_ = 0;         // menu groups hidden from home (Settings, Show in menu), a bit each
   int homeCats_[32] = {};      // the categories home lists, in order
   int homeCount_ = 0;
+  int nyRow() const;           // update 72: 1 when New Year is on home (31 Dec, 1 Jan), else 0
+  uint32_t nyOpenSeen_ = 0;    // Party's newYearOpenCount last acted on
   int folder_ = -1;            // the folder open (Light Shows), update 52
   int folderCats_[32] = {};    // the groups that folder lists, in order
   int folderCount_ = 0;

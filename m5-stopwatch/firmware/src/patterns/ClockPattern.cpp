@@ -1,5 +1,6 @@
 #include "patterns/ClockPattern.h"
 #include "fx/sky.h"
+#include "fx/newyear.h"
 
 #include <algorithm>
 #include <cmath>
@@ -189,6 +190,15 @@ void ClockPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
     char line[48];
     std::snprintf(line, sizeof(line), "Happy birthday %s!", info.birthday);
     os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565(std::fmod(now * 0.2f, 1.0f), 0.7f, 1.0f), line, cx, y1);
+  } else if (info.newYearLeft >= 0 && info.newYearLeft <= 12 * 3600) {
+    // New Year's Eve (update 72), from noon: the time left, glowing gold,
+    // and how to get to the countdown.
+    char line[40], left[24];
+    fx::formatNewYear(info.newYearLeft, left, sizeof(left));
+    std::snprintf(line, sizeof(line), "%s to %d", left, info.newYearYear);
+    os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565(0.12f, 0.75f, 0.85f + 0.15f * std::sin(now * 3.0f)), line,
+             cx, y1);
+    os::text(canvas, &fonts::FreeSans9pt7b, theme.dim, "tap for the countdown", cx, y2);
   } else if (info.burnNight) {
     os::text(canvas, &fonts::FreeSansBold12pt7b, fx::hsv565(0.05f + 0.03f * std::sin(now * 9.0f), 1.0f, 1.0f),
              "BURN NIGHT", cx, y1);

@@ -87,7 +87,7 @@ enum SettingItem {
   // Sound and beat
   kItSensitivity, kItDeepBass, kItKeepTime, kItPetSounds, kItBell, kItEars, kItBuzz,
   // Crew
-  kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear,
+  kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear, kItNyOpen,
   // Safety
   kItHelp, kItFall, kItLost, kItLock, kItAuto, kItWater,
   // Battery and power
@@ -130,7 +130,8 @@ constexpr SettingsPage kPages[kPageCount] = {
 #endif
       kItEars, kItBuzz, kItEnd}},
     {"Crew", "Party night, silent, sync, cues", 0.45f,
-     {kItPartyNight, kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear, kItEnd}},
+     {kItPartyNight, kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear, kItNyOpen,
+      kItEnd}},
     {"Safety", "Help, falls, lost, lock, water", 0.02f,
      {kItHelp, kItFall, kItLost, kItLock, kItAuto, kItWater, kItEnd}},
     {"Battery and power", "Saver, off at 3%, fast charge, sleep", 0.33f,
@@ -488,12 +489,14 @@ void App::openMenu(int kind, int highlight) {
     for (size_t i = 0; i < categories.size(); ++i) {
       if (categories[i].parent < 0 && !hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
     }
-    const int count = homeCount_ + 2;
+    const int ny = nyRow();
+    const int count = homeCount_ + 2 + ny;
     menu_.open(PARTY_PUCK_HOME_TITLE, count, highlight < count ? highlight : count - 1);
     menu_.setItem(0, "Clock", "Time and date", 0.60f);
+    if (ny) menu_.setItem(1, "New Year's Eve", "Countdown to midnight", 0.13f);
     for (int r = 0; r < homeCount_; ++r) {
       const Category& c = categories[homeCats_[r]];
-      menu_.setItem(r + 1, c.name, c.blurb, c.hue);
+      menu_.setItem(r + 1 + ny, c.name, c.blurb, c.hue);
     }
     menu_.setItem(count - 1, "Settings", "Light, sound, features", 0.0f);
   } else if (kind == kFolderMenu) {
@@ -534,9 +537,13 @@ bool App::hidden(int category) const { return (hiddenCats_ >> category) & 1; }
 
 // The home menu's row for a group, or for the folder it is in: 1 + its
 // place among those shown, or the first row if it is hidden.
+// Update 72: on the 31st and the 1st, New Year sits on home just under the
+// Clock, so it's easy to find (the rest of the year it's in Seasonal).
+int App::nyRow() const { return party_.info().newYearDays ? 1 : 0; }
+
 int App::homeRowOf(int category) const {
   if (category >= 0 && allCategories()[category].parent >= 0) category = allCategories()[category].parent;
-  int r = 0;
+  int r = nyRow();
   const auto& categories = allCategories();
   for (size_t i = 0; i < categories.size(); ++i) {
     if (categories[i].parent >= 0 || hidden(static_cast<int>(i))) continue;
@@ -711,6 +718,9 @@ void App::fillSettings() {
         break;
       case kItNewYear:
         menu_.setItem(row, "New Year countdown", onOff(info.newYearPopUp, "On - every " PUCK_WORD " at midnight"), 0.13f);
+        break;
+      case kItNyOpen:
+        menu_.setItem(row, "New Year at 11:50", onOff(info.newYearOpen, "On - opens the countdown on the 31st"), 0.13f);
         break;
       // Safety
       case kItHelp: menu_.setItem(row, "Help button", onOff(info.helpButton, "On - hold A + B for help"), 0.0f); break;
@@ -893,14 +903,18 @@ void App::showCategory() {
 void App::menuPicked(int row) {
   const auto& categories = allCategories();
   if (menuKind_ == kHome) {
+    const int ny = nyRow();
     if (row == 0) {
       category_ = -1;
       selectPattern(kClockApp, true);
-    } else if (row == homeCount_ + 1) {
+    } else if (ny && row == 1) {
+      category_ = -1;
+      selectPattern(kNewYearApp, true);
+    } else if (row == homeCount_ + 1 + ny) {
       settingsPage_ = kPgTop;
       openMenu(kSettings, 0);
     } else {
-      const int picked = homeCats_[row - 1];
+      const int picked = homeCats_[row - 1 - ny];
       if (categories[picked].folder) {
         folder_ = picked;
         openMenu(kFolderMenu, 0);
@@ -976,6 +990,7 @@ void App::menuPicked(int row) {
       case kItDj: party_.setFeature(Party::Feature::DjBooth, !info.djBooth); break;
       case kItRampage: party_.setFeature(Party::Feature::RampageCues, !info.rampageCues); break;
       case kItNewYear: party_.setFeature(Party::Feature::NewYear, !info.newYearPopUp); break;
+      case kItNyOpen: party_.setFeature(Party::Feature::NewYearOpen, !info.newYearOpen); break;
       // Safety
       case kItHelp: party_.setFeature(Party::Feature::HelpButton, !info.helpButton); break;
       case kItFall: party_.setFallAlert(!info.fallAlert); break;
@@ -1059,7 +1074,7 @@ void App::menuBack() {
     settingsPage_ = kPgTop;
     openMenu(kSettings, rowOf(kPgTop, kItPage + from));
   } else if (menuKind_ == kSettings) {
-    openMenu(kHome, homeCount_ + 1);
+    openMenu(kHome, homeCount_ + 1 + nyRow());
   } else if (menuKind_ == kShowMenu) {
     settingsPage_ = kPgScreen;
     openMenu(kSettings, rowOf(kPgScreen, kItShowMenu));
@@ -1086,6 +1101,15 @@ void App::runParty(float dt) {
   const float rms = listening_ && screen_ == Screen::Pattern ? audio_.rms() : -1.0f;
   party_.setStatus(static_cast<uint16_t>(index_), savedBrightness_);
   party_.update(dt, *pattern_, static_cast<uint16_t>(index_), name_, rms, gravity_);
+  // Update 72: at 11:50 pm on the 31st the New Year app opens itself (Settings,
+  // Crew, "New Year at 11:50"), unless the Puck is locked or lost.
+  if (party_.info().newYearOpenCount != nyOpenSeen_) {
+    nyOpenSeen_ = party_.info().newYearOpenCount;
+    if (!party_.info().locked && !party_.info().lostMode && pattern_ != allPatterns()[kNewYearApp]) {
+      category_ = -1;
+      selectPattern(kNewYearApp, true);
+    }
+  }
 
   const Party::Asks& asks = party_.asks();
   const size_t count = allPatterns().size();

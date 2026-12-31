@@ -15,6 +15,52 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 72 - 31 December 2026: New Year's Eve, with a champagne pop
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-72/Party-Puck-Guide.pdf)
+
+From the owner: "I want the nye countdown to be easily accessible", "we can
+have a more complex nye scene for midnight", "the champagne cork for both"
+builds, and pictures from ChatGPT as animation ("multiple images for an
+animated gif ... each gif frame can have a bit of living art added"). The
+pictures are ChatGPT's, from our prompts (`art/originals/new-year/`).
+
+**New**
+- **New Year's Eve on the home menu** on 31 December and 1 January, just
+  under the Clock. The rest of the year it stays in Seasonal.
+- **The Clock counts down** from noon on the 31st ("3:00:12 to 2027", in
+  gold, "tap for the countdown"). A tap opens the home menu with New
+  Year's Eve already picked, so two taps get there.
+- **New Year at 11:50** (Settings, Crew, on): at 11:50 pm on the 31st
+  every Puck opens the countdown by itself, unless it's locked, lost or
+  Silent.
+- **The champagne pop**: through the last ten seconds a champagne bottle
+  shakes harder and harder and its cork eases up; at midnight the cork
+  flies off spinning ("POP!"), foam bursts from the mouth and spray flies
+  out, then the bottle sinks away under HAPPY NEW YEAR and the year. Both
+  builds, TAP too.
+- **Midnight show**: then ChatGPT's pictures take turns, about 7 seconds
+  each, with the year: animated fireworks, confetti and a toast (16
+  frames each, a little brighter and quicker on the beat), and still
+  pictures (clinking flutes, a mirror ball, confetti, a gold midnight
+  clock, fireworks, balloons, a popping bottle, and on B14 builds a
+  glowing potato, for Boise's potato drop) with glints that twinkle on
+  the beat and gold sparkles. The midnight kiss is still in the turn.
+- The countdown shows ChatGPT's gold clock, dimmed, behind the time.
+
+**Changed**
+- The last ten seconds show the number up on the left and the year down
+  on the right, either side of the bottle.
+- Both guides: page 2, the menu table and the switches table.
+
+**Not known yet**
+- Untested on a Puck. The pictures open the first time they're needed
+  (the bottle at ten seconds to go, each animation when its turn comes),
+  which may pause the screen for a moment. If PSRAM can't be had, the
+  update 21 drawings show instead.
+
+---
+
 ## Update 71 - 31 December 2026: fewer, better light shows, Games, a new Banana
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-71/Party-Puck-Guide.pdf)

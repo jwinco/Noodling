@@ -3,6 +3,14 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-31 (update 72)
+- ChatGPT can't keep separate pictures consistent enough to play as an
+  animation, so we asked for one sheet of 16 frames, and for the cork pop
+  as separate parts the Puck moves. The parts lined up once measured: the
+  cork was drawn leaning 22 degrees (measured from its outline), the
+  bottle 33 degrees. The owner spotted the cork drawn over the bottle's
+  lip; drawing it first, under the bottle, makes it sit in the neck.
+
 ## 2026-12-31 (update 71)
 - The owner reviewed a PDF of all 98 light shows (rendered from the
   simulator) and archived 25. The first Banana redraw had a face and a
