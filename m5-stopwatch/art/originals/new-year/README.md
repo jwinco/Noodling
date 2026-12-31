@@ -5,6 +5,13 @@ pop". Pictures ChatGPT makes from the prompts below go in this folder as
 received (never edited). They become living art like the Gallery, shown in
 the New Year app and at midnight, and can be taken off after New Year.
 
+## Where to put them
+
+Upload here: github.com/jwinco/Noodling/tree/main/m5-stopwatch/art/originals/new-year
+(Add file, Upload files, Commit changes). Name them by number, for example
+`1-toast.png`, `2-ball.png`, `3-confetti.png`, `4-clock.png`,
+`5-fireworks.png`, `6-balloons.png`, `7-cork.png`, `8-potato.png`.
+
 ## Rules for every picture (paste these with each prompt)
 
 > Square, 1024 x 1024. Pure black background (0, 0, 0) with nothing at the
@@ -35,11 +42,11 @@ the New Year app and at midnight, and can be taken off after New Year.
 6. **Gold balloons.** A tight bunch of shiny metallic balloons, gold,
    silver, black and rose gold, with curling ribbons hanging down and soft
    reflections, a few stars of light around them.
-7. **Popping cork (for the TAP build).** A dark green champagne bottle at
+7. **Popping cork (every build; the owner: "the champagne cork for both").** A dark green champagne bottle at
    an angle, the cork flying off the top in a burst of white foam and
    golden spray, droplets frozen in mid-air, no label on the bottle.
-8. **Potato drop (B14 builds only; Boise drops a giant potato at
-   midnight).** A giant glowing golden potato covered in tiny lights, like
+8. **Potato drop (optional, B14 builds only; Boise drops a giant potato
+   at midnight).** A giant glowing golden potato covered in tiny lights, like
    a disco ball, hanging from a crane cable with light rays and confetti
    around it, playful and a little silly.
 
@@ -47,4 +54,4 @@ the New Year app and at midnight, and can be taken off after New Year.
 
 - The midnight cheer cycles the pictures with the fireworks and the year.
 - The countdown app uses the clock (4) or the ball (2) behind the time.
-- TAP pops the cork (7) at midnight; B14 drops the potato (8).
+- Every build pops the cork (7) at midnight. The potato (8) is optional.
