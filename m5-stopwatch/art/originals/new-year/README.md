@@ -55,3 +55,19 @@ Upload here: github.com/jwinco/Noodling/tree/main/m5-stopwatch/art/originals/new
 - The midnight cheer cycles the pictures with the fireworks and the year.
 - The countdown app uses the clock (4) or the ball (2) behind the time.
 - Every build pops the cork (7) at midnight. The potato (8) is optional.
+
+## Animated: parts and frame grids (31 December 2026)
+
+The owner: "instead of a living art multiple images for an animated gif
+might be the best route but each gif frame can have a bit of living art
+added to it". ChatGPT draws each picture fresh, so separate frames don't
+match. Instead: the cork pop as separate parts the Puck moves itself
+(`cork-bottle.png`, `cork-cork.png`, `cork-foam.png`, `cork-spray.png`),
+and looping scenes as one picture holding a 4 x 4 grid of 16 frames
+(`grid-fireworks.png`, `grid-confetti.png`, `grid-toast.png`). The
+prompts are in the chat of that day and repeated below.
+
+Parts: same bottle, same angle, same light in each; pure black; no label.
+Grids: 2048 x 2048, 16 equal squares, read left to right, top to bottom,
+each frame centred in its square on black, the last frame leading back
+into the first so it loops; same camera, light and colours throughout.
