@@ -3,6 +3,14 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-31 (update 71)
+- The owner reviewed a PDF of all 98 light shows (rendered from the
+  simulator) and archived 25. The first Banana redraw had a face and a
+  burlesque routine; the owner wanted it plainer and more suggestive, so
+  it became a rise and peel that explodes into confetti. A `pow` of
+  `sin(pi)` came out NaN (sin gave a hair below 0) and drew a line across
+  the screen: clamp before `pow`.
+
 ## 2026-12-30 (update 70)
 - Off at 3% copied from the Kids Puck. Both simulators held the pretend
   battery at 5% or more, so it could never be tried; ours now starts at

@@ -17,7 +17,7 @@ const std::vector<Pattern*>& allPatterns();
 constexpr size_t kLightShowCount = 31;
 // The visualizers build has 21 of them (Molly's ten, 16 to 25, are in her
 // edition only since update 44), plus Devin's Fun Meter last (update 64).
-constexpr size_t kVisualizerShows = 22;
+constexpr size_t kVisualizerShows = 15;  // 22 until update 71 (seven archived or moved to Games)
 
 // Where some of the apps are in allPatterns().
 constexpr size_t kClockApp = 36;

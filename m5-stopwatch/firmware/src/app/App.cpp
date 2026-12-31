@@ -53,11 +53,11 @@ constexpr char kLastAppKey[] = "lastApp";
 // The menu groups hidden from home, one bit each. Update 52 regrouped the
 // menus, so the bits start afresh under new names (everything shown).
 #if defined(TOTEM_MOLLY)
-constexpr char kHiddenKey[] = "hideCatsM4";  // update 62: Seasonal folder
+constexpr char kHiddenKey[] = "hideCatsM5";  // update 71: Games group
 #elif defined(TOTEM_TAP)
-constexpr char kHiddenKey[] = "hideCatsT3";  // update 62: Seasonal folder
+constexpr char kHiddenKey[] = "hideCatsT4";  // update 71: Games group
 #else
-constexpr char kHiddenKey[] = "hideCats7";  // update 62: Seasonal folder
+constexpr char kHiddenKey[] = "hideCats8";  // update 71: Games group
 #endif
 
 // Holding A and B together this long asks the crew for help, or cancels it.
@@ -440,7 +440,8 @@ void App::selectPattern(size_t index, bool byHand) {
   if (index_ != kClockApp) backdropLoaded_ = -1;
 #endif
   setListening(pattern_->usesAudio());
-  nameTap_.reset();  // a finger that is down as the pattern changes is not a tap
+  nameTap_.reset();
+  nameHold_ = 0.0f, nameHoldDone_ = true, nameHint_ = 0.0f;  // a finger already down must lift first  // a finger that is down as the pattern changes is not a tap
   pattern_->begin(canvas_.width(), canvas_.height());
 #ifndef TOTEM_VISUALIZERS_ONLY
   if (byHand) party_.changedPattern(static_cast<uint16_t>(index_));
@@ -1177,6 +1178,7 @@ void App::closeBrightness() {
   if (screen_ != Screen::Brightness) return;
   screen_ = Screen::Pattern;
   nameTap_.reset();
+  nameHold_ = 0.0f, nameHoldDone_ = true, nameHint_ = 0.0f;  // a finger already down must lift first
 
   const int chosen = brightness_.percent();
   applyBrightness(chosen);
@@ -1211,6 +1213,7 @@ void App::closeNameEditor(bool save) {
   if (screen_ != Screen::NameEdit) return;
   screen_ = Screen::Pattern;
   nameTap_.reset();
+  nameHold_ = 0.0f, nameHoldDone_ = true, nameHint_ = 0.0f;  // a finger already down must lift first
   if (save) setName(nameEdit_.text());
   if (pattern_ != nullptr) setListening(pattern_->usesAudio());
 }
@@ -1229,6 +1232,47 @@ void App::setName(const char* name) {
 
   // A Name pattern starts again, to show the new name from the beginning.
   if (pattern_ != nullptr && pattern_->usesName()) pattern_->begin(canvas_.width(), canvas_.height());
+}
+
+// Update 71: the name a Name pattern shows. One typed on the Puck (or sent
+// from the phone's Crew card) comes first; with none, the name chosen on the
+// phone's Bluetooth name card; else the default.
+const char* App::shownName() const {
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (std::strcmp(name_, fx::kDefaultName) == 0) {
+    const char* chosen = party_.chosenName();
+    if (chosen[0] != '\0') {
+      static char shown[fx::kMaxNameLength + 1];
+      std::snprintf(shown, sizeof(shown), "%s", chosen);
+      size_t n = std::strlen(shown);
+      while (n > 0 && shown[n - 1] == ' ') shown[--n] = '\0';
+      if (n > 0) return shown;
+    }
+  }
+#endif
+  return name_;
+}
+
+// Update 71: on a Name pattern, a ring fills while a finger is held, and a
+// tap says to hold.
+void App::drawNameHold() {
+  const int w = canvas_.width(), cx = w / 2, cy = canvas_.height() / 2;
+  const bool holding = nameHold_ > 0.15f && !nameHoldDone_;
+  if (holding) {
+    const float share = std::min(1.0f, nameHold_ / kNameHold);
+    canvas_.fillArc(cx, cy, w / 2, w / 2 - 14, 0, 360, lgfx::color565(40, 40, 48));
+    canvas_.fillArc(cx, cy, w / 2, w / 2 - 14, 270, 270 + 360.0f * share, lgfx::color565(255, 210, 60));
+  }
+  if (holding || nameHint_ > 0.0f) {
+    canvas_.setFont(&fonts::FreeSansBold9pt7b);
+    canvas_.setTextDatum(middle_center);
+    const char* line = "Hold to change the name";
+    const int tw = canvas_.textWidth(line) + 24;
+    const int y = static_cast<int>(canvas_.height() * 0.86f);
+    canvas_.fillRoundRect(cx - tw / 2, y - 16, tw, 32, 16, lgfx::color565(30, 30, 36));
+    canvas_.setTextColor(TFT_WHITE);
+    canvas_.drawString(line, cx, y);
+  }
 }
 
 // Says why a pattern that uses sound is not reacting to any.
@@ -1637,7 +1681,21 @@ void App::update() {
       break;
 #endif
     case Screen::Pattern: {
-      const bool nameTapped = pattern_->usesName() && nameTap_.update(dt, touch.down);
+      // Update 71 (the owner: "the slightest tap returns to the name entry
+      // page"): a Name pattern opens the name screen on a hold of
+      // kNameHold seconds; a tap only shows how.
+      bool nameTapped = false;
+      if (pattern_->usesName()) {
+        if (nameTap_.update(dt, touch.down)) nameHint_ = 2.0f;
+        if (touch.down && !nameHoldDone_) {
+          nameHold_ += dt;
+          if (nameHold_ >= kNameHold) nameHoldDone_ = nameTapped = true;
+        } else if (!touch.down) {
+          nameHold_ = 0.0f;
+          nameHoldDone_ = false;
+        }
+      }
+      if (nameHint_ > 0.0f) nameHint_ -= dt;
 #ifndef TOTEM_VISUALIZERS_ONLY
       // An app typing or counting takes the presses itself; holding B is
       // still brightness.
@@ -1707,10 +1765,10 @@ void App::update() {
     case Screen::Menu:
 #ifndef TOTEM_VISUALIZERS_ONLY
       if (lost) {
-        const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
+        const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, shownName(), gravity_, &party_.info()};
         allPatterns()[kLostApp]->render(canvas_, info);
       } else {
-        const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
+        const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, shownName(), gravity_, &party_.info()};
         drawBackdrop(info);
         // Keep Settings' battery row (charge and the battery timer) current.
         static uint32_t settingsFilledAt = 0;
@@ -1729,11 +1787,11 @@ void App::update() {
 
 #ifdef TOTEM_VISUALIZERS_ONLY
       (void)captured;  // no app takes the buttons in this build
-      const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity, nullptr};
+      const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, shownName(), gravity, nullptr};
       pattern_->render(canvas_, info);
       if (micMissing_) drawNoMicrophone();
 #else
-      FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity, &party_.info()};
+      FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, shownName(), gravity, &party_.info()};
       info.button = captured;
       if (lost) {
         allPatterns()[kLostApp]->render(canvas_, info);
@@ -1761,6 +1819,7 @@ void App::update() {
       break;
     }
   }
+  if (screen_ == Screen::Pattern && pattern_ != nullptr && pattern_->usesName()) drawNameHold();
 #ifndef TOTEM_VISUALIZERS_ONLY
   drawTopButtonHold();
   drawLowBattery();

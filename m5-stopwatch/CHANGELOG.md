@@ -15,6 +15,58 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 71 - 31 December 2026: fewer, better light shows, Games, a new Banana
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-71/Party-Puck-Guide.pdf)
+
+From the owner, after a PDF of every light show: "Don't delete - archive
+and set aside with the pdf so we can find later", a list of 29 to remove,
+"38, 37, 36, 28, 26, 27 are all interactive games of sorts and can stay but
+out of the visualizers and into games", "I REALLY like 65 name one and it
+should default to your name that you assign yourself on the webpage", the
+keypad is "too sensitive", and the banana "should be a slow peel", then
+"just more phallic and suggestive since it's already a banana", rising as
+it peels, then "vibrate and explode into confetti", with a smooth tip.
+
+**New**
+- **Games** on the home menu: Marble Maze, Tumble, Name Plinko, Liquid
+  Light, Firefly Jar and Koi Pond, the toys you tilt, shake or touch.
+- **Banana**, redrawn: under a warm spotlight it starts drooped and slowly
+  rises, nearly upright, as its peel slides down, with a little boing on
+  every kick and the odd coy slip back. Then it stands tall for 16 beats,
+  swelling on every kick and vibrating harder and harder, explodes into
+  confetti and little hearts, and a fresh one grows in. A whole routine
+  is about 60 beats. With no music it keeps going at a slow tempo of its own.
+
+**Changed**
+- **25 light shows archived**, off the menus but not deleted: Rose Bloom
+  (Molly's), Acid Rings, Orbits, Star Field, Painted Kundalini, Painted
+  Disco Ball, Alien Glow, Serpent, The Man, Flip Lighter, Honeybee, Mirror
+  Ball, The Burn, Holly, Candle, Ornament, Fireplace, Nutcracker Badge,
+  Yule Log Inferno, Candy Cane Hypno, Grinch Heart, Ugly Sweater, Santa's
+  Belly, Unwrap Me and Rampage DJ. The code, paintings and previews stay;
+  `archive/light-shows/` has the PDF of all 98 shows, a picture of each
+  archived one and how to bring any back.
+- The visualizers-only build has 15 shows (was 22): the archived ones and
+  the three games are out of it.
+- **Hello My Name Is** shows the Bluetooth name set on the phone page when
+  no name has been typed on the Puck. The name typed on the Puck, or the
+  Crew card's "Your name", still comes first.
+- On Hello My Name Is and Name Plinko, **hold a finger for a second** to
+  open the keypad (a ring fills while you hold). A tap only says "Hold to
+  change the name", so the slightest touch no longer opens it.
+- The saved "Show in menu" choices start fresh, as the Games group moved
+  the groups along.
+- Both guides: page 2, the light shows pages, the menu tables and the
+  Christmas rave page.
+
+**Not known yet**
+- Untested on a Puck. The Banana's confetti is 48 pieces; if it stutters
+  on a Puck, fewer would do.
+- The phone page's show list still lists the archived shows.
+
+---
+
 ## Update 70 - 30 December 2026: off at 3% to keep the time
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-70/Party-Puck-Guide.pdf)

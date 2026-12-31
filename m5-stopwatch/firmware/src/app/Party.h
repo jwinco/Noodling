@@ -44,6 +44,7 @@ class Pattern;
 //   bsn, bs0 to bs39  Bounce Sesh: how many sessions ever, and the last 40
 class Party {
  public:
+  const char* chosenName() const { return btChosen_; }  // update 71: the phone's Bluetooth name card, "" if none
   // What the phone asked the app to do, read after update().
   struct Asks {
     int pattern = -1;        // select this pattern

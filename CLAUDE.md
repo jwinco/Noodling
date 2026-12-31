@@ -82,8 +82,8 @@ branch, `gpt-party-puck`, with a copy of the update 24 project in
   editions; each edition's own patterns from 82 up mean different things.
   Ours go out as the nearest shared pattern (`crewPatternId()` in
   `registry.cpp`; add a row there for every new pattern). Never send 82 or
-  up raw. The visualizers build lists its 22 shows by hand (21, plus Devin's Fun Meter
-  last since update 64) in
+  up raw. The visualizers build lists its 15 shows by hand (since update 71; Devin's Fun Meter
+  last) in
   `allPatterns()` so nothing else is linked in; keep new full-build-only
   global objects inside `#ifndef TOTEM_VISUALIZERS_ONLY`.
 
@@ -595,6 +595,15 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   (`fx/lowbatt.h`, `App::runLowBattery`, key "lowOff", offBy 4), so a
   flat battery doesn't lose the clock's time. Simulator:
   `STOPWATCH_BATTERY=2`.
+  **Update 71** (the owner's light show review): 25 shows archived, off
+  the menus but kept (`m5-stopwatch/archive/light-shows/`, with the PDF
+  of all 98), a Games group (Marble Maze, Tumble, Name Plinko, Liquid
+  Light, Firefly Jar, Koi Pond), the visualizers build down to 15 shows,
+  a new Banana (rises as it peels, vibrates, explodes into confetti), and
+  Name patterns open the keypad on a 1 s hold and show the phone's
+  Bluetooth name when none is typed. To set a show aside, take its number
+  out of its group in `allCategories()`; never take it out of
+  `allPatterns()`, or every later number moves.
 - **Update 55**: Devin's Fun Meter (131, Party), by the owner's friend
   Devin Throngard (github.com/deeveaux/Stopwatch, branch PartyPack),
   brought in as written; credit him with Justin. `src/patterns/partypack/`
@@ -824,3 +833,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-24 | It's a Puck on every screen, phone page and guide (TAP: watch), Checking the Puck card (update 68); visualizers 12.4% / 20.3%; Molly's edition 30.1% / 70.4%; TAP 26.5% / 60.0% | 26.6% | 67.5% |
 | 2026-12-24 | Bigger program area (13.9 MB, settings kept), Calm screens, Party night, shorter guide page 2 (update 69); visualizers 12.4% / 9.1%; Molly's edition 30.1% / 31.7%; TAP 26.5% / 27.0% | 26.6% | 30.4% |
 | 2026-12-30 | Off at 3% to keep the clock's time, from the Kids Puck (update 70); visualizers 12.4% / 9.1%; Molly's edition 30.1% / 31.7%; TAP 26.5% / 27.0% | 26.6% | 30.4% |
+| 2026-12-31 | 25 light shows archived, Games group, new Banana, hold to type a name (update 71); visualizers 12.3% / 9.2%; Molly's edition 30.1% / 31.8%; TAP 26.5% / 27.1% | 26.6% | 30.5% |

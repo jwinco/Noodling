@@ -150,7 +150,12 @@ class App {
   int savedBrightness_ = fx::kDefaultBrightnessPercent;  // as last saved
   int shownBrightness_ = -1;   // as the panel is set now; -1 before the first time
   NameEditScreen nameEdit_;
-  fx::TapDetector nameTap_;    // taps on a Name pattern
+  fx::TapDetector nameTap_;    // taps on a Name pattern (a tap shows the hint, update 71)
+  static constexpr float kNameHold = 1.0f;  // update 71: seconds held to open the name screen
+  float nameHold_ = 0.0f, nameHint_ = 0.0f;
+  bool nameHoldDone_ = true;
+  const char* shownName() const;
+  void drawNameHold();
   char name_[fx::kMaxNameLength + 1] = "";  // set in begin(); never empty after it
 #ifndef TOTEM_VISUALIZERS_ONLY
   Party party_;

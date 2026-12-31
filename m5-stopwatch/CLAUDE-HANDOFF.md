@@ -10,6 +10,17 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 71: archived shows, Games, new Banana (31 December 2026)
+
+- 25 light shows off the menus (`allCategories()` lists say which); their
+  numbers and crew mapping are unchanged. Games group (8, 7, 6, 123, 124,
+  125); saved hidden groups "hideCats8", "hideCatsM5", "hideCatsT4".
+  Visualizers build 15 shows (`kVisualizerShows`).
+- Name patterns open the keypad on a 1 s hold (`App::kNameHold`), a tap
+  shows a hint; `App::shownName()` uses the phone's Bluetooth name
+  (`Party::chosenName`) when the typed name is the default.
+- Banana (27) redrawn: rise, peel, vibrate, confetti, restart.
+
 ## Update 70: off at 3% (30 December 2026)
 
 - `fx/lowbatt.h` and `test/test_lowbatt` copied unchanged from the Kids

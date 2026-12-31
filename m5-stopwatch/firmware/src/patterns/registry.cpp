@@ -141,14 +141,18 @@ const std::vector<Pattern*>& allPatterns() {
   // buffers and paintings out of this build altogether.
   // Devin's Fun Meter (update 64, the owner asked): last, so the others keep their places.
   static DevinFunMeterPattern& devinMeter = made<DevinFunMeterPattern>();
+  // Update 71 (the owner's light show review): Orbits, Star Field, Acid
+  // Rings and The Burn archived, and Name Plinko, Tumble and Marble Maze
+  // moved to the full build's Games, so they're out of this build's list.
+  // Their code stays (see m5-stopwatch/archive/light-shows/).
   static const std::vector<Pattern*> shows = {
-      &orbits,       &plasma,      &discoBall,     &vuMeter,      &analogVu,       &starField,    &namePlinko,
-      &tumble,       &marbleMaze,  &warpTunnel,    &mandala,      &acidRings,      &fireworks,    &spiralVortex,
-      &laserFan,     &sacredGeometry, &theBurn,    &banana,       &hotDog,         &gateB14,      &eye,
+      &plasma,       &discoBall,   &vuMeter,       &analogVu,     &warpTunnel,     &mandala,      &fireworks,
+      &spiralVortex, &laserFan,    &sacredGeometry, &banana,      &hotDog,         &gateB14,      &eye,
       &devinMeter,
   };
+  (void)orbits, (void)starField, (void)namePlinko, (void)tumble, (void)marbleMaze, (void)acidRings, (void)theBurn;
   // Update 44 took Molly's ten (16 to 25) out: they are in her edition only.
-  static_assert(kVisualizerShows == 22, "the visualizers build lists the light shows by hand");
+  static_assert(kVisualizerShows == 15, "the visualizers build lists the light shows by hand");
   return shows;
 #else
   static CrewPattern& crew = made<CrewPattern>();
@@ -443,24 +447,27 @@ const std::vector<Category>& allCategories() {
     std::vector<Category> c = {
 #ifdef TOTEM_MOLLY  // her own shows keep their place at the top of her home
         {"For Molly", "Roses, moons, lotuses", 0.48f,
-         {110, 130, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81, 111, 112, 113}},
+         {110, 130, 17, 18, 19, 20, 21, 22, 23, 24, 25, 79, 80, 81, 111, 112, 113}},
 #endif
         {"Light Shows", "Every show, sorted into groups", 0.83f, {}, -1, true},
         {"All Light Shows", "Every show - B and A step through", 0.92f, {}, kLightShows, false, true},
         {"Beat Shows", "Hit on the kick, and Justin's originals", 0.83f,
-         {9, 10, 11, 12, 13, 14, 15, 123, 124, 125, 131, 0, 1, 2, 3, 4, 5, 6, 7, 8}, kLightShows},  // 131 Devin's meter here too (update 63)
+         {9, 10, 12, 13, 14, 15, 131, 1, 2, 3, 4}, kLightShows},  // update 71: 0, 5, 11 archived; 6, 7, 8, 123 to 125 to Games  // 131 Devin's meter here too (update 63)
         {"Living Art", "Paintings that dance", 0.80f,
-         {83, 84, 85, 86, 87, 88, 89, 90, 91, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107}, kLightShows},
+         {83, 84, 85, 86, 87, 89, 91, 96, 97, 98, 99, 101, 107}, kLightShows},  // update 71: 88, 90, 100, 102 to 106 archived
 #ifdef TOTEM_TAP
-        {"Just for Fun", "Burn, banana, hot dog, eye", 0.12f, {26, 27, 28, 30, 129, 133}, kLightShows},
+        {"Just for Fun", "Banana, hot dog, eye, name tag", 0.12f, {27, 28, 30, 129, 133}, kLightShows},
 #else
-        {"Just for Fun", "Burn, banana, hot dog, gate B14", 0.12f, {26, 27, 28, 29, 30, 129}, kLightShows},
+        {"Just for Fun", "Banana, hot dog, gate B14, name tag", 0.12f, {27, 28, 29, 30, 129}, kLightShows},  // update 71: 26 archived
         {"Dragon Piggy", "Celeste's piggy, badges and art", 0.90f, {115, 114, 116, 121, 122, 117, 118, 119, 120},
          kLightShows},
         {"DJ Booth", "N2N and the Turntable", 0.78f, {126, 133}, kLightShows},
 #endif
         {"Crew", "Find, message, swarm together", 0.45f, {31, 40, 41, 39, 48, 52, 53, 54, 55, 56, 57, 49, 50}},
-        {"Party", "Games, Gizmoth, set times", 0.30f, {43, 131, 33, 44, 92, 34, 46}},
+        {"Party", "Gizmoth, fun meter, set times", 0.30f, {43, 131, 33, 44, 92, 34, 46}},
+        // Update 71 (the owner: "interactive games of sorts"): tilt, shake
+        // and touch toys, out of Beat Shows.
+        {"Games", "Tilt, shake and touch toys", 0.08f, {8, 7, 6, 123, 124, 125}},
 #ifdef TOTEM_TAP
         {"Tools", "Flashlight, timers, stopwatch", 0.16f, {51, 42, 45}},
 #else
@@ -472,14 +479,14 @@ const std::vector<Category>& allCategories() {
 #ifdef TOTEM_TAP
         {"Seasonal", "New Year, holiday lights, North Pole", 0.99f, {}, -1, true},
         {"New Year", "The countdown to midnight", 0.14f, {78}, kSeasonalMark},
-        {"Seasonal Lights", "Holiday glow to Christmas rave", 0.02f,
-         {94, 95, 108, 109, 135, 93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69}, kSeasonalMark},
+        {"Seasonal Lights", "Snowmen, Santas, Christmas raves", 0.02f,
+         {93, 76, 77, 58, 59, 61, 62, 64, 68}, kSeasonalMark},  // update 71: the rest archived
         {"North Pole", "Cues, mistletoe, dares", 0.99f, {71, 72, 73, 74, 75}, kSeasonalMark},
 #else
         {"Seasonal", "New Year, holiday lights, Rampage", 0.99f, {}, -1, true},
         {"New Year", "The countdown to midnight", 0.14f, {78}, kSeasonalMark},
-        {"Holiday Lights", "Holiday glow to Christmas rave", 0.02f,
-         {94, 95, 108, 109, 135, 93, 76, 77, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 127, 128}, kSeasonalMark},
+        {"Holiday Lights", "Snowmen, Santas, Christmas raves", 0.02f,
+         {93, 76, 77, 58, 59, 61, 62, 64, 68, 128}, kSeasonalMark},  // update 71: the rest archived
         {"Santa Rampage", "Route, North Pole, mistletoe", 0.99f, {70, 71, 72, 73, 74, 75}, kSeasonalMark},
 #endif
     };

@@ -39,12 +39,17 @@ const { chromium } = require('playwright');
     cover.querySelector('.tag').textContent =
       'A beat-reactive light show you wear, with a crew radio, a clock and a pile of party tools';
     const gate = cover.querySelector('img[src="img/gate.png"]');
-    if (gate) gate.setAttribute('src', 'img/burn.png');
+    if (gate) gate.setAttribute('src', 'img/turntable.png');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 70</h2>
+  <h2>What's new in update 71</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 71: fewer, better light shows, Games, a cheeky Banana</h3>
+  <ul class="small" style="margin:0 0 4px">
+    <li>25 light shows set aside (archived, not deleted) so the menus are shorter. The tilt, shake and touch toys moved to a new <b>Games</b> group on the home menu.</li>
+    <li><b>Banana</b> now rises slowly as it peels, swells on the beat, then explodes into confetti. <b>Hello My Name Is</b> shows the watch's Bluetooth name from the phone page when none is typed, and you <b>hold</b> a finger on it to type a new one (a tap no longer opens the keypad).</li>
+  </ul>
   <h3>Update 70: off at 3% to keep the time</h3>
   <ul class="small" style="margin:0 0 4px">
     <li>The watch's clock has only a tiny backup, so a flat battery loses the time. Now at 3% it shows <b>Charge me!</b>
@@ -63,17 +68,6 @@ const { chromium } = require('playwright');
   <ul class="small" style="margin:0 0 4px">
     <li>Starts on the last thing you had showing (the Clock after a crash). Change it: Settings, Screen, Start with.</li>
     <li><b>Settings, System checks</b>: the update number, watch log, <b>Speed check</b>, Battery and Touch check in one place.</li>
-  </ul>
-  <h3>Update 66: the Nutcracker Badge</h3>
-  <div style="display:flex;gap:10px;margin:2px 0 4px;align-items:center">
-    <div style="flex:0 0 1.0in;text-align:center"><img class="watch" src="img/nutcracker.png" style="width:100%"><div class="cap">Nutcracker Badge</div></div>
-    <p class="small" style="margin:0">In <b>Seasonal, Seasonal Lights</b>: a lifelike wooden nutcracker in a gold badge. His jaw
-    cracks on every kick, his eyes glance about and snow falls behind him. Tap him and he chomps.</p>
-  </div>
-  <h3>Update 65</h3>
-  <ul class="small" style="margin:0 0 4px">
-    <li><b>Buzz for alerts</b>: the watch vibrates for messages and alerts (Settings, Sound and beat).</li>
-    <li><b>watch log</b> (Settings, System checks): what it did lately and the last crash, also on the phone page.</li>
   </ul>
 <div class="foot"><span>TAP</span><span>2</span></div>`);
 
@@ -102,9 +96,9 @@ const { chromium } = require('playwright');
       'same fixed order on every watch: shuffle people until the word reads right, then keep that order.</p>';
     const cap9 = find('.cap', "Sleigh's leaving");
     cap9.innerHTML = "<b>Sleigh's leaving</b>: red and green, time to move on";
-    find('h2', 'Christmas rave: fourteen').textContent = 'Seasonal light shows';
+    find('h2', 'Christmas rave: eight').textContent = 'Seasonal light shows';
     page('Seasonal light shows').querySelector('p').textContent =
-      'Christmas, but make it a rave: fourteen of them, after Snowman Globe in Seasonal, Seasonal Lights. Each one hits ' +
+      'Christmas, but make it a rave: eight of them, after Snowman Globe in Seasonal, Seasonal Lights. Each one hits ' +
       'on the kick; in a quiet room they tick along on their own.';
 
     // The menu.
@@ -112,7 +106,7 @@ const { chromium } = require('playwright');
       '<b>New Year</b>, <b>Seasonal Lights</b> (holiday pieces and the Christmas light shows) and <b>North Pole</b> (North ' +
       'Pole, Mistletoe, Naughty-o-meter, Naughty Dares, Lump of Coal)</td>';
     drop('tr', 'For Celeste');
-    drop('tr', 'Rampage DJ and Santa Strip');  // update 54: the DJ booth is the B14 crew's
+    drop('tr', 'Santa Strip is in Seasonal');  // update 54: the DJ booth is the B14 crew's
     drop('tr', 'his name in neon');  // update 62: the at-a-glance DJ Booth row
     drop('tr', 'phone can no longer switch or steer');
     drop('tr', 'Boise Arrivals (live flight tracker)');
@@ -120,13 +114,12 @@ const { chromium } = require('playwright');
     // The light shows page.
     find('.grid4 div', 'Gate B14').remove();
     find('li', 'Holiday Lights:').innerHTML = '<b>Seasonal Lights:</b> since update 62 in the <b>Seasonal</b> folder at ' +
-      'the bottom of the home menu, not here: Holly, Candle, Ornament and Fireplace, quiet and ' +
-      'realistic with no beat (they sway when you move); the Nutcracker Badge (his jaw cracks on the kick); then Snowman Globe and the fifteen Christmas light shows, on the kick.';
-    find('li', 'Just for Fun:').innerHTML = '<b>Just for Fun:</b> The Burn (the fire builds on every beat until it blows), ' +
-      'Banana (peels itself on the beat), Hot Dog, Eye, Hello My Name Is (your name on a name tag; tap to type it) and ' +
+      'the bottom of the home menu, not here: Snowman Globe and the Christmas light shows, on the kick.';
+    find('li', 'Just for Fun:').innerHTML = '<b>Just for Fun:</b> ' +
+      'Banana (rises slowly as it peels, swells on the beat, then explodes into confetti), Hot Dog, Eye, Hello My Name Is (your name on a name tag; hold to type it) and ' +
       'Turntable (a DJ\'s deck: a spinning record or a CD jog wheel).';
-    find('tr', 'Mega Banana (secret code only)').innerHTML = '<td>&nbsp;&nbsp;<b>Just for Fun</b></td><td>The Burn (the Man ' +
-      'burns on the beat) · Banana · Hot Dog · Eye · Hello My Name Is (tap to type your name) · Turntable · and, hidden, ' +
+    find('tr', 'Mega Banana (secret code only)').innerHTML = '<td>&nbsp;&nbsp;<b>Just for Fun</b></td><td>' +
+      'Banana · Hot Dog · Eye · Hello My Name Is (hold to type your name) · Turntable · and, hidden, ' +
       'Mega Banana (secret code only)</td>';
 
     // Party games, Easter eggs, features.
@@ -144,10 +137,8 @@ const { chromium } = require('playwright');
     // At a glance.
     find('tr', 'Naughty Dares · Lump of Coal').innerHTML = '<td>&nbsp;&nbsp;<b>North Pole</b></td><td>North Pole · Mistletoe · ' +
       'Naughty-o-meter · Naughty Dares · Lump of Coal</td>';
-    find('tr', 'six Santa Rampage scenes').innerHTML = '<td>&nbsp;&nbsp;<b>Seasonal Lights</b></td><td>Holly · ' +
-      'Candle · Ornament · Fireplace: quiet, realistic, no beat, sway when you move; <b>Nutcracker Badge</b> (his jaw ' +
-      'cracks on the kick); then Snowman Globe and fifteen ' +
-      'Christmas light shows</td>';
+    find('tr', 'eight Christmas rave shows').innerHTML = '<td>&nbsp;&nbsp;<b>Seasonal Lights</b></td><td>Snowman Globe and ' +
+      'the Christmas light shows</td>';
     drop('tr', 'an arrivals board that follows');
     drop('tr', 'Laser Piggy');
     find('tr', 'only Boise Arrivals uses it').innerHTML = '<td>Connections</td><td>Bluetooth (shows the name your phone ' +

@@ -80,10 +80,10 @@ Gate B14 is the inside joke: partying at gate B14 in Boise airport.
 | # | Pattern | What it does |
 |---|---|---|
 | 26 | [The Burn](previews/just-for-fun/26-the-burn.gif) | A neon stick figure on the playa under the stars. Each beat feeds the fire; after about 48 beats the flames take it, fireworks go off, and it starts again. Inspired by Burning Man, not a copy of its logo. |
-| 27 | [Banana](previews/just-for-fun/27-banana.gif) | A banana bouncing on a turning pink sunburst. Each beat peels it a little more; once peeled, a fresh one pops in. |
+| 27 | [Banana](previews/just-for-fun/27-banana.gif) | Update 71: under a warm spotlight it starts drooped and slowly rises, nearly upright, as its peel slides down, a boing on every kick and the odd coy slip back; then it vibrates, explodes into confetti and a fresh one grows in. The update 1 to 70 sunburst banana: [previews/just-for-fun/update-70-banana/](previews/just-for-fun/update-70-banana/27-banana.gif). |
 | 28 | [Hot Dog](previews/just-for-fun/28-hot-dog.gif) | A hot dog hopping inside a ring of picnic checks, with little ones orbiting. Each beat adds topping; every 16 beats a new one: mustard, ketchup, relish, everything. |
 | 29 | [Gate B14](previews/just-for-fun/29-gate-b14.gif) | Every time you pick it, a plane lands in Boise at dusk. Then the gate B14 sign becomes the party: bulbs chase and flash on the beat, B14 glows, lasers sweep, confetti falls. New colours every 16 beats. |
-| 129 | [Hello My Name Is](previews/just-for-fun/129-hello-my-name-is.gif) | Update 54, full builds only (B14, Molly's and TAP). Your name on a "HELLO my name is" sticker that hops on the kick, with heart and star doodles, an underline scribble each bar and glitter; the band colour changes every 16 beats. Tap it to type your name. |
+| 129 | [Hello My Name Is](previews/just-for-fun/129-hello-my-name-is.gif) | Update 54, full builds only (B14, Molly's and TAP). Your name on a "HELLO my name is" sticker that hops on the kick, with heart and star doodles, an underline scribble each bar and glitter; the band colour changes every 16 beats. Since update 71 it shows the phone's Bluetooth name when none is typed, and you hold a finger on it for a second to type one ([hold](previews/just-for-fun/129-hello-my-name-is-hold.gif)). |
 | 30 | [Eye](previews/just-for-fun/30-eye.gif) | An eye whose iris is a spectrum analyser: fibres light out from the pupil as far as their band of the music is loud, bass to treble and back round the ring. The iris turns slowly and changes colour every 16 beats; the pupil opens wide on each kick, and the eye blinks every 32 beats. |
 
 ### Justin's originals
@@ -422,13 +422,14 @@ into a **Seasonal** folder, so the rest of the menu is for any night out.
 | For Molly | Molly's edition only, first there: patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Radiance, Rose Petal, Orchid Petal, Teal Slate |
 | **Light Shows** (folder) | Opens a smaller list of the groups below |
 | - All Light Shows | Every light show in one long list (minus any group hidden in Show in menu) |
-| - Beat Shows | Patterns 9 to 15, Liquid Light, Firefly Jar and Koi Pond (123 to 125), Devin's Fun Meter (131, since update 63), then Justin's originals 0 to 8 |
-| - Living Art | Living art 83 to 91 and the photographic pieces 96 to 107 |
-| - Just for Fun | The Burn, Banana, Hot Dog, Eye, Gate B14, Hello My Name Is, Turntable |
+| - Beat Shows | Patterns 9, 10 and 12 to 15, Devin's Fun Meter (131, since update 63), then Justin's 1 to 4 (update 71: 0, 5 and 11 archived; 6 to 8 and 123 to 125 moved to Games) |
+| - Living Art | Living art 83 to 87, 89 and 91, and the photographic pieces 96 to 99, 101 and 107 (the rest archived in update 71) |
+| - Just for Fun | Banana, Hot Dog, Eye, Gate B14, Hello My Name Is, Turntable (The Burn archived in update 71) |
 | - Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo |
 | - N2N and the Turntable | N2N and Turntable, which the DJ booth can steer (not TAP) |
 | Crew | Crew (radar and sync), Find, Messages, If Lost, and the Swarm apps: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
 | Party | Fun Meter, Devin's Fun Meter, Dance Score, Bounce Sesh, Gizmoth, Set Times, Tally |
+| Games | Update 71: Marble Maze, Tumble, Name Plinko, Liquid Light, Firefly Jar, Koi Pond |
 | Tools | Boise Arrivals, Flashlight, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard |
 | **Seasonal** (folder) | Update 62. Not in All Light Shows |
@@ -471,6 +472,8 @@ The rows that aren't on/off switches:
 | Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
 | Battery | How full, and whether it's charging (also always in the top row). Since update 53 it times each run: "2h 40m off charger" while running, and while charging how long the last full run lasted. A run that started before the watch was turned on shows as "on for". |
 | **Puck log** (Watch log in TAP; called Watch log until update 68) | Update 65 (from the Kids Puck's update 29): what the watch has done since it started (apps opened, alerts, slow frames, free memory every 20 s), newest first, and on a tap the last crash it saved: after a crash or freeze the start screen says "Saved: Settings, System checks, Watch log". Drag to scroll. The phone page's Watch log card shows it and downloads it as a file to send. Update 67 (Kids Puck update 31): a third page, **Speed check** (the slowest frames, drawing, sounds, speaker and mic since the start; its own row in System checks, phone `speed`), the log kept in two memories, and Copy on the phone page. [Preview](previews/totem-os/134-watch-log.gif) |
+| **Archived light shows** | Update 71: 25 shows off the menus, not deleted. [archive/light-shows/](archive/light-shows/README.md) has the PDF of every show as it was in update 70, a picture of each archived one and how to bring it back. |
+| **Hold to change the name** | Update 71: on Hello My Name Is and Name Plinko, hold a finger for a second to open the keypad; a tap only shows how. Hello My Name Is shows the phone's Bluetooth name when none has been typed. |
 | **Off at 3%** | Update 70, from the Kids Puck (Settings, Battery and power, on): at 3% for 20 s and not plugged in, a 10 s "Charge me!" picture, then it turns itself off so the clock keeps the time (its own backup lasts only seconds). Plugging in stops it. |
 | **Party night** | Update 69: one switch for a night out (Settings, Crew, off to start). Silent off; fall alert, crew messages, Buzz for alerts, battery saver and party mode auto-lock on. Off puts each back as it was. |
 | **Calm screens** | Update 69 (Settings, Battery and power, on): the Clock and other still screens draw 30 times a second instead of 60, to save battery. |
