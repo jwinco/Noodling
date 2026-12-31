@@ -2,7 +2,8 @@
 
 The owner went through every light show in
 `Party-Puck-Light-Shows-update-70.pdf` (this folder: all 98, numbered, with a
-picture of each, as they were in update 70) and picked these 25 to set aside.
+picture of each, as they were in update 70) and picked these 25 to set aside. In update 73 they set aside three of
+Celeste's too (Dragon Piggy, Team Celeste, Piggy Badge).
 They are **off the menus, not deleted**: their code, paintings and previews
 are all still in the project, and every Puck still knows their numbers, so a
 crew friend on an older update showing one is still copied with it.
@@ -42,6 +43,9 @@ back in that build's `shows` list in `allPatterns()`, with
 | 93 | 66 | Ugly Sweater | Holiday Lights | B14, Molly, TAP | `rampage/RampageShows.h` |
 | 94 | 67 | Santa's Belly | Holiday Lights | B14, Molly, TAP | `rampage/RampageShows.h` |
 | 96 | 69 | Unwrap Me | Holiday Lights | B14, Molly, TAP | `rampage/RampageShows.h` |
+| 66 | 115 | Dragon Piggy (update 73) | Dragon Piggy | B14, Molly | `celeste/CelesteShows.h` |
+| 67 | 114 | Team Celeste (update 73) | Dragon Piggy | B14, Molly | `art/ArtShows.cpp` |
+| 68 | 116 | Piggy Badge (update 73) | Dragon Piggy | B14, Molly | `art/ArtShows.cpp` |
 | 97 | 127 | Rampage DJ | Holiday Lights | B14, Molly | `dj/DjShows.h` |
 
 ## Moved, not archived

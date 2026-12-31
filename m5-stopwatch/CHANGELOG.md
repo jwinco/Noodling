@@ -15,6 +15,23 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 73 - 31 December 2026: three of Celeste's shows set aside
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-73/Party-Puck-Guide.pdf)
+
+The owner: "Also remove 66 67 and 68 from visualizers" (the numbers in the
+light show PDF).
+
+**Changed**
+- **Dragon Piggy, Team Celeste and Piggy Badge archived**: off the menus,
+  not deleted, like update 71's 25 (`archive/light-shows/` has their
+  pictures and how to bring them back). The Dragon Piggy group keeps
+  Celeste Letters, Piggy Letters and her four photos. B14 and Molly's
+  builds only; TAP and the visualizers build never had them.
+- Both guides: page 2 and the menu tables.
+
+---
+
 ## Update 72 - 31 December 2026: New Year's Eve, with a champagne pop
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-72/Party-Puck-Guide.pdf)

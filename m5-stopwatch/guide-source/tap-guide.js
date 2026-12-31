@@ -43,7 +43,7 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 72</h2>
+  <h2>What's new in update 73</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
   <h3>Update 72: New Year's Eve, with a champagne pop</h3>
   <ul class="small" style="margin:0 0 4px">

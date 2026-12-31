@@ -615,6 +615,9 @@ totem pin at EDM shows, so **every new pattern must react to the beat**.
   Crew page). For animation from ChatGPT, ask for one sheet of frames,
   not separate pictures. Take the home row and pictures out after New
   Year if the owner asks.
+  **Update 73**: Dragon Piggy (115), Team Celeste (114) and Piggy Badge
+  (116) archived like update 71's; the Dragon Piggy group keeps 121, 122
+  and 117 to 120.
 - **Update 55**: Devin's Fun Meter (131, Party), by the owner's friend
   Devin Throngard (github.com/deeveaux/Stopwatch, branch PartyPack),
   brought in as written; credit him with Justin. `src/patterns/partypack/`
@@ -846,3 +849,4 @@ needs to sync to a DJ instead of listening.
 | 2026-12-30 | Off at 3% to keep the clock's time, from the Kids Puck (update 70); visualizers 12.4% / 9.1%; Molly's edition 30.1% / 31.7%; TAP 26.5% / 27.0% | 26.6% | 30.4% |
 | 2026-12-31 | 25 light shows archived, Games group, new Banana, hold to type a name (update 71); visualizers 12.3% / 9.2%; Molly's edition 30.1% / 31.8%; TAP 26.5% / 27.1% | 26.6% | 30.5% |
 | 2026-12-31 | New Year's Eve: champagne pop, ChatGPT's pictures, New Year on home, opens at 11:50 (update 72); visualizers 12.3% / 9.2%; Molly's edition 30.5% / 38.6%; TAP 26.9% / 33.9% | 27.0% | 37.3% |
+| 2026-12-31 | Dragon Piggy, Team Celeste, Piggy Badge archived (update 73); visualizers 12.3% / 9.2%; Molly's edition 30.5% / 38.6%; TAP 26.9% / 33.9% | 27.0% | 37.3% |

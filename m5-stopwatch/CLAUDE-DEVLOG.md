@@ -3,6 +3,9 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-31 (update 73)
+- The owner's PDF numbers 66 to 68 were Dragon Piggy, Team Celeste and Piggy Badge; archived the same way as update 71.
+
 ## 2026-12-31 (update 72)
 - ChatGPT can't keep separate pictures consistent enough to play as an
   animation, so we asked for one sheet of 16 frames, and for the cork pop

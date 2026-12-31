@@ -459,7 +459,7 @@ const std::vector<Category>& allCategories() {
         {"Just for Fun", "Banana, hot dog, eye, name tag", 0.12f, {27, 28, 30, 129, 133}, kLightShows},
 #else
         {"Just for Fun", "Banana, hot dog, gate B14, name tag", 0.12f, {27, 28, 29, 30, 129}, kLightShows},  // update 71: 26 archived
-        {"Dragon Piggy", "Celeste's piggy, badges and art", 0.90f, {115, 114, 116, 121, 122, 117, 118, 119, 120},
+        {"Dragon Piggy", "Celeste's name signs and photos", 0.90f, {121, 122, 117, 118, 119, 120},  // update 73: 115, 114, 116 archived
          kLightShows},
         {"DJ Booth", "N2N and the Turntable", 0.78f, {126, 133}, kLightShows},
 #endif

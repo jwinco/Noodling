@@ -10,6 +10,10 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 73: three Celeste shows archived
+
+- 115, 114 and 116 are off the menus (still in `allPatterns()`, crew numbers unchanged).
+
 ## Update 72: New Year's Eve pictures (31 December 2026)
 
 - `newyear/NewYearScenes` plays ChatGPT's pictures (`NewYearArt.h`, made by

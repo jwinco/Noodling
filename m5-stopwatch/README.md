@@ -378,9 +378,9 @@ and the first drawn badges (taken out in update 46) in
 
 | # | Pattern | What it does |
 |---|---|---|
-| 115 | [Dragon Piggy](previews/celeste/115-dragon-piggy.gif) | A round pink piglet with little horns, bat wings that flap steadily and a spiky tail that wags. She hops on each kick and snorts puffs of fire, a big burst every fourth beat; the fire changes colour every 16 beats (orange, blue, pink, green). She blinks and looks about, and embers drift in quiet music. |
-| 114 | [Team Celeste](previews/celeste/114-team-celeste.gif) | Living art: ChatGPT's Team Celeste badge, a glowing orb with a star and a crescent moon, swinging gently; light sweeps round it on the beat and stars twinkle. |
-| 116 | [Piggy Badge](previews/celeste/116-piggy-badge.gif) | Living art: ChatGPT's little red dragon piggy over the words "dragon piggy"; light rises through it on the kick, it pops out a little and embers float up. |
+| 115 | [Dragon Piggy](previews/celeste/115-dragon-piggy.gif) | **Archived in update 73** (off the menus, kept: `archive/light-shows/`). A round pink piglet with little horns, bat wings that flap steadily and a spiky tail that wags. She hops on each kick and snorts puffs of fire, a big burst every fourth beat; the fire changes colour every 16 beats (orange, blue, pink, green). She blinks and looks about, and embers drift in quiet music. |
+| 114 | [Team Celeste](previews/celeste/114-team-celeste.gif) | **Archived in update 73** (off the menus, kept: `archive/light-shows/`). Living art: ChatGPT's Team Celeste badge, a glowing orb with a star and a crescent moon, swinging gently; light sweeps round it on the beat and stars twinkle. |
+| 116 | [Piggy Badge](previews/celeste/116-piggy-badge.gif) | **Archived in update 73** (off the menus, kept: `archive/light-shows/`). Living art: ChatGPT's little red dragon piggy over the words "dragon piggy"; light rises through it on the kick, it pops out a little and embers float up. |
 | 121 | [Celeste Letters](previews/celeste/121-celeste-letters.gif) | Living art: "Team Celeste" in cyan to lilac letters that pop on each kick, with light rising through them and twinkles round them. |
 | 122 | [Piggy Letters](previews/celeste/122-piggy-letters.gif) | Living art: "Dragon Piggy" in fire-coloured letters that waver like heat, with embers rising. |
 | 117 | [Laser Piggy](previews/celeste/117-laser-piggy.gif) | Living art: a purple dragon pig shooting rainbow lasers under a disco ball, swaying gently from the ball; light runs out from the middle on each kick and sparkles twinkle. |
@@ -432,7 +432,7 @@ into a **Seasonal** folder, so the rest of the menu is for any night out.
 | - Beat Shows | Patterns 9, 10 and 12 to 15, Devin's Fun Meter (131, since update 63), then Justin's 1 to 4 (update 71: 0, 5 and 11 archived; 6 to 8 and 123 to 125 moved to Games) |
 | - Living Art | Living art 83 to 87, 89 and 91, and the photographic pieces 96 to 99, 101 and 107 (the rest archived in update 71) |
 | - Just for Fun | Banana, Hot Dog, Eye, Gate B14, Hello My Name Is, Turntable (The Burn archived in update 71) |
-| - Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo |
+| - Dragon Piggy | For Celeste: Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo (Dragon Piggy, Team Celeste and Piggy Badge archived in update 73) |
 | - N2N and the Turntable | N2N and Turntable, which the DJ booth can steer (not TAP) |
 | Crew | Crew (radar and sync), Find, Messages, If Lost, and the Swarm apps: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
 | Party | Fun Meter, Devin's Fun Meter, Dance Score, Bounce Sesh, Gizmoth, Set Times, Tally |
