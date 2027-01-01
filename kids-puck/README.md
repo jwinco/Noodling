@@ -136,6 +136,7 @@ this was a Grown-ups page in the puck's Settings.)
 
 ## See and hear it here
 
+- **Update 45**: [the New Year pictures before and after the fix, on a puck-sized screen](previews/new-year/update-45/before-and-after-on-a-480-screen.png).
 - **Update 44**: [New Year's Eve: the cork pop and the midnight pictures](previews/new-year/update-44-midnight.mp4) (GIF beside it).
 - **Update 43**: [the puck turning itself off at 3% to keep the time](previews/battery/update-43-off-at-3-percent.mp4) (GIF beside it).
 - **Update 42**: Molly's new Kind Words, [with her voice](previews/kind-words/update-42/molly-new-cards.mp4) and [some of the new cards](previews/kind-words/update-42/new-cards.png).
@@ -456,6 +457,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 42 (25 December 2026) | 26.3% | 59.6% |
 | 43 (30 December 2026) | 26.3% | 59.7% |
 | 44 (31 December 2026) | 26.7% | 65.2% |
+| 45 (31 December 2026) | 26.7% | 65.2% |
 
 ## For builders
 

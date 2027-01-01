@@ -4,6 +4,18 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 45 - 31 December 2026: New Year pictures the right shape on a puck
+
+From the owner, after trying the countdown early: the balloons and every other picture "were scaled, weird and skewed looked like they were pulled really tight or compressed so you can barely tell what anything was other than the text".
+
+### Fixed
+
+- **The New Year pictures on a real puck**: the puck's drawing area is 480 pixels across, the simulator's 466. The pictures were copied as if every row were 466 long, so on a puck each row slid 14 pixels further than the last and everything came out slanted into stripes. They are now copied row by row at the puck's own width, in the middle of the screen. This covers the bottle and cork pop, the animations, the still pictures, the gold clock behind the countdown, and the sparkles.
+
+### Not known yet
+
+- Checked in the simulator set to the puck's 480-pixel size (the before and after are in `previews/new-year/update-45/`), not yet on a puck.
+
 ## Update 44 - 31 December 2026: New Year's Eve with a cork pop, made for kids
 
 From the owner: "Pull the nye build from the party puck and make it kid appropriate." The Party Puck's update 72 midnight show, copied in (never shared), with the grown-up parts left out. The pictures are ChatGPT's, made for the Party Puck.

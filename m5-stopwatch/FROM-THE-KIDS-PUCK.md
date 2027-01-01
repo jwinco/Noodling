@@ -133,9 +133,9 @@ The full notes are in `kids-puck/CLAUDE.md` (a section per update) and
 | 25 | Both pucks' touch fixes averaged in, first real battery numbers, phone page fills every card on connect. |
 | 26 | Rug and box reveals, "name your pet?" question, sounds made on the second core, Speed check. |
 | 27 | Bedtime routine, clock pages, turns itself off when unused, good morning scene, code on the clock, faster Valentine's. |
-| 28 to 44 | In the table below. |
+| 28 to 45 | In the table below. |
 
-## Everything the Kids Puck did in updates 28 to 44 (for reference)
+## Everything the Kids Puck did in updates 28 to 45 (for reference)
 
 Kids Puck updates 28 to 31 are on `main` (published 23 December 2026);
 32 and 33 are on the work branch until the owner says publish. Each has a
@@ -172,6 +172,7 @@ full section in `kids-puck/CLAUDE.md` and an entry in
 | 42 | 21 more Kind Words in Molly's voice (73 in all), three new pictures (sun, universe, island), clips up to 12 s | `fx/kindwords.cpp`, `voice/kind-words/53-73`, `KindPictures.cpp` | Kids only. |
 | 43 | **Off at 3% to keep the time**: the StopWatch's clock chip has only a 10 uF capacitor as backup, so a flat battery loses the time. At 3% or less for 20 s, not charging, a 10 s "Charge me!" picture, then off; plugging in stops it; switch on by default | `fx/lowbatt.h` (tested), `App::runLowBattery`/`drawLowBattery`, key "lowOff" | **Worth considering**: Party Pucks lose the time the same way. Untested on a puck. |
 | 44 | **New Year from the Party Puck, for kids**: update 72's cork pop and pictures copied, without the champagne glasses (still and toast animation) or the kiss (a hug turn instead). Also: the holiday "Happy New Year!" pop-up no longer covers the pop | `NewYearArt.h` without `kStill0`/`kGrid1_*`, `hugs()`, `Party` skips the New Year pop-up when the countdown is on | Nothing to take back: it came from the Party Puck, which has no holiday pop-up. |
+| 45 | **The New Year pictures sheared on a real puck** (the owner's test before midnight): M5GFX's StopWatch panel is 480 x 480, so the canvas is 480 wide on a puck but 466 in the simulator, and `NewYearScenes.cpp` walked the canvas with a 466 row length, so every picture slanted into stripes (only the text was right). Fixed by copying into a 466 square centred in the canvas, row length `c.width()` | `NewYearScenes.cpp`: `at(c)`, `gW`; checked with the simulator's `kPanelSize` at 480 | **Urgent for the Party Puck**: its update 72 `NewYearScenes.cpp` is the same code, so its champagne pop and pictures will shear on every Party Puck tonight. Its update 66 Nutcracker and any other code using 466 as the canvas row length may too. |
 
 ## Running diagnostics (the owner wants this on the Party Puck too)
 

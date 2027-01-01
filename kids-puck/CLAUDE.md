@@ -1137,6 +1137,19 @@ both means nothing arrives; rx with "far" means the distance numbers
 - Preview `previews/new-year/update-44-midnight.mp4` (GIF beside it):
   `STOPWATCH_PHONE="time 1798786785 -420"` on pattern 78, 90 s.
 
+## Update 45: the canvas is 480 on a puck
+
+- M5GFX's `Panel_StopWatch` is 480 x 480 (`panel_width`, `memory_width`),
+  so `display.width()` and the App's canvas are 480 on a puck; the
+  simulator's `kPanelSize` is 466. Code that walks the canvas buffer must
+  use `c.width()` as the row length, never 466. `NewYearScenes.cpp` (copied
+  from the Party Puck, which has the same fault) used 466: on the puck every
+  picture sheared into stripes. Now `at(c)` gives the top left of a 466
+  square centred in the canvas and sets `gW`, the row length.
+- To check such code, set `kPanelSize` to 480 in
+  `src/platform/sim/platform_sim.cpp` for a run, then put it back.
+  `previews/new-year/update-45/`.
+
 ## It's a puck, not a watch (the owner, 23 December 2026)
 
 "It's called a puck for my project not watch." In anything people read
@@ -1228,6 +1241,7 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-24 | Update 34: Kind Words, 52 lines with pictures and the owner's voice (~850 KB) | 26.2% | 43.6% |
 | 2026-12-24 | Update 35: the clock's words over the hands ("O'Clock" clear) | 26.2% | 43.6% |
 | 2026-12-24 | Update 36: the child's own Settings page, Grown-ups behind the code, A twice goes back everywhere, buttons watched every 5 ms | 26.2% | 43.6% |
+| 2026-12-31 | Update 45: New Year pictures the right shape on a puck (480 across) | 26.7% | 65.2% |
 | 2026-12-31 | Update 44: New Year cork pop and pictures, for kids (~2.9 MB) | 26.7% | 65.2% |
 | 2026-12-30 | Update 43: off at 3% so the clock keeps the time | 26.3% | 59.7% |
 | 2026-12-25 | Update 42: 21 more Kind Words in Molly's voice (~0.7 MB) | 26.3% | 59.6% |
