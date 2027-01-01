@@ -45,10 +45,11 @@ inline void addLight(uint16_t* px, int r, int g, int b) {
   *px = swap16(static_cast<uint16_t>(((cr >> 3) << 11) | ((cg >> 2) << 5) | (cb >> 3)));
 }
 
-// Copies a w x h patch from the sheet (rows kSize apart) into the canvas.
-void copyPatch(uint16_t* dst, const uint16_t* sheet, int top, int w, int h, int x0, int y0) {
+// Copies a w x h patch from the sheet (rows kSize apart) into the canvas,
+// whose rows are `stride` apart.
+void copyPatch(uint16_t* dst, int stride, const uint16_t* sheet, int top, int w, int h, int x0, int y0) {
   for (int y = 0; y < h; ++y) {
-    std::memcpy(dst + (y0 + y) * kSize + x0, sheet + (top + y) * kSize, static_cast<size_t>(w) * 2);
+    std::memcpy(dst + (y0 + y) * stride + x0, sheet + (top + y) * kSize, static_cast<size_t>(w) * 2);
   }
 }
 
@@ -182,18 +183,25 @@ void NutcrackerPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
   // -1, -0.5, 0, 0.5, 1 -> eye pictures 0, 1, (the badge's own), 2, 3
   const int g = static_cast<int>(std::floor(gaze_ * 2.0f + 0.5f));
 
-  auto* buf = static_cast<uint16_t*>(canvas.getBuffer());
-  const int w = canvas.width(), h = canvas.height();
+  // Update 74: on a Puck the canvas is the panel's 480 x 480 (the
+  // simulator's 466), and this used to draw nothing there. The badge is now
+  // drawn in a 466 square in the middle: `buf` is that square's top left
+  // corner and `w` the canvas's row length.
+  auto* base = static_cast<uint16_t*>(canvas.getBuffer());
+  const int w = canvas.width();
+  const int h = kSize;
   const auto* art = static_cast<const uint16_t*>(sheet().getBuffer());
-  if (buf == nullptr || art == nullptr || w != kSize || h != kSize) {
-    canvas.fillScreen(TFT_BLACK);  // no room for the pictures (or a screen of another size)
+  if (base == nullptr || art == nullptr || w < kSize || canvas.height() < kSize) {
+    canvas.fillScreen(TFT_BLACK);  // no room for the pictures
     return;
   }
-  std::memcpy(buf, art, static_cast<size_t>(kSize) * kSize * 2);
+  if (w != kSize || canvas.height() != kSize) canvas.fillScreen(TFT_BLACK);  // the edge round the square
+  auto* buf = base + (canvas.height() - kSize) / 2 * w + (w - kSize) / 2;
+  for (int y = 0; y < kSize; ++y) std::memcpy(buf + y * w, art + y * kSize, static_cast<size_t>(kSize) * 2);
   if (jaw > 0)
-    copyPatch(buf, art, kJawTop + (jaw - 1) * nutart::kJawH, nutart::kJawW, nutart::kJawH, nutart::kJawX, nutart::kJawY);
+    copyPatch(buf, w, art, kJawTop + (jaw - 1) * nutart::kJawH, nutart::kJawW, nutart::kJawH, nutart::kJawX, nutart::kJawY);
   if (g != 0)
-    copyPatch(buf, art, kEyeTop + (g < 0 ? g + 2 : g + 1) * nutart::kEyeH, nutart::kEyeW, nutart::kEyeH, nutart::kEyeX,
+    copyPatch(buf, w, art, kEyeTop + (g < 0 ? g + 2 : g + 1) * nutart::kEyeH, nutart::kEyeW, nutart::kEyeH, nutart::kEyeX,
               nutart::kEyeY);
 
   // Snow, behind him: only on the black of the background.
@@ -213,7 +221,7 @@ void NutcrackerPattern::render(M5Canvas& canvas, const FrameInfo& frame) {
       if (y < 0 || y >= h) continue;
       for (int xx = -reach; xx <= reach; ++xx) {
         const int x = static_cast<int>(f.x) + xx;
-        if (x < 0 || x >= w) continue;
+        if (x < 0 || x >= kSize) continue;
         uint16_t* px = buf + y * w + x;
         if (*px != 0) continue;  // he and the badge are in front of the snow
         const float ex = x - f.x, ey = y - f.y;

@@ -10,6 +10,10 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 74: the Puck's canvas is 480 wide
+
+- M5GFX's StopWatch panel is 480 x 480, so on a Puck the canvas rows are 480 long; the simulator's are 466. Code that copies pictures must use `canvas.width()` as the row length (New Year and Nutcracker fixed).
+
 ## Update 73: three Celeste shows archived
 
 - 115, 114 and 116 are off the menus (still in `allPatterns()`, crew numbers unchanged).

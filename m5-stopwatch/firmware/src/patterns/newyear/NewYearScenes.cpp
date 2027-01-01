@@ -16,6 +16,19 @@ namespace nyscene {
 namespace {
 
 constexpr int kSize = 466;
+// Update 74 (found by the Kids Puck's chat on a real puck): the pictures
+// are 466 across, but on a Puck the canvas is the panel's 480 x 480 (the
+// simulator's is 466). Everything is drawn in the pictures' own 466 square
+// in the middle of the canvas: `gW` is the canvas's row length and `at()`
+// the square's top left corner. Before, rows were taken as 466 long, so
+// every picture slanted into stripes on a Puck.
+int gW = kSize;
+inline uint16_t* at(M5Canvas& c) {
+  gW = c.width();
+  const int ox = (c.width() - kSize) / 2, oy = (c.height() - kSize) / 2;
+  auto* b = static_cast<uint16_t*>(c.getBuffer());
+  return b + (oy > 0 ? oy : 0) * gW + (ox > 0 ? ox : 0);
+}
 constexpr int kF = nyart::kFrameSize;
 // The parts sheet, stacked: bottle, cork, foam, spray.
 constexpr int kPartsW = 280;
@@ -116,7 +129,7 @@ void drawTurned(uint16_t* dst, const uint16_t* src, int sw, int sh, int top, flo
       const int v = static_cast<int>(-sa * dx + ca * dy + sh * 0.5f);
       if (u < 0 || v < 0 || u >= sw || v >= sh) continue;
       const uint16_t s = src[(top + v) * kPartsW + u];
-      if (s != 0) dst[py * kSize + px] = s;
+      if (s != 0) dst[py * gW + px] = s;
     }
   }
 }
@@ -133,7 +146,7 @@ void addScaled(uint16_t* dst, const uint16_t* src, int sw, int sh, int top, floa
     const int v = static_cast<int>(ay + (py - y) * inv);
     if (v < 0 || v >= sh) continue;
     const uint16_t* row = src + (top + v) * kPartsW;
-    uint16_t* out = dst + py * kSize;
+    uint16_t* out = dst + py * gW;
     for (int px = x0 < 0 ? 0 : x0; px < x1 && px < kSize; ++px) {
       const int u = static_cast<int>(ax + (px - x) * inv);
       if (u < 0 || u >= sw) continue;
@@ -159,7 +172,7 @@ void glint(uint16_t* buf, float cx, float cy, float size, float amount) {
       if (ax < 1.0f) l += 0.8f * (1.0f - ay / reach);
       l *= amount;
       if (l < 0.03f) continue;
-      addLight(buf + y * kSize + x, static_cast<int>(255 * l), static_cast<int>(235 * l), static_cast<int>(190 * l));
+      addLight(buf + y * gW + x, static_cast<int>(255 * l), static_cast<int>(235 * l), static_cast<int>(190 * l));
     }
   }
 }
@@ -185,7 +198,7 @@ bool load() {
 
 void drawBottle(M5Canvas& c, float t, float shake, float lift) {
   if (!load()) return;
-  auto* dst = static_cast<uint16_t*>(c.getBuffer());
+  auto* dst = at(c);
   const auto* src = static_cast<const uint16_t*>(parts().getBuffer());
   const float jx = 2.5f * shake * shake * std::sin(t * 61.0f), jy = 2.0f * shake * shake * std::cos(t * 47.0f);
   const int bx = static_cast<int>(nyart::kBottleX + jx), by = static_cast<int>(nyart::kBottleY + jy);
@@ -200,7 +213,7 @@ void drawBottle(M5Canvas& c, float t, float shake, float lift) {
     const int py = by + y;
     if (py < 0 || py >= kSize) continue;
     const uint16_t* row = src + y * kPartsW;
-    uint16_t* out = dst + py * kSize;
+    uint16_t* out = dst + py * gW;
     for (int x = 0; x < nyart::kBottleW; ++x) {
       const int px = bx + x;
       if (px >= 0 && px < kSize && row[x] != 0) out[px] = row[x];
@@ -210,7 +223,7 @@ void drawBottle(M5Canvas& c, float t, float shake, float lift) {
 
 void drawPop(M5Canvas& c, float t, float pulse, float leave) {
   if (!load()) return;
-  auto* dst = static_cast<uint16_t*>(c.getBuffer());
+  auto* dst = at(c);
   const auto* src = static_cast<const uint16_t*>(parts().getBuffer());
   const float ux = std::sin(nyart::kTilt), uy = -std::cos(nyart::kTilt);
   // After `leave` the bottle sinks down and away.
@@ -241,7 +254,7 @@ void drawPop(M5Canvas& c, float t, float pulse, float leave) {
       const int py = by + y;
       if (py < 0 || py >= kSize) continue;
       const uint16_t* row = src + y * kPartsW;
-      uint16_t* out = dst + py * kSize;
+      uint16_t* out = dst + py * gW;
       for (int x = 0; x < nyart::kBottleW; ++x) {
         const int px = bx + x;
         if (px >= 0 && px < kSize && row[x] != 0) out[px] = row[x];
@@ -271,10 +284,10 @@ bool drawGrid(M5Canvas& c, Grid g, float t, float pulse) {
   const int frame = static_cast<int>(t * (9.0f + 3.0f * pulse)) % nyart::kFrames;
   const int k = static_cast<int>(256.0f * (1.0f + 0.28f * pulse));
   const auto* src = static_cast<const uint16_t*>(f.getBuffer()) + frame * kF * kF;
-  auto* dst = static_cast<uint16_t*>(c.getBuffer());
+  auto* dst = at(c);
   for (int y = 0; y < kF; ++y) {
-    uint16_t* a = dst + (2 * y) * kSize;
-    uint16_t* b = a + kSize;
+    uint16_t* a = dst + (2 * y) * gW;
+    uint16_t* b = a + gW;
     const uint16_t* row = src + y * kF;
     for (int x = 0; x < kF; ++x) {
       const uint16_t v = scaled(row[x], k);
@@ -314,8 +327,11 @@ bool drawStill(M5Canvas& c, Still s, float t, float pulse, float gain) {
     stillShown = s;
     stillGain = gain;
   }
-  auto* dst = static_cast<uint16_t*>(c.getBuffer());
-  std::memcpy(dst, p.getBuffer(), sizeof(uint16_t) * kSize * kSize);
+  auto* dst = at(c);
+  {
+    const auto* src = static_cast<const uint16_t*>(p.getBuffer());
+    for (int y = 0; y < kSize; ++y) std::memcpy(dst + y * gW, src + y * kSize, sizeof(uint16_t) * kSize);
+  }
   // Glints twinkle in turn, a few at a time, and flash on the beat.
   for (int i = 0; i < glints; ++i) {
     const float phase = std::fmod(t * 0.7f + rnd(i * 13 + s), 1.0f);
@@ -327,7 +343,7 @@ bool drawStill(M5Canvas& c, Still s, float t, float pulse, float gain) {
 }
 
 void sparkles(M5Canvas& c, float t, float pulse, float amount) {
-  auto* dst = static_cast<uint16_t*>(c.getBuffer());
+  auto* dst = at(c);
   const int n = static_cast<int>(18 * amount);
   for (int i = 0; i < n; ++i) {
     const float speed = 0.10f + 0.10f * rnd(i * 3);

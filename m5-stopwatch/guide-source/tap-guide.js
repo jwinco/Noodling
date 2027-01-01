@@ -43,8 +43,12 @@ const { chromium } = require('playwright');
 
     // What's new: TAP's own news.
     set('.page', "What's new in update", `
-  <h2>What's new in update 73</h2>
+  <h2>What's new in update 74</h2>
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
+  <h3>Update 74: New Year pictures fixed for a real Puck</h3>
+  <ul class="small" style="margin:0 0 4px">
+    <li>The New Year pictures came out slanted on a real Puck, and the <b>Nutcracker Badge</b> came out blank. Both now draw the right shape.</li>
+  </ul>
   <h3>Update 72: New Year's Eve, with a champagne pop</h3>
   <ul class="small" style="margin:0 0 4px">
     <li>On 31 December and 1 January <b>New Year's Eve</b> sits on the home menu under the Clock, and the Clock shows the time left
@@ -56,11 +60,6 @@ const { chromium } = require('playwright');
   <ul class="small" style="margin:0 0 4px">
     <li>25 light shows set aside (archived, not deleted) so the menus are shorter. The tilt, shake and touch toys moved to a new <b>Games</b> group on the home menu.</li>
     <li><b>Banana</b> now rises slowly as it peels, swells on the beat, then explodes into confetti. <b>Hello My Name Is</b> shows the watch's Bluetooth name from the phone page when none is typed, and you <b>hold</b> a finger on it to type a new one (a tap no longer opens the keypad).</li>
-  </ul>
-  <h3>Update 70: off at 3% to keep the time</h3>
-  <ul class="small" style="margin:0 0 4px">
-    <li>The watch's clock has only a tiny backup, so a flat battery loses the time. Now at 3% it shows <b>Charge me!</b>
-    for 10 seconds and turns itself off, keeping the time. Plugging in stops it. Switch: Settings, Battery and power, <b>Off at 3%</b>.</li>
   </ul>
   <h3>Update 68</h3>
   <ul class="small" style="margin:0 0 4px"><li>The phone page has a <b>Checking the watch</b> card: which check to use when something goes wrong.</li></ul>

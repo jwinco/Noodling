@@ -15,6 +15,30 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 74 - 31 December 2026: New Year pictures the right shape on a Puck
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-74/Party-Puck-Guide.pdf)
+
+The owner tried update 72's New Year pictures on the Kids Puck (which
+copied them) and they "were skewed". The Kids Puck's chat found why
+(its update 45): a Puck's drawing area is 480 pixels across, the
+simulator's 466, and the pictures were copied as if every row were 466
+long, so each row slid further than the last.
+
+**Fixed**
+- **The New Year pictures on a real Puck**: the champagne bottle and cork
+  pop, the animations, the still pictures, the gold clock behind the
+  countdown and the sparkles are now copied at the Puck's own width, in
+  the middle of the screen.
+- **The Nutcracker Badge** (update 66) showed nothing at all on a Puck
+  for the same reason (it drew only on a 466 screen). It now draws in the
+  middle of the Puck's screen too.
+
+**Not known yet**
+- Checked in the simulator set to the Puck's 480 size, not yet on a Puck.
+
+---
+
 ## Update 73 - 31 December 2026: three of Celeste's shows set aside
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-73/Party-Puck-Guide.pdf)

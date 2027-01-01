@@ -61,6 +61,7 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-31 | 71 Archived shows, Games, new Banana, hold to type (Molly 30.1% (98,600 B) / 31.8% (4,619,759 B), TAP 26.5% (86,856 B) / 27.1% (3,935,735 B)) | 26.6% (87,096 B) | 30.5% (4,430,679 B) | 12.3% (40,424 B) | 9.2% (1,331,679 B) |
 | 2026-12-31 | 72 New Year: cork pop, ChatGPT pictures, home row, 11:50 (Molly 30.5% (99,968 B) / 38.6% (5,611,079 B), TAP 26.9% (88,224 B) / 33.9% (4,926,955 B)) | 27.0% (88,464 B) | 37.3% (5,422,055 B) | 12.3% (40,424 B) | 9.2% (1,331,703 B) |
 | 2026-12-31 | 73 Three Celeste shows archived (Molly 30.5% (99,968 B) / 38.6% (5,611,063 B), TAP unchanged) | 27.0% (88,464 B) | 37.3% (5,422,039 B) | 12.3% (40,424 B) | 9.2% (1,331,703 B) |
+| 2026-12-31 | 74 New Year pictures and Nutcracker at the Puck's 480 width (Molly 30.5% (99,968 B) / 38.6% (5,611,355 B), TAP 26.9% (88,224 B) / 33.9% (4,927,247 B)) | 27.0% (88,464 B) | 37.3% (5,422,335 B) | 12.3% (40,424 B) | 9.2% (1,331,703 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

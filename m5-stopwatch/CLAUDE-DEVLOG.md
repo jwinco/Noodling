@@ -3,6 +3,9 @@
 Discoveries and lessons, newest first. The full list of changes is
 [CHANGELOG.md](CHANGELOG.md); memory is [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md).
 
+## 2026-12-31 (update 74)
+- The Kids Puck's chat found on a real puck that the canvas is 480 wide there and 466 in the simulator. Setting `kPanelSize` to 480 in `platform_sim.cpp` shows the Puck's view; the New Year scenes and the Nutcracker were the only code that assumed 466.
+
 ## 2026-12-31 (update 73)
 - The owner's PDF numbers 66 to 68 were Dragon Piggy, Team Celeste and Piggy Badge; archived the same way as update 71.
 
