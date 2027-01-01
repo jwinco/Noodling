@@ -47,7 +47,7 @@ const { chromium } = require('playwright');
   <p class="small">This is the guide for the <b>TAP</b> build. Every update is listed in <b>CHANGELOG.md</b> on GitHub (github.com/jwinco/Noodling, m5-stopwatch folder).</p>
   <h3>Update 74: New Year pictures fixed for a real Puck</h3>
   <ul class="small" style="margin:0 0 4px">
-    <li>The New Year pictures came out slanted on a real Puck, and the <b>Nutcracker Badge</b> came out blank. Both now draw the right shape.</li>
+    <li>The New Year pictures came out slanted on a real Puck. They now draw the right shape.</li>
   </ul>
   <h3>Update 72: New Year's Eve, with a champagne pop</h3>
   <ul class="small" style="margin:0 0 4px">

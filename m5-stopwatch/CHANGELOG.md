@@ -30,9 +30,9 @@ long, so each row slid further than the last.
   pop, the animations, the still pictures, the gold clock behind the
   countdown and the sparkles are now copied at the Puck's own width, in
   the middle of the screen.
-- **The Nutcracker Badge** (update 66) showed nothing at all on a Puck
-  for the same reason (it drew only on a 466 screen). It now draws in the
-  middle of the Puck's screen too.
+- The Nutcracker Badge stays off the menus (archived in update 71). Its
+  stored code had the same fault (it drew nothing on a 480 screen), so
+  that is fixed too, in case it is ever brought back.
 
 **Not known yet**
 - Checked in the simulator set to the Puck's 480 size, not yet on a Puck.
