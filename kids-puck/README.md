@@ -136,6 +136,7 @@ this was a Grown-ups page in the puck's Settings.)
 
 ## See and hear it here
 
+- **Update 44**: [New Year's Eve: the cork pop and the midnight pictures](previews/new-year/update-44-midnight.mp4) (GIF beside it).
 - **Update 43**: [the puck turning itself off at 3% to keep the time](previews/battery/update-43-off-at-3-percent.mp4) (GIF beside it).
 - **Update 42**: Molly's new Kind Words, [with her voice](previews/kind-words/update-42/molly-new-cards.mp4) and [some of the new cards](previews/kind-words/update-42/new-cards.png).
 - **Update 40**: Fire, [the candle](previews/fire/candle.mp4) and [the lighter](previews/fire/lighter.mp4) (with sound; GIFs beside them), blown out and lit by taps while the puck rocks, [turned every way](previews/fire/turned-every-way.png) and [the new flame bubble on the home screen](previews/fire/home-with-fire.png).
@@ -454,6 +455,7 @@ From `pio run -e stopwatch` in `firmware/`:
 | 41 (25 December 2026) | 26.3% | 54.9% |
 | 42 (25 December 2026) | 26.3% | 59.6% |
 | 43 (30 December 2026) | 26.3% | 59.7% |
+| 44 (31 December 2026) | 26.7% | 65.2% |
 
 ## For builders
 

@@ -1117,6 +1117,26 @@ both means nothing arrives; rx with "far" means the distance numbers
 - Untested on a puck: how long the clock lasts on what's left, and what
   voltage 3% is.
 
+## Update 44: New Year from the Party Puck, for kids
+
+- The owner, 31 December 2026: "Pull the nye build from the party puck
+  and make it kid appropriate." Copied from the Party Puck's update 72
+  (never shared): `patterns/newyear/NewYearScenes.*` as they were, plus
+  the cork pop and picture turns in `NewYearDraw.cpp` and the dimmed clock
+  in `NewYearPattern.cpp`.
+- `NewYearArt.h` is the Party Puck's header with `kStill0` and `kGrid1_*`
+  (the champagne glasses, still and animated) taken out: their table
+  entries are `nullptr` and size 0, and `drawStill`/`drawGrid` return
+  false for them. Never show them. No midnight kiss: its turn is
+  `hugs()` (hearts, HUGS ALL ROUND); `drawLips` is gone. The bubbly bottle
+  and cork pop stay (unlabelled, fine as sparkling cider).
+- `Party` skips the "Happy New Year!" holiday pop-up when the New Year
+  countdown is on, so it doesn't cover the pop.
+- Not copied: the Party Puck's New Year row on the home menu, the clock's
+  "to 2027" line and the 11:50 pm auto-open (the kids' home is pictures).
+- Preview `previews/new-year/update-44-midnight.mp4` (GIF beside it):
+  `STOPWATCH_PHONE="time 1798786785 -420"` on pattern 78, 90 s.
+
 ## It's a puck, not a watch (the owner, 23 December 2026)
 
 "It's called a puck for my project not watch." In anything people read
@@ -1208,6 +1228,7 @@ plus `guide-history/Kids-Puck-Guide-update-N.pdf`. The website serves it at
 | 2026-12-24 | Update 34: Kind Words, 52 lines with pictures and the owner's voice (~850 KB) | 26.2% | 43.6% |
 | 2026-12-24 | Update 35: the clock's words over the hands ("O'Clock" clear) | 26.2% | 43.6% |
 | 2026-12-24 | Update 36: the child's own Settings page, Grown-ups behind the code, A twice goes back everywhere, buttons watched every 5 ms | 26.2% | 43.6% |
+| 2026-12-31 | Update 44: New Year cork pop and pictures, for kids (~2.9 MB) | 26.7% | 65.2% |
 | 2026-12-30 | Update 43: off at 3% so the clock keeps the time | 26.3% | 59.7% |
 | 2026-12-25 | Update 42: 21 more Kind Words in Molly's voice (~0.7 MB) | 26.3% | 59.6% |
 | 2026-12-25 | Update 41: faster fire, A twice everywhere, code hidden, smooth seconds | 26.3% | 54.9% |

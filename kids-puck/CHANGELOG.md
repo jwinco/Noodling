@@ -4,6 +4,30 @@ Every update to the Kids Puck, newest first. It began as a copy of the
 Boise B14 Party Puck at its update 31 (`../m5-stopwatch/CHANGELOG.md` has
 what came before), built on Justin Belcher's Stopwatch firmware.
 
+## Update 44 - 31 December 2026: New Year's Eve with a cork pop, made for kids
+
+From the owner: "Pull the nye build from the party puck and make it kid appropriate." The Party Puck's update 72 midnight show, copied in (never shared), with the grown-up parts left out. The pictures are ChatGPT's, made for the Party Puck.
+
+### New
+
+- **The bubbly bottle**: through the last ten seconds a bottle shakes harder and harder and its cork eases up; at midnight the cork flies off spinning ("POP!"), foam bursts out and spray flies, then the bottle sinks away under HAPPY NEW YEAR and the year.
+- **Midnight show**: then pictures take turns, about 7 seconds each, with the year: animated fireworks and confetti, balloons, a gold midnight clock, a mirror ball, fireworks, confetti, the popping bottle and Boise's glowing potato, with glints that twinkle on the beat and gold sparkles.
+- **Hugs all round**: a turn of floating hearts with HUGS ALL ROUND and the year.
+- The countdown shows the gold midnight clock, dimmed, behind the time.
+
+### Changed
+
+- Left out for the kids: the two champagne glasses (the picture and the animated toast) and the midnight kiss. The drawn midnight (used if the pictures can't be opened) has no lips or "MWAH!" any more, just hearts and HUGS ALL ROUND.
+- The last ten seconds show the number up on the left and the year down on the right, either side of the bottle.
+
+### Fixed
+
+- At midnight the "Happy New Year!" holiday pop-up covered the cork popping. It no longer shows on New Year when the New Year countdown is on (the show is the greeting).
+
+### Not known yet
+
+- Untested on a puck. The pictures open the first time they're needed (the bottle at ten seconds to go, each picture when its turn comes), which may pause the screen for a moment. If there's no room, the drawn midnight shows instead.
+
 ## Update 43 - 30 December 2026: battery protection, off at 3% to keep the time
 
 From the owner: "I want battery protection for kid pucks." The puck's clock has no backup battery of its own, only a tiny one that lasts seconds, so a puck that runs completely flat forgets the time, and then bedtime, the screen lock and the countdowns go wrong until a phone sets it again.

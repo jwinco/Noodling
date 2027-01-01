@@ -5,6 +5,7 @@
 
 #include "patterns/rampage/xmas.h"
 #include "patterns/fastdraw.h"
+#include "patterns/newyear/NewYearScenes.h"
 
 using namespace xmas;
 
@@ -59,28 +60,27 @@ void hearts(M5Canvas& c, float t, float pulse) {
 
 }  // namespace
 
-void drawLips(M5Canvas& c, float x, float y, float w, float bright) {
-  const uint16_t lip = hsv(0.985f, 0.9f, 0.9f * bright);
-  // Upper lip: two curves meeting in a dip, and the corners.
-  c.fillEllipse(px(x - w * 0.19f), px(y - w * 0.08f), px(w * 0.26f), px(w * 0.14f), lip);
-  c.fillEllipse(px(x + w * 0.19f), px(y - w * 0.08f), px(w * 0.26f), px(w * 0.14f), lip);
-  c.fillTriangle(px(x - w * 0.5f), px(y), px(x - w * 0.15f), px(y - w * 0.13f), px(x - w * 0.1f), px(y + w * 0.02f), lip);
-  c.fillTriangle(px(x + w * 0.5f), px(y), px(x + w * 0.15f), px(y - w * 0.13f), px(x + w * 0.1f), px(y + w * 0.02f), lip);
-  c.fillTriangle(px(x - w * 0.08f), px(y - w * 0.23f), px(x + w * 0.08f), px(y - w * 0.23f), px(x), px(y - w * 0.13f),
-                 TFT_BLACK);  // cupid's bow
-  // Lower lip, fuller.
-  c.fillEllipse(px(x), px(y + w * 0.08f), px(w * 0.4f), px(w * 0.19f), lip);
-  c.fillTriangle(px(x - w * 0.5f), px(y), px(x - w * 0.3f), px(y - w * 0.02f), px(x - w * 0.3f), px(y + w * 0.1f), lip);
-  c.fillTriangle(px(x + w * 0.5f), px(y), px(x + w * 0.3f), px(y - w * 0.02f), px(x + w * 0.3f), px(y + w * 0.1f), lip);
-  // Where they meet, and a shine.
-  fastdraw::wideLine(c, x - w * 0.47f, y, x, y + w * 0.025f, w * 0.018f + 1.0f, hsv(0.98f, 0.9f, 0.3f * bright));
-  fastdraw::wideLine(c, x, y + w * 0.025f, x + w * 0.47f, y, w * 0.018f + 1.0f, hsv(0.98f, 0.9f, 0.3f * bright));
-  c.fillEllipse(px(x - w * 0.1f), px(y + w * 0.13f), px(w * 0.11f), px(w * 0.035f), hsv(0.97f, 0.35f, bright));
+// Update 44: the kids' hug scene (no lips, no kiss): hearts floating up,
+// HUGS ALL ROUND, and the year.
+void hugs(M5Canvas& c, float t, const char* year, float pulse) {
+  const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
+  hearts(c, t, pulse);
+  loudWord(c, "HUGS", cx, cy - R * 0.22f, (1.2f + 0.08f * pulse) * R / 233.0f, hsv(0.95f, 0.5f, 1.0f), TFT_BLACK);
+  loudWord(c, "ALL ROUND", cx, cy + R * 0.12f, 0.8f * R / 233.0f, white(), TFT_BLACK);
+  word(c, year, cx, cy + R * 0.55f, 0.7f * R / 233.0f, gold(0.85f), &fonts::FreeSansBold18pt7b);
 }
 
 void drawFinalCount(M5Canvas& c, int count, float frac, int year, float pulse) {
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
   c.fillScreen(TFT_BLACK);
+  // Update 44 (from the Party Puck's update 72): a bubbly bottle, shaking
+  // harder as midnight comes, its cork easing up in the last three seconds.
+  {
+    const float left = count - frac;  // seconds to midnight
+    const float shake = left < 10.0f ? (10.0f - left) / 10.0f : 0.0f;
+    const float lift = left < 3.0f ? (3.0f - left) / 3.0f : 0.0f;
+    nyscene::drawBottle(c, 10.0f - left, shake, lift);
+  }
   // Sixty lights round the edge, going out as the second runs.
   const int lit = static_cast<int>((1.0f - frac) * 60.0f + 0.5f);
   const float heat = (10 - count) / 10.0f;  // gold to red as midnight comes
@@ -93,33 +93,112 @@ void drawFinalCount(M5Canvas& c, int count, float frac, int year, float pulse) {
   char text[8];
   std::snprintf(text, sizeof(text), "%d", count);
   const float pop = frac < 0.3f ? 1.0f + 0.35f * (1.0f - frac / 0.3f) : 1.0f;
-  loudWord(c, text, cx, cy - R * 0.06f, 3.0f * pop * R / 233.0f, hsv(0.13f - 0.13f * heat, 0.6f, 1.0f), TFT_BLACK);
+  // The number up on the left and the year down on the right, either side
+  // of the bottle.
+  loudWord(c, text, cx - R * 0.36f, cy - R * 0.28f, 2.4f * pop * R / 233.0f, hsv(0.13f - 0.13f * heat, 0.6f, 1.0f),
+           TFT_BLACK);
   std::snprintf(text, sizeof(text), "%d", year);
-  word(c, text, cx, cy + R * 0.55f, 0.8f * R / 233.0f, white(0.6f), &fonts::FreeSansBold18pt7b);
+  word(c, text, cx + R * 0.40f, cy + R * 0.42f, 0.8f * R / 233.0f, white(0.7f), &fonts::FreeSansBold18pt7b);
 }
 
-void drawCheer(M5Canvas& c, float t, int year, float pulse) {
+namespace {
+
+// The drawn midnight, kept for when the pictures can't be opened.
+void drawCheerDrawn(M5Canvas& c, float t, int year, float pulse) {
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
   c.fillScreen(TFT_BLACK);
   if (t < 0.25f) c.fillScreen(white(1.0f - t / 0.25f));  // the stroke of midnight
-  // After the first few seconds it takes turns: the year, then a kiss.
-  const bool kiss = t > 6.0f && static_cast<int>((t - 6.0f) / 4.0f) % 2 == 1;
-  fireworks(c, t, pulse, kiss ? 0.45f : 1.0f);
+  // After the first few seconds it takes turns: the year, then a hug.
+  const bool hug = t > 6.0f && static_cast<int>((t - 6.0f) / 4.0f) % 2 == 1;
+  fireworks(c, t, pulse, hug ? 0.45f : 1.0f);
   char text[8];
   std::snprintf(text, sizeof(text), "%d", year);
-  if (!kiss) {
+  if (!hug) {
     const float grow = t < 0.6f ? 0.5f + 0.5f * t / 0.6f : 1.0f;
     loudWord(c, "HAPPY", cx, cy - R * 0.5f, 0.9f * R / 233.0f, white(), TFT_BLACK);
     loudWord(c, "NEW YEAR", cx, cy - R * 0.25f, 0.9f * R / 233.0f, white(), TFT_BLACK);
     loudWord(c, text, cx, cy + R * 0.2f, grow * (2.1f + 0.15f * pulse) * R / 233.0f, gold(), hsv(0.08f, 0.9f, 0.35f));
   } else {
-    hearts(c, t, pulse);
-    const float pucker = 1.0f - 0.18f * pulse;
-    drawLips(c, cx, cy + R * 0.02f, R * 1.0f * pucker, 0.85f + 0.15f * pulse);
-    loudWord(c, "HUGS ALL ROUND", cx, cy - R * 0.5f, 0.75f * R / 233.0f, hsv(0.95f, 0.5f, 1.0f), TFT_BLACK);
-    loudWord(c, pulse > 0.5f ? "MWAH!" : "ask first", cx, cy + R * 0.48f, (pulse > 0.5f ? 0.8f : 0.55f) * R / 233.0f,
-             pulse > 0.5f ? white() : hsv(0.95f, 0.4f, 0.8f), TFT_BLACK);
-    word(c, text, cx, cy + R * 0.72f, 0.6f * R / 233.0f, gold(0.8f), &fonts::FreeSansBold18pt7b);
+    hugs(c, t, text, pulse);
+  }
+}
+
+
+void happy(M5Canvas& c, const char* year, float pulse, float grow) {
+  const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
+  loudWord(c, "HAPPY", cx, cy - R * 0.5f, 0.9f * R / 233.0f, white(), TFT_BLACK);
+  loudWord(c, "NEW YEAR", cx, cy - R * 0.25f, 0.9f * R / 233.0f, white(), TFT_BLACK);
+  loudWord(c, year, cx, cy + R * 0.2f, grow * (2.1f + 0.15f * pulse) * R / 233.0f, gold(), hsv(0.08f, 0.9f, 0.35f));
+}
+
+void yearLine(M5Canvas& c, const char* year, float pulse) {
+  const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
+  loudWord(c, year, cx, cy + R * 0.74f, (0.55f + 0.04f * pulse) * R / 233.0f, gold(), hsv(0.08f, 0.9f, 0.3f));
+}
+
+}  // namespace
+
+// Update 44 (from the Party Puck's update 72, made for kids): the cork pops
+// at midnight, then ChatGPT's pictures take turns, about 7 seconds each,
+// with the year. Left out for the kids: the champagne glasses (still and
+// animated) and the midnight kiss; the kiss's turn is a hug instead.
+void drawCheer(M5Canvas& c, float t, int year, float pulse) {
+  if (!nyscene::load()) {
+    drawCheerDrawn(c, t, year, pulse);
+    return;
+  }
+  char text[8];
+  std::snprintf(text, sizeof(text), "%d", year);
+  c.fillScreen(TFT_BLACK);
+  constexpr float kPop = 5.0f, kLeave = 2.6f, kScene = 7.0f;
+  if (t < kPop) {
+    if (t > kLeave) fireworks(c, t - kLeave, pulse, std::fmin(1.0f, (t - kLeave) * 1.5f));
+    nyscene::drawPop(c, t, pulse, kLeave);
+    if (t > 0.05f && t < 1.1f) {
+      const float R = c.width() * 0.5f;
+      loudWord(c, "POP!", R * 0.62f, R * 0.55f, (0.9f + 0.4f * std::fmin(1.0f, t * 6.0f)) * R / 233.0f, white(),
+               hsv(0.1f, 0.9f, 0.4f));
+    }
+    if (t > kLeave) happy(c, text, pulse, std::fmin(1.0f, 0.5f + (t - kLeave)));
+    if (t < 0.1f) c.fillScreen(white(1.0f - t / 0.1f));  // the stroke of midnight
+    return;
+  }
+  enum Kind { G, S, Hug };
+  struct Scene {
+    Kind kind;
+    int which;
+    bool words;
+  };
+  static constexpr Scene kScenes[] = {
+      {G, nyscene::kGridFireworks, false}, {S, nyscene::kBalloons, false}, {G, nyscene::kGridConfetti, true},
+      {S, nyscene::kClock, false},        {Hug, 0, false},                {S, nyscene::kBall, false},
+      {S, nyscene::kFireworks, false},    {S, nyscene::kConfetti, true},  {S, nyscene::kCork, false},
+      {S, nyscene::kPotato, false},  // Boise drops a giant potato at midnight
+  };
+  constexpr int kCount = sizeof(kScenes) / sizeof(kScenes[0]);
+  const float u = t - kPop;
+  const Scene& sc = kScenes[static_cast<int>(u / kScene) % kCount];
+  const float in = std::fmod(u, kScene);
+  if (sc.kind == Hug) {
+    fireworks(c, t, pulse, 0.45f);
+    hugs(c, t, text, pulse);
+    return;
+  }
+  bool shown = false;
+  if (sc.kind == G) {
+    shown = nyscene::drawGrid(c, static_cast<nyscene::Grid>(sc.which), in, pulse);
+  } else {
+    shown = nyscene::drawStill(c, static_cast<nyscene::Still>(sc.which), in, pulse);
+    if (shown) nyscene::sparkles(c, t, pulse, 0.7f);
+  }
+  if (!shown) {
+    drawCheerDrawn(c, 6.0f + std::fmod(in, 4.0f), year, pulse);
+    return;
+  }
+  if (sc.words) {
+    happy(c, text, pulse, 1.0f);
+  } else {
+    yearLine(c, text, pulse);
   }
 }
 

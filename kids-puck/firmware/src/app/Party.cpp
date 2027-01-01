@@ -903,7 +903,10 @@ void Party::runSky() {
   info_.holiday = fx::holidayOn(t.year, t.month, t.day);
   if (info_.holiday >= 0 && info_.holiday != wasHoliday) {
     const fx::HolidayInfo& h = fx::holidayInfo(static_cast<fx::Holiday>(info_.holiday));
-    showAlert(h.greeting, "", fx::hsv565(h.hue, 0.7f, 1.0f));
+    // Update 44: at midnight on New Year the midnight show is the greeting,
+    // so the pop-up would only cover the cork popping.
+    const bool nyShow = info_.holiday == static_cast<int>(fx::Holiday::NewYear) && info_.newYearPopUp;
+    if (!nyShow) showAlert(h.greeting, "", fx::hsv565(h.hue, 0.7f, 1.0f));
   }
   if (!fx::birthdaySoon(parental_.birthdays(), t.year, t.month, t.day, 7, soonName_, sizeof(soonName_), &info_.soonSleeps)) {
     soonName_[0] = '\0';
