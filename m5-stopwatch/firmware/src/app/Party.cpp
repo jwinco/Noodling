@@ -55,10 +55,10 @@ constexpr const char* kKeepTimeKey = "keepTime";
 // The features that can be switched off, in Party::Feature order.
 constexpr const char* kFeatureKeys[] = {"fSwarm", "fHelp", "fLost", "fWater", "fEggs", "fFollow", "fTorch", "fLock", "fAuto",
                                         "fRamp", "fMistle", "fSpicy", "fNewYr", "fPetSnd", "fBell", "fPort", "fDJ", "fName", "fFast",
-                                        "fTopOff", "fBuzz", "fCalm"};
+                                        "fTopOff", "fBuzz", "fCalm", "fNyOpen"};
 // Party mode, the accessory port's power and fast charge start off.
-constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1};
-constexpr int kFeatureCount = 22;
+constexpr int kFeatureDefaults[] = {1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1};
+constexpr int kFeatureCount = 23;
 // The battery timer's save line (update 53), written only when a run starts or ends.
 constexpr char kBatteryRunKey[] = "battRun";
 static_assert(sizeof(kFeatureKeys) / sizeof(kFeatureKeys[0]) == kFeatureCount, "one key per feature");
@@ -314,6 +314,7 @@ void Party::setFeatureField(Feature feature, bool on) {
     case Feature::FastCharge: info_.fastCharge = on; break;  // Party::update applies it
     case Feature::TopButtonsSleep: info_.topButtonsSleep = on; break;  // update 61, App reads it
     case Feature::CalmScreens: info_.calmScreens = on; break;  // update 69, App reads it
+    case Feature::NewYearOpen: info_.newYearOpen = on; break;  // update 72, App reads it
     case Feature::AlertBuzz:  // update 65
       info_.alertBuzz = on;
       buzz::setOn(on);
@@ -945,6 +946,20 @@ void Party::runNewYear(float dt) {
   }
   const fx::NewYearStatus s = fx::newYearStatus(info_.localSeconds);
   info_.newYearYear = s.year;
+  // Update 72: New Year on the home menu on the 31st and the 1st, the time
+  // left on the clock on the 31st, and the app opening itself at 11:50 pm.
+  {
+    const fx::LocalTime& lt = info_.local;
+    info_.newYearDays = (lt.month == 12 && lt.day == 31) || (lt.month == 1 && lt.day == 1);
+    const bool eve = s.phase == fx::NewYearStatus::Phase::Counting && s.secondsLeft <= 86400;
+    info_.newYearLeft = eve ? s.secondsLeft : -1;
+    if (!eve || s.secondsLeft > 600) {
+      nyOpened_ = false;
+    } else if (!nyOpened_ && s.secondsLeft > 11) {
+      nyOpened_ = true;
+      if (info_.newYearOpen && !info_.silent) ++info_.newYearOpenCount;
+    }
+  }
   if (!info_.newYearPopUp) {
     info_.newYearCheer = 0.0f;
     nyLast_ = info_.localSeconds;

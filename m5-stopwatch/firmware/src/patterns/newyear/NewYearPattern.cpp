@@ -8,6 +8,7 @@
 #include "fx/newyear.h"
 #include "patterns/PartyInfo.h"
 #include "patterns/newyear/NewYearDraw.h"
+#include "patterns/newyear/NewYearScenes.h"
 #include "patterns/rampage/xmas.h"
 
 using namespace xmas;
@@ -82,6 +83,8 @@ void NewYearPattern::render(M5Canvas& c, const FrameInfo& frame) {
 void NewYearPattern::drawCountdown(M5Canvas& c, const FrameInfo& frame, int64_t left, int year, float pulse) {
   const float cx = c.width() * 0.5f, cy = c.height() * 0.5f, R = cx < cy ? cx : cy;
   c.fillScreen(TFT_BLACK);
+  // Update 72: ChatGPT's midnight clock, dimmed, behind the time.
+  nyscene::drawStill(c, nyscene::kClock, time_, pulse, 0.3f);
   const int sec = static_cast<int>(left % 60);
   const float heat = left < 60 ? (60 - left) / 60.0f : 0.0f;
   for (int i = 0; i < 60; ++i) {

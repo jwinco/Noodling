@@ -349,10 +349,11 @@ int batteryPercent(bool* charging) {
   static const int full = [] {
     const char* start = std::getenv("STOPWATCH_BATTERY");
     const int v = start ? std::atoi(start) : 80;
-    return v >= 6 && v <= 100 ? v : 80;
+    return v >= 0 && v <= 100 ? v : 80;  // update 70: 0 to 5 too, to try Off at 3%
   }();
   const int drained = static_cast<int>(millis() / 60000);  // a percent a minute
-  return drained < full - 5 ? full - drained : 5;
+  const int floor = full < 5 ? full : 5;
+  return full - drained > floor ? full - drained : floor;
 }
 
 void setPortPower(bool on) { logf("port 5V %s (pretend)", on ? "on" : "off"); }

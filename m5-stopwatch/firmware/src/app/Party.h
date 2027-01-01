@@ -44,6 +44,7 @@ class Pattern;
 //   bsn, bs0 to bs39  Bounce Sesh: how many sessions ever, and the last 40
 class Party {
  public:
+  const char* chosenName() const { return btChosen_; }  // update 71: the phone's Bluetooth name card, "" if none
   // What the phone asked the app to do, read after update().
   struct Asks {
     int pattern = -1;        // select this pattern
@@ -81,6 +82,7 @@ class Party {
 
   // For the pattern, which may also set its asks.
   PartyInfo& info() { return info_; }
+  const PartyInfo& info() const { return info_; }
   // Acts on what the pattern asked for during the frame.
   void afterFrame();
 
@@ -131,7 +133,7 @@ class Party {
   enum class Feature {
     SwarmCues, HelpButton, LostScreen, WaterReminder, EasterEggs, FollowLeader, FlashlightKey, LostLock, AutoLock,
     RampageCues, Mistletoe, SpicyDares, NewYear, PetSounds, MeditationBell, PortPower,
-    DjBooth, NameOnClock, FastCharge, TopButtonsSleep, AlertBuzz, CalmScreens
+    DjBooth, NameOnClock, FastCharge, TopButtonsSleep, AlertBuzz, CalmScreens, NewYearOpen
   };
   void setFeature(Feature feature, bool on);
   bool sync() const { return crew_.sync(); }
@@ -227,6 +229,7 @@ class Party {
   int64_t lastLocal_ = 0;
   int64_t nySecond_ = 0;  // the clock's second when newYearFrac started
   int64_t nyLast_ = 0;    // the time last frame, to catch midnight
+  bool nyOpened_ = false; // the app was opened at 11:50 this year (update 72)
   static constexpr float kNewYearCheer = 60.0f;  // seconds of the midnight pop-up
   uint16_t lastShowing_ = 0xFFFF;
   uint32_t declinedLeader_ = 0;  // the leader whose lead was left by hand

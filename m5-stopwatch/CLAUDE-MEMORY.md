@@ -57,6 +57,10 @@ adding), 75% (needs a reason); flash 60% and 75%. No memory taken per frame.
 | 2026-12-24 | 67 Start with the last app, Speed check, watch log in two memories (+1,060 B static RAM: the second trail copy in .noinit, as on the Kids Puck; Molly 30.1% (98,584 B) / 70.4% (4,614,131 B), TAP 26.5% (86,840 B) / 60.0% (3,930,495 B)) | 26.6% (87,080 B) | 67.5% (4,425,331 B) | 12.4% (40,480 B) | 20.3% (1,329,451 B) |
 | 2026-12-24 | 68 It's a Puck, checks card (Molly 30.1% (98,584 B) / 70.4% (4,614,083 B), TAP 26.5% (86,840 B) / 60.0% (3,930,479 B)) | 26.6% (87,080 B) | 67.5% (4,425,283 B) | 12.4% (40,480 B) | 20.3% (1,329,451 B) |
 | 2026-12-24 | 69 Bigger program area (flash now of 14,548,992 B, was 6,553,600), Calm screens, Party night (Molly 30.1% (98,584 B) / 31.7% (4,615,375 B), TAP 26.5% (86,840 B) / 27.0% (3,931,511 B)) | 26.6% (87,080 B) | 30.4% (4,426,495 B) | 12.4% (40,480 B) | 9.1% (1,329,555 B) |
+| 2026-12-30 | 70 Off at 3%, from the Kids Puck (Molly 30.1% (98,584 B) / 31.7% (4,617,323 B), TAP 26.5% (86,840 B) / 27.0% (3,933,519 B)) | 26.6% (87,080 B) | 30.4% (4,428,455 B) | 12.4% (40,480 B) | 9.1% (1,329,575 B) |
+| 2026-12-31 | 71 Archived shows, Games, new Banana, hold to type (Molly 30.1% (98,600 B) / 31.8% (4,619,759 B), TAP 26.5% (86,856 B) / 27.1% (3,935,735 B)) | 26.6% (87,096 B) | 30.5% (4,430,679 B) | 12.3% (40,424 B) | 9.2% (1,331,679 B) |
+| 2026-12-31 | 72 New Year: cork pop, ChatGPT pictures, home row, 11:50 (Molly 30.5% (99,968 B) / 38.6% (5,611,079 B), TAP 26.9% (88,224 B) / 33.9% (4,926,955 B)) | 27.0% (88,464 B) | 37.3% (5,422,055 B) | 12.3% (40,424 B) | 9.2% (1,331,703 B) |
+| 2026-12-31 | 73 Three Celeste shows archived (Molly 30.5% (99,968 B) / 38.6% (5,611,063 B), TAP unchanged) | 27.0% (88,464 B) | 37.3% (5,422,039 B) | 12.3% (40,424 B) | 9.2% (1,331,703 B) |
 
 Full build static RAM is past the 70% review point. The biggest single
 users of internal RAM (`nm -S --size-sort` on `firmware.elf`, update 29):

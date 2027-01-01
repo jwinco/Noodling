@@ -80,10 +80,10 @@ Gate B14 is the inside joke: partying at gate B14 in Boise airport.
 | # | Pattern | What it does |
 |---|---|---|
 | 26 | [The Burn](previews/just-for-fun/26-the-burn.gif) | A neon stick figure on the playa under the stars. Each beat feeds the fire; after about 48 beats the flames take it, fireworks go off, and it starts again. Inspired by Burning Man, not a copy of its logo. |
-| 27 | [Banana](previews/just-for-fun/27-banana.gif) | A banana bouncing on a turning pink sunburst. Each beat peels it a little more; once peeled, a fresh one pops in. |
+| 27 | [Banana](previews/just-for-fun/27-banana.gif) | Update 71: under a warm spotlight it starts drooped and slowly rises, nearly upright, as its peel slides down, a boing on every kick and the odd coy slip back; then it vibrates, explodes into confetti and a fresh one grows in. The update 1 to 70 sunburst banana: [previews/just-for-fun/update-70-banana/](previews/just-for-fun/update-70-banana/27-banana.gif). |
 | 28 | [Hot Dog](previews/just-for-fun/28-hot-dog.gif) | A hot dog hopping inside a ring of picnic checks, with little ones orbiting. Each beat adds topping; every 16 beats a new one: mustard, ketchup, relish, everything. |
 | 29 | [Gate B14](previews/just-for-fun/29-gate-b14.gif) | Every time you pick it, a plane lands in Boise at dusk. Then the gate B14 sign becomes the party: bulbs chase and flash on the beat, B14 glows, lasers sweep, confetti falls. New colours every 16 beats. |
-| 129 | [Hello My Name Is](previews/just-for-fun/129-hello-my-name-is.gif) | Update 54, full builds only (B14, Molly's and TAP). Your name on a "HELLO my name is" sticker that hops on the kick, with heart and star doodles, an underline scribble each bar and glitter; the band colour changes every 16 beats. Tap it to type your name. |
+| 129 | [Hello My Name Is](previews/just-for-fun/129-hello-my-name-is.gif) | Update 54, full builds only (B14, Molly's and TAP). Your name on a "HELLO my name is" sticker that hops on the kick, with heart and star doodles, an underline scribble each bar and glitter; the band colour changes every 16 beats. Since update 71 it shows the phone's Bluetooth name when none is typed, and you hold a finger on it for a second to type one ([hold](previews/just-for-fun/129-hello-my-name-is-hold.gif)). |
 | 30 | [Eye](previews/just-for-fun/30-eye.gif) | An eye whose iris is a spectrum analyser: fibres light out from the pupil as far as their band of the music is loud, bass to treble and back round the ring. The iris turns slowly and changes colour every 16 beats; the pupil opens wide on each kick, and the eye blinks every 32 beats. |
 
 ### Justin's originals
@@ -304,7 +304,7 @@ connects).
 | | |
 |---|---|
 | ![New Year](previews/new-year/new-year.gif) | ![The evening](previews/new-year/countdown-evening.gif) |
-| **The last seconds and midnight**: 10 to 1 big, then fireworks, HAPPY NEW YEAR 2027, and a midnight kiss (ask first). | **Earlier in the evening**: hours, minutes and seconds to go, a ring of lights for the minute, sparkling on the beat. |
+| **The last seconds and midnight** (update 72): a champagne bottle shakes through 10 to 1, the cork pops at midnight, then ChatGPT's animated fireworks, confetti and toast, still pictures with twinkling glints, HAPPY NEW YEAR 2027 and a midnight kiss (ask first). The update 21 version: [previews/new-year/update-71/](previews/new-year/update-71/new-year.gif). | **Earlier in the evening**: hours, minutes and seconds to go over ChatGPT's dimmed gold clock, a ring of lights for the minute, sparkling on the beat. |
 
 | # | App | What it does |
 |---|---|---|
@@ -315,6 +315,13 @@ year, every Puck with its clock set shows the countdown and the fireworks
 over whatever it was showing, so the whole crew counts down together.
 Silent mode keeps it away, and Settings, Crew, **New Year countdown**
 switches it off.
+
+**Easy to find** (update 72): on 31 December and 1 January **New Year's Eve**
+is on the home menu under the Clock, and from noon on the 31st the Clock
+shows the time left; tap it, then tap again ([GIF](previews/new-year/72-clock-to-countdown.gif)).
+At 11:50 pm the countdown opens by itself on every Puck (Settings, Crew,
+**New Year at 11:50**). The pictures are ChatGPT's (`art/originals/new-year/`),
+made into Puck-sized pieces by `art/new-year/make-art.py`.
 
 ### Living Art
 
@@ -371,9 +378,9 @@ and the first drawn badges (taken out in update 46) in
 
 | # | Pattern | What it does |
 |---|---|---|
-| 115 | [Dragon Piggy](previews/celeste/115-dragon-piggy.gif) | A round pink piglet with little horns, bat wings that flap steadily and a spiky tail that wags. She hops on each kick and snorts puffs of fire, a big burst every fourth beat; the fire changes colour every 16 beats (orange, blue, pink, green). She blinks and looks about, and embers drift in quiet music. |
-| 114 | [Team Celeste](previews/celeste/114-team-celeste.gif) | Living art: ChatGPT's Team Celeste badge, a glowing orb with a star and a crescent moon, swinging gently; light sweeps round it on the beat and stars twinkle. |
-| 116 | [Piggy Badge](previews/celeste/116-piggy-badge.gif) | Living art: ChatGPT's little red dragon piggy over the words "dragon piggy"; light rises through it on the kick, it pops out a little and embers float up. |
+| 115 | [Dragon Piggy](previews/celeste/115-dragon-piggy.gif) | **Archived in update 73** (off the menus, kept: `archive/light-shows/`). A round pink piglet with little horns, bat wings that flap steadily and a spiky tail that wags. She hops on each kick and snorts puffs of fire, a big burst every fourth beat; the fire changes colour every 16 beats (orange, blue, pink, green). She blinks and looks about, and embers drift in quiet music. |
+| 114 | [Team Celeste](previews/celeste/114-team-celeste.gif) | **Archived in update 73** (off the menus, kept: `archive/light-shows/`). Living art: ChatGPT's Team Celeste badge, a glowing orb with a star and a crescent moon, swinging gently; light sweeps round it on the beat and stars twinkle. |
+| 116 | [Piggy Badge](previews/celeste/116-piggy-badge.gif) | **Archived in update 73** (off the menus, kept: `archive/light-shows/`). Living art: ChatGPT's little red dragon piggy over the words "dragon piggy"; light rises through it on the kick, it pops out a little and embers float up. |
 | 121 | [Celeste Letters](previews/celeste/121-celeste-letters.gif) | Living art: "Team Celeste" in cyan to lilac letters that pop on each kick, with light rising through them and twinkles round them. |
 | 122 | [Piggy Letters](previews/celeste/122-piggy-letters.gif) | Living art: "Dragon Piggy" in fire-coloured letters that waver like heat, with embers rising. |
 | 117 | [Laser Piggy](previews/celeste/117-laser-piggy.gif) | Living art: a purple dragon pig shooting rainbow lasers under a disco ball, swaying gently from the ball; light runs out from the middle on each kick and sparkles twinkle. |
@@ -422,13 +429,14 @@ into a **Seasonal** folder, so the rest of the menu is for any night out.
 | For Molly | Molly's edition only, first there: patterns 16 to 25, Bardo, Faultline, Living Faultline, Moon, Radiance, Rose Petal, Orchid Petal, Teal Slate |
 | **Light Shows** (folder) | Opens a smaller list of the groups below |
 | - All Light Shows | Every light show in one long list (minus any group hidden in Show in menu) |
-| - Beat Shows | Patterns 9 to 15, Liquid Light, Firefly Jar and Koi Pond (123 to 125), Devin's Fun Meter (131, since update 63), then Justin's originals 0 to 8 |
-| - Living Art | Living art 83 to 91 and the photographic pieces 96 to 107 |
-| - Just for Fun | The Burn, Banana, Hot Dog, Eye, Gate B14, Hello My Name Is, Turntable |
-| - Dragon Piggy | For Celeste: Dragon Piggy, Team Celeste, Piggy Badge, Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo |
+| - Beat Shows | Patterns 9, 10 and 12 to 15, Devin's Fun Meter (131, since update 63), then Justin's 1 to 4 (update 71: 0, 5 and 11 archived; 6 to 8 and 123 to 125 moved to Games) |
+| - Living Art | Living art 83 to 87, 89 and 91, and the photographic pieces 96 to 99, 101 and 107 (the rest archived in update 71) |
+| - Just for Fun | Banana, Hot Dog, Eye, Gate B14, Hello My Name Is, Turntable (The Burn archived in update 71) |
+| - Dragon Piggy | For Celeste: Celeste Letters, Piggy Letters, Laser Piggy, Fight For Love, Laser Halo, Shades Duo (Dragon Piggy, Team Celeste and Piggy Badge archived in update 73) |
 | - N2N and the Turntable | N2N and Turntable, which the DJ booth can steer (not TAP) |
 | Crew | Crew (radar and sync), Find, Messages, If Lost, and the Swarm apps: Swarm Cues, Follow the Leader, Fireflies, Heartbeat, Mood Ring, Constellation, Hot Potato, Lighter, Bees |
 | Party | Fun Meter, Devin's Fun Meter, Dance Score, Bounce Sesh, Gizmoth, Set Times, Tally |
+| Games | Update 71: Marble Maze, Tumble, Name Plinko, Liquid Light, Firefly Jar, Koi Pond |
 | Tools | Boise Arrivals, Flashlight, Timers, Stopwatch |
 | Wellness | Breathe, Meditate, Ear Guard |
 | **Seasonal** (folder) | Update 62. Not in All Light Shows |
@@ -449,9 +457,9 @@ saved as and the phone commands didn't change.
 | Brightness | Opens the brightness screen |
 | Screen | Theme, Background, Colours (Molly's edition), Clock, Name on clock, Start with, Show in menu |
 | Sound and beat | Beat sensitivity, Deep bass mic, Keep time, Pet sounds, Meditation bell (Molly's edition), Ear warnings, Buzz for alerts |
-| Crew | Party night, Silent, Crew sync, Crew messages, Swarm cues, Follow the leader, DJ booth, Rampage cues (Seasonal cues in TAP), New Year countdown |
+| Crew | Party night, Silent, Crew sync, Crew messages, Swarm cues, Follow the leader, DJ booth, Rampage cues (Seasonal cues in TAP), New Year countdown, New Year at 11:50 |
 | Safety | Help button, Fall alert, Lost screen, Lost lock, Party mode auto-lock, Water reminder |
-| Battery and power | Battery, Battery saver, Calm screens, Fast charge, Port power, Top buttons sleep, Turn off |
+| Battery and power | Battery, Battery saver, Off at 3%, Calm screens, Fast charge, Port power, Top buttons sleep, Turn off |
 | Connections | Bluetooth, Wi-Fi |
 | Gizmoth | Stage, Fill up, New egg |
 | Extras | Easter eggs, Flashlight shortcut, Mistletoe, Spicy dares |
@@ -471,6 +479,9 @@ The rows that aren't on/off switches:
 | Wi-Fi | Whether Boise Arrivals may use Wi-Fi, and which network is set up |
 | Battery | How full, and whether it's charging (also always in the top row). Since update 53 it times each run: "2h 40m off charger" while running, and while charging how long the last full run lasted. A run that started before the watch was turned on shows as "on for". |
 | **Puck log** (Watch log in TAP; called Watch log until update 68) | Update 65 (from the Kids Puck's update 29): what the watch has done since it started (apps opened, alerts, slow frames, free memory every 20 s), newest first, and on a tap the last crash it saved: after a crash or freeze the start screen says "Saved: Settings, System checks, Watch log". Drag to scroll. The phone page's Watch log card shows it and downloads it as a file to send. Update 67 (Kids Puck update 31): a third page, **Speed check** (the slowest frames, drawing, sounds, speaker and mic since the start; its own row in System checks, phone `speed`), the log kept in two memories, and Copy on the phone page. [Preview](previews/totem-os/134-watch-log.gif) |
+| **Archived light shows** | Update 71: 25 shows off the menus, not deleted. [archive/light-shows/](archive/light-shows/README.md) has the PDF of every show as it was in update 70, a picture of each archived one and how to bring it back. |
+| **Hold to change the name** | Update 71: on Hello My Name Is and Name Plinko, hold a finger for a second to open the keypad; a tap only shows how. Hello My Name Is shows the phone's Bluetooth name when none has been typed. |
+| **Off at 3%** | Update 70, from the Kids Puck (Settings, Battery and power, on): at 3% for 20 s and not plugged in, a 10 s "Charge me!" picture, then it turns itself off so the clock keeps the time (its own backup lasts only seconds). Plugging in stops it. |
 | **Party night** | Update 69: one switch for a night out (Settings, Crew, off to start). Silent off; fall alert, crew messages, Buzz for alerts, battery saver and party mode auto-lock on. Off puts each back as it was. |
 | **Calm screens** | Update 69 (Settings, Battery and power, on): the Clock and other still screens draw 30 times a second instead of 60, to save battery. |
 | **Buzz for alerts** | Update 65 (the owner asked): the watch vibrates for messages and alerts. Two buzzes for a message, a meet-up or any pop-up; a long one for a fall, the hot potato or someone looking for the crew; three for a timer, a SHOUT or a call for help. Silent stops them, except a call for help. Off here stops them all. Untested on a watch: tell us if it is too strong or too weak. |
@@ -510,6 +521,7 @@ are remembered when the watch turns off.
 | Ear warnings (Sound and beat) | No "earplugs?" warnings. Off to start; since update 56 it can be turned on here without the phone page (set for 98, which matched a phone) |
 | Water reminder (Safety) | No hourly nudge from Tally to drink water |
 | Battery saver (Battery and power) | The screen no longer dims below 20% battery |
+| Off at 3% (Battery and power) | Runs until flat; the clock may lose the time (update 70) |
 | Calm screens (Battery and power) | Still screens draw 60 times a second again (update 69) |
 | Party night (Crew) | Off to start; on sets the night's alerts and safety switches, off puts them back (update 69) |
 | Fast charge (Battery and power) | Off to start (update 58). On, the watch charges at 425 mA (normal is 185 mA) while plugged in and under 80%, and dims its screen meanwhile to stay cool; Settings, Battery says "fast charging". A quick top-up before a night out; leave it off for everyday charging |
@@ -519,6 +531,7 @@ are remembered when the watch turns off.
 | Rampage cues (Crew) | Friends' Santa Rampage cues (Ho Ho Ho, Snowstorm, ...) and the "Sleigh leaves in 10" pop-ups no longer play on your watch |
 | Mistletoe (Extras) | Mistletoe never drops on your watch, whoever comes close |
 | Spicy dares (Extras) | Naughty Dares deals only the bar-friendly deck |
+| New Year at 11:50 (Crew) | The countdown no longer opens itself at 11:50 pm on the 31st |
 | New Year countdown (Crew) | The last ten seconds and the midnight fireworks no longer take over your screen. The New Year app still works |
 | Buzz for alerts (Sound and beat) | No vibration for messages and alerts (update 65) |
 | Pet sounds (Sound and beat) | Gizmoth stops chirping through the speaker (Silent mode quiets it too) |

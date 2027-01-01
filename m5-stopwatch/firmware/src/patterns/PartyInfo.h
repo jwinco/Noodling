@@ -155,6 +155,7 @@ struct PartyInfo {
   bool mistletoe = true;           // the Mistletoe app may drop mistletoe on two close Pucks
   bool spicyDares = true;          // Naughty Dares deals the spicy deck too
   bool newYearPopUp = true;        // the New Year countdown and cheer over every screen
+  bool newYearOpen = true;         // update 72: open the New Year app at 11:50 pm on the 31st
   bool petSounds = true;           // Gizmoth chirps through the speaker (not while Silent)
   bool meditationBell = true;      // Molly's Meditate rings a bowl (update 51; not while Silent)
   // The watch's own name on the clock (update 56, the owner: "so it's easy to
@@ -169,6 +170,9 @@ struct PartyInfo {
   float newYearFrac = 0.0f;        // seconds into the clock's current second
   float newYearCheer = 0.0f;       // seconds left of the midnight pop-up
   float newYearSince = 0.0f;       // seconds since it started
+  bool newYearDays = false;        // update 72: it's 31 December or 1 January (New Year on the home menu)
+  int64_t newYearLeft = -1;        // seconds to midnight on the 31st, else -1 (the clock's line)
+  uint32_t newYearOpenCount = 0;   // goes up at 11:50 pm on the 31st, when the app should open
 
   // The lost lock (fx/lock.h).
   bool locked = false;             // only the owner's code or phone unlocks it

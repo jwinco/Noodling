@@ -12,6 +12,7 @@
 #include "app/NameEditScreen.h"
 #include "app/Party.h"
 #include "fx/audio.h"
+#include "fx/lowbatt.h"
 #include "fx/brightness.h"
 #include "fx/button.h"
 #include "fx/name.h"
@@ -149,7 +150,12 @@ class App {
   int savedBrightness_ = fx::kDefaultBrightnessPercent;  // as last saved
   int shownBrightness_ = -1;   // as the panel is set now; -1 before the first time
   NameEditScreen nameEdit_;
-  fx::TapDetector nameTap_;    // taps on a Name pattern
+  fx::TapDetector nameTap_;    // taps on a Name pattern (a tap shows the hint, update 71)
+  static constexpr float kNameHold = 1.0f;  // update 71: seconds held to open the name screen
+  float nameHold_ = 0.0f, nameHint_ = 0.0f;
+  bool nameHoldDone_ = true;
+  const char* shownName() const;
+  void drawNameHold();
   char name_[fx::kMaxNameLength + 1] = "";  // set in begin(); never empty after it
 #ifndef TOTEM_VISUALIZERS_ONLY
   Party party_;
@@ -159,12 +165,21 @@ class App {
   int menuKind_ = 0;           // which list the menu shows (App.cpp)
   bool eggArmed_ = false;      // Settings, Gizmoth: New egg tapped once
   bool offArmed_ = false;      // Settings: Turn off tapped once
+  // Update 70 (the Kids Puck's update 43): off at 3% so the clock keeps the time.
+  fx::LowBattery lowBatt_;
+  float lowBattWarn_ = 0.0f;   // 0 to 1 through the "charge me" picture
+  bool lowBattNow_ = false;
+  bool lowBattOn_ = true;      // Settings, Battery and power, Off at 3% ("lowOff")
+  void runLowBattery(float dt);
+  void drawLowBattery();
   int settingsPage_ = 0;
   uint32_t lastTrailOkMs_ = 0;  // update 65: the watch log's "ok" lines       // which Settings page shows (App.cpp, update 60)
   int category_ = -1;          // the category the app showing was opened from
   int hiddenCats_ = 0;         // menu groups hidden from home (Settings, Show in menu), a bit each
   int homeCats_[32] = {};      // the categories home lists, in order
   int homeCount_ = 0;
+  int nyRow() const;           // update 72: 1 when New Year is on home (31 Dec, 1 Jan), else 0
+  uint32_t nyOpenSeen_ = 0;    // Party's newYearOpenCount last acted on
   int folder_ = -1;            // the folder open (Light Shows), update 52
   int folderCats_[32] = {};    // the groups that folder lists, in order
   int folderCount_ = 0;

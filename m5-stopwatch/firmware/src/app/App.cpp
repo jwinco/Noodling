@@ -53,11 +53,11 @@ constexpr char kLastAppKey[] = "lastApp";
 // The menu groups hidden from home, one bit each. Update 52 regrouped the
 // menus, so the bits start afresh under new names (everything shown).
 #if defined(TOTEM_MOLLY)
-constexpr char kHiddenKey[] = "hideCatsM4";  // update 62: Seasonal folder
+constexpr char kHiddenKey[] = "hideCatsM5";  // update 71: Games group
 #elif defined(TOTEM_TAP)
-constexpr char kHiddenKey[] = "hideCatsT3";  // update 62: Seasonal folder
+constexpr char kHiddenKey[] = "hideCatsT4";  // update 71: Games group
 #else
-constexpr char kHiddenKey[] = "hideCats7";  // update 62: Seasonal folder
+constexpr char kHiddenKey[] = "hideCats8";  // update 71: Games group
 #endif
 
 // Holding A and B together this long asks the crew for help, or cancels it.
@@ -87,11 +87,11 @@ enum SettingItem {
   // Sound and beat
   kItSensitivity, kItDeepBass, kItKeepTime, kItPetSounds, kItBell, kItEars, kItBuzz,
   // Crew
-  kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear,
+  kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear, kItNyOpen,
   // Safety
   kItHelp, kItFall, kItLost, kItLock, kItAuto, kItWater,
   // Battery and power
-  kItPartyNight, kItBattery, kItSaver, kItCalm, kItFast, kItPort, kItTopOff, kItTurnOff,
+  kItPartyNight, kItBattery, kItSaver, kItLowOff, kItCalm, kItFast, kItPort, kItTopOff, kItTurnOff,
   // Connections
   kItBluetooth, kItWifi,
   // Gizmoth
@@ -130,11 +130,12 @@ constexpr SettingsPage kPages[kPageCount] = {
 #endif
       kItEars, kItBuzz, kItEnd}},
     {"Crew", "Party night, silent, sync, cues", 0.45f,
-     {kItPartyNight, kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear, kItEnd}},
+     {kItPartyNight, kItSilent, kItSync, kItCrewAlerts, kItSwarm, kItFollow, kItDj, kItRampage, kItNewYear, kItNyOpen,
+      kItEnd}},
     {"Safety", "Help, falls, lost, lock, water", 0.02f,
      {kItHelp, kItFall, kItLost, kItLock, kItAuto, kItWater, kItEnd}},
-    {"Battery and power", "Saver, fast charge, sleep, off", 0.33f,
-     {kItBattery, kItSaver, kItCalm, kItFast, kItPort, kItTopOff, kItTurnOff, kItEnd}},
+    {"Battery and power", "Saver, off at 3%, fast charge, sleep", 0.33f,
+     {kItBattery, kItSaver, kItLowOff, kItCalm, kItFast, kItPort, kItTopOff, kItTurnOff, kItEnd}},
     {"Connections", "Bluetooth, Wi-Fi", 0.60f, {kItBluetooth, kItWifi, kItEnd}},
     {"Gizmoth", "Its stage, fill up, a new egg", 0.82f, {kItPetStage, kItPetFill, kItPetEgg, kItEnd}},
     {"Extras", "Surprises, flashlight, dares", 0.16f,
@@ -239,7 +240,8 @@ namespace {
 constexpr const char* kBootStepKey = "bootStep";
 // Update 61: how the watch was last turned off, shown on the next welcome:
 // 1 both top buttons, 2 Settings, Turn off.
-[[maybe_unused]] constexpr const char* kOffByKey = "offBy";
+[[maybe_unused]] constexpr const char* kOffByKey = "offBy";  // 1 top buttons, 2 Settings, 4 low battery (update 70)
+[[maybe_unused]] constexpr const char* kLowOffKey = "lowOff";  // update 70: off at 3%, on by default
 // What "bootStep" holds while start-up is under way; 0 once it went well.
 enum BootStep { kBootDone = 0, kBootBluetooth = 1, kBootCrewRadio = 2, kBootFirstSeconds = 3 };
 [[maybe_unused]] const char* bootStepName(int step) {
@@ -307,9 +309,13 @@ void App::beginWelcome() {
   }
   const int offBy = platform::loadSetting(kOffByKey, 0);
   if (offBy != 0) {
-    addWelcomeLine(grey(), "Last time: turned off by %s", offBy == 1 ? "both top buttons" : "Settings");
+    addWelcomeLine(grey(), "Last time: turned off by %s",
+                   offBy == 1   ? "both top buttons"
+                   : offBy == 4 ? "itself (battery low, to keep the time)"
+                                : "Settings");
     platform::saveSetting(kOffByKey, 0);
   }
+  lowBattOn_ = platform::loadSetting(kLowOffKey, 1) != 0;
   const int last = platform::loadSetting(kBootStepKey, kBootDone);
   if (last != kBootDone) {
     safeStart_ = true;
@@ -435,7 +441,8 @@ void App::selectPattern(size_t index, bool byHand) {
   if (index_ != kClockApp) backdropLoaded_ = -1;
 #endif
   setListening(pattern_->usesAudio());
-  nameTap_.reset();  // a finger that is down as the pattern changes is not a tap
+  nameTap_.reset();
+  nameHold_ = 0.0f, nameHoldDone_ = true, nameHint_ = 0.0f;  // a finger already down must lift first  // a finger that is down as the pattern changes is not a tap
   pattern_->begin(canvas_.width(), canvas_.height());
 #ifndef TOTEM_VISUALIZERS_ONLY
   if (byHand) party_.changedPattern(static_cast<uint16_t>(index_));
@@ -482,12 +489,14 @@ void App::openMenu(int kind, int highlight) {
     for (size_t i = 0; i < categories.size(); ++i) {
       if (categories[i].parent < 0 && !hidden(static_cast<int>(i))) homeCats_[homeCount_++] = static_cast<int>(i);
     }
-    const int count = homeCount_ + 2;
+    const int ny = nyRow();
+    const int count = homeCount_ + 2 + ny;
     menu_.open(PARTY_PUCK_HOME_TITLE, count, highlight < count ? highlight : count - 1);
     menu_.setItem(0, "Clock", "Time and date", 0.60f);
+    if (ny) menu_.setItem(1, "New Year's Eve", "Countdown to midnight", 0.13f);
     for (int r = 0; r < homeCount_; ++r) {
       const Category& c = categories[homeCats_[r]];
-      menu_.setItem(r + 1, c.name, c.blurb, c.hue);
+      menu_.setItem(r + 1 + ny, c.name, c.blurb, c.hue);
     }
     menu_.setItem(count - 1, "Settings", "Light, sound, features", 0.0f);
   } else if (kind == kFolderMenu) {
@@ -528,9 +537,13 @@ bool App::hidden(int category) const { return (hiddenCats_ >> category) & 1; }
 
 // The home menu's row for a group, or for the folder it is in: 1 + its
 // place among those shown, or the first row if it is hidden.
+// Update 72: on the 31st and the 1st, New Year sits on home just under the
+// Clock, so it's easy to find (the rest of the year it's in Seasonal).
+int App::nyRow() const { return party_.info().newYearDays ? 1 : 0; }
+
 int App::homeRowOf(int category) const {
   if (category >= 0 && allCategories()[category].parent >= 0) category = allCategories()[category].parent;
-  int r = 0;
+  int r = nyRow();
   const auto& categories = allCategories();
   for (size_t i = 0; i < categories.size(); ++i) {
     if (categories[i].parent >= 0 || hidden(static_cast<int>(i))) continue;
@@ -706,6 +719,9 @@ void App::fillSettings() {
       case kItNewYear:
         menu_.setItem(row, "New Year countdown", onOff(info.newYearPopUp, "On - every " PUCK_WORD " at midnight"), 0.13f);
         break;
+      case kItNyOpen:
+        menu_.setItem(row, "New Year at 11:50", onOff(info.newYearOpen, "On - opens the countdown on the 31st"), 0.13f);
+        break;
       // Safety
       case kItHelp: menu_.setItem(row, "Help button", onOff(info.helpButton, "On - hold A + B for help"), 0.0f); break;
       case kItFall: menu_.setItem(row, "Fall alert", onOff(info.fallAlert, "On - tells the crew if it falls"), 0.02f); break;
@@ -749,6 +765,9 @@ void App::fillSettings() {
         menu_.setItem(row, "Battery", text, 0.33f);
         break;
       case kItSaver: menu_.setItem(row, "Battery saver", onOff(info.batterySaver, "On - dims below 20%"), 0.36f); break;
+      case kItLowOff:  // update 70, from the Kids Puck
+        menu_.setItem(row, "Off at 3%", onOff(lowBattOn_, "On - keeps the clock's time"), 0.02f);
+        break;
       case kItPartyNight:  // update 69
         menu_.setItem(row, "Party night", onOff(info.partyNight, "On - alerts, buzz, saver, auto-lock"), 0.90f);
         break;
@@ -884,14 +903,18 @@ void App::showCategory() {
 void App::menuPicked(int row) {
   const auto& categories = allCategories();
   if (menuKind_ == kHome) {
+    const int ny = nyRow();
     if (row == 0) {
       category_ = -1;
       selectPattern(kClockApp, true);
-    } else if (row == homeCount_ + 1) {
+    } else if (ny && row == 1) {
+      category_ = -1;
+      selectPattern(kNewYearApp, true);
+    } else if (row == homeCount_ + 1 + ny) {
       settingsPage_ = kPgTop;
       openMenu(kSettings, 0);
     } else {
-      const int picked = homeCats_[row - 1];
+      const int picked = homeCats_[row - 1 - ny];
       if (categories[picked].folder) {
         folder_ = picked;
         openMenu(kFolderMenu, 0);
@@ -967,6 +990,7 @@ void App::menuPicked(int row) {
       case kItDj: party_.setFeature(Party::Feature::DjBooth, !info.djBooth); break;
       case kItRampage: party_.setFeature(Party::Feature::RampageCues, !info.rampageCues); break;
       case kItNewYear: party_.setFeature(Party::Feature::NewYear, !info.newYearPopUp); break;
+      case kItNyOpen: party_.setFeature(Party::Feature::NewYearOpen, !info.newYearOpen); break;
       // Safety
       case kItHelp: party_.setFeature(Party::Feature::HelpButton, !info.helpButton); break;
       case kItFall: party_.setFallAlert(!info.fallAlert); break;
@@ -976,6 +1000,10 @@ void App::menuPicked(int row) {
       case kItWater: party_.setFeature(Party::Feature::WaterReminder, !info.waterReminder); break;
       // Battery and power
       case kItSaver: party_.setBatterySaver(!info.batterySaver); break;
+      case kItLowOff:
+        lowBattOn_ = !lowBattOn_;
+        platform::saveSetting(kLowOffKey, lowBattOn_ ? 1 : 0);
+        break;
       case kItPartyNight:
         party_.setPartyNight(!info.partyNight);
         if (info.partyNight) buzz::play(fx::Buzz::Twice);  // now on: a buzz to feel
@@ -1046,7 +1074,7 @@ void App::menuBack() {
     settingsPage_ = kPgTop;
     openMenu(kSettings, rowOf(kPgTop, kItPage + from));
   } else if (menuKind_ == kSettings) {
-    openMenu(kHome, homeCount_ + 1);
+    openMenu(kHome, homeCount_ + 1 + nyRow());
   } else if (menuKind_ == kShowMenu) {
     settingsPage_ = kPgScreen;
     openMenu(kSettings, rowOf(kPgScreen, kItShowMenu));
@@ -1073,6 +1101,15 @@ void App::runParty(float dt) {
   const float rms = listening_ && screen_ == Screen::Pattern ? audio_.rms() : -1.0f;
   party_.setStatus(static_cast<uint16_t>(index_), savedBrightness_);
   party_.update(dt, *pattern_, static_cast<uint16_t>(index_), name_, rms, gravity_);
+  // Update 72: at 11:50 pm on the 31st the New Year app opens itself (Settings,
+  // Crew, "New Year at 11:50"), unless the Puck is locked or lost.
+  if (party_.info().newYearOpenCount != nyOpenSeen_) {
+    nyOpenSeen_ = party_.info().newYearOpenCount;
+    if (!party_.info().locked && !party_.info().lostMode && pattern_ != allPatterns()[kNewYearApp]) {
+      category_ = -1;
+      selectPattern(kNewYearApp, true);
+    }
+  }
 
   const Party::Asks& asks = party_.asks();
   const size_t count = allPatterns().size();
@@ -1165,6 +1202,7 @@ void App::closeBrightness() {
   if (screen_ != Screen::Brightness) return;
   screen_ = Screen::Pattern;
   nameTap_.reset();
+  nameHold_ = 0.0f, nameHoldDone_ = true, nameHint_ = 0.0f;  // a finger already down must lift first
 
   const int chosen = brightness_.percent();
   applyBrightness(chosen);
@@ -1199,6 +1237,7 @@ void App::closeNameEditor(bool save) {
   if (screen_ != Screen::NameEdit) return;
   screen_ = Screen::Pattern;
   nameTap_.reset();
+  nameHold_ = 0.0f, nameHoldDone_ = true, nameHint_ = 0.0f;  // a finger already down must lift first
   if (save) setName(nameEdit_.text());
   if (pattern_ != nullptr) setListening(pattern_->usesAudio());
 }
@@ -1219,6 +1258,47 @@ void App::setName(const char* name) {
   if (pattern_ != nullptr && pattern_->usesName()) pattern_->begin(canvas_.width(), canvas_.height());
 }
 
+// Update 71: the name a Name pattern shows. One typed on the Puck (or sent
+// from the phone's Crew card) comes first; with none, the name chosen on the
+// phone's Bluetooth name card; else the default.
+const char* App::shownName() const {
+#ifndef TOTEM_VISUALIZERS_ONLY
+  if (std::strcmp(name_, fx::kDefaultName) == 0) {
+    const char* chosen = party_.chosenName();
+    if (chosen[0] != '\0') {
+      static char shown[fx::kMaxNameLength + 1];
+      std::snprintf(shown, sizeof(shown), "%s", chosen);
+      size_t n = std::strlen(shown);
+      while (n > 0 && shown[n - 1] == ' ') shown[--n] = '\0';
+      if (n > 0) return shown;
+    }
+  }
+#endif
+  return name_;
+}
+
+// Update 71: on a Name pattern, a ring fills while a finger is held, and a
+// tap says to hold.
+void App::drawNameHold() {
+  const int w = canvas_.width(), cx = w / 2, cy = canvas_.height() / 2;
+  const bool holding = nameHold_ > 0.15f && !nameHoldDone_;
+  if (holding) {
+    const float share = std::min(1.0f, nameHold_ / kNameHold);
+    canvas_.fillArc(cx, cy, w / 2, w / 2 - 14, 0, 360, lgfx::color565(40, 40, 48));
+    canvas_.fillArc(cx, cy, w / 2, w / 2 - 14, 270, 270 + 360.0f * share, lgfx::color565(255, 210, 60));
+  }
+  if (holding || nameHint_ > 0.0f) {
+    canvas_.setFont(&fonts::FreeSansBold9pt7b);
+    canvas_.setTextDatum(middle_center);
+    const char* line = "Hold to change the name";
+    const int tw = canvas_.textWidth(line) + 24;
+    const int y = static_cast<int>(canvas_.height() * 0.86f);
+    canvas_.fillRoundRect(cx - tw / 2, y - 16, tw, 32, 16, lgfx::color565(30, 30, 36));
+    canvas_.setTextColor(TFT_WHITE);
+    canvas_.drawString(line, cx, y);
+  }
+}
+
 // Says why a pattern that uses sound is not reacting to any.
 void App::drawNoMicrophone() {
   canvas_.setFont(&fonts::Font4);
@@ -1230,6 +1310,71 @@ void App::drawNoMicrophone() {
 #ifndef TOTEM_VISUALIZERS_ONLY
 // Update 61: while both top buttons are held (and may end in sleep), a ring
 // round the edge fills over 4 s and says what letting go will do.
+// Update 70, copied from the Kids Puck's update 43: at 3% or less for 20 s,
+// not charging, a "charge me" picture for 10 s, then off, so the clock chip
+// keeps the time on the charge that's left (its own backup is a tiny
+// capacitor). Plugging in stops it. Settings, Battery and power, "Off at
+// 3%" switches it off.
+void App::runLowBattery(float dt) {
+  const PartyInfo& info = party_.info();
+  const bool wasWarning = lowBattWarn_ > 0.0f;
+  const fx::LowBattState st = lowBatt_.update(dt, info.battery, info.charging, lowBattOn_);
+  lowBattWarn_ = st == fx::LowBattState::Warning ? std::fmax(0.001f, lowBatt_.warning()) : 0.0f;
+  if (lowBattWarn_ > 0.0f && !wasWarning) {
+    platform::logf("battery %d%%: turning off in %d s unless plugged in", info.battery, static_cast<int>(fx::kLowBattWarn));
+    platform::trail("battery low %d%%", info.battery);
+    buzz::play(fx::Buzz::Twice);
+  }
+  if (st == fx::LowBattState::TurnOff) lowBattNow_ = true;
+}
+
+// The picture: an empty red battery with a plug going into it, a ring of
+// dots running out.
+void App::drawLowBattery() {
+  if (lowBattWarn_ <= 0.0f) return;
+  const float cx = canvas_.width() * 0.5f, cy = canvas_.height() * 0.5f, R = cx < cy ? cx : cy;
+  const float p = lowBattWarn_;
+  fastdraw::circle(canvas_, cx, cy, R * 0.70f, fx::hsv565(0.0f, 0.5f, 0.10f));
+  constexpr int kDots = 48;
+  for (int i = 0; i < kDots; ++i) {
+    const float a = -1.5707963f + 6.2831853f * i / kDots;
+    const bool left = static_cast<float>(i) / kDots >= p;
+    fastdraw::circle(canvas_, cx + std::cos(a) * R * 0.64f, cy + std::sin(a) * R * 0.64f, left ? R * 0.03f : R * 0.015f,
+                     left ? fx::hsv565(0.02f, 0.7f, 1.0f) : fx::hsv565(0.0f, 0.3f, 0.3f));
+  }
+  // The battery, on its side: outline, cap, one red sliver that blinks.
+  const uint16_t white = fx::hsv565(0.0f, 0.0f, 0.95f), bg = fx::hsv565(0.0f, 0.5f, 0.10f);
+  const int t = static_cast<int>(R * 0.03f) + 1;
+  const int bw = static_cast<int>(R * 0.42f), bh = static_cast<int>(R * 0.24f);
+  const int bx = static_cast<int>(cx - R * 0.38f), by = static_cast<int>(cy - R * 0.2f - bh * 0.5f);
+  canvas_.fillRoundRect(bx, by, bw, bh, t * 2, white);
+  canvas_.fillRoundRect(bx + t, by + t, bw - 2 * t, bh - 2 * t, t, bg);
+  const int capW = t * 2, capX = bx + bw;
+  canvas_.fillRect(capX, by + bh / 3, capW, bh - 2 * (bh / 3), white);
+  const bool blinkOn = (platform::millis() / 400) % 2 == 0;
+  if (blinkOn) canvas_.fillRect(bx + 2 * t, by + 2 * t, bw / 7, bh - 4 * t, fx::hsv565(0.0f, 0.9f, 1.0f));
+  // The plug, two prongs pointing at the cap, sliding in and out a little.
+  const float pull = 0.5f + 0.5f * std::sin(platform::millis() * 0.006f);
+  const int prong = static_cast<int>(R * 0.06f);
+  const int px = capX + capW + static_cast<int>(R * (0.03f + 0.05f * pull)) + prong;
+  const int pw = static_cast<int>(R * 0.12f), ph = static_cast<int>(R * 0.15f);
+  const int mid = by + bh / 2, py = mid - ph / 2;
+  const uint16_t green = fx::hsv565(0.33f, 0.7f, 0.9f);
+  canvas_.fillRect(px - prong, mid - ph / 4 - t / 2, prong, t, white);
+  canvas_.fillRect(px - prong, mid + ph / 4 - t / 2, prong, t, white);
+  canvas_.fillRoundRect(px, py, pw, ph, t, green);
+  const int cordEnd = static_cast<int>(cx + R * 0.52f);
+  if (cordEnd > px + pw) canvas_.fillRect(px + pw, mid - t / 2, cordEnd - px - pw, t, green);
+  canvas_.setTextDatum(middle_center);
+  canvas_.setTextColor(TFT_WHITE);
+  canvas_.setFont(&fonts::FreeSansBold12pt7b);
+  canvas_.drawString("Charge me!", static_cast<int>(cx), static_cast<int>(cy + R * 0.12f));
+  canvas_.setFont(&fonts::FreeSans9pt7b);
+  canvas_.setTextColor(fx::hsv565(0.0f, 0.2f, 0.8f));
+  canvas_.drawString("Turning off", static_cast<int>(cx), static_cast<int>(cy + R * 0.29f));
+  canvas_.drawString("to keep the time", static_cast<int>(cx), static_cast<int>(cy + R * 0.40f));
+}
+
 void App::drawTopButtonHold() {
   if (!bothCanSleep_ || (bothFor_ < kOffShowAfter && !offHeld_)) return;
   const PartyInfo& info = party_.info();
@@ -1560,7 +1705,21 @@ void App::update() {
       break;
 #endif
     case Screen::Pattern: {
-      const bool nameTapped = pattern_->usesName() && nameTap_.update(dt, touch.down);
+      // Update 71 (the owner: "the slightest tap returns to the name entry
+      // page"): a Name pattern opens the name screen on a hold of
+      // kNameHold seconds; a tap only shows how.
+      bool nameTapped = false;
+      if (pattern_->usesName()) {
+        if (nameTap_.update(dt, touch.down)) nameHint_ = 2.0f;
+        if (touch.down && !nameHoldDone_) {
+          nameHold_ += dt;
+          if (nameHold_ >= kNameHold) nameHoldDone_ = nameTapped = true;
+        } else if (!touch.down) {
+          nameHold_ = 0.0f;
+          nameHoldDone_ = false;
+        }
+      }
+      if (nameHint_ > 0.0f) nameHint_ -= dt;
 #ifndef TOTEM_VISUALIZERS_ONLY
       // An app typing or counting takes the presses itself; holding B is
       // still brightness.
@@ -1611,6 +1770,7 @@ void App::update() {
   if (listening_ && screen_ == Screen::Pattern) hear();
   runParty(dt);
 #ifndef TOTEM_VISUALIZERS_ONLY
+  runLowBattery(dt);
   runPower();
   const bool lost = party_.info().lostMode;
   if (lost && !wasLost_) allPatterns()[kLostApp]->begin(canvas_.width(), canvas_.height());
@@ -1629,10 +1789,10 @@ void App::update() {
     case Screen::Menu:
 #ifndef TOTEM_VISUALIZERS_ONLY
       if (lost) {
-        const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
+        const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, shownName(), gravity_, &party_.info()};
         allPatterns()[kLostApp]->render(canvas_, info);
       } else {
-        const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity_, &party_.info()};
+        const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, shownName(), gravity_, &party_.info()};
         drawBackdrop(info);
         // Keep Settings' battery row (charge and the battery timer) current.
         static uint32_t settingsFilledAt = 0;
@@ -1651,11 +1811,11 @@ void App::update() {
 
 #ifdef TOTEM_VISUALIZERS_ONLY
       (void)captured;  // no app takes the buttons in this build
-      const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity, nullptr};
+      const FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, shownName(), gravity, nullptr};
       pattern_->render(canvas_, info);
       if (micMissing_) drawNoMicrophone();
 #else
-      FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, name_, gravity, &party_.info()};
+      FrameInfo info = {now - startMs_, dt, frame_, touch, audio_, shownName(), gravity, &party_.info()};
       info.button = captured;
       if (lost) {
         allPatterns()[kLostApp]->render(canvas_, info);
@@ -1683,8 +1843,10 @@ void App::update() {
       break;
     }
   }
+  if (screen_ == Screen::Pattern && pattern_ != nullptr && pattern_->usesName()) drawNameHold();
 #ifndef TOTEM_VISUALIZERS_ONLY
   drawTopButtonHold();
+  drawLowBattery();
 #endif
   platform::present(canvas_);
   ++frame_;
@@ -1695,6 +1857,14 @@ void App::update() {
     platform::logf("asleep until a top button");
     platform::trail("asleep (top buttons)");
     platform::sleepUntilTopButton();
+  }
+  if (lowBattNow_) {
+    lowBattNow_ = false;
+    lowBatt_.reset();
+    platform::logf("turning off: battery low");
+    platform::trail("off: battery %d%%", party_.info().battery);
+    platform::saveSetting(kOffByKey, 4);
+    platform::powerOff();
   }
 #endif
 

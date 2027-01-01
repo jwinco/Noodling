@@ -15,6 +15,161 @@ working. Changes since are still checked in the simulator and tests first.
 
 ---
 
+## Update 73 - 31 December 2026: three of Celeste's shows set aside
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-73/Party-Puck-Guide.pdf)
+
+The owner: "Also remove 66 67 and 68 from visualizers" (the numbers in the
+light show PDF).
+
+**Changed**
+- **Dragon Piggy, Team Celeste and Piggy Badge archived**: off the menus,
+  not deleted, like update 71's 25 (`archive/light-shows/` has their
+  pictures and how to bring them back). The Dragon Piggy group keeps
+  Celeste Letters, Piggy Letters and her four photos. B14 and Molly's
+  builds only; TAP and the visualizers build never had them.
+- Both guides: page 2 and the menu tables.
+
+---
+
+## Update 72 - 31 December 2026: New Year's Eve, with a champagne pop
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-72/Party-Puck-Guide.pdf)
+
+From the owner: "I want the nye countdown to be easily accessible", "we can
+have a more complex nye scene for midnight", "the champagne cork for both"
+builds, and pictures from ChatGPT as animation ("multiple images for an
+animated gif ... each gif frame can have a bit of living art added"). The
+pictures are ChatGPT's, from our prompts (`art/originals/new-year/`).
+
+**New**
+- **New Year's Eve on the home menu** on 31 December and 1 January, just
+  under the Clock. The rest of the year it stays in Seasonal.
+- **The Clock counts down** from noon on the 31st ("3:00:12 to 2027", in
+  gold, "tap for the countdown"). A tap opens the home menu with New
+  Year's Eve already picked, so two taps get there.
+- **New Year at 11:50** (Settings, Crew, on): at 11:50 pm on the 31st
+  every Puck opens the countdown by itself, unless it's locked, lost or
+  Silent.
+- **The champagne pop**: through the last ten seconds a champagne bottle
+  shakes harder and harder and its cork eases up; at midnight the cork
+  flies off spinning ("POP!"), foam bursts from the mouth and spray flies
+  out, then the bottle sinks away under HAPPY NEW YEAR and the year. Both
+  builds, TAP too.
+- **Midnight show**: then ChatGPT's pictures take turns, about 7 seconds
+  each, with the year: animated fireworks, confetti and a toast (16
+  frames each, a little brighter and quicker on the beat), and still
+  pictures (clinking flutes, a mirror ball, confetti, a gold midnight
+  clock, fireworks, balloons, a popping bottle, and on B14 builds a
+  glowing potato, for Boise's potato drop) with glints that twinkle on
+  the beat and gold sparkles. The midnight kiss is still in the turn.
+- The countdown shows ChatGPT's gold clock, dimmed, behind the time.
+
+**Changed**
+- The last ten seconds show the number up on the left and the year down
+  on the right, either side of the bottle.
+- Both guides: page 2, the menu table and the switches table.
+
+**Not known yet**
+- Untested on a Puck. The pictures open the first time they're needed
+  (the bottle at ten seconds to go, each animation when its turn comes),
+  which may pause the screen for a moment. If PSRAM can't be had, the
+  update 21 drawings show instead.
+
+---
+
+## Update 71 - 31 December 2026: fewer, better light shows, Games, a new Banana
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-71/Party-Puck-Guide.pdf)
+
+From the owner, after a PDF of every light show: "Don't delete - archive
+and set aside with the pdf so we can find later", a list of 29 to remove,
+"38, 37, 36, 28, 26, 27 are all interactive games of sorts and can stay but
+out of the visualizers and into games", "I REALLY like 65 name one and it
+should default to your name that you assign yourself on the webpage", the
+keypad is "too sensitive", and the banana "should be a slow peel", then
+"just more phallic and suggestive since it's already a banana", rising as
+it peels, then "vibrate and explode into confetti", with a smooth tip.
+
+**New**
+- **Games** on the home menu: Marble Maze, Tumble, Name Plinko, Liquid
+  Light, Firefly Jar and Koi Pond, the toys you tilt, shake or touch.
+- **Banana**, redrawn: under a warm spotlight it starts drooped and slowly
+  rises, nearly upright, as its peel slides down, with a little boing on
+  every kick and the odd coy slip back. Then it stands tall for 16 beats,
+  swelling on every kick and vibrating harder and harder, explodes into
+  confetti and little hearts, and a fresh one grows in. A whole routine
+  is about 60 beats. With no music it keeps going at a slow tempo of its own.
+
+**Changed**
+- **25 light shows archived**, off the menus but not deleted: Rose Bloom
+  (Molly's), Acid Rings, Orbits, Star Field, Painted Kundalini, Painted
+  Disco Ball, Alien Glow, Serpent, The Man, Flip Lighter, Honeybee, Mirror
+  Ball, The Burn, Holly, Candle, Ornament, Fireplace, Nutcracker Badge,
+  Yule Log Inferno, Candy Cane Hypno, Grinch Heart, Ugly Sweater, Santa's
+  Belly, Unwrap Me and Rampage DJ. The code, paintings and previews stay;
+  `archive/light-shows/` has the PDF of all 98 shows, a picture of each
+  archived one and how to bring any back.
+- The visualizers-only build has 15 shows (was 22): the archived ones and
+  the three games are out of it.
+- **Hello My Name Is** shows the Bluetooth name set on the phone page when
+  no name has been typed on the Puck. The name typed on the Puck, or the
+  Crew card's "Your name", still comes first.
+- On Hello My Name Is and Name Plinko, **hold a finger for a second** to
+  open the keypad (a ring fills while you hold). A tap only says "Hold to
+  change the name", so the slightest touch no longer opens it.
+- The saved "Show in menu" choices start fresh, as the Games group moved
+  the groups along.
+- Both guides: page 2, the light shows pages, the menu tables and the
+  Christmas rave page.
+
+**Not known yet**
+- Untested on a Puck. The Banana's confetti is 48 pieces; if it stutters
+  on a Puck, fewer would do.
+- The phone page's show list still lists the archived shows.
+
+---
+
+## Update 70 - 30 December 2026: off at 3% to keep the time
+
+Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-70/Party-Puck-Guide.pdf)
+
+From the owner: "build and push battery protection for party pucks", then
+"copy the kids puck battery protection now". Copied from the Kids Puck's
+update 43. The Puck's clock has no backup battery of its own, only a tiny
+one that lasts seconds, so a Puck that runs completely flat forgets the
+time (the clock, birthdays, set times and the New Year countdown are then
+wrong until the phone page sets it again).
+
+**New**
+- **Off at 3%** (Settings, Battery and power; on to start): when the
+  battery stays at 3% or less for 20 seconds and the Puck isn't plugged in,
+  it shows a "Charge me!" picture (an empty red battery with a plug sliding
+  toward it, a ring of dots running out) for 10 seconds with a double buzz,
+  then turns itself off. The little charge left keeps the clock running
+  while it's off. Plugging it in during the picture stops it. In every full
+  build (B14, Molly's and TAP); the visualizers build has no Settings or
+  clock to keep, so it's not there.
+- The start screen afterwards says "Last time: turned off by itself
+  (battery low, to keep the time)", and the Puck log notes the battery
+  level it turned off at.
+
+**Changed**
+- The Battery and power page's description lists "off at 3%".
+- The simulator's pretend battery can start below 5%
+  (`STOPWATCH_BATTERY=2`), to try it.
+- The guide's page 2 drops updates 63 and 64 to make room.
+
+**Not known yet**
+- How long the clock keeps going on what's left at 3%: probably days, not
+  hours, but not measured. A Puck left flat for a long time could still
+  lose the time.
+- Whether 3% on the Puck's battery reading is really near empty, and
+  whether Turn off fully cuts the power on this watch (C-028). Untested on
+  a Puck.
+
+---
+
 ## Update 69 - 24 December 2026: more room, longer battery, Party night
 
 Guide: [Party-Puck-Guide.pdf](https://github.com/jwinco/Noodling/releases/download/update-69/Party-Puck-Guide.pdf)

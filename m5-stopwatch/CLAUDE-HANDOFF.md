@@ -10,6 +10,39 @@ Read with: [CHANGELOG.md](CHANGELOG.md) (every update), [CLAUDE-DEVLOG.md](CLAUD
 [CLAUDE-BUGS.md](CLAUDE-BUGS.md), [CLAUDE-MEMORY.md](CLAUDE-MEMORY.md), and
 the root [CLAUDE.md](../CLAUDE.md) (the full working notes).
 
+## Update 73: three Celeste shows archived
+
+- 115, 114 and 116 are off the menus (still in `allPatterns()`, crew numbers unchanged).
+
+## Update 72: New Year's Eve pictures (31 December 2026)
+
+- `newyear/NewYearScenes` plays ChatGPT's pictures (`NewYearArt.h`, made by
+  `art/new-year/make-art.py`): cork pop from parts, 3 animations of 16
+  frames at 233 px shown doubled, 8 stills with glints. `drawFinalCount`
+  and `drawCheer` use them, so the pop-up over every screen does too.
+- New Year on home on 31 Dec and 1 Jan (`App::nyRow`,
+  `PartyInfo::newYearDays`), the Clock's countdown line from noon
+  (`newYearLeft`), and feature `NewYearOpen` ("fNyOpen") opening the app
+  at 11:50 pm (`newYearOpenCount`).
+
+## Update 71: archived shows, Games, new Banana (31 December 2026)
+
+- 25 light shows off the menus (`allCategories()` lists say which); their
+  numbers and crew mapping are unchanged. Games group (8, 7, 6, 123, 124,
+  125); saved hidden groups "hideCats8", "hideCatsM5", "hideCatsT4".
+  Visualizers build 15 shows (`kVisualizerShows`).
+- Name patterns open the keypad on a 1 s hold (`App::kNameHold`), a tap
+  shows a hint; `App::shownName()` uses the phone's Bluetooth name
+  (`Party::chosenName`) when the typed name is the default.
+- Banana (27) redrawn: rise, peel, vibrate, confetti, restart.
+
+## Update 70: off at 3% (30 December 2026)
+
+- `fx/lowbatt.h` and `test/test_lowbatt` copied unchanged from the Kids
+  Puck's update 43. `App::runLowBattery` / `drawLowBattery` (copied, the
+  Kids Puck's yawn swapped for a double buzz, "Going to sleep" for
+  "Turning off"), key "lowOff" (on), offBy 4. Full builds only.
+
 ## Update 69: bigger program area, Calm screens, Party night (24 December 2026)
 
 - `firmware/partitions-puck.csv` (the Kids Puck's update 30 layout): one
